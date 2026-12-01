@@ -64,10 +64,6 @@ pub(crate) static ASC_AUTOMATIC_MODE_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <AscAutomaticMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for AscAutomaticMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ASC_AUTOMATIC_MODE_DESCRIPTOR;
@@ -132,10 +128,6 @@ pub(crate) static BG_GEO_LOCATION_ACCURACY_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <BgGeoLocationAccuracy as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BgGeoLocationAccuracy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -221,10 +213,6 @@ pub(crate) static DAYS_OF_WEEK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <DaysOfWeek as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DaysOfWeek {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DAYS_OF_WEEK_DESCRIPTOR;
@@ -287,10 +275,6 @@ pub(crate) static DESTINATION_TYPE_FOR_METADATA_DESCRIPTOR: crate::descriptor::T
             <DestinationTypeForMetadata as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DestinationTypeForMetadata {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -565,7 +549,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_automatic_mode",
@@ -575,7 +558,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ASC_AUTOMATIC_MODE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_cancellation_timer_in_sec",
@@ -583,7 +565,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_completed_status",
@@ -593,7 +574,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_on_site_status",
@@ -603,7 +583,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_radius_in_meters",
@@ -611,7 +590,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_time_limitation_in_min",
@@ -619,7 +597,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_travel_status",
@@ -629,7 +606,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bg_geo_location_accuracy",
@@ -639,7 +615,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BG_GEO_LOCATION_ACCURACY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bg_geo_location_min_update_freq_mins",
@@ -647,7 +622,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "brand_inverted_color",
@@ -657,7 +631,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_inverted_color",
@@ -667,7 +640,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_primary_color",
@@ -677,7 +649,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_quaternary_color",
@@ -687,7 +658,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_quinary_color",
@@ -697,7 +667,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_secondary_color",
@@ -707,7 +676,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_tertiary_color",
@@ -717,7 +685,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "days_after_current_service_date",
@@ -725,7 +692,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "days_before_current_service_date",
@@ -733,7 +699,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_list_view_developer_name",
@@ -743,7 +708,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "destination_type",
@@ -753,7 +717,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DESTINATION_TYPE_FOR_METADATA_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feedback_primary_color",
@@ -763,7 +726,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feedback_secondary_color",
@@ -773,7 +735,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feedback_selected_color",
@@ -783,7 +744,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feedback_tertiary_color",
@@ -793,7 +753,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "future_days_in_date_picker",
@@ -801,7 +760,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "geo_location_accuracy",
@@ -811,7 +769,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEO_LOCATION_ACCURACY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "geo_location_min_update_freq_mins",
@@ -819,7 +776,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_asc_time_limit_enabled",
@@ -829,7 +785,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_assignment_notification",
@@ -839,7 +794,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_dispatch_notification",
@@ -849,7 +803,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_feed_disabled",
@@ -859,7 +812,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_feed_priming_disabled",
@@ -869,7 +821,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_limited_loc_tracking_enabled",
@@ -879,7 +830,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_optimized_image_upload_enabled",
@@ -889,7 +839,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -899,7 +848,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_schedule_view_resource_absences",
@@ -909,7 +857,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_send_location_history",
@@ -919,7 +866,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_show_edit_full_record",
@@ -929,7 +875,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_time_sheet_enabled",
@@ -939,7 +884,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_time_zone_enabled",
@@ -949,7 +893,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_use_salesforce_mobile_actions",
@@ -959,7 +902,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_virtual_measurement",
@@ -969,7 +911,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -979,7 +920,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_number_of_service_appointments",
@@ -987,7 +927,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "metadata_cache_time_days",
@@ -995,7 +934,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "navbar_background_color",
@@ -1005,7 +943,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "navbar_inverted_color",
@@ -1015,7 +952,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "optimize_image_size_in_mb",
@@ -1025,7 +961,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "past_days_in_date_picker",
@@ -1033,7 +968,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_brand_color",
@@ -1043,7 +977,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_status_change_flow_name",
@@ -1053,7 +986,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_data_cache_time_mins",
@@ -1061,7 +993,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "secondary_brand_color",
@@ -1071,7 +1002,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_interval_setup_mins",
@@ -1081,7 +1011,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TIME_INTERVAL_SETUP_FOR_METADATA_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "update_schedule_time_mins",
@@ -1089,16 +1018,11 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("FieldServiceMobileConfig"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FieldServiceMobileConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1136,7 +1060,6 @@ pub(crate) static FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1144,16 +1067,11 @@ pub(crate) static FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FieldValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FIELD_VALUE_DESCRIPTOR;
@@ -1218,10 +1136,6 @@ pub(crate) static GEO_LOCATION_ACCURACY_DESCRIPTOR: crate::descriptor::TypeDescr
         declared_values: <GeoLocationAccuracy as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for GeoLocationAccuracy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1307,10 +1221,6 @@ pub(crate) static OBJECTIVE_PARAMETER_KEY_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <ObjectiveParameterKey as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ObjectiveParameterKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1376,10 +1286,6 @@ pub(crate) static SCHEDULING_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <SchedulingCategory as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SchedulingCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_CATEGORY_DESCRIPTOR;
@@ -1431,7 +1337,6 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1441,7 +1346,6 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -1451,7 +1355,6 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1461,7 +1364,6 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_category",
@@ -1471,7 +1373,6 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SCHEDULING_CATEGORY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_objective_parameters",
@@ -1481,7 +1382,6 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SCHEDULING_OBJECTIVE_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_objective_type",
@@ -1491,16 +1391,11 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SCHEDULING_OBJECTIVE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SchedulingObjective"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SchedulingObjective {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_OBJECTIVE_DESCRIPTOR;
@@ -1537,7 +1432,6 @@ pub(crate) static SCHEDULING_OBJECTIVE_PARAMETER_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &OBJECTIVE_PARAMETER_KEY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1547,16 +1441,11 @@ pub(crate) static SCHEDULING_OBJECTIVE_PARAMETER_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SchedulingObjectiveParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1630,10 +1519,6 @@ pub(crate) static SCHEDULING_OBJECTIVE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <SchedulingObjectiveType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SchedulingObjectiveType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1823,10 +1708,6 @@ pub(crate) static SCHEDULING_PARAMETER_KEY_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <SchedulingParameterKey as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SchedulingParameterKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1894,7 +1775,6 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "daily_optimization",
@@ -1904,10 +1784,6 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1917,10 +1793,6 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -1930,10 +1802,6 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1943,7 +1811,6 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_category",
@@ -1952,10 +1819,6 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SCHEDULING_CATEGORY_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -1966,10 +1829,6 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR,
                 )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_policy_rules",
@@ -1979,19 +1838,11 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SCHEDULING_POLICY_RULE_DESCRIPTOR,
                 )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SchedulingPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_POLICY_DESCRIPTOR;
@@ -2034,7 +1885,6 @@ pub(crate) static SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_scope",
@@ -2044,7 +1894,6 @@ pub(crate) static SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "weight",
@@ -2052,16 +1901,11 @@ pub(crate) static SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SchedulingPolicyObjective {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2104,7 +1948,6 @@ pub(crate) static SCHEDULING_POLICY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_rule",
@@ -2114,7 +1957,6 @@ pub(crate) static SCHEDULING_POLICY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_scope",
@@ -2124,16 +1966,11 @@ pub(crate) static SCHEDULING_POLICY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SchedulingPolicyRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2186,7 +2023,6 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2196,7 +2032,6 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -2206,7 +2041,6 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -2216,7 +2050,6 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_category",
@@ -2226,7 +2059,6 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SCHEDULING_CATEGORY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_rule_parameters",
@@ -2236,7 +2068,6 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SCHEDULING_RULE_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_rule_type",
@@ -2246,16 +2077,11 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SCHEDULING_RULE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SchedulingRule"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SchedulingRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_RULE_DESCRIPTOR;
@@ -2292,7 +2118,6 @@ pub(crate) static SCHEDULING_RULE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SCHEDULING_PARAMETER_KEY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -2302,16 +2127,11 @@ pub(crate) static SCHEDULING_RULE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SchedulingRuleParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2409,10 +2229,6 @@ pub(crate) static SCHEDULING_RULE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <SchedulingRuleType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SchedulingRuleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_RULE_TYPE_DESCRIPTOR;
@@ -2489,7 +2305,6 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_access_level",
@@ -2499,7 +2314,6 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "case_access_level",
@@ -2509,7 +2323,6 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contact_access_level",
@@ -2519,7 +2332,6 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_fields",
@@ -2529,7 +2341,6 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FIELD_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2539,7 +2350,6 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2549,7 +2359,6 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_access_levels",
@@ -2559,7 +2368,6 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TERRITORY_2_ACCESS_LEVEL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "opportunity_access_level",
@@ -2569,7 +2377,6 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_territory",
@@ -2579,7 +2386,6 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_associations",
@@ -2589,7 +2395,6 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TERRITORY_2_RULE_ASSOCIATION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "territory_2_type",
@@ -2599,16 +2404,11 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Territory2"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Territory2 {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TERRITORY_2_DESCRIPTOR;
@@ -2645,7 +2445,6 @@ pub(crate) static TERRITORY_2_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_type",
@@ -2655,16 +2454,11 @@ pub(crate) static TERRITORY_2_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Territory2AccessLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2718,7 +2512,6 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_fields",
@@ -2728,7 +2521,6 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FIELD_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2738,7 +2530,6 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2748,7 +2539,6 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_visibility",
@@ -2758,7 +2548,6 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_record_access",
@@ -2768,16 +2557,11 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Territory2Model"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Territory2Model {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TERRITORY_2_MODEL_DESCRIPTOR;
@@ -2828,7 +2612,6 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -2838,7 +2621,6 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "boolean_filter",
@@ -2848,7 +2630,6 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2858,7 +2639,6 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_type",
@@ -2868,7 +2648,6 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_items",
@@ -2878,16 +2657,11 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TERRITORY_2_RULE_ITEM_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Territory2Rule"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Territory2Rule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TERRITORY_2_RULE_DESCRIPTOR;
@@ -2924,7 +2698,6 @@ pub(crate) static TERRITORY_2_RULE_ASSOCIATION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_name",
@@ -2934,16 +2707,11 @@ pub(crate) static TERRITORY_2_RULE_ASSOCIATION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Territory2RuleAssociation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2977,7 +2745,6 @@ pub(crate) static TERRITORY_2_RULE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operation",
@@ -2987,7 +2754,6 @@ pub(crate) static TERRITORY_2_RULE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FILTER_OPERATION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -2997,16 +2763,11 @@ pub(crate) static TERRITORY_2_RULE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Territory2RuleItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3048,7 +2809,6 @@ pub(crate) static TERRITORY_2_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3058,7 +2818,6 @@ pub(crate) static TERRITORY_2_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3068,7 +2827,6 @@ pub(crate) static TERRITORY_2_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "priority",
@@ -3076,16 +2834,11 @@ pub(crate) static TERRITORY_2_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Territory2Type"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Territory2Type {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TERRITORY_2_TYPE_DESCRIPTOR;
@@ -3167,10 +2920,6 @@ pub(crate) static TIME_INTERVAL_SETUP_FOR_METADATA_DESCRIPTOR: crate::descriptor
             <TimeIntervalSetupForMetadata as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for TimeIntervalSetupForMetadata {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3243,10 +2992,6 @@ pub(crate) static TIME_SHEET_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <TimeSheetFrequency as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for TimeSheetFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TIME_SHEET_FREQUENCY_DESCRIPTOR;
@@ -3304,7 +3049,6 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -3314,7 +3058,6 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3324,7 +3067,6 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "frequency",
@@ -3334,7 +3076,6 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TIME_SHEET_FREQUENCY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -3344,7 +3085,6 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_date",
@@ -3354,7 +3094,6 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_sheet_template_assignments",
@@ -3364,7 +3103,6 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TIME_SHEET_TEMPLATE_ASSIGNMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "work_week_end_day",
@@ -3374,7 +3112,6 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DAYS_OF_WEEK_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "work_week_start_day",
@@ -3384,7 +3121,6 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DAYS_OF_WEEK_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_duplicate_prevention_enabled",
@@ -3394,16 +3130,11 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("TimeSheetTemplate"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for TimeSheetTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TIME_SHEET_TEMPLATE_DESCRIPTOR;
@@ -3439,15 +3170,10 @@ pub(crate) static TIME_SHEET_TEMPLATE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for TimeSheetTemplateAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

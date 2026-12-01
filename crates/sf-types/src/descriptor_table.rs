@@ -7258,6 +7258,11 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
         enabled: cfg!(feature = "apex"),
     },
     crate::descriptor::FeatureDescriptor {
+        name: "api-versions",
+        enables: &[],
+        enabled: cfg!(feature = "api-versions"),
+    },
+    crate::descriptor::FeatureDescriptor {
         name: "api_schema_types",
         enables: &[
             "accesspropagation",
@@ -7874,6 +7879,7 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
             "ai",
             "analytics",
             "apex",
+            "api-versions",
             "api_schema_types",
             "applications",
             "assessments",

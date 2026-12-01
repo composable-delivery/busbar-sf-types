@@ -35,7 +35,6 @@ pub(crate) static DIGITAL_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content",
@@ -45,7 +44,6 @@ pub(crate) static DIGITAL_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_name",
@@ -55,7 +53,6 @@ pub(crate) static DIGITAL_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_path",
@@ -65,7 +62,6 @@ pub(crate) static DIGITAL_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format",
@@ -75,16 +71,11 @@ pub(crate) static DIGITAL_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("DigitalExperience"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DigitalExperience {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DIGITAL_EXPERIENCE_DESCRIPTOR;
@@ -144,7 +135,6 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -154,7 +144,6 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "digital_experience_folder_shares",
@@ -164,7 +153,6 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DIGITAL_EXPERIENCE_FOLDER_SHARES_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -174,7 +162,6 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "modules",
@@ -184,7 +171,6 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DIGITAL_EXPERIENCE_MODULE_COLLECTION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "space_resources",
@@ -194,16 +180,11 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DIGITAL_EXPERIENCE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("DigitalExperienceBundle"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DigitalExperienceBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -241,7 +222,6 @@ pub(crate) static DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_with",
@@ -251,16 +231,11 @@ pub(crate) static DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SHARED_WITH_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DigitalExperienceFolderShare {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -289,15 +264,10 @@ pub(crate) static DIGITAL_EXPERIENCE_FOLDER_SHARES_DESCRIPTOR: crate::descriptor
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR,
             )),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DigitalExperienceFolderShares {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -335,7 +305,6 @@ pub(crate) static DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "module_config",
@@ -345,7 +314,6 @@ pub(crate) static DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -355,16 +323,11 @@ pub(crate) static DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MANAGED_CONTENT_SPACE_MODULE_STATUS_ENUM_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DigitalExperienceModule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -393,15 +356,10 @@ pub(crate) static DIGITAL_EXPERIENCE_MODULE_COLLECTION_DESCRIPTOR:
         target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
             &DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR,
         )),
-        versions: None,
     }],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for DigitalExperienceModuleCollection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -465,10 +423,6 @@ pub(crate) static MANAGED_CONTENT_SPACE_MODULE_STATUS_ENUM_DESCRIPTOR:
         <ManagedContentSpaceModuleStatusEnum as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for ManagedContentSpaceModuleStatusEnum {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -495,15 +449,10 @@ pub(crate) static SHARED_WITH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SharedWith {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SHARED_WITH_DESCRIPTOR;

@@ -11,8 +11,12 @@ use std::collections::{BTreeMap, BTreeSet};
 const SETTINGS: &str = "settings";
 /// The feature every module feature enables.
 pub(super) const COMMON: &str = "common";
-/// The feature that enables every module feature.
+/// The feature that enables every module feature and [`API_VERSIONS`].
 pub(super) const FULL: &str = "full";
+/// The feature of the generated crate that compiles the generated version table and the
+/// hand-written code that reads it: the checks of a document as an API version. It has no
+/// module and enables nothing; `full` enables it.
+pub(super) const API_VERSIONS: &str = "api-versions";
 
 /// The pairs of features `(a, b)` where a type of `a` has a base, or a field, whose type is in
 /// `b`, and the container of the scratch-org settings, whose feature also needs `settings`.
@@ -123,7 +127,10 @@ impl Features {
             }
         }
         table.entry(COMMON.to_owned()).or_default();
-        table.insert(FULL.to_owned(), finals);
+        let mut full = finals;
+        full.insert(API_VERSIONS.to_owned());
+        table.insert(API_VERSIONS.to_owned(), BTreeSet::new());
+        table.insert(FULL.to_owned(), full);
         Ok(Self { merged, table })
     }
 

@@ -20,15 +20,10 @@ use std::fs;
 use std::hint::black_box;
 use std::path::Path;
 
-use busbar_sf_types::descriptor::ApiVersion;
 use busbar_sf_types::dyn_component::{parse_component, parse_component_strict, DynComponent};
-use busbar_sf_types::SUPPORTED_API_VERSIONS;
 use criterion::{criterion_group, criterion_main, Criterion, Throughput};
 use quick_xml::events::Event;
 use quick_xml::Reader;
-
-/// The API version every document here is checked as: the latest.
-const LATEST: ApiVersion = SUPPORTED_API_VERSIONS.until();
 
 #[path = "../tests/corpus_files/mod.rs"]
 mod corpus_files;
@@ -58,7 +53,7 @@ fn load(name: &str, directory: &str) -> Vec<Document> {
             .unwrap_or_else(|error| panic!("{} is not readable text: {error}", file.display()));
         let type_name =
             root_name(&xml).unwrap_or_else(|| panic!("{} has no root element", file.display()));
-        if parse_component_strict(&type_name, LATEST, &xml).is_ok() {
+        if parse_component_strict(&type_name, &xml).is_ok() {
             documents.push(Document { type_name, xml });
         }
     }
@@ -129,7 +124,6 @@ fn corpus(criterion: &mut Criterion) {
                 for document in &documents {
                     black_box(parse_component_strict(
                         black_box(&document.type_name),
-                        LATEST,
                         black_box(&document.xml),
                     ))
                     .ok();

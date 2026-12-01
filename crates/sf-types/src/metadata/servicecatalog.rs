@@ -58,10 +58,6 @@ pub(crate) static CAPACITY_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <CapacityModel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for CapacityModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CAPACITY_MODEL_DESCRIPTOR;
@@ -154,10 +150,6 @@ pub(crate) static SERVICE_AI_SETUP_DEF_STATUS_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <ServiceAISetupDefStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ServiceAISetupDefStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -201,7 +193,6 @@ pub(crate) static SERVICE_AI_SETUP_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "app_source_type",
@@ -211,7 +202,6 @@ pub(crate) static SERVICE_AI_SETUP_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::APPLICATION_SOURCE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -221,7 +211,6 @@ pub(crate) static SERVICE_AI_SETUP_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "setup_status",
@@ -231,7 +220,6 @@ pub(crate) static SERVICE_AI_SETUP_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SERVICE_AI_SETUP_DEF_STATUS_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supported_languages",
@@ -241,16 +229,11 @@ pub(crate) static SERVICE_AI_SETUP_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ServiceAISetupDefinition"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ServiceAISetupDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -300,7 +283,6 @@ pub(crate) static SERVICE_AI_SETUP_FIELD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entity",
@@ -310,7 +292,6 @@ pub(crate) static SERVICE_AI_SETUP_FIELD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -320,7 +301,6 @@ pub(crate) static SERVICE_AI_SETUP_FIELD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_mapping_type",
@@ -330,7 +310,6 @@ pub(crate) static SERVICE_AI_SETUP_FIELD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SERVICE_AI_SETUP_FIELD_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_position",
@@ -338,7 +317,6 @@ pub(crate) static SERVICE_AI_SETUP_FIELD_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -348,7 +326,6 @@ pub(crate) static SERVICE_AI_SETUP_FIELD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "setup_definition",
@@ -358,16 +335,11 @@ pub(crate) static SERVICE_AI_SETUP_FIELD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ServiceAISetupField"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ServiceAISetupField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -459,10 +431,6 @@ pub(crate) static SERVICE_AI_SETUP_FIELD_TYPE_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <ServiceAISetupFieldType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ServiceAISetupFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -596,7 +564,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "acw_extension_duration",
@@ -604,7 +571,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "after_convo_work_max_time",
@@ -612,7 +578,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capacity_model",
@@ -622,7 +587,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CAPACITY_MODEL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_check_cap_on_owner_change",
@@ -632,7 +596,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_check_cap_on_status_change",
@@ -642,7 +605,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_minimize_widget_on_accept",
@@ -652,7 +614,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_acw_extension_enabled",
@@ -662,7 +623,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_after_convo_work_timer",
@@ -672,7 +632,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_auto_accept_enabled",
@@ -682,7 +641,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "interaction_component",
@@ -692,7 +650,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_interruptible",
@@ -702,7 +659,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -712,7 +668,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_extensions",
@@ -722,7 +677,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_entity_type",
@@ -732,7 +686,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "secondary_routing_priority_field",
@@ -742,7 +695,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_channel_field_priorities",
@@ -752,7 +704,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SERVICE_CHANNEL_FIELD_PRIORITY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_channel_status_field_mappings",
@@ -762,7 +713,6 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SERVICE_CHANNEL_STATUS_FIELD_MAPPING_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status_field",
@@ -772,16 +722,11 @@ pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ServiceChannel"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ServiceChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SERVICE_CHANNEL_DESCRIPTOR;
@@ -816,7 +761,6 @@ pub(crate) static SERVICE_CHANNEL_FIELD_PRIORITY_DESCRIPTOR: crate::descriptor::
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -826,16 +770,11 @@ pub(crate) static SERVICE_CHANNEL_FIELD_PRIORITY_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ServiceChannelFieldPriority {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -862,15 +801,10 @@ pub(crate) static SERVICE_CHANNEL_STATUS_DESCRIPTOR: crate::descriptor::TypeDesc
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ServiceChannelStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -902,7 +836,6 @@ pub(crate) static SERVICE_CHANNEL_STATUS_FIELD_MAPPING_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &STATUS_FIELD_MAPPING_TYPE_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -910,16 +843,11 @@ pub(crate) static SERVICE_CHANNEL_STATUS_FIELD_MAPPING_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for ServiceChannelStatusFieldMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -955,7 +883,6 @@ pub(crate) static SERVICE_PRESENCE_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "channels",
@@ -965,7 +892,6 @@ pub(crate) static SERVICE_PRESENCE_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SERVICE_CHANNEL_STATUS_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -975,16 +901,11 @@ pub(crate) static SERVICE_PRESENCE_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ServicePresenceStatus"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ServicePresenceStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1056,10 +977,6 @@ pub(crate) static STATUS_FIELD_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <StatusFieldMappingType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for StatusFieldMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -224,7 +224,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_type",
@@ -233,10 +232,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ACCESS_TYPE_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -247,7 +242,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ACTION_CALL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_plugin_calls",
@@ -257,7 +251,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_APEX_PLUGIN_CALL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "api_version",
@@ -267,7 +260,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "are_metrics_logged_to_data_cloud",
@@ -277,7 +269,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assignments",
@@ -287,7 +278,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ASSIGNMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "choices",
@@ -297,7 +287,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CHOICE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "collection_filter_criteria",
@@ -307,7 +296,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "collection_processors",
@@ -317,7 +305,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_COLLECTION_PROCESSOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "constants",
@@ -327,7 +314,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONSTANT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_errors",
@@ -337,7 +323,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CUSTOM_ERROR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_properties",
@@ -347,7 +332,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CUSTOM_PROPERTY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_lookups",
@@ -356,10 +340,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::List,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_DATA_LOOKUP_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -370,7 +350,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decisions",
@@ -380,7 +359,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_DECISION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -390,7 +368,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_choice_sets",
@@ -400,7 +377,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ends",
@@ -409,10 +385,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::List,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_END_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -423,7 +395,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ENVIRONMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_rules",
@@ -433,7 +404,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_EXIT_RULE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "experiments",
@@ -443,7 +413,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_EXPERIMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formulas",
@@ -453,7 +422,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_FORMULA_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "groups",
@@ -463,7 +431,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_NODE_GROUP_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "interview_label",
@@ -473,7 +440,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_additional_permission_required_to_run",
@@ -483,7 +449,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_overridable",
@@ -493,7 +458,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_template",
@@ -503,7 +467,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -513,7 +476,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "loops",
@@ -523,7 +485,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_LOOP_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "migrated_from_workflow_rule_name",
@@ -533,7 +494,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "orchestrated_stages",
@@ -543,7 +503,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ORCHESTRATED_STAGE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "overridden_flow",
@@ -553,7 +512,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_metadata_values",
@@ -563,7 +521,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_type",
@@ -573,7 +530,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FLOW_PROCESS_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_creates",
@@ -583,7 +539,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_CREATE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_deletes",
@@ -593,7 +548,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_DELETE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_lookups",
@@ -603,7 +557,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_LOOKUP_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_rollbacks",
@@ -613,7 +566,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_ROLLBACK_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_updates",
@@ -623,7 +575,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_UPDATE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "run_in_mode",
@@ -633,7 +584,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RUN_IN_MODE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "screens",
@@ -643,7 +593,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_template",
@@ -653,7 +602,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "stages",
@@ -663,7 +611,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start",
@@ -673,7 +620,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_START_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_element_reference",
@@ -683,7 +629,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -693,7 +638,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_VERSION_STATUS_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "steps",
@@ -703,7 +647,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STEP_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subflows",
@@ -713,7 +656,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SUBFLOW_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "text_templates",
@@ -723,7 +665,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEXT_TEMPLATE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_zone_sid_key",
@@ -733,7 +674,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transforms",
@@ -743,7 +683,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TRANSFORM_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "trigger_order",
@@ -751,7 +690,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "variables",
@@ -761,7 +699,6 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_VARIABLE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "waits",
@@ -771,16 +708,11 @@ pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_WAIT_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Flow"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Flow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_DESCRIPTOR;
@@ -848,10 +780,6 @@ pub(crate) static FLOW_ACCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         declared_values: <FlowAccessType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowAccessType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ACCESS_TYPE_DESCRIPTOR;
@@ -992,7 +920,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1002,7 +929,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1012,7 +938,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -1022,7 +947,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -1032,7 +956,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1042,7 +965,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -1050,7 +972,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -1058,7 +979,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_call_paths",
@@ -1068,7 +988,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ACTION_CALL_PATH_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_name",
@@ -1078,7 +997,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -1088,7 +1006,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::INVOCABLE_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -1098,7 +1015,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type_mappings",
@@ -1108,7 +1024,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_DATA_TYPE_MAPPING_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fault_connector",
@@ -1118,7 +1033,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_transaction_model",
@@ -1128,7 +1042,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TRANSACTION_MODEL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_parameters",
@@ -1138,7 +1051,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ACTION_CALL_INPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_wait_until_completed",
@@ -1148,7 +1060,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name_segment",
@@ -1158,7 +1069,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offset",
@@ -1166,7 +1076,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offset_unit",
@@ -1176,7 +1085,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCHEDULED_PATH_OFFSET_UNIT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_parameters",
@@ -1186,7 +1094,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ACTION_CALL_OUTPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "store_output_automatically",
@@ -1196,7 +1103,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "timeout_connector",
@@ -1206,7 +1112,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "timeout_path_usage",
@@ -1216,7 +1121,6 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ACTION_CALL_TIMEOUT_PATH_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_string",
@@ -1226,16 +1130,11 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowActionCall {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ACTION_CALL_DESCRIPTOR;
@@ -1270,7 +1169,6 @@ pub(crate) static FLOW_ACTION_CALL_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1280,7 +1178,6 @@ pub(crate) static FLOW_ACTION_CALL_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1290,16 +1187,11 @@ pub(crate) static FLOW_ACTION_CALL_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowActionCallInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1335,7 +1227,6 @@ pub(crate) static FLOW_ACTION_CALL_OUTPUT_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_to_reference",
@@ -1345,7 +1236,6 @@ pub(crate) static FLOW_ACTION_CALL_OUTPUT_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1355,16 +1245,11 @@ pub(crate) static FLOW_ACTION_CALL_OUTPUT_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowActionCallOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1400,7 +1285,6 @@ pub(crate) static FLOW_ACTION_CALL_PATH_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -1410,7 +1294,6 @@ pub(crate) static FLOW_ACTION_CALL_PATH_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "path_name",
@@ -1420,16 +1303,11 @@ pub(crate) static FLOW_ACTION_CALL_PATH_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowActionCallPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1493,10 +1371,6 @@ pub(crate) static FLOW_ACTION_CALL_TIMEOUT_PATH_DESCRIPTOR: crate::descriptor::T
             <FlowActionCallTimeoutPath as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowActionCallTimeoutPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1563,7 +1437,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1573,7 +1446,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1583,7 +1455,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -1593,7 +1464,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -1603,7 +1473,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1613,7 +1482,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -1621,7 +1489,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -1629,7 +1496,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_class",
@@ -1639,7 +1505,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -1649,7 +1514,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fault_connector",
@@ -1659,7 +1523,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_parameters",
@@ -1669,7 +1532,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_APEX_PLUGIN_CALL_INPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_parameters",
@@ -1679,16 +1541,11 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_APEX_PLUGIN_CALL_OUTPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowApexPluginCall {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1724,7 +1581,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_INPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_METADATA_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -1732,7 +1588,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_INPUT_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -1742,16 +1597,11 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_INPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for FlowApexPluginCallInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1787,7 +1637,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_OUTPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_METADATA_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assign_to_reference",
@@ -1795,7 +1644,6 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_OUTPUT_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -1803,16 +1651,11 @@ pub(crate) static FLOW_APEX_PLUGIN_CALL_OUTPUT_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for FlowApexPluginCallOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1869,7 +1712,6 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1879,7 +1721,6 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1889,7 +1730,6 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -1899,7 +1739,6 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -1909,7 +1748,6 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1919,7 +1757,6 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -1927,7 +1764,6 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -1935,7 +1771,6 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assignment_items",
@@ -1945,7 +1780,6 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ASSIGNMENT_ITEM_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -1955,16 +1789,11 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ASSIGNMENT_DESCRIPTOR;
@@ -2010,7 +1839,6 @@ pub(crate) static FLOW_ASSIGNMENT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_to_reference",
@@ -2020,7 +1848,6 @@ pub(crate) static FLOW_ASSIGNMENT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -2030,7 +1857,6 @@ pub(crate) static FLOW_ASSIGNMENT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ASSIGNMENT_OPERATOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -2040,16 +1866,11 @@ pub(crate) static FLOW_ASSIGNMENT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowAssignmentItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ASSIGNMENT_ITEM_DESCRIPTOR;
@@ -2158,10 +1979,6 @@ pub(crate) static FLOW_ASSIGNMENT_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <FlowAssignmentOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowAssignmentOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2197,7 +2014,6 @@ pub(crate) static FLOW_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2207,7 +2023,6 @@ pub(crate) static FLOW_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ATTRIBUTE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -2217,16 +2032,11 @@ pub(crate) static FLOW_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ATTRIBUTE_DESCRIPTOR;
@@ -2288,10 +2098,6 @@ pub(crate) static FLOW_ATTRIBUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <FlowAttributeType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowAttributeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ATTRIBUTE_TYPE_DESCRIPTOR;
@@ -2319,15 +2125,10 @@ pub(crate) static FLOW_BASE_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescripto
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_METADATA_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowBaseElement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_BASE_ELEMENT_DESCRIPTOR;
@@ -2368,7 +2169,6 @@ pub(crate) static FLOW_CAPABILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2378,7 +2178,6 @@ pub(crate) static FLOW_CAPABILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2388,7 +2187,6 @@ pub(crate) static FLOW_CAPABILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capability_name",
@@ -2398,7 +2196,6 @@ pub(crate) static FLOW_CAPABILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inputs",
@@ -2408,16 +2205,11 @@ pub(crate) static FLOW_CAPABILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CAPABILITY_INPUT_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCapability {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CAPABILITY_DESCRIPTOR;
@@ -2460,7 +2252,6 @@ pub(crate) static FLOW_CAPABILITY_INPUT_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2470,7 +2261,6 @@ pub(crate) static FLOW_CAPABILITY_INPUT_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2480,7 +2270,6 @@ pub(crate) static FLOW_CAPABILITY_INPUT_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capability_input_name",
@@ -2490,7 +2279,6 @@ pub(crate) static FLOW_CAPABILITY_INPUT_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -2500,7 +2288,6 @@ pub(crate) static FLOW_CAPABILITY_INPUT_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_collection",
@@ -2510,16 +2297,11 @@ pub(crate) static FLOW_CAPABILITY_INPUT_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCapabilityInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2561,7 +2343,6 @@ pub(crate) static FLOW_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2571,7 +2352,6 @@ pub(crate) static FLOW_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_category_items",
@@ -2581,7 +2361,6 @@ pub(crate) static FLOW_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CATEGORY_ITEMS_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -2591,16 +2370,11 @@ pub(crate) static FLOW_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("FlowCategory"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CATEGORY_DESCRIPTOR;
@@ -2632,15 +2406,10 @@ pub(crate) static FLOW_CATEGORY_ITEMS_DESCRIPTOR: crate::descriptor::TypeDescrip
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCategoryItems {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CATEGORY_ITEMS_DESCRIPTOR;
@@ -2691,7 +2460,6 @@ pub(crate) static FLOW_CHOICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2701,7 +2469,6 @@ pub(crate) static FLOW_CHOICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2711,7 +2478,6 @@ pub(crate) static FLOW_CHOICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "choice_icon",
@@ -2721,7 +2487,6 @@ pub(crate) static FLOW_CHOICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ICON_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "choice_text",
@@ -2731,7 +2496,6 @@ pub(crate) static FLOW_CHOICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -2741,7 +2505,6 @@ pub(crate) static FLOW_CHOICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FLOW_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_input",
@@ -2751,7 +2514,6 @@ pub(crate) static FLOW_CHOICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CHOICE_USER_INPUT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -2761,16 +2523,11 @@ pub(crate) static FLOW_CHOICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowChoice {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CHOICE_DESCRIPTOR;
@@ -2820,7 +2577,6 @@ pub(crate) static FLOW_CHOICE_USER_INPUT_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -2830,7 +2586,6 @@ pub(crate) static FLOW_CHOICE_USER_INPUT_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prompt_text",
@@ -2840,7 +2595,6 @@ pub(crate) static FLOW_CHOICE_USER_INPUT_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "validation_rule",
@@ -2850,16 +2604,11 @@ pub(crate) static FLOW_CHOICE_USER_INPUT_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_INPUT_VALIDATION_RULE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowChoiceUserInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2922,7 +2671,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CONDITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "left_value_reference",
@@ -2932,7 +2680,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CONDITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_field_name",
@@ -2942,7 +2689,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CONDITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_reference_path",
@@ -2952,7 +2698,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CONDITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -2962,7 +2707,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CONDITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_COMPARISON_OPERATOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "right_value",
@@ -2972,16 +2716,11 @@ pub(crate) static FLOW_COLLECTION_FILTER_CONDITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCollectionFilterCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3059,7 +2798,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3069,7 +2807,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3079,7 +2816,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "complex_condition_logic",
@@ -3089,7 +2825,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -3099,7 +2834,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FLOW_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_condition",
@@ -3109,7 +2843,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_options",
@@ -3119,7 +2852,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_COLLECTION_FILTER_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_type",
@@ -3129,7 +2861,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_grouped_conditions",
@@ -3139,7 +2870,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_reference_path",
@@ -3149,7 +2879,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_options",
@@ -3159,7 +2888,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_COLLECTION_FILTER_SORT_OPTION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sub_type",
@@ -3169,16 +2897,11 @@ pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCollectionFilterCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3232,7 +2955,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_SORT_OPTION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "nulls_first",
@@ -3242,10 +2964,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_SORT_OPTION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_reference_path",
@@ -3255,10 +2973,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_SORT_OPTION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_field",
@@ -3268,7 +2982,6 @@ pub(crate) static FLOW_COLLECTION_FILTER_SORT_OPTION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -3278,16 +2991,11 @@ pub(crate) static FLOW_COLLECTION_FILTER_SORT_OPTION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SORT_ORDER_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCollectionFilterSortOption {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3325,7 +3033,6 @@ pub(crate) static FLOW_COLLECTION_MAP_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_to_field_reference",
@@ -3335,7 +3042,6 @@ pub(crate) static FLOW_COLLECTION_MAP_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -3345,7 +3051,6 @@ pub(crate) static FLOW_COLLECTION_MAP_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ASSIGNMENT_OPERATOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -3355,16 +3060,11 @@ pub(crate) static FLOW_COLLECTION_MAP_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCollectionMapItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3456,7 +3156,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3466,7 +3165,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3476,7 +3174,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -3486,7 +3183,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -3496,7 +3192,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3506,7 +3201,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -3514,7 +3208,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -3522,7 +3215,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_next_value_to_reference",
@@ -3532,7 +3224,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "collection_processor_type",
@@ -3542,7 +3233,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_COLLECTION_PROCESSOR_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "collection_reference",
@@ -3552,7 +3242,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_logic",
@@ -3562,7 +3251,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conditions",
@@ -3572,7 +3260,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -3582,7 +3269,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula",
@@ -3592,7 +3278,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "limit",
@@ -3600,7 +3285,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "map_items",
@@ -3610,7 +3294,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_COLLECTION_MAP_ITEM_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_s_object_type",
@@ -3620,7 +3303,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_options",
@@ -3630,16 +3312,11 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_COLLECTION_SORT_OPTION_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCollectionProcessor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3712,10 +3389,6 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_TYPE_DESCRIPTOR: crate::descriptor::
             <FlowCollectionProcessorType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCollectionProcessorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3753,7 +3426,6 @@ pub(crate) static FLOW_COLLECTION_SORT_OPTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_put_empty_string_and_null_first",
@@ -3763,7 +3435,6 @@ pub(crate) static FLOW_COLLECTION_SORT_OPTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_field",
@@ -3773,7 +3444,6 @@ pub(crate) static FLOW_COLLECTION_SORT_OPTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -3783,16 +3453,11 @@ pub(crate) static FLOW_COLLECTION_SORT_OPTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SORT_ORDER_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCollectionSortOption {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4018,10 +3683,6 @@ pub(crate) static FLOW_COMPARISON_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <FlowComparisonOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowComparisonOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4103,10 +3764,6 @@ pub(crate) static FLOW_COMPLEX_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <FlowComplexValueType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowComplexValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4178,7 +3835,6 @@ pub(crate) static FLOW_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregation_field",
@@ -4188,10 +3844,6 @@ pub(crate) static FLOW_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregation_operator",
@@ -4201,7 +3853,6 @@ pub(crate) static FLOW_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_logic",
@@ -4211,7 +3862,6 @@ pub(crate) static FLOW_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_type",
@@ -4221,7 +3871,6 @@ pub(crate) static FLOW_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conditions",
@@ -4231,7 +3880,6 @@ pub(crate) static FLOW_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "left_value_reference",
@@ -4241,7 +3889,6 @@ pub(crate) static FLOW_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -4251,7 +3898,6 @@ pub(crate) static FLOW_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_COMPARISON_OPERATOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "right_value",
@@ -4261,16 +3907,11 @@ pub(crate) static FLOW_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CONDITION_DESCRIPTOR;
@@ -4310,7 +3951,6 @@ pub(crate) static FLOW_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_go_to",
@@ -4320,7 +3960,6 @@ pub(crate) static FLOW_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_reference",
@@ -4330,16 +3969,11 @@ pub(crate) static FLOW_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowConnector {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CONNECTOR_DESCRIPTOR;
@@ -4380,7 +4014,6 @@ pub(crate) static FLOW_CONSTANT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4390,7 +4023,6 @@ pub(crate) static FLOW_CONSTANT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4400,7 +4032,6 @@ pub(crate) static FLOW_CONSTANT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -4410,7 +4041,6 @@ pub(crate) static FLOW_CONSTANT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FLOW_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -4420,16 +4050,11 @@ pub(crate) static FLOW_CONSTANT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowConstant {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CONSTANT_DESCRIPTOR;
@@ -4485,7 +4110,6 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4495,7 +4119,6 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4505,7 +4128,6 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -4515,7 +4137,6 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -4525,7 +4146,6 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -4535,7 +4155,6 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -4543,7 +4162,6 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -4551,7 +4169,6 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -4561,7 +4178,6 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_error_messages",
@@ -4571,16 +4187,11 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CUSTOM_ERROR_MESSAGE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCustomError {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CUSTOM_ERROR_DESCRIPTOR;
@@ -4621,7 +4232,6 @@ pub(crate) static FLOW_CUSTOM_ERROR_MESSAGE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "error_message",
@@ -4631,7 +4241,6 @@ pub(crate) static FLOW_CUSTOM_ERROR_MESSAGE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_selection",
@@ -4641,7 +4250,6 @@ pub(crate) static FLOW_CUSTOM_ERROR_MESSAGE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_field_error",
@@ -4651,16 +4259,11 @@ pub(crate) static FLOW_CUSTOM_ERROR_MESSAGE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCustomErrorMessage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4692,7 +4295,6 @@ pub(crate) static FLOW_CUSTOM_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -4702,16 +4304,11 @@ pub(crate) static FLOW_CUSTOM_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowCustomProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CUSTOM_PROPERTY_DESCRIPTOR;
@@ -4772,7 +4369,6 @@ pub(crate) static FLOW_DATA_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4782,7 +4378,6 @@ pub(crate) static FLOW_DATA_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4792,7 +4387,6 @@ pub(crate) static FLOW_DATA_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lookup_field",
@@ -4802,7 +4396,6 @@ pub(crate) static FLOW_DATA_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lookup_reference",
@@ -4812,7 +4405,6 @@ pub(crate) static FLOW_DATA_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_api_name",
@@ -4822,7 +4414,6 @@ pub(crate) static FLOW_DATA_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_type",
@@ -4832,16 +4423,11 @@ pub(crate) static FLOW_DATA_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowDataLookup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_DATA_LOOKUP_DESCRIPTOR;
@@ -4899,7 +4485,6 @@ pub(crate) static FLOW_DATA_TYPE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_class",
@@ -4909,7 +4494,6 @@ pub(crate) static FLOW_DATA_TYPE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "schema_uri",
@@ -4919,7 +4503,6 @@ pub(crate) static FLOW_DATA_TYPE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "type_name",
@@ -4929,7 +4512,6 @@ pub(crate) static FLOW_DATA_TYPE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "type_value",
@@ -4939,7 +4521,6 @@ pub(crate) static FLOW_DATA_TYPE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_mapping_key",
@@ -4949,7 +4530,6 @@ pub(crate) static FLOW_DATA_TYPE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_mapping_target",
@@ -4959,7 +4539,6 @@ pub(crate) static FLOW_DATA_TYPE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_mapping_transform_type",
@@ -4969,16 +4548,11 @@ pub(crate) static FLOW_DATA_TYPE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_VALUE_MAPPING_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowDataTypeMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5047,7 +4621,6 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5057,7 +4630,6 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -5067,7 +4639,6 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -5077,7 +4648,6 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -5087,7 +4657,6 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5097,7 +4666,6 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -5105,7 +4673,6 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -5113,7 +4680,6 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attributes",
@@ -5123,7 +4689,6 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ATTRIBUTE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_connector",
@@ -5133,7 +4698,6 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_connector_label",
@@ -5143,7 +4707,6 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rules",
@@ -5153,16 +4716,11 @@ pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RULE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowDecision {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_DECISION_DESCRIPTOR;
@@ -5218,7 +4776,6 @@ pub(crate) static FLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active_version_number",
@@ -5226,7 +4783,6 @@ pub(crate) static FLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5236,7 +4792,6 @@ pub(crate) static FLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enrichments",
@@ -5246,7 +4801,6 @@ pub(crate) static FLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::METADATA_ENRICHMENTS_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -5256,16 +4810,11 @@ pub(crate) static FLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("FlowDefinition"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_DEFINITION_DESCRIPTOR;
@@ -5364,7 +4913,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5374,7 +4922,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -5384,7 +4931,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "collection_reference",
@@ -5394,7 +4940,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -5404,7 +4949,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FLOW_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_field",
@@ -5414,7 +4958,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_logic",
@@ -5424,7 +4967,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filters",
@@ -5434,7 +4976,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_FILTER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "limit",
@@ -5442,7 +4983,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -5452,7 +4992,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_assignments",
@@ -5462,7 +5001,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_OUTPUT_FIELD_ASSIGNMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "picklist_field",
@@ -5472,7 +5010,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "picklist_object",
@@ -5482,7 +5019,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_field",
@@ -5492,7 +5028,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -5502,7 +5037,6 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SORT_ORDER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_field",
@@ -5512,16 +5046,11 @@ pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowDynamicChoiceSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5561,7 +5090,6 @@ pub(crate) static FLOW_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5571,7 +5099,6 @@ pub(crate) static FLOW_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -5581,16 +5108,11 @@ pub(crate) static FLOW_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowElement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ELEMENT_DESCRIPTOR;
@@ -5736,7 +5258,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "boolean_value",
@@ -5746,7 +5267,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "collection_elements",
@@ -5756,7 +5276,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "complex_value",
@@ -5766,7 +5285,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "complex_value_type",
@@ -5776,7 +5294,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_COMPLEX_VALUE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_time_value",
@@ -5786,7 +5303,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_value",
@@ -5796,7 +5312,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_reference",
@@ -5806,7 +5321,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula_data_type",
@@ -5816,7 +5330,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FLOW_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula_expression",
@@ -5826,7 +5339,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_configurator_mode",
@@ -5836,7 +5348,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_INPUT_CONFIGURATOR_MODE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_reverse_value_mapping",
@@ -5846,7 +5357,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "number_value",
@@ -5856,7 +5366,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "setup_reference",
@@ -5866,7 +5375,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "setup_reference_type",
@@ -5876,7 +5384,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sobject_value",
@@ -5886,7 +5393,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "string_value",
@@ -5896,7 +5402,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_value",
@@ -5906,7 +5411,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transform",
@@ -5916,7 +5420,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_INLINE_TRANSFORM_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transform_value_reference",
@@ -5926,7 +5429,6 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_map_name",
@@ -5936,16 +5438,11 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowElementReferenceOrValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6113,10 +5610,6 @@ pub(crate) static FLOW_ELEMENT_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <FlowElementSubtype as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowElementSubtype {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR;
@@ -6168,7 +5661,6 @@ pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -6178,7 +5670,6 @@ pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -6188,7 +5679,6 @@ pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -6198,7 +5688,6 @@ pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -6208,7 +5697,6 @@ pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -6218,7 +5706,6 @@ pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -6226,7 +5713,6 @@ pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -6234,16 +5720,11 @@ pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowEnd {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_END_DESCRIPTOR;
@@ -6308,10 +5789,6 @@ pub(crate) static FLOW_ENTRY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <FlowEntryType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowEntryType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ENTRY_TYPE_DESCRIPTOR;
@@ -6376,10 +5853,6 @@ pub(crate) static FLOW_ENVIRONMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
         declared_values: <FlowEnvironment as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowEnvironment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ENVIRONMENT_DESCRIPTOR;
@@ -6414,7 +5887,6 @@ pub(crate) static FLOW_EXIT_EVENT_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -6424,7 +5896,6 @@ pub(crate) static FLOW_EXIT_EVENT_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -6434,16 +5905,11 @@ pub(crate) static FLOW_EXIT_EVENT_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowExitEventInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6479,7 +5945,6 @@ pub(crate) static FLOW_EXIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_to_reference",
@@ -6489,7 +5954,6 @@ pub(crate) static FLOW_EXIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -6499,16 +5963,11 @@ pub(crate) static FLOW_EXIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowExitEventOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6575,7 +6034,6 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -6585,7 +6043,6 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -6595,7 +6052,6 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "automation_event_name",
@@ -6605,10 +6061,6 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "automation_event_type",
@@ -6617,10 +6069,6 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::INVOCABLE_ACTION_TYPE_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -6631,7 +6079,6 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_parameters",
@@ -6640,10 +6087,6 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::List,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_EXIT_EVENT_INPUT_PARAMETER_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -6654,7 +6097,6 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "logical_operator",
@@ -6664,7 +6106,6 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_parameters",
@@ -6674,10 +6115,6 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_EXIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_order",
@@ -6685,16 +6122,11 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowExitRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_EXIT_RULE_DESCRIPTOR;
@@ -6727,7 +6159,6 @@ pub(crate) static FLOW_EXP_ENGMT_SIGNAL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "engagement_signal",
@@ -6737,16 +6168,11 @@ pub(crate) static FLOW_EXP_ENGMT_SIGNAL_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowExpEngmtSignal {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6845,7 +6271,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -6855,7 +6280,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -6865,7 +6289,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -6875,7 +6298,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -6885,7 +6307,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -6895,7 +6316,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -6903,7 +6323,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -6911,7 +6330,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "duration",
@@ -6919,7 +6337,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "duration_unit",
@@ -6929,7 +6346,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCHEDULED_PATH_OFFSET_UNIT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "engagement_signals",
@@ -6938,10 +6354,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 multiplicity: crate::descriptor::Multiplicity::List,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_EXP_ENGMT_SIGNAL_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -6952,7 +6364,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_EXPERIMENT_FALLBACK_MODE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "paths",
@@ -6962,7 +6373,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_EXPERIMENT_PATH_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "personalization_end_date",
@@ -6972,10 +6382,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_metric",
@@ -6985,7 +6391,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "test_group_percentage",
@@ -6993,7 +6398,6 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -7003,16 +6407,11 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowExperiment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_EXPERIMENT_DESCRIPTOR;
@@ -7075,10 +6474,6 @@ pub(crate) static FLOW_EXPERIMENT_FALLBACK_MODE_DESCRIPTOR: crate::descriptor::T
             <FlowExperimentFallbackMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowExperimentFallbackMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7122,7 +6517,6 @@ pub(crate) static FLOW_EXPERIMENT_PATH_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -7132,7 +6526,6 @@ pub(crate) static FLOW_EXPERIMENT_PATH_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -7142,7 +6535,6 @@ pub(crate) static FLOW_EXPERIMENT_PATH_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -7152,7 +6544,6 @@ pub(crate) static FLOW_EXPERIMENT_PATH_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -7162,7 +6553,6 @@ pub(crate) static FLOW_EXPERIMENT_PATH_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "percentage",
@@ -7170,16 +6560,11 @@ pub(crate) static FLOW_EXPERIMENT_PATH_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowExperimentPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_EXPERIMENT_PATH_DESCRIPTOR;
@@ -7232,7 +6617,6 @@ pub(crate) static FLOW_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -7242,7 +6626,6 @@ pub(crate) static FLOW_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -7252,7 +6635,6 @@ pub(crate) static FLOW_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -7262,7 +6644,6 @@ pub(crate) static FLOW_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FLOW_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression",
@@ -7272,7 +6653,6 @@ pub(crate) static FLOW_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scale",
@@ -7280,16 +6660,11 @@ pub(crate) static FLOW_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowFormula {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_FORMULA_DESCRIPTOR;
@@ -7315,15 +6690,10 @@ pub(crate) static FLOW_ICON_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowIcon {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ICON_DESCRIPTOR;
@@ -7380,7 +6750,6 @@ pub(crate) static FLOW_INLINE_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_class",
@@ -7390,7 +6759,6 @@ pub(crate) static FLOW_INLINE_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -7400,7 +6768,6 @@ pub(crate) static FLOW_INLINE_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FLOW_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_collection",
@@ -7410,7 +6777,6 @@ pub(crate) static FLOW_INLINE_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_type",
@@ -7420,7 +6786,6 @@ pub(crate) static FLOW_INLINE_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "schema_uri",
@@ -7430,7 +6795,6 @@ pub(crate) static FLOW_INLINE_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transform_values",
@@ -7440,16 +6804,11 @@ pub(crate) static FLOW_INLINE_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TRANSFORM_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowInlineTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7523,10 +6882,6 @@ pub(crate) static FLOW_INPUT_CONFIGURATOR_MODE_DESCRIPTOR: crate::descriptor::Ty
             <FlowInputConfiguratorMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowInputConfiguratorMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7562,7 +6917,6 @@ pub(crate) static FLOW_INPUT_FIELD_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -7572,7 +6926,6 @@ pub(crate) static FLOW_INPUT_FIELD_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -7582,16 +6935,11 @@ pub(crate) static FLOW_INPUT_FIELD_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowInputFieldAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7623,7 +6971,6 @@ pub(crate) static FLOW_INPUT_VALIDATION_RULE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula_expression",
@@ -7633,16 +6980,11 @@ pub(crate) static FLOW_INPUT_VALIDATION_RULE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowInputValidationRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -7726,7 +7068,6 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -7736,7 +7077,6 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -7746,7 +7086,6 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -7756,7 +7095,6 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -7766,7 +7104,6 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -7776,7 +7113,6 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -7784,7 +7120,6 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -7792,7 +7127,6 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_next_value_to_reference",
@@ -7802,7 +7136,6 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "collection_reference",
@@ -7812,7 +7145,6 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "iteration_order",
@@ -7822,7 +7154,6 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ITERATION_ORDER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "next_value_connector",
@@ -7832,7 +7163,6 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "no_more_values_connector",
@@ -7842,16 +7172,11 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowLoop {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_LOOP_DESCRIPTOR;
@@ -7882,7 +7207,6 @@ pub(crate) static FLOW_METADATA_VALUE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -7892,16 +7216,11 @@ pub(crate) static FLOW_METADATA_VALUE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowMetadataValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_METADATA_VALUE_DESCRIPTOR;
@@ -7953,7 +7272,6 @@ pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -7963,7 +7281,6 @@ pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -7973,7 +7290,6 @@ pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -7983,7 +7299,6 @@ pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -7993,7 +7308,6 @@ pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -8003,7 +7317,6 @@ pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -8011,7 +7324,6 @@ pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -8019,16 +7331,11 @@ pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowNode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_NODE_DESCRIPTOR;
@@ -8100,7 +7407,6 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -8110,7 +7416,6 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -8120,7 +7425,6 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -8130,7 +7434,6 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -8140,7 +7443,6 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -8150,7 +7452,6 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -8158,7 +7459,6 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -8166,7 +7466,6 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fault_connector",
@@ -8176,7 +7475,6 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_type",
@@ -8186,7 +7484,6 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_NODE_GROUP_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_branch_api_name",
@@ -8196,10 +7493,6 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_reference",
@@ -8209,19 +7502,11 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowNodeGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_NODE_GROUP_DESCRIPTOR;
@@ -8280,10 +7565,6 @@ pub(crate) static FLOW_NODE_GROUP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <FlowNodeGroupType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowNodeGroupType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_NODE_GROUP_TYPE_DESCRIPTOR;
@@ -8326,7 +7607,6 @@ pub(crate) static FLOW_OBJECT_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conditions",
@@ -8336,7 +7616,6 @@ pub(crate) static FLOW_OBJECT_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_logic",
@@ -8346,7 +7625,6 @@ pub(crate) static FLOW_OBJECT_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -8356,7 +7634,6 @@ pub(crate) static FLOW_OBJECT_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -8366,16 +7643,11 @@ pub(crate) static FLOW_OBJECT_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowObjectTrigger {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_OBJECT_TRIGGER_DESCRIPTOR;
@@ -8462,7 +7734,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -8472,7 +7743,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -8482,7 +7752,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -8492,7 +7761,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -8502,7 +7770,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -8512,7 +7779,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -8520,7 +7786,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -8528,7 +7793,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -8538,7 +7802,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_action_input_parameters",
@@ -8548,7 +7811,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_EXIT_ACTION_INPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_action_name",
@@ -8558,7 +7820,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_action_output_parameters",
@@ -8568,7 +7829,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_EXIT_ACTION_OUTPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_action_type",
@@ -8578,7 +7838,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::INVOCABLE_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_condition_logic",
@@ -8588,7 +7847,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_conditions",
@@ -8598,7 +7856,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fault_connector",
@@ -8608,7 +7865,6 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "stage_steps",
@@ -8618,16 +7874,11 @@ pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowOrchestratedStage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8663,7 +7914,6 @@ pub(crate) static FLOW_OUTPUT_FIELD_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_to_reference",
@@ -8673,7 +7923,6 @@ pub(crate) static FLOW_OUTPUT_FIELD_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -8683,16 +7932,11 @@ pub(crate) static FLOW_OUTPUT_FIELD_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowOutputFieldAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -8828,7 +8072,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -8838,7 +8081,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -8848,7 +8090,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -8858,7 +8099,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -8868,7 +8108,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -8878,7 +8117,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -8886,7 +8124,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -8894,7 +8131,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_record_id_to_reference",
@@ -8904,7 +8140,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -8914,7 +8149,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_upsert",
@@ -8924,7 +8158,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_upsert_all_or_none",
@@ -8934,7 +8167,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fault_connector",
@@ -8944,7 +8176,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_logic",
@@ -8954,7 +8185,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filters",
@@ -8964,7 +8194,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_FILTER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_assignments",
@@ -8974,7 +8203,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_INPUT_FIELD_ASSIGNMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_reference",
@@ -8984,7 +8212,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -8994,7 +8221,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operation_mult_matching_records",
@@ -9004,7 +8230,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operation_one_matching_record",
@@ -9014,7 +8239,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operation_zero_matching_records",
@@ -9024,7 +8248,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "store_output_automatically",
@@ -9034,7 +8257,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "upsert_external_id_field",
@@ -9044,7 +8266,6 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "upsert_standard_id_field",
@@ -9054,16 +8275,11 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowRecordCreate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_CREATE_DESCRIPTOR;
@@ -9139,7 +8355,6 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -9149,7 +8364,6 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -9159,7 +8373,6 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -9169,7 +8382,6 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -9179,7 +8391,6 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -9189,7 +8400,6 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -9197,7 +8407,6 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -9205,7 +8414,6 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -9215,7 +8423,6 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fault_connector",
@@ -9225,7 +8432,6 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_logic",
@@ -9235,7 +8441,6 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filters",
@@ -9245,7 +8450,6 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_FILTER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_reference",
@@ -9255,7 +8459,6 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -9265,16 +8468,11 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowRecordDelete {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_DELETE_DESCRIPTOR;
@@ -9316,7 +8514,6 @@ pub(crate) static FLOW_RECORD_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -9326,7 +8523,6 @@ pub(crate) static FLOW_RECORD_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -9336,7 +8532,6 @@ pub(crate) static FLOW_RECORD_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_FILTER_OPERATOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -9346,16 +8541,11 @@ pub(crate) static FLOW_RECORD_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowRecordFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_FILTER_DESCRIPTOR;
@@ -9464,10 +8654,6 @@ pub(crate) static FLOW_RECORD_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <FlowRecordFilterOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowRecordFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -9586,7 +8772,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -9596,7 +8781,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -9606,7 +8790,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -9616,7 +8799,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -9626,7 +8808,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -9636,7 +8817,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -9644,7 +8824,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -9652,7 +8831,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_null_values_if_no_records_found",
@@ -9662,7 +8840,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -9672,7 +8849,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fault_connector",
@@ -9682,7 +8858,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_logic",
@@ -9692,7 +8867,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filters",
@@ -9702,7 +8876,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_FILTER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "get_first_record_only",
@@ -9712,7 +8885,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "limit",
@@ -9722,7 +8894,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -9732,7 +8903,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_assignments",
@@ -9742,7 +8912,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_OUTPUT_FIELD_ASSIGNMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_reference",
@@ -9752,7 +8921,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queried_fields",
@@ -9762,7 +8930,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_records",
@@ -9772,7 +8939,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_field",
@@ -9782,7 +8948,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -9792,7 +8957,6 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SORT_ORDER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "store_output_automatically",
@@ -9802,16 +8966,11 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowRecordLookup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_LOOKUP_DESCRIPTOR;
@@ -9865,7 +9024,6 @@ pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -9875,7 +9033,6 @@ pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -9885,7 +9042,6 @@ pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -9895,7 +9051,6 @@ pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -9905,7 +9060,6 @@ pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -9915,7 +9069,6 @@ pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -9923,7 +9076,6 @@ pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -9931,7 +9083,6 @@ pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -9941,16 +9092,11 @@ pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowRecordRollback {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_ROLLBACK_DESCRIPTOR;
@@ -10028,7 +9174,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -10038,7 +9183,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -10048,7 +9192,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -10058,7 +9201,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -10068,7 +9210,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -10078,7 +9219,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -10086,7 +9226,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -10094,7 +9233,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -10104,7 +9242,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fault_connector",
@@ -10114,7 +9251,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_logic",
@@ -10124,7 +9260,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filters",
@@ -10134,7 +9269,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_FILTER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_assignments",
@@ -10144,7 +9278,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_INPUT_FIELD_ASSIGNMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_reference",
@@ -10154,7 +9287,6 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -10164,16 +9296,11 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowRecordUpdate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_UPDATE_DESCRIPTOR;
@@ -10235,10 +9362,6 @@ pub(crate) static FLOW_REENTRY_MODE_DESCRIPTOR: crate::descriptor::TypeDescripto
         declared_values: <FlowReentryMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowReentryMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_REENTRY_MODE_DESCRIPTOR;
@@ -10300,10 +9423,6 @@ pub(crate) static FLOW_REGION_CONTAINER_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <FlowRegionContainerType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowRegionContainerType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10385,7 +9504,6 @@ pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_logic",
@@ -10395,7 +9513,6 @@ pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filters",
@@ -10405,7 +9522,6 @@ pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_FILTER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "get_first_record_only",
@@ -10415,7 +9531,6 @@ pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "limit",
@@ -10425,7 +9540,6 @@ pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queried_fields",
@@ -10435,7 +9549,6 @@ pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_object",
@@ -10445,7 +9558,6 @@ pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_records",
@@ -10455,7 +9567,6 @@ pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "relationship_field",
@@ -10465,7 +9576,6 @@ pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_field",
@@ -10475,7 +9585,6 @@ pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -10485,16 +9594,11 @@ pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SORT_ORDER_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowRelatedRecordLookup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -10556,7 +9660,6 @@ pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -10566,7 +9669,6 @@ pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -10576,7 +9678,6 @@ pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attributes",
@@ -10586,7 +9687,6 @@ pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ATTRIBUTE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_logic",
@@ -10596,7 +9696,6 @@ pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conditions",
@@ -10606,7 +9705,6 @@ pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -10616,7 +9714,6 @@ pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_require_record_changed_to_meet_criteria",
@@ -10626,7 +9723,6 @@ pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_grouped_conditions",
@@ -10636,10 +9732,6 @@ pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -10649,16 +9741,11 @@ pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RULE_DESCRIPTOR;
@@ -10720,10 +9807,6 @@ pub(crate) static FLOW_RUN_AS_USER_DESCRIPTOR: crate::descriptor::TypeDescriptor
         declared_values: <FlowRunAsUser as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowRunAsUser {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RUN_AS_USER_DESCRIPTOR;
@@ -10796,10 +9879,6 @@ pub(crate) static FLOW_RUN_IN_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         declared_values: <FlowRunInMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowRunInMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RUN_IN_MODE_DESCRIPTOR;
@@ -10859,7 +9938,6 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "days_of_week_to_run",
@@ -10869,7 +9947,6 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_date",
@@ -10879,7 +9956,6 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_time",
@@ -10889,7 +9965,6 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "frequency",
@@ -10899,7 +9974,6 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_START_FREQUENCY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "frequency_number",
@@ -10907,7 +9981,6 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_date",
@@ -10917,7 +9990,6 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_time",
@@ -10927,16 +9999,11 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowSchedule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCHEDULE_DESCRIPTOR;
@@ -11018,7 +10085,6 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -11028,7 +10094,6 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -11038,7 +10103,6 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -11048,7 +10112,6 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -11058,7 +10121,6 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_batch_size",
@@ -11066,7 +10128,6 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offset_number",
@@ -11074,7 +10135,6 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offset_unit",
@@ -11084,7 +10144,6 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCHEDULED_PATH_OFFSET_UNIT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "path_type",
@@ -11094,7 +10153,6 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCHEDULED_PATH_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_field",
@@ -11104,7 +10162,6 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_source",
@@ -11114,16 +10171,11 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCHEDULED_PATH_TIME_SOURCE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScheduledPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCHEDULED_PATH_DESCRIPTOR;
@@ -11195,10 +10247,6 @@ pub(crate) static FLOW_SCHEDULED_PATH_OFFSET_UNIT_DESCRIPTOR: crate::descriptor:
             <FlowScheduledPathOffsetUnit as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScheduledPathOffsetUnit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11262,10 +10310,6 @@ pub(crate) static FLOW_SCHEDULED_PATH_TIME_SOURCE_DESCRIPTOR: crate::descriptor:
             <FlowScheduledPathTimeSource as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScheduledPathTimeSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11328,10 +10372,6 @@ pub(crate) static FLOW_SCHEDULED_PATH_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <FlowScheduledPathType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScheduledPathType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -11476,7 +10516,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -11486,7 +10525,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -11496,7 +10534,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -11506,7 +10543,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -11516,7 +10552,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -11526,7 +10561,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -11534,7 +10568,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -11542,7 +10575,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "actions",
@@ -11552,7 +10584,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_ACTION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allow_back",
@@ -11562,7 +10593,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allow_finish",
@@ -11572,7 +10602,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allow_pause",
@@ -11582,7 +10611,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "back_button_label",
@@ -11592,7 +10620,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -11602,7 +10629,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -11612,7 +10638,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_FIELD_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "help_text",
@@ -11622,7 +10647,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_async_loading_screen",
@@ -11632,10 +10656,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "loading_message",
@@ -11645,10 +10665,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "next_or_finish_button_label",
@@ -11658,7 +10674,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pause_button_label",
@@ -11668,7 +10683,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "paused_text",
@@ -11678,7 +10692,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rules",
@@ -11688,7 +10701,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_RULE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_footer",
@@ -11698,7 +10710,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_header",
@@ -11708,7 +10719,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "stage_reference",
@@ -11718,7 +10728,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "style_settings",
@@ -11728,7 +10737,6 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_STYLE_SETTING_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "triggers",
@@ -11738,16 +10746,11 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_TRIGGER_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreen {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_DESCRIPTOR;
@@ -11813,7 +10816,6 @@ pub(crate) static FLOW_SCREEN_ACTION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -11823,7 +10825,6 @@ pub(crate) static FLOW_SCREEN_ACTION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -11833,7 +10834,6 @@ pub(crate) static FLOW_SCREEN_ACTION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_name",
@@ -11843,7 +10843,6 @@ pub(crate) static FLOW_SCREEN_ACTION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -11853,7 +10852,6 @@ pub(crate) static FLOW_SCREEN_ACTION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::INVOCABLE_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_parameters",
@@ -11863,7 +10861,6 @@ pub(crate) static FLOW_SCREEN_ACTION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_ACTION_INPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -11873,7 +10870,6 @@ pub(crate) static FLOW_SCREEN_ACTION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name_segment",
@@ -11883,7 +10879,6 @@ pub(crate) static FLOW_SCREEN_ACTION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_string",
@@ -11893,16 +10888,11 @@ pub(crate) static FLOW_SCREEN_ACTION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreenAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_ACTION_DESCRIPTOR;
@@ -11937,7 +10927,6 @@ pub(crate) static FLOW_SCREEN_ACTION_INPUT_PARAMETER_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -11947,7 +10936,6 @@ pub(crate) static FLOW_SCREEN_ACTION_INPUT_PARAMETER_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -11957,16 +10945,11 @@ pub(crate) static FLOW_SCREEN_ACTION_INPUT_PARAMETER_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreenActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12137,7 +11120,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -12147,7 +11129,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -12157,7 +11138,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attributes",
@@ -12167,7 +11147,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ATTRIBUTE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "choice_references",
@@ -12177,7 +11156,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -12187,7 +11165,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FLOW_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type_mappings",
@@ -12197,7 +11174,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_DATA_TYPE_MAPPING_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_selected_choice_reference",
@@ -12207,7 +11183,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_value",
@@ -12217,7 +11192,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "extension_name",
@@ -12227,7 +11201,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_text",
@@ -12237,7 +11210,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_type",
@@ -12247,7 +11219,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_FIELD_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -12257,7 +11228,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_FIELD_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "help_text",
@@ -12267,7 +11237,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_parameters",
@@ -12277,7 +11246,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_FIELD_INPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inputs_on_next_nav_to_assoc_scrn",
@@ -12287,7 +11255,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_FIELD_INPUTS_REVISITED_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_disabled",
@@ -12297,7 +11264,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_read_only",
@@ -12307,7 +11273,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -12317,7 +11282,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_visible",
@@ -12327,7 +11291,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_field_reference",
@@ -12337,7 +11300,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_parameters",
@@ -12347,7 +11309,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_FIELD_OUTPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "region_container_type",
@@ -12357,7 +11318,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_REGION_CONTAINER_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scale",
@@ -12365,7 +11325,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_template_api_name",
@@ -12375,7 +11334,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_template_provider_type",
@@ -12385,7 +11343,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "store_output_automatically",
@@ -12395,7 +11352,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "style_properties",
@@ -12405,7 +11361,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_FIELD_STYLE_PROPERTIES_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "validation_rule",
@@ -12415,7 +11370,6 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_INPUT_VALIDATION_RULE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility_rule",
@@ -12425,16 +11379,11 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_VISIBILITY_RULE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreenField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_FIELD_DESCRIPTOR;
@@ -12469,7 +11418,6 @@ pub(crate) static FLOW_SCREEN_FIELD_INPUT_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -12479,7 +11427,6 @@ pub(crate) static FLOW_SCREEN_FIELD_INPUT_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -12489,16 +11436,11 @@ pub(crate) static FLOW_SCREEN_FIELD_INPUT_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreenFieldInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12562,10 +11504,6 @@ pub(crate) static FLOW_SCREEN_FIELD_INPUTS_REVISITED_DESCRIPTOR: crate::descript
             <FlowScreenFieldInputsRevisited as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreenFieldInputsRevisited {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12601,7 +11539,6 @@ pub(crate) static FLOW_SCREEN_FIELD_OUTPUT_PARAMETER_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_to_reference",
@@ -12611,7 +11548,6 @@ pub(crate) static FLOW_SCREEN_FIELD_OUTPUT_PARAMETER_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -12621,16 +11557,11 @@ pub(crate) static FLOW_SCREEN_FIELD_OUTPUT_PARAMETER_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreenFieldOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12668,7 +11599,6 @@ pub(crate) static FLOW_SCREEN_FIELD_STYLE_PROPERTIES_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_STYLE_SETTING_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "vertical_alignment",
@@ -12678,7 +11608,6 @@ pub(crate) static FLOW_SCREEN_FIELD_STYLE_PROPERTIES_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "width",
@@ -12688,16 +11617,11 @@ pub(crate) static FLOW_SCREEN_FIELD_STYLE_PROPERTIES_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreenFieldStyleProperties {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12827,10 +11751,6 @@ pub(crate) static FLOW_SCREEN_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <FlowScreenFieldType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreenFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -12874,7 +11794,6 @@ pub(crate) static FLOW_SCREEN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_logic",
@@ -12884,7 +11803,6 @@ pub(crate) static FLOW_SCREEN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conditions",
@@ -12894,7 +11812,6 @@ pub(crate) static FLOW_SCREEN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -12904,7 +11821,6 @@ pub(crate) static FLOW_SCREEN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_actions",
@@ -12914,16 +11830,11 @@ pub(crate) static FLOW_SCREEN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_RULE_ACTION_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreenRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_RULE_DESCRIPTOR;
@@ -12960,7 +11871,6 @@ pub(crate) static FLOW_SCREEN_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attribute",
@@ -12970,7 +11880,6 @@ pub(crate) static FLOW_SCREEN_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_reference",
@@ -12980,7 +11889,6 @@ pub(crate) static FLOW_SCREEN_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -12990,16 +11898,11 @@ pub(crate) static FLOW_SCREEN_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreenRuleAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -13037,7 +11940,6 @@ pub(crate) static FLOW_SCREEN_STYLE_SETTING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_name",
@@ -13047,7 +11949,6 @@ pub(crate) static FLOW_SCREEN_STYLE_SETTING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_value",
@@ -13057,7 +11958,6 @@ pub(crate) static FLOW_SCREEN_STYLE_SETTING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scope",
@@ -13067,16 +11967,11 @@ pub(crate) static FLOW_SCREEN_STYLE_SETTING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreenStyleSetting {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -13114,7 +12009,6 @@ pub(crate) static FLOW_SCREEN_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_name",
@@ -13124,7 +12018,6 @@ pub(crate) static FLOW_SCREEN_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_source",
@@ -13134,7 +12027,6 @@ pub(crate) static FLOW_SCREEN_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "handlers",
@@ -13144,16 +12036,11 @@ pub(crate) static FLOW_SCREEN_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_TRIGGER_HANDLER_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreenTrigger {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_TRIGGER_DESCRIPTOR;
@@ -13200,7 +12087,6 @@ pub(crate) static FLOW_SCREEN_TRIGGER_HANDLER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_logic",
@@ -13210,7 +12096,6 @@ pub(crate) static FLOW_SCREEN_TRIGGER_HANDLER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conditions",
@@ -13220,7 +12105,6 @@ pub(crate) static FLOW_SCREEN_TRIGGER_HANDLER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "init_behavior",
@@ -13230,7 +12114,6 @@ pub(crate) static FLOW_SCREEN_TRIGGER_HANDLER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "screen_action_name",
@@ -13240,16 +12123,11 @@ pub(crate) static FLOW_SCREEN_TRIGGER_HANDLER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowScreenTriggerHandler {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -13317,7 +12195,6 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -13327,7 +12204,6 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -13337,7 +12213,6 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -13347,7 +12222,6 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -13357,7 +12231,6 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -13367,7 +12240,6 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -13375,7 +12247,6 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -13383,7 +12254,6 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -13393,7 +12263,6 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_name",
@@ -13403,7 +12272,6 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_assignments",
@@ -13413,7 +12281,6 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SUBFLOW_INPUT_ASSIGNMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_assignments",
@@ -13423,7 +12290,6 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SUBFLOW_OUTPUT_ASSIGNMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "store_output_automatically",
@@ -13433,16 +12299,11 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowSendToFlow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SEND_TO_FLOW_DESCRIPTOR;
@@ -13485,7 +12346,6 @@ pub(crate) static FLOW_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -13495,7 +12355,6 @@ pub(crate) static FLOW_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -13505,7 +12364,6 @@ pub(crate) static FLOW_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -13515,7 +12373,6 @@ pub(crate) static FLOW_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -13525,7 +12382,6 @@ pub(crate) static FLOW_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "stage_order",
@@ -13533,16 +12389,11 @@ pub(crate) static FLOW_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowStage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_STAGE_DESCRIPTOR;
@@ -13715,7 +12566,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -13725,7 +12575,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -13735,7 +12584,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_name",
@@ -13745,7 +12593,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -13755,7 +12602,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::INVOCABLE_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assignees",
@@ -13765,7 +12611,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_ASSIGNEE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "auto_approval_action_input_parameters",
@@ -13774,10 +12619,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 multiplicity: crate::descriptor::Multiplicity::List,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_INPUT_PARAMETER_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -13788,10 +12629,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "auto_approval_action_output_parameters",
@@ -13800,10 +12637,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 multiplicity: crate::descriptor::Multiplicity::List,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_OUTPUT_PARAMETER_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -13814,10 +12647,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::INVOCABLE_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "can_assignee_edit",
@@ -13827,7 +12656,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "debug_simulate_step",
@@ -13837,7 +12665,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entry_action_input_parameters",
@@ -13847,7 +12674,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_ENTRY_ACTION_INPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entry_action_name",
@@ -13857,7 +12683,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entry_action_output_parameters",
@@ -13867,7 +12692,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_ENTRY_ACTION_OUTPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entry_action_type",
@@ -13877,7 +12701,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::INVOCABLE_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entry_condition_logic",
@@ -13887,7 +12710,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entry_conditions",
@@ -13897,7 +12719,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_action_input_parameters",
@@ -13907,7 +12728,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_EXIT_ACTION_INPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_action_name",
@@ -13917,7 +12737,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_action_output_parameters",
@@ -13927,7 +12746,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_EXIT_ACTION_OUTPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_action_type",
@@ -13937,7 +12755,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::INVOCABLE_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_condition_logic",
@@ -13947,7 +12764,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_conditions",
@@ -13957,7 +12773,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_parameters",
@@ -13967,7 +12782,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_INPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -13977,7 +12791,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_config_params",
@@ -13987,7 +12800,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_OUTPUT_CONFIG_PARAM_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_parameters",
@@ -13997,7 +12809,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_OUTPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "requires_async_processing",
@@ -14007,7 +12818,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "requires_multi_member_approval",
@@ -14017,10 +12827,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "run_as_user",
@@ -14030,7 +12836,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_lock",
@@ -14040,7 +12845,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "slds_icon",
@@ -14050,10 +12854,6 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_subtype",
@@ -14063,16 +12863,11 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowStageStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_STAGE_STEP_DESCRIPTOR;
@@ -14107,7 +12902,6 @@ pub(crate) static FLOW_STAGE_STEP_ASSIGNEE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assignee",
@@ -14117,7 +12911,6 @@ pub(crate) static FLOW_STAGE_STEP_ASSIGNEE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assignee_type",
@@ -14127,16 +12920,11 @@ pub(crate) static FLOW_STAGE_STEP_ASSIGNEE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_STEP_ASSIGNEE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowStageStepAssignee {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14209,10 +12997,6 @@ pub(crate) static FLOW_STAGE_STEP_ASSIGNEE_TYPE_DESCRIPTOR: crate::descriptor::T
             <FlowStageStepAssigneeType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowStageStepAssigneeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14248,7 +13032,6 @@ pub(crate) static FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_INPUT_PARAMETER_DESCRIPTO
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_METADATA_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -14256,7 +13039,6 @@ pub(crate) static FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_INPUT_PARAMETER_DESCRIPTO
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -14266,16 +13048,11 @@ pub(crate) static FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_INPUT_PARAMETER_DESCRIPTO
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for FlowStageStepAutoApprovalActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14311,7 +13088,6 @@ pub(crate) static FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_OUTPUT_PARAMETER_DESCRIPT
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_METADATA_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assign_to_reference",
@@ -14319,7 +13095,6 @@ pub(crate) static FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_OUTPUT_PARAMETER_DESCRIPT
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -14327,16 +13102,11 @@ pub(crate) static FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_OUTPUT_PARAMETER_DESCRIPT
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for FlowStageStepAutoApprovalActionOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14372,7 +13142,6 @@ pub(crate) static FLOW_STAGE_STEP_ENTRY_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_METADATA_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -14380,7 +13149,6 @@ pub(crate) static FLOW_STAGE_STEP_ENTRY_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -14390,16 +13158,11 @@ pub(crate) static FLOW_STAGE_STEP_ENTRY_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for FlowStageStepEntryActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14435,7 +13198,6 @@ pub(crate) static FLOW_STAGE_STEP_ENTRY_ACTION_OUTPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_METADATA_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assign_to_reference",
@@ -14443,7 +13205,6 @@ pub(crate) static FLOW_STAGE_STEP_ENTRY_ACTION_OUTPUT_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -14451,16 +13212,11 @@ pub(crate) static FLOW_STAGE_STEP_ENTRY_ACTION_OUTPUT_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for FlowStageStepEntryActionOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14496,7 +13252,6 @@ pub(crate) static FLOW_STAGE_STEP_EXIT_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_METADATA_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -14504,7 +13259,6 @@ pub(crate) static FLOW_STAGE_STEP_EXIT_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -14514,16 +13268,11 @@ pub(crate) static FLOW_STAGE_STEP_EXIT_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for FlowStageStepExitActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14559,7 +13308,6 @@ pub(crate) static FLOW_STAGE_STEP_EXIT_ACTION_OUTPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_METADATA_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assign_to_reference",
@@ -14567,7 +13315,6 @@ pub(crate) static FLOW_STAGE_STEP_EXIT_ACTION_OUTPUT_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -14575,16 +13322,11 @@ pub(crate) static FLOW_STAGE_STEP_EXIT_ACTION_OUTPUT_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for FlowStageStepExitActionOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14620,7 +13362,6 @@ pub(crate) static FLOW_STAGE_STEP_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -14630,7 +13371,6 @@ pub(crate) static FLOW_STAGE_STEP_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -14640,16 +13380,11 @@ pub(crate) static FLOW_STAGE_STEP_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowStageStepInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14685,7 +13420,6 @@ pub(crate) static FLOW_STAGE_STEP_OUTPUT_CONFIG_PARAM_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_METADATA_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -14693,7 +13427,6 @@ pub(crate) static FLOW_STAGE_STEP_OUTPUT_CONFIG_PARAM_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -14703,16 +13436,11 @@ pub(crate) static FLOW_STAGE_STEP_OUTPUT_CONFIG_PARAM_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for FlowStageStepOutputConfigParam {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -14748,7 +13476,6 @@ pub(crate) static FLOW_STAGE_STEP_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_to_reference",
@@ -14758,7 +13485,6 @@ pub(crate) static FLOW_STAGE_STEP_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -14768,16 +13494,11 @@ pub(crate) static FLOW_STAGE_STEP_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowStageStepOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -15057,7 +13778,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -15067,7 +13787,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -15077,7 +13796,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -15087,7 +13805,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -15097,7 +13814,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -15107,7 +13823,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -15115,7 +13830,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -15123,7 +13837,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation",
@@ -15133,7 +13846,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_def",
@@ -15143,10 +13855,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_template",
@@ -15156,7 +13864,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capability_types",
@@ -15166,7 +13873,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CAPABILITY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_logic",
@@ -15176,7 +13882,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conditions",
@@ -15186,7 +13891,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -15196,7 +13900,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contact_point_dedupe_window_days",
@@ -15204,10 +13907,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_graph",
@@ -15217,7 +13916,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type_mappings",
@@ -15227,7 +13925,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_DATA_TYPE_MAPPING_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_require_record_changed_to_meet_criteria",
@@ -15237,7 +13934,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entry_type",
@@ -15247,7 +13943,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ENTRY_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_name",
@@ -15257,7 +13952,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_type",
@@ -15267,7 +13961,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::INVOCABLE_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fan_out_action",
@@ -15277,7 +13970,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ACTION_CALL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_formula",
@@ -15287,7 +13979,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_logic",
@@ -15297,7 +13988,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filters",
@@ -15307,7 +13997,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_FILTER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_run_as_user",
@@ -15317,7 +14006,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RUN_AS_USER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "form",
@@ -15327,7 +14015,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "individual_object_related_field",
@@ -15337,7 +14024,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inputs",
@@ -15347,7 +14033,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_START_INPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_async",
@@ -15357,7 +14042,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_contact_point_dedupe_enabled",
@@ -15367,10 +14051,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "list_action",
@@ -15380,10 +14060,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ACTION_CALL_DESCRIPTOR,
                 )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_batch_size",
@@ -15391,10 +14067,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -15404,7 +14076,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_container",
@@ -15414,7 +14085,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform_data_type",
@@ -15424,10 +14094,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prioritized_contact_points_list",
@@ -15437,7 +14103,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "publish_segment",
@@ -15447,7 +14112,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_trigger_type",
@@ -15457,7 +14121,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RECORD_TRIGGER_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reentry_mode",
@@ -15466,10 +14129,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_REENTRY_MODE_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -15480,10 +14139,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_record_primary_field",
@@ -15493,10 +14148,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_record_reference_field",
@@ -15506,10 +14157,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "schedule",
@@ -15519,7 +14166,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCHEDULE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduled_paths",
@@ -15529,7 +14175,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCHEDULED_PATH_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "segment",
@@ -15539,7 +14184,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "send_msg_to_one_contact_pt_per_indv",
@@ -15549,7 +14193,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "trigger_type",
@@ -15559,7 +14202,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TRIGGER_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "triggering_data_graph",
@@ -15569,7 +14211,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "triggering_data_model_object_path",
@@ -15579,7 +14220,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "triggers",
@@ -15588,10 +14228,6 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::List,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_OBJECT_TRIGGER_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -15602,16 +14238,11 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowStart {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_START_DESCRIPTOR;
@@ -15700,10 +14331,6 @@ pub(crate) static FLOW_START_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <FlowStartFrequency as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowStartFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_START_FREQUENCY_DESCRIPTOR;
@@ -15738,7 +14365,6 @@ pub(crate) static FLOW_START_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -15748,7 +14374,6 @@ pub(crate) static FLOW_START_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -15758,16 +14383,11 @@ pub(crate) static FLOW_START_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowStartInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -15822,7 +14442,6 @@ pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -15832,7 +14451,6 @@ pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -15842,7 +14460,6 @@ pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -15852,7 +14469,6 @@ pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -15862,7 +14478,6 @@ pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -15872,7 +14487,6 @@ pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -15880,7 +14494,6 @@ pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -15888,7 +14501,6 @@ pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connectors",
@@ -15898,16 +14510,11 @@ pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_STEP_DESCRIPTOR;
@@ -15974,7 +14581,6 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -15984,7 +14590,6 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -15994,7 +14599,6 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -16004,7 +14608,6 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -16014,7 +14617,6 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -16024,7 +14626,6 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -16032,7 +14633,6 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -16040,7 +14640,6 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -16050,7 +14649,6 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_name",
@@ -16060,7 +14658,6 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_assignments",
@@ -16070,7 +14667,6 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SUBFLOW_INPUT_ASSIGNMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_assignments",
@@ -16080,7 +14676,6 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SUBFLOW_OUTPUT_ASSIGNMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "store_output_automatically",
@@ -16090,16 +14685,11 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowSubflow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SUBFLOW_DESCRIPTOR;
@@ -16134,7 +14724,6 @@ pub(crate) static FLOW_SUBFLOW_INPUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -16144,7 +14733,6 @@ pub(crate) static FLOW_SUBFLOW_INPUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -16154,16 +14742,11 @@ pub(crate) static FLOW_SUBFLOW_INPUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowSubflowInputAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -16203,7 +14786,6 @@ pub(crate) static FLOW_SUBFLOW_OUTPUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_to_reference",
@@ -16213,7 +14795,6 @@ pub(crate) static FLOW_SUBFLOW_OUTPUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -16223,16 +14804,11 @@ pub(crate) static FLOW_SUBFLOW_OUTPUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowSubflowOutputAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -16323,7 +14899,6 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -16333,7 +14908,6 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_commit_changes",
@@ -16343,10 +14917,6 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_skip_start_conditions",
@@ -16356,10 +14926,6 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_test_wait_element",
@@ -16369,10 +14935,6 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_api_name",
@@ -16382,7 +14944,6 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_test_data_sources",
@@ -16392,7 +14953,6 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_DATA_SOURCE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_test_flow_versions",
@@ -16402,7 +14962,6 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_FLOW_VERSION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_subflow_use_latest_flow_ver",
@@ -16412,10 +14971,6 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "isolated_object_external_keys",
@@ -16425,7 +14980,6 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_ISOL_OBJ_EXTL_KEY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -16435,7 +14989,6 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "run_test_as_user",
@@ -16445,10 +14998,6 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "test_points",
@@ -16458,7 +15007,6 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_POINT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "test_type",
@@ -16468,16 +15016,11 @@ pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("FlowTest"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTest {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_DESCRIPTOR;
@@ -16518,7 +15061,6 @@ pub(crate) static FLOW_TEST_ASSERTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "error_message",
@@ -16528,16 +15070,11 @@ pub(crate) static FLOW_TEST_ASSERTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTestAssertion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_ASSERTION_DESCRIPTOR;
@@ -16574,7 +15111,6 @@ pub(crate) static FLOW_TEST_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -16584,7 +15120,6 @@ pub(crate) static FLOW_TEST_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_COMPARISON_OPERATOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "right_value",
@@ -16594,16 +15129,11 @@ pub(crate) static FLOW_TEST_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTestCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_CONDITION_DESCRIPTOR;
@@ -16640,7 +15170,6 @@ pub(crate) static FLOW_TEST_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_source_type",
@@ -16650,7 +15179,6 @@ pub(crate) static FLOW_TEST_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_DATA_SOURCE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "test_data_json",
@@ -16660,19 +15188,11 @@ pub(crate) static FLOW_TEST_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTestDataSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -16735,10 +15255,6 @@ pub(crate) static FLOW_TEST_DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <FlowTestDataSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTestDataSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -16765,15 +15281,10 @@ pub(crate) static FLOW_TEST_EXT_KEY_FIELD_DESCRIPTOR: crate::descriptor::TypeDes
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTestExtKeyField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -16800,15 +15311,10 @@ pub(crate) static FLOW_TEST_FLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTestFlowVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -16840,7 +15346,6 @@ pub(crate) static FLOW_TEST_ISOL_OBJ_EXTL_KEY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_EXT_KEY_FIELD_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_type",
@@ -16850,16 +15355,11 @@ pub(crate) static FLOW_TEST_ISOL_OBJ_EXTL_KEY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTestIsolObjExtlKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -16893,7 +15393,6 @@ pub(crate) static FLOW_TEST_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -16903,7 +15402,6 @@ pub(crate) static FLOW_TEST_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_PARAMETER_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -16913,16 +15411,11 @@ pub(crate) static FLOW_TEST_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTestParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_PARAMETER_DESCRIPTOR;
@@ -16999,10 +15492,6 @@ pub(crate) static FLOW_TEST_PARAMETER_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <FlowTestParameterType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTestParameterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -17049,7 +15538,6 @@ pub(crate) static FLOW_TEST_POINT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_ASSERTION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_api_name",
@@ -17059,7 +15547,6 @@ pub(crate) static FLOW_TEST_POINT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_use_mock_output",
@@ -17069,7 +15556,6 @@ pub(crate) static FLOW_TEST_POINT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -17079,7 +15565,6 @@ pub(crate) static FLOW_TEST_POINT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "path_after_mock_output",
@@ -17089,19 +15574,11 @@ pub(crate) static FLOW_TEST_POINT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTestPoint {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_POINT_DESCRIPTOR;
@@ -17181,7 +15658,6 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "collection_elements",
@@ -17190,10 +15666,6 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 multiplicity: crate::descriptor::Multiplicity::List,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -17204,7 +15676,6 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_value",
@@ -17214,7 +15685,6 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_reference",
@@ -17224,7 +15694,6 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "json_value",
@@ -17234,7 +15703,6 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "number_value",
@@ -17244,7 +15712,6 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sobject_value",
@@ -17254,7 +15721,6 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "string_value",
@@ -17264,7 +15730,6 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_value",
@@ -17274,16 +15739,11 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTestReferenceOrValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -17346,10 +15806,6 @@ pub(crate) static FLOW_TEST_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <FlowTestType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTestType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_TYPE_DESCRIPTOR;
@@ -17395,7 +15851,6 @@ pub(crate) static FLOW_TEXT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -17405,7 +15860,6 @@ pub(crate) static FLOW_TEXT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -17415,7 +15869,6 @@ pub(crate) static FLOW_TEXT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_viewed_as_plain_text",
@@ -17425,7 +15878,6 @@ pub(crate) static FLOW_TEXT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "text",
@@ -17435,16 +15887,11 @@ pub(crate) static FLOW_TEXT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTextTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEXT_TEMPLATE_DESCRIPTOR;
@@ -17510,10 +15957,6 @@ pub(crate) static FLOW_TRANSACTION_MODEL_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <FlowTransactionModel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTransactionModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -17608,7 +16051,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -17618,7 +16060,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -17628,7 +16069,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -17638,7 +16078,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -17648,7 +16087,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -17658,7 +16096,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -17666,7 +16103,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -17674,7 +16110,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_class",
@@ -17684,7 +16119,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -17694,7 +16128,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -17704,7 +16137,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FLOW_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_collection",
@@ -17714,7 +16146,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_type",
@@ -17724,7 +16155,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scale",
@@ -17732,7 +16162,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "schema_uri",
@@ -17742,7 +16171,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "store_output_automatically",
@@ -17752,7 +16180,6 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transform_values",
@@ -17762,16 +16189,11 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TRANSFORM_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TRANSFORM_DESCRIPTOR;
@@ -17822,7 +16244,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transform_value_actions",
@@ -17832,7 +16253,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transform_value_description",
@@ -17842,7 +16262,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transform_value_label",
@@ -17852,7 +16271,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transform_value_name",
@@ -17862,16 +16280,11 @@ pub(crate) static FLOW_TRANSFORM_VALUE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTransformValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TRANSFORM_VALUE_DESCRIPTOR;
@@ -17941,7 +16354,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_name",
@@ -17951,7 +16363,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -17961,7 +16372,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::INVOCABLE_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_version_string",
@@ -17971,7 +16381,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_to_reference",
@@ -17981,7 +16390,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_parameters",
@@ -17991,7 +16399,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TRANSFORM_VALUE_ACTION_INPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -18001,7 +16408,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_field_api_name",
@@ -18011,7 +16417,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transform_type",
@@ -18021,7 +16426,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TRANSFORM_VALUE_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -18031,16 +16435,11 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTransformValueAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -18076,7 +16475,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_METADATA_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -18084,7 +16482,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -18094,16 +16491,11 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_INPUT_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
             )),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for FlowTransformValueActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -18186,10 +16578,6 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_TYPE_DESCRIPTOR: crate::descriptor
             <FlowTransformValueActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTransformValueActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -18349,10 +16737,6 @@ pub(crate) static FLOW_TRIGGER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         declared_values: <FlowTriggerType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowTriggerType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TRIGGER_TYPE_DESCRIPTOR;
@@ -18405,7 +16789,6 @@ pub(crate) static FLOW_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_value",
@@ -18415,7 +16798,6 @@ pub(crate) static FLOW_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_value_strategy",
@@ -18425,7 +16807,6 @@ pub(crate) static FLOW_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_VALUE_MAP_DEFAULT_STRATEGY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -18435,7 +16816,6 @@ pub(crate) static FLOW_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -18445,7 +16825,6 @@ pub(crate) static FLOW_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_type",
@@ -18455,7 +16834,6 @@ pub(crate) static FLOW_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_VALUE_MAP_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_type",
@@ -18465,7 +16843,6 @@ pub(crate) static FLOW_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_VALUE_MAP_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_map_entries",
@@ -18475,16 +16852,11 @@ pub(crate) static FLOW_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_VALUE_MAP_ENTRY_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("FlowValueMap"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowValueMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VALUE_MAP_DESCRIPTOR;
@@ -18561,10 +16933,6 @@ pub(crate) static FLOW_VALUE_MAP_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <FlowValueMapDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowValueMapDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -18631,10 +16999,6 @@ pub(crate) static FLOW_VALUE_MAP_DEFAULT_STRATEGY_DESCRIPTOR: crate::descriptor:
             <FlowValueMapDefaultStrategy as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowValueMapDefaultStrategy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -18666,7 +17030,6 @@ pub(crate) static FLOW_VALUE_MAP_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_value",
@@ -18676,16 +17039,11 @@ pub(crate) static FLOW_VALUE_MAP_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowValueMapEntry {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VALUE_MAP_ENTRY_DESCRIPTOR;
@@ -18744,10 +17102,6 @@ pub(crate) static FLOW_VALUE_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <FlowValueMappingType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowValueMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -18825,7 +17179,6 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -18835,7 +17188,6 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -18845,7 +17197,6 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_class",
@@ -18855,7 +17206,6 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -18865,7 +17215,6 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FLOW_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_collection",
@@ -18875,7 +17224,6 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_input",
@@ -18885,7 +17233,6 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_output",
@@ -18895,7 +17242,6 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_type",
@@ -18905,7 +17251,6 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scale",
@@ -18913,7 +17258,6 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -18923,16 +17267,11 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowVariable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VARIABLE_DESCRIPTOR;
@@ -19004,10 +17343,6 @@ pub(crate) static FLOW_VERSION_STATUS_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <FlowVersionStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowVersionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VERSION_STATUS_DESCRIPTOR;
@@ -19046,7 +17381,6 @@ pub(crate) static FLOW_VISIBILITY_RULE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_logic",
@@ -19056,7 +17390,6 @@ pub(crate) static FLOW_VISIBILITY_RULE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conditions",
@@ -19066,16 +17399,11 @@ pub(crate) static FLOW_VISIBILITY_RULE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowVisibilityRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VISIBILITY_RULE_DESCRIPTOR;
@@ -19149,7 +17477,6 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -19159,7 +17486,6 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -19169,7 +17495,6 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_subtype",
@@ -19179,7 +17504,6 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group",
@@ -19189,7 +17513,6 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -19199,7 +17522,6 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_x",
@@ -19207,7 +17529,6 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_y",
@@ -19215,7 +17536,6 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_connector",
@@ -19225,7 +17545,6 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_connector_label",
@@ -19235,7 +17554,6 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fault_connector",
@@ -19245,7 +17563,6 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_zone_id",
@@ -19255,7 +17572,6 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "wait_events",
@@ -19265,16 +17581,11 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_WAIT_EVENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowWait {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_WAIT_DESCRIPTOR;
@@ -19411,7 +17722,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -19421,7 +17731,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -19431,7 +17740,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "associated_element",
@@ -19441,7 +17749,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "automation_event_name",
@@ -19451,7 +17758,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "automation_event_type",
@@ -19461,7 +17767,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::INVOCABLE_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_logic",
@@ -19471,7 +17776,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conditions",
@@ -19481,7 +17785,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -19491,7 +17794,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CONNECTOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_type",
@@ -19501,7 +17803,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_logic",
@@ -19511,7 +17812,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filters",
@@ -19521,7 +17821,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_RECORD_FILTER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_parameters",
@@ -19531,7 +17830,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_WAIT_EVENT_INPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "interaction_type",
@@ -19541,7 +17839,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_WAIT_INTERACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -19551,7 +17848,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_batch_size",
@@ -19559,7 +17855,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -19569,7 +17864,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offset",
@@ -19577,7 +17871,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offset_unit",
@@ -19587,7 +17880,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCHEDULED_PATH_OFFSET_UNIT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_parameters",
@@ -19597,7 +17889,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_WAIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_trigger_type",
@@ -19607,7 +17898,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RECORD_TRIGGER_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resume_date",
@@ -19617,7 +17907,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resume_date_reference",
@@ -19627,7 +17916,6 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resume_time",
@@ -19637,16 +17925,11 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowWaitEvent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_WAIT_EVENT_DESCRIPTOR;
@@ -19681,7 +17964,6 @@ pub(crate) static FLOW_WAIT_EVENT_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -19691,7 +17973,6 @@ pub(crate) static FLOW_WAIT_EVENT_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -19701,16 +17982,11 @@ pub(crate) static FLOW_WAIT_EVENT_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowWaitEventInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -19746,7 +18022,6 @@ pub(crate) static FLOW_WAIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_METADATA_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assign_to_reference",
@@ -19756,7 +18031,6 @@ pub(crate) static FLOW_WAIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -19766,16 +18040,11 @@ pub(crate) static FLOW_WAIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowWaitEventOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -19849,10 +18118,6 @@ pub(crate) static FLOW_WAIT_INTERACTION_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <FlowWaitInteractionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FlowWaitInteractionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -19915,10 +18180,6 @@ pub(crate) static ITERATION_ORDER_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <IterationOrder as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for IterationOrder {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ITERATION_ORDER_DESCRIPTOR;
@@ -19971,7 +18232,6 @@ pub(crate) static PROCESS_FLOW_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "destination_flow_definition",
@@ -19981,7 +18241,6 @@ pub(crate) static PROCESS_FLOW_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "destination_flow_version",
@@ -19991,7 +18250,6 @@ pub(crate) static PROCESS_FLOW_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -20001,7 +18259,6 @@ pub(crate) static PROCESS_FLOW_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -20011,7 +18268,6 @@ pub(crate) static PROCESS_FLOW_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "migrated_criteria_label",
@@ -20021,7 +18277,6 @@ pub(crate) static PROCESS_FLOW_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "migrated_criteria_name",
@@ -20031,7 +18286,6 @@ pub(crate) static PROCESS_FLOW_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_version",
@@ -20041,16 +18295,11 @@ pub(crate) static PROCESS_FLOW_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ProcessFlowMigration"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ProcessFlowMigration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -20129,10 +18378,6 @@ pub(crate) static RECORD_TRIGGER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <RecordTriggerType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for RecordTriggerType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RECORD_TRIGGER_TYPE_DESCRIPTOR;

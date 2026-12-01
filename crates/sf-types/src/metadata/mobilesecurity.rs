@@ -61,7 +61,6 @@ pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "certificate_hash",
@@ -71,7 +70,6 @@ pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "domain_name",
@@ -81,7 +79,6 @@ pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_enabled",
@@ -91,7 +88,6 @@ pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -101,7 +97,6 @@ pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_subdomain_included",
@@ -111,7 +106,6 @@ pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -121,7 +115,6 @@ pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mobile_platform",
@@ -131,7 +124,6 @@ pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MOBILE_SECURITY_MOBILE_PLATFORM_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mobile_security_assignment",
@@ -141,7 +133,6 @@ pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "severity_level",
@@ -151,7 +142,6 @@ pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MOBILE_SECURITY_POLICY_SEVERITY_LEVEL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -161,16 +151,11 @@ pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MOBILE_SECURITY_CERT_PIN_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("MobSecurityCertPinConfig"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MobSecurityCertPinConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -228,7 +213,6 @@ pub(crate) static MOBILE_APP_NEWSFLASH_TOPIC_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_definition",
@@ -238,7 +222,6 @@ pub(crate) static MOBILE_APP_NEWSFLASH_TOPIC_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -248,7 +231,6 @@ pub(crate) static MOBILE_APP_NEWSFLASH_TOPIC_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -258,7 +240,6 @@ pub(crate) static MOBILE_APP_NEWSFLASH_TOPIC_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "messaging_mobile_app_channel",
@@ -268,7 +249,6 @@ pub(crate) static MOBILE_APP_NEWSFLASH_TOPIC_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "state",
@@ -278,7 +258,6 @@ pub(crate) static MOBILE_APP_NEWSFLASH_TOPIC_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "topic_name",
@@ -288,19 +267,11 @@ pub(crate) static MOBILE_APP_NEWSFLASH_TOPIC_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: Some(crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(68),
-            crate::descriptor::ApiVersion::new(68),
-        )),
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MobileAppNewsflashTopic {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -404,7 +375,6 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_binary_file",
@@ -414,7 +384,6 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_binary_file_name",
@@ -424,7 +393,6 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_bundle_identifier",
@@ -434,7 +402,6 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_file_length",
@@ -442,7 +409,6 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_icon_file",
@@ -452,7 +418,6 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_icon_file_name",
@@ -462,7 +427,6 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_install_url",
@@ -472,7 +436,6 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "device_platform",
@@ -482,7 +445,6 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::DEVICE_PLATFORM_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "device_type",
@@ -492,7 +454,6 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minimum_os_version",
@@ -502,7 +463,6 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "private_app",
@@ -512,7 +472,6 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -522,16 +481,11 @@ pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("MobileApplicationDetail"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MobileApplicationDetail {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -586,7 +540,6 @@ pub(crate) static MOBILE_SECURITY_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connected_application",
@@ -596,7 +549,6 @@ pub(crate) static MOBILE_SECURITY_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -606,7 +558,6 @@ pub(crate) static MOBILE_SECURITY_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -616,7 +567,6 @@ pub(crate) static MOBILE_SECURITY_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile",
@@ -626,16 +576,11 @@ pub(crate) static MOBILE_SECURITY_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("MobileSecurityAssignment"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MobileSecurityAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -705,10 +650,6 @@ pub(crate) static MOBILE_SECURITY_CERT_PIN_TYPE_DESCRIPTOR: crate::descriptor::T
             <MobileSecurityCertPinType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MobileSecurityCertPinType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -772,10 +713,6 @@ pub(crate) static MOBILE_SECURITY_MOBILE_PLATFORM_DESCRIPTOR: crate::descriptor:
             <MobileSecurityMobilePlatform as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MobileSecurityMobilePlatform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -845,7 +782,6 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "effective_date",
@@ -855,7 +791,6 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_enabled",
@@ -865,7 +800,6 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -875,7 +809,6 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -885,7 +818,6 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mobile_platform",
@@ -895,7 +827,6 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MOBILE_SECURITY_MOBILE_PLATFORM_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mobile_security_assignment",
@@ -905,7 +836,6 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_value",
@@ -915,7 +845,6 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_value_type",
@@ -925,7 +854,6 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MOBILE_SECURITY_POLICY_RULE_VALUE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "severity_level",
@@ -935,7 +863,6 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MOBILE_SECURITY_POLICY_SEVERITY_LEVEL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -945,16 +872,11 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MOBILE_SECURITY_POLICY_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("MobileSecurityPolicy"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MobileSecurityPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1027,10 +949,6 @@ pub(crate) static MOBILE_SECURITY_POLICY_RULE_VALUE_TYPE_DESCRIPTOR:
         <MobileSecurityPolicyRuleValueType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for MobileSecurityPolicyRuleValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1100,10 +1018,6 @@ pub(crate) static MOBILE_SECURITY_POLICY_SEVERITY_LEVEL_DESCRIPTOR:
         <MobileSecurityPolicySeverityLevel as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for MobileSecurityPolicySeverityLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1301,10 +1215,6 @@ pub(crate) static MOBILE_SECURITY_POLICY_TYPE_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <MobileSecurityPolicyType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MobileSecurityPolicyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

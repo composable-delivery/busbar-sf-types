@@ -47,7 +47,6 @@ pub(crate) static FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_type",
@@ -57,7 +56,6 @@ pub(crate) static FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FOLDER_ACCESS_TYPES_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "folder_shares",
@@ -67,7 +65,6 @@ pub(crate) static FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FOLDER_SHARE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -77,7 +74,6 @@ pub(crate) static FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "public_folder_access",
@@ -87,7 +83,6 @@ pub(crate) static FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::PUBLIC_FOLDER_ACCESS_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_to",
@@ -97,16 +92,11 @@ pub(crate) static FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Folder {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FOLDER_DESCRIPTOR;
@@ -164,7 +154,6 @@ pub(crate) static GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -174,7 +163,6 @@ pub(crate) static GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_include_bosses",
@@ -184,7 +172,6 @@ pub(crate) static GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enrichments",
@@ -194,7 +181,6 @@ pub(crate) static GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::METADATA_ENRICHMENTS_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -204,16 +190,11 @@ pub(crate) static GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Group"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Group {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GROUP_DESCRIPTOR;
@@ -271,7 +252,6 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -281,7 +261,6 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -291,7 +270,6 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "json_web_key",
@@ -301,7 +279,6 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -311,16 +288,11 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("PublicKeyCertificate"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for PublicKeyCertificate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -378,7 +350,6 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -388,7 +359,6 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "jwks_end_point",
@@ -398,7 +368,6 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "jwt_issuer",
@@ -408,7 +377,6 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -418,7 +386,6 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "public_key_certificate_set_keys",
@@ -428,7 +395,6 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PUBLIC_KEY_CERTIFICATE_SET_KEY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -438,16 +404,11 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PUBLIC_KEY_CERTIFICATE_SET_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("PublicKeyCertificateSet"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for PublicKeyCertificateSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -480,15 +441,10 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_KEY_DESCRIPTOR: crate::descriptor::
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for PublicKeyCertificateSetKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -552,10 +508,6 @@ pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_TYPE_DESCRIPTOR: crate::descriptor:
             <PublicKeyCertificateSetType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for PublicKeyCertificateSetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

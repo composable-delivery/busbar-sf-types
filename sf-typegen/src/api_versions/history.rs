@@ -292,6 +292,13 @@ impl<'d> Replies<'d> {
     /// The range runs from the first to the last version that declares the item, and on
     /// through the versions next to them that show nothing of it, as far as a version that
     /// shows it absent.
+    ///
+    /// A version that shows nothing of the item and lies beyond a version that shows it absent
+    /// is therefore outside the range: a field that the replies show nothing of at 66.0, absent
+    /// at 67.0 and declared at 68.0 has the range 68.0 alone, and is refused at 66.0 with no
+    /// reply that shows it absent there. That is accepted: the replies read so far give this
+    /// case for four fields, each of a type that is itself absent at 66.0, so the type's own
+    /// range already refuses the field's element there.
     fn range(
         &self,
         name: impl FnOnce() -> String,

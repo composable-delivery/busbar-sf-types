@@ -53,7 +53,6 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_output_variable_name",
@@ -63,7 +62,6 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_agent",
@@ -73,7 +71,6 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow",
@@ -83,7 +80,6 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_op_feature",
@@ -93,7 +89,6 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GEN_OP_FEATURE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -103,7 +98,6 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_id_input_variable_name",
@@ -113,7 +107,6 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_type",
@@ -123,19 +116,11 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: Some(crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(67),
-            crate::descriptor::ApiVersion::new(68),
-        )),
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for GenOpAgentConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GEN_OP_AGENT_CONFIG_DESCRIPTOR;
@@ -200,10 +185,6 @@ pub(crate) static GEN_OP_FEATURE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <GenOpFeature as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for GenOpFeature {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GEN_OP_FEATURE_DESCRIPTOR;
@@ -257,7 +238,6 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "eligibility_result_variable_name",
@@ -267,7 +247,6 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "failure_reason_output_variable_name",
@@ -277,7 +256,6 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow",
@@ -287,7 +265,6 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -297,7 +274,6 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -307,7 +283,6 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_id_input_variable_name",
@@ -317,7 +292,6 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_type",
@@ -327,16 +301,11 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("GenOpPlanEligibilityConfig"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for GenOpPlanEligibilityConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

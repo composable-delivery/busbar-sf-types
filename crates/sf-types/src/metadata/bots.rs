@@ -33,7 +33,6 @@ pub(crate) static ANLYT_AGNT_FLBK_SMNTC_MODEL_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot",
@@ -43,7 +42,6 @@ pub(crate) static ANLYT_AGNT_FLBK_SMNTC_MODEL_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -53,7 +51,6 @@ pub(crate) static ANLYT_AGNT_FLBK_SMNTC_MODEL_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "semantic_model",
@@ -63,16 +60,11 @@ pub(crate) static ANLYT_AGNT_FLBK_SMNTC_MODEL_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for AnlytAgntFlbkSmntcModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -122,7 +114,6 @@ pub(crate) static BOT_EMAIL_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_definition",
@@ -132,10 +123,6 @@ pub(crate) static BOT_EMAIL_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "email_template",
@@ -145,10 +132,6 @@ pub(crate) static BOT_EMAIL_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -158,7 +141,6 @@ pub(crate) static BOT_EMAIL_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "legal_disclaimer",
@@ -168,10 +150,6 @@ pub(crate) static BOT_EMAIL_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reply_all",
@@ -181,10 +159,6 @@ pub(crate) static BOT_EMAIL_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "signature",
@@ -194,19 +168,11 @@ pub(crate) static BOT_EMAIL_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BotEmailDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_EMAIL_DEFINITION_DESCRIPTOR;

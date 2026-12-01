@@ -34,7 +34,6 @@ pub(crate) static INVENTORY_REPLENISHMENT_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_inventory_replenishment",
@@ -44,16 +43,11 @@ pub(crate) static INVENTORY_REPLENISHMENT_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("InventoryReplenishment"),
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for InventoryReplenishmentSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

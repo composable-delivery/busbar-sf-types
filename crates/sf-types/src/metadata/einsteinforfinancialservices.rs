@@ -51,7 +51,6 @@ pub(crate) static FINANCIAL_PORTFOLIO_UI_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "configuration_data",
@@ -61,7 +60,6 @@ pub(crate) static FINANCIAL_PORTFOLIO_UI_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dataspace",
@@ -71,7 +69,6 @@ pub(crate) static FINANCIAL_PORTFOLIO_UI_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -81,7 +78,6 @@ pub(crate) static FINANCIAL_PORTFOLIO_UI_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "identity_resolution_identifier",
@@ -91,7 +87,6 @@ pub(crate) static FINANCIAL_PORTFOLIO_UI_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -101,7 +96,6 @@ pub(crate) static FINANCIAL_PORTFOLIO_UI_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -111,19 +105,11 @@ pub(crate) static FINANCIAL_PORTFOLIO_UI_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: Some(crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(67),
-            crate::descriptor::ApiVersion::new(68),
-        )),
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FinancialPortfolioUiConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -190,7 +176,6 @@ pub(crate) static IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dataspace",
@@ -200,7 +185,6 @@ pub(crate) static IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_definition_reference",
@@ -210,7 +194,6 @@ pub(crate) static IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "identity_resolution_identifier",
@@ -220,7 +203,6 @@ pub(crate) static IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -230,7 +212,6 @@ pub(crate) static IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_type",
@@ -240,7 +221,6 @@ pub(crate) static IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INTEGRATION_DATA_OBJECT_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "processor_record_identifier",
@@ -250,7 +230,6 @@ pub(crate) static IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "processor_type",
@@ -260,7 +239,6 @@ pub(crate) static IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INTEGRATION_DATA_PROCESSOR_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -270,19 +248,11 @@ pub(crate) static IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INTEGRATION_DATA_STATUS_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: Some(crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(67),
-            crate::descriptor::ApiVersion::new(68),
-        )),
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for IdentityRsolDataSyncDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -352,10 +322,6 @@ pub(crate) static INTEGRATION_DATA_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::Ty
             <IntegrationDataObjectType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for IntegrationDataObjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -416,10 +382,6 @@ pub(crate) static INTEGRATION_DATA_PROCESSOR_TYPE_DESCRIPTOR: crate::descriptor:
             <IntegrationDataProcessorType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for IntegrationDataProcessorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -482,10 +444,6 @@ pub(crate) static INTEGRATION_DATA_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <IntegrationDataStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for IntegrationDataStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -517,7 +475,6 @@ pub(crate) static MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "permission_set",
@@ -527,16 +484,11 @@ pub(crate) static MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MeetingPlaybookDefPermSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -576,7 +528,6 @@ pub(crate) static MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mtg_plbk_def_stg_capability",
@@ -586,7 +537,6 @@ pub(crate) static MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "stage_order",
@@ -594,7 +544,6 @@ pub(crate) static MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "stage_type",
@@ -604,16 +553,11 @@ pub(crate) static MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MEETING_PLAYBOOK_STAGE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MeetingPlaybookDefStage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -671,7 +615,6 @@ pub(crate) static MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "cloned_from",
@@ -681,7 +624,6 @@ pub(crate) static MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "compatible_object",
@@ -691,10 +633,6 @@ pub(crate) static MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -704,7 +642,6 @@ pub(crate) static MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -714,7 +651,6 @@ pub(crate) static MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -724,7 +660,6 @@ pub(crate) static MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "meeting_playbook_def_perm_set",
@@ -734,7 +669,6 @@ pub(crate) static MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "meeting_playbook_def_stage",
@@ -744,19 +678,11 @@ pub(crate) static MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("MeetingPlaybookDefinition"),
         settings_member: None,
-        versions: Some(crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(67),
-            crate::descriptor::ApiVersion::new(68),
-        )),
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MeetingPlaybookDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -881,10 +807,6 @@ pub(crate) static MEETING_PLAYBOOK_STAGE_TEXT_TYPE_DESCRIPTOR: crate::descriptor
             <MeetingPlaybookStageTextType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MeetingPlaybookStageTextType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -950,10 +872,6 @@ pub(crate) static MEETING_PLAYBOOK_STAGE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <MeetingPlaybookStageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MeetingPlaybookStageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1021,7 +939,6 @@ pub(crate) static MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1031,7 +948,6 @@ pub(crate) static MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow",
@@ -1041,7 +957,6 @@ pub(crate) static MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_allow_multiple_use",
@@ -1051,7 +966,6 @@ pub(crate) static MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1061,7 +975,6 @@ pub(crate) static MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prompt_generated_text_type",
@@ -1071,7 +984,6 @@ pub(crate) static MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MEETING_PLAYBOOK_STAGE_TEXT_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prompt_template",
@@ -1081,7 +993,6 @@ pub(crate) static MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reference_record",
@@ -1091,16 +1002,11 @@ pub(crate) static MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MtgPlbkDefStgCapability {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

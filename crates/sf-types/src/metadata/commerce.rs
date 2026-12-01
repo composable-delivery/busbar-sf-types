@@ -53,7 +53,6 @@ pub(crate) static GATEWAY_PROVIDER_PAYMENT_METHOD_TYPE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "comments",
@@ -61,7 +60,6 @@ pub(crate) static GATEWAY_PROVIDER_PAYMENT_METHOD_TYPE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gtwy_provider_payment_method_type",
@@ -69,7 +67,6 @@ pub(crate) static GATEWAY_PROVIDER_PAYMENT_METHOD_TYPE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "master_label",
@@ -77,7 +74,6 @@ pub(crate) static GATEWAY_PROVIDER_PAYMENT_METHOD_TYPE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "payment_gateway_provider",
@@ -85,7 +81,6 @@ pub(crate) static GATEWAY_PROVIDER_PAYMENT_METHOD_TYPE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "payment_method_type",
@@ -93,7 +88,6 @@ pub(crate) static GATEWAY_PROVIDER_PAYMENT_METHOD_TYPE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_type",
@@ -101,16 +95,11 @@ pub(crate) static GATEWAY_PROVIDER_PAYMENT_METHOD_TYPE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: Some("GatewayProviderPaymentMethodType"),
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for GatewayProviderPaymentMethodType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -189,10 +178,6 @@ pub(crate) static GATEWAY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <GatewayType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for GatewayType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GATEWAY_TYPE_DESCRIPTOR;
@@ -254,10 +239,6 @@ pub(crate) static IDEMPOTENCY_SUPPORT_STATUS_DESCRIPTOR: crate::descriptor::Type
         declared_values: <IdempotencySupportStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for IdempotencySupportStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -308,7 +289,6 @@ pub(crate) static PAYMENT_GATEWAY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_adapter",
@@ -318,7 +298,6 @@ pub(crate) static PAYMENT_GATEWAY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "comments",
@@ -328,7 +307,6 @@ pub(crate) static PAYMENT_GATEWAY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gateway_type",
@@ -338,7 +316,6 @@ pub(crate) static PAYMENT_GATEWAY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GATEWAY_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "idempotency_supported",
@@ -348,7 +325,6 @@ pub(crate) static PAYMENT_GATEWAY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &IDEMPOTENCY_SUPPORT_STATUS_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -358,16 +334,11 @@ pub(crate) static PAYMENT_GATEWAY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("PaymentGatewayProvider"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for PaymentGatewayProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -407,7 +378,6 @@ pub(crate) static PRODUCT_FAMILY_USAGE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "product_family_usage_type",
@@ -417,16 +387,11 @@ pub(crate) static PRODUCT_FAMILY_USAGE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PRODUCT_FAMILY_USAGE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ProductFamilyUsage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRODUCT_FAMILY_USAGE_DESCRIPTOR;
@@ -491,10 +456,6 @@ pub(crate) static PRODUCT_FAMILY_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <ProductFamilyUsageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ProductFamilyUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

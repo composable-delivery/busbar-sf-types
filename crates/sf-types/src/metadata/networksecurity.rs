@@ -35,7 +35,6 @@ pub(crate) static BLACKLISTED_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "blocked_by_api_whitelisting",
@@ -45,7 +44,6 @@ pub(crate) static BLACKLISTED_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "consumer_key",
@@ -55,7 +53,6 @@ pub(crate) static BLACKLISTED_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "consumer_name",
@@ -65,7 +62,6 @@ pub(crate) static BLACKLISTED_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -75,16 +71,11 @@ pub(crate) static BLACKLISTED_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("BlacklistedConsumer"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BlacklistedConsumer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BLACKLISTED_CONSUMER_DESCRIPTOR;
@@ -123,7 +114,6 @@ pub(crate) static CORS_WHITELIST_ORIGIN_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "url_pattern",
@@ -133,16 +123,11 @@ pub(crate) static CORS_WHITELIST_ORIGIN_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("CorsWhitelistOrigin"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for CorsWhitelistOrigin {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -238,10 +223,6 @@ pub(crate) static EXTERNAL_CONNECTION_STATUS_DESCRIPTOR: crate::descriptor::Type
         declared_values: <ExternalConnectionStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExternalConnectionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -304,10 +285,6 @@ pub(crate) static EXTERNAL_CONNECTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <ExternalConnectionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExternalConnectionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -367,10 +344,6 @@ pub(crate) static IP_ADDRESS_FEATURE_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <IPAddressFeature as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for IPAddressFeature {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &IP_ADDRESS_FEATURE_DESCRIPTOR;
@@ -424,7 +397,6 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -434,7 +406,6 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_ip_address",
@@ -444,7 +415,6 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ip_address_feature",
@@ -454,7 +424,6 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &IP_ADDRESS_FEATURE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ip_address_usage_scope",
@@ -464,7 +433,6 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &IP_ADDRESS_USAGE_SCOPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -474,7 +442,6 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -484,7 +451,6 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_ip_address",
@@ -494,16 +460,11 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("IPAddressRange"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for IPAddressRange {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &IP_ADDRESS_RANGE_DESCRIPTOR;
@@ -571,10 +532,6 @@ pub(crate) static IP_ADDRESS_USAGE_SCOPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <IPAddressUsageScope as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for IPAddressUsageScope {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -640,10 +597,6 @@ pub(crate) static INBOUND_CONN_PROPERTY_NAME_DESCRIPTOR: crate::descriptor::Type
         declared_values: <InboundConnPropertyName as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for InboundConnPropertyName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -675,7 +628,6 @@ pub(crate) static INBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INBOUND_CONN_PROPERTY_NAME_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_value",
@@ -685,16 +637,11 @@ pub(crate) static INBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for InboundNetworkConnProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -738,7 +685,6 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connection_type",
@@ -748,7 +694,6 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_CONNECTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -758,7 +703,6 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inbound_network_conn_properties",
@@ -768,7 +712,6 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -778,7 +721,6 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -788,7 +730,6 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -798,16 +739,11 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_CONNECTION_STATUS_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("InboundNetworkConnection"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for InboundNetworkConnection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -965,10 +901,6 @@ pub(crate) static OUTBOUND_CONN_PROPERTY_NAME_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <OutboundConnPropertyName as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for OutboundConnPropertyName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1000,7 +932,6 @@ pub(crate) static OUTBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &OUTBOUND_CONN_PROPERTY_NAME_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_value",
@@ -1010,16 +941,11 @@ pub(crate) static OUTBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for OutboundNetworkConnProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1067,7 +993,6 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connection_type",
@@ -1077,7 +1002,6 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_CONNECTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1087,7 +1011,6 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -1097,7 +1020,6 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1107,7 +1029,6 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_network_conn_properties",
@@ -1117,7 +1038,6 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &OUTBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -1127,16 +1047,11 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_CONNECTION_STATUS_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("OutboundNetworkConnection"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for OutboundNetworkConnection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1176,7 +1091,6 @@ pub(crate) static REDIRECT_WHITELIST_URL_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "url",
@@ -1186,16 +1100,11 @@ pub(crate) static REDIRECT_WHITELIST_URL_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("RedirectWhitelistUrl"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for RedirectWhitelistUrl {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

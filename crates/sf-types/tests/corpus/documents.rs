@@ -7,17 +7,12 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
-use busbar_sf_types::descriptor::ApiVersion;
 use busbar_sf_types::document::{Document, DocumentError};
 use busbar_sf_types::dyn_component::{
     parse_component, parse_component_strict, read_component, DynComponent, ParseComponentError,
 };
-use busbar_sf_types::SUPPORTED_API_VERSIONS;
 
 use crate::corpus_files::{corpus_files, root_name, CORPORA, FIXTURES};
-
-/// The API version every document here is checked as: the latest.
-const LATEST: ApiVersion = SUPPORTED_API_VERSIONS.until();
 
 /// `(corpus, reason, count)` of the files `Document::parse` refuses.
 const EXPECTED_REFUSED: &[(&str, &str, usize)] = &[];
@@ -211,7 +206,7 @@ fn the_typed_read_accepts_and_refuses_what_the_parse_functions_do() {
             continue;
         };
         let lenient = Outcome::of(parse_component(&root, text));
-        let strict = parse_component_strict(&root, LATEST, text);
+        let strict = parse_component_strict(&root, text);
         let strict_undeclared = matches!(
             strict,
             Err(ParseComponentError::Undeclared(_) | ParseComponentError::UndeclaredValues(_))

@@ -34,7 +34,6 @@ pub(crate) static COLLECTIONS_DASHBOARD_SETTINGS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_collections_dashboard",
@@ -44,16 +43,11 @@ pub(crate) static COLLECTIONS_DASHBOARD_SETTINGS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("CollectionsDashboard"),
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for CollectionsDashboardSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -103,7 +97,6 @@ pub(crate) static INCLUDE_EST_TAX_IN_QUOTE_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_quote_estimated_tax",
@@ -113,16 +106,11 @@ pub(crate) static INCLUDE_EST_TAX_IN_QUOTE_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IncludeEstTaxInQuote"),
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for IncludeEstTaxInQuoteSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -172,7 +160,6 @@ pub(crate) static INV_LATE_PYMNT_RISK_CALC_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_inv_late_pymnt_risk_calc",
@@ -182,16 +169,11 @@ pub(crate) static INV_LATE_PYMNT_RISK_CALC_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("InvLatePymntRiskCalc"),
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for InvLatePymntRiskCalcSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

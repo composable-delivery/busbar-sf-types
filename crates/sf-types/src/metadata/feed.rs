@@ -44,7 +44,6 @@ pub(crate) static CUSTOM_FEED_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria",
@@ -54,7 +53,6 @@ pub(crate) static CUSTOM_FEED_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FEED_FILTER_CRITERION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -64,7 +62,6 @@ pub(crate) static CUSTOM_FEED_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -74,7 +71,6 @@ pub(crate) static CUSTOM_FEED_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -84,16 +80,11 @@ pub(crate) static CUSTOM_FEED_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("CustomFeedFilter"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for CustomFeedFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CUSTOM_FEED_FILTER_DESCRIPTOR;
@@ -141,7 +132,6 @@ pub(crate) static FEED_FILTER_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FEED_ITEM_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feed_item_visibility",
@@ -151,7 +141,6 @@ pub(crate) static FEED_FILTER_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FEED_ITEM_VISIBILITY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_s_object_type",
@@ -161,16 +150,11 @@ pub(crate) static FEED_FILTER_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FeedFilterCriterion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -233,10 +217,6 @@ pub(crate) static FEED_ITEM_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <FeedItemVisibility as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FeedItemVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FEED_ITEM_VISIBILITY_DESCRIPTOR;
@@ -284,7 +264,6 @@ pub(crate) static POST_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default",
@@ -294,7 +273,6 @@ pub(crate) static POST_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -304,7 +282,6 @@ pub(crate) static POST_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -314,7 +291,6 @@ pub(crate) static POST_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -324,16 +300,11 @@ pub(crate) static POST_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("PostTemplate"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for PostTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &POST_TEMPLATE_DESCRIPTOR;

@@ -59,7 +59,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content",
@@ -69,7 +68,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -79,7 +77,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -89,7 +86,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_name",
@@ -99,7 +95,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -109,7 +104,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "size",
@@ -117,7 +111,6 @@ pub(crate) static FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR: crate::descriptor::
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -125,16 +118,11 @@ pub(crate) static FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR: crate::descriptor::
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("FieldServiceMobileExtension"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FieldServiceMobileExtension {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

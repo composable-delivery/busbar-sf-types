@@ -65,7 +65,6 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -75,7 +74,6 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_configuration",
@@ -85,7 +83,6 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dyn_ui_card_elmnt_actn_dtasrc",
@@ -95,7 +92,6 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYN_UI_CARD_ELMNT_ACTN_DTASRC_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon_name",
@@ -105,7 +101,6 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -115,7 +110,6 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "open_in",
@@ -125,7 +119,6 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_ACTION_OPEN_IN_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order",
@@ -133,7 +126,6 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_configuration",
@@ -143,7 +135,6 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_reference_name",
@@ -153,16 +144,11 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynUiCardElmntActionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -200,7 +186,6 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTN_DTASRC_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_configuration",
@@ -210,7 +195,6 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTN_DTASRC_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -220,16 +204,11 @@ pub(crate) static DYN_UI_CARD_ELMNT_ACTN_DTASRC_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_DATASOURCE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynUiCardElmntActnDtasrc {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -299,7 +278,6 @@ pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -309,7 +287,6 @@ pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dyn_ui_card_evnt_action_dtasrc",
@@ -319,7 +296,6 @@ pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYN_UI_CARD_EVNT_ACTION_DTASRC_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_cond_configuration",
@@ -329,7 +305,6 @@ pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon_name",
@@ -339,7 +314,6 @@ pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -349,7 +323,6 @@ pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "open_in",
@@ -359,7 +332,6 @@ pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_ACTION_OPEN_IN_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order",
@@ -367,7 +339,6 @@ pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_configuration",
@@ -377,7 +348,6 @@ pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_reference_name",
@@ -387,16 +357,11 @@ pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynUiCardEventActionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -434,7 +399,6 @@ pub(crate) static DYN_UI_CARD_EVNT_ACTION_DTASRC_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_configuration",
@@ -444,7 +408,6 @@ pub(crate) static DYN_UI_CARD_EVNT_ACTION_DTASRC_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -454,16 +417,11 @@ pub(crate) static DYN_UI_CARD_EVNT_ACTION_DTASRC_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_DATASOURCE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynUiCardEvntActionDtasrc {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -527,10 +485,6 @@ pub(crate) static DYNAMIC_UI_CARD_ACTION_OPEN_IN_DESCRIPTOR: crate::descriptor::
             <DynamicUiCardActionOpenIn as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardActionOpenIn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -596,10 +550,6 @@ pub(crate) static DYNAMIC_UI_CARD_ACTION_TYPE_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <DynamicUiCardActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -774,10 +724,6 @@ pub(crate) static DYNAMIC_UI_CARD_BASE_ELEMENT_TYPE_DESCRIPTOR: crate::descripto
             <DynamicUiCardBaseElementType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardBaseElementType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -821,7 +767,6 @@ pub(crate) static DYNAMIC_UI_CARD_DATA_SOURCE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_configuration",
@@ -831,7 +776,6 @@ pub(crate) static DYNAMIC_UI_CARD_DATA_SOURCE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sample_response",
@@ -841,7 +785,6 @@ pub(crate) static DYNAMIC_UI_CARD_DATA_SOURCE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -851,16 +794,11 @@ pub(crate) static DYNAMIC_UI_CARD_DATA_SOURCE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_DATASOURCE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardDataSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -930,10 +868,6 @@ pub(crate) static DYNAMIC_UI_CARD_DATASOURCE_TYPE_DESCRIPTOR: crate::descriptor:
             <DynamicUiCardDatasourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardDatasourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -983,7 +917,6 @@ pub(crate) static DYNAMIC_UI_CARD_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active_version_number",
@@ -991,7 +924,6 @@ pub(crate) static DYNAMIC_UI_CARD_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_ui_card_version",
@@ -1001,7 +933,6 @@ pub(crate) static DYNAMIC_UI_CARD_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_VERSION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -1011,7 +942,6 @@ pub(crate) static DYNAMIC_UI_CARD_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1021,16 +951,11 @@ pub(crate) static DYNAMIC_UI_CARD_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("DynamicUiCardDefinition"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1107,7 +1032,6 @@ pub(crate) static DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_BASE_ELEMENT_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_configuration",
@@ -1117,7 +1041,6 @@ pub(crate) static DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dyn_ui_card_elmnt_action_def",
@@ -1127,7 +1050,6 @@ pub(crate) static DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "element_name",
@@ -1137,7 +1059,6 @@ pub(crate) static DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_element_name",
@@ -1147,7 +1068,6 @@ pub(crate) static DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_configuration",
@@ -1157,7 +1077,6 @@ pub(crate) static DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reference_record_name",
@@ -1167,7 +1086,6 @@ pub(crate) static DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -1175,7 +1093,6 @@ pub(crate) static DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "style_configuration",
@@ -1185,16 +1102,11 @@ pub(crate) static DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardElementDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1254,7 +1166,6 @@ pub(crate) static DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_name",
@@ -1264,7 +1175,6 @@ pub(crate) static DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dyn_ui_card_event_action_def",
@@ -1274,7 +1184,6 @@ pub(crate) static DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_name",
@@ -1284,7 +1193,6 @@ pub(crate) static DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_spinner_shown",
@@ -1294,7 +1202,6 @@ pub(crate) static DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_index",
@@ -1302,7 +1209,6 @@ pub(crate) static DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1312,16 +1218,11 @@ pub(crate) static DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_EVENT_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardEventDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1390,10 +1291,6 @@ pub(crate) static DYNAMIC_UI_CARD_EVENT_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <DynamicUiCardEventType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardEventType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1460,10 +1357,6 @@ pub(crate) static DYNAMIC_UI_CARD_SELECTABLE_MODE_DESCRIPTOR: crate::descriptor:
             <DynamicUiCardSelectableMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardSelectableMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1492,15 +1385,10 @@ pub(crate) static DYNAMIC_UI_CARD_TARGET_DESCRIPTOR: crate::descriptor::TypeDesc
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &DYNAMIC_UI_CARD_TARGET_TYPE_DESCRIPTOR,
             )),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardTarget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1582,10 +1470,6 @@ pub(crate) static DYNAMIC_UI_CARD_TARGET_TYPE_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <DynamicUiCardTargetType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardTargetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1645,10 +1529,6 @@ pub(crate) static DYNAMIC_UI_CARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <DynamicUiCardType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DYNAMIC_UI_CARD_TYPE_DESCRIPTOR;
@@ -1747,7 +1627,6 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_value",
@@ -1757,7 +1636,6 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1767,7 +1645,6 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_order",
@@ -1775,7 +1652,6 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -1785,7 +1661,6 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1795,7 +1670,6 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "list_values",
@@ -1805,7 +1679,6 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_value",
@@ -1813,7 +1686,6 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "min_value",
@@ -1821,7 +1693,6 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_list",
@@ -1831,7 +1702,6 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "place_holder_text",
@@ -1841,7 +1711,6 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_type",
@@ -1851,7 +1720,6 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_TARGET_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1861,7 +1729,6 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "variable_name",
@@ -1871,16 +1738,11 @@ pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardVariable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1995,7 +1857,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "card_name",
@@ -2005,7 +1866,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_style_sheet",
@@ -2015,7 +1875,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2025,7 +1884,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_ui_card_data_source",
@@ -2035,7 +1893,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_DATA_SOURCE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_ui_card_element_def",
@@ -2045,7 +1902,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_ui_card_event_def",
@@ -2055,7 +1911,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_ui_card_target",
@@ -2065,7 +1920,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_TARGET_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_ui_card_variable",
@@ -2075,7 +1929,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -2085,7 +1938,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_child",
@@ -2095,7 +1947,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_template",
@@ -2105,7 +1956,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "listen_to_width_resize",
@@ -2115,7 +1965,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "multi_language_support",
@@ -2125,7 +1974,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_configuration",
@@ -2135,7 +1983,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "selectable_mode",
@@ -2145,7 +1992,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_SELECTABLE_MODE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "summary",
@@ -2155,7 +2001,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "theme",
@@ -2165,7 +2010,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2175,7 +2019,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DYNAMIC_UI_CARD_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_custom_permission",
@@ -2185,7 +2028,6 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -2193,16 +2035,11 @@ pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DynamicUiCardVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2262,10 +2099,6 @@ pub(crate) static FORMAT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <FormatType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FormatType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORMAT_TYPE_DESCRIPTOR;
@@ -2317,7 +2150,6 @@ pub(crate) static UI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2327,7 +2159,6 @@ pub(crate) static UI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -2337,7 +2168,6 @@ pub(crate) static UI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -2347,7 +2177,6 @@ pub(crate) static UI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -2357,7 +2186,6 @@ pub(crate) static UI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target",
@@ -2367,7 +2195,6 @@ pub(crate) static UI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -2377,16 +2204,11 @@ pub(crate) static UI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("UIBundle"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for UIBundle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UI_BUNDLE_DESCRIPTOR;
@@ -2431,7 +2253,6 @@ pub(crate) static UI_FORMAT_SPECIFICATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_type",
@@ -2441,7 +2262,6 @@ pub(crate) static UI_FORMAT_SPECIFICATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FORMAT_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order",
@@ -2449,7 +2269,6 @@ pub(crate) static UI_FORMAT_SPECIFICATION_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility_rule",
@@ -2459,16 +2278,11 @@ pub(crate) static UI_FORMAT_SPECIFICATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::UI_FORMULA_RULE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for UiFormatSpecification {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2510,7 +2324,6 @@ pub(crate) static UI_FORMAT_SPECIFICATION_SET_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -2520,7 +2333,6 @@ pub(crate) static UI_FORMAT_SPECIFICATION_SET_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_type",
@@ -2530,7 +2342,6 @@ pub(crate) static UI_FORMAT_SPECIFICATION_SET_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FORMAT_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -2540,7 +2351,6 @@ pub(crate) static UI_FORMAT_SPECIFICATION_SET_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sobject_type",
@@ -2550,7 +2360,6 @@ pub(crate) static UI_FORMAT_SPECIFICATION_SET_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ui_format_specifications",
@@ -2560,16 +2369,11 @@ pub(crate) static UI_FORMAT_SPECIFICATION_SET_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &UI_FORMAT_SPECIFICATION_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("UiFormatSpecificationSet"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for UiFormatSpecificationSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -1,12 +1,14 @@
-//! The API versions the descriptors state, and the strict checks of a document as a version,
-//! with every feature enabled.
+//! What the `api-versions` feature adds: the API versions the descriptors state, and the strict
+//! checks of a document as a version, with every feature enabled.
 
 use busbar_sf_types::descriptor::{
-    catalog, undeclared_elements, undeclared_values, ApiVersion, FieldDescriptor, FieldTarget,
-    MemberVersions, Multiplicity, Presence, ScalarKind, TypeDescriptor, TypeKind, TypeRef,
-    UnsupportedApiVersionError, VersionRange,
+    catalog, undeclared_elements, undeclared_elements_at, undeclared_values, undeclared_values_at,
+    ApiVersion, FieldDescriptor, FieldTarget, MemberVersions, Multiplicity, Presence, ScalarKind,
+    TypeDescriptor, TypeKind, TypeRef, UnsupportedApiVersionError, VersionRange,
 };
-use busbar_sf_types::dyn_component::{parse_component_strict, ParseComponentError};
+use busbar_sf_types::dyn_component::{
+    parse_component_strict, parse_component_strict_at, ParseComponentError,
+};
 use busbar_sf_types::traits::XmlError;
 use busbar_sf_types::{API_VERSION, SUPPORTED_API_VERSIONS};
 
@@ -34,7 +36,7 @@ fn elements(
     version: ApiVersion,
     xml: &str,
 ) -> Vec<(String, Option<VersionRange>)> {
-    undeclared_elements(descriptor, version, xml)
+    undeclared_elements_at(descriptor, version, xml)
         .expect("the document is well-formed and the version supported")
         .iter()
         .map(|element| {
@@ -50,7 +52,7 @@ fn values(
     version: ApiVersion,
     xml: &str,
 ) -> Vec<(String, String, Option<VersionRange>)> {
-    undeclared_values(descriptor, version, xml)
+    undeclared_values_at(descriptor, version, xml)
         .expect("the document is well-formed and the version supported")
         .iter()
         .map(|value| {
@@ -237,7 +239,7 @@ fn every_stated_range_is_inside_the_supported_versions_and_narrower() {
             assert_ne!(descriptor.kind(), TypeKind::Enum, "{name}");
         }
         for field in descriptor.fields() {
-            if let Some(range) = field.versions() {
+            if let Some(range) = descriptor.field_versions(field.wire_name()) {
                 fields += 1;
                 assert!(narrower(range), "{name}.{}: {range}", field.wire_name());
             }
@@ -277,7 +279,8 @@ fn a_type_with_no_evidence_states_no_versions() {
     let apex_class = named("ApexClass");
     assert_eq!(apex_class.versions(), None);
     for field in apex_class.fields() {
-        assert_eq!(field.versions(), None, "{}", field.wire_name());
+        let name = field.wire_name();
+        assert_eq!(apex_class.field_versions(name), None, "{name}");
     }
     let status = named("ApexCodeUnitStatus");
     assert_eq!(status.versions(), None);
@@ -292,7 +295,8 @@ fn a_reply_type_of_an_api_states_no_versions() {
         assert_eq!(reply.versions(), None, "{name}");
         assert_eq!(reply.former_fields(), [], "{name}");
         for field in reply.fields() {
-            assert_eq!(field.versions(), None, "{name}.{}", field.wire_name());
+            let field = field.wire_name();
+            assert_eq!(reply.field_versions(field), None, "{name}.{field}");
         }
     }
 }
@@ -301,18 +305,14 @@ fn a_reply_type_of_an_api_states_no_versions() {
 fn an_ordinary_flow_is_accepted_at_every_supported_version() {
     let flow = named("Flow");
     assert_eq!(flow.versions(), None);
-    let condition = named("FlowCondition");
-    assert_eq!(
-        condition.field("operator").expect("declared").versions(),
-        None
-    );
+    assert_eq!(named("FlowCondition").field_versions("operator"), None);
     let operator = named("FlowComparisonOperator");
     assert_eq!(operator.versions(), None);
     assert_eq!(operator.value_versions("EqualTo"), None);
     for version in SUPPORTED {
         assert_eq!(elements(flow, version, FLOW), [], "{version}");
         assert_eq!(values(flow, version, FLOW), [], "{version}");
-        parse_component_strict("Flow", version, FLOW)
+        parse_component_strict_at("Flow", version, FLOW)
             .unwrap_or_else(|error| panic!("{version}: {error}"));
     }
 }
@@ -321,10 +321,9 @@ fn an_ordinary_flow_is_accepted_at_every_supported_version() {
 fn a_flow_field_with_evidence_is_refused_only_where_the_org_shows_it_absent() {
     // An org's replies list `aggregationField` for FlowCondition at 67.0 and 68.0, not at 66.0.
     let since_67 = VersionRange::new(V67, V68);
-    let field = named("FlowCondition")
-        .field("aggregationField")
-        .expect("declared");
-    assert_eq!(field.versions(), Some(since_67));
+    let condition = named("FlowCondition");
+    assert!(condition.field("aggregationField").is_some());
+    assert_eq!(condition.field_versions("aggregationField"), Some(since_67));
     let xml = FLOW.replacen(
         "<operator>EqualTo</operator>",
         "<aggregationField>Amount</aggregationField><operator>EqualTo</operator>",
@@ -349,7 +348,7 @@ fn a_settings_document_of_a_type_with_no_evidence_is_accepted_at_the_earliest_ve
     assert_eq!(settings.versions(), None);
     for version in SUPPORTED {
         assert_eq!(elements(settings, version, ACCOUNT_SETTINGS), []);
-        parse_component_strict("AccountSettings", version, ACCOUNT_SETTINGS)
+        parse_component_strict_at("AccountSettings", version, ACCOUNT_SETTINGS)
             .unwrap_or_else(|error| panic!("{version}: {error}"));
     }
 }
@@ -358,17 +357,18 @@ fn a_settings_document_of_a_type_with_no_evidence_is_accepted_at_the_earliest_ve
 fn a_field_first_seen_in_the_latest_version_is_accepted_there_and_refused_before() {
     let oauth = named("ConnectedAppOauthConfig");
     assert_eq!(oauth.versions(), None);
-    let field = oauth.field("isDPopEnabled").expect("declared");
-    assert_eq!(field.versions(), Some(VersionRange::only(V68)));
+    assert!(oauth.field("isDPopEnabled").is_some());
     assert_eq!(
-        oauth.field("callbackUrl").expect("declared").versions(),
-        None
+        oauth.field_versions("isDPopEnabled"),
+        Some(VersionRange::only(V68))
     );
+    assert_eq!(oauth.field_versions("callbackUrl"), None);
 
     let xml = dpop_app();
     let connected_app = named("ConnectedApp");
     assert_eq!(elements(connected_app, V68, &xml), []);
-    parse_component_strict("ConnectedApp", V68, &xml).expect("declared at 68.0");
+    parse_component_strict_at("ConnectedApp", V68, &xml).expect("declared at 68.0");
+    parse_component_strict("ConnectedApp", &xml).expect("declared by the types");
 
     let refused = vec![(
         "ConnectedApp/oauthConfig/isDPopEnabled".to_owned(),
@@ -376,7 +376,7 @@ fn a_field_first_seen_in_the_latest_version_is_accepted_there_and_refused_before
     )];
     for version in [V66, V67] {
         assert_eq!(elements(connected_app, version, &xml), refused, "{version}");
-        match parse_component_strict("ConnectedApp", version, &xml) {
+        match parse_component_strict_at("ConnectedApp", version, &xml) {
             Err(ParseComponentError::Undeclared(found)) => {
                 assert_eq!(found.len(), 1);
                 assert_eq!(found[0].path(), "ConnectedApp/oauthConfig/isDPopEnabled");
@@ -390,7 +390,7 @@ fn a_field_first_seen_in_the_latest_version_is_accepted_there_and_refused_before
 
 #[test]
 fn the_message_of_a_refusal_names_the_version_checked_and_the_versions_that_declare() {
-    let error = parse_component_strict("ConnectedApp", V67, &dpop_app())
+    let error = parse_component_strict_at("ConnectedApp", V67, &dpop_app())
         .expect_err("isDPopEnabled is absent at 67.0");
     assert_eq!(
         error.to_string(),
@@ -398,7 +398,7 @@ fn the_message_of_a_refusal_names_the_version_checked_and_the_versions_that_decl
          ConnectedApp/oauthConfig/isDPopEnabled (declared in 68.0)"
     );
     let xml = connected_app("<notAField>1</notAField>");
-    let error = parse_component_strict("ConnectedApp", V67, &xml).expect_err("not a field");
+    let error = parse_component_strict_at("ConnectedApp", V67, &xml).expect_err("not a field");
     assert_eq!(
         error.to_string(),
         "the document holds elements the type does not declare at 67.0: \
@@ -424,10 +424,7 @@ fn an_empty_element_of_a_field_absent_at_the_version_is_refused() {
 fn a_field_seen_from_a_middle_version_is_refused_only_before_it() {
     let list = named("ActionableListDefinition");
     let since_67 = VersionRange::new(V67, V68);
-    assert_eq!(
-        list.field("description").expect("declared").versions(),
-        Some(since_67)
-    );
+    assert_eq!(list.field_versions("description"), Some(since_67));
     let xml = format!(
         r#"<ActionableListDefinition xmlns="{NAMESPACE}">
     <description>Open cases</description>
@@ -463,7 +460,8 @@ fn a_root_type_absent_before_the_latest_version_is_refused_there() {
     let refused = [("AppFrameworkApp".to_owned(), Some(VersionRange::only(V68)))];
     assert_eq!(elements(app, V66, &xml), refused);
     assert_eq!(elements(app, V67, &xml), refused);
-    let error = parse_component_strict("AppFrameworkApp", V66, &xml).expect_err("absent at 66.0");
+    let error =
+        parse_component_strict_at("AppFrameworkApp", V66, &xml).expect_err("absent at 66.0");
     assert_eq!(
         error.to_string(),
         "the document holds elements the type does not declare at 66.0: \
@@ -486,23 +484,22 @@ fn a_former_field_is_refused_at_every_version_with_the_versions_that_declared_it
     // and not at 68.0, and the type does not hold it.
     let bot_version = named("BotVersion");
     let until_67 = VersionRange::new(V66, V67);
-    assert_eq!(
-        bot_version.former_fields(),
-        [MemberVersions::new(
-            "aiAgentFieldLevelRecordAccesses",
-            until_67
-        )]
-    );
+    let former: Vec<(&str, VersionRange)> = bot_version
+        .former_fields()
+        .iter()
+        .map(|member| (member.name(), member.versions()))
+        .collect();
+    assert_eq!(former, [("aiAgentFieldLevelRecordAccesses", until_67)]);
     assert!(bot_version
         .field("aiAgentFieldLevelRecordAccesses")
         .is_none());
-
-    let xml = format!(
-        r#"<BotVersion xmlns="{NAMESPACE}">
-    <aiAgentFieldLevelRecordAccesses><x>1</x></aiAgentFieldLevelRecordAccesses>
-    <neverAField>1</neverAField>
-</BotVersion>"#
+    assert_eq!(
+        bot_version.field_versions("aiAgentFieldLevelRecordAccesses"),
+        None,
+        "not a field of the type"
     );
+
+    let xml = bot_version_with_a_former_field();
     let former = (
         "BotVersion/aiAgentFieldLevelRecordAccesses".to_owned(),
         Some(until_67),
@@ -516,17 +513,27 @@ fn a_former_field_is_refused_at_every_version_with_the_versions_that_declared_it
         );
     }
 
-    let displayed = |version: ApiVersion| {
-        undeclared_elements(bot_version, version, &xml).expect("well-formed")[0].to_string()
+    let message = |parsed: Result<_, ParseComponentError>| match parsed {
+        Ok(_) => panic!("the document is refused"),
+        Err(error) => error.to_string(),
     };
+    let at_latest = "the document holds elements the type does not declare: \
+                     BotVersion/aiAgentFieldLevelRecordAccesses (declared in 66.0 to 67.0), \
+                     BotVersion/neverAField";
     assert_eq!(
-        displayed(V68),
-        "BotVersion/aiAgentFieldLevelRecordAccesses (declared in 66.0 to 67.0)"
+        message(parse_component_strict_at("BotVersion", V68, &xml)),
+        at_latest
     );
     assert_eq!(
-        displayed(V66),
-        "BotVersion/aiAgentFieldLevelRecordAccesses \
-         (declared in 66.0 to 67.0, which the types of 68.0 do not hold)"
+        message(parse_component_strict("BotVersion", &xml)),
+        at_latest
+    );
+    assert_eq!(
+        message(parse_component_strict_at("BotVersion", V66, &xml)),
+        "the document holds elements the type does not declare at 66.0: \
+         BotVersion/aiAgentFieldLevelRecordAccesses \
+         (declared in 66.0 to 67.0, which the types of 68.0 do not hold), \
+         BotVersion/neverAField"
     );
 }
 
@@ -535,7 +542,7 @@ fn an_xsi_type_that_names_a_subtype_absent_at_the_version_is_refused() {
     // `ReadResult.records` holds `Metadata`, which `AppFrameworkApp` extends.
     let read_result = named("ReadResult");
     let records = read_result.field("records").expect("declared");
-    assert_eq!(records.versions(), None);
+    assert_eq!(read_result.field_versions("records"), None);
     let metadata = records.target_type().expect("a generated type");
     assert_eq!(metadata.versions(), None);
     assert!(named("AppFrameworkApp").extends(metadata));
@@ -566,7 +573,7 @@ fn a_field_that_holds_a_type_absent_at_the_version_is_refused_without_an_xsi_typ
     let since_67 = VersionRange::new(V67, V68);
     let server = named("McpServerDefinition");
     let resources = server.field("resources").expect("declared");
-    assert_eq!(resources.versions(), None);
+    assert_eq!(server.field_versions("resources"), None);
     let resource = resources.target_type().expect("a generated type");
     assert_eq!(
         resource.salesforce_name(),
@@ -580,15 +587,6 @@ fn a_field_that_holds_a_type_absent_at_the_version_is_refused_without_an_xsi_typ
         [("McpServerDefinition/resources".to_owned(), Some(since_67))]
     );
     assert_eq!(elements(server, V67, &xml), []);
-
-    // The same with descriptors built here.
-    let widget_xml = "<Widget><part><label>A</label></part></Widget>";
-    assert_eq!(
-        elements(&WIDGET, V66, widget_xml),
-        [("Widget/part".to_owned(), Some(since_67))]
-    );
-    assert_eq!(elements(&WIDGET, V67, widget_xml), []);
-    assert_eq!(WIDGET.field("part").expect("declared").versions(), None);
 }
 
 /// The message of the refusal of `version`, which is outside the supported versions.
@@ -599,15 +597,15 @@ fn unsupported(version: ApiVersion) -> String {
         assert_eq!(error.supported(), SUPPORTED_API_VERSIONS);
         error.to_string()
     };
-    let message = match undeclared_elements(named("ConnectedApp"), version, &xml) {
+    let message = match undeclared_elements_at(named("ConnectedApp"), version, &xml) {
         Err(XmlError::UnsupportedApiVersion(error)) => checked(error),
         other => panic!("{version}: {other:?}"),
     };
-    match undeclared_values(named("ConnectedApp"), version, &xml) {
+    match undeclared_values_at(named("ConnectedApp"), version, &xml) {
         Err(XmlError::UnsupportedApiVersion(error)) => assert_eq!(checked(error), message),
         other => panic!("{version}: {other:?}"),
     }
-    match parse_component_strict("ConnectedApp", version, &xml) {
+    match parse_component_strict_at("ConnectedApp", version, &xml) {
         Err(error @ ParseComponentError::UnsupportedApiVersion(_)) => {
             assert_eq!(error.to_string(), message);
         }
@@ -631,35 +629,10 @@ fn a_version_outside_the_supported_versions_is_an_error_that_names_both() {
 #[test]
 fn an_unknown_type_is_reported_before_an_unsupported_version() {
     assert!(matches!(
-        parse_component_strict("NotAType", ApiVersion::new(65), "<NotAType/>"),
+        parse_component_strict_at("NotAType", ApiVersion::new(65), "<NotAType/>"),
         Err(ParseComponentError::UnknownType { .. })
     ));
 }
-
-/// An enum whose `Square` an org shows absent at 66.0, and whose `Oval` it declared until 67.0.
-static SHAPE: TypeDescriptor = TypeDescriptor::new(
-    "Shape",
-    Some("Shape"),
-    TypeKind::Enum,
-    "tests::widget",
-    "widget",
-)
-.with_declared_values(&["Round", "Square"])
-.with_versioned_values(&[MemberVersions::new("Square", VersionRange::new(V67, V68))])
-.with_former_values(&[MemberVersions::new("Oval", VersionRange::new(V66, V67))]);
-
-/// A struct that an org shows absent at 66.0.
-static PART: TypeDescriptor = TypeDescriptor::new(
-    "Part",
-    Some("Part"),
-    TypeKind::NestedValue,
-    "tests::widget",
-    "widget",
-)
-.with_versions(VersionRange::new(V67, V68))
-.with_fields(&PART_FIELDS);
-
-static PART_FIELDS: [FieldDescriptor; 1] = [string_field("label")];
 
 const fn string_field(name: &'static str) -> FieldDescriptor {
     FieldDescriptor::new(
@@ -671,40 +644,27 @@ const fn string_field(name: &'static str) -> FieldDescriptor {
     )
 }
 
-/// `size` is a field that an org shows absent before 68.0; the base declares it and the
-/// subtype has it merged in.
-const SIZE: FieldDescriptor = string_field("size").with_versions(VersionRange::only(V68));
+static BASE_FIELDS: [FieldDescriptor; 2] =
+    [string_field("callbackUrl"), string_field("isDPopEnabled")];
 
-static BASE_FIELDS: [FieldDescriptor; 1] = [SIZE];
-
+/// A base built here under the Salesforce name of a generated type,
+/// `ConnectedAppOauthConfig`, whose `isDPopEnabled` an org's replies list at 68.0 alone.
 static BASE: TypeDescriptor = TypeDescriptor::new(
     "WidgetBase",
-    Some("WidgetBase"),
+    Some("ConnectedAppOauthConfig"),
     TypeKind::MetadataBase,
     "tests::widget",
     "widget",
 )
 .with_fields(&BASE_FIELDS);
 
-static WIDGET_FIELDS: [FieldDescriptor; 4] = [
-    SIZE,
-    FieldDescriptor::new(
-        "shapes",
-        "shapes",
-        Presence::Optional,
-        Multiplicity::List,
-        FieldTarget::Type(TypeRef::new(&SHAPE)),
-    ),
-    FieldDescriptor::new(
-        "part",
-        "part",
-        Presence::Optional,
-        Multiplicity::One,
-        FieldTarget::Type(TypeRef::new(&PART)),
-    ),
+static WIDGET_FIELDS: [FieldDescriptor; 3] = [
+    string_field("callbackUrl"),
+    string_field("isDPopEnabled"),
     string_field("label"),
 ];
 
+/// A type under a name that no generated type has, with the fields of [`BASE`] merged in.
 static WIDGET: TypeDescriptor = TypeDescriptor::new(
     "Widget",
     Some("Widget"),
@@ -713,20 +673,16 @@ static WIDGET: TypeDescriptor = TypeDescriptor::new(
     "widget",
 )
 .with_bases(&[TypeRef::new(&BASE)])
-.with_fields(&WIDGET_FIELDS)
-.with_former_fields(&[MemberVersions::new("legacy", VersionRange::only(V66))]);
-
-/// The undeclared values of a `Widget` document with `body` at `version`.
-fn widget_values(version: ApiVersion, body: &str) -> Vec<(String, String, Option<VersionRange>)> {
-    values(&WIDGET, version, &format!("<Widget>{body}</Widget>"))
-}
+.with_fields(&WIDGET_FIELDS);
 
 #[test]
-fn a_descriptor_built_without_versions_states_none_and_is_accepted_at_every_version() {
-    let label = WIDGET.field("label").expect("declared");
-    assert_eq!(label.versions(), None);
+fn a_descriptor_built_under_no_generated_name_states_no_versions_of_its_own() {
     assert_eq!(WIDGET.versions(), None);
-    assert_eq!(BASE.former_fields(), []);
+    assert_eq!(WIDGET.field_versions("label"), None);
+    assert_eq!(WIDGET.field_versions("notAField"), None);
+    assert_eq!(WIDGET.former_fields(), []);
+    assert_eq!(WIDGET.versioned_values(), []);
+    assert_eq!(WIDGET.former_values(), []);
     for version in SUPPORTED {
         assert_eq!(
             elements(&WIDGET, version, "<Widget><label>A</label></Widget>"),
@@ -737,181 +693,280 @@ fn a_descriptor_built_without_versions_states_none_and_is_accepted_at_every_vers
 }
 
 #[test]
-fn an_inherited_field_is_refused_where_the_subtype_states_it_absent() {
+fn a_descriptor_built_under_the_name_of_a_generated_type_has_that_type_s_versions() {
+    let only_68 = VersionRange::only(V68);
+    assert_eq!(BASE.field_versions("isDPopEnabled"), Some(only_68));
+    assert_eq!(BASE.field_versions("callbackUrl"), None);
+    let named_for = |name: &'static str, kind: TypeKind| {
+        TypeDescriptor::new("Built", Some(name), kind, "tests::widget", "widget")
+            .with_fields(&BASE_FIELDS)
+    };
+    let app = named_for("AppFrameworkApp", TypeKind::MetadataComponent);
+    assert_eq!(app.versions(), Some(only_68));
+    let bot_version = named_for("BotVersion", TypeKind::NestedValue);
+    assert_eq!(
+        bot_version.former_fields(),
+        named("BotVersion").former_fields()
+    );
+    // The table describes Metadata API types, and not a Tooling API record or an index of
+    // the same name.
+    for kind in [TypeKind::ToolingRecord, TypeKind::Index] {
+        assert_eq!(named_for("AppFrameworkApp", kind).versions(), None);
+        let oauth = named_for("ConnectedAppOauthConfig", kind);
+        assert_eq!(oauth.field_versions("isDPopEnabled"), None);
+        assert_eq!(named_for("BotVersion", kind).former_fields(), []);
+    }
+    let unnamed = TypeDescriptor::new(
+        "Built",
+        None,
+        TypeKind::NestedValue,
+        "tests::widget",
+        "widget",
+    );
+    assert_eq!(unnamed.versions(), None);
+}
+
+#[test]
+fn an_inherited_field_is_refused_where_the_base_that_declares_it_states_it_absent() {
     assert!(WIDGET.extends(&BASE));
     let only_68 = VersionRange::only(V68);
-    assert_eq!(
-        WIDGET.field("size").expect("merged in").versions(),
-        Some(only_68)
-    );
-    let xml = "<Widget><size>1</size></Widget>";
-    let refused = [("Widget/size".to_owned(), Some(only_68))];
+    assert_eq!(WIDGET.field_versions("isDPopEnabled"), Some(only_68));
+    assert_eq!(WIDGET.field_versions("callbackUrl"), None);
+    let xml = "<Widget><callbackUrl>u</callbackUrl><isDPopEnabled>true</isDPopEnabled></Widget>";
+    let refused = [("Widget/isDPopEnabled".to_owned(), Some(only_68))];
     assert_eq!(elements(&WIDGET, V66, xml), refused);
     assert_eq!(elements(&WIDGET, V67, xml), refused);
     assert_eq!(elements(&WIDGET, V68, xml), []);
 }
 
-#[test]
-fn a_value_is_refused_only_where_its_enum_states_it_absent() {
-    let body = "<shapes>Round</shapes><shapes>Square</shapes><shapes>Oval</shapes>\
-                <shapes>Star</shapes><shapes></shapes>";
-    let shapes = "Widget/shapes".to_owned();
-    let square = (
-        shapes.clone(),
-        "Square".to_owned(),
-        Some(VersionRange::new(V67, V68)),
-    );
-    // A former value is refused at every version, those that declared it included.
-    let oval = (
-        shapes.clone(),
-        "Oval".to_owned(),
-        Some(VersionRange::new(V66, V67)),
-    );
-    let star = (shapes, "Star".to_owned(), None);
-    assert_eq!(
-        widget_values(V66, body),
-        [square, oval.clone(), star.clone()]
-    );
-    assert_eq!(widget_values(V67, body), [oval.clone(), star.clone()]);
-    assert_eq!(widget_values(V68, body), [oval, star]);
-
-    assert_eq!(SHAPE.value_versions("Round"), None);
-    assert_eq!(
-        SHAPE.value_versions("Square"),
-        Some(VersionRange::new(V67, V68))
-    );
-    assert_eq!(SHAPE.value_versions("Oval"), None, "not a declared value");
-    assert_eq!(
-        SHAPE.former_values(),
-        [MemberVersions::new("Oval", VersionRange::new(V66, V67))]
-    );
-}
-
-#[test]
-fn an_undeclared_value_is_displayed_as_its_path_and_versions_and_never_its_text() {
-    let found = undeclared_values(
-        &WIDGET,
-        V66,
-        "<Widget><shapes>Square</shapes><shapes>Oval</shapes><shapes>s3cret</shapes></Widget>",
+/// An ApexClass whose `status` holds `status`, with `extra` after it.
+fn apex_class(status: &str, extra: &str) -> String {
+    format!(
+        r#"<ApexClass xmlns="{NAMESPACE}">
+    <apiVersion>66.0</apiVersion>
+    <status>{status}</status>
+    {extra}
+</ApexClass>"#
     )
-    .expect("well-formed");
-    let displayed: Vec<String> = found.iter().map(ToString::to_string).collect();
-    assert_eq!(
-        displayed,
-        [
-            "Widget/shapes (declared in 67.0 to 68.0)",
-            "Widget/shapes (declared in 66.0 to 67.0, which the types of 68.0 do not hold)",
-            "Widget/shapes",
-        ]
-    );
-    let debug = format!("{found:?}");
-    assert!(debug.contains("declared_in"), "{debug}");
-    assert!(
-        !debug.contains("Square") && !debug.contains("s3cret"),
-        "{debug}"
-    );
+}
+
+/// A BotVersion with a former field and an element that was never a field.
+fn bot_version_with_a_former_field() -> String {
+    format!(
+        r#"<BotVersion xmlns="{NAMESPACE}">
+    <aiAgentFieldLevelRecordAccesses><x>1</x></aiAgentFieldLevelRecordAccesses>
+    <neverAField>1</neverAField>
+</BotVersion>"#
+    )
 }
 
 #[test]
-fn a_former_field_of_a_built_descriptor_is_refused_with_its_versions() {
-    let xml = "<Widget><legacy>1</legacy></Widget>";
-    for version in SUPPORTED {
+fn a_check_without_a_version_is_the_check_as_the_last_supported_version() {
+    let latest = SUPPORTED_API_VERSIONS.until();
+    let documents = [
+        // An undeclared element and an undeclared enum value.
+        (
+            "ApexClass",
+            apex_class("Retired", "<packageName>p</packageName>"),
+        ),
+        // A field with a range and an element that was never a field.
+        (
+            "ConnectedApp",
+            connected_app("<isDPopEnabled>true</isDPopEnabled><notAField>1</notAField>"),
+        ),
+        // A former field.
+        ("BotVersion", bot_version_with_a_former_field()),
+        // A type with a range, under another root name.
+        (
+            "AppFrameworkApp",
+            format!(r#"<Other xmlns="{NAMESPACE}"/>"#),
+        ),
+        ("Flow", FLOW.to_owned()),
+    ];
+    let (mut any_element, mut any_value) = (false, false);
+    for (name, xml) in &documents {
+        let descriptor = named(name);
+        let without = undeclared_elements(descriptor, xml).expect("well-formed");
+        let at_latest = undeclared_elements_at(descriptor, latest, xml).expect("well-formed");
+        assert_eq!(without, at_latest, "{name}");
+        assert!(without.iter().all(|element| element.version() == latest));
+        any_element |= !without.is_empty();
+
+        let without = undeclared_values(descriptor, xml).expect("well-formed");
+        let at_latest = undeclared_values_at(descriptor, latest, xml).expect("well-formed");
+        assert_eq!(without, at_latest, "{name}");
+        assert!(without.iter().all(|value| value.version() == latest));
+        any_value |= !without.is_empty();
+
+        let outcome = |parsed: Result<_, ParseComponentError>| match parsed {
+            Ok(_) => "parsed".to_owned(),
+            Err(error) => format!("{error:?}: {error}"),
+        };
         assert_eq!(
-            elements(&WIDGET, version, xml),
-            [("Widget/legacy".to_owned(), Some(VersionRange::only(V66)))],
-            "{version}"
+            outcome(parse_component_strict(name, xml)),
+            outcome(parse_component_strict_at(name, latest, xml)),
+            "{name}"
         );
     }
+    assert!(any_element && any_value, "the documents hold neither");
 }
 
 #[test]
-fn a_descriptor_serializes_its_versions_by_name() {
-    let json = serde_json::to_value(SHAPE).expect("serializes");
-    assert_eq!(json["versions"], serde_json::Value::Null);
+fn the_message_of_a_check_as_the_last_version_names_no_version() {
+    let message = |parsed: Result<_, ParseComponentError>| match parsed {
+        Ok(_) => panic!("the document is refused"),
+        Err(error) => error.to_string(),
+    };
+    let xml = connected_app("<notAField>1</notAField>");
+    let elements = "the document holds elements the type does not declare: \
+                    ConnectedApp/oauthConfig/notAField";
     assert_eq!(
-        json["declared_values"],
-        serde_json::json!(["Round", "Square"])
+        message(parse_component_strict("ConnectedApp", &xml)),
+        elements
     );
     assert_eq!(
-        json["versioned_values"],
-        serde_json::json!([
-            { "name": "Square", "versions": { "since": "67.0", "until": "68.0" } }
-        ])
+        message(parse_component_strict_at("ConnectedApp", V68, &xml)),
+        elements
     );
+
+    let xml = apex_class("s3cret", "");
+    let values = "the document holds enum values the type does not declare, in: ApexClass/status";
+    assert_eq!(message(parse_component_strict("ApexClass", &xml)), values);
     assert_eq!(
-        json["former_values"],
-        serde_json::json!([
-            { "name": "Oval", "versions": { "since": "66.0", "until": "67.0" } }
-        ])
+        message(parse_component_strict_at("ApexClass", V67, &xml)),
+        "the document holds enum values the type does not declare at 67.0, in: ApexClass/status"
     );
-    let json = serde_json::to_value(WIDGET).expect("serializes");
+}
+
+#[test]
+fn the_debug_output_of_an_undeclared_value_shows_its_versions_and_never_its_text() {
+    let xml = apex_class("s3cret", "<packageName>p</packageName>");
+    let values = undeclared_values_at(named("ApexClass"), V67, &xml).expect("well-formed");
+    let debug = format!("{values:?}");
+    assert!(
+        debug.contains("version: ApiVersion(67)") && debug.contains("declared_in: None"),
+        "{debug}"
+    );
+    assert!(!debug.contains("s3cret"), "{debug}");
+    let elements = undeclared_elements_at(named("ApexClass"), V67, &xml).expect("well-formed");
     assert_eq!(
-        json["former_fields"],
-        serde_json::json!([
-            { "name": "legacy", "versions": { "since": "66.0", "until": "66.0" } }
-        ])
+        format!("{elements:?}"),
+        "[UndeclaredElement { path: \"ApexClass/packageName\", version: ApiVersion(67), \
+         declared_in: None }]"
     );
+}
+
+#[test]
+fn the_members_of_a_type_serialize_by_name_with_their_versions() {
     assert_eq!(
-        json["fields"][0]["versions"],
-        serde_json::json!({ "since": "68.0", "until": "68.0" })
+        serde_json::to_value(named("BotVersion").former_fields()).expect("serializes"),
+        serde_json::json!([{
+            "name": "aiAgentFieldLevelRecordAccesses",
+            "versions": { "since": "66.0", "until": "67.0" }
+        }])
     );
-    assert_eq!(json["fields"][3]["versions"], serde_json::Value::Null);
 }
 
-static OVAL_AT_66: [MemberVersions; 1] = [MemberVersions::new("Oval", VersionRange::only(V66))];
-static ROUND_AT_66: [MemberVersions; 1] = [MemberVersions::new("Round", VersionRange::only(V66))];
-static LABEL_AT_66: [MemberVersions; 1] = [MemberVersions::new("label", VersionRange::only(V66))];
-
-#[test]
-#[should_panic(expected = "a value with a range is one of the declared values")]
-fn a_range_for_a_value_the_enum_does_not_declare_is_refused() {
-    let _ = TypeDescriptor::new("Shape", None, TypeKind::Enum, "tests::widget", "widget")
-        .with_declared_values(&["Round", "Square"])
-        .with_versioned_values(&OVAL_AT_66);
+/// One name of the committed version table: its section, its owner when the section lists
+/// members, and the name.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+struct TableEntry {
+    section: String,
+    owner: Option<String>,
+    name: String,
 }
 
-#[test]
-#[should_panic(expected = "a former value is not one of the declared values")]
-fn a_former_value_that_the_enum_declares_is_refused() {
-    let _ = TypeDescriptor::new("Shape", None, TypeKind::Enum, "tests::widget", "widget")
-        .with_declared_values(&["Round", "Square"])
-        .with_former_values(&ROUND_AT_66);
+/// Every name the committed `version_table.rs` lists, in the order it lists them.
+fn committed_table() -> Vec<TableEntry> {
+    let text = include_str!("../src/version_table.rs");
+    assert!(!text.contains('\\'), "a name is written with an escape");
+    let spaced: String = text
+        .lines()
+        .filter(|line| !line.starts_with("//"))
+        .flat_map(|line| line.chars().chain(['\n']))
+        .flat_map(|c| match c {
+            '[' | ']' | '{' | '}' => vec![' ', c, ' '],
+            ',' => vec![' '],
+            other => vec![other],
+        })
+        .collect();
+    let mut entries = Vec::new();
+    let (mut section, mut owner, mut in_members) = (String::new(), None::<String>, false);
+    for token in spaced.split_whitespace() {
+        match token {
+            "[" => in_members = true,
+            "]" => (in_members, owner) = (false, None),
+            "{" | "}" | "crate::descriptor::version_table!" => {}
+            number if number.bytes().all(|b| b.is_ascii_digit()) => {}
+            literal if literal.starts_with('"') => {
+                let name = literal.trim_matches('"').to_owned();
+                if section == "types" || in_members {
+                    entries.push(TableEntry {
+                        section: section.clone(),
+                        owner: owner.clone(),
+                        name,
+                    });
+                } else {
+                    owner = Some(name);
+                }
+            }
+            name => name.clone_into(&mut section),
+        }
+    }
+    entries
 }
 
+/// The committed table names only what the generated types have, in the order the lookups
+/// need, and every entry is what the accessor of its section returns.
 #[test]
-#[should_panic(expected = "the declared values are set before")]
-fn declared_values_set_after_the_values_with_a_range_are_refused() {
-    let _ = TypeDescriptor::new("Shape", None, TypeKind::Enum, "tests::widget", "widget")
-        .with_former_values(&OVAL_AT_66)
-        .with_declared_values(&["Oval"]);
-}
+fn the_committed_version_table_names_only_generated_types_and_their_members() {
+    let entries = committed_table();
+    let mut sorted = entries.clone();
+    sorted.sort();
+    sorted.dedup();
+    let by_section = |entries: &[TableEntry]| -> Vec<TableEntry> {
+        let mut entries = entries.to_vec();
+        entries.sort_by(|a, b| a.section.cmp(&b.section));
+        entries
+    };
+    assert_eq!(by_section(&entries), sorted, "an unsorted or repeated name");
 
-#[test]
-#[should_panic(expected = "a former field is not a field of the type")]
-fn a_former_field_that_the_type_has_is_refused() {
-    let _ = TypeDescriptor::new(
-        "Widget",
-        None,
-        TypeKind::NestedValue,
-        "tests::widget",
-        "widget",
-    )
-    .with_fields(&PART_FIELDS)
-    .with_former_fields(&LABEL_AT_66);
-}
-
-#[test]
-#[should_panic(expected = "a former field is not a field of the type")]
-fn fields_that_hold_a_former_field_set_before_them_are_refused() {
-    let _ = TypeDescriptor::new(
-        "Widget",
-        None,
-        TypeKind::NestedValue,
-        "tests::widget",
-        "widget",
-    )
-    .with_former_fields(&LABEL_AT_66)
-    .with_fields(&PART_FIELDS);
+    let mut counts = std::collections::BTreeMap::<&str, usize>::new();
+    for entry in &entries {
+        *counts.entry(entry.section.as_str()).or_default() += 1;
+        let TableEntry {
+            section,
+            owner,
+            name,
+        } = entry;
+        let owners: Vec<&TypeDescriptor> = catalog()
+            .types_named(owner.as_deref().unwrap_or(name))
+            .collect();
+        assert!(!owners.is_empty(), "{entry:?}: no generated type");
+        let listed =
+            |members: &[MemberVersions]| members.iter().any(|member| member.name() == name);
+        let holds = |owner: &&TypeDescriptor| match section.as_str() {
+            "types" => owner.kind() != TypeKind::Enum && owner.versions().is_some(),
+            "FIELDS" => owner.field(name).is_some() && owner.field_versions(name).is_some(),
+            "VALUES" => {
+                owner.declared_values().contains(&name.as_str())
+                    && owner.value_versions(name).is_some()
+            }
+            "FORMER_FIELDS" => owner.field(name).is_none() && listed(owner.former_fields()),
+            "FORMER_VALUES" => {
+                !owner.declared_values().contains(&name.as_str()) && listed(owner.former_values())
+            }
+            other => panic!("{other} is not a section of the table"),
+        };
+        assert!(owners.iter().any(holds), "{entry:?}: not in the types");
+    }
+    assert_eq!(counts.get("types"), Some(&80));
+    // The history names 213 fields: 4 are former fields, and 7 are of a type whose generated
+    // struct lacks them, which the generator lists in its summary.
+    assert_eq!(counts.get("FIELDS"), Some(&202));
+    assert_eq!(counts.get("FORMER_FIELDS"), Some(&4));
+    assert_eq!(counts.get("VALUES"), None);
+    assert_eq!(counts.get("FORMER_VALUES"), None);
 }
 
 #[test]

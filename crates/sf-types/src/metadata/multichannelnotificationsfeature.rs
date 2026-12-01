@@ -60,7 +60,6 @@ pub(crate) static SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_email_notifications",
@@ -68,7 +67,6 @@ pub(crate) static SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_in_app_notifications",
@@ -76,7 +74,6 @@ pub(crate) static SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_notifications",
@@ -84,7 +81,6 @@ pub(crate) static SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_slack_notifications",
@@ -92,7 +88,6 @@ pub(crate) static SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_teams_notifications",
@@ -100,16 +95,11 @@ pub(crate) static SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("ServiceCloudNotificationOrchestrator"),
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for ServiceCloudNotificationOrchestratorSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

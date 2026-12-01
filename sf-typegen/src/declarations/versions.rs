@@ -1,9 +1,43 @@
-//! [`Versions`]: the API versions the generated descriptors state for a type, a field or an
-//! enum value that an org shows absent at a version.
+//! [`Versions`] and [`VersionTable`]: the API versions the generated version table states for
+//! a type, a field or an enum value that an org shows absent at a version.
 
 use super::model::{Body, Field, GenType};
 use super::TypeKind;
 use crate::api_versions::{ApiVersion, ApiVersionHistory, ParseApiVersionError, VersionRange};
+use std::collections::BTreeMap;
+
+/// The members of each owner that have a range, by the owner's Salesforce name and then the
+/// member's wire name or wire text.
+pub(super) type Members = BTreeMap<String, BTreeMap<String, VersionRange>>;
+
+/// What the generated `version_table.rs` lists: every range of the history that names a
+/// generated type or a member of one.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) struct VersionTable {
+    /// The versions the generated crate supports.
+    pub supported: VersionRange,
+    /// The range of each generated struct, by Salesforce name.
+    pub types: BTreeMap<String, VersionRange>,
+    /// The range of each field of a generated struct, by the name serde gives it.
+    pub fields: Members,
+    /// The range of each value a generated enum declares.
+    pub values: Members,
+    /// The fields the org declared only before the last version, which the struct lacks.
+    pub former_fields: Members,
+    /// The values the org declared only before the last version, which the enum lacks.
+    pub former_values: Members,
+    /// The entries of the history that name nothing generated, in ascending order: a type as
+    /// its name, a field as `Type: field` and a value as `Enum: value`.
+    pub lacking: Vec<String>,
+}
+
+/// Adds `found` to the members of `owner`, when there are any.
+fn add(members: &mut Members, owner: &str, found: impl Iterator<Item = (String, VersionRange)>) {
+    let found: BTreeMap<String, VersionRange> = found.collect();
+    if !found.is_empty() {
+        members.entry(owner.to_owned()).or_default().extend(found);
+    }
+}
 
 /// The API versions of what the generator describes, from the [`ApiVersionHistory`] of the
 /// sources.
@@ -47,11 +81,6 @@ impl<'s> Versions<'s> {
             });
         }
         Ok(Self { history, supported })
-    }
-
-    /// The versions the generated crate supports.
-    pub fn supported(&self) -> VersionRange {
-        self.supported
     }
 
     /// The range of the struct `t`, when the history has one. An enum has none.
@@ -107,6 +136,85 @@ impl<'s> Versions<'s> {
             .former_values(name)
             .filter(|(former, _)| !variants.iter().any(|(_, wire)| wire == former))
             .collect()
+    }
+
+    /// The table of `types`, the generated types: each range the history gives one of them or
+    /// one of its members, and the entries of the history that name none.
+    pub fn table(&self, types: &[GenType]) -> VersionTable {
+        let mut table = VersionTable {
+            supported: self.supported,
+            types: BTreeMap::new(),
+            fields: Members::new(),
+            values: Members::new(),
+            former_fields: Members::new(),
+            former_values: Members::new(),
+            lacking: Vec::new(),
+        };
+        let owned = |(name, range): (&str, VersionRange)| (name.to_owned(), range);
+        for t in types {
+            let Some((_, name)) = self.metadata_type(t) else {
+                continue;
+            };
+            if let Some(range) = self.of_type(t) {
+                table.types.insert(name.to_owned(), range);
+            }
+            match &t.body {
+                Body::Struct(fields) => {
+                    let ranged = fields
+                        .iter()
+                        .filter_map(|field| Some((field.serde_name(), self.of_field(t, field)?)));
+                    add(&mut table.fields, name, ranged);
+                    let former = self.former_fields(t).into_iter().map(owned);
+                    add(&mut table.former_fields, name, former);
+                }
+                Body::Enum(variants) => {
+                    let ranged = variants
+                        .iter()
+                        .filter_map(|(_, wire)| Some((wire.clone(), self.of_value(t, wire)?)));
+                    add(&mut table.values, name, ranged);
+                    let former = self.former_values(t).into_iter().map(owned);
+                    add(&mut table.former_values, name, former);
+                }
+            }
+        }
+        table.lacking = self.lacking(&table);
+        table
+    }
+
+    /// The entries of the history that `table` does not list.
+    fn lacking(&self, table: &VersionTable) -> Vec<String> {
+        let Some(history) = self.history else {
+            return Vec::new();
+        };
+        let listed = |tables: [&Members; 2], owner: &str, member: &str| {
+            let has =
+                |members: &Members| members.get(owner).is_some_and(|m| m.contains_key(member));
+            tables.into_iter().any(has)
+        };
+        let members = |entries: &Members, tables: [&Members; 2]| -> Vec<String> {
+            let pairs = entries
+                .iter()
+                .flat_map(|(owner, members)| members.keys().map(move |member| (owner, member)));
+            pairs
+                .filter(|(owner, member)| !listed(tables, owner, member))
+                .map(|(owner, member)| format!("{owner}: {member}"))
+                .collect()
+        };
+        let types = history.types.keys();
+        let mut lacking: Vec<String> = types
+            .filter(|name| !table.types.contains_key(*name))
+            .cloned()
+            .collect();
+        lacking.extend(members(
+            &history.fields,
+            [&table.fields, &table.former_fields],
+        ));
+        lacking.extend(members(
+            &history.enum_values,
+            [&table.values, &table.former_values],
+        ));
+        lacking.sort();
+        lacking
     }
 
     /// The history and the Salesforce name of `t`, when `t` is a named Metadata API type and
@@ -260,14 +368,16 @@ mod tests {
     fn the_supported_versions_are_those_the_history_covers() {
         let history = empty_history(&[66, 67, 68]);
         let versions = Versions::new(Some(&history), "68.0").expect("the same latest version");
-        assert_eq!(versions.supported(), history.covered());
+        assert_eq!(versions.table(&[]).supported, history.covered());
     }
 
     #[test]
     fn without_a_history_the_generated_version_alone_is_supported_and_nothing_has_a_range() {
         let versions = Versions::new(None, "68.0").expect("a version");
-        assert_eq!(versions.supported(), VersionRange::only(V68));
         let widget = widget(TypeKind::MetadataComponent);
+        let table = versions.table(std::slice::from_ref(&widget));
+        assert_eq!(table.supported, VersionRange::only(V68));
+        assert!(table.types.is_empty() && table.fields.is_empty() && table.lacking.is_empty());
         assert_eq!(versions.of_type(&widget), None);
         assert_eq!(versions.of_field(&widget, &field("size", false)), None);
         assert!(versions.former_fields(&widget).is_empty());
@@ -277,7 +387,7 @@ mod tests {
     fn a_history_that_ends_at_another_version_is_refused() {
         let history = empty_history(&[66, 67]);
         let error = Versions::new(Some(&history), "68.0")
-            .map(|versions| versions.supported())
+            .map(|versions| versions.table(&[]).supported)
             .expect_err("the history ends at 67.0");
         assert_eq!(
             error,
@@ -368,5 +478,83 @@ mod tests {
         assert_eq!(versions.of_type(&record), None);
         let inline = gen_type(None, TypeKind::NestedValue, Body::Struct(Vec::new()));
         assert_eq!(versions.of_type(&inline), None);
+    }
+
+    fn members(entries: &[(&str, &[(&str, ApiVersion)])]) -> Members {
+        let ranged = |(name, version): &(&str, ApiVersion)| {
+            ((*name).to_owned(), VersionRange::only(*version))
+        };
+        entries
+            .iter()
+            .map(|(owner, members)| ((*owner).to_owned(), members.iter().map(ranged).collect()))
+            .collect()
+    }
+
+    #[test]
+    fn the_table_lists_every_range_of_a_generated_type_or_member() {
+        let history = history();
+        let versions = Versions::new(Some(&history), "68.0").expect("the same latest version");
+        let gadget = gen_type(
+            Some("Gadget"),
+            TypeKind::MetadataComponent,
+            Body::Struct(Vec::new()),
+        );
+        let types = [widget(TypeKind::MetadataComponent), widget_kind(), gadget];
+        let table = versions.table(&types);
+        assert_eq!(table.supported, history.covered());
+        assert_eq!(
+            table.types,
+            BTreeMap::from([("Gadget".to_owned(), VersionRange::only(V68))])
+        );
+        assert_eq!(
+            table.fields,
+            members(&[("Widget", &[("kept", V67), ("size", V68)])])
+        );
+        assert_eq!(table.values, members(&[("WidgetKind", &[("Square", V68)])]));
+        assert_eq!(
+            table.former_fields,
+            members(&[("Widget", &[("legacy", V67)])])
+        );
+        assert_eq!(
+            table.former_values,
+            members(&[("WidgetKind", &[("Oval", V67)])])
+        );
+        assert_eq!(table.lacking, [] as [&str; 0]);
+    }
+
+    #[test]
+    fn an_entry_that_names_nothing_generated_is_not_in_the_table_and_is_listed_as_lacking() {
+        let history = history();
+        let versions = Versions::new(Some(&history), "68.0").expect("the same latest version");
+        // No `Gadget` and no `WidgetKind` is generated, `Widget` has no field `size`, and the
+        // Tooling API record `Gadget` is not the Metadata API type of that name.
+        let fields = ["fullName", "kept"].map(|name| field(name, false));
+        let widget = gen_type(
+            Some("Widget"),
+            TypeKind::MetadataComponent,
+            Body::Struct(fields.to_vec()),
+        );
+        let record = gen_type(
+            Some("Gadget"),
+            TypeKind::ToolingRecord,
+            Body::Struct(Vec::new()),
+        );
+        let table = versions.table(&[widget, record]);
+        assert!(table.types.is_empty(), "{:?}", table.types);
+        assert_eq!(table.fields, members(&[("Widget", &[("kept", V67)])]));
+        assert!(table.values.is_empty() && table.former_values.is_empty());
+        assert_eq!(
+            table.former_fields,
+            members(&[("Widget", &[("legacy", V67)])])
+        );
+        assert_eq!(
+            table.lacking,
+            [
+                "Gadget",
+                "Widget: size",
+                "WidgetKind: Oval",
+                "WidgetKind: Square"
+            ]
+        );
     }
 }

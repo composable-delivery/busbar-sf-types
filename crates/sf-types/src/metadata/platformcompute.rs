@@ -35,7 +35,6 @@ pub(crate) static COMPUTE_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -45,7 +44,6 @@ pub(crate) static COMPUTE_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -55,19 +53,11 @@ pub(crate) static COMPUTE_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: Some(crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(68),
-            crate::descriptor::ApiVersion::new(68),
-        )),
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ComputeApp {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMPUTE_APP_DESCRIPTOR;
@@ -112,7 +102,6 @@ pub(crate) static PLATFORM_COMPUTE_APP_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -122,7 +111,6 @@ pub(crate) static PLATFORM_COMPUTE_APP_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -132,16 +120,11 @@ pub(crate) static PLATFORM_COMPUTE_APP_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for PlatformComputeApp {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PLATFORM_COMPUTE_APP_DESCRIPTOR;

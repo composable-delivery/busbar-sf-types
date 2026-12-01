@@ -315,10 +315,11 @@ impl DeclarationSources {
     /// absent at some API versions.
     ///
     /// The generated crate's `SUPPORTED_API_VERSIONS` are the history's covered versions. The
-    /// descriptor of a metadata component, a settings type, a metadata base, a nested value or
-    /// an enum that Salesforce names states what the history has under that name:
+    /// generated `version_table.rs`, the one file that holds versions, lists by Salesforce
+    /// name what the history has for a metadata component, a settings type, a metadata base, a
+    /// nested value or an enum that Salesforce names:
     ///
-    /// | Descriptor | States |
+    /// | For | Lists |
     /// |---|---|
     /// | a struct | [`ApiVersionHistory::type_versions`] |
     /// | a field that is not an XML attribute | [`ApiVersionHistory::field_versions`] of its wire name |
@@ -326,10 +327,11 @@ impl DeclarationSources {
     /// | a struct | [`ApiVersionHistory::former_fields`], less the fields the struct has, as its former fields |
     /// | an enum | [`ApiVersionHistory::former_values`], less the values the enum declares, as its former values |
     ///
-    /// Everything else states no versions.
+    /// An entry of the history that names nothing generated is not in the table and is listed
+    /// in [`Generation::unlisted_api_versions`](super::Generation::unlisted_api_versions).
     ///
     /// Without a history, `SUPPORTED_API_VERSIONS` is the one version the types are generated
-    /// for, and no descriptor states versions.
+    /// for, and the table is empty.
     ///
     /// # Errors
     ///

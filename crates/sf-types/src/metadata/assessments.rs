@@ -42,7 +42,6 @@ pub(crate) static ASSESSMENT_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "configuration",
@@ -52,7 +51,6 @@ pub(crate) static ASSESSMENT_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ASSESSMENT_CONFIGURATION_OPTION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -62,7 +60,6 @@ pub(crate) static ASSESSMENT_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -72,7 +69,6 @@ pub(crate) static ASSESSMENT_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resolution",
@@ -82,7 +78,6 @@ pub(crate) static ASSESSMENT_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -92,16 +87,11 @@ pub(crate) static ASSESSMENT_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ASSESSMENT_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AssessmentConfiguration"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for AssessmentConfiguration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -168,10 +158,6 @@ pub(crate) static ASSESSMENT_CONFIGURATION_OPTION_DESCRIPTOR: crate::descriptor:
             <AssessmentConfigurationOption as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for AssessmentConfigurationOption {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -231,10 +217,6 @@ pub(crate) static ASSESSMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <AssessmentType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for AssessmentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ASSESSMENT_TYPE_DESCRIPTOR;

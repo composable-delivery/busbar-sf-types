@@ -58,10 +58,6 @@ pub(crate) static DISTANCE_MEASUREMENT_UNIT_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <DistanceMeasurementUnit as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DistanceMeasurementUnit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -127,10 +123,6 @@ pub(crate) static SCHEDULING_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <SchedulingMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SchedulingMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_MODE_DESCRIPTOR;
@@ -221,7 +213,6 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "are_only_approved_absn_considered",
@@ -231,7 +222,6 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_aerial_travel_speed",
@@ -239,7 +229,6 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "distance_measurement_unit",
@@ -249,7 +238,6 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISTANCE_MEASUREMENT_UNIT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_cmplx_wrk_sldng_by_terr_enabled",
@@ -259,7 +247,6 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_indv_rsrc_crew_schd_considered",
@@ -269,7 +256,6 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_svc_rsrc_crews_skill_agg",
@@ -279,7 +265,6 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -289,7 +274,6 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_days_for_scheduling_horizon",
@@ -297,7 +281,6 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_mode",
@@ -307,7 +290,6 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SCHEDULING_MODE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "travel_time_buffer",
@@ -315,16 +297,11 @@ pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ServiceScheduleConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

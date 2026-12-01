@@ -58,10 +58,6 @@ pub(crate) static CCRD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <CCRDType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for CCRDType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CCRD_TYPE_DESCRIPTOR;
@@ -118,7 +114,6 @@ pub(crate) static CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -128,7 +123,6 @@ pub(crate) static CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "calc_adjustment_def",
@@ -138,7 +132,6 @@ pub(crate) static CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "claim_payment_type",
@@ -148,7 +141,6 @@ pub(crate) static CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CCRD_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_field_set",
@@ -158,7 +150,6 @@ pub(crate) static CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "limit_processing_def",
@@ -168,7 +159,6 @@ pub(crate) static CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -178,7 +168,6 @@ pub(crate) static CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_coverage_prodt",
@@ -188,16 +177,11 @@ pub(crate) static CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ClaimCoverageProdtProcDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -247,7 +231,6 @@ pub(crate) static INS_PLCY_LIMIT_CONSUMPTION_RULE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "consumption_mode",
@@ -257,7 +240,6 @@ pub(crate) static INS_PLCY_LIMIT_CONSUMPTION_RULE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &POLICY_LIMIT_CONSUMPTION_MODE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_enabled",
@@ -267,7 +249,6 @@ pub(crate) static INS_PLCY_LIMIT_CONSUMPTION_RULE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_enabled_for_assets",
@@ -277,7 +258,6 @@ pub(crate) static INS_PLCY_LIMIT_CONSUMPTION_RULE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_enabled_for_participants",
@@ -287,7 +267,6 @@ pub(crate) static INS_PLCY_LIMIT_CONSUMPTION_RULE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -297,7 +276,6 @@ pub(crate) static INS_PLCY_LIMIT_CONSUMPTION_RULE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_product",
@@ -307,19 +285,11 @@ pub(crate) static INS_PLCY_LIMIT_CONSUMPTION_RULE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: Some(crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(67),
-            crate::descriptor::ApiVersion::new(68),
-        )),
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for InsPlcyLimitConsumptionRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -386,10 +356,6 @@ pub(crate) static POLICY_LIMIT_CONSUMPTION_MODE_DESCRIPTOR: crate::descriptor::T
             <PolicyLimitConsumptionMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for PolicyLimitConsumptionMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

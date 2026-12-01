@@ -171,10 +171,6 @@ pub(crate) static DATA_MASK_LOCALE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         declared_values: <DataMaskLocale as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DataMaskLocale {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_MASK_LOCALE_DESCRIPTOR;
@@ -281,7 +277,6 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active_revision",
@@ -291,7 +286,6 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_records_per_object",
@@ -299,10 +293,6 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -312,7 +302,6 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -322,7 +311,6 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_snapshot_copy",
@@ -332,7 +320,6 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -342,7 +329,6 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_run_date",
@@ -352,7 +338,6 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "locale",
@@ -361,10 +346,6 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DATA_MASK_LOCALE_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -375,7 +356,6 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_type",
@@ -384,10 +364,6 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DATA_MASK_POLICY_TYPE_DESCRIPTOR,
-                )),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(68),
-                    crate::descriptor::ApiVersion::new(68),
                 )),
             },
             crate::descriptor::FieldDescriptor {
@@ -398,7 +374,6 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DATA_MASK_RUN_FREQUENCY_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "run_on_refresh",
@@ -408,7 +383,6 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduled_start",
@@ -418,16 +392,11 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DataMaskPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_MASK_POLICY_DESCRIPTOR;
@@ -495,10 +464,6 @@ pub(crate) static DATA_MASK_POLICY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         declared_values: <DataMaskPolicyType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DataMaskPolicyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -567,10 +532,6 @@ pub(crate) static DATA_MASK_RUN_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <DataMaskRunFrequency as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for DataMaskRunFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

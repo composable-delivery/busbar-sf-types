@@ -6,16 +6,18 @@
 /// The Salesforce API version these types were generated for.
 pub const API_VERSION: &str = "68.0";
 /// The API versions a document can be checked as. The last is [`API_VERSION`], the one
-/// version whose declarations these types are.
+/// version whose declarations these types are. Only the `api-versions` feature has it.
 ///
 /// A check as an earlier version, by
-/// [`undeclared_elements`](descriptor::undeclared_elements),
-/// [`undeclared_values`](descriptor::undeclared_values) or `parse_component_strict`,
-/// accepts what these types declare, less what an org is known not to declare at that
-/// version: a type, a field or an enum value whose descriptor states a range of versions
-/// without it. Most descriptors state no range, because the history is not known, and
-/// what they describe is accepted at every supported version. What an org declared
-/// only at earlier versions is not in these types, and is refused at every version.
+/// [`undeclared_elements_at`](descriptor::undeclared_elements_at),
+/// [`undeclared_values_at`](descriptor::undeclared_values_at) or
+/// `parse_component_strict_at`, accepts what these types declare, less what an org is
+/// known not to declare at that version: a type, a field or an enum value whose range
+/// of versions is known and does not contain it. Most have no range, because their
+/// history is not known, and are accepted at every supported version. What an org
+/// declared only at earlier versions is not in these types, and is refused at every
+/// version.
+#[cfg(feature = "api-versions")]
 pub const SUPPORTED_API_VERSIONS: descriptor::VersionRange = descriptor::VersionRange::new(
     descriptor::ApiVersion::new(66),
     descriptor::ApiVersion::new(68),
@@ -233,6 +235,8 @@ pub mod settings;
 pub mod sobjects;
 pub mod traits;
 pub mod values;
+#[cfg(feature = "api-versions")]
+mod version_table;
 #[cfg(any(feature = "custommetadata", feature = "objects", feature = "reports"))]
 pub mod xsi_value;
 #[cfg(any(feature = "custommetadata", feature = "objects"))]

@@ -3,7 +3,7 @@
 //! These traits can be used as bounds in API client generics to enable
 //! type-safe metadata operations.
 
-use crate::descriptor::{UnsupportedApiVersionError, UNDECLARED_MAX_DEPTH};
+use crate::descriptor::UNDECLARED_MAX_DEPTH;
 use crate::document::check_root;
 use serde::{de::DeserializeOwned, Serialize};
 use std::num::NonZeroUsize;
@@ -12,12 +12,12 @@ use thiserror::Error;
 /// The error returned by [`XmlSerializable::to_metadata_xml`] and
 /// [`XmlSerializable::from_metadata_xml`], and by the functions that read a document.
 ///
-/// No message quotes a document, so each can be logged when the document is not trusted. The
-/// messages of [`Serialize`](Self::Serialize) and [`Deserialize`](Self::Deserialize) are fixed
-/// sentences, and the underlying error, whose text can quote the document, is reachable
-/// through [`source`](std::error::Error::source). The message of
-/// [`UnsupportedApiVersion`](Self::UnsupportedApiVersion) names the version the caller gave
-/// and the supported versions.
+/// The message of a variant is a fixed sentence that names no value, so it can be logged when
+/// the document is not trusted. The underlying error, whose text can quote the document, is
+/// reachable through [`source`](std::error::Error::source).
+///
+/// The `api-versions` feature adds the variant `UnsupportedApiVersion`, whose message names
+/// the API version the caller gave and the supported versions, and quotes no document.
 #[derive(Debug, Error)]
 #[non_exhaustive]
 pub enum XmlError {
@@ -29,10 +29,11 @@ pub enum XmlError {
     Deserialize(#[source] Box<dyn std::error::Error + Send + Sync>),
     /// A document was to be checked as an API version that is not one of the
     /// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS). Only
-    /// [`undeclared_elements`](crate::descriptor::undeclared_elements) and
-    /// [`undeclared_values`](crate::descriptor::undeclared_values) return it.
+    /// [`undeclared_elements_at`](crate::descriptor::undeclared_elements_at) and
+    /// [`undeclared_values_at`](crate::descriptor::undeclared_values_at) return it.
+    #[cfg(feature = "api-versions")]
     #[error(transparent)]
-    UnsupportedApiVersion(#[from] UnsupportedApiVersionError),
+    UnsupportedApiVersion(#[from] crate::descriptor::UnsupportedApiVersionError),
 }
 
 pub use crate::component::MetadataType;

@@ -144,13 +144,13 @@ impl ParseApiVersionError {
 ///
 /// ```
 /// # #[cfg(feature = "apex")] {
-/// use busbar_sf_types::descriptor::{undeclared_elements, ApiVersion, Described};
+/// use busbar_sf_types::descriptor::{undeclared_elements_at, ApiVersion, Described};
 /// use busbar_sf_types::metadata::apex::ApexClass;
 /// use busbar_sf_types::traits::XmlError;
 ///
 /// let version = ApiVersion::new(30);
 /// let Err(XmlError::UnsupportedApiVersion(error)) =
-///     undeclared_elements(ApexClass::DESCRIPTOR, version, "<ApexClass/>")
+///     undeclared_elements_at(ApexClass::DESCRIPTOR, version, "<ApexClass/>")
 /// else {
 ///     panic!("30.0 is not a supported version");
 /// };

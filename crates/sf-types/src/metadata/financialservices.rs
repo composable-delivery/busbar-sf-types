@@ -94,10 +94,6 @@ pub(crate) static FINANCIAL_APP_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::Ty
             <FinancialAppComponentType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FinancialAppComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -157,10 +153,6 @@ pub(crate) static FINANCIAL_APP_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <FinancialAppDomain as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FinancialAppDomain {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FINANCIAL_APP_DOMAIN_DESCRIPTOR;
@@ -219,10 +211,6 @@ pub(crate) static FINANCIAL_APP_PLATFORM_TYPE_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <FinancialAppPlatformType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FinancialAppPlatformType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -285,10 +273,6 @@ pub(crate) static FINANCIAL_APP_TAB_LEVEL_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <FinancialAppTabLevel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FinancialAppTabLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -366,10 +350,6 @@ pub(crate) static FINANCIAL_APP_TAB_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <FinancialAppTabType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FinancialAppTabType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -422,7 +402,6 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "app_domain",
@@ -432,7 +411,6 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FINANCIAL_APP_DOMAIN_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -442,7 +420,6 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -452,7 +429,6 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -462,7 +438,6 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform_type",
@@ -472,7 +447,6 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FINANCIAL_APP_PLATFORM_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tabs",
@@ -482,19 +456,11 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: Some(crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(68),
-            crate::descriptor::ApiVersion::new(68),
-        )),
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FinancialAppUiConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -547,7 +513,6 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_label",
@@ -557,7 +522,6 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_order",
@@ -565,7 +529,6 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_level",
@@ -575,7 +538,6 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FINANCIAL_APP_TAB_LEVEL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_type",
@@ -585,19 +547,11 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FINANCIAL_APP_TAB_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: Some(crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(68),
-            crate::descriptor::ApiVersion::new(68),
-        )),
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FinancialAppUiTabConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -647,7 +601,6 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_type",
@@ -657,7 +610,6 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FINANCIAL_APP_COMPONENT_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_order",
@@ -665,7 +617,6 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_visible",
@@ -675,19 +626,11 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: Some(crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(68),
-            crate::descriptor::ApiVersion::new(68),
-        )),
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FinancialAppUiTabCpntConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -736,7 +679,6 @@ pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_properties",
@@ -746,7 +688,6 @@ pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_type",
@@ -756,7 +697,6 @@ pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FINANCIAL_APP_COMPONENT_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_default",
@@ -766,7 +706,6 @@ pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -776,19 +715,11 @@ pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: Some(crate::descriptor::VersionRange::new(
-            crate::descriptor::ApiVersion::new(68),
-            crate::descriptor::ApiVersion::new(68),
-        )),
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FinancialClientComponentConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -836,7 +767,6 @@ pub(crate) static FINANCIAL_EVALUATION_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -846,7 +776,6 @@ pub(crate) static FINANCIAL_EVALUATION_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -856,7 +785,6 @@ pub(crate) static FINANCIAL_EVALUATION_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "root_object",
@@ -866,16 +794,11 @@ pub(crate) static FINANCIAL_EVALUATION_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for FinancialEvaluationDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

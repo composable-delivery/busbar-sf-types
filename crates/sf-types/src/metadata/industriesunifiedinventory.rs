@@ -58,10 +58,6 @@ pub(crate) static LIFE_SCI_ASSIGNMENT_LEVEL_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <LifeSciAssignmentLevel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LifeSciAssignmentLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -124,10 +120,6 @@ pub(crate) static LIFE_SCI_CATEGORY_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <LifeSciCategoryType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LifeSciCategoryType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -159,7 +151,6 @@ pub(crate) static LIFE_SCI_CONFIG_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assignment_level",
@@ -169,16 +160,11 @@ pub(crate) static LIFE_SCI_CONFIG_ASSIGNMENT_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIFE_SCI_ASSIGNMENT_LEVEL_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LifeSciConfigAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -234,7 +220,6 @@ pub(crate) static LIFE_SCI_CONFIG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "category",
@@ -244,7 +229,6 @@ pub(crate) static LIFE_SCI_CONFIG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIFE_SCI_CONFIG_CATEGORY_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "category_label",
@@ -254,7 +238,6 @@ pub(crate) static LIFE_SCI_CONFIG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -264,7 +247,6 @@ pub(crate) static LIFE_SCI_CONFIG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -274,7 +256,6 @@ pub(crate) static LIFE_SCI_CONFIG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -284,16 +265,11 @@ pub(crate) static LIFE_SCI_CONFIG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIFE_SCI_CATEGORY_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LifeSciConfigCategory"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LifeSciConfigCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -658,10 +634,6 @@ pub(crate) static LIFE_SCI_CONFIG_CATEGORY_TYPE_DESCRIPTOR: crate::descriptor::T
             <LifeSciConfigCategoryType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LifeSciConfigCategoryType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -776,10 +748,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_DATA_TYPE_DESCRIPTOR: crate::descriptor:
             <LifeSciConfigFieldDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LifeSciConfigFieldDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -881,7 +849,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIFE_SCI_CONFIG_FIELD_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_time_value",
@@ -891,7 +858,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_value",
@@ -901,7 +867,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_name",
@@ -911,7 +876,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_value",
@@ -921,7 +885,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_boolean_value",
@@ -931,7 +894,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "integer_value",
@@ -939,7 +901,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "long_text_value",
@@ -949,7 +910,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "number_value",
@@ -959,7 +919,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_value",
@@ -969,7 +928,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "phone_value",
@@ -979,7 +937,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "picklist_value",
@@ -989,7 +946,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "text_value",
@@ -999,7 +955,6 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "url_value",
@@ -1009,16 +964,11 @@ pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LifeSciConfigFieldValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1095,7 +1045,6 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assignments",
@@ -1105,7 +1054,6 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIFE_SCI_CONFIG_ASSIGNMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_values",
@@ -1115,7 +1063,6 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -1125,7 +1072,6 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_org_level",
@@ -1135,7 +1081,6 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -1145,7 +1090,6 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "life_sci_config_category",
@@ -1155,7 +1099,6 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1165,7 +1108,6 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_config_record",
@@ -1175,7 +1117,6 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1185,16 +1126,11 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LifeSciConfigRecord"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LifeSciConfigRecord {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1270,7 +1206,6 @@ pub(crate) static PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "discrepancy_alert_type",
@@ -1280,7 +1215,6 @@ pub(crate) static PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SAMPLE_LIMIT_DISC_ALERT_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -1290,7 +1224,6 @@ pub(crate) static PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_advanced",
@@ -1300,7 +1233,6 @@ pub(crate) static PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_cloned",
@@ -1310,7 +1242,6 @@ pub(crate) static PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_law_based",
@@ -1320,7 +1251,6 @@ pub(crate) static PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1330,7 +1260,6 @@ pub(crate) static PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "priority_number",
@@ -1338,7 +1267,6 @@ pub(crate) static PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_condition",
@@ -1348,7 +1276,6 @@ pub(crate) static PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_expression",
@@ -1358,16 +1285,11 @@ pub(crate) static PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ProviderSampleLimitTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1436,10 +1358,6 @@ pub(crate) static SAMPLE_LIMIT_DISC_ALERT_TYPE_DESCRIPTOR: crate::descriptor::Ty
         declared_values: <SampleLimitDiscAlertType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for SampleLimitDiscAlertType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -251,18 +251,20 @@ fn three_components_in_a_cycle_merge_into_one_feature_named_by_their_sorted_cate
 }
 
 #[test]
-fn full_enables_every_module_feature_after_merging() {
+fn full_enables_every_module_feature_after_merging_and_api_versions() {
     for case in ["component_cycle", "api_schema_types"] {
         let generated = generate(case);
-        let module_features: BTreeSet<String> = generated
+        let mut wanted: BTreeSet<String> = generated
             .generation
             .modules
             .iter()
             .map(|m| m.feature.clone())
             .collect();
-        assert_eq!(
-            enables(&generated.generation, "full"),
-            &module_features,
+        assert!(!wanted.contains("api-versions"), "{case}: no module has it");
+        wanted.insert("api-versions".to_owned());
+        assert_eq!(enables(&generated.generation, "full"), &wanted, "{case}");
+        assert!(
+            enables(&generated.generation, "api-versions").is_empty(),
             "{case}"
         );
     }

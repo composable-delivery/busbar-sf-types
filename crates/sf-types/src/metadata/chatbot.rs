@@ -107,7 +107,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_dsl_enabled",
@@ -117,7 +116,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_template",
@@ -127,7 +125,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_type",
@@ -137,7 +134,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_ml_domain",
@@ -147,7 +143,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOCAL_ML_DOMAIN_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_source",
@@ -157,7 +152,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_SOURCE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_user",
@@ -167,7 +161,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_versions",
@@ -177,7 +170,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_VERSION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context_variables",
@@ -187,7 +179,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::CONVERSATION_CONTEXT_VARIABLE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_channel_providers",
@@ -197,7 +188,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONVERSATION_DEFINITION_CHANNEL_PROVIDER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_outbound_flow",
@@ -207,7 +197,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -217,7 +206,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -227,7 +215,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "log_private_conversation_data",
@@ -237,7 +224,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page_context_variables",
@@ -247,7 +233,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PAGE_CONTEXT_VARIABLE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rich_content_enabled",
@@ -257,7 +242,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_timeout",
@@ -265,7 +249,6 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -275,16 +258,11 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::BOT_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Bot"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Bot {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_DESCRIPTOR;
@@ -340,7 +318,6 @@ pub(crate) static BOT_BLOCK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_block_versions",
@@ -350,7 +327,6 @@ pub(crate) static BOT_BLOCK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_BLOCK_VERSION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -360,7 +336,6 @@ pub(crate) static BOT_BLOCK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon",
@@ -370,7 +345,6 @@ pub(crate) static BOT_BLOCK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -380,7 +354,6 @@ pub(crate) static BOT_BLOCK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rich_content_enabled",
@@ -390,16 +363,11 @@ pub(crate) static BOT_BLOCK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("BotBlock"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BotBlock {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_BLOCK_DESCRIPTOR;
@@ -460,7 +428,6 @@ pub(crate) static BOT_BLOCK_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_dialogs",
@@ -470,7 +437,6 @@ pub(crate) static BOT_BLOCK_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::BOT_DIALOG_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_goals",
@@ -480,7 +446,6 @@ pub(crate) static BOT_BLOCK_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONVERSATION_DEFINITION_GOAL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_languages",
@@ -490,7 +455,6 @@ pub(crate) static BOT_BLOCK_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_variables",
@@ -500,7 +464,6 @@ pub(crate) static BOT_BLOCK_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::CONVERSATION_VARIABLE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -510,7 +473,6 @@ pub(crate) static BOT_BLOCK_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ml_domain",
@@ -520,7 +482,6 @@ pub(crate) static BOT_BLOCK_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOCAL_ML_DOMAIN_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "permission_set",
@@ -530,7 +491,6 @@ pub(crate) static BOT_BLOCK_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -540,16 +500,11 @@ pub(crate) static BOT_BLOCK_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONV_DEF_BLOCK_VERSION_STATUS_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BotBlockVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_BLOCK_VERSION_DESCRIPTOR;
@@ -592,7 +547,6 @@ pub(crate) static BOT_DIALOG_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -602,7 +556,6 @@ pub(crate) static BOT_DIALOG_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -612,16 +565,11 @@ pub(crate) static BOT_DIALOG_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BotDialogGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_DIALOG_GROUP_DESCRIPTOR;
@@ -686,10 +634,6 @@ pub(crate) static BOT_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <BotSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BotSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_SOURCE_TYPE_DESCRIPTOR;
@@ -780,7 +724,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_type",
@@ -790,7 +733,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_dialog_groups",
@@ -800,7 +742,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_DIALOG_GROUP_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_dialogs",
@@ -810,7 +751,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::BOT_DIALOG_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context_variables",
@@ -820,7 +760,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::CONVERSATION_CONTEXT_VARIABLE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_goals",
@@ -830,7 +769,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONVERSATION_DEFINITION_GOAL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_languages",
@@ -840,7 +778,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_system_dialogs",
@@ -850,7 +787,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONVERSATION_SYSTEM_DIALOG_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_variables",
@@ -860,7 +796,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::CONVERSATION_VARIABLE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -870,7 +805,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entry_dialog",
@@ -880,7 +814,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon",
@@ -890,7 +823,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "main_menu_dialog",
@@ -900,7 +832,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -910,7 +841,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ml_domain",
@@ -920,7 +850,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOCAL_ML_DOMAIN_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "permission_set",
@@ -930,7 +859,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rich_content_enabled",
@@ -940,7 +868,6 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -950,16 +877,11 @@ pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::BOT_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("BotTemplate"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BotTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_TEMPLATE_DESCRIPTOR;
@@ -1163,7 +1085,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "article_answers_gpt_enabled",
@@ -1173,7 +1094,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_dialog_groups",
@@ -1183,7 +1103,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_DIALOG_GROUP_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_dialogs",
@@ -1193,7 +1112,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::BOT_DIALOG_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "citations_enabled",
@@ -1203,7 +1121,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "company",
@@ -1213,7 +1130,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_definition_planners",
@@ -1223,7 +1139,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONVERSATION_DEFINITION_PLANNER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_goals",
@@ -1233,7 +1148,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONVERSATION_DEFINITION_GOAL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_system_dialogs",
@@ -1243,7 +1157,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONVERSATION_SYSTEM_DIALOG_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_variables",
@@ -1253,7 +1166,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::CONVERSATION_VARIABLE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "copilot_primary_language",
@@ -1263,7 +1175,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::LANGUAGE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "copilot_secondary_languages",
@@ -1273,7 +1184,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_std_obj_for_contact_id_fltr_enabled",
@@ -1283,7 +1193,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entry_dialog",
@@ -1293,7 +1202,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "initial_intent_detection_enabled",
@@ -1303,7 +1211,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "intent_disambiguation_enabled",
@@ -1313,7 +1220,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "intent_threshold",
@@ -1323,7 +1229,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "intent_v_3_enabled",
@@ -1333,7 +1238,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_script_compatible_agent",
@@ -1343,7 +1247,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "knowledge_action_enabled",
@@ -1353,7 +1256,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "knowledge_fallback_enabled",
@@ -1363,7 +1265,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "main_menu_dialog",
@@ -1373,7 +1274,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "nlp_providers",
@@ -1383,7 +1283,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONVERSATION_DEFINITION_NLP_PROVIDER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "response_delay_milliseconds",
@@ -1391,7 +1290,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "role",
@@ -1401,7 +1299,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "small_talk_enabled",
@@ -1411,7 +1308,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "static_prompts_enabled",
@@ -1421,7 +1317,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "stop_rec_prompts",
@@ -1431,7 +1326,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "stop_welcome_prompts",
@@ -1441,7 +1335,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "surfaces_enabled",
@@ -1451,7 +1344,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tone_type",
@@ -1461,7 +1353,6 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::GEN_AI_BOT_TONE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "welcome_recommendations",
@@ -1471,22 +1362,11 @@ pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &WELCOME_RECOMMENDATION_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("BotVersion"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[crate::descriptor::MemberVersions::new(
-            "aiAgentFieldLevelRecordAccesses",
-            crate::descriptor::VersionRange::new(
-                crate::descriptor::ApiVersion::new(66),
-                crate::descriptor::ApiVersion::new(67),
-            ),
-        )],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BotVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_VERSION_DESCRIPTOR;
@@ -1552,10 +1432,6 @@ pub(crate) static CONV_DEF_BLOCK_VERSION_STATUS_DESCRIPTOR: crate::descriptor::T
             <ConvDefBlockVersionStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ConvDefBlockVersionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1590,7 +1466,6 @@ pub(crate) static CONVERSATION_DEFINITION_CHANNEL_PROVIDER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chat_button_name",
@@ -1598,16 +1473,11 @@ pub(crate) static CONVERSATION_DEFINITION_CHANNEL_PROVIDER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for ConversationDefinitionChannelProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1639,7 +1509,6 @@ pub(crate) static CONVERSATION_DEFINITION_GOAL_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1649,16 +1518,11 @@ pub(crate) static CONVERSATION_DEFINITION_GOAL_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ConversationDefinitionGoal {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1701,7 +1565,6 @@ pub(crate) static CONVERSATION_DEFINITION_NLP_PROVIDER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &crate::common::LANGUAGE_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "nlp_provider_name",
@@ -1709,7 +1572,6 @@ pub(crate) static CONVERSATION_DEFINITION_NLP_PROVIDER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "nlp_provider_type",
@@ -1719,16 +1581,11 @@ pub(crate) static CONVERSATION_DEFINITION_NLP_PROVIDER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &CONVERSATION_DEFINITION_NLP_PROVIDER_TYPE_DESCRIPTOR,
             )),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for ConversationDefinitionNlpProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1792,10 +1649,6 @@ pub(crate) static CONVERSATION_DEFINITION_NLP_PROVIDER_TYPE_DESCRIPTOR:
         <ConversationDefinitionNlpProviderType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for ConversationDefinitionNlpProviderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1822,15 +1675,10 @@ pub(crate) static CONVERSATION_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ConversationDefinitionPlanner {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1862,7 +1710,6 @@ pub(crate) static CONVERSATION_SYSTEM_DIALOG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1872,16 +1719,11 @@ pub(crate) static CONVERSATION_SYSTEM_DIALOG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONVERSATION_SYSTEM_DIALOG_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ConversationSystemDialog {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1964,10 +1806,6 @@ pub(crate) static CONVERSATION_SYSTEM_DIALOG_TYPE_DESCRIPTOR: crate::descriptor:
             <ConversationSystemDialogType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ConversationSystemDialogType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2006,7 +1844,6 @@ pub(crate) static EINSTEIN_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_unlikely_to_close_this_month",
@@ -2016,16 +1853,11 @@ pub(crate) static EINSTEIN_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EinsteinDealInsights"),
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for EinsteinDealInsightsSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2072,7 +1904,6 @@ pub(crate) static LOCAL_ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ml_intents",
@@ -2082,7 +1913,6 @@ pub(crate) static LOCAL_ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_INTENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ml_slot_classes",
@@ -2092,7 +1922,6 @@ pub(crate) static LOCAL_ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_SLOT_CLASS_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2102,16 +1931,11 @@ pub(crate) static LOCAL_ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LocalMlDomain {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOCAL_ML_DOMAIN_DESCRIPTOR;
@@ -2154,7 +1978,6 @@ pub(crate) static ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2164,7 +1987,6 @@ pub(crate) static ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2174,7 +1996,6 @@ pub(crate) static ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ml_intents",
@@ -2184,7 +2005,6 @@ pub(crate) static ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_INTENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ml_slot_classes",
@@ -2194,16 +2014,11 @@ pub(crate) static ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_SLOT_CLASS_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("MlDomain"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MlDomain {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_DOMAIN_DESCRIPTOR;
@@ -2250,7 +2065,6 @@ pub(crate) static ML_INTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -2260,7 +2074,6 @@ pub(crate) static ML_INTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2270,7 +2083,6 @@ pub(crate) static ML_INTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ml_intent_utterances",
@@ -2280,7 +2092,6 @@ pub(crate) static ML_INTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_INTENT_UTTERANCE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_ml_intents",
@@ -2290,16 +2101,11 @@ pub(crate) static ML_INTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_RELATED_INTENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MlIntent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_INTENT_DESCRIPTOR;
@@ -2335,7 +2141,6 @@ pub(crate) static ML_INTENT_UTTERANCE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::LANGUAGE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "utterance",
@@ -2345,16 +2150,11 @@ pub(crate) static ML_INTENT_UTTERANCE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MlIntentUtterance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_INTENT_UTTERANCE_DESCRIPTOR;
@@ -2380,15 +2180,10 @@ pub(crate) static ML_RELATED_INTENT_DESCRIPTOR: crate::descriptor::TypeDescripto
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MlRelatedIntent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_RELATED_INTENT_DESCRIPTOR;
@@ -2442,7 +2237,6 @@ pub(crate) static ML_SLOT_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_SLOT_CLASS_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2452,7 +2246,6 @@ pub(crate) static ML_SLOT_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -2462,7 +2255,6 @@ pub(crate) static ML_SLOT_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "extraction_regex",
@@ -2472,7 +2264,6 @@ pub(crate) static ML_SLOT_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "extraction_type",
@@ -2482,7 +2273,6 @@ pub(crate) static ML_SLOT_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_SLOT_CLASS_EXTRACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2492,7 +2282,6 @@ pub(crate) static ML_SLOT_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ml_slot_class_values",
@@ -2502,16 +2291,11 @@ pub(crate) static ML_SLOT_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ML_SLOT_CLASS_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MlSlotClass {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_SLOT_CLASS_DESCRIPTOR;
@@ -2586,10 +2370,6 @@ pub(crate) static ML_SLOT_CLASS_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <MlSlotClassDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MlSlotClassDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2653,10 +2433,6 @@ pub(crate) static ML_SLOT_CLASS_EXTRACTION_TYPE_DESCRIPTOR: crate::descriptor::T
             <MlSlotClassExtractionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MlSlotClassExtractionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2694,7 +2470,6 @@ pub(crate) static ML_SLOT_CLASS_VALUE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SYNONYM_GROUP_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "synonym_groups",
@@ -2704,7 +2479,6 @@ pub(crate) static ML_SLOT_CLASS_VALUE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SYNONYM_GROUP_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -2714,16 +2488,11 @@ pub(crate) static ML_SLOT_CLASS_VALUE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for MlSlotClassValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_SLOT_CLASS_VALUE_DESCRIPTOR;
@@ -2768,7 +2537,6 @@ pub(crate) static PAGE_CONTEXT_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -2778,7 +2546,6 @@ pub(crate) static PAGE_CONTEXT_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::CONVERSATION_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2788,7 +2555,6 @@ pub(crate) static PAGE_CONTEXT_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -2798,7 +2564,6 @@ pub(crate) static PAGE_CONTEXT_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2808,16 +2573,11 @@ pub(crate) static PAGE_CONTEXT_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for PageContextVariable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2848,15 +2608,10 @@ pub(crate) static WELCOME_RECOMMENDATION_DESCRIPTOR: crate::descriptor::TypeDesc
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for WelcomeRecommendation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

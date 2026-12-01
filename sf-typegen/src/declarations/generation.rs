@@ -200,6 +200,7 @@ fn describe(
     files_written: Vec<PathBuf>,
     files_removed: Vec<PathBuf>,
     requirements: RequirementsReport,
+    unlisted_api_versions: Vec<String>,
 ) -> Generation {
     let path_of = |id: usize| {
         model.types.get(id).map(|t| TypePath {
@@ -304,6 +305,7 @@ fn describe(
         requirements,
         document_types: documents.facts(model),
         unparsed_children: documents.unparsed.clone(),
+        unlisted_api_versions,
     }
 }
 
@@ -470,7 +472,8 @@ pub struct Generation {
     /// The generated crate's Cargo `[features]` table: each feature the generator owns,
     /// mapped to the features it enables.
     ///
-    /// The generator owns every module feature, every alias of one, and `full`; any other
+    /// The generator owns every module feature, every alias of one, `api-versions` and `full`;
+    /// any other
     /// entry of the manifest's table (`default`, `schemars`, an aggregate such as
     /// `deployments`) is kept as it is and is not listed here. Ownership is by name: an
     /// existing entry whose name the generator computes is rewritten, whoever wrote it, so no
@@ -503,7 +506,9 @@ pub struct Generation {
     ///    digits, `_`, `-` and `+` (to be confirmed against the "Features" chapter of the
     ///    Cargo reference). On today's `@salesforce/types` and `@salesforce/packaging`
     ///    declarations the graph after placement is acyclic and nothing merges.
-    /// 5. `full` enables every module feature after merging.
+    /// 5. `api-versions` has no module and enables nothing: it compiles the generated
+    ///    `version_table.rs` and the hand-written code that reads it.
+    /// 6. `full` enables every module feature after merging, and `api-versions`.
     pub features: BTreeMap<String, BTreeSet<String>>,
     /// Every field generated as `serde_json::Value`, with the reason, ordered by owner and
     /// field.
@@ -534,6 +539,11 @@ pub struct Generation {
     /// Every child type of the registry that has no document type, ordered by parent and name,
     /// each with the reason. See [`DeclarationSources::with_registry`].
     pub unparsed_children: Vec<UnparsedChild>,
+    /// Every entry of the API version history that names nothing generated, which the
+    /// generated version table therefore leaves out, in ascending order: a type as its name, a
+    /// field as `Type: field` and an enum value as `Enum: value`. Empty without a history. See
+    /// [`DeclarationSources::with_api_versions`].
+    pub unlisted_api_versions: Vec<String>,
 }
 
 impl DeclarationSources {
@@ -720,7 +730,7 @@ impl DeclarationSources {
                 path: Path::new(env!("CARGO_MANIFEST_DIR")).join("describe/api-version.txt"),
                 source: std::io::Error::other(e.to_string()),
             })?;
-        let versions = Versions::new(self.api_versions(), &api_version)?;
+        let versions = Versions::new(self.api_versions(), &api_version)?.table(&model.types);
         let declared = declared_items(&model, &api_version)?;
         let documents = self
             .registry()
@@ -780,6 +790,7 @@ impl DeclarationSources {
             files_written,
             files_removed,
             requirements,
+            versions.lacking,
         ))
     }
 
@@ -879,6 +890,7 @@ impl DeclarationSources {
                 Vec::new(),
                 Vec::new(),
                 RequirementsReport::default(),
+                Vec::new(),
             )
             .types,
             records,

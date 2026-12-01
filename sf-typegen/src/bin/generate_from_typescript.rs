@@ -319,6 +319,13 @@ fn summarize(generation: &Generation) {
             child.name, child.parent, child.reason
         );
     }
+    println!(
+        "{} entries of the API version history name nothing generated and are not in the version table",
+        generation.unlisted_api_versions.len()
+    );
+    for entry in &generation.unlisted_api_versions {
+        println!("  not in the version table: {entry}");
+    }
     let requirements = &generation.requirements;
     if requirements.requirements_given && !requirements.baseline_given {
         println!("no baseline file was given: no component is assigned by requirement");

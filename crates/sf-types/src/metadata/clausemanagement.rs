@@ -44,7 +44,6 @@ pub(crate) static CLAUSE_CATG_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -54,7 +53,6 @@ pub(crate) static CLAUSE_CATG_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -64,7 +62,6 @@ pub(crate) static CLAUSE_CATG_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -74,7 +71,6 @@ pub(crate) static CLAUSE_CATG_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_type",
@@ -84,16 +80,11 @@ pub(crate) static CLAUSE_CATG_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CLM_CATEGORY_USAGE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ClauseCatgConfiguration"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ClauseCatgConfiguration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -162,10 +153,6 @@ pub(crate) static CLM_CATEGORY_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <ClmCategoryUsageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ClmCategoryUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

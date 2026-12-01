@@ -1,21 +1,17 @@
 //! `undeclared_elements` against inline metadata documents, with every feature enabled.
 
 use busbar_sf_types::descriptor::{
-    undeclared_elements, ApiVersion, Described, TypeDescriptor, UNDECLARED_MAX_DEPTH,
-    UNDECLARED_MAX_NAME_LEN, UNDECLARED_MAX_REPORTED,
+    undeclared_elements, Described, TypeDescriptor, UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN,
+    UNDECLARED_MAX_REPORTED,
 };
 use busbar_sf_types::metadata::apex::ApexClass;
 use busbar_sf_types::metadata::objects::CustomObject;
 use busbar_sf_types::traits::XmlError;
-use busbar_sf_types::SUPPORTED_API_VERSIONS;
-
-/// The API version every document here is checked as: the latest.
-const LATEST: ApiVersion = SUPPORTED_API_VERSIONS.until();
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 
 fn paths(descriptor: &'static TypeDescriptor, xml: &str) -> Vec<String> {
-    undeclared_elements(descriptor, LATEST, xml)
+    undeclared_elements(descriptor, xml)
         .expect("the document is well-formed")
         .iter()
         .map(|element| element.path().to_owned())
@@ -145,7 +141,7 @@ fn malformed_xml_is_an_error() {
     ] {
         assert!(
             matches!(
-                undeclared_elements(ApexClass::DESCRIPTOR, LATEST, xml),
+                undeclared_elements(ApexClass::DESCRIPTOR, xml),
                 Err(XmlError::Deserialize(_))
             ),
             "{xml:?} is not well-formed"
@@ -163,7 +159,7 @@ fn a_document_with_no_root_is_an_error() {
     ] {
         assert!(
             matches!(
-                undeclared_elements(ApexClass::DESCRIPTOR, LATEST, xml),
+                undeclared_elements(ApexClass::DESCRIPTOR, xml),
                 Err(XmlError::Deserialize(_))
             ),
             "{xml:?} has no root"
@@ -175,7 +171,7 @@ fn a_document_with_no_root_is_an_error() {
 fn an_element_after_the_root_is_an_error() {
     let xml = "<ApexClass/><ApexClass/>";
     assert!(matches!(
-        undeclared_elements(ApexClass::DESCRIPTOR, LATEST, xml),
+        undeclared_elements(ApexClass::DESCRIPTOR, xml),
         Err(XmlError::Deserialize(_))
     ));
 }
@@ -245,11 +241,7 @@ fn a_document_at_the_depth_limit_is_read_and_one_deeper_is_an_error() {
         paths(ApexClass::DESCRIPTOR, &nested(UNDECLARED_MAX_DEPTH)),
         ["ApexClass/x"]
     );
-    match undeclared_elements(
-        ApexClass::DESCRIPTOR,
-        LATEST,
-        &nested(UNDECLARED_MAX_DEPTH + 1),
-    ) {
+    match undeclared_elements(ApexClass::DESCRIPTOR, &nested(UNDECLARED_MAX_DEPTH + 1)) {
         Err(error @ XmlError::Deserialize(_)) => {
             assert!(!error.to_string().contains("128"), "{error}");
             let cause = std::error::Error::source(&error).expect("the refusal is the source");
@@ -275,7 +267,7 @@ fn a_deep_unchecked_subtree_within_the_limit_is_reported_once() {
         "</y>".repeat(UNDECLARED_MAX_DEPTH - 2)
     );
     assert!(matches!(
-        undeclared_elements(ApexClass::DESCRIPTOR, LATEST, &too_deep),
+        undeclared_elements(ApexClass::DESCRIPTOR, &too_deep),
         Err(XmlError::Deserialize(_))
     ));
 }
@@ -292,7 +284,7 @@ fn an_element_name_over_the_limit_is_an_error_that_does_not_quote_it() {
     let long = "n".repeat(UNDECLARED_MAX_NAME_LEN + 1);
     assert_eq!(long.len(), 256);
     let xml = format!("<ApexClass><{long}/></ApexClass>");
-    match undeclared_elements(ApexClass::DESCRIPTOR, LATEST, &xml) {
+    match undeclared_elements(ApexClass::DESCRIPTOR, &xml) {
         Err(error @ XmlError::Deserialize(_)) => {
             assert!(!error.to_string().contains(&long));
             let cause = std::error::Error::source(&error).expect("the refusal is the source");

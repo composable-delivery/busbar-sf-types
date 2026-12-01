@@ -41,7 +41,6 @@ pub(crate) static INVENTORY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_ocib_2_c_integration",
@@ -51,7 +50,6 @@ pub(crate) static INVENTORY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_omni_channel_inventory",
@@ -61,16 +59,11 @@ pub(crate) static INVENTORY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Inventory"),
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for InventorySettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &INVENTORY_SETTINGS_DESCRIPTOR;

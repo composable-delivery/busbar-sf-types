@@ -6,19 +6,15 @@
 use busbar_sf_types::common::ActionOverrideType;
 use busbar_sf_types::declared_enum::DeclaredEnum;
 use busbar_sf_types::descriptor::{
-    catalog, undeclared_elements, undeclared_values, ApiVersion, Described, FieldDescriptor,
-    FieldTarget, Multiplicity, Presence, TypeDescriptor, TypeKind, TypeRef, UNDECLARED_MAX_DEPTH,
+    catalog, undeclared_elements, undeclared_values, Described, FieldDescriptor, FieldTarget,
+    Multiplicity, Presence, TypeDescriptor, TypeKind, TypeRef, UNDECLARED_MAX_DEPTH,
     UNDECLARED_MAX_NAME_LEN, UNDECLARED_MAX_REPORTED,
 };
 use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
 use busbar_sf_types::metadata::objects::{CustomObject, CustomObjectTranslation, Gender};
 use busbar_sf_types::metadata::reports::Report;
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
-use busbar_sf_types::SUPPORTED_API_VERSIONS;
 use std::error::Error;
-
-/// The API version every document here is checked as: the latest.
-const LATEST: ApiVersion = SUPPORTED_API_VERSIONS.until();
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 const XSI: &str = "http://www.w3.org/2001/XMLSchema-instance";
@@ -34,7 +30,7 @@ fn document(root: &str, body: &str) -> String {
 
 /// `(path, Rust name of the enum)` of each undeclared value, in the order returned.
 fn found(descriptor: &'static TypeDescriptor, xml: &str) -> Vec<(String, &'static str)> {
-    undeclared_values(descriptor, LATEST, xml)
+    undeclared_values(descriptor, xml)
         .expect("the document is well-formed")
         .iter()
         .map(|value| (value.path().to_owned(), value.enum_type().rust_name()))
@@ -109,7 +105,7 @@ fn an_undeclared_value_is_reported_with_its_path_and_its_enum() {
 
 #[test]
 fn the_reported_value_names_the_enum_descriptor_and_not_the_text() {
-    let values = undeclared_values(ApexClass::DESCRIPTOR, LATEST, &apex_class("s3cret-text"))
+    let values = undeclared_values(ApexClass::DESCRIPTOR, &apex_class("s3cret-text"))
         .expect("the document is well-formed");
     let [value] = values.as_slice() else {
         panic!("{values:?}");
@@ -158,8 +154,8 @@ fn a_value_is_reported_exactly_when_a_typed_read_refuses_it_and_both_hold_the_sa
     ];
     for spelling in spellings {
         let xml = apex_class(spelling);
-        let values = undeclared_values(ApexClass::DESCRIPTOR, LATEST, &xml)
-            .expect("the document is well-formed");
+        let values =
+            undeclared_values(ApexClass::DESCRIPTOR, &xml).expect("the document is well-formed");
         match ApexClass::from_metadata_xml(&xml) {
             Ok(class) => assert!(
                 values.is_empty(),
@@ -353,7 +349,7 @@ fn nothing_is_checked_inside_an_undeclared_element() {
 fn the_text_of_a_child_of_an_enum_element_is_not_part_of_the_value() {
     let xml = document("ApexClass", "<status>Active<extra>Retired</extra></status>");
     assert_eq!(found(ApexClass::DESCRIPTOR, &xml), Vec::new());
-    let elements = undeclared_elements(ApexClass::DESCRIPTOR, LATEST, &xml).expect("well-formed");
+    let elements = undeclared_elements(ApexClass::DESCRIPTOR, &xml).expect("well-formed");
     assert_eq!(elements.len(), 1);
     assert_eq!(elements[0].path(), "ApexClass/status/extra");
 }
@@ -375,12 +371,12 @@ fn a_namespace_prefix_is_not_part_of_the_path() {
 fn the_report_stops_at_the_cap_and_the_rest_of_the_document_is_still_read() {
     let items = "<aggregateTypes>Typical</aggregateTypes>".repeat(UNDECLARED_MAX_REPORTED + 5);
     let report = |after: &str| document("Report", &format!("<columns>{items}</columns>{after}"));
-    let values = undeclared_values(Report::DESCRIPTOR, LATEST, &report("")).expect("well-formed");
+    let values = undeclared_values(Report::DESCRIPTOR, &report("")).expect("well-formed");
     assert_eq!(values.len(), UNDECLARED_MAX_REPORTED);
 
     let too_long = format!("<{}/>", "n".repeat(UNDECLARED_MAX_NAME_LEN + 1));
     assert!(matches!(
-        undeclared_values(Report::DESCRIPTOR, LATEST, &report(&too_long)),
+        undeclared_values(Report::DESCRIPTOR, &report(&too_long)),
         Err(XmlError::Deserialize(_))
     ));
 }
@@ -393,9 +389,9 @@ fn a_document_the_element_check_refuses_is_refused() {
         "</y>".repeat(UNDECLARED_MAX_DEPTH)
     );
     for xml in [too_deep.as_str(), "this is not xml", "<ApexClass>"] {
-        assert!(undeclared_elements(ApexClass::DESCRIPTOR, LATEST, xml).is_err());
+        assert!(undeclared_elements(ApexClass::DESCRIPTOR, xml).is_err());
         assert!(matches!(
-            undeclared_values(ApexClass::DESCRIPTOR, LATEST, xml),
+            undeclared_values(ApexClass::DESCRIPTOR, xml),
             Err(XmlError::Deserialize(_))
         ));
     }

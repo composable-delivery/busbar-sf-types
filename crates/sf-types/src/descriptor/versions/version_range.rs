@@ -6,8 +6,11 @@ use std::fmt;
 
 /// The API versions from [`since`](Self::since) to [`until`](Self::until), both included.
 ///
-/// A [`TypeDescriptor`](super::TypeDescriptor), a [`FieldDescriptor`](super::FieldDescriptor)
-/// or a value of an enum has one when an org is known not to declare it at one of the
+/// A type, a field or a value of an enum has one, which
+/// [`TypeDescriptor::versions`](crate::descriptor::TypeDescriptor::versions),
+/// [`field_versions`](crate::descriptor::TypeDescriptor::field_versions) and
+/// [`value_versions`](crate::descriptor::TypeDescriptor::value_versions) return, when an org
+/// is known not to declare it at one of the
 /// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS): the supported versions at which
 /// the org is not known to lack the type, the field or the value. It prints as `66.0 to 68.0`,
 /// or as `68.0` when it holds one version.

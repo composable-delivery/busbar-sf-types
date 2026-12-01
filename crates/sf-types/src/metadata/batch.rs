@@ -61,10 +61,6 @@ pub(crate) static CAPACITY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <CapacityType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for CapacityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CAPACITY_TYPE_DESCRIPTOR;
@@ -90,15 +86,10 @@ pub(crate) static PUBLIC_GROUPS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for PublicGroups {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PUBLIC_GROUPS_DESCRIPTOR;
@@ -167,7 +158,6 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -177,7 +167,6 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_include_bosses",
@@ -187,7 +176,6 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_send_email_to_members",
@@ -197,7 +185,6 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "email",
@@ -207,7 +194,6 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -217,7 +203,6 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queue_members",
@@ -227,7 +212,6 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &QUEUE_MEMBERS_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queue_routing_config",
@@ -237,7 +221,6 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queue_sobject",
@@ -247,16 +230,11 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &QUEUE_SOBJECT_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Queue"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Queue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUEUE_DESCRIPTOR;
@@ -311,7 +289,6 @@ pub(crate) static QUEUE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PUBLIC_GROUPS_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "role_and_subordinates",
@@ -321,7 +298,6 @@ pub(crate) static QUEUE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ROLE_AND_SUBORDINATES_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "role_and_subordinates_internal",
@@ -331,7 +307,6 @@ pub(crate) static QUEUE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ROLE_AND_SUBORDINATES_INTERNAL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "roles",
@@ -341,7 +316,6 @@ pub(crate) static QUEUE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ROLES_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "users",
@@ -351,16 +325,11 @@ pub(crate) static QUEUE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &USERS_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for QueueMembers {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUEUE_MEMBERS_DESCRIPTOR;
@@ -495,7 +464,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capacity_percentage",
@@ -505,7 +473,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capacity_type",
@@ -515,7 +482,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CAPACITY_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capacity_weight",
@@ -525,7 +491,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "drop_additional_skills_timeout",
@@ -533,7 +498,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_attribute_based",
@@ -543,7 +507,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -553,7 +516,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "paused_capacity_percentage",
@@ -563,7 +525,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "paused_capacity_weight",
@@ -573,7 +534,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "push_timeout",
@@ -581,7 +541,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queue_overflow_assignee",
@@ -591,7 +550,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "routing_model",
@@ -601,7 +559,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ROUTING_MODEL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "routing_priority",
@@ -609,7 +566,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "skills",
@@ -619,7 +575,6 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &QUEUE_ROUTING_CONFIG_SKILL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_overflow_assignee",
@@ -629,16 +584,11 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("QueueRoutingConfig"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for QueueRoutingConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUEUE_ROUTING_CONFIG_DESCRIPTOR;
@@ -670,15 +620,10 @@ pub(crate) static QUEUE_ROUTING_CONFIG_SKILL_DESCRIPTOR: crate::descriptor::Type
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for QueueRoutingConfigSkill {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -705,15 +650,10 @@ pub(crate) static QUEUE_SOBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for QueueSobject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUEUE_SOBJECT_DESCRIPTOR;
@@ -739,15 +679,10 @@ pub(crate) static ROLE_AND_SUBORDINATES_DESCRIPTOR: crate::descriptor::TypeDescr
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for RoleAndSubordinates {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -774,15 +709,10 @@ pub(crate) static ROLE_AND_SUBORDINATES_INTERNAL_DESCRIPTOR: crate::descriptor::
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for RoleAndSubordinatesInternal {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -809,15 +739,10 @@ pub(crate) static ROLES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Roles {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ROLES_DESCRIPTOR;
@@ -883,10 +808,6 @@ pub(crate) static ROUTING_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <RoutingModel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for RoutingModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ROUTING_MODEL_DESCRIPTOR;
@@ -912,15 +833,10 @@ pub(crate) static USERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for Users {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &USERS_DESCRIPTOR;

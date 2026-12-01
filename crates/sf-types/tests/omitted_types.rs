@@ -1,7 +1,7 @@
 //! The types and elements that the omissions file declares: each is read from a fixture
 //! document, written back, and updated with one changed value.
 
-use busbar_sf_types::descriptor::{undeclared_elements, ApiVersion, Described};
+use busbar_sf_types::descriptor::{undeclared_elements, Described};
 use busbar_sf_types::document::Document;
 use busbar_sf_types::metadata::features::{
     FeatureParameterBoolean, FeatureParameterDataflowDirection,
@@ -11,10 +11,6 @@ use busbar_sf_types::metadata::lwc::{
 };
 use busbar_sf_types::metadata::objects::CustomObjectTranslation;
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
-use busbar_sf_types::SUPPORTED_API_VERSIONS;
-
-/// The API version every document here is checked as: the latest.
-const LATEST: ApiVersion = SUPPORTED_API_VERSIONS.until();
 
 /// A bundle with two properties that carry only attributes, and `objects` after them.
 const BUNDLE_WITH_PROPERTIES: &str =
@@ -343,7 +339,7 @@ fn an_attribute_member_is_not_undeclared_content() {
         BUNDLE_WITH_ACTION_TYPE,
         BUNDLE_WITH_OBJECTS_FIRST,
     ] {
-        let found = undeclared_elements(LightningComponentBundle::DESCRIPTOR, LATEST, text)
+        let found = undeclared_elements(LightningComponentBundle::DESCRIPTOR, text)
             .expect("the document is checked");
         assert!(found.is_empty(), "{found:?}");
     }
@@ -355,19 +351,15 @@ fn an_attribute_the_type_does_not_declare_is_not_reported_and_an_element_of_its_
         r#"<targetConfig targets="lightning__RecordPage">"#,
         r#"<targetConfig targets="lightning__RecordPage" unknown="x">"#,
     );
-    let found = undeclared_elements(
-        LightningComponentBundle::DESCRIPTOR,
-        LATEST,
-        &with_attribute,
-    )
-    .expect("the document is checked");
+    let found = undeclared_elements(LightningComponentBundle::DESCRIPTOR, &with_attribute)
+        .expect("the document is checked");
     assert!(found.is_empty(), "{found:?}");
 
     let with_element = BUNDLE_WITH_PROPERTIES.replace(
         r#"<targetConfig targets="lightning__RecordPage">"#,
         r#"<targetConfig targets="lightning__RecordPage"><targets>x</targets>"#,
     );
-    let found = undeclared_elements(LightningComponentBundle::DESCRIPTOR, LATEST, &with_element)
+    let found = undeclared_elements(LightningComponentBundle::DESCRIPTOR, &with_element)
         .expect("the document is checked");
     let paths: Vec<&str> = found.iter().map(|element| element.path()).collect();
     assert_eq!(

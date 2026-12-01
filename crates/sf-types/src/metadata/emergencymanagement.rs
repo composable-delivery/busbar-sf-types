@@ -42,7 +42,6 @@ pub(crate) static SERVICE_MGMT_KNWLG_ARTCL_CONFIG_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -52,7 +51,6 @@ pub(crate) static SERVICE_MGMT_KNWLG_ARTCL_CONFIG_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "knowledge_article_record_type",
@@ -62,7 +60,6 @@ pub(crate) static SERVICE_MGMT_KNWLG_ARTCL_CONFIG_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -72,7 +69,6 @@ pub(crate) static SERVICE_MGMT_KNWLG_ARTCL_CONFIG_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "root_cause_field",
@@ -82,7 +78,6 @@ pub(crate) static SERVICE_MGMT_KNWLG_ARTCL_CONFIG_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "work_around_field",
@@ -92,16 +87,11 @@ pub(crate) static SERVICE_MGMT_KNWLG_ARTCL_CONFIG_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ServiceMgmtKnwlgArtclConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -136,15 +126,10 @@ pub(crate) static SERVICE_MGMT_KNWLG_ARTCL_CONFIG_SETTINGS_DESCRIPTOR:
         presence: crate::descriptor::Presence::Optional,
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-        versions: None,
     }],
     declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("ServiceMgmtKnwlgArtclConfig"),
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for ServiceMgmtKnwlgArtclConfigSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

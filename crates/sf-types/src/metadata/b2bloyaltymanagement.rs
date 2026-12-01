@@ -73,7 +73,6 @@ pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "benefit_action_parameters",
@@ -83,7 +82,6 @@ pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BENEFIT_ACTION_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -93,7 +91,6 @@ pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_definition",
@@ -103,7 +100,6 @@ pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -113,7 +109,6 @@ pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_benefit_expiration_allowed",
@@ -123,7 +118,6 @@ pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_benefit_update_allowed",
@@ -133,7 +127,6 @@ pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -143,7 +136,6 @@ pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "member_benefit_variable_name",
@@ -153,7 +145,6 @@ pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_type",
@@ -163,7 +154,6 @@ pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -173,16 +163,11 @@ pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("BenefitAction"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BenefitAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BENEFIT_ACTION_DESCRIPTOR;
@@ -273,10 +258,6 @@ pub(crate) static BENEFIT_ACTION_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <BenefitActionDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BenefitActionDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -328,7 +309,6 @@ pub(crate) static BENEFIT_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BENEFIT_ACTION_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -338,7 +318,6 @@ pub(crate) static BENEFIT_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -348,7 +327,6 @@ pub(crate) static BENEFIT_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_name",
@@ -358,7 +336,6 @@ pub(crate) static BENEFIT_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_values",
@@ -368,7 +345,6 @@ pub(crate) static BENEFIT_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BENEFIT_ACTION_PARAMETER_VALUE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "picklist_name",
@@ -378,16 +354,11 @@ pub(crate) static BENEFIT_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BenefitActionParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -414,15 +385,10 @@ pub(crate) static BENEFIT_ACTION_PARAMETER_VALUE_DESCRIPTOR: crate::descriptor::
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BenefitActionParameterValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1026,10 +992,6 @@ pub(crate) static BUSINESS_KNOWLEDGE_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <BusinessKnowledgeModel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for BusinessKnowledgeModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1059,7 +1021,6 @@ pub(crate) static EXPLAINABILITY_MESSAGE_TEMPLATE_TOKEN_MAPPING_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "resource_reference",
@@ -1067,16 +1028,11 @@ pub(crate) static EXPLAINABILITY_MESSAGE_TEMPLATE_TOKEN_MAPPING_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for ExplainabilityMessageTemplateTokenMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1126,7 +1082,6 @@ pub(crate) static EXPRESSION_SET_ADVANCED_CONDITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria",
@@ -1136,7 +1091,6 @@ pub(crate) static EXPRESSION_SET_ADVANCED_CONDITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_CONDITION_CRITERIA_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "error_message",
@@ -1146,7 +1100,6 @@ pub(crate) static EXPRESSION_SET_ADVANCED_CONDITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "result_parameter",
@@ -1156,7 +1109,6 @@ pub(crate) static EXPRESSION_SET_ADVANCED_CONDITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "success_message",
@@ -1166,16 +1118,11 @@ pub(crate) static EXPRESSION_SET_ADVANCED_CONDITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpressionSetAdvancedCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1209,7 +1156,6 @@ pub(crate) static EXPRESSION_SET_AGGREGATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregate_function",
@@ -1219,7 +1165,6 @@ pub(crate) static EXPRESSION_SET_AGGREGATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPS_SET_AGGREGATION_FUNCTION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression",
@@ -1229,16 +1174,11 @@ pub(crate) static EXPRESSION_SET_AGGREGATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpressionSetAggregation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1270,7 +1210,6 @@ pub(crate) static EXPRESSION_SET_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression",
@@ -1280,16 +1219,11 @@ pub(crate) static EXPRESSION_SET_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpressionSetAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1332,7 +1266,6 @@ pub(crate) static EXPRESSION_SET_CONDITION_CRITERIA_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPS_SET_CONDITION_OPERATOR_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -1340,7 +1273,6 @@ pub(crate) static EXPRESSION_SET_CONDITION_CRITERIA_DESCRIPTOR: crate::descripto
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -1350,7 +1282,6 @@ pub(crate) static EXPRESSION_SET_CONDITION_CRITERIA_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1360,7 +1291,6 @@ pub(crate) static EXPRESSION_SET_CONDITION_CRITERIA_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_type",
@@ -1370,16 +1300,11 @@ pub(crate) static EXPRESSION_SET_CONDITION_CRITERIA_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPS_SET_VALUE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpressionSetConditionCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1425,7 +1350,6 @@ pub(crate) static EXPRESSION_SET_CONDITION_EXPRESSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "expression",
@@ -1433,7 +1357,6 @@ pub(crate) static EXPRESSION_SET_CONDITION_EXPRESSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "result_parameter",
@@ -1441,7 +1364,6 @@ pub(crate) static EXPRESSION_SET_CONDITION_EXPRESSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "success_message",
@@ -1449,16 +1371,11 @@ pub(crate) static EXPRESSION_SET_CONDITION_EXPRESSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for ExpressionSetConditionExpression {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1491,15 +1408,10 @@ pub(crate) static EXPRESSION_SET_CUSTOM_ELEMENT_DESCRIPTOR: crate::descriptor::T
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR,
             )),
-            versions: None,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpressionSetCustomElement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1533,7 +1445,6 @@ pub(crate) static EXPRESSION_SET_DECISION_TABLE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mappings",
@@ -1543,7 +1454,6 @@ pub(crate) static EXPRESSION_SET_DECISION_TABLE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1553,16 +1463,11 @@ pub(crate) static EXPRESSION_SET_DECISION_TABLE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpressionSetDecisionTable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1662,7 +1567,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decimal_scale",
@@ -1670,7 +1574,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1680,7 +1583,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_date",
@@ -1690,7 +1592,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression_set_definition",
@@ -1700,7 +1601,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "interface_source_type",
@@ -1710,7 +1610,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::EXPS_SET_INTERFACE_SOURCE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1720,7 +1619,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_type",
@@ -1730,7 +1628,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::EXPS_SET_PROCESS_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rank",
@@ -1738,7 +1635,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_show_expl_externally",
@@ -1748,7 +1644,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_date",
@@ -1758,7 +1653,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -1768,7 +1662,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPS_SET_STATUS_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "steps",
@@ -1778,7 +1671,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_STEP_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ui_tier",
@@ -1788,7 +1680,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "variables",
@@ -1798,7 +1689,6 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_VARIABLE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -1806,16 +1696,11 @@ pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ExpressionSetDefinitionVersion"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpressionSetDefinitionVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1866,10 +1751,6 @@ pub(crate) static EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input",
@@ -1879,7 +1760,6 @@ pub(crate) static EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1889,7 +1769,6 @@ pub(crate) static EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output",
@@ -1899,7 +1778,6 @@ pub(crate) static EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1909,7 +1787,6 @@ pub(crate) static EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPS_SET_VALUE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1919,16 +1796,11 @@ pub(crate) static EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpressionSetElementParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2096,7 +1968,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BUSINESS_KNOWLEDGE_MODEL_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "advanced_condition",
@@ -2106,7 +1977,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_ADVANCED_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregation",
@@ -2116,7 +1986,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_AGGREGATION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assignment",
@@ -2126,7 +1995,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_ASSIGNMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_expression",
@@ -2136,7 +2004,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_CONDITION_EXPRESSION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_element",
@@ -2146,7 +2013,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_CUSTOM_ELEMENT_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decision_table",
@@ -2156,7 +2022,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_DECISION_TABLE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2166,7 +2031,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "failed_explainer_template",
@@ -2176,7 +2040,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "failed_message_token_mappings",
@@ -2186,7 +2049,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPLAINABILITY_MESSAGE_TEMPLATE_TOKEN_MAPPING_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_nested_explainability",
@@ -2196,7 +2058,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2206,7 +2067,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2216,7 +2076,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "no_result_explainer_template",
@@ -2226,7 +2085,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "no_result_message_token_mappings",
@@ -2236,7 +2094,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPLAINABILITY_MESSAGE_TEMPLATE_TOKEN_MAPPING_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_step",
@@ -2246,7 +2103,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "passed_explainer_template",
@@ -2256,7 +2112,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "passed_message_token_mappings",
@@ -2266,7 +2121,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPLAINABILITY_MESSAGE_TEMPLATE_TOKEN_MAPPING_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "result_included",
@@ -2276,7 +2130,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -2284,7 +2137,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_expos_exec_path_msg_only",
@@ -2294,7 +2146,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_expose_condition_details",
@@ -2304,7 +2155,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_show_expl_externally",
@@ -2314,7 +2164,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_type",
@@ -2324,7 +2173,6 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPS_SET_STEP_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sub_expression",
@@ -2334,16 +2182,11 @@ pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_SUB_EXPRESSION_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpressionSetStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPRESSION_SET_STEP_DESCRIPTOR;
@@ -2374,7 +2217,6 @@ pub(crate) static EXPRESSION_SET_SUB_EXPRESSION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mappings",
@@ -2384,16 +2226,11 @@ pub(crate) static EXPRESSION_SET_SUB_EXPRESSION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpressionSetSubExpression {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2502,7 +2339,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -2512,7 +2348,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::EXPS_SET_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decimal_places",
@@ -2520,7 +2355,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2530,7 +2364,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -2540,7 +2373,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input",
@@ -2550,7 +2382,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lookup_name",
@@ -2560,7 +2391,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lookup_type",
@@ -2570,7 +2400,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPS_SET_VARIABLE_LOOKUP_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2580,7 +2409,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_name",
@@ -2590,7 +2418,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output",
@@ -2600,7 +2427,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_context_node",
@@ -2610,10 +2436,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_local_node_name",
@@ -2623,10 +2445,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: Some(crate::descriptor::VersionRange::new(
-                    crate::descriptor::ApiVersion::new(67),
-                    crate::descriptor::ApiVersion::new(68),
-                )),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "result_step",
@@ -2636,7 +2454,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2646,7 +2463,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPS_SET_VARIABLE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -2656,16 +2472,11 @@ pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpressionSetVariable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2725,7 +2536,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::EXPS_SET_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decimal_places",
@@ -2733,7 +2543,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -2743,7 +2552,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lookup_name",
@@ -2753,7 +2561,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lookup_type",
@@ -2763,7 +2570,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPS_SET_VARIABLE_LOOKUP_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2773,7 +2579,6 @@ pub(crate) static EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_name",
@@ -2783,16 +2588,11 @@ pub(crate) static EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpressionSetVariableField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2872,10 +2672,6 @@ pub(crate) static EXPS_SET_AGGREGATION_FUNCTION_DESCRIPTOR: crate::descriptor::T
             <ExpsSetAggregationFunction as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpsSetAggregationFunction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2973,10 +2769,6 @@ pub(crate) static EXPS_SET_CONDITION_OPERATOR_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <ExpsSetConditionOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpsSetConditionOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3049,10 +2841,6 @@ pub(crate) static EXPS_SET_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <ExpsSetStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpsSetStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_STATUS_DESCRIPTOR;
@@ -3149,10 +2937,6 @@ pub(crate) static EXPS_SET_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <ExpsSetStepType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpsSetStepType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_STEP_TYPE_DESCRIPTOR;
@@ -3224,10 +3008,6 @@ pub(crate) static EXPS_SET_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <ExpsSetValueType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpsSetValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_VALUE_TYPE_DESCRIPTOR;
@@ -3293,10 +3073,6 @@ pub(crate) static EXPS_SET_VARIABLE_LOOKUP_TYPE_DESCRIPTOR: crate::descriptor::T
             <ExpsSetVariableLookupType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpsSetVariableLookupType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3386,10 +3162,6 @@ pub(crate) static EXPS_SET_VARIABLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <ExpsSetVariableType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ExpsSetVariableType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3428,7 +3200,6 @@ pub(crate) static INDUSTRIES_GAMIFICATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_gamification",
@@ -3438,16 +3209,11 @@ pub(crate) static INDUSTRIES_GAMIFICATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesGamification"),
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for IndustriesGamificationSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3651,7 +3417,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_automatic_member_tier_assessment_selection",
@@ -3661,7 +3426,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_automatic_voucher_code_generation",
@@ -3671,7 +3435,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_configure_clubs",
@@ -3681,7 +3444,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_fixed_type_nqp_aggregation",
@@ -3691,7 +3453,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_loyalty_activity_nqp_trace",
@@ -3701,7 +3462,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_loyalty_api_access_for_external_site_users",
@@ -3711,7 +3471,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_loyalty_generative_ai",
@@ -3721,7 +3480,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_loyalty_redeemed_points_expiration_info_pref",
@@ -3731,7 +3489,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_loyalty_rules_verify_cdp_member_segment",
@@ -3741,7 +3498,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_loyalty_service_excellence",
@@ -3751,7 +3507,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_nqp_real_time_point_balance",
@@ -3761,7 +3516,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_negative_point_balance",
@@ -3771,7 +3525,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_non_qualifying_points_consolidation",
@@ -3781,7 +3534,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_on_demand_member_currency_creation",
@@ -3791,7 +3543,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_points_lifecycle_tracking",
@@ -3801,7 +3552,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_process_traceable_trxn_async",
@@ -3811,7 +3561,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_prom_setup_proc_rule_status_inherit_dplymt",
@@ -3821,7 +3570,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_qp_real_time_point_balance",
@@ -3831,7 +3579,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_segment_query_api_multiple_data_space",
@@ -3841,7 +3588,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_segment_query_by_data_graph",
@@ -3851,7 +3597,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_tj_on_reward_only",
@@ -3861,7 +3606,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_transfer_points_to_member_groups_realtime",
@@ -3871,7 +3615,6 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_use_prom_pty_usage_for_engmt_trail",
@@ -3881,16 +3624,11 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesLoyalty"),
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for IndustriesLoyaltySettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3962,10 +3700,6 @@ pub(crate) static LOYALTY_PGM_PROC_ACT_PARAM_OPER_DESCRIPTOR: crate::descriptor:
             <LoyaltyPgmProcActParamOper as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyPgmProcActParamOper {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4029,10 +3763,6 @@ pub(crate) static LOYALTY_PGM_PROC_ACT_PARAM_TYPE_DESCRIPTOR: crate::descriptor:
             <LoyaltyPgmProcActParamType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyPgmProcActParamType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4194,10 +3924,6 @@ pub(crate) static LOYALTY_PGM_PROC_ACTION_TYPE_DESCRIPTOR: crate::descriptor::Ty
         declared_values: <LoyaltyPgmProcActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyPgmProcActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4296,10 +4022,6 @@ pub(crate) static LOYALTY_PGM_PROC_COND_OPERATOR_DESCRIPTOR: crate::descriptor::
             <LoyaltyPgmProcCondOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyPgmProcCondOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4368,10 +4090,6 @@ pub(crate) static LOYALTY_PGM_PROC_COND_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <LoyaltyPgmProcCondType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyPgmProcCondType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4435,10 +4153,6 @@ pub(crate) static LOYALTY_PGM_PROC_CRUD_ACT_TYPE_DESCRIPTOR: crate::descriptor::
             <LoyaltyPgmProcCrudActType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyPgmProcCrudActType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4505,10 +4219,6 @@ pub(crate) static LOYALTY_PGM_PROC_EXECUTION_TYPE_DESCRIPTOR: crate::descriptor:
             <LoyaltyPgmProcExecutionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyPgmProcExecutionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4585,10 +4295,6 @@ pub(crate) static LOYALTY_PGM_PROC_PARM_DATA_TYPE_DESCRIPTOR: crate::descriptor:
             <LoyaltyPgmProcParmDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyPgmProcParmDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4654,10 +4360,6 @@ pub(crate) static LOYALTY_PGM_PROC_PARM_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <LoyaltyPgmProcParmType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyPgmProcParmType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4723,10 +4425,6 @@ pub(crate) static LOYALTY_PGM_PROC_RULE_STATUS_DESCRIPTOR: crate::descriptor::Ty
         declared_values: <LoyaltyPgmProcRuleStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyPgmProcRuleStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4796,10 +4494,6 @@ pub(crate) static LOYALTY_PGM_PROC_RULE_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <LoyaltyPgmProcRuleType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyPgmProcRuleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4865,10 +4559,6 @@ pub(crate) static LOYALTY_PGM_PROC_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <LoyaltyPgmProcStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyPgmProcStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4946,7 +4636,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_type",
@@ -4956,7 +4645,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PGM_PROC_EXECUTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "journal_sub_type",
@@ -4966,7 +4654,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "journal_type",
@@ -4976,7 +4663,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "loyalty_tier_group",
@@ -4986,7 +4672,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -4996,7 +4681,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_name",
@@ -5006,7 +4690,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_type",
@@ -5016,7 +4699,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rules",
@@ -5026,7 +4708,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -5036,16 +4717,11 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PGM_PROC_STATUS_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyProgramProcess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5120,7 +4796,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_parameters",
@@ -5130,7 +4805,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PROGRAM_PROCESS_ACTION_PARAMETER_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -5140,7 +4814,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PGM_PROC_ACTION_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "crud_action_type",
@@ -5150,7 +4823,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PGM_PROC_CRUD_ACT_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decision_table",
@@ -5160,7 +4832,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decision_table_dataset_link",
@@ -5170,7 +4841,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entity_api_name",
@@ -5180,7 +4850,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_definition",
@@ -5190,7 +4859,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "loyalty_program_process",
@@ -5200,16 +4868,11 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyProgramProcessAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5262,7 +4925,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &LOYALTY_PGM_PROC_ACT_PARAM_OPER_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "parameter_name",
@@ -5270,7 +4932,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sequence_number",
@@ -5278,7 +4939,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -5286,7 +4946,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value_type",
@@ -5296,16 +4955,11 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &LOYALTY_PGM_PROC_ACT_PARAM_TYPE_DESCRIPTOR,
             )),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for LoyaltyProgramProcessActionParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5354,7 +5008,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_filter_criteria",
@@ -5364,7 +5017,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PROGRAM_PROCESS_CONDITION_FILTER_CRITERIA_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_name",
@@ -5374,7 +5026,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_type",
@@ -5384,16 +5035,11 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PGM_PROC_RULE_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyProgramProcessCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5431,7 +5077,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_FILTER_CRITERIA_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &LOYALTY_PGM_PROC_COND_OPERATOR_DESCRIPTOR,
             )),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sequence",
@@ -5439,7 +5084,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_FILTER_CRITERIA_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "source_field_name",
@@ -5447,7 +5091,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_FILTER_CRITERIA_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -5455,7 +5098,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_FILTER_CRITERIA_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value_type",
@@ -5465,16 +5107,11 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_FILTER_CRITERIA_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &LOYALTY_PGM_PROC_COND_TYPE_DESCRIPTOR,
             )),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for LoyaltyProgramProcessConditionFilterCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5562,7 +5199,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PROGRAM_PROCESS_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -5572,7 +5208,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PGM_PROC_PARM_DATA_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decimal_places",
@@ -5580,7 +5215,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5590,7 +5224,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_collection",
@@ -5600,7 +5233,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_input",
@@ -5610,7 +5242,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_output",
@@ -5620,7 +5251,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_name",
@@ -5630,7 +5260,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_name",
@@ -5640,7 +5269,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_type",
@@ -5650,7 +5278,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PGM_PROC_PARM_TYPE_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -5660,16 +5287,11 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyProgramProcessParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5745,7 +5367,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conditions",
@@ -5755,7 +5376,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PROGRAM_PROCESS_CONDITION_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5765,7 +5385,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_date",
@@ -5775,7 +5394,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_process_eligibility_rule",
@@ -5785,7 +5403,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "previous_rule",
@@ -5795,7 +5412,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "promotion",
@@ -5805,7 +5421,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_name",
@@ -5815,7 +5430,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_date",
@@ -5825,7 +5439,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -5835,7 +5448,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PGM_PROC_RULE_STATUS_DESCRIPTOR,
                 )),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_mappings",
@@ -5845,16 +5457,11 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PROGRAM_PROCESS_RULE_STEP_MAPPING_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyProgramProcessRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5890,7 +5497,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_STEP_MAPPING_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "parent_step",
@@ -5898,7 +5504,6 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_STEP_MAPPING_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sequence",
@@ -5906,16 +5511,11 @@ pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_STEP_MAPPING_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for LoyaltyProgramProcessRuleStepMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5955,7 +5555,6 @@ pub(crate) static LOYALTY_PROGRAM_SETUP_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5965,7 +5564,6 @@ pub(crate) static LOYALTY_PROGRAM_SETUP_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "program_processes",
@@ -5975,16 +5573,11 @@ pub(crate) static LOYALTY_PROGRAM_SETUP_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LOYALTY_PROGRAM_PROCESS_DESCRIPTOR,
                 )),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LoyaltyProgramSetup"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for LoyaltyProgramSetup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6032,7 +5625,6 @@ pub(crate) static PRODUCT_CATALOG_MANAGEMENT_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_deep_clone_context_def_org_value",
@@ -6040,7 +5632,6 @@ pub(crate) static PRODUCT_CATALOG_MANAGEMENT_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_deep_clone_expression_set_org_value",
@@ -6048,16 +5639,11 @@ pub(crate) static PRODUCT_CATALOG_MANAGEMENT_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
-            versions: None,
         },
     ],
     declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("ProductCatalogManagement"),
-    versions: None,
-    versioned_values: &[],
-    former_fields: &[],
-    former_values: &[],
 };
 impl crate::descriptor::Described for ProductCatalogManagementSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6108,7 +5694,6 @@ pub(crate) static PRODUCT_SPECIFICATION_REC_TYPE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_commercial",
@@ -6118,7 +5703,6 @@ pub(crate) static PRODUCT_SPECIFICATION_REC_TYPE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -6128,7 +5712,6 @@ pub(crate) static PRODUCT_SPECIFICATION_REC_TYPE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "product_specification_type",
@@ -6138,7 +5721,6 @@ pub(crate) static PRODUCT_SPECIFICATION_REC_TYPE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type",
@@ -6148,16 +5730,11 @@ pub(crate) static PRODUCT_SPECIFICATION_REC_TYPE_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ProductSpecificationRecType"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ProductSpecificationRecType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6203,7 +5780,6 @@ pub(crate) static PRODUCT_SPECIFICATION_TYPE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -6213,7 +5789,6 @@ pub(crate) static PRODUCT_SPECIFICATION_TYPE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -6223,16 +5798,11 @@ pub(crate) static PRODUCT_SPECIFICATION_TYPE_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
-                versions: None,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ProductSpecificationType"),
         settings_member: None,
-        versions: None,
-        versioned_values: &[],
-        former_fields: &[],
-        former_values: &[],
     };
 impl crate::descriptor::Described for ProductSpecificationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
