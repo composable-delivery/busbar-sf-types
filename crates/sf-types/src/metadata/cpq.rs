@@ -62,6 +62,8 @@ pub(crate) static ACCUMULATE_RESULT_COND_INPUT_TYPE_DESCRIPTOR: crate::descripto
             <AccumulateResultCondInputType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for AccumulateResultCondInputType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -147,6 +149,8 @@ pub(crate) static ACCUMULATE_RESULT_OPERATOR_DESCRIPTOR: crate::descriptor::Type
         declared_values: <AccumulateResultOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for AccumulateResultOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -219,6 +223,8 @@ pub(crate) static CONDITION_AGGREGATION_FUNCTION_DESCRIPTOR: crate::descriptor::
             <ConditionAggregationFunction as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConditionAggregationFunction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -285,6 +291,8 @@ pub(crate) static CONDITION_FILTER_INPUT_VALUE_TYPE_DESCRIPTOR: crate::descripto
             <ConditionFilterInputValueType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConditionFilterInputValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -374,6 +382,8 @@ pub(crate) static CONDITION_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <ConditionFilterOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConditionFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -433,6 +443,8 @@ pub(crate) static CONDITION_LOGIC_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <ConditionLogic as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConditionLogic {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONDITION_LOGIC_DESCRIPTOR;
@@ -494,6 +506,8 @@ pub(crate) static CONDITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <ConditionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConditionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONDITION_TYPE_DESCRIPTOR;
@@ -558,6 +572,8 @@ pub(crate) static INPUT_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         declared_values: <InputValueType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for InputValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &INPUT_VALUE_TYPE_DESCRIPTOR;
@@ -620,6 +636,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_logic",
@@ -629,6 +646,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONDITION_LOGIC_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -638,6 +656,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "effective_date",
@@ -647,6 +666,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expiration_date",
@@ -656,6 +676,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -665,6 +686,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "price_rule_actions",
@@ -674,6 +696,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PRICE_RULE_ACTION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "price_rule_conditions",
@@ -683,6 +706,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PRICE_RULE_CONDITION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "price_rule_execution_stages",
@@ -692,6 +716,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PRICE_RULE_EXECUTION_STAGE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -699,6 +724,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -708,11 +734,14 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RULE_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PriceRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRICE_RULE_DESCRIPTOR;
@@ -763,6 +792,7 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "price_rule_action_items",
@@ -772,6 +802,7 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PRICE_RULE_ACTION_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -779,6 +810,7 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object",
@@ -788,6 +820,7 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -797,11 +830,14 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TYPE_OF_ACTION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PriceRuleAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRICE_RULE_ACTION_DESCRIPTOR;
@@ -836,6 +872,7 @@ pub(crate) static PRICE_RULE_ACTION_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_value",
@@ -845,6 +882,7 @@ pub(crate) static PRICE_RULE_ACTION_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_value_type",
@@ -854,6 +892,7 @@ pub(crate) static PRICE_RULE_ACTION_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INPUT_VALUE_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -861,11 +900,14 @@ pub(crate) static PRICE_RULE_ACTION_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PriceRuleActionItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -942,6 +984,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "accumulate_result_cond_input_type",
@@ -951,6 +994,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACCUMULATE_RESULT_COND_INPUT_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "accumulate_result_operator",
@@ -960,6 +1004,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACCUMULATE_RESULT_OPERATOR_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregated_condition_variable",
@@ -969,6 +1014,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregation_type",
@@ -978,6 +1024,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONDITION_AGGREGATION_FUNCTION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_variable",
@@ -987,6 +1034,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "match_type",
@@ -996,6 +1044,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TARGET_ENTITY_MATCH_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "price_rule_condition_filters",
@@ -1005,6 +1054,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PRICE_RULE_CONDITION_FILTER_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scope",
@@ -1014,6 +1064,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONDITION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -1021,6 +1072,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object",
@@ -1030,11 +1082,14 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PriceRuleCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRICE_RULE_CONDITION_DESCRIPTOR;
@@ -1082,6 +1137,7 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_value",
@@ -1091,6 +1147,7 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_value_type",
@@ -1100,6 +1157,7 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONDITION_FILTER_INPUT_VALUE_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -1109,6 +1167,7 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONDITION_FILTER_OPERATOR_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -1116,6 +1175,7 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "variable",
@@ -1125,11 +1185,14 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PriceRuleConditionFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1156,10 +1219,13 @@ pub(crate) static PRICE_RULE_EXECUTION_STAGE_DESCRIPTOR: crate::descriptor::Type
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PriceRuleExecutionStage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1241,6 +1307,8 @@ pub(crate) static RULE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <RuleStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RuleStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RULE_STATUS_DESCRIPTOR;
@@ -1299,6 +1367,8 @@ pub(crate) static TARGET_ENTITY_MATCH_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <TargetEntityMatchType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for TargetEntityMatchType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1364,6 +1434,8 @@ pub(crate) static TYPE_OF_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <TypeOfAction as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for TypeOfAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TYPE_OF_ACTION_DESCRIPTOR;

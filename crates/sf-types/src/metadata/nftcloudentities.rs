@@ -34,6 +34,7 @@ pub(crate) static WEB_3_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_multisig",
@@ -43,11 +44,14 @@ pub(crate) static WEB_3_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("Web3"),
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for Web3Settings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WEB_3_SETTINGS_DESCRIPTOR;

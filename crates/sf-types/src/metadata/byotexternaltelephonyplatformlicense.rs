@@ -43,6 +43,7 @@ pub(crate) static CALL_CENTER_ROUTING_MAP_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "call_center",
@@ -52,6 +53,7 @@ pub(crate) static CALL_CENTER_ROUTING_MAP_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -61,6 +63,7 @@ pub(crate) static CALL_CENTER_ROUTING_MAP_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_id",
@@ -70,6 +73,7 @@ pub(crate) static CALL_CENTER_ROUTING_MAP_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -79,6 +83,7 @@ pub(crate) static CALL_CENTER_ROUTING_MAP_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_connect",
@@ -88,6 +93,7 @@ pub(crate) static CALL_CENTER_ROUTING_MAP_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reference_record",
@@ -97,11 +103,14 @@ pub(crate) static CALL_CENTER_ROUTING_MAP_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("CallCenterRoutingMap"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CallCenterRoutingMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

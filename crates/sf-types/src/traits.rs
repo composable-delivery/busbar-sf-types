@@ -3,7 +3,7 @@
 //! These traits can be used as bounds in API client generics to enable
 //! type-safe metadata operations.
 
-use crate::descriptor::UNDECLARED_MAX_DEPTH;
+use crate::descriptor::{UnsupportedApiVersionError, UNDECLARED_MAX_DEPTH};
 use crate::document::check_root;
 use serde::{de::DeserializeOwned, Serialize};
 use std::num::NonZeroUsize;
@@ -12,9 +12,12 @@ use thiserror::Error;
 /// The error returned by [`XmlSerializable::to_metadata_xml`] and
 /// [`XmlSerializable::from_metadata_xml`], and by the functions that read a document.
 ///
-/// The message of a variant is a fixed sentence that names no value, so it can be logged when
-/// the document is not trusted. The underlying error, whose text can quote the document, is
-/// reachable through [`source`](std::error::Error::source).
+/// No message quotes a document, so each can be logged when the document is not trusted. The
+/// messages of [`Serialize`](Self::Serialize) and [`Deserialize`](Self::Deserialize) are fixed
+/// sentences, and the underlying error, whose text can quote the document, is reachable
+/// through [`source`](std::error::Error::source). The message of
+/// [`UnsupportedApiVersion`](Self::UnsupportedApiVersion) names the version the caller gave
+/// and the supported versions.
 #[derive(Debug, Error)]
 #[non_exhaustive]
 pub enum XmlError {
@@ -24,6 +27,12 @@ pub enum XmlError {
     /// A document was not read.
     #[error("the document does not deserialize")]
     Deserialize(#[source] Box<dyn std::error::Error + Send + Sync>),
+    /// A document was to be checked as an API version that is not one of the
+    /// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS). Only
+    /// [`undeclared_elements`](crate::descriptor::undeclared_elements) and
+    /// [`undeclared_values`](crate::descriptor::undeclared_values) return it.
+    #[error(transparent)]
+    UnsupportedApiVersion(#[from] UnsupportedApiVersionError),
 }
 
 pub use crate::component::MetadataType;

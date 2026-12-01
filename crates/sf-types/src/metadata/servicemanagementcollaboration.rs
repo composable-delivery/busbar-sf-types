@@ -59,6 +59,8 @@ pub(crate) static COLLAB_APP_OBJ_COLLAB_APP_TYPE_DESCRIPTOR: crate::descriptor::
             <CollabAppObjCollabAppType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CollabAppObjCollabAppType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -122,6 +124,8 @@ pub(crate) static COLLAB_APP_OBJ_TARGET_APPLICATION_DESCRIPTOR: crate::descripto
             <CollabAppObjTargetApplication as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CollabAppObjTargetApplication {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -163,6 +167,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_FLD_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_order",
@@ -170,6 +175,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_FLD_DEF_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_api_name",
@@ -179,6 +185,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_FLD_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_label",
@@ -188,6 +195,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_FLD_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -197,6 +205,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_FLD_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "srvc_mgmt_collab_app_obj_def",
@@ -206,11 +215,14 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_FLD_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SrvcMgmtCollabAppFldDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -260,6 +272,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_OBJ_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "collaboration_channel",
@@ -269,6 +282,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_OBJ_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &COLLAB_APP_OBJ_COLLAB_APP_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -278,6 +292,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_OBJ_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -287,6 +302,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_OBJ_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_api_name",
@@ -296,6 +312,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_OBJ_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_name",
@@ -305,6 +322,7 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_OBJ_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_application",
@@ -314,11 +332,14 @@ pub(crate) static SRVC_MGMT_COLLAB_APP_OBJ_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &COLLAB_APP_OBJ_TARGET_APPLICATION_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SrvcMgmtCollabAppObjDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

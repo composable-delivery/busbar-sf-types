@@ -27,6 +27,7 @@ pub(crate) static EVENT_LOG_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_enabled",
@@ -36,11 +37,14 @@ pub(crate) static EVENT_LOG_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EventLogObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EVENT_LOG_OBJECT_DESCRIPTOR;
@@ -73,6 +77,7 @@ pub(crate) static EVENT_LOG_OBJECT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_log_objects",
@@ -82,11 +87,14 @@ pub(crate) static EVENT_LOG_OBJECT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EVENT_LOG_OBJECT_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("EventLogObject"),
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EventLogObjectSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

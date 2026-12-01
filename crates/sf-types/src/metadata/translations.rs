@@ -37,6 +37,7 @@ pub(crate) static AI_COACH_AGENT_SCNR_DEF_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -44,6 +45,7 @@ pub(crate) static AI_COACH_AGENT_SCNR_DEF_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -51,6 +53,7 @@ pub(crate) static AI_COACH_AGENT_SCNR_DEF_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "user_guidance",
@@ -58,11 +61,14 @@ pub(crate) static AI_COACH_AGENT_SCNR_DEF_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for AiCoachAgentScnrDefTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -94,6 +100,7 @@ pub(crate) static BOT_BLOCK_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_BLOCK_VERSION_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -103,11 +110,14 @@ pub(crate) static BOT_BLOCK_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BotBlockTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -139,6 +149,7 @@ pub(crate) static BOT_BLOCK_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_DIALOG_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -148,11 +159,14 @@ pub(crate) static BOT_BLOCK_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BotBlockVersionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -186,6 +200,7 @@ pub(crate) static BOT_DIALOG_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_STEP_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -195,6 +210,7 @@ pub(crate) static BOT_DIALOG_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -204,11 +220,14 @@ pub(crate) static BOT_DIALOG_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BotDialogTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -240,6 +259,7 @@ pub(crate) static BOT_MESSAGE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "message_identifier",
@@ -249,11 +269,14 @@ pub(crate) static BOT_MESSAGE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BotMessageTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -289,6 +312,7 @@ pub(crate) static BOT_QUICK_REPLY_OPTION_TRANSLATION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_reply_option_identifier",
@@ -298,11 +322,14 @@ pub(crate) static BOT_QUICK_REPLY_OPTION_TRANSLATION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BotQuickReplyOptionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -344,6 +371,7 @@ pub(crate) static BOT_STEP_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_MESSAGE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_steps",
@@ -353,6 +381,7 @@ pub(crate) static BOT_STEP_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_STEP_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_variable_operation",
@@ -362,6 +391,7 @@ pub(crate) static BOT_STEP_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_VARIABLE_OPERATION_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_identifier",
@@ -371,6 +401,7 @@ pub(crate) static BOT_STEP_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -380,11 +411,14 @@ pub(crate) static BOT_STEP_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::BOT_STEP_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BotStepTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_STEP_TRANSLATION_DESCRIPTOR;
@@ -415,6 +449,7 @@ pub(crate) static BOT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_DIALOG_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -424,11 +459,14 @@ pub(crate) static BOT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BotTemplateTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -460,6 +498,7 @@ pub(crate) static BOT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_VERSION_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -469,11 +508,14 @@ pub(crate) static BOT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BotTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_TRANSLATION_DESCRIPTOR;
@@ -518,6 +560,7 @@ pub(crate) static BOT_VARIABLE_OPERATION_TRANSLATION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_MESSAGE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_quick_reply_options",
@@ -527,6 +570,7 @@ pub(crate) static BOT_VARIABLE_OPERATION_TRANSLATION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_QUICK_REPLY_OPTION_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_reply_option_template",
@@ -536,6 +580,7 @@ pub(crate) static BOT_VARIABLE_OPERATION_TRANSLATION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "retry_messages",
@@ -545,6 +590,7 @@ pub(crate) static BOT_VARIABLE_OPERATION_TRANSLATION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_MESSAGE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "success_messages",
@@ -554,6 +600,7 @@ pub(crate) static BOT_VARIABLE_OPERATION_TRANSLATION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_MESSAGE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -563,6 +610,7 @@ pub(crate) static BOT_VARIABLE_OPERATION_TRANSLATION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::BOT_VARIABLE_OPERATION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "variable_operation_identifier",
@@ -572,11 +620,14 @@ pub(crate) static BOT_VARIABLE_OPERATION_TRANSLATION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BotVariableOperationTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -608,6 +659,7 @@ pub(crate) static BOT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_DIALOG_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -617,11 +669,14 @@ pub(crate) static BOT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BotVersionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -659,6 +714,10 @@ pub(crate) static CONTEXT_DEFINITION_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -667,6 +726,10 @@ pub(crate) static CONTEXT_DEFINITION_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
+                ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -677,11 +740,20 @@ pub(crate) static CONTEXT_DEFINITION_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::new(
+            crate::descriptor::ApiVersion::new(67),
+            crate::descriptor::ApiVersion::new(68),
+        ),
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ContextDefinitionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -711,6 +783,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_VALUE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -718,11 +791,14 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_VALUE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ConversationMessageConstantValueTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -756,6 +832,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &CONVERSATION_MESSAGE_CONSTANT_VALUE_TRANSLATION_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -763,6 +840,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -770,11 +848,14 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ConversationMessageDefinitionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -812,6 +893,7 @@ pub(crate) static CUSTOM_APPLICATION_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -821,6 +903,7 @@ pub(crate) static CUSTOM_APPLICATION_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -830,11 +913,14 @@ pub(crate) static CUSTOM_APPLICATION_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CustomApplicationTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -866,6 +952,7 @@ pub(crate) static CUSTOM_LABEL_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -875,11 +962,14 @@ pub(crate) static CUSTOM_LABEL_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CustomLabelTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -911,6 +1001,7 @@ pub(crate) static CUSTOM_PAGE_WEB_LINK_TRANSLATION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -920,11 +1011,14 @@ pub(crate) static CUSTOM_PAGE_WEB_LINK_TRANSLATION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CustomPageWebLinkTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -956,6 +1050,7 @@ pub(crate) static CUSTOM_TAB_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -965,11 +1060,14 @@ pub(crate) static CUSTOM_TAB_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CustomTabTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1009,6 +1107,7 @@ pub(crate) static DASHBOARD_COMPONENT_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "footer",
@@ -1018,6 +1117,7 @@ pub(crate) static DASHBOARD_COMPONENT_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1027,6 +1127,7 @@ pub(crate) static DASHBOARD_COMPONENT_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1036,11 +1137,14 @@ pub(crate) static DASHBOARD_COMPONENT_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for DashboardComponentTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1078,6 +1182,7 @@ pub(crate) static DASHBOARD_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1087,6 +1192,7 @@ pub(crate) static DASHBOARD_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1096,11 +1202,14 @@ pub(crate) static DASHBOARD_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for DashboardTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1130,6 +1239,7 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_OPT_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -1137,11 +1247,14 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_OPT_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for DataConnectorAttributeOptTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1191,6 +1304,7 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "info_message",
@@ -1198,6 +1312,7 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "input_label",
@@ -1205,6 +1320,7 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -1212,6 +1328,7 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -1219,6 +1336,7 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "options",
@@ -1228,11 +1346,14 @@ pub(crate) static DATA_CONNECTOR_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &DATA_CONNECTOR_ATTRIBUTE_OPT_TRANSLATION_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for DataConnectorAttributeTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1264,6 +1385,7 @@ pub(crate) static DATA_CONNECTOR_ERROR_TRANSLATION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1273,11 +1395,14 @@ pub(crate) static DATA_CONNECTOR_ERROR_TRANSLATION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for DataConnectorErrorTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1323,6 +1448,7 @@ pub(crate) static DATA_CONNECTOR_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DATA_CONNECTOR_ATTRIBUTE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1332,6 +1458,7 @@ pub(crate) static DATA_CONNECTOR_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "errors",
@@ -1341,6 +1468,7 @@ pub(crate) static DATA_CONNECTOR_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DATA_CONNECTOR_ERROR_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "help",
@@ -1350,6 +1478,7 @@ pub(crate) static DATA_CONNECTOR_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1359,6 +1488,7 @@ pub(crate) static DATA_CONNECTOR_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -1368,6 +1498,7 @@ pub(crate) static DATA_CONNECTOR_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1377,11 +1508,14 @@ pub(crate) static DATA_CONNECTOR_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for DataConnectorTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1423,6 +1557,7 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_FIELD_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -1430,6 +1565,7 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_FIELD_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -1437,6 +1573,7 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_FIELD_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "template_message",
@@ -1444,11 +1581,14 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_FIELD_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ExplainabilityMsgTemplateFieldTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1486,6 +1626,7 @@ pub(crate) static FLOW_CHOICE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1495,6 +1636,7 @@ pub(crate) static FLOW_CHOICE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_input",
@@ -1504,11 +1646,14 @@ pub(crate) static FLOW_CHOICE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CHOICE_USER_INPUT_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlowChoiceTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1548,6 +1693,7 @@ pub(crate) static FLOW_CHOICE_USER_INPUT_TRANSLATION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "validation_rule",
@@ -1557,11 +1703,14 @@ pub(crate) static FLOW_CHOICE_USER_INPUT_TRANSLATION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_INPUT_VALIDATION_RULE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlowChoiceUserInputTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1597,6 +1746,7 @@ pub(crate) static FLOW_COMPLEX_LITERAL_TRANSLATION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1606,11 +1756,14 @@ pub(crate) static FLOW_COMPLEX_LITERAL_TRANSLATION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlowComplexLiteralTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1646,6 +1799,7 @@ pub(crate) static FLOW_CUSTOM_ERROR_MESSAGE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "error_message",
@@ -1653,6 +1807,7 @@ pub(crate) static FLOW_CUSTOM_ERROR_MESSAGE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field",
@@ -1660,11 +1815,14 @@ pub(crate) static FLOW_CUSTOM_ERROR_MESSAGE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for FlowCustomErrorMessageTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1698,6 +1856,7 @@ pub(crate) static FLOW_DEFINITION_TRANSLATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -1707,6 +1866,7 @@ pub(crate) static FLOW_DEFINITION_TRANSLATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1716,11 +1876,14 @@ pub(crate) static FLOW_DEFINITION_TRANSLATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlowDefinitionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1756,6 +1919,7 @@ pub(crate) static FLOW_FEROV_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_COMPLEX_LITERAL_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "string_value",
@@ -1765,11 +1929,14 @@ pub(crate) static FLOW_FEROV_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlowFerovTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1801,6 +1968,7 @@ pub(crate) static FLOW_INPUT_PARAMETER_TRANSLATION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1810,11 +1978,14 @@ pub(crate) static FLOW_INPUT_PARAMETER_TRANSLATION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_FEROV_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlowInputParameterTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1845,10 +2016,13 @@ pub(crate) static FLOW_INPUT_VALIDATION_RULE_TRANSLATION_DESCRIPTOR:
         presence: crate::descriptor::Presence::Optional,
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        versions: crate::SUPPORTED_API_VERSIONS,
     }],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for FlowInputValidationRuleTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1882,6 +2056,7 @@ pub(crate) static FLOW_ORCHESTRATION_STAGE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "stage_label",
@@ -1889,11 +2064,14 @@ pub(crate) static FLOW_ORCHESTRATION_STAGE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for FlowOrchestrationStageTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1923,6 +2101,7 @@ pub(crate) static FLOW_ORCHESTRATION_STEP_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "step_label",
@@ -1930,11 +2109,14 @@ pub(crate) static FLOW_ORCHESTRATION_STEP_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for FlowOrchestrationStepTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1976,6 +2158,7 @@ pub(crate) static FLOW_SCREEN_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "help_text",
@@ -1985,6 +2168,7 @@ pub(crate) static FLOW_SCREEN_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_parameters",
@@ -1994,6 +2178,7 @@ pub(crate) static FLOW_SCREEN_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_INPUT_PARAMETER_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2003,6 +2188,7 @@ pub(crate) static FLOW_SCREEN_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "validation_rule",
@@ -2012,11 +2198,14 @@ pub(crate) static FLOW_SCREEN_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_INPUT_VALIDATION_RULE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlowScreenFieldTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2074,6 +2263,7 @@ pub(crate) static FLOW_SCREEN_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -2083,6 +2273,7 @@ pub(crate) static FLOW_SCREEN_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_FIELD_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "help_text",
@@ -2092,6 +2283,7 @@ pub(crate) static FLOW_SCREEN_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2101,6 +2293,7 @@ pub(crate) static FLOW_SCREEN_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "next_or_finish_button_label",
@@ -2110,6 +2303,7 @@ pub(crate) static FLOW_SCREEN_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pause_button_label",
@@ -2119,6 +2313,7 @@ pub(crate) static FLOW_SCREEN_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "paused_text",
@@ -2128,11 +2323,14 @@ pub(crate) static FLOW_SCREEN_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlowScreenTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2164,6 +2362,7 @@ pub(crate) static FLOW_STAGE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2173,11 +2372,14 @@ pub(crate) static FLOW_STAGE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlowStageTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2209,6 +2411,7 @@ pub(crate) static FLOW_TEXT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "text",
@@ -2218,11 +2421,14 @@ pub(crate) static FLOW_TEXT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlowTextTemplateTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2268,6 +2474,7 @@ pub(crate) static FLOW_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CHOICE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_error_messages",
@@ -2277,6 +2484,7 @@ pub(crate) static FLOW_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_CUSTOM_ERROR_MESSAGE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -2286,6 +2494,7 @@ pub(crate) static FLOW_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2295,6 +2504,7 @@ pub(crate) static FLOW_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "orchestration_stages",
@@ -2304,6 +2514,7 @@ pub(crate) static FLOW_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ORCHESTRATION_STAGE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "orchestration_steps",
@@ -2313,6 +2524,7 @@ pub(crate) static FLOW_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_ORCHESTRATION_STEP_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "screens",
@@ -2322,6 +2534,7 @@ pub(crate) static FLOW_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_SCREEN_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "stages",
@@ -2331,6 +2544,7 @@ pub(crate) static FLOW_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_STAGE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "text_templates",
@@ -2340,11 +2554,14 @@ pub(crate) static FLOW_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_TEXT_TEMPLATE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlowTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TRANSLATION_DESCRIPTOR;
@@ -2377,6 +2594,7 @@ pub(crate) static GLOBAL_QUICK_ACTION_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2386,6 +2604,7 @@ pub(crate) static GLOBAL_QUICK_ACTION_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2395,11 +2614,14 @@ pub(crate) static GLOBAL_QUICK_ACTION_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for GlobalQuickActionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2441,6 +2663,7 @@ pub(crate) static IDENTITY_VERIFICATION_FIELD_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "description",
@@ -2448,6 +2671,7 @@ pub(crate) static IDENTITY_VERIFICATION_FIELD_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -2455,6 +2679,7 @@ pub(crate) static IDENTITY_VERIFICATION_FIELD_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -2462,11 +2687,14 @@ pub(crate) static IDENTITY_VERIFICATION_FIELD_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for IdentityVerificationFieldTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2496,6 +2724,7 @@ pub(crate) static LIFE_SCI_CONFIG_CATEGORY_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::descriptor::VersionRange::LATEST_ONLY,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -2503,11 +2732,14 @@ pub(crate) static LIFE_SCI_CONFIG_CATEGORY_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::descriptor::VersionRange::LATEST_ONLY,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::descriptor::VersionRange::LATEST_ONLY,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for LifeSciConfigCategoryTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2539,6 +2771,7 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_TRANSLATION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2548,11 +2781,14 @@ pub(crate) static LIFE_SCI_CONFIG_RECORD_TRANSLATION_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for LifeSciConfigRecordTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2582,6 +2818,7 @@ pub(crate) static PIPELINE_INSP_METRIC_CONFIG_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -2589,11 +2826,14 @@ pub(crate) static PIPELINE_INSP_METRIC_CONFIG_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for PipelineInspMetricConfigTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2629,6 +2869,7 @@ pub(crate) static PRODUCT_SPECIFICATION_TYPE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -2636,6 +2877,7 @@ pub(crate) static PRODUCT_SPECIFICATION_TYPE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -2643,11 +2885,14 @@ pub(crate) static PRODUCT_SPECIFICATION_TYPE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ProductSpecificationTypeTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2687,6 +2932,7 @@ pub(crate) static PROMPT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2696,6 +2942,7 @@ pub(crate) static PROMPT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2705,6 +2952,7 @@ pub(crate) static PROMPT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prompt_versions",
@@ -2714,11 +2962,14 @@ pub(crate) static PROMPT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROMPT_VERSION_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PromptTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PROMPT_TRANSLATION_DESCRIPTOR;
@@ -2796,6 +3047,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_button_link",
@@ -2805,6 +3057,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "body",
@@ -2814,6 +3067,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2823,6 +3077,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dismiss_button_label",
@@ -2832,6 +3087,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "header",
@@ -2841,6 +3097,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "image_alt_text",
@@ -2850,6 +3107,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "image_link",
@@ -2859,6 +3117,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2868,6 +3127,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2877,6 +3137,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_number",
@@ -2884,6 +3145,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "title",
@@ -2893,6 +3155,7 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "video_link",
@@ -2902,11 +3165,14 @@ pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PromptVersionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2944,6 +3210,7 @@ pub(crate) static RECORD_ALERT_CATEGORY_TRANSLATION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2953,6 +3220,7 @@ pub(crate) static RECORD_ALERT_CATEGORY_TRANSLATION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2962,11 +3230,14 @@ pub(crate) static RECORD_ALERT_CATEGORY_TRANSLATION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RecordAlertCategoryTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3006,6 +3277,7 @@ pub(crate) static RECORD_ALERT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3015,6 +3287,7 @@ pub(crate) static RECORD_ALERT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3024,6 +3297,7 @@ pub(crate) static RECORD_ALERT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subject",
@@ -3033,11 +3307,14 @@ pub(crate) static RECORD_ALERT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RecordAlertTemplateTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3071,6 +3348,7 @@ pub(crate) static REPORT_AGGREGATE_TRANSLATION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3080,6 +3358,7 @@ pub(crate) static REPORT_AGGREGATE_TRANSLATION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "report_name",
@@ -3089,11 +3368,14 @@ pub(crate) static REPORT_AGGREGATE_TRANSLATION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ReportAggregateTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3127,6 +3409,7 @@ pub(crate) static REPORT_BUCKET_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3136,6 +3419,7 @@ pub(crate) static REPORT_BUCKET_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "report_name",
@@ -3145,11 +3429,14 @@ pub(crate) static REPORT_BUCKET_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ReportBucketFieldTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3181,6 +3468,7 @@ pub(crate) static REPORT_CHART_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3190,11 +3478,14 @@ pub(crate) static REPORT_CHART_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ReportChartTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3232,6 +3523,7 @@ pub(crate) static REPORT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3241,6 +3533,7 @@ pub(crate) static REPORT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3250,11 +3543,14 @@ pub(crate) static REPORT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ReportTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_TRANSLATION_DESCRIPTOR;
@@ -3285,6 +3581,7 @@ pub(crate) static REPORT_TYPE_COLUMN_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3294,11 +3591,14 @@ pub(crate) static REPORT_TYPE_COLUMN_TRANSLATION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ReportTypeColumnTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3332,6 +3632,7 @@ pub(crate) static REPORT_TYPE_SECTION_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REPORT_TYPE_COLUMN_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3341,6 +3642,7 @@ pub(crate) static REPORT_TYPE_SECTION_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3350,11 +3652,14 @@ pub(crate) static REPORT_TYPE_SECTION_TRANSLATION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ReportTypeSectionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3394,6 +3699,7 @@ pub(crate) static REPORT_TYPE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3403,6 +3709,7 @@ pub(crate) static REPORT_TYPE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3412,6 +3719,7 @@ pub(crate) static REPORT_TYPE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sections",
@@ -3421,11 +3729,14 @@ pub(crate) static REPORT_TYPE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REPORT_TYPE_SECTION_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ReportTypeTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3457,6 +3768,7 @@ pub(crate) static SCONTROL_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3466,11 +3778,14 @@ pub(crate) static SCONTROL_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ScontrolTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCONTROL_TRANSLATION_DESCRIPTOR;
@@ -3501,6 +3816,7 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -3508,6 +3824,7 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_process_name",
@@ -3515,11 +3832,14 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ServiceProcessAttributeTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3551,6 +3871,7 @@ pub(crate) static SERVICE_PROCESS_ITEM_GROUP_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -3558,6 +3879,7 @@ pub(crate) static SERVICE_PROCESS_ITEM_GROUP_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_process_name",
@@ -3565,11 +3887,14 @@ pub(crate) static SERVICE_PROCESS_ITEM_GROUP_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ServiceProcessItemGroupTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3599,6 +3924,7 @@ pub(crate) static TIMELINE_OBJECT_DEFINITION_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -3606,11 +3932,14 @@ pub(crate) static TIMELINE_OBJECT_DEFINITION_TRANSLATION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for TimelineObjectDefinitionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3708,6 +4037,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai_coach_agent_scnr_defs",
@@ -3717,6 +4047,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AI_COACH_AGENT_SCNR_DEF_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_blocks",
@@ -3726,6 +4057,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_BLOCK_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_templates",
@@ -3735,6 +4067,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_TEMPLATE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bots",
@@ -3744,6 +4077,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context_definitions",
@@ -3753,6 +4087,10 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONTEXT_DEFINITION_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_message_definitions",
@@ -3762,6 +4100,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONVERSATION_MESSAGE_DEFINITION_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_applications",
@@ -3771,6 +4110,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CUSTOM_APPLICATION_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_labels",
@@ -3780,6 +4120,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CUSTOM_LABEL_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_page_web_links",
@@ -3789,6 +4130,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CUSTOM_PAGE_WEB_LINK_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_tabs",
@@ -3798,6 +4140,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CUSTOM_TAB_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dashboard_components",
@@ -3807,6 +4150,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DASHBOARD_COMPONENT_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dashboards",
@@ -3816,6 +4160,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DASHBOARD_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_connectors",
@@ -3825,6 +4170,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DATA_CONNECTOR_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "des_field_template_messages",
@@ -3834,6 +4180,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPLAINABILITY_MSG_TEMPLATE_FIELD_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_definitions",
@@ -3843,6 +4190,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLOW_DEFINITION_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "identity_verification_custom_field_labels",
@@ -3852,6 +4200,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &IDENTITY_VERIFICATION_FIELD_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "life_sci_config_categories",
@@ -3861,6 +4210,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIFE_SCI_CONFIG_CATEGORY_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "life_sci_config_records",
@@ -3870,6 +4220,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIFE_SCI_CONFIG_RECORD_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pipeline_insp_metric_configs",
@@ -3879,6 +4230,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PIPELINE_INSP_METRIC_CONFIG_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "product_specification_types",
@@ -3888,6 +4240,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PRODUCT_SPECIFICATION_TYPE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prompts",
@@ -3897,6 +4250,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROMPT_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_actions",
@@ -3906,6 +4260,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &GLOBAL_QUICK_ACTION_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_alert_categories",
@@ -3915,6 +4270,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RECORD_ALERT_CATEGORY_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_alert_templates",
@@ -3924,6 +4280,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RECORD_ALERT_TEMPLATE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "report_aggregate_translations",
@@ -3933,6 +4290,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REPORT_AGGREGATE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "report_bucket_field_translations",
@@ -3942,6 +4300,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REPORT_BUCKET_FIELD_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "report_chart_translations",
@@ -3951,6 +4310,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REPORT_CHART_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "report_types",
@@ -3960,6 +4320,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REPORT_TYPE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reports",
@@ -3969,6 +4330,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REPORT_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scontrols",
@@ -3978,6 +4340,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SCONTROL_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "svc_catalog_item_attributes",
@@ -3987,6 +4350,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SERVICE_PROCESS_ATTRIBUTE_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "svc_catalog_item_groups",
@@ -3996,6 +4360,7 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SERVICE_PROCESS_ITEM_GROUP_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "timeline_object_definitions",
@@ -4005,11 +4370,14 @@ pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TIMELINE_OBJECT_DEFINITION_TRANSLATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Translations"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for Translations {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TRANSLATIONS_DESCRIPTOR;

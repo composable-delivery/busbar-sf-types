@@ -41,6 +41,7 @@ pub(crate) static INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_automotive_service_campaign_management",
@@ -50,6 +51,7 @@ pub(crate) static INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_industries_field_service",
@@ -59,11 +61,14 @@ pub(crate) static INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("IndustriesFieldService"),
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for IndustriesFieldServiceSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

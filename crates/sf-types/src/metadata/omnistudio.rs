@@ -39,6 +39,7 @@ pub(crate) static COMPONENT_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_name",
@@ -48,6 +49,7 @@ pub(crate) static COMPONENT_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "identifier",
@@ -57,6 +59,7 @@ pub(crate) static COMPONENT_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility_rule",
@@ -66,11 +69,14 @@ pub(crate) static COMPONENT_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::UI_FORMULA_RULE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ComponentInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMPONENT_INSTANCE_DESCRIPTOR;
@@ -110,6 +116,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -119,6 +126,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &COMPONENT_INSTANCE_PROPERTY_TYPE_ENUM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -128,6 +136,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_list",
@@ -137,11 +146,14 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &COMPONENT_INSTANCE_PROPERTY_LIST_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ComponentInstanceProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -170,10 +182,13 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_LIST_DESCRIPTOR: crate::descriptor
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ComponentInstancePropertyList {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -207,6 +222,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "visibility_rule",
@@ -216,11 +232,14 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &crate::common::UI_FORMULA_RULE_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ComponentInstancePropertyListItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -281,6 +300,8 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_TYPE_ENUM_DESCRIPTOR:
         <ComponentInstancePropertyTypeEnum as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ComponentInstancePropertyTypeEnum {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -324,6 +345,7 @@ pub(crate) static FIELD_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FIELD_INSTANCE_PROPERTY_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_item",
@@ -333,6 +355,7 @@ pub(crate) static FIELD_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "identifier",
@@ -342,6 +365,7 @@ pub(crate) static FIELD_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility_rule",
@@ -351,11 +375,14 @@ pub(crate) static FIELD_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::UI_FORMULA_RULE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FieldInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FIELD_INSTANCE_DESCRIPTOR;
@@ -386,6 +413,7 @@ pub(crate) static FIELD_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -395,11 +423,14 @@ pub(crate) static FIELD_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FieldInstanceProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -471,6 +502,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -480,6 +512,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "events",
@@ -489,6 +522,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXI_PAGE_EVENT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flexi_page_regions",
@@ -498,6 +532,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXI_PAGE_REGION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -507,6 +542,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_flexi_page",
@@ -516,6 +552,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform_actionlist",
@@ -525,6 +562,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::PLATFORM_ACTION_LIST_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_action_list",
@@ -534,6 +572,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::QUICK_ACTION_LIST_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sobject_type",
@@ -543,6 +582,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template",
@@ -552,6 +592,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXI_PAGE_TEMPLATE_INSTANCE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -561,11 +602,14 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXI_PAGE_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("FlexiPage"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlexiPage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXI_PAGE_DESCRIPTOR;
@@ -606,6 +650,7 @@ pub(crate) static FLEXI_PAGE_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_properties",
@@ -615,6 +660,7 @@ pub(crate) static FLEXI_PAGE_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXI_PAGE_EVENT_SOURCE_PROPERTY_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_type",
@@ -624,6 +670,7 @@ pub(crate) static FLEXI_PAGE_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXIPAGE_EVENT_SOURCE_TYPE_ENUM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "targets",
@@ -633,11 +680,14 @@ pub(crate) static FLEXI_PAGE_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlexiPageEvent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXI_PAGE_EVENT_DESCRIPTOR;
@@ -668,6 +718,7 @@ pub(crate) static FLEXI_PAGE_EVENT_PROPERTY_MAPPING_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -677,11 +728,14 @@ pub(crate) static FLEXI_PAGE_EVENT_PROPERTY_MAPPING_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlexiPageEventPropertyMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -713,6 +767,7 @@ pub(crate) static FLEXI_PAGE_EVENT_SOURCE_PROPERTY_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -722,11 +777,14 @@ pub(crate) static FLEXI_PAGE_EVENT_SOURCE_PROPERTY_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlexiPageEventSourceProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -764,6 +822,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXI_PAGE_EVENT_PROPERTY_MAPPING_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "method",
@@ -773,6 +832,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -782,6 +842,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "properties",
@@ -791,6 +852,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXI_PAGE_EVENT_TARGET_PROPERTY_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -800,11 +862,14 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXIPAGE_EVENT_TARGET_TYPE_ENUM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlexiPageEventTarget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -836,6 +901,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_PROPERTY_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -845,11 +911,14 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_PROPERTY_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlexiPageEventTargetProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -917,6 +986,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REGION_FLAG_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "item_instances",
@@ -926,6 +996,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ITEM_INSTANCE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mode",
@@ -935,6 +1006,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXI_PAGE_REGION_MODE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -944,6 +1016,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prependable",
@@ -953,6 +1026,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REGION_FLAG_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "replaceable",
@@ -962,6 +1036,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REGION_FLAG_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -971,6 +1046,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXI_PAGE_REGION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_instances",
@@ -980,11 +1056,14 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &COMPONENT_INSTANCE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlexiPageRegion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXI_PAGE_REGION_DESCRIPTOR;
@@ -1049,6 +1128,8 @@ pub(crate) static FLEXI_PAGE_REGION_MODE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <FlexiPageRegionMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlexiPageRegionMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1114,6 +1195,8 @@ pub(crate) static FLEXI_PAGE_REGION_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <FlexiPageRegionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlexiPageRegionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1145,6 +1228,7 @@ pub(crate) static FLEXI_PAGE_TEMPLATE_INSTANCE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "properties",
@@ -1154,11 +1238,14 @@ pub(crate) static FLEXI_PAGE_TEMPLATE_INSTANCE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlexiPageTemplateInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1396,6 +1483,8 @@ pub(crate) static FLEXI_PAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         declared_values: <FlexiPageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlexiPageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXI_PAGE_TYPE_DESCRIPTOR;
@@ -1455,6 +1544,8 @@ pub(crate) static FLEXIPAGE_EVENT_SOURCE_TYPE_ENUM_DESCRIPTOR: crate::descriptor
             <FlexipageEventSourceTypeEnum as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlexipageEventSourceTypeEnum {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1537,6 +1628,8 @@ pub(crate) static FLEXIPAGE_EVENT_TARGET_TYPE_ENUM_DESCRIPTOR: crate::descriptor
             <FlexipageEventTargetTypeEnum as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FlexipageEventTargetTypeEnum {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1576,6 +1669,7 @@ pub(crate) static ITEM_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &COMPONENT_INSTANCE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_instance",
@@ -1585,11 +1679,14 @@ pub(crate) static ITEM_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FIELD_INSTANCE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ItemInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ITEM_INSTANCE_DESCRIPTOR;
@@ -1652,6 +1749,8 @@ pub(crate) static OMNI_ANALYTICS_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::T
             <OmniAnalyticsComponentType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for OmniAnalyticsComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1711,6 +1810,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_type",
@@ -1720,6 +1820,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &OMNI_ANALYTICS_COMPONENT_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1729,6 +1830,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1738,6 +1840,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inclusion_rule",
@@ -1747,6 +1850,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1756,6 +1860,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_ext_tracking_def",
@@ -1765,6 +1870,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_ext_tracking_event_def_key",
@@ -1774,6 +1880,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "payload_template",
@@ -1783,11 +1890,14 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for OmniExtTrackingEventDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1852,6 +1962,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_type",
@@ -1861,6 +1972,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &OMNI_ANALYTICS_COMPONENT_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_version",
@@ -1870,6 +1982,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1879,6 +1992,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1888,6 +2002,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_tracking_component_def_key",
@@ -1897,6 +2012,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_tracking_group",
@@ -1906,11 +2022,14 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for OmniTrackingComponentDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1979,6 +2098,8 @@ pub(crate) static REGION_FLAG_STATUS_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <RegionFlagStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RegionFlagStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REGION_FLAG_STATUS_DESCRIPTOR;

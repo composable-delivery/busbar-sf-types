@@ -1,9 +1,10 @@
 //! [`TypeDescriptor`] and [`TypeKind`].
 
-use super::{FieldDescriptor, TypeRef};
+use super::{FieldDescriptor, TypeRef, VersionRange};
 use serde::Serialize;
 
-/// The description of one generated type: its names, kind, module, feature, bases and fields.
+/// The description of one generated type: its names, kind, module, feature, bases, fields and
+/// the API versions that declare it.
 ///
 /// A descriptor is reached from the type through [`Described::DESCRIPTOR`](super::Described)
 /// or from a Salesforce name through [`Catalog::types_named`](super::Catalog::types_named).
@@ -28,6 +29,10 @@ pub struct TypeDescriptor {
     pub(crate) declared_values: &'static [&'static str],
     pub(crate) registry_type_name: Option<&'static str>,
     pub(crate) settings_member: Option<&'static str>,
+    pub(crate) versions: VersionRange,
+    /// The versions of each declared value, in the order of `declared_values`; empty when every
+    /// declared value has the versions of the type.
+    pub(crate) declared_value_versions: &'static [VersionRange],
 }
 
 /// Builds a descriptor in a `const` or `static`.
@@ -35,7 +40,9 @@ pub struct TypeDescriptor {
 /// [`new`](Self::new) takes the facts every type has; [`bases`](Self::bases),
 /// [`fields`](Self::fields) and [`declared_values`](Self::declared_values) start empty,
 /// [`registry_type_name`](Self::registry_type_name) and
-/// [`settings_member`](Self::settings_member) start as `None`, and each has a `with_`.
+/// [`settings_member`](Self::settings_member) start as `None`,
+/// [`versions`](Self::versions) starts as the last of the
+/// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS) alone, and each has a `with_`.
 ///
 /// # Examples
 ///
@@ -95,6 +102,36 @@ impl TypeDescriptor {
             declared_values: &[],
             registry_type_name: None,
             settings_member: None,
+            versions: VersionRange::LATEST_ONLY,
+            declared_value_versions: &[],
+        }
+    }
+
+    /// Sets [`versions`](Self::versions).
+    #[must_use]
+    pub const fn with_versions(self, versions: VersionRange) -> Self {
+        Self { versions, ..self }
+    }
+
+    /// Sets the versions of each declared value, in the order of
+    /// [`declared_values`](Self::declared_values), which
+    /// [`declared_value_versions`](Self::declared_value_versions) returns. Without it, every
+    /// declared value has the [`versions`](Self::versions) of the type.
+    ///
+    /// # Panics
+    ///
+    /// Panics when `versions` does not have one range for each of the
+    /// [`declared_values`](Self::declared_values), which are set first. For a descriptor built
+    /// in a `const` or a `static`, that is a compile error.
+    #[must_use]
+    pub const fn with_declared_value_versions(self, versions: &'static [VersionRange]) -> Self {
+        assert!(
+            versions.len() == self.declared_values.len(),
+            "each declared value has one version range"
+        );
+        Self {
+            declared_value_versions: versions,
+            ..self
         }
     }
 
@@ -234,6 +271,61 @@ impl TypeDescriptor {
     #[must_use]
     pub const fn declared_values(&self) -> &'static [&'static str] {
         self.declared_values
+    }
+
+    /// Returns the API versions in which Salesforce declares the type.
+    ///
+    /// | Type | Versions |
+    /// |---|---|
+    /// | a Metadata API type or enum whose history the generator has | the versions, among the [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS), in which an org declares it |
+    /// | any other generated type, such as the request and reply types of an API | the last supported version alone |
+    /// | a type described with [`new`](Self::new) | the last supported version alone, unless [`with_versions`](Self::with_versions) sets them |
+    ///
+    /// The generator has the history of a type when an org's `describeValueType` replies list
+    /// its fields, or its values, at one of the supported versions.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # #[cfg(feature = "apex")] {
+    /// use busbar_sf_types::descriptor::Described;
+    /// use busbar_sf_types::metadata::apex::ApexClass;
+    /// use busbar_sf_types::SUPPORTED_API_VERSIONS;
+    ///
+    /// assert_eq!(ApexClass::DESCRIPTOR.versions(), SUPPORTED_API_VERSIONS);
+    /// # }
+    /// ```
+    #[must_use]
+    pub const fn versions(&self) -> VersionRange {
+        self.versions
+    }
+
+    /// Returns the API versions in which Salesforce declares each of the
+    /// [`declared_values`](Self::declared_values), in the same order; empty for a type that
+    /// declares no value.
+    ///
+    /// A value's versions are found as the type's [`versions`](Self::versions) are.
+    pub fn declared_value_versions(&self) -> impl ExactSizeIterator<Item = VersionRange> {
+        let (versions, declared_values) = (self.versions, self.declared_value_versions);
+        (0..self.declared_values.len())
+            .map(move |index| declared_values.get(index).copied().unwrap_or(versions))
+    }
+
+    /// Returns the API versions in which Salesforce declares the value whose wire text is
+    /// `value`, or `None` when it is not one of the
+    /// [`declared_values`](Self::declared_values).
+    #[must_use]
+    pub fn value_versions(&self, value: &str) -> Option<VersionRange> {
+        let index = self
+            .declared_values
+            .iter()
+            .position(|declared| *declared == value)?;
+        Some(
+            self.declared_value_versions
+                .get(index)
+                .copied()
+                .unwrap_or(self.versions),
+        )
     }
 
     /// Returns the name of the type of the source-deploy-retrieve registry whose entry

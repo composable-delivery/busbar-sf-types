@@ -63,6 +63,7 @@ pub(crate) static HOME_PAGE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "body",
@@ -72,6 +73,7 @@ pub(crate) static HOME_PAGE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "height",
@@ -79,6 +81,7 @@ pub(crate) static HOME_PAGE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "links",
@@ -88,6 +91,7 @@ pub(crate) static HOME_PAGE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page",
@@ -97,6 +101,7 @@ pub(crate) static HOME_PAGE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page_component_type",
@@ -106,6 +111,7 @@ pub(crate) static HOME_PAGE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PAGE_COMPONENT_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_label",
@@ -115,6 +121,7 @@ pub(crate) static HOME_PAGE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_scrollbars",
@@ -124,6 +131,7 @@ pub(crate) static HOME_PAGE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "width",
@@ -133,11 +141,14 @@ pub(crate) static HOME_PAGE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PAGE_COMPONENT_WIDTH_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("HomePageComponent"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for HomePageComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &HOME_PAGE_COMPONENT_DESCRIPTOR;
@@ -178,6 +189,7 @@ pub(crate) static HOME_PAGE_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "narrow_components",
@@ -187,6 +199,7 @@ pub(crate) static HOME_PAGE_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "wide_components",
@@ -196,11 +209,14 @@ pub(crate) static HOME_PAGE_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("HomePageLayout"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for HomePageLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &HOME_PAGE_LAYOUT_DESCRIPTOR;
@@ -275,6 +291,8 @@ pub(crate) static PAGE_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <PageComponentType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PageComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PAGE_COMPONENT_TYPE_DESCRIPTOR;
@@ -336,6 +354,8 @@ pub(crate) static PAGE_COMPONENT_WIDTH_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <PageComponentWidth as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PageComponentWidth {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PAGE_COMPONENT_WIDTH_DESCRIPTOR;

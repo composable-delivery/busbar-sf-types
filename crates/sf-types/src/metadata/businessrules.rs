@@ -128,6 +128,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -137,6 +138,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default",
@@ -146,6 +148,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "friday_end_time",
@@ -155,6 +158,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "friday_start_time",
@@ -164,6 +168,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "monday_end_time",
@@ -173,6 +178,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "monday_start_time",
@@ -182,6 +188,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -191,6 +198,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saturday_end_time",
@@ -200,6 +208,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saturday_start_time",
@@ -209,6 +218,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sunday_end_time",
@@ -218,6 +228,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sunday_start_time",
@@ -227,6 +238,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "thursday_end_time",
@@ -236,6 +248,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "thursday_start_time",
@@ -245,6 +258,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_zone_id",
@@ -254,6 +268,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tuesday_end_time",
@@ -263,6 +278,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tuesday_start_time",
@@ -272,6 +288,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "wednesday_end_time",
@@ -281,6 +298,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "wednesday_start_time",
@@ -290,11 +308,14 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BusinessHoursEntry {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BUSINESS_HOURS_ENTRY_DESCRIPTOR;
@@ -389,6 +410,8 @@ pub(crate) static CONTEXT_RULE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <ContextRuleStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ContextRuleStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_RULE_STATUS_DESCRIPTOR;
@@ -481,6 +504,8 @@ pub(crate) static CONTEXT_RULE_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <ContextRuleUsageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ContextRuleUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -543,6 +568,8 @@ pub(crate) static EXECUTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <ExecutionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExecutionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXECUTION_TYPE_DESCRIPTOR;
@@ -602,6 +629,7 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -611,6 +639,7 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_date",
@@ -620,6 +649,7 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -629,6 +659,7 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_payload",
@@ -638,6 +669,7 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_status",
@@ -647,6 +679,7 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONTEXT_RULE_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -654,6 +687,7 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_date",
@@ -663,6 +697,7 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_sub_type",
@@ -672,6 +707,7 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_type",
@@ -681,11 +717,14 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RuleDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RULE_DEFINITION_DESCRIPTOR;
@@ -732,6 +771,7 @@ pub(crate) static RULE_LIBRARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context_definition",
@@ -741,6 +781,7 @@ pub(crate) static RULE_LIBRARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context_rule_status",
@@ -750,6 +791,7 @@ pub(crate) static RULE_LIBRARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONTEXT_RULE_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -759,6 +801,7 @@ pub(crate) static RULE_LIBRARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -768,6 +811,7 @@ pub(crate) static RULE_LIBRARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ruleset_definitions",
@@ -777,6 +821,7 @@ pub(crate) static RULE_LIBRARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RULESET_DEFINITION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_type",
@@ -786,11 +831,14 @@ pub(crate) static RULE_LIBRARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONTEXT_RULE_USAGE_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("RuleLibraryDefinition"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RuleLibraryDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -840,6 +888,7 @@ pub(crate) static RULESET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_date",
@@ -849,6 +898,7 @@ pub(crate) static RULESET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_type",
@@ -858,6 +908,7 @@ pub(crate) static RULESET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXECUTION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -867,6 +918,7 @@ pub(crate) static RULESET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_definitions",
@@ -876,6 +928,7 @@ pub(crate) static RULESET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RULE_DEFINITION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_date",
@@ -885,6 +938,7 @@ pub(crate) static RULESET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::DateOrTimestamp,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -894,6 +948,7 @@ pub(crate) static RULESET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONTEXT_RULE_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_type",
@@ -903,11 +958,14 @@ pub(crate) static RULESET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RulesetDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RULESET_DEFINITION_DESCRIPTOR;

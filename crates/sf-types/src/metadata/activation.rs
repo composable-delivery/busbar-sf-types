@@ -64,6 +64,8 @@ pub(crate) static ACTIVATION_FLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <ActivationFlowType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActivationFlowType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTIVATION_FLOW_TYPE_DESCRIPTOR;
@@ -168,6 +170,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_flow_type",
@@ -177,6 +180,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIVATION_FLOW_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform_additional_metadata",
@@ -186,6 +190,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform_connector_type",
@@ -195,6 +200,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIVATION_PLATFORM_CONNECTOR_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform_creation_type",
@@ -204,6 +210,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIVATION_PLATFORM_CREATION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_connector",
@@ -213,6 +220,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -222,6 +230,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -231,6 +240,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "include_segment_names",
@@ -240,6 +250,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "logo_url",
@@ -249,6 +260,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -258,6 +270,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "notes",
@@ -267,6 +280,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_format",
@@ -276,6 +290,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIVATION_PLATFORM_FILE_OUTPUT_FORMAT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_grouping",
@@ -285,6 +300,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIVATION_PLATFORM_FILE_OUTPUT_GROUPING_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "periodic_refresh_frequecy",
@@ -294,6 +310,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIVATION_PLATFORM_PERIODIC_FULL_REFRESH_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform_processing_type",
@@ -303,6 +320,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIVATION_PLATFORM_PROCESSING_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform_type",
@@ -312,6 +330,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIVATION_PLATFORM_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "refresh_frequency",
@@ -321,6 +340,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIVATION_PLATFORM_REFRESH_FREQUENCY_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "refresh_mode",
@@ -330,11 +350,14 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIVATION_PLATFORM_REFRESH_MODE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ActivationPlatform"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActivationPlatform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTIVATION_PLATFORM_DESCRIPTOR;
@@ -424,6 +447,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform",
@@ -433,6 +457,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "actv_platform_adnc_identifier",
@@ -442,6 +467,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apply_hash",
@@ -451,6 +477,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attribute_mapping_schemas",
@@ -460,6 +487,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "destination_name",
@@ -469,6 +497,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_name",
@@ -478,6 +507,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_from_source_object",
@@ -487,6 +517,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_identifier",
@@ -496,6 +527,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -505,6 +537,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -514,6 +547,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_name",
@@ -523,11 +557,14 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActivationPlatformActvAttr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -597,6 +634,8 @@ pub(crate) static ACTIVATION_PLATFORM_CONNECTOR_TYPE_DESCRIPTOR: crate::descript
             <ActivationPlatformConnectorType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActivationPlatformConnectorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -660,6 +699,8 @@ pub(crate) static ACTIVATION_PLATFORM_CREATION_TYPE_DESCRIPTOR: crate::descripto
             <ActivationPlatformCreationType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActivationPlatformCreationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -708,6 +749,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform",
@@ -717,6 +759,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "help_text",
@@ -726,6 +769,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_hidden",
@@ -735,6 +779,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -744,6 +789,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -753,6 +799,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -762,11 +809,14 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIVATION_PLATFORM_FIELD_DATA_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActivationPlatformField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -836,6 +886,8 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DATA_TYPE_DESCRIPTOR:
         <ActivationPlatformFieldDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ActivationPlatformFieldDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -902,6 +954,8 @@ pub(crate) static ACTIVATION_PLATFORM_FILE_OUTPUT_FORMAT_DESCRIPTOR:
         <ActivationPlatformFileOutputFormat as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ActivationPlatformFileOutputFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -968,6 +1022,8 @@ pub(crate) static ACTIVATION_PLATFORM_FILE_OUTPUT_GROUPING_DESCRIPTOR:
         <ActivationPlatformFileOutputGrouping as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ActivationPlatformFileOutputGrouping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1037,6 +1093,8 @@ pub(crate) static ACTIVATION_PLATFORM_IDENTIFIER_HASH_METHOD_DESCRIPTOR:
         <ActivationPlatformIdentifierHashMethod as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ActivationPlatformIdentifierHashMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1106,6 +1164,8 @@ pub(crate) static ACTIVATION_PLATFORM_IDENTIFIER_TYPE_DESCRIPTOR:
         <ActivationPlatformIdentifierType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ActivationPlatformIdentifierType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1169,6 +1229,8 @@ pub(crate) static ACTIVATION_PLATFORM_PERIODIC_FULL_REFRESH_DESCRIPTOR:
         <ActivationPlatformPeriodicFullRefresh as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ActivationPlatformPeriodicFullRefresh {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1232,6 +1294,8 @@ pub(crate) static ACTIVATION_PLATFORM_PROCESSING_TYPE_DESCRIPTOR:
         <ActivationPlatformProcessingType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ActivationPlatformProcessingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1298,6 +1362,8 @@ pub(crate) static ACTIVATION_PLATFORM_REFRESH_FREQUENCY_DESCRIPTOR:
         <ActivationPlatformRefreshFrequency as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ActivationPlatformRefreshFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1361,6 +1427,8 @@ pub(crate) static ACTIVATION_PLATFORM_REFRESH_MODE_DESCRIPTOR: crate::descriptor
             <ActivationPlatformRefreshMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActivationPlatformRefreshMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1438,6 +1506,8 @@ pub(crate) static ACTIVATION_PLATFORM_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <ActivationPlatformType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActivationPlatformType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1466,10 +1536,13 @@ pub(crate) static ACTIVATION_TARGET_DESCRIPTOR: crate::descriptor::TypeDescripto
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::descriptor::VersionRange::LATEST_ONLY,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActivationTarget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTIVATION_TARGET_DESCRIPTOR;
@@ -1512,6 +1585,7 @@ pub(crate) static ACTV_PFRM_DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bucket_name",
@@ -1521,6 +1595,7 @@ pub(crate) static ACTV_PFRM_DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "export_directory",
@@ -1530,6 +1605,7 @@ pub(crate) static ACTV_PFRM_DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1539,11 +1615,14 @@ pub(crate) static ACTV_PFRM_DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActvPfrmDataConnectorS3 {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1594,6 +1673,7 @@ pub(crate) static ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform",
@@ -1603,6 +1683,7 @@ pub(crate) static ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "identifier_hash_method",
@@ -1612,6 +1693,7 @@ pub(crate) static ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIVATION_PLATFORM_IDENTIFIER_HASH_METHOD_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "identifier_type",
@@ -1621,6 +1703,7 @@ pub(crate) static ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIVATION_PLATFORM_IDENTIFIER_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1630,11 +1713,14 @@ pub(crate) static ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActvPlatformAdncIdentifier {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1680,6 +1766,7 @@ pub(crate) static ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform_field",
@@ -1689,6 +1776,7 @@ pub(crate) static ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_default",
@@ -1698,6 +1786,7 @@ pub(crate) static ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1707,6 +1796,7 @@ pub(crate) static ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1716,11 +1806,14 @@ pub(crate) static ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActvPlatformFieldValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1764,6 +1857,7 @@ pub(crate) static ACTV_PLATFORM_O_AUTH_CONNECTOR_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1773,6 +1867,7 @@ pub(crate) static ACTV_PLATFORM_O_AUTH_CONNECTOR_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "oauth_provider",
@@ -1782,6 +1877,7 @@ pub(crate) static ACTV_PLATFORM_O_AUTH_CONNECTOR_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &O_AUTH_PROVIDER_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "oauth_url",
@@ -1791,11 +1887,14 @@ pub(crate) static ACTV_PLATFORM_O_AUTH_CONNECTOR_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActvPlatformOAuthConnector {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1859,6 +1958,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1868,6 +1968,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "evaluation_conditions",
@@ -1877,6 +1978,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "evaluation_instructions",
@@ -1886,6 +1988,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "evaluation_scope",
@@ -1895,6 +1998,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EVALUATION_SCOPE_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -1904,6 +2008,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1913,6 +2018,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_competency_template",
@@ -1922,11 +2028,14 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EnablementCompetencyDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1995,6 +2104,8 @@ pub(crate) static EVALUATION_SCOPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         declared_values: <EvaluationScope as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EvaluationScope {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EVALUATION_SCOPE_DESCRIPTOR;
@@ -2203,6 +2314,8 @@ pub(crate) static O_AUTH_PROVIDER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <OAuthProviderType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for OAuthProviderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &O_AUTH_PROVIDER_TYPE_DESCRIPTOR;

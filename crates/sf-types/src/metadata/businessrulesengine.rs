@@ -35,6 +35,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -44,6 +45,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPS_SET_OBJECT_DATA_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mappings",
@@ -53,6 +55,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_api_name",
@@ -62,6 +65,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_type",
@@ -71,11 +75,14 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::EXPS_SET_PROCESS_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ExpressionSetObjectAlias"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExpressionSetObjectAlias {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -127,6 +134,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::EXPS_SET_DATA_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decimal_scale",
@@ -134,6 +142,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR: crate::descripto
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_alias",
@@ -143,6 +152,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -152,11 +162,14 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExpressionSetObjectAliasField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -219,6 +232,8 @@ pub(crate) static EXPS_SET_OBJECT_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <ExpsSetObjectDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExpsSetObjectDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

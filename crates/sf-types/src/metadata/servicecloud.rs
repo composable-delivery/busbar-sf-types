@@ -33,6 +33,7 @@ pub(crate) static CASE_SUBJECT_PARTICLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "index",
@@ -40,6 +41,7 @@ pub(crate) static CASE_SUBJECT_PARTICLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "text_field",
@@ -49,6 +51,7 @@ pub(crate) static CASE_SUBJECT_PARTICLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -58,11 +61,14 @@ pub(crate) static CASE_SUBJECT_PARTICLE_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CASE_SUBJECT_PARTICLE_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("CaseSubjectParticle"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CaseSubjectParticle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -170,6 +176,8 @@ pub(crate) static CASE_SUBJECT_PARTICLE_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <CaseSubjectParticleType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CaseSubjectParticleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -211,6 +219,7 @@ pub(crate) static CHOICE_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "choice_list_value",
@@ -220,6 +229,7 @@ pub(crate) static CHOICE_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CHOICE_LIST_VALUE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -229,6 +239,7 @@ pub(crate) static CHOICE_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -238,11 +249,14 @@ pub(crate) static CHOICE_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ChoiceList"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ChoiceList {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHOICE_LIST_DESCRIPTOR;
@@ -283,6 +297,7 @@ pub(crate) static CHOICE_LIST_VALUE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::EMBEDDED_SERVICE_CUSTOM_LABEL_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_default_value",
@@ -292,6 +307,7 @@ pub(crate) static CHOICE_LIST_VALUE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order",
@@ -299,6 +315,7 @@ pub(crate) static CHOICE_LIST_VALUE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_name",
@@ -308,11 +325,14 @@ pub(crate) static CHOICE_LIST_VALUE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ChoiceListValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHOICE_LIST_VALUE_DESCRIPTOR;
@@ -353,6 +373,7 @@ pub(crate) static EMBD_MSG_CHANNEL_INVITATION_CONDITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &ESW_INVITATION_CONDITION_RESOURCE_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_variable_name",
@@ -360,6 +381,7 @@ pub(crate) static EMBD_MSG_CHANNEL_INVITATION_CONDITION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "operand",
@@ -369,6 +391,7 @@ pub(crate) static EMBD_MSG_CHANNEL_INVITATION_CONDITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &ESW_INVITATION_CONDITION_OPERATOR_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sequence",
@@ -376,6 +399,7 @@ pub(crate) static EMBD_MSG_CHANNEL_INVITATION_CONDITION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -383,11 +407,14 @@ pub(crate) static EMBD_MSG_CHANNEL_INVITATION_CONDITION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for EmbdMsgChannelInvitationCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -439,6 +466,7 @@ pub(crate) static EMBEDDED_SERVICE_APPOINTMENT_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enabled",
@@ -446,6 +474,7 @@ pub(crate) static EMBEDDED_SERVICE_APPOINTMENT_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "home_img",
@@ -453,6 +482,7 @@ pub(crate) static EMBEDDED_SERVICE_APPOINTMENT_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "logo_img",
@@ -460,6 +490,7 @@ pub(crate) static EMBEDDED_SERVICE_APPOINTMENT_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "should_show_existing_appointment",
@@ -467,6 +498,7 @@ pub(crate) static EMBEDDED_SERVICE_APPOINTMENT_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "should_show_new_appointment",
@@ -474,11 +506,14 @@ pub(crate) static EMBEDDED_SERVICE_APPOINTMENT_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for EmbeddedServiceAppointmentSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -542,6 +577,8 @@ pub(crate) static EMBEDDED_SERVICE_AUTH_METHOD_DESCRIPTOR: crate::descriptor::Ty
             <EmbeddedServiceAuthMethod as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceAuthMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -635,6 +672,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_inverted_color",
@@ -644,6 +682,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_primary_color",
@@ -653,6 +692,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_config",
@@ -662,6 +702,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "font",
@@ -671,6 +712,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "height",
@@ -678,6 +720,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -687,6 +730,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "nav_bar_color",
@@ -696,6 +740,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "nav_bar_text_color",
@@ -705,6 +750,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_color",
@@ -714,6 +760,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "secondary_color",
@@ -723,6 +770,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "secondary_nav_bar_color",
@@ -732,6 +780,7 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "width",
@@ -739,11 +788,14 @@ pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("EmbeddedServiceBranding"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceBranding {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -816,6 +868,8 @@ pub(crate) static EMBEDDED_SERVICE_CHAT_FAB_DISPLAY_DESCRIPTOR: crate::descripto
             <EmbeddedServiceChatFabDisplay as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceChatFabDisplay {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -879,6 +933,8 @@ pub(crate) static EMBEDDED_SERVICE_CLIENT_VERSION_DESCRIPTOR: crate::descriptor:
             <EmbeddedServiceClientVersion as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceClientVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -942,6 +998,8 @@ pub(crate) static EMBEDDED_SERVICE_COMPONENT_BUNDLE_TYPE_DESCRIPTOR:
         <EmbeddedServiceComponentBundleType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for EmbeddedServiceComponentBundleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1062,6 +1120,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "are_guest_users_allowed",
@@ -1071,6 +1130,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "auth_method",
@@ -1080,6 +1140,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_AUTH_METHOD_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "branding",
@@ -1089,6 +1150,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "client_version",
@@ -1098,6 +1160,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_CLIENT_VERSION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "deployment_feature",
@@ -1107,6 +1170,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_DEPLOYMENT_FEATURE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "deployment_type",
@@ -1116,6 +1180,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_DEPLOYMENT_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_appointment_settings",
@@ -1125,6 +1190,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_APPOINTMENT_SETTINGS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_custom_components",
@@ -1134,6 +1200,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_CUSTOM_COMPONENT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_custom_labels",
@@ -1143,6 +1210,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::EMBEDDED_SERVICE_CUSTOM_LABEL_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_customizations",
@@ -1152,6 +1220,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::EMBEDDED_SERVICE_CUSTOMIZATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_flow_config",
@@ -1161,6 +1230,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_FLOW_CONFIG_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_flows",
@@ -1170,6 +1240,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_FLOW_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_forms",
@@ -1179,6 +1250,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_FORM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_layouts",
@@ -1188,6 +1260,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_LAYOUT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_messaging_channel",
@@ -1197,6 +1270,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_enabled",
@@ -1206,6 +1280,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_terms_and_conditions_enabled",
@@ -1215,6 +1290,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_terms_and_conditions_required",
@@ -1224,6 +1300,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1233,6 +1310,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_hide_auth_dialog",
@@ -1242,6 +1320,7 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "site",
@@ -1251,11 +1330,14 @@ pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("EmbeddedServiceConfig"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1309,6 +1391,7 @@ pub(crate) static EMBEDDED_SERVICE_CUSTOM_COMPONENT_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_COMPONENT_BUNDLE_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_component",
@@ -1318,6 +1401,7 @@ pub(crate) static EMBEDDED_SERVICE_CUSTOM_COMPONENT_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_component_type",
@@ -1327,11 +1411,14 @@ pub(crate) static EMBEDDED_SERVICE_CUSTOM_COMPONENT_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_CUSTOM_COMPONENT_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceCustomComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1418,6 +1505,8 @@ pub(crate) static EMBEDDED_SERVICE_CUSTOM_COMPONENT_TYPE_DESCRIPTOR:
         <EmbeddedServiceCustomComponentType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for EmbeddedServiceCustomComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1496,6 +1585,8 @@ pub(crate) static EMBEDDED_SERVICE_DEPLOYMENT_FEATURE_DESCRIPTOR:
         <EmbeddedServiceDeploymentFeature as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for EmbeddedServiceDeploymentFeature {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1565,6 +1656,8 @@ pub(crate) static EMBEDDED_SERVICE_DEPLOYMENT_TYPE_DESCRIPTOR: crate::descriptor
             <EmbeddedServiceDeploymentType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceDeploymentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1598,6 +1691,7 @@ pub(crate) static EMBEDDED_SERVICE_FLOW_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_type",
@@ -1607,6 +1701,7 @@ pub(crate) static EMBEDDED_SERVICE_FLOW_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_FLOW_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_authentication_required",
@@ -1616,11 +1711,14 @@ pub(crate) static EMBEDDED_SERVICE_FLOW_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceFlow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1654,6 +1752,7 @@ pub(crate) static EMBEDDED_SERVICE_FLOW_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -1663,11 +1762,14 @@ pub(crate) static EMBEDDED_SERVICE_FLOW_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("EmbeddedServiceFlowConfig"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceFlowConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1751,6 +1853,8 @@ pub(crate) static EMBEDDED_SERVICE_FLOW_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <EmbeddedServiceFlowType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceFlowType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1801,6 +1905,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_FORM_DISPLAY_CONTEXT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_form_fields",
@@ -1810,6 +1915,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "form_type",
@@ -1819,6 +1925,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_FORM_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -1828,11 +1935,14 @@ pub(crate) static EMBEDDED_SERVICE_FORM_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceForm {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1899,6 +2009,8 @@ pub(crate) static EMBEDDED_SERVICE_FORM_DISPLAY_CONTEXT_DESCRIPTOR:
         <EmbeddedServiceFormDisplayContext as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for EmbeddedServiceFormDisplayContext {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1956,6 +2068,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_order",
@@ -1963,6 +2076,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_service_custom_labels",
@@ -1972,6 +2086,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::EMBEDDED_SERVICE_CUSTOM_LABEL_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "form_field",
@@ -1981,6 +2096,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "form_field_type",
@@ -1990,6 +2106,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_FORM_FIELD_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_hidden",
@@ -1999,6 +2116,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -2008,6 +2126,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "messaging_channel_parameter_type",
@@ -2017,11 +2136,14 @@ pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MESSAGING_CHANNEL_PARAMETER_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceFormField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2098,6 +2220,8 @@ pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_TYPE_DESCRIPTOR: crate::descriptor
             <EmbeddedServiceFormFieldType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceFormFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2160,6 +2284,8 @@ pub(crate) static EMBEDDED_SERVICE_FORM_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <EmbeddedServiceFormType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceFormType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2198,6 +2324,7 @@ pub(crate) static EMBEDDED_SERVICE_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_LAYOUT_RULE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layout",
@@ -2207,6 +2334,7 @@ pub(crate) static EMBEDDED_SERVICE_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layout_type",
@@ -2216,11 +2344,14 @@ pub(crate) static EMBEDDED_SERVICE_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_LAYOUT_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2247,10 +2378,13 @@ pub(crate) static EMBEDDED_SERVICE_LAYOUT_RULE_DESCRIPTOR: crate::descriptor::Ty
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceLayoutRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2311,6 +2445,8 @@ pub(crate) static EMBEDDED_SERVICE_LAYOUT_TYPE_DESCRIPTOR: crate::descriptor::Ty
             <EmbeddedServiceLayoutType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceLayoutType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2412,6 +2548,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_name_format",
@@ -2421,6 +2558,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embd_msg_channel_invitation_conditions",
@@ -2430,6 +2568,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBD_MSG_CHANNEL_INVITATION_CONDITION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula",
@@ -2439,6 +2578,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_chat_invitation_customizable",
@@ -2448,6 +2588,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_enabled",
@@ -2457,6 +2598,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_invitation_enabled",
@@ -2466,6 +2608,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_send_invt_allowed_after_accept",
@@ -2475,6 +2618,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_send_invt_allowed_after_reject",
@@ -2484,6 +2628,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "messaging_channel",
@@ -2493,6 +2638,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_show_agentforce_tagline",
@@ -2502,6 +2648,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_show_delivery_receipts",
@@ -2511,6 +2658,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_show_emoji_selection",
@@ -2520,6 +2668,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_show_read_receipts",
@@ -2529,6 +2678,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_show_typing_indicators",
@@ -2538,6 +2688,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_start_new_line_on_enter",
@@ -2547,6 +2698,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fab_display_mode_for_mobile_web",
@@ -2556,6 +2708,7 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_CHAT_FAB_DISPLAY_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fab_display_mode_for_web",
@@ -2565,11 +2718,14 @@ pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMBEDDED_SERVICE_CHAT_FAB_DISPLAY_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmbeddedServiceMessagingChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2691,6 +2847,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "s_object_type",
@@ -2700,6 +2857,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -2709,6 +2867,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "business_hours",
@@ -2718,6 +2877,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2727,6 +2887,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entitlement_rules",
@@ -2736,6 +2897,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ENTITLEMENT_RULE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entry_start_date_field",
@@ -2745,6 +2907,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_criteria_boolean_filter",
@@ -2754,6 +2917,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_criteria_filter_items",
@@ -2763,6 +2927,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FILTER_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exit_criteria_formula",
@@ -2772,6 +2937,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_record_type_applied",
@@ -2781,6 +2947,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_version_default",
@@ -2790,6 +2957,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "milestones",
@@ -2799,6 +2967,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2808,6 +2977,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type",
@@ -2817,6 +2987,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_master",
@@ -2826,6 +2997,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_notes",
@@ -2835,6 +3007,7 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -2842,11 +3015,14 @@ pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("EntitlementProcess"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EntitlementProcess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ENTITLEMENT_PROCESS_DESCRIPTOR;
@@ -2961,6 +3137,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "business_hours",
@@ -2970,6 +3147,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria_boolean_filter",
@@ -2979,6 +3157,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_agentic",
@@ -2987,6 +3166,10 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
+                ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -2997,6 +3180,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "milestone_completion_criteria",
@@ -3006,6 +3190,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MILESTONE_COMPLETION_CRITERIA_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "milestone_criteria_filter_items",
@@ -3015,6 +3200,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FILTER_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "milestone_criteria_formula",
@@ -3024,6 +3210,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "milestone_name",
@@ -3033,6 +3220,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "milestone_pause_criteria",
@@ -3042,6 +3230,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MILESTONE_PAUSE_CRITERIA_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minutes_custom_class",
@@ -3051,6 +3240,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minutes_to_complete",
@@ -3058,6 +3248,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "success_actions",
@@ -3067,6 +3258,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::WORKFLOW_ACTION_REFERENCE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_triggers",
@@ -3076,6 +3268,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ENTITLEMENT_PROCESS_MILESTONE_TIME_TRIGGER_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "use_criteria_start_time",
@@ -3085,11 +3278,14 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EntitlementProcessMilestoneItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3128,6 +3324,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_TIME_TRIGGER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &crate::common::WORKFLOW_ACTION_REFERENCE_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "time_length",
@@ -3135,6 +3332,7 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_TIME_TRIGGER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_time_trigger_unit",
@@ -3144,11 +3342,14 @@ pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_TIME_TRIGGER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &MILESTONE_TIME_UNITS_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for EntitlementProcessMilestoneTimeTrigger {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3197,6 +3398,7 @@ pub(crate) static ENTITLEMENT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria_filter_items",
@@ -3206,6 +3408,7 @@ pub(crate) static ENTITLEMENT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FILTER_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entitlement_name",
@@ -3215,6 +3418,7 @@ pub(crate) static ENTITLEMENT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order",
@@ -3222,11 +3426,14 @@ pub(crate) static ENTITLEMENT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EntitlementRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ENTITLEMENT_RULE_DESCRIPTOR;
@@ -3292,6 +3499,7 @@ pub(crate) static ENTITLEMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "business_hours",
@@ -3301,6 +3509,7 @@ pub(crate) static ENTITLEMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "cases_per_entitlement",
@@ -3308,6 +3517,7 @@ pub(crate) static ENTITLEMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entitlement_process",
@@ -3317,6 +3527,7 @@ pub(crate) static ENTITLEMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_per_incident",
@@ -3326,6 +3537,7 @@ pub(crate) static ENTITLEMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "term",
@@ -3333,6 +3545,7 @@ pub(crate) static ENTITLEMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -3342,11 +3555,14 @@ pub(crate) static ENTITLEMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("EntitlementTemplate"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EntitlementTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ENTITLEMENT_TEMPLATE_DESCRIPTOR;
@@ -3446,6 +3662,8 @@ pub(crate) static ESW_INVITATION_CONDITION_OPERATOR_DESCRIPTOR: crate::descripto
             <EswInvitationConditionOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EswInvitationConditionOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3524,6 +3742,8 @@ pub(crate) static ESW_INVITATION_CONDITION_RESOURCE_DESCRIPTOR: crate::descripto
             <EswInvitationConditionResource as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EswInvitationConditionResource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3581,6 +3801,7 @@ pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -3590,6 +3811,7 @@ pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SENSITIVE_DATA_ACTION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3599,6 +3821,7 @@ pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enforce_on",
@@ -3606,6 +3829,7 @@ pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_enabled",
@@ -3615,6 +3839,7 @@ pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pattern",
@@ -3624,6 +3849,7 @@ pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "priority",
@@ -3631,6 +3857,7 @@ pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "processing_type",
@@ -3640,6 +3867,7 @@ pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SENSITIVE_DATA_RULE_PROCESSING_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "replacement",
@@ -3649,6 +3877,7 @@ pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -3658,11 +3887,14 @@ pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SENSITIVE_DATA_RULE_VERSION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LiveChatSensitiveDataRule"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for LiveChatSensitiveDataRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3732,6 +3964,8 @@ pub(crate) static MESSAGING_CHANNEL_PARAMETER_TYPE_DESCRIPTOR: crate::descriptor
             <MessagingChannelParameterType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for MessagingChannelParameterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3785,6 +4019,7 @@ pub(crate) static MILESTONE_COMPLETION_CRITERIA_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria_object_name",
@@ -3794,6 +4029,7 @@ pub(crate) static MILESTONE_COMPLETION_CRITERIA_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria_object_type",
@@ -3803,6 +4039,7 @@ pub(crate) static MILESTONE_COMPLETION_CRITERIA_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "milestone_criteria_filter_items",
@@ -3812,6 +4049,7 @@ pub(crate) static MILESTONE_COMPLETION_CRITERIA_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FILTER_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "milestone_criteria_formula",
@@ -3821,11 +4059,14 @@ pub(crate) static MILESTONE_COMPLETION_CRITERIA_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for MilestoneCompletionCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3867,6 +4108,7 @@ pub(crate) static MILESTONE_PAUSE_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "milestone_criteria_filter_items",
@@ -3876,6 +4118,7 @@ pub(crate) static MILESTONE_PAUSE_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FILTER_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "milestone_criteria_formula",
@@ -3885,11 +4128,14 @@ pub(crate) static MILESTONE_PAUSE_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for MilestonePauseCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3955,6 +4201,8 @@ pub(crate) static MILESTONE_TIME_UNITS_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <MilestoneTimeUnits as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for MilestoneTimeUnits {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MILESTONE_TIME_UNITS_DESCRIPTOR;
@@ -3998,6 +4246,7 @@ pub(crate) static MILESTONE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4007,6 +4256,7 @@ pub(crate) static MILESTONE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recurrence_type",
@@ -4016,11 +4266,14 @@ pub(crate) static MILESTONE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MILESTONE_TYPE_RECURRENCE_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("MilestoneType"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for MilestoneType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MILESTONE_TYPE_DESCRIPTOR;
@@ -4092,6 +4345,8 @@ pub(crate) static MILESTONE_TYPE_RECURRENCE_TYPE_DESCRIPTOR: crate::descriptor::
             <MilestoneTypeRecurrenceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for MilestoneTypeRecurrenceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4154,6 +4409,8 @@ pub(crate) static SENSITIVE_DATA_ACTION_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <SensitiveDataActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SensitiveDataActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4217,6 +4474,8 @@ pub(crate) static SENSITIVE_DATA_RULE_PROCESSING_DESCRIPTOR: crate::descriptor::
             <SensitiveDataRuleProcessing as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SensitiveDataRuleProcessing {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4279,6 +4538,8 @@ pub(crate) static SENSITIVE_DATA_RULE_VERSION_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <SensitiveDataRuleVersion as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SensitiveDataRuleVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

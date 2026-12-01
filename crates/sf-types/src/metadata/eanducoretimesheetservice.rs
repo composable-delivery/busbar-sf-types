@@ -32,6 +32,7 @@ pub(crate) static LABOR_COST_OPTIM_CREW_MGMT_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::descriptor::VersionRange::LATEST_ONLY,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_crew_management",
@@ -39,11 +40,14 @@ pub(crate) static LABOR_COST_OPTIM_CREW_MGMT_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            versions: crate::descriptor::VersionRange::LATEST_ONLY,
         },
     ],
     declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("LaborCostOptimCrewMgmt"),
+    versions: crate::descriptor::VersionRange::LATEST_ONLY,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for LaborCostOptimCrewMgmtSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -142,6 +146,7 @@ pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "auto_create_idle_time_entry",
@@ -151,6 +156,7 @@ pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "can_show_based_on_page_layout",
@@ -160,6 +166,7 @@ pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "can_show_vehicle",
@@ -169,6 +176,7 @@ pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "can_show_vehicle_definition",
@@ -178,6 +186,7 @@ pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_time_sheets_and_labor_cost_optimization",
@@ -187,6 +196,7 @@ pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_time_offset",
@@ -194,6 +204,7 @@ pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_time_offset",
@@ -201,6 +212,7 @@ pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_gap_offset",
@@ -208,11 +220,14 @@ pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("LaborCostOptimization"),
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for LaborCostOptimizationSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

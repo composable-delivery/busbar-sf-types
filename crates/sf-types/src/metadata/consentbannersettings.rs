@@ -90,6 +90,7 @@ pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DATASET_COLUMN_DATA_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -99,6 +100,7 @@ pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DATATABLE_DATA_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_order",
@@ -106,6 +108,7 @@ pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_default",
@@ -115,6 +118,7 @@ pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_grouped_by_list_def_obj",
@@ -124,6 +128,7 @@ pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_source_object_field",
@@ -133,6 +138,7 @@ pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_type_ahead_search_enabled",
@@ -142,6 +148,7 @@ pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_name",
@@ -151,6 +158,7 @@ pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_column_api_name",
@@ -160,6 +168,7 @@ pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -169,11 +178,14 @@ pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActionableListDatasetColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -273,6 +285,7 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "actionable_list_dataset_columns",
@@ -282,6 +295,7 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "actionable_list_member_statuses",
@@ -291,6 +305,7 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIONABLE_LIST_MEMBER_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "batch_calc_job_definition",
@@ -300,6 +315,7 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dataset_name",
@@ -309,6 +325,7 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -317,6 +334,10 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
+                ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -327,6 +348,7 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -336,6 +358,7 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -345,6 +368,7 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -354,6 +378,7 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_name",
@@ -363,6 +388,7 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object_field_name",
@@ -371,6 +397,10 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
+                ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -381,6 +411,10 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_type",
@@ -390,6 +424,7 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIONABLE_LIST_SOURCE_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -399,11 +434,14 @@ pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIONABLE_LIST_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ActionableListDefinition"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActionableListDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -481,6 +519,8 @@ pub(crate) static ACTIONABLE_LIST_KPI_AGG_TYPE_DESCRIPTOR: crate::descriptor::Ty
         declared_values: <ActionableListKPIAggType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActionableListKPIAggType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -543,6 +583,8 @@ pub(crate) static ACTIONABLE_LIST_KPI_ST_TYPE_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <ActionableListKPIStType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActionableListKPIStType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -574,6 +616,7 @@ pub(crate) static ACTIONABLE_LIST_MEMBER_STATUS_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -583,11 +626,14 @@ pub(crate) static ACTIONABLE_LIST_MEMBER_STATUS_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActionableListMemberStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -665,6 +711,8 @@ pub(crate) static ACTIONABLE_LIST_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <ActionableListSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActionableListSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -731,6 +779,8 @@ pub(crate) static ACTIONABLE_LIST_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <ActionableListType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActionableListType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTIONABLE_LIST_TYPE_DESCRIPTOR;
@@ -783,6 +833,7 @@ pub(crate) static ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregate_operation_name",
@@ -792,6 +843,7 @@ pub(crate) static ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIONABLE_LIST_KPI_AGG_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -801,6 +853,7 @@ pub(crate) static ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_name",
@@ -810,6 +863,7 @@ pub(crate) static ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_expression",
@@ -819,6 +873,7 @@ pub(crate) static ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -828,6 +883,7 @@ pub(crate) static ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_name",
@@ -837,6 +893,7 @@ pub(crate) static ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -846,11 +903,14 @@ pub(crate) static ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTIONABLE_LIST_KPI_ST_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ActnblListKeyPrfmIndDef"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ActnblListKeyPrfmIndDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -922,6 +982,8 @@ pub(crate) static DATASET_COLUMN_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <DatasetColumnDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for DatasetColumnDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1014,6 +1076,8 @@ pub(crate) static DATATABLE_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         declared_values: <DatatableDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for DatatableDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATATABLE_DATA_TYPE_DESCRIPTOR;

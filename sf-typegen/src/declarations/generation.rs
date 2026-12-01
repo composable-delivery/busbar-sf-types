@@ -9,10 +9,11 @@ use super::model::{Model, Target, TypeId};
 use super::overlays;
 use super::resolution::Program;
 use super::tables;
+use super::versions::Versions;
 use super::{
     AdditionsError, CycleExclusion, DeclarationSources, DocumentType, FieldDescriptor, FieldTarget,
     ModuleDescriptor, OmissionsError, OutputCrate, RequirementsReport, SharedRustName,
-    TypeDescriptor, TypeKind, TypePath, UnparsedChild, UnresolvedField,
+    SupportedVersionsError, TypeDescriptor, TypeKind, TypePath, UnparsedChild, UnresolvedField,
 };
 use crate::categorizer::CategorizerError;
 use crate::sobjects::declared_record::DeclaredRecord;
@@ -719,6 +720,7 @@ impl DeclarationSources {
                 path: Path::new(env!("CARGO_MANIFEST_DIR")).join("describe/api-version.txt"),
                 source: std::io::Error::other(e.to_string()),
             })?;
+        let versions = Versions::new(self.api_versions(), &api_version)?;
         let declared = declared_items(&model, &api_version)?;
         let documents = self
             .registry()
@@ -731,6 +733,7 @@ impl DeclarationSources {
             &declared,
             &documents.types,
             &api_version,
+            &versions,
         );
         let emitted = format_files(output.source_dir(), emitted, &format)?;
         let manifest = manifest
@@ -1087,6 +1090,9 @@ pub enum GenerationError {
     /// The omissions do not apply to the declarations and the additions.
     #[error(transparent)]
     Omissions(#[from] OmissionsError),
+    /// The API version history does not apply to the generation.
+    #[error(transparent)]
+    ApiVersions(#[from] SupportedVersionsError),
     /// A metadata component or settings type is claimed by no category, and the generation
     /// checks the categories ([`DeclarationSources::with_checked_categories`]).
     #[error("no category claims the components {names:?}; add each to a category of the categories table")]

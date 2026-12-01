@@ -34,6 +34,7 @@ pub(crate) static MEDIA_AD_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_media_ad_sales",
@@ -43,11 +44,14 @@ pub(crate) static MEDIA_AD_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("MediaAdSales"),
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for MediaAdSalesSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -104,6 +108,7 @@ pub(crate) static MEDIA_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_media_ad_opp_summary_enabled",
@@ -113,6 +118,7 @@ pub(crate) static MEDIA_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_media_proposal_agent_enabled",
@@ -122,11 +128,14 @@ pub(crate) static MEDIA_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("MediaAgent"),
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for MediaAgentSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MEDIA_AGENT_SETTINGS_DESCRIPTOR;

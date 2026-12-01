@@ -47,6 +47,7 @@ pub(crate) static COURSE_WAITLIST_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -56,6 +57,7 @@ pub(crate) static COURSE_WAITLIST_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -65,6 +67,7 @@ pub(crate) static COURSE_WAITLIST_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &COURSE_WAITLIST_CONFIG_SORT_ORDER_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -74,6 +77,7 @@ pub(crate) static COURSE_WAITLIST_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &COURSE_WAITLIST_CONFIG_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -83,6 +87,7 @@ pub(crate) static COURSE_WAITLIST_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "waitlist_position_field_order",
@@ -90,11 +95,14 @@ pub(crate) static COURSE_WAITLIST_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CourseWaitlistConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -164,6 +172,8 @@ pub(crate) static COURSE_WAITLIST_CONFIG_SORT_ORDER_DESCRIPTOR: crate::descripto
             <CourseWaitlistConfigSortOrder as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CourseWaitlistConfigSortOrder {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -226,6 +236,8 @@ pub(crate) static COURSE_WAITLIST_CONFIG_TYPE_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <CourseWaitlistConfigType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CourseWaitlistConfigType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -270,6 +282,10 @@ pub(crate) static DELEGATE_ACCESS_DATA_SET_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -278,6 +294,10 @@ pub(crate) static DELEGATE_ACCESS_DATA_SET_DESCRIPTOR: crate::descriptor::TypeDe
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
+                ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -288,6 +308,10 @@ pub(crate) static DELEGATE_ACCESS_DATA_SET_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -296,6 +320,10 @@ pub(crate) static DELEGATE_ACCESS_DATA_SET_DESCRIPTOR: crate::descriptor::TypeDe
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
+                ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -306,11 +334,20 @@ pub(crate) static DELEGATE_ACCESS_DATA_SET_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::new(
+            crate::descriptor::ApiVersion::new(67),
+            crate::descriptor::ApiVersion::new(68),
+        ),
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for DelegateAccessDataSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -378,6 +415,10 @@ pub(crate) static DELEGATE_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "delegate_access_data_set",
@@ -386,6 +427,10 @@ pub(crate) static DELEGATE_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeDescrip
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
+                ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -396,6 +441,10 @@ pub(crate) static DELEGATE_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -404,6 +453,10 @@ pub(crate) static DELEGATE_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeDescrip
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
+                ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -414,6 +467,10 @@ pub(crate) static DELEGATE_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_show_on_portal",
@@ -422,6 +479,10 @@ pub(crate) static DELEGATE_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeDescrip
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
+                ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -432,11 +493,20 @@ pub(crate) static DELEGATE_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DELEGATE_ACCESS_DEF_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::new(
+            crate::descriptor::ApiVersion::new(67),
+            crate::descriptor::ApiVersion::new(68),
+        ),
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for DelegateAccessDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DELEGATE_ACCESS_DEF_DESCRIPTOR;
@@ -507,6 +577,8 @@ pub(crate) static DELEGATE_ACCESS_DEF_STATUS_DESCRIPTOR: crate::descriptor::Type
         declared_values: <DelegateAccessDefStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for DelegateAccessDefStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -555,6 +627,10 @@ pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_level",
@@ -564,6 +640,10 @@ pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DELEGATE_ACCS_DATA_SET_OBJ_ACCESS_LEVEL_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "delegate_access_data_set",
@@ -572,6 +652,10 @@ pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
+                ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -582,6 +666,10 @@ pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "destination_field_type",
@@ -591,6 +679,10 @@ pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DELEGATE_ACCS_DATA_SET_OBJ_FIELD_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "destination_object",
@@ -599,6 +691,10 @@ pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
+                ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -609,11 +705,20 @@ pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::new(
+            crate::descriptor::ApiVersion::new(67),
+            crate::descriptor::ApiVersion::new(68),
+        ),
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for DelegateAccsDataSetObj {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -686,6 +791,8 @@ pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_ACCESS_LEVEL_DESCRIPTOR:
         <DelegateAccsDataSetObjAccessLevel as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::descriptor::VersionRange::LATEST_ONLY,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for DelegateAccsDataSetObjAccessLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -752,6 +859,8 @@ pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_FIELD_TYPE_DESCRIPTOR:
         <DelegateAccsDataSetObjFieldType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::descriptor::VersionRange::LATEST_ONLY,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for DelegateAccsDataSetObjFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -804,6 +913,7 @@ pub(crate) static LEARNING_ACHIEVEMENT_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -813,6 +923,7 @@ pub(crate) static LEARNING_ACHIEVEMENT_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon_name",
@@ -822,6 +933,7 @@ pub(crate) static LEARNING_ACHIEVEMENT_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -831,6 +943,7 @@ pub(crate) static LEARNING_ACHIEVEMENT_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "learning_achievement_type",
@@ -840,6 +953,7 @@ pub(crate) static LEARNING_ACHIEVEMENT_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LEARNING_ACHIEVEMENT_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "learning_achv_record_type",
@@ -849,6 +963,7 @@ pub(crate) static LEARNING_ACHIEVEMENT_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -858,11 +973,14 @@ pub(crate) static LEARNING_ACHIEVEMENT_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LearningAchievementConfig"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for LearningAchievementConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -950,6 +1068,8 @@ pub(crate) static LEARNING_ACHIEVEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <LearningAchievementType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for LearningAchievementType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1001,6 +1121,7 @@ pub(crate) static LOCATION_USE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_bookable",
@@ -1010,6 +1131,7 @@ pub(crate) static LOCATION_USE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -1019,6 +1141,7 @@ pub(crate) static LOCATION_USE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_type",
@@ -1028,6 +1151,7 @@ pub(crate) static LOCATION_USE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1037,6 +1161,7 @@ pub(crate) static LOCATION_USE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#use",
@@ -1046,11 +1171,14 @@ pub(crate) static LOCATION_USE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("LocationUse"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for LocationUse {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOCATION_USE_DESCRIPTOR;

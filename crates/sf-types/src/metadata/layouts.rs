@@ -66,6 +66,7 @@ pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dev_name",
@@ -73,6 +74,7 @@ pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "error",
@@ -80,6 +82,7 @@ pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "filter",
@@ -87,6 +90,7 @@ pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "height",
@@ -94,6 +98,7 @@ pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "hide_on_error",
@@ -101,6 +106,7 @@ pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "show_header",
@@ -108,6 +114,7 @@ pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "show_sharing",
@@ -115,6 +122,7 @@ pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "show_title",
@@ -122,6 +130,7 @@ pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "width",
@@ -129,11 +138,14 @@ pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for AnalyticsCloudComponentLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -183,6 +195,7 @@ pub(crate) static CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_container_auto_size_enabled",
@@ -192,6 +205,7 @@ pub(crate) static CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "region",
@@ -201,6 +215,7 @@ pub(crate) static CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sidebar_components",
@@ -210,6 +225,7 @@ pub(crate) static CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SIDEBAR_COMPONENT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "style",
@@ -219,6 +235,7 @@ pub(crate) static CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unit",
@@ -228,6 +245,7 @@ pub(crate) static CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "width",
@@ -235,11 +253,14 @@ pub(crate) static CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for Container {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTAINER_DESCRIPTOR;
@@ -278,6 +299,7 @@ pub(crate) static CUSTOM_CONSOLE_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PRIMARY_TAB_COMPONENTS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subtab_components",
@@ -287,11 +309,14 @@ pub(crate) static CUSTOM_CONSOLE_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUBTAB_COMPONENTS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CustomConsoleComponents {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -374,6 +399,7 @@ pub(crate) static FEED_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "compact_feed",
@@ -383,6 +409,7 @@ pub(crate) static FEED_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feed_filter_position",
@@ -392,6 +419,7 @@ pub(crate) static FEED_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FEED_LAYOUT_FILTER_POSITION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feed_filters",
@@ -401,6 +429,7 @@ pub(crate) static FEED_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FEED_LAYOUT_FILTER_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_width_feed",
@@ -410,6 +439,7 @@ pub(crate) static FEED_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hide_sidebar",
@@ -419,6 +449,7 @@ pub(crate) static FEED_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "highlight_external_feed_items",
@@ -428,6 +459,7 @@ pub(crate) static FEED_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "left_components",
@@ -437,6 +469,7 @@ pub(crate) static FEED_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FEED_LAYOUT_COMPONENT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "right_components",
@@ -446,6 +479,7 @@ pub(crate) static FEED_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FEED_LAYOUT_COMPONENT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "use_inline_filters_in_console",
@@ -455,11 +489,14 @@ pub(crate) static FEED_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FeedLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FEED_LAYOUT_DESCRIPTOR;
@@ -497,6 +534,7 @@ pub(crate) static FEED_LAYOUT_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FEED_LAYOUT_COMPONENT_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "height",
@@ -504,6 +542,7 @@ pub(crate) static FEED_LAYOUT_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescr
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page",
@@ -513,11 +552,14 @@ pub(crate) static FEED_LAYOUT_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FeedLayoutComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -611,6 +653,8 @@ pub(crate) static FEED_LAYOUT_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <FeedLayoutComponentType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FeedLayoutComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -653,6 +697,7 @@ pub(crate) static FEED_LAYOUT_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feed_filter_type",
@@ -662,6 +707,7 @@ pub(crate) static FEED_LAYOUT_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FEED_LAYOUT_FILTER_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feed_item_type",
@@ -671,11 +717,14 @@ pub(crate) static FEED_LAYOUT_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::FEED_ITEM_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FeedLayoutFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FEED_LAYOUT_FILTER_DESCRIPTOR;
@@ -740,6 +789,8 @@ pub(crate) static FEED_LAYOUT_FILTER_POSITION_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <FeedLayoutFilterPosition as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FeedLayoutFilterPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -805,6 +856,8 @@ pub(crate) static FEED_LAYOUT_FILTER_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <FeedLayoutFilterType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for FeedLayoutFilterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -961,6 +1014,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_buttons",
@@ -970,6 +1024,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_console_components",
@@ -979,6 +1034,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CUSTOM_CONSOLE_COMPONENTS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "email_default",
@@ -988,6 +1044,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exclude_buttons",
@@ -997,6 +1054,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feed_layout",
@@ -1006,6 +1064,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FEED_LAYOUT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "headers",
@@ -1015,6 +1074,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LAYOUT_HEADER_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layout_sections",
@@ -1024,6 +1084,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LAYOUT_SECTION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mini_layout",
@@ -1033,6 +1094,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MINI_LAYOUT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "multiline_layout_fields",
@@ -1042,6 +1104,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform_action_list",
@@ -1051,6 +1114,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::PLATFORM_ACTION_LIST_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_action_list",
@@ -1060,6 +1124,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::QUICK_ACTION_LIST_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_content",
@@ -1069,6 +1134,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RELATED_CONTENT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_lists",
@@ -1078,6 +1144,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RELATED_LIST_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_objects",
@@ -1087,6 +1154,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "run_assignment_rules_default",
@@ -1096,6 +1164,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_email_checkbox",
@@ -1105,6 +1174,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_highlights_panel",
@@ -1114,6 +1184,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_interaction_log_panel",
@@ -1123,6 +1194,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_knowledge_component",
@@ -1132,6 +1204,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_run_assignment_rules_checkbox",
@@ -1141,6 +1214,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_solution_section",
@@ -1150,6 +1224,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_submit_and_attach_button",
@@ -1159,6 +1234,7 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "summary_layout",
@@ -1168,11 +1244,14 @@ pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUMMARY_LAYOUT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Layout"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for Layout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_DESCRIPTOR;
@@ -1209,6 +1288,7 @@ pub(crate) static LAYOUT_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LAYOUT_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reserved",
@@ -1218,11 +1298,14 @@ pub(crate) static LAYOUT_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for LayoutColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_COLUMN_DESCRIPTOR;
@@ -1284,6 +1367,8 @@ pub(crate) static LAYOUT_HEADER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <LayoutHeader as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for LayoutHeader {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_HEADER_DESCRIPTOR;
@@ -1375,6 +1460,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "behavior",
@@ -1384,6 +1470,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::UI_BEHAVIOR_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "canvas",
@@ -1393,6 +1480,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component",
@@ -1402,6 +1490,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_link",
@@ -1411,6 +1500,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "empty_space",
@@ -1420,6 +1510,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -1429,6 +1520,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "height",
@@ -1436,6 +1528,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page",
@@ -1445,6 +1538,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "report_chart_component",
@@ -1454,6 +1548,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scontrol",
@@ -1463,6 +1558,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_label",
@@ -1472,6 +1568,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_scrollbars",
@@ -1481,6 +1578,7 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "width",
@@ -1490,11 +1588,14 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for LayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_ITEM_DESCRIPTOR;
@@ -1548,6 +1649,7 @@ pub(crate) static LAYOUT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "detail_heading",
@@ -1557,6 +1659,7 @@ pub(crate) static LAYOUT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "edit_heading",
@@ -1566,6 +1669,7 @@ pub(crate) static LAYOUT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1575,6 +1679,7 @@ pub(crate) static LAYOUT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layout_columns",
@@ -1584,6 +1689,7 @@ pub(crate) static LAYOUT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LAYOUT_COLUMN_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "style",
@@ -1593,11 +1699,14 @@ pub(crate) static LAYOUT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::LAYOUT_SECTION_STYLE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for LayoutSection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_SECTION_DESCRIPTOR;
@@ -1628,6 +1737,7 @@ pub(crate) static MINI_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_lists",
@@ -1637,11 +1747,14 @@ pub(crate) static MINI_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RELATED_LIST_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for MiniLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MINI_LAYOUT_DESCRIPTOR;
@@ -1669,10 +1782,13 @@ pub(crate) static PRIMARY_TAB_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDesc
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &CONTAINER_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PrimaryTabComponents {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1701,10 +1817,13 @@ pub(crate) static RELATED_CONTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &RELATED_CONTENT_ITEM_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RelatedContent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RELATED_CONTENT_DESCRIPTOR;
@@ -1732,10 +1851,13 @@ pub(crate) static RELATED_CONTENT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescri
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &LAYOUT_ITEM_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RelatedContentItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RELATED_CONTENT_ITEM_DESCRIPTOR;
@@ -1766,6 +1888,7 @@ pub(crate) static RELATED_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1775,11 +1898,14 @@ pub(crate) static RELATED_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RelatedList {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RELATED_LIST_DESCRIPTOR;
@@ -1825,6 +1951,7 @@ pub(crate) static RELATED_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exclude_buttons",
@@ -1834,6 +1961,7 @@ pub(crate) static RELATED_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -1843,6 +1971,7 @@ pub(crate) static RELATED_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_actions",
@@ -1852,6 +1981,7 @@ pub(crate) static RELATED_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_list",
@@ -1861,6 +1991,7 @@ pub(crate) static RELATED_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_field",
@@ -1870,6 +2001,7 @@ pub(crate) static RELATED_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -1879,11 +2011,14 @@ pub(crate) static RELATED_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SORT_ORDER_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RelatedListItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RELATED_LIST_ITEM_DESCRIPTOR;
@@ -1955,6 +2090,7 @@ pub(crate) static REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context_filterable_field",
@@ -1964,6 +2100,7 @@ pub(crate) static REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "error",
@@ -1973,6 +2110,7 @@ pub(crate) static REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hide_on_error",
@@ -1982,6 +2120,7 @@ pub(crate) static REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "include_context",
@@ -1991,6 +2130,7 @@ pub(crate) static REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "report_name",
@@ -2000,6 +2140,7 @@ pub(crate) static REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_title",
@@ -2009,6 +2150,7 @@ pub(crate) static REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "size",
@@ -2018,11 +2160,14 @@ pub(crate) static REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REPORT_CHART_COMPONENT_SIZE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ReportChartComponentLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2088,6 +2233,8 @@ pub(crate) static REPORT_CHART_COMPONENT_SIZE_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <ReportChartComponentSize as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ReportChartComponentSize {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2160,6 +2307,7 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "create_action",
@@ -2169,6 +2317,7 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_linking",
@@ -2178,6 +2327,7 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "height",
@@ -2185,6 +2335,7 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2194,6 +2345,7 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lookup",
@@ -2203,6 +2355,7 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page",
@@ -2212,6 +2365,7 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_lists",
@@ -2221,6 +2375,7 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RELATED_LIST_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unit",
@@ -2230,6 +2385,7 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "update_action",
@@ -2239,6 +2395,7 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "width",
@@ -2246,11 +2403,14 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SidebarComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SIDEBAR_COMPONENT_DESCRIPTOR;
@@ -2278,10 +2438,13 @@ pub(crate) static SUBTAB_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDescripto
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &CONTAINER_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SubtabComponents {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUBTAB_COMPONENTS_DESCRIPTOR;
@@ -2330,6 +2493,7 @@ pub(crate) static SUMMARY_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "size_x",
@@ -2337,6 +2501,7 @@ pub(crate) static SUMMARY_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "size_y",
@@ -2344,6 +2509,7 @@ pub(crate) static SUMMARY_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "size_z",
@@ -2351,6 +2517,7 @@ pub(crate) static SUMMARY_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "summary_layout_items",
@@ -2360,6 +2527,7 @@ pub(crate) static SUMMARY_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUMMARY_LAYOUT_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "summary_layout_style",
@@ -2369,11 +2537,14 @@ pub(crate) static SUMMARY_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUMMARY_LAYOUT_STYLE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SummaryLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUMMARY_LAYOUT_DESCRIPTOR;
@@ -2424,6 +2595,7 @@ pub(crate) static SUMMARY_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -2433,6 +2605,7 @@ pub(crate) static SUMMARY_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pos_x",
@@ -2440,6 +2613,7 @@ pub(crate) static SUMMARY_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pos_y",
@@ -2447,6 +2621,7 @@ pub(crate) static SUMMARY_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pos_z",
@@ -2454,11 +2629,14 @@ pub(crate) static SUMMARY_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SummaryLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUMMARY_LAYOUT_ITEM_DESCRIPTOR;
@@ -2555,6 +2733,8 @@ pub(crate) static SUMMARY_LAYOUT_STYLE_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <SummaryLayoutStyle as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SummaryLayoutStyle {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUMMARY_LAYOUT_STYLE_DESCRIPTOR;

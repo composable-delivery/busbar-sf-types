@@ -34,6 +34,7 @@ pub(crate) static TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_tmf_outbound_notification",
@@ -43,11 +44,14 @@ pub(crate) static TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("TmfOutboundNotification"),
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for TmfOutboundNotificationSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

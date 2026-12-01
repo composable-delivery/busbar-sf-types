@@ -1,6 +1,6 @@
 //! [`FieldDescriptor`] and the facts it is made of.
 
-use super::{TypeDescriptor, TypeRef};
+use super::{TypeDescriptor, TypeRef, VersionRange};
 use serde::Serialize;
 
 /// The description of one field of a generated struct.
@@ -16,13 +16,16 @@ pub struct FieldDescriptor {
     pub(crate) presence: Presence,
     pub(crate) multiplicity: Multiplicity,
     pub(crate) target: FieldTarget,
+    pub(crate) versions: VersionRange,
 }
 
 /// Builds a field descriptor in a `const` or `static`, as
 /// [`TypeDescriptor::new`](super::TypeDescriptor::new) shows.
 impl FieldDescriptor {
     /// Returns the descriptor of the field `rust_name`, written as `wire_name`, with its
-    /// presence, multiplicity and target. Every fact is given: a field has no other.
+    /// presence, multiplicity and target. Its [`versions`](Self::versions) are the last of the
+    /// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS) alone;
+    /// [`with_versions`](Self::with_versions) sets them.
     #[must_use]
     pub const fn new(
         rust_name: &'static str,
@@ -37,7 +40,14 @@ impl FieldDescriptor {
             presence,
             multiplicity,
             target,
+            versions: VersionRange::LATEST_ONLY,
         }
+    }
+
+    /// Sets [`versions`](Self::versions).
+    #[must_use]
+    pub const fn with_versions(self, versions: VersionRange) -> Self {
+        Self { versions, ..self }
     }
 }
 
@@ -91,6 +101,20 @@ impl FieldDescriptor {
     #[must_use]
     pub const fn target(&self) -> FieldTarget {
         self.target
+    }
+
+    /// Returns the API versions in which Salesforce declares the field in its type.
+    ///
+    /// | Field | Versions |
+    /// |---|---|
+    /// | a field of a type whose history the generator has, that an org's replies list at some of the [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS) | those versions |
+    /// | a field of such a type that no reply lists | every supported version |
+    /// | a field of any other type | the last supported version alone |
+    ///
+    /// [`TypeDescriptor::versions`] says which types the generator has the history of.
+    #[must_use]
+    pub const fn versions(&self) -> VersionRange {
+        self.versions
     }
 
     /// Returns the descriptor of the generated type the field holds, or `None` when it holds a

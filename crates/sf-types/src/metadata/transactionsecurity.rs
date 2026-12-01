@@ -73,6 +73,8 @@ pub(crate) static MONITORED_EVENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor
         declared_values: <MonitoredEvents as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for MonitoredEvents {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MONITORED_EVENTS_DESCRIPTOR;
@@ -116,6 +118,7 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_session",
@@ -125,6 +128,7 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "freeze_user",
@@ -134,6 +138,7 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "notifications",
@@ -143,6 +148,7 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TRANSACTION_SECURITY_NOTIFICATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "two_factor_authentication",
@@ -152,6 +158,7 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "use_step_up",
@@ -161,11 +168,17 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for TransactionSecurityAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -288,6 +301,8 @@ pub(crate) static TRANSACTION_SECURITY_EVENT_NAME_DESCRIPTOR: crate::descriptor:
             <TransactionSecurityEventName as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for TransactionSecurityEventName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -321,6 +336,7 @@ pub(crate) static TRANSACTION_SECURITY_NOTIFICATION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "send_email",
@@ -330,6 +346,7 @@ pub(crate) static TRANSACTION_SECURITY_NOTIFICATION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user",
@@ -339,11 +356,14 @@ pub(crate) static TRANSACTION_SECURITY_NOTIFICATION_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for TransactionSecurityNotification {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -446,6 +466,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action",
@@ -455,6 +476,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TRANSACTION_SECURITY_ACTION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -464,6 +486,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_class",
@@ -473,6 +496,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "block_message",
@@ -482,6 +506,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_email_content",
@@ -491,6 +516,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -500,6 +526,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -509,6 +536,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_name",
@@ -518,6 +546,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TRANSACTION_SECURITY_EVENT_NAME_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_type",
@@ -527,6 +556,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MONITORED_EVENTS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_user",
@@ -536,6 +566,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow",
@@ -545,6 +576,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -554,6 +586,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resource_name",
@@ -563,6 +596,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -572,11 +606,14 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &TXN_SECURITY_POLICY_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("TransactionSecurityPolicy"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for TransactionSecurityPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -645,6 +682,8 @@ pub(crate) static TXN_SECURITY_POLICY_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <TxnSecurityPolicyType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for TxnSecurityPolicyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

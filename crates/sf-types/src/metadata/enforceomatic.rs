@@ -77,6 +77,8 @@ pub(crate) static CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <Category as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for Category {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CATEGORY_DESCRIPTOR;
@@ -141,6 +143,8 @@ pub(crate) static EFFECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <Effect as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for Effect {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EFFECT_DESCRIPTOR;
@@ -243,6 +247,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action",
@@ -252,6 +257,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_scope",
@@ -260,6 +266,10 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
+                ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -270,6 +280,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CATEGORY_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "effect",
@@ -279,6 +290,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EFFECT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -288,6 +300,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_rule_definition_set_name",
@@ -297,6 +310,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_rule_principal_domains",
@@ -304,6 +318,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_rule_resource_domains",
@@ -311,6 +326,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "principal_authentication_level",
@@ -320,6 +336,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PRINCIPAL_AUTHENTICATION_LEVEL_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "principal_domain",
@@ -329,6 +346,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "principal_scope_type",
@@ -338,6 +356,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RULE_PRINCIPAL_SCOPE_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resource_expression",
@@ -345,6 +364,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resource_scope_type",
@@ -354,6 +374,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RULE_RESOURCE_SCOPE_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resource_transform",
@@ -363,6 +384,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RESOURCE_TRANSFORM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_consumer",
@@ -372,6 +394,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RULE_CONSUMER_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transform_precedence",
@@ -381,6 +404,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unless_policy_rule_definition_clause_conjunction",
@@ -388,6 +412,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "when_policy_rule_definition_clause_conjunction",
@@ -395,11 +420,14 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("PolicyRuleDefinition"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PolicyRuleDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -466,6 +494,7 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "builder_compatible",
@@ -474,6 +503,10 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
+                ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -484,6 +517,10 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(67),
+                    crate::descriptor::ApiVersion::new(68),
+                ),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -493,6 +530,7 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -502,6 +540,7 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "replicated",
@@ -511,11 +550,14 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("PolicyRuleDefinitionSet"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PolicyRuleDefinitionSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -592,6 +634,8 @@ pub(crate) static PRINCIPAL_AUTHENTICATION_LEVEL_DESCRIPTOR: crate::descriptor::
             <PrincipalAuthenticationLevel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PrincipalAuthenticationLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -697,6 +741,8 @@ pub(crate) static RESOURCE_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <ResourceTransform as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ResourceTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RESOURCE_TRANSFORM_DESCRIPTOR;
@@ -767,6 +813,8 @@ pub(crate) static RULE_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <RuleConsumer as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RuleConsumer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RULE_CONSUMER_DESCRIPTOR;
@@ -828,6 +876,8 @@ pub(crate) static RULE_PRINCIPAL_SCOPE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <RulePrincipalScopeType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RulePrincipalScopeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -893,6 +943,8 @@ pub(crate) static RULE_RESOURCE_SCOPE_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <RuleResourceScopeType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RuleResourceScopeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

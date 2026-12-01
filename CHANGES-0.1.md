@@ -327,7 +327,7 @@ A generated enum holds exactly its declared values: `parse_component`, `read_com
 
 | Item | Is |
 |---|---|
-| `descriptor::undeclared_values(&TypeDescriptor, &str)` | every element of a document whose field holds a generated enum and whose text is not one of the enum's declared values, in document order, found the way `undeclared_elements` finds elements and under the same limits; at most `UNDECLARED_MAX_REPORTED` are returned |
+| `descriptor::undeclared_values(&TypeDescriptor, ApiVersion, &str)` | every element of a document whose field holds a generated enum and whose text is not one of the enum's declared values, in document order, found the way `undeclared_elements` finds elements and under the same limits; at most `UNDECLARED_MAX_REPORTED` are returned |
 | `descriptor::UndeclaredValue` | one such element: `path()`, in the form of `UndeclaredElement::path`, and `enum_type()`, the descriptor of the enum. It does not hold the text, so its `Debug` output does not quote the document |
 | `TypeDescriptor::declared_values()` | the wire text of each value a `TypeKind::Enum` declares, which for a generated enum is its `DeclaredEnum::DECLARED`; empty for a type of another kind |
 | `TypeDescriptor::with_declared_values` | the same fact for a descriptor built outside the crate |
@@ -346,6 +346,34 @@ An element is judged by its text as a read sees it: character data and CDATA sec
 `xsi:nil` is not consulted. An element marked nil that holds text is checked by that text, although a read of an optional field gives `None` for it; such an element is not valid XML Schema.
 
 No document of the test corpora holds an undeclared enum value: the pinned tables of the `corpus` test are unchanged.
+
+## Breaking: the strict checks take the API version of the document's package
+
+A package states an API version in its `package.xml`, and the org reads the package's documents as that version. The crate holds one set of types, those of the latest version, and each type, field and enum value states the versions that declare it. The strict checks take the package's version and refuse what that version does not declare.
+
+| Item | Is |
+|---|---|
+| `descriptor::ApiVersion` | an API version: `Copy` and `Ord`, `ApiVersion::new(68)` in a `const`, written and read as `68.0`, in serde too |
+| `descriptor::VersionRange` | the versions from `since()` to `until()`, both included, with `contains(ApiVersion)`; written as `66.0 to 68.0`, or `68.0` for one version |
+| `SUPPORTED_API_VERSIONS` | the versions whose declarations the types hold, `66.0 to 68.0`; the last is `API_VERSION` |
+| `TypeDescriptor::versions()`, `FieldDescriptor::versions()` | the versions that declare the type or the field |
+| `TypeDescriptor::declared_value_versions()`, `value_versions(&str)` | the versions that declare each value of an enum, in the order of `declared_values()`, and those of one value |
+| `with_versions`, `with_declared_value_versions` | the same facts for a descriptor built outside the crate |
+| `undeclared_elements(&TypeDescriptor, ApiVersion, &str)`, `undeclared_values(&TypeDescriptor, ApiVersion, &str)`, `parse_component_strict(&str, ApiVersion, &str)` | the checks, as that version |
+| `UndeclaredElement::declared_in()`, `UndeclaredValue::declared_in()` | the versions that do declare what was reported, or `None` when the type does not declare it at all |
+| `XmlError::UnsupportedApiVersion`, `ParseComponentError::UnsupportedApiVersion` | the refusal of a version outside `SUPPORTED_API_VERSIONS`; its `UnsupportedApiVersionError` names the version and the supported versions |
+
+What states which versions:
+
+| Type | Versions of the type | Versions of a field or a value |
+|---|---|---|
+| a Metadata API type or enum that an org's `describeValueType` replies describe at a supported version | the versions in which the org has it | the versions in which the replies list it; every supported version for one that no reply lists |
+| any other generated type, the request and reply types of an API included | the latest version alone | the latest version alone |
+| a type built with `TypeDescriptor::new` | the latest version alone, unless set | the latest version alone, unless set |
+
+An element is reported at a version when its field is not declared there, when it is the root and its type is not declared there, or when its `xsi:type` names a subtype that is not declared there. The messages of `ParseComponentError` list paths as before and no versions; a caller composes its own text from `declared_in()`.
+
+A check as the latest version reports what it reported before. The history is `sf-typegen/schema/api-versions.json`, which the command `api_versions` of `sf-typegen` distills from saved `describeMetadata` and `describeValueType` replies. A type that those replies do not describe states the latest version alone, so a document of that type, or an element of it, is refused at an earlier version.
 
 ## Corrected: a legacy suffix is recognised, and never given to a new file
 

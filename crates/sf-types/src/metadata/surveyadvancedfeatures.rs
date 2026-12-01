@@ -37,6 +37,7 @@ pub(crate) static BUSINESS_PROCESS_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BUSINESS_PROCESS_FEEDBACK_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -46,6 +47,7 @@ pub(crate) static BUSINESS_PROCESS_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -55,6 +57,7 @@ pub(crate) static BUSINESS_PROCESS_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -64,6 +67,7 @@ pub(crate) static BUSINESS_PROCESS_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -71,11 +75,14 @@ pub(crate) static BUSINESS_PROCESS_DEFINITION_DESCRIPTOR: crate::descriptor::Typ
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BusinessProcessDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -109,6 +116,7 @@ pub(crate) static BUSINESS_PROCESS_FEEDBACK_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_param",
@@ -118,6 +126,7 @@ pub(crate) static BUSINESS_PROCESS_FEEDBACK_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -127,11 +136,14 @@ pub(crate) static BUSINESS_PROCESS_FEEDBACK_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXP_FEEDBACK_COLL_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BusinessProcessFeedback {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -175,6 +187,7 @@ pub(crate) static BUSINESS_PROCESS_GROUP_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "business_process_definitions",
@@ -184,6 +197,7 @@ pub(crate) static BUSINESS_PROCESS_GROUP_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BUSINESS_PROCESS_DEFINITION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "customer_satisfaction_metric",
@@ -193,6 +207,7 @@ pub(crate) static BUSINESS_PROCESS_GROUP_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SURVEY_QUESTION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -202,6 +217,7 @@ pub(crate) static BUSINESS_PROCESS_GROUP_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -211,11 +227,14 @@ pub(crate) static BUSINESS_PROCESS_GROUP_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("BusinessProcessGroup"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for BusinessProcessGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -284,6 +303,8 @@ pub(crate) static EXP_FEEDBACK_COLL_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <ExpFeedbackCollType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExpFeedbackCollType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -421,6 +442,8 @@ pub(crate) static SURVEY_QUESTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <SurveyQuestionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SurveyQuestionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SURVEY_QUESTION_TYPE_DESCRIPTOR;

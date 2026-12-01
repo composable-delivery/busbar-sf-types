@@ -58,6 +58,8 @@ pub(crate) static CRITERIA_RELATIONSHIP_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <CriteriaRelationshipType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CriteriaRelationshipType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -155,6 +157,8 @@ pub(crate) static CRITERION_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <CriterionOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CriterionOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CRITERION_OPERATOR_DESCRIPTOR;
@@ -236,6 +240,8 @@ pub(crate) static PROPERTY_DISPLAY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         declared_values: <PropertyDisplayType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PropertyDisplayType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -298,6 +304,7 @@ pub(crate) static SVC_CATALOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "image",
@@ -307,6 +314,7 @@ pub(crate) static SVC_CATALOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -316,6 +324,7 @@ pub(crate) static SVC_CATALOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -325,6 +334,7 @@ pub(crate) static SVC_CATALOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -334,6 +344,7 @@ pub(crate) static SVC_CATALOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_category",
@@ -343,6 +354,7 @@ pub(crate) static SVC_CATALOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -350,11 +362,14 @@ pub(crate) static SVC_CATALOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SvcCatalogCategory"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SvcCatalogCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SVC_CATALOG_CATEGORY_DESCRIPTOR;
@@ -393,6 +408,7 @@ pub(crate) static SVC_CATALOG_FILTER_CONDITION_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -402,6 +418,7 @@ pub(crate) static SVC_CATALOG_FILTER_CONDITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CRITERION_OPERATOR_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -411,6 +428,7 @@ pub(crate) static SVC_CATALOG_FILTER_CONDITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -420,11 +438,14 @@ pub(crate) static SVC_CATALOG_FILTER_CONDITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SvcCatalogFilterCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -475,6 +496,7 @@ pub(crate) static SVC_CATALOG_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conditions",
@@ -484,6 +506,7 @@ pub(crate) static SVC_CATALOG_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SVC_CATALOG_FILTER_CONDITION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria_relation",
@@ -493,6 +516,7 @@ pub(crate) static SVC_CATALOG_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CRITERIA_RELATIONSHIP_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -502,6 +526,7 @@ pub(crate) static SVC_CATALOG_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -511,6 +536,7 @@ pub(crate) static SVC_CATALOG_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "main_label",
@@ -520,11 +546,14 @@ pub(crate) static SVC_CATALOG_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SvcCatalogFilterCriteria"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SvcCatalogFilterCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -607,6 +636,7 @@ pub(crate) static SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_type",
@@ -616,6 +646,7 @@ pub(crate) static SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PROPERTY_DISPLAY_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_definition",
@@ -625,6 +656,7 @@ pub(crate) static SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_lookup_domain",
@@ -634,6 +666,7 @@ pub(crate) static SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_additional_questions_input_variable",
@@ -643,6 +676,7 @@ pub(crate) static SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -652,6 +686,7 @@ pub(crate) static SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lookup_domain_field_type",
@@ -661,6 +696,7 @@ pub(crate) static SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -670,6 +706,7 @@ pub(crate) static SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_lookup_domain",
@@ -679,11 +716,14 @@ pub(crate) static SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SvcCatalogFulfillFlowItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -732,6 +772,7 @@ pub(crate) static SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -741,6 +782,7 @@ pub(crate) static SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow",
@@ -750,6 +792,7 @@ pub(crate) static SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon",
@@ -759,6 +802,7 @@ pub(crate) static SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -768,6 +812,7 @@ pub(crate) static SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "items",
@@ -777,6 +822,7 @@ pub(crate) static SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -786,11 +832,14 @@ pub(crate) static SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SvcCatalogFulfillmentFlow"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SvcCatalogFulfillmentFlow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

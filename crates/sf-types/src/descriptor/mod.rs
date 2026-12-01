@@ -8,6 +8,12 @@
 //! between types follows from the field descriptors, and a value can be walked by wire name
 //! without knowing its Rust type.
 //!
+//! The types are those of the latest API version. A type, a field and each value of an enum
+//! also has a [`VersionRange`]: the [`ApiVersion`]s, among the
+//! [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS), in which Salesforce declares it.
+//! [`undeclared_elements`] and [`undeclared_values`] check a document as the version its
+//! package states.
+//!
 //! [`catalog`] returns the [`Catalog`] of everything compiled in: the descriptors of the types
 //! whose feature is enabled, every [`ModuleDescriptor`] and every [`FeatureDescriptor`] of the
 //! crate's `[features]` table. All of it is `&'static` data built at compile time; nothing is
@@ -16,6 +22,7 @@
 //! The descriptors state facts only. Grouping, reachability and any other analysis over them
 //! belongs to the software that reads them.
 
+mod api_version;
 mod catalog;
 mod described;
 mod feature_descriptor;
@@ -24,7 +31,11 @@ mod module_descriptor;
 mod type_descriptor;
 mod type_ref;
 mod undeclared;
+mod version_range;
 
+#[cfg(feature = "dyn-component")]
+pub(crate) use api_version::check_supported;
+pub use api_version::{ApiVersion, ParseApiVersionError, UnsupportedApiVersionError};
 pub use catalog::{catalog, Catalog};
 pub use described::Described;
 pub use feature_descriptor::FeatureDescriptor;
@@ -38,3 +49,4 @@ pub use undeclared::{
     undeclared_elements, undeclared_values, UndeclaredElement, UndeclaredValue,
     UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN, UNDECLARED_MAX_REPORTED,
 };
+pub use version_range::VersionRange;

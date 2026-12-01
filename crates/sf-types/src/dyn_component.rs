@@ -47,7 +47,8 @@ mod parser;
 
 use crate::component::MetadataType;
 use crate::descriptor::{
-    undeclared, Described, TypeDescriptor, UndeclaredElement, UndeclaredValue,
+    check_supported, undeclared, ApiVersion, Described, TypeDescriptor, UndeclaredElement,
+    UndeclaredValue, UnsupportedApiVersionError,
 };
 use crate::document::{check_root, Document, Limits, UpdateError};
 use crate::traits::{deserialize_unchecked, XmlError, XmlSerializable};
@@ -161,12 +162,18 @@ const UNDECLARED_DISPLAYED: usize = 10;
 
 /// The reason a document was not parsed into the component type named for it.
 ///
-/// A message is fixed text or element paths: the message of [`Xml`](Self::Xml) does not repeat
-/// the [`XmlError`], which is reachable through [`source`](std::error::Error::source), and the
-/// messages of [`Undeclared`](Self::Undeclared) and
-/// [`UndeclaredValues`](Self::UndeclaredValues) list at most the first 10 paths. No message
-/// and no [`Debug`] output holds the text of an element; [`UndeclaredValue::text`] returns the
-/// text of an undeclared value.
+/// A message is fixed text, element paths or API versions: the message of [`Xml`](Self::Xml)
+/// does not repeat the [`XmlError`], which is reachable through
+/// [`source`](std::error::Error::source), the messages of [`Undeclared`](Self::Undeclared) and
+/// [`UndeclaredValues`](Self::UndeclaredValues) list at most the first 10 paths, and the
+/// message of [`UnsupportedApiVersion`](Self::UnsupportedApiVersion) is that of its
+/// [`UnsupportedApiVersionError`]. No message and no [`Debug`] output holds the text of an
+/// element; [`UndeclaredValue::text`] returns the text of an undeclared value.
+///
+/// The messages of [`Undeclared`](Self::Undeclared) and
+/// [`UndeclaredValues`](Self::UndeclaredValues) do not say which API versions declare what
+/// they list: [`UndeclaredElement::declared_in`] and [`UndeclaredValue::declared_in`] return
+/// them, for the caller to compose its own text.
 #[derive(Debug)]
 #[non_exhaustive]
 pub enum ParseComponentError {
@@ -177,12 +184,17 @@ pub enum ParseComponentError {
     },
     /// The document is not valid for the type.
     Xml(XmlError),
-    /// The document holds elements the type does not declare. Only
+    /// The document holds elements the type does not declare at the API version. Only
     /// [`parse_component_strict`] returns it.
     Undeclared(Vec<UndeclaredElement>),
-    /// The document declares nothing the type lacks, and holds elements whose text is not a
-    /// value the enum of their field declares. Only [`parse_component_strict`] returns it.
+    /// The document holds no element the type does not declare at the API version, and holds
+    /// elements whose text is not a value the enum of their field declares at that version.
+    /// Only [`parse_component_strict`] returns it.
     UndeclaredValues(Vec<UndeclaredValue>),
+    /// The API version is not one of the
+    /// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS). Only
+    /// [`parse_component_strict`] returns it.
+    UnsupportedApiVersion(UnsupportedApiVersionError),
 }
 
 /// Writes the first [`UNDECLARED_DISPLAYED`] of `paths`, separated by commas, and how many
@@ -219,6 +231,7 @@ impl fmt::Display for ParseComponentError {
                 f.write_str("the document holds enum values the type does not declare, in: ")?;
                 write_paths(f, values.iter().map(UndeclaredValue::path))
             }
+            Self::UnsupportedApiVersion(error) => error.fmt(f),
         }
     }
 }
@@ -227,8 +240,17 @@ impl std::error::Error for ParseComponentError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Xml(error) => Some(error),
-            Self::UnknownType { .. } | Self::Undeclared(_) | Self::UndeclaredValues(_) => None,
+            Self::UnknownType { .. }
+            | Self::Undeclared(_)
+            | Self::UndeclaredValues(_)
+            | Self::UnsupportedApiVersion(_) => None,
         }
+    }
+}
+
+impl From<UnsupportedApiVersionError> for ParseComponentError {
+    fn from(error: UnsupportedApiVersionError) -> Self {
+        Self::UnsupportedApiVersion(error)
     }
 }
 
@@ -294,13 +316,14 @@ pub fn read_component(
 
 /// Parses the metadata document `xml` into the generated type whose Salesforce name is
 /// `type_name`, after checking that the document holds no element and no enum value that the
-/// type does not declare.
+/// type does not declare at the API version `version`, the version the document's package
+/// states.
 ///
-/// The check is [`undeclared_elements`] and [`undeclared_values`] with the type's descriptor,
-/// made in one scan of the whole text under
+/// The check is [`undeclared_elements`] and [`undeclared_values`] with the type's descriptor
+/// and `version`, made in one scan of the whole text under
 /// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT); the document is deserialized only
-/// when the check finds nothing. A document whose root element has another name is reported
-/// as undeclared.
+/// when the check finds nothing. A document whose root element has another name, or whose
+/// type is not declared at `version`, is reported as undeclared.
 ///
 /// Elements are reported before values: a document that holds both is refused with
 /// [`ParseComponentError::Undeclared`], which lists the elements alone, and
@@ -310,19 +333,44 @@ pub fn read_component(
 /// # Errors
 ///
 /// Returns [`ParseComponentError::UnknownType`] when no enabled component type has the name,
+/// [`ParseComponentError::UnsupportedApiVersion`] when `version` is not one of the
+/// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS),
 /// [`ParseComponentError::Undeclared`] when the document holds an element the type does not
-/// declare, [`ParseComponentError::UndeclaredValues`] when it holds no such element and holds
-/// an element whose text is not a value the enum of its field declares, and
-/// [`ParseComponentError::Xml`] when the document is not valid for the type.
+/// declare at `version`, [`ParseComponentError::UndeclaredValues`] when it holds no such
+/// element and holds an element whose text is not a value the enum of its field declares at
+/// `version`, and [`ParseComponentError::Xml`] when the document is not valid for the type.
+///
+/// # Examples
+///
+/// ```
+/// # #[cfg(feature = "apex")] {
+/// use busbar_sf_types::descriptor::ApiVersion;
+/// use busbar_sf_types::dyn_component::{parse_component_strict, ParseComponentError};
+///
+/// let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
+///     <apiVersion>66.0</apiVersion>
+///     <packageName>unknown</packageName>
+/// </ApexClass>"#;
+///
+/// let Err(ParseComponentError::Undeclared(elements)) =
+///     parse_component_strict("ApexClass", ApiVersion::new(68), xml)
+/// else {
+///     panic!("ApexClass declares no packageName");
+/// };
+/// assert_eq!(elements[0].path(), "ApexClass/packageName");
+/// # }
+/// ```
 ///
 /// [`undeclared_elements`]: crate::descriptor::undeclared_elements
 /// [`undeclared_values`]: crate::descriptor::undeclared_values
 pub fn parse_component_strict(
     type_name: &str,
+    version: ApiVersion,
     xml: &str,
 ) -> Result<Box<dyn DynComponent>, ParseComponentError> {
     let (parser, descriptor) = lookup(type_name)?;
-    let found = undeclared(descriptor, xml)?;
+    check_supported(version)?;
+    let found = undeclared(descriptor, version, xml)?;
     if !found.elements.is_empty() {
         return Err(ParseComponentError::Undeclared(found.elements));
     }

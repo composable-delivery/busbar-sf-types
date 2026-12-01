@@ -61,6 +61,8 @@ pub(crate) static PLAYBOOK_DEF_VERSION_STATUS_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <PlaybookDefVersionStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PlaybookDefVersionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -126,6 +128,8 @@ pub(crate) static STEP_DEF_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <StepDefActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for StepDefActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STEP_DEF_ACTION_TYPE_DESCRIPTOR;
@@ -184,6 +188,8 @@ pub(crate) static STEP_DEF_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <StepDefType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for StepDefType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STEP_DEF_TYPE_DESCRIPTOR;
@@ -249,6 +255,8 @@ pub(crate) static STEP_STANDARD_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <StepStandardActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for StepStandardActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -284,6 +292,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "finding_category",
@@ -293,6 +302,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -302,11 +312,14 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for TenantSecurityPlaybookDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -359,6 +372,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -368,6 +382,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "playbook_def_version",
@@ -377,6 +392,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_def_version",
@@ -386,6 +402,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_ordinal",
@@ -395,11 +412,14 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for TenantSecurityPlaybookDefStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -452,6 +472,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -461,6 +482,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "playbook_def",
@@ -470,6 +492,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -479,6 +502,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PLAYBOOK_DEF_VERSION_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -488,11 +512,14 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for TenantSecurityPlaybookDefVer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -534,6 +561,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -543,6 +571,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -552,11 +581,14 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &STEP_DEF_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for TenantSecurityStepDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -642,6 +674,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -651,6 +684,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &STEP_DEF_ACTION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -660,6 +694,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_text",
@@ -669,6 +704,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_api_name",
@@ -678,6 +714,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_input_parameters",
@@ -687,6 +724,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -696,6 +734,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "standard_action_type",
@@ -705,6 +744,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &STEP_STANDARD_ACTION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -714,6 +754,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PLAYBOOK_DEF_VERSION_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_def",
@@ -723,6 +764,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -732,11 +774,14 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for TenantSecurityStepDefVer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

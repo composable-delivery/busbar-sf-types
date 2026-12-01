@@ -126,6 +126,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_list",
@@ -135,6 +136,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "additional_search_criteria",
@@ -144,6 +146,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggr_criteria_fieldset",
@@ -153,6 +156,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::metadata::objects::FIELD_SET_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "configuration_type",
@@ -162,6 +166,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SEARCH_CRITERIA_CONFIGURATION_CONFIGURATION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -171,6 +176,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "distance_criteria",
@@ -180,6 +186,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_type",
@@ -189,6 +196,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SEARCH_CRITERIA_CONFIGURATION_FILTER_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -198,6 +206,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_single_field_sort",
@@ -207,6 +216,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -216,6 +226,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "result_display_format",
@@ -225,6 +236,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SEARCH_CRITERIA_CONFIGURATION_RESULT_DISPLAY_FORMAT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "result_fieldset",
@@ -234,6 +246,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::metadata::objects::FIELD_SET_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "result_flex_card",
@@ -243,6 +256,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "search_criteria_fieldset",
@@ -252,6 +266,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::metadata::objects::FIELD_SET_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "searchable_obj_data_sync_info",
@@ -261,6 +276,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "searchable_object",
@@ -270,6 +286,7 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sorting_criteria_fieldset",
@@ -279,11 +296,14 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::metadata::objects::FIELD_SET_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SearchCriteriaConfiguration"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SearchCriteriaConfiguration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -352,6 +372,8 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_CONFIGURATION_TYPE_DESCRIPTOR: c
     declared_values: <SearchCriteriaConfigurationConfigurationType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for SearchCriteriaConfigurationConfigurationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -415,6 +437,8 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_FILTER_TYPE_DESCRIPTOR:
         <SearchCriteriaConfigurationFilterType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for SearchCriteriaConfigurationFilterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -480,6 +504,8 @@ pub(crate) static SEARCH_CRITERIA_CONFIGURATION_RESULT_DISPLAY_FORMAT_DESCRIPTOR
     declared_values: <SearchCriteriaConfigurationResultDisplayFormat as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for SearchCriteriaConfigurationResultDisplayFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -523,6 +549,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "channel",
@@ -532,6 +559,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -541,6 +569,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_override",
@@ -550,6 +579,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SEARCH_CUSTOMIZATION_OBJECT_OVERRIDE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_to_always_search",
@@ -559,6 +589,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "selected_object",
@@ -568,6 +599,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "selected_profile",
@@ -577,11 +609,14 @@ pub(crate) static SEARCH_CUSTOMIZATION_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SearchCustomization"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SearchCustomization {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SEARCH_CUSTOMIZATION_DESCRIPTOR;
@@ -616,6 +651,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_EXPLICIT_FILTER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "r#type",
@@ -623,11 +659,14 @@ pub(crate) static SEARCH_CUSTOMIZATION_EXPLICIT_FILTER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for SearchCustomizationExplicitFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -657,6 +696,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_FIELD_OVERRIDE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "searchable",
@@ -664,11 +704,14 @@ pub(crate) static SEARCH_CUSTOMIZATION_FIELD_OVERRIDE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for SearchCustomizationFieldOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -711,6 +754,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_OBJECT_OVERRIDE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &SEARCH_CUSTOMIZATION_EXPLICIT_FILTER_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_override",
@@ -720,6 +764,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_OBJECT_OVERRIDE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &SEARCH_CUSTOMIZATION_FIELD_OVERRIDE_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_api_name",
@@ -727,6 +772,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_OBJECT_OVERRIDE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rule",
@@ -736,6 +782,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_OBJECT_OVERRIDE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &SEARCH_CUSTOMIZATION_RULE_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "searchable",
@@ -743,11 +790,14 @@ pub(crate) static SEARCH_CUSTOMIZATION_OBJECT_OVERRIDE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for SearchCustomizationObjectOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -781,6 +831,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_RULE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -790,6 +841,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_RULE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_value",
@@ -799,11 +851,14 @@ pub(crate) static SEARCH_CUSTOMIZATION_RULE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SEARCH_CUSTOMIZATION_RULE_VALUE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SearchCustomizationRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -839,6 +894,7 @@ pub(crate) static SEARCH_CUSTOMIZATION_RULE_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -848,11 +904,14 @@ pub(crate) static SEARCH_CUSTOMIZATION_RULE_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SearchCustomizationRuleValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -896,6 +955,7 @@ pub(crate) static SEARCH_ORG_WIDE_FIELD_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_searchable",
@@ -905,6 +965,7 @@ pub(crate) static SEARCH_ORG_WIDE_FIELD_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_secure",
@@ -914,11 +975,14 @@ pub(crate) static SEARCH_ORG_WIDE_FIELD_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SearchOrgWideFieldConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -956,6 +1020,7 @@ pub(crate) static SEARCH_ORG_WIDE_OBJECT_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -965,6 +1030,7 @@ pub(crate) static SEARCH_ORG_WIDE_OBJECT_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_reference",
@@ -974,6 +1040,7 @@ pub(crate) static SEARCH_ORG_WIDE_OBJECT_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "search_org_wide_field_config",
@@ -983,11 +1050,14 @@ pub(crate) static SEARCH_ORG_WIDE_OBJECT_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SEARCH_ORG_WIDE_FIELD_CONFIG_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SearchOrgWideObjectConfig"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SearchOrgWideObjectConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1059,6 +1129,7 @@ pub(crate) static SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_reference",
@@ -1068,6 +1139,7 @@ pub(crate) static SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_scope",
@@ -1077,6 +1149,7 @@ pub(crate) static SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SEARCH_RESULT_ACTION_SCOPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -1086,6 +1159,7 @@ pub(crate) static SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SEARCH_RESULT_ACTION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_visibility",
@@ -1095,6 +1169,7 @@ pub(crate) static SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SEARCH_RESULT_ACTION_VISIBILITY_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_confirmation_message",
@@ -1104,6 +1179,7 @@ pub(crate) static SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1113,6 +1189,7 @@ pub(crate) static SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_ai_action",
@@ -1122,6 +1199,7 @@ pub(crate) static SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1131,11 +1209,14 @@ pub(crate) static SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SearchResultActionConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1204,6 +1285,8 @@ pub(crate) static SEARCH_RESULT_ACTION_SCOPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <SearchResultActionScope as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SearchResultActionScope {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1270,6 +1353,8 @@ pub(crate) static SEARCH_RESULT_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <SearchResultActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SearchResultActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1340,6 +1425,8 @@ pub(crate) static SEARCH_RESULT_ACTION_VISIBILITY_DESCRIPTOR: crate::descriptor:
             <SearchResultActionVisibility as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SearchResultActionVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1436,6 +1523,7 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_sync_active",
@@ -1445,6 +1533,7 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_sync_job",
@@ -1454,6 +1543,7 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1463,6 +1553,7 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_field_set",
@@ -1472,6 +1563,7 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::metadata::objects::FIELD_SET_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_data_sync_run_date",
@@ -1481,6 +1573,7 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lookup_mappings",
@@ -1490,6 +1583,7 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::OBJECT_MAPPING_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1499,6 +1593,7 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parsing_field_set",
@@ -1508,6 +1603,7 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::metadata::objects::FIELD_SET_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "picklist_mappings",
@@ -1517,6 +1613,7 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::OBJECT_MAPPING_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "schedule_frequency_in_hours",
@@ -1526,6 +1623,7 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "searchable_object",
@@ -1535,6 +1633,7 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "type_ahead_mappings",
@@ -1544,11 +1643,14 @@ pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::OBJECT_MAPPING_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SearchableObjDataSyncInfo"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SearchableObjDataSyncInfo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1597,6 +1699,7 @@ pub(crate) static SYNONYM_DICTIONARY_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "groups",
@@ -1606,6 +1709,7 @@ pub(crate) static SYNONYM_DICTIONARY_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SYNONYM_GROUP_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -1615,6 +1719,7 @@ pub(crate) static SYNONYM_DICTIONARY_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1624,11 +1729,14 @@ pub(crate) static SYNONYM_DICTIONARY_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("SynonymDictionary"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SynonymDictionary {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SYNONYM_DICTIONARY_DESCRIPTOR;

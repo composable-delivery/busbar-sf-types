@@ -189,6 +189,8 @@ pub(crate) static EXTENSION_POINT_NAME_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <ExtensionPointName as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExtensionPointName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTENSION_POINT_NAME_DESCRIPTOR;
@@ -231,6 +233,7 @@ pub(crate) static PRODUCT_ATTRIBUTE_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -240,6 +243,7 @@ pub(crate) static PRODUCT_ATTRIBUTE_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -249,6 +253,7 @@ pub(crate) static PRODUCT_ATTRIBUTE_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -258,6 +263,7 @@ pub(crate) static PRODUCT_ATTRIBUTE_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "product_attribute_set_items",
@@ -267,11 +273,14 @@ pub(crate) static PRODUCT_ATTRIBUTE_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ProductAttributeSet"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ProductAttributeSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -316,6 +325,7 @@ pub(crate) static PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_grouped_by",
@@ -325,6 +335,7 @@ pub(crate) static PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -332,11 +343,14 @@ pub(crate) static PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ProductAttributeSetItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -411,6 +425,7 @@ pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "config_url",
@@ -420,6 +435,7 @@ pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -429,6 +445,7 @@ pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "documentation_url",
@@ -438,6 +455,7 @@ pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "extension_point_name",
@@ -447,6 +465,7 @@ pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTENSION_POINT_NAME_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_service_provider",
@@ -456,6 +475,7 @@ pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_service_provider_type",
@@ -465,6 +485,7 @@ pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &REGISTRY_PROVIDER_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon_uri",
@@ -474,6 +495,7 @@ pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_application",
@@ -483,6 +505,7 @@ pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -492,6 +515,7 @@ pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -501,11 +525,14 @@ pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("RegisteredExternalService"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RegisteredExternalService {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -593,6 +620,8 @@ pub(crate) static REGISTRY_PROVIDER_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <RegistryProviderType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RegistryProviderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

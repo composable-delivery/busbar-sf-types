@@ -1,6 +1,7 @@
 //! [`DeclarationSources`]: the set of packages one generation reads.
 
 use super::{DeclarationSource, GenerationError, PackageName};
+use crate::api_versions::ApiVersionHistory;
 use crate::categorizer::{Categorizer, IgnoredFeatures};
 use crate::registry::RegistryFile;
 use crate::schema_additions::{Omissions, SchemaAdditions};
@@ -64,6 +65,7 @@ pub struct DeclarationSources {
     registry: Option<RegistryFile>,
     additions: Option<SchemaAdditions>,
     omissions: Option<Omissions>,
+    api_versions: Option<ApiVersionHistory>,
     requirements: Option<TypeRequirements>,
     ignored_features: Option<IgnoredFeatures>,
     baseline: Option<BaselineTypes>,
@@ -95,6 +97,7 @@ impl DeclarationSources {
             registry: None,
             additions: None,
             omissions: None,
+            api_versions: None,
             requirements: None,
             ignored_features: None,
             baseline: None,
@@ -306,6 +309,35 @@ impl DeclarationSources {
     #[must_use]
     pub fn omissions(&self) -> Option<&Omissions> {
         self.omissions.as_ref()
+    }
+
+    /// The same set, with the API versions each Metadata API type, field and enum value is
+    /// declared in.
+    ///
+    /// The generated crate's `SUPPORTED_API_VERSIONS` are the history's covered versions, and
+    /// each generated descriptor states the versions the history gives for the Salesforce name
+    /// of its type: [`ApiVersionHistory::type_versions`] for the type,
+    /// [`ApiVersionHistory::field_versions`] for each field by its wire name and
+    /// [`ApiVersionHistory::value_versions`] for each value of an enum. A type that Salesforce
+    /// does not name has the last covered version alone.
+    ///
+    /// Without a history, `SUPPORTED_API_VERSIONS` is the one version the types are generated
+    /// for, and every descriptor states it.
+    ///
+    /// # Errors
+    ///
+    /// [`generate`](Self::generate) returns [`GenerationError::ApiVersions`] when the last
+    /// version the history covers is not the version the types are generated for.
+    #[must_use]
+    pub fn with_api_versions(mut self, history: ApiVersionHistory) -> Self {
+        self.api_versions = Some(history);
+        self
+    }
+
+    /// Returns the API version history, if the set has one.
+    #[must_use]
+    pub fn api_versions(&self) -> Option<&ApiVersionHistory> {
+        self.api_versions.as_ref()
     }
 
     /// The same set, with the metadata registry of Salesforce's source-deploy-retrieve library,

@@ -11,8 +11,10 @@ use super::model::{
 use super::naming::screaming_snake_case;
 use super::overlays::Overlays;
 use super::placement::CROSS_CATEGORY;
+use super::versions::Versions;
 use super::{Multiplicity, Presence, ScalarKind, TypeKind};
-use proc_macro2::{Ident, Span, TokenStream};
+use crate::api_versions::{ApiVersion, VersionRange};
+use proc_macro2::{Ident, Literal, Span, TokenStream};
 use quote::{format_ident, quote};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
@@ -116,13 +118,25 @@ pub(super) fn files(
     declared: &BTreeMap<TypeId, DeclaredItems>,
     documents: &BTreeMap<TypeId, Document>,
     api_version: &str,
+    versions: &Versions<'_>,
 ) -> BTreeMap<PathBuf, String> {
-    Emitter::new(model, features, overlays, declared, documents, api_version).files()
+    Emitter::new(
+        model,
+        features,
+        overlays,
+        declared,
+        documents,
+        api_version,
+        versions,
+    )
+    .files()
 }
 
 struct Emitter<'m> {
     /// The Salesforce API version the types are generated for.
     api_version: &'m str,
+    /// The API versions each descriptor states.
+    versions: &'m Versions<'m>,
     model: &'m Model,
     features: &'m Features,
     overlays: &'m Overlays,
@@ -304,6 +318,7 @@ impl<'m> Emitter<'m> {
         declared: &'m BTreeMap<TypeId, DeclaredItems>,
         documents: &'m BTreeMap<TypeId, Document>,
         api_version: &'m str,
+        versions: &'m Versions<'m>,
     ) -> Self {
         let mut modules: BTreeMap<String, Vec<TypeId>> = BTreeMap::new();
         for (id, t) in model.types.iter().enumerate() {
@@ -331,6 +346,7 @@ impl<'m> Emitter<'m> {
         }
         Self {
             api_version,
+            versions,
             model,
             features,
             overlays,
@@ -430,6 +446,7 @@ impl<'m> Emitter<'m> {
                 &self.xsi_value_features(),
                 &self.reader_features(),
                 self.api_version,
+                self.versions.supported(),
             )),
         );
         files.insert(
@@ -804,6 +821,7 @@ impl<'m> Emitter<'m> {
                 }
                 Target::Untyped(..) => quote! { Untyped },
             };
+            let versions = self.version_range(self.versions.of_field(t, f));
             quote! {
                 crate::descriptor::FieldDescriptor {
                     rust_name: #rust,
@@ -811,9 +829,29 @@ impl<'m> Emitter<'m> {
                     presence: crate::descriptor::Presence::#presence,
                     multiplicity: crate::descriptor::Multiplicity::#multiplicity,
                     target: crate::descriptor::FieldTarget::#target,
+                    versions: #versions,
                 }
             }
         });
+        let type_versions = self.versions.of_type(t);
+        let versions = self.version_range(type_versions);
+        // The versions of an enum's values are written only when one differs from the enum's.
+        let value_versions: Vec<VersionRange> = match &t.body {
+            Body::Enum(variants) => variants
+                .iter()
+                .map(|(_, wire)| self.versions.of_value(t, wire))
+                .collect(),
+            Body::Struct(_) => Vec::new(),
+        };
+        let declared_value_versions = if value_versions.iter().all(|range| *range == type_versions)
+        {
+            quote! { &[] }
+        } else {
+            let ranges = value_versions
+                .iter()
+                .map(|range| self.version_range(*range));
+            quote! { &[#(#ranges),*] }
+        };
         let optional = |name: Option<&str>| match name {
             Some(name) => quote! { Some(#name) },
             None => quote! { None },
@@ -844,9 +882,30 @@ impl<'m> Emitter<'m> {
                 declared_values: #declared_values,
                 registry_type_name: #registry_type_name,
                 settings_member: #settings_member,
+                versions: #versions,
+                declared_value_versions: #declared_value_versions,
             };
             impl crate::descriptor::Described for #name {
                 const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &#static_name;
+            }
+        }
+    }
+
+    /// The expression of `range` in a generated descriptor: the crate's constant for every
+    /// supported version or for the last one alone, or the range written out.
+    fn version_range(&self, range: VersionRange) -> TokenStream {
+        let supported = self.versions.supported();
+        if range == supported {
+            quote! { crate::SUPPORTED_API_VERSIONS }
+        } else if range == VersionRange::only(supported.until) {
+            quote! { crate::descriptor::VersionRange::LATEST_ONLY }
+        } else {
+            let (since, until) = (major(range.since), major(range.until));
+            quote! {
+                crate::descriptor::VersionRange::new(
+                    crate::descriptor::ApiVersion::new(#since),
+                    crate::descriptor::ApiVersion::new(#until),
+                )
             }
         }
     }
@@ -1128,7 +1187,9 @@ fn lib_rs(
     xsi_value_features: &BTreeSet<String>,
     reader_features: &BTreeMap<&'static str, BTreeSet<String>>,
     api_version: &str,
+    supported: VersionRange,
 ) -> TokenStream {
+    let (since, until) = (major(supported.since), major(supported.until));
     let hand_written = HAND_WRITTEN_MODULES.iter().map(|name| {
         let module = ident(name);
         if *name == XSI_VALUE_MODULE && !xsi_value_features.is_empty() {
@@ -1163,6 +1224,12 @@ fn lib_rs(
         #![doc = " Each category of types is a module behind a Cargo feature; `full` enables them all. Every type implements [`Described`](descriptor::Described), and [`catalog`](descriptor::catalog) lists the enabled types, modules and features. Metadata components implement [`MetadataType`](component::MetadataType)."]
         /// The Salesforce API version these types were generated for.
         pub const API_VERSION: &str = #api_version;
+        /// The API versions whose declarations these types hold: a document can be checked as
+        /// any of them. The last is [`API_VERSION`].
+        pub const SUPPORTED_API_VERSIONS: descriptor::VersionRange = descriptor::VersionRange::new(
+            descriptor::ApiVersion::new(#since),
+            descriptor::ApiVersion::new(#until),
+        );
         #(#hand_written)*
         mod descriptor_table;
         pub mod prelude;
@@ -1173,6 +1240,11 @@ fn lib_rs(
         /// scale a document wrote: `53.0` is written back as `53.0` and `53` as `53`.
         pub use rust_decimal::Decimal;
     }
+}
+
+/// The major number of `version`, as the argument of the generated crate's `ApiVersion::new`.
+fn major(version: ApiVersion) -> Literal {
+    Literal::u16_unsuffixed(version.major())
 }
 
 fn kind_variant(kind: TypeKind) -> &'static str {

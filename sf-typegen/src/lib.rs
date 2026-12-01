@@ -6,7 +6,9 @@
 //! [`registry`] the table of metadata types from Salesforce's registry file.
 //! [`schema_additions`] lists what Metadata API WSDL files hold that the declarations lack.
 //! [`type_requirements`] lists the scratch-org features and settings each metadata type needs.
+//! [`api_versions`] lists the API versions each type, field and enum value is declared in.
 
+pub mod api_versions;
 pub mod categories;
 pub mod categorization;
 pub mod categorizer;

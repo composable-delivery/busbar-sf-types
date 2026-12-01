@@ -3,12 +3,16 @@
 //! `dyn_component`. Each refuses or reads the document in time that does not depend on how
 //! many attributes or namespace declarations a tag holds beyond the limits.
 
-use busbar_sf_types::descriptor::{undeclared_elements, Described};
+use busbar_sf_types::descriptor::{undeclared_elements, ApiVersion, Described};
 use busbar_sf_types::document::{DocumentError, Limits};
 use busbar_sf_types::dyn_component::parse_component;
 use busbar_sf_types::metadata::apex::ApexClass;
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
+use busbar_sf_types::SUPPORTED_API_VERSIONS;
 use std::time::{Duration, Instant};
+
+/// The API version every document here is checked as: the latest.
+const LATEST: ApiVersion = SUPPORTED_API_VERSIONS.until();
 
 /// The time within which each read here finishes, in the dev profile. A read of the documents
 /// below takes a few milliseconds to a few hundred; the bound is generous so that a loaded
@@ -70,7 +74,7 @@ fn read_everywhere(xml: &str, what: &str) -> [bool; 3] {
         elapsed < TIME_BOUND,
         "from_metadata_xml, {what}: {elapsed:?}"
     );
-    let (undeclared, elapsed) = timed(|| undeclared_elements(ApexClass::DESCRIPTOR, xml));
+    let (undeclared, elapsed) = timed(|| undeclared_elements(ApexClass::DESCRIPTOR, LATEST, xml));
     assert!(
         elapsed < TIME_BOUND,
         "undeclared_elements, {what}: {elapsed:?}"

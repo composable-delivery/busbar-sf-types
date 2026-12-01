@@ -61,6 +61,8 @@ pub(crate) static CHANNEL_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <ChannelSource as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ChannelSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHANNEL_SOURCE_DESCRIPTOR;
@@ -129,6 +131,8 @@ pub(crate) static COMPONENT_NAME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <ComponentName as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ComponentName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMPONENT_NAME_DESCRIPTOR;
@@ -193,6 +197,8 @@ pub(crate) static PINNED_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <PinnedAction as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PinnedAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PINNED_ACTION_DESCRIPTOR;
@@ -241,6 +247,7 @@ pub(crate) static RECORD_ACTION_DEFAULT_ITEM_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_mandatory",
@@ -250,6 +257,7 @@ pub(crate) static RECORD_ACTION_DEFAULT_ITEM_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_ui_remove_hidden",
@@ -259,6 +267,7 @@ pub(crate) static RECORD_ACTION_DEFAULT_ITEM_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pinned",
@@ -268,6 +277,7 @@ pub(crate) static RECORD_ACTION_DEFAULT_ITEM_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PINNED_ACTION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "position",
@@ -275,6 +285,7 @@ pub(crate) static RECORD_ACTION_DEFAULT_ITEM_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -284,11 +295,14 @@ pub(crate) static RECORD_ACTION_DEFAULT_ITEM_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RECORD_ACTION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RecordActionDefaultItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -369,6 +383,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "channel_configurations",
@@ -378,6 +393,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RECORD_ACTION_DEPLOYMENT_CHANNEL_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_name",
@@ -387,6 +403,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &COMPONENT_NAME_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "deployment_contexts",
@@ -396,6 +413,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RECORD_ACTION_DEPLOYMENT_CONTEXT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_components",
@@ -405,6 +423,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_guided_actions",
@@ -414,6 +433,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_omniscripts",
@@ -423,6 +443,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_recommendations",
@@ -432,6 +453,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -441,6 +463,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recommendation",
@@ -450,6 +473,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RECORD_ACTION_RECOMMENDATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "selectable_items",
@@ -459,11 +483,14 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RECORD_ACTION_SELECTABLE_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("RecordActionDeployment"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RecordActionDeployment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -508,6 +535,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_CHANNEL_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CHANNEL_SOURCE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "channel_items",
@@ -517,6 +545,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_CHANNEL_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RECORD_ACTION_DEFAULT_ITEM_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_autopop_enabled",
@@ -526,11 +555,14 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_CHANNEL_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RecordActionDeploymentChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -566,6 +598,7 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_CONTEXT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recommendation_strategy",
@@ -575,11 +608,14 @@ pub(crate) static RECORD_ACTION_DEPLOYMENT_CONTEXT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RecordActionDeploymentContext {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -625,6 +661,7 @@ pub(crate) static RECORD_ACTION_RECOMMENDATION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_description",
@@ -634,6 +671,7 @@ pub(crate) static RECORD_ACTION_RECOMMENDATION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_image",
@@ -643,6 +681,7 @@ pub(crate) static RECORD_ACTION_RECOMMENDATION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_reject_action",
@@ -652,6 +691,7 @@ pub(crate) static RECORD_ACTION_RECOMMENDATION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_title",
@@ -661,6 +701,7 @@ pub(crate) static RECORD_ACTION_RECOMMENDATION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_display_recommendations",
@@ -668,6 +709,7 @@ pub(crate) static RECORD_ACTION_RECOMMENDATION_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_launch_action_on_reject",
@@ -677,11 +719,14 @@ pub(crate) static RECORD_ACTION_RECOMMENDATION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RecordActionRecommendation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -727,6 +772,7 @@ pub(crate) static RECORD_ACTION_SELECTABLE_ITEM_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "frequent_action_sequence_nbr",
@@ -734,6 +780,7 @@ pub(crate) static RECORD_ACTION_SELECTABLE_ITEM_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_frequent_action",
@@ -743,6 +790,7 @@ pub(crate) static RECORD_ACTION_SELECTABLE_ITEM_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -752,11 +800,14 @@ pub(crate) static RECORD_ACTION_SELECTABLE_ITEM_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RECORD_ACTION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RecordActionSelectableItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -838,6 +889,8 @@ pub(crate) static RECORD_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <RecordActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RecordActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RECORD_ACTION_TYPE_DESCRIPTOR;

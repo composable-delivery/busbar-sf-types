@@ -69,6 +69,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_input",
@@ -78,6 +79,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_output",
@@ -87,6 +89,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -96,6 +99,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -105,6 +109,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -114,6 +119,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "relative_endpoint_url",
@@ -123,6 +129,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "request_method",
@@ -132,6 +139,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMPLOYEE_USE_CASE_METHOD_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -141,11 +149,14 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMPLOYEE_USE_CASE_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmpSvcInvocableActionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -223,6 +234,8 @@ pub(crate) static EMPLOYEE_USE_CASE_METHOD_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <EmployeeUseCaseMethod as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmployeeUseCaseMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -288,6 +301,8 @@ pub(crate) static EMPLOYEE_USE_CASE_STATUS_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <EmployeeUseCaseStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EmployeeUseCaseStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -364,6 +379,8 @@ pub(crate) static INVOCABLE_ACTION_EXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR:
         <InvocableActionExtAttributeDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for InvocableActionExtAttributeDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -438,6 +455,8 @@ pub(crate) static INVOCABLE_ACTION_EXT_TARGET_TYPE_DESCRIPTOR: crate::descriptor
             <InvocableActionExtTargetType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for InvocableActionExtTargetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -471,6 +490,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "targets",
@@ -480,11 +500,14 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INVOCABLE_ACTION_EXTENSION_TARGET_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("InvocableActionExtension"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for InvocableActionExtension {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -524,6 +547,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INVOCABLE_ACTION_EXTENSION_TARGET_ATTRIBUTE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_name",
@@ -533,6 +557,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_type",
@@ -542,11 +567,14 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INVOCABLE_ACTION_EXT_TARGET_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for InvocableActionExtensionTarget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -580,6 +608,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_ATTRIBUTE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &INVOCABLE_ACTION_EXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR,
             )),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "key",
@@ -587,6 +616,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_ATTRIBUTE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -594,11 +624,14 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_ATTRIBUTE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for InvocableActionExtensionTargetAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

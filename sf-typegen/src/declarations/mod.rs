@@ -34,6 +34,7 @@ mod source;
 mod sources;
 mod tables;
 mod typescript;
+mod versions;
 
 pub use additions::AdditionsError;
 pub use declared::{DeclaredField, DeclaredSchema, DeclaredStruct, DeclaredTarget};
@@ -56,3 +57,4 @@ pub use report::{
 };
 pub use source::{DeclarationSource, PackageName, PackageNameError, SourceFiles};
 pub use sources::{DeclarationSources, DuplicatePackageError};
+pub use versions::SupportedVersionsError;

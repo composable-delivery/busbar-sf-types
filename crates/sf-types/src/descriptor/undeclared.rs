@@ -1,20 +1,24 @@
 //! [`undeclared_elements`] and [`undeclared_values`], which find what a metadata document holds
-//! that a type does not declare: elements, and the values of enums.
+//! that a type does not declare at an API version: elements, and the values of enums.
 
+use super::api_version::check_supported;
 use super::{
-    catalog, FieldDescriptor, FieldTarget, Multiplicity, TypeDescriptor, TypeKind, TypeRef,
+    catalog, ApiVersion, FieldDescriptor, FieldTarget, Multiplicity, TypeDescriptor, TypeKind,
+    TypeRef, VersionRange,
 };
 use crate::document::{scan, Limits, Sink, Token};
 use crate::traits::XmlError;
 use quick_xml::escape::unescape;
 use quick_xml::events::BytesStart;
 
-/// One element of a document that the type it was checked against does not declare.
+/// One element of a document that the type it was checked against does not declare at the API
+/// version it was checked as.
 ///
 /// [`undeclared_elements`] returns one for each such element, in document order.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct UndeclaredElement {
     path: String,
+    declared_in: Option<VersionRange>,
 }
 
 impl UndeclaredElement {
@@ -26,21 +30,37 @@ impl UndeclaredElement {
     pub fn path(&self) -> &str {
         &self.path
     }
+
+    /// Returns the API versions that declare the element, none of which is the version the
+    /// document was checked as; `None` when the type does not declare the element at all.
+    ///
+    /// | Element | Versions |
+    /// |---|---|
+    /// | a child that is a field of its parent's type | the field's [`versions`](FieldDescriptor::versions) |
+    /// | the root, named for the type | the type's [`versions`](TypeDescriptor::versions) |
+    /// | an element whose `xsi:type` names a subtype of its field's type | the subtype's [`versions`](TypeDescriptor::versions) |
+    /// | any other element | `None` |
+    #[must_use]
+    pub fn declared_in(&self) -> Option<VersionRange> {
+        self.declared_in
+    }
 }
 
-/// One element of a document whose text is not a value that the enum of its field declares.
+/// One element of a document whose text is not a value that the enum of its field declares at
+/// the API version the document was checked as.
 ///
 /// [`undeclared_values`] returns one for each such element, in document order. It holds where
 /// the value is, which enum it was checked against and the text that was read.
 /// [`path`](Self::path) and [`enum_type`](Self::enum_type) name nothing of the document but
 /// its element names; [`text`](Self::text) is text of the document, for a caller that may
-/// quote it. The [`Debug`](std::fmt::Debug) output shows the path and the enum's name and
-/// not the text.
+/// quote it. The [`Debug`](std::fmt::Debug) output shows the path, the enum's name and the
+/// versions that declare the value, and not the text.
 #[derive(Clone, PartialEq, Eq, Hash)]
 pub struct UndeclaredValue {
     path: String,
     enum_type: TypeRef,
     text: String,
+    declared_in: Option<VersionRange>,
 }
 
 impl std::fmt::Debug for UndeclaredValue {
@@ -48,6 +68,7 @@ impl std::fmt::Debug for UndeclaredValue {
         f.debug_struct("UndeclaredValue")
             .field("path", &self.path)
             .field("enum_type", &self.enum_type().rust_name())
+            .field("declared_in", &self.declared_in)
             .finish_non_exhaustive()
     }
 }
@@ -63,8 +84,8 @@ impl UndeclaredValue {
         &self.path
     }
 
-    /// Returns the descriptor of the enum the element's field holds, whose
-    /// [`declared_values`](TypeDescriptor::declared_values) do not include the element's text.
+    /// Returns the descriptor of the enum the element's field holds, which does not declare
+    /// the element's text at the version the document was checked as.
     ///
     /// Its [`rust_name`](TypeDescriptor::rust_name) and
     /// [`salesforce_name`](TypeDescriptor::salesforce_name) name the enum.
@@ -79,6 +100,27 @@ impl UndeclaredValue {
     #[must_use]
     pub fn text(&self) -> &str {
         &self.text
+    }
+
+    /// Returns the API versions in which the enum declares the text, none of which is the
+    /// version the document was checked as; `None` when the text is not one of the enum's
+    /// [`declared_values`](TypeDescriptor::declared_values).
+    #[must_use]
+    pub fn declared_in(&self) -> Option<VersionRange> {
+        self.declared_in
+    }
+}
+
+/// What a check of one element or one value gives: `T` when the type declares it at the
+/// version the document is checked as, and otherwise the `declared_in` of what is reported.
+type Checked<T> = Result<T, Option<VersionRange>>;
+
+/// Checks that `version` is one of `versions`, which declare an element or a value.
+fn at_version(versions: VersionRange, version: ApiVersion) -> Checked<()> {
+    if versions.contains(version) {
+        Ok(())
+    } else {
+        Err(Some(versions))
     }
 }
 
@@ -131,25 +173,28 @@ pub(crate) struct Undeclared {
 }
 
 /// Returns every element of the metadata XML document `xml` that the type described by
-/// `descriptor` does not declare, in document order.
+/// `descriptor` does not declare at the API version `version`, in document order.
+///
+/// `version` is the version the document's package states, as its `package.xml` does; the org
+/// reads the document as that version.
+///
+/// | Element | Declared when | [`declared_in`](UndeclaredElement::declared_in) when reported |
+/// |---|---|---|
+/// | the root | it is named [`descriptor.salesforce_name()`](TypeDescriptor::salesforce_name) and the type's [`versions`](TypeDescriptor::versions) contain `version` | the type's versions when the name is the type's, else `None` |
+/// | a child of an element typed by a struct | the struct has a [`field`](TypeDescriptor::field) of that name, the fields merged in from the bases included, and the field's [`versions`](FieldDescriptor::versions) contain `version` | the field's versions when the struct has the field, else `None` |
+/// | an element whose `xsi:type` names a type of the [`catalog`] that [`extends`](TypeDescriptor::extends) its field's type | that type's [`versions`](TypeDescriptor::versions) contain `version` | that type's versions |
+/// | a child of an element that holds an enum or a scalar | never | `None` |
 ///
 /// The document is read, not deserialized: serde, as [`XmlSerializable::from_metadata_xml`]
 /// uses it, ignores an element the Rust type has no field for, and this function reports
 /// each one. Nothing is parsed into a value, so a value that would not deserialize is not an
 /// error here.
 ///
-/// The root element must be named [`descriptor.salesforce_name()`](TypeDescriptor::salesforce_name);
-/// when it is not, the result is the root alone and nothing below it is checked. A child of
-/// an element typed by a struct is declared when the struct has a
-/// [`field`](TypeDescriptor::field) of that name, the fields merged in from the bases
-/// included. An undeclared element is reported once and its content is not read. The
-/// children of a declared field are checked against the type it holds: a struct's fields, or,
-/// for an enum or a scalar, nothing, so any child there is undeclared. A field of
-/// [`Multiplicity::Map`] or of [`FieldTarget::Untyped`] holds content that is not checked.
-///
-/// An element with an `xsi:type` attribute whose value names a type of the
-/// [`catalog`] that [`extends`](TypeDescriptor::extends) the field's type is checked against
-/// that type.
+/// An undeclared element is reported once and its content is not read; when the root is
+/// reported, the result is the root alone. The children of a declared field are checked
+/// against the type it holds, or against the type its `xsi:type` names by the rule of the
+/// table. A field of [`Multiplicity::Map`] or of [`FieldTarget::Untyped`] holds content that
+/// is not checked.
 ///
 /// Names are compared by local name: a namespace prefix and every `xmlns` declaration are
 /// ignored. Attributes and text are not checked: an attribute is never reported, whether the
@@ -167,7 +212,9 @@ pub(crate) struct Undeclared {
 ///
 /// # Errors
 ///
-/// Returns [`XmlError::Deserialize`] when the document is not well-formed XML, holds no root
+/// Returns [`XmlError::UnsupportedApiVersion`] when `version` is not one of the
+/// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS), before the document is read, and
+/// [`XmlError::Deserialize`] when the document is not well-formed XML, holds no root
 /// element, holds content after the root other than whitespace, comments and processing
 /// instructions, holds a document type declaration, or passes a bound of [`Limits::DEFAULT`].
 /// The source of the error for a refused limit states the limit and does not quote the
@@ -177,7 +224,7 @@ pub(crate) struct Undeclared {
 ///
 /// ```
 /// # #[cfg(feature = "apex")] {
-/// use busbar_sf_types::descriptor::{undeclared_elements, Described};
+/// use busbar_sf_types::descriptor::{undeclared_elements, ApiVersion, Described};
 /// use busbar_sf_types::metadata::apex::ApexClass;
 ///
 /// let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
@@ -186,9 +233,10 @@ pub(crate) struct Undeclared {
 ///     <packageName>unknown</packageName>
 /// </ApexClass>"#;
 ///
-/// let undeclared = undeclared_elements(ApexClass::DESCRIPTOR, xml)?;
+/// let undeclared = undeclared_elements(ApexClass::DESCRIPTOR, ApiVersion::new(68), xml)?;
 /// assert_eq!(undeclared.len(), 1);
 /// assert_eq!(undeclared[0].path(), "ApexClass/packageName");
+/// assert_eq!(undeclared[0].declared_in(), None);
 /// # }
 /// # Ok::<(), busbar_sf_types::traits::XmlError>(())
 /// ```
@@ -196,14 +244,15 @@ pub(crate) struct Undeclared {
 /// [`XmlSerializable::from_metadata_xml`]: crate::traits::XmlSerializable::from_metadata_xml
 pub fn undeclared_elements(
     descriptor: &'static TypeDescriptor,
+    version: ApiVersion,
     xml: &str,
 ) -> Result<Vec<UndeclaredElement>, XmlError> {
-    Ok(undeclared(descriptor, xml)?.elements)
+    Ok(undeclared(descriptor, version, xml)?.elements)
 }
 
 /// Returns every element of the metadata XML document `xml` whose field, in the type
 /// described by `descriptor`, holds a generated enum and whose text is not a value the enum
-/// declares, in document order.
+/// declares at the API version `version`, in document order.
 ///
 /// The document is read, not deserialized: a typed read, such as
 /// [`XmlSerializable::from_metadata_xml`], fails at the first text an enum does not declare,
@@ -217,11 +266,12 @@ pub fn undeclared_elements(
 /// holds [one value](Multiplicity::One) or is a [list](Multiplicity::List), which the document
 /// writes as one element per item. Each such element is judged alone:
 ///
-/// | Text of the element | Reported |
-/// |---|---|
-/// | one of the enum's [`declared_values`](TypeDescriptor::declared_values), exactly | no |
-/// | empty or only whitespace, including an empty-element tag | no |
-/// | any other text, including a declared value with whitespace around it | yes |
+/// | Text of the element | Reported | [`declared_in`](UndeclaredValue::declared_in) |
+/// |---|---|---|
+/// | one of the enum's [`declared_values`](TypeDescriptor::declared_values), exactly, whose [versions](TypeDescriptor::value_versions) contain `version` | no | |
+/// | one of the enum's declared values, exactly, whose versions do not contain `version` | yes | the value's versions |
+/// | empty or only whitespace, including an empty-element tag | no | |
+/// | any other text, including a declared value with whitespace around it | yes | `None` |
 ///
 /// This is what a typed read does with the same text: a declared value is matched exactly and
 /// without trimming, so a value the enum was given because documents write it, such as one in
@@ -245,13 +295,14 @@ pub fn undeclared_elements(
 ///
 /// # Errors
 ///
-/// Returns [`XmlError::Deserialize`] in the cases [`undeclared_elements`] does.
+/// Returns [`XmlError::UnsupportedApiVersion`] and [`XmlError::Deserialize`] in the cases
+/// [`undeclared_elements`] does.
 ///
 /// # Examples
 ///
 /// ```
 /// # #[cfg(feature = "apex")] {
-/// use busbar_sf_types::descriptor::{undeclared_values, Described};
+/// use busbar_sf_types::descriptor::{undeclared_values, ApiVersion, Described};
 /// use busbar_sf_types::metadata::apex::ApexClass;
 ///
 /// let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
@@ -259,10 +310,11 @@ pub fn undeclared_elements(
 ///     <status>Retired</status>
 /// </ApexClass>"#;
 ///
-/// let undeclared = undeclared_values(ApexClass::DESCRIPTOR, xml)?;
+/// let undeclared = undeclared_values(ApexClass::DESCRIPTOR, ApiVersion::new(68), xml)?;
 /// assert_eq!(undeclared.len(), 1);
 /// assert_eq!(undeclared[0].path(), "ApexClass/status");
 /// assert_eq!(undeclared[0].enum_type().rust_name(), "ApexCodeUnitStatus");
+/// assert_eq!(undeclared[0].declared_in(), None);
 /// # }
 /// # Ok::<(), busbar_sf_types::traits::XmlError>(())
 /// ```
@@ -270,23 +322,27 @@ pub fn undeclared_elements(
 /// [`XmlSerializable::from_metadata_xml`]: crate::traits::XmlSerializable::from_metadata_xml
 pub fn undeclared_values(
     descriptor: &'static TypeDescriptor,
+    version: ApiVersion,
     xml: &str,
 ) -> Result<Vec<UndeclaredValue>, XmlError> {
-    Ok(undeclared(descriptor, xml)?.values)
+    Ok(undeclared(descriptor, version, xml)?.values)
 }
 
 /// Scans `xml` once and returns both what [`undeclared_elements`] and what
-/// [`undeclared_values`] return for `descriptor`.
+/// [`undeclared_values`] return for `descriptor` at `version`.
 ///
 /// # Errors
 ///
-/// Returns [`XmlError::Deserialize`] in the cases [`undeclared_elements`] does.
+/// Returns the errors [`undeclared_elements`] does.
 pub(crate) fn undeclared(
     descriptor: &'static TypeDescriptor,
+    version: ApiVersion,
     xml: &str,
 ) -> Result<Undeclared, XmlError> {
+    check_supported(version)?;
     let mut checker = Checker {
         descriptor,
+        version,
         found: Undeclared::default(),
         path: Vec::new(),
         scopes: Vec::new(),
@@ -300,6 +356,8 @@ pub(crate) fn undeclared(
 /// and the undeclared enum values.
 struct Checker {
     descriptor: &'static TypeDescriptor,
+    /// The API version the document is checked as.
+    version: ApiVersion,
     found: Undeclared,
     /// The names of the open elements that are checked, from the root. A subtree that is not
     /// checked costs a depth and no name.
@@ -320,19 +378,22 @@ impl Checker {
 
     fn open(&mut self, start: &BytesStart<'_>, empty: bool) -> Result<(), XmlError> {
         let name = local_name(start);
-        let scope = if let Some(&parent) = self.scopes.last() {
-            child_scope(parent, name, start, &self.path, &mut self.found.elements)?
-        } else if self.descriptor.salesforce_name() == Some(name) {
-            Scope::Fields(self.descriptor)
-        } else {
+        let checked = match self.scopes.last() {
+            Some(&parent) => child_scope(parent, name, start, self.version)?,
+            None => root_scope(self.descriptor, name, self.version),
+        };
+        let scope = checked.unwrap_or_else(|declared_in| {
+            let mut path = self.path.join("/");
+            if !path.is_empty() {
+                path.push('/');
+            }
+            path.push_str(name);
             record(
                 &mut self.found.elements,
-                UndeclaredElement {
-                    path: name.to_owned(),
-                },
+                UndeclaredElement { path, declared_in },
             );
             Scope::Unchecked
-        };
+        });
         // An empty-element tag holds no text, which is not a value, and has no end tag.
         if empty {
             return Ok(());
@@ -354,13 +415,14 @@ impl Checker {
             return;
         };
         if let Scope::Value(enum_type) = scope {
-            if !is_declared_or_blank(enum_type, &self.text) {
+            if let Err(declared_in) = value_or_blank(enum_type, &self.text, self.version) {
                 record(
                     &mut self.found.values,
                     UndeclaredValue {
                         path: self.path.join("/"),
                         enum_type: TypeRef::new(enum_type),
                         text: self.text.clone(),
+                        declared_in,
                     },
                 );
             }
@@ -388,13 +450,17 @@ impl Sink for Checker {
     }
 }
 
-/// Whether a typed read of `text` as `enum_type` gives a declared variant, or gives no value
-/// because the text is blank.
+/// Checks that a typed read of `text` as `enum_type` gives a variant that the enum declares at
+/// `version`, or gives no value because the text is blank.
 ///
 /// It decides as the reader of a generated enum does: the declared values are compared exactly
 /// first, and only then is text that is empty or whitespace taken for no value.
-fn is_declared_or_blank(enum_type: &TypeDescriptor, text: &str) -> bool {
-    enum_type.declared_values().contains(&text) || text.trim().is_empty()
+fn value_or_blank(enum_type: &TypeDescriptor, text: &str, version: ApiVersion) -> Checked<()> {
+    match enum_type.value_versions(text) {
+        Some(versions) => at_version(versions, version),
+        None if text.trim().is_empty() => Ok(()),
+        None => Err(None),
+    }
 }
 
 /// Returns what a CDATA section, written as `<![CDATA[...]]>`, holds.
@@ -411,40 +477,49 @@ fn record<T>(found: &mut Vec<T>, item: T) {
     }
 }
 
-/// Decides whether the child `name` of an element whose scope is `parent` is declared, records
-/// it when it is not, and returns its own scope.
+/// Returns the scope of the root element `name` of a document of the type `descriptor`.
+fn root_scope(
+    descriptor: &'static TypeDescriptor,
+    name: &str,
+    version: ApiVersion,
+) -> Checked<Scope> {
+    if descriptor.salesforce_name() != Some(name) {
+        return Err(None);
+    }
+    at_version(descriptor.versions(), version)?;
+    Ok(Scope::Fields(descriptor))
+}
+
+/// Returns the scope of the child `name` of an element whose scope is `parent`.
 fn child_scope(
     parent: Scope,
     name: &str,
     start: &BytesStart<'_>,
-    path: &[String],
-    found: &mut Vec<UndeclaredElement>,
-) -> Result<Scope, XmlError> {
-    let undeclared = |found: &mut Vec<UndeclaredElement>| {
-        record(
-            found,
-            UndeclaredElement {
-                path: format!("{}/{name}", path.join("/")),
-            },
-        );
-        Scope::Unchecked
-    };
+    version: ApiVersion,
+) -> Result<Checked<Scope>, XmlError> {
     match parent {
-        Scope::Unchecked => Ok(Scope::Unchecked),
-        Scope::Value(_) | Scope::NoChildren => Ok(undeclared(found)),
+        Scope::Unchecked => Ok(Ok(Scope::Unchecked)),
+        Scope::Value(_) | Scope::NoChildren => Ok(Err(None)),
         Scope::Fields(owner) => match owner.field(name) {
-            None => Ok(undeclared(found)),
-            Some(field) => field_scope(field, start),
+            None => Ok(Err(None)),
+            Some(field) => field_scope(field, start, version),
         },
     }
 }
 
 /// Returns the scope of an element that holds `field`.
-fn field_scope(field: &FieldDescriptor, start: &BytesStart<'_>) -> Result<Scope, XmlError> {
-    if field.multiplicity() == Multiplicity::Map {
-        return Ok(Scope::Unchecked);
+fn field_scope(
+    field: &FieldDescriptor,
+    start: &BytesStart<'_>,
+    version: ApiVersion,
+) -> Result<Checked<Scope>, XmlError> {
+    if let Err(declared_in) = at_version(field.versions(), version) {
+        return Ok(Err(declared_in));
     }
-    Ok(match field.target() {
+    if field.multiplicity() == Multiplicity::Map {
+        return Ok(Ok(Scope::Unchecked));
+    }
+    let scope = match field.target() {
         FieldTarget::Untyped => Scope::Unchecked,
         FieldTarget::Scalar(_) => Scope::NoChildren,
         FieldTarget::Type(target) => {
@@ -452,10 +527,19 @@ fn field_scope(field: &FieldDescriptor, start: &BytesStart<'_>) -> Result<Scope,
             if declared.kind() == TypeKind::Enum {
                 Scope::Value(declared)
             } else {
-                Scope::Fields(subtype(declared, start)?.unwrap_or(declared))
+                match subtype(declared, start)? {
+                    Some(named) => {
+                        if let Err(declared_in) = at_version(named.versions(), version) {
+                            return Ok(Err(declared_in));
+                        }
+                        Scope::Fields(named)
+                    }
+                    None => Scope::Fields(declared),
+                }
             }
         }
-    })
+    };
+    Ok(Ok(scope))
 }
 
 /// Returns the type the element's `xsi:type` attribute names, when the catalog holds a type

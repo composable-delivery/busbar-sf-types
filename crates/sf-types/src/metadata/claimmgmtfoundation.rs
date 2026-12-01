@@ -32,6 +32,7 @@ pub(crate) static CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::descriptor::VersionRange::LATEST_ONLY,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_warranty_claim_mgmt",
@@ -39,11 +40,14 @@ pub(crate) static CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            versions: crate::descriptor::VersionRange::LATEST_ONLY,
         },
     ],
     declared_values: &[],
     registry_type_name: Some("Settings"),
     settings_member: Some("ClaimMgmtFoundationEnabled"),
+    versions: crate::descriptor::VersionRange::LATEST_ONLY,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ClaimMgmtFoundationEnabledSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -93,6 +97,7 @@ pub(crate) static WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_warranty_lc_mgmt",
@@ -102,11 +107,14 @@ pub(crate) static WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("WarrantyLifecycleMgmt"),
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for WarrantyLifecycleMgmtSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -81,6 +81,8 @@ pub(crate) static API_INSTANCE_ACCESS_STATUS_DESCRIPTOR: crate::descriptor::Type
         declared_values: <APIInstanceAccessStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for APIInstanceAccessStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -146,6 +148,8 @@ pub(crate) static API_INSTANCE_APPROVAL_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <APIInstanceApprovalType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for APIInstanceApprovalType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -208,6 +212,8 @@ pub(crate) static API_INSTANCE_ENDPOINT_TYPE_DESCRIPTOR: crate::descriptor::Type
         declared_values: <APIInstanceEndpointType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for APIInstanceEndpointType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -273,6 +279,8 @@ pub(crate) static API_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <APIType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for APIType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &API_TYPE_DESCRIPTOR;
@@ -327,6 +335,7 @@ pub(crate) static API_NAMED_QUERY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "api_named_query_parameters",
@@ -336,6 +345,7 @@ pub(crate) static API_NAMED_QUERY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &API_NAMED_QUERY_PARAMETER_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "api_version",
@@ -345,6 +355,7 @@ pub(crate) static API_NAMED_QUERY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "body_2",
@@ -354,6 +365,7 @@ pub(crate) static API_NAMED_QUERY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -363,6 +375,7 @@ pub(crate) static API_NAMED_QUERY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -372,6 +385,7 @@ pub(crate) static API_NAMED_QUERY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -381,11 +395,14 @@ pub(crate) static API_NAMED_QUERY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ApiNamedQuery"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ApiNamedQuery {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &API_NAMED_QUERY_DESCRIPTOR;
@@ -424,6 +441,7 @@ pub(crate) static API_NAMED_QUERY_PARAMETER_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_label",
@@ -433,6 +451,7 @@ pub(crate) static API_NAMED_QUERY_PARAMETER_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_name",
@@ -442,11 +461,14 @@ pub(crate) static API_NAMED_QUERY_PARAMETER_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ApiNamedQueryParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -536,6 +558,8 @@ pub(crate) static AUTHENTICATION_PROTOCOL_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <AuthenticationProtocol as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for AuthenticationProtocol {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -598,6 +622,8 @@ pub(crate) static CALLOUT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <CalloutStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CalloutStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CALLOUT_STATUS_DESCRIPTOR;
@@ -654,6 +680,7 @@ pub(crate) static CATALOGED_API_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -663,6 +690,7 @@ pub(crate) static CATALOGED_API_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "descriptor",
@@ -672,6 +700,7 @@ pub(crate) static CATALOGED_API_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_source_identifier",
@@ -681,6 +710,7 @@ pub(crate) static CATALOGED_API_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "instances",
@@ -690,6 +720,7 @@ pub(crate) static CATALOGED_API_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CATALOGED_API_INSTANCE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -699,6 +730,7 @@ pub(crate) static CATALOGED_API_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "provider_type",
@@ -708,6 +740,7 @@ pub(crate) static CATALOGED_API_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_SERVICE_REGISTRATION_PROVIDER_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -717,11 +750,14 @@ pub(crate) static CATALOGED_API_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &API_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("CatalogedApi"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CatalogedApi {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CATALOGED_API_DESCRIPTOR;
@@ -773,6 +809,7 @@ pub(crate) static CATALOGED_API_ARTIFACT_VERSION_INFO_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "release_notes",
@@ -780,6 +817,7 @@ pub(crate) static CATALOGED_API_ARTIFACT_VERSION_INFO_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "revision",
@@ -787,6 +825,7 @@ pub(crate) static CATALOGED_API_ARTIFACT_VERSION_INFO_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "r#type",
@@ -794,6 +833,7 @@ pub(crate) static CATALOGED_API_ARTIFACT_VERSION_INFO_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "version",
@@ -801,11 +841,14 @@ pub(crate) static CATALOGED_API_ARTIFACT_VERSION_INFO_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         },
     ],
     declared_values: &[],
     registry_type_name: Some("CatalogedApiArtifactVersionInfo"),
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for CatalogedApiArtifactVersionInfo {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -872,6 +915,7 @@ pub(crate) static CATALOGED_API_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &API_INSTANCE_ACCESS_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "api_instance_descriptor",
@@ -881,6 +925,7 @@ pub(crate) static CATALOGED_API_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "approval_type",
@@ -890,6 +935,7 @@ pub(crate) static CATALOGED_API_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &API_INSTANCE_APPROVAL_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "endpoint_type",
@@ -899,6 +945,7 @@ pub(crate) static CATALOGED_API_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &API_INSTANCE_ENDPOINT_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -908,6 +955,7 @@ pub(crate) static CATALOGED_API_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_registration",
@@ -917,6 +965,7 @@ pub(crate) static CATALOGED_API_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "uri",
@@ -926,11 +975,14 @@ pub(crate) static CATALOGED_API_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CatalogedApiInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -980,6 +1032,7 @@ pub(crate) static CATALOGED_API_VERSION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "cataloged_api",
@@ -989,6 +1042,7 @@ pub(crate) static CATALOGED_API_VERSION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -998,6 +1052,7 @@ pub(crate) static CATALOGED_API_VERSION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_source_identifier",
@@ -1007,6 +1062,7 @@ pub(crate) static CATALOGED_API_VERSION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1016,6 +1072,7 @@ pub(crate) static CATALOGED_API_VERSION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -1025,11 +1082,14 @@ pub(crate) static CATALOGED_API_VERSION_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("CatalogedApiVersion"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CatalogedApiVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1145,6 +1205,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attributes",
@@ -1154,6 +1215,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONNECTED_APP_ATTRIBUTE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "canvas",
@@ -1163,6 +1225,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::metadata::externalapps::CANVAS_METADATA_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "canvas_config",
@@ -1172,6 +1235,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONNECTED_APP_CANVAS_CONFIG_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contact_email",
@@ -1181,6 +1245,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contact_phone",
@@ -1190,6 +1255,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1199,6 +1265,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon_url",
@@ -1208,6 +1275,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "info_url",
@@ -1217,6 +1285,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ip_ranges",
@@ -1226,6 +1295,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONNECTED_APP_IP_RANGE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1235,6 +1305,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "logo_url",
@@ -1244,6 +1315,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mobile_app_config",
@@ -1253,6 +1325,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mobile_start_url",
@@ -1262,6 +1335,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "oauth_config",
@@ -1271,6 +1345,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "oauth_policy",
@@ -1280,6 +1355,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONNECTED_APP_OAUTH_POLICY_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "permission_set_name",
@@ -1289,6 +1365,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "plugin",
@@ -1298,6 +1375,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile_name",
@@ -1307,6 +1385,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saml_config",
@@ -1316,6 +1395,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONNECTED_APP_SAML_CONFIG_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_policy",
@@ -1325,6 +1405,7 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONNECTED_APP_SESSION_POLICY_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_url",
@@ -1334,11 +1415,14 @@ pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ConnectedApp"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConnectedApp {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONNECTED_APP_DESCRIPTOR;
@@ -1375,6 +1459,7 @@ pub(crate) static CONNECTED_APP_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "key",
@@ -1384,11 +1469,14 @@ pub(crate) static CONNECTED_APP_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConnectedAppAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1445,6 +1533,7 @@ pub(crate) static CONNECTED_APP_CANVAS_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::ACCESS_METHOD_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "canvas_url",
@@ -1454,6 +1543,7 @@ pub(crate) static CONNECTED_APP_CANVAS_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lifecycle_class",
@@ -1463,6 +1553,7 @@ pub(crate) static CONNECTED_APP_CANVAS_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "locations",
@@ -1472,6 +1563,7 @@ pub(crate) static CONNECTED_APP_CANVAS_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::CANVAS_LOCATION_OPTIONS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "options",
@@ -1481,6 +1573,7 @@ pub(crate) static CONNECTED_APP_CANVAS_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::CANVAS_OPTIONS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saml_initiation_method",
@@ -1490,11 +1583,14 @@ pub(crate) static CONNECTED_APP_CANVAS_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::SAML_INITIATION_METHOD_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConnectedAppCanvasConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1532,6 +1628,7 @@ pub(crate) static CONNECTED_APP_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end",
@@ -1541,6 +1638,7 @@ pub(crate) static CONNECTED_APP_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start",
@@ -1550,11 +1648,14 @@ pub(crate) static CONNECTED_APP_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConnectedAppIpRange {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1649,6 +1750,7 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_binary_file_name",
@@ -1658,6 +1760,7 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_bundle_identifier",
@@ -1667,6 +1770,7 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_file_length",
@@ -1674,6 +1778,7 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_icon_file",
@@ -1683,6 +1788,7 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_icon_file_name",
@@ -1692,6 +1798,7 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_install_url",
@@ -1701,6 +1808,7 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "device_platform",
@@ -1710,6 +1818,7 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::DEVICE_PLATFORM_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "device_type",
@@ -1719,6 +1828,7 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DEVICE_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minimum_os_version",
@@ -1728,6 +1838,7 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "private_app",
@@ -1737,6 +1848,7 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -1746,11 +1858,14 @@ pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConnectedAppMobileDetailConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -1965,6 +2080,8 @@ pub(crate) static CONNECTED_APP_OAUTH_ACCESS_SCOPE_DESCRIPTOR: crate::descriptor
             <ConnectedAppOauthAccessScope as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConnectedAppOauthAccessScope {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2002,6 +2119,7 @@ pub(crate) static CONNECTED_APP_OAUTH_ASSET_TOKEN_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asset_include_attributes",
@@ -2011,6 +2129,7 @@ pub(crate) static CONNECTED_APP_OAUTH_ASSET_TOKEN_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asset_include_custom_perms",
@@ -2020,6 +2139,7 @@ pub(crate) static CONNECTED_APP_OAUTH_ASSET_TOKEN_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asset_signing_cert_id",
@@ -2029,6 +2149,7 @@ pub(crate) static CONNECTED_APP_OAUTH_ASSET_TOKEN_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asset_validity_period",
@@ -2036,11 +2157,14 @@ pub(crate) static CONNECTED_APP_OAUTH_ASSET_TOKEN_DESCRIPTOR: crate::descriptor:
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConnectedAppOauthAssetToken {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2237,6 +2361,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONNECTED_APP_OAUTH_ASSET_TOKEN_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "callback_url",
@@ -2246,6 +2371,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "certificate",
@@ -2255,6 +2381,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "consumer_key",
@@ -2264,6 +2391,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "consumer_secret",
@@ -2273,6 +2401,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id_token_config",
@@ -2282,6 +2411,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONNECTED_APP_OAUTH_ID_TOKEN_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_admin_approved",
@@ -2291,6 +2421,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_client_credential_enabled",
@@ -2300,6 +2431,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_code_credential_enabled",
@@ -2309,6 +2441,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_code_credential_post_only",
@@ -2318,6 +2451,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_consumer_secret_optional",
@@ -2327,6 +2461,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_d_pop_enabled",
@@ -2336,6 +2471,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_device_flow_enabled",
@@ -2345,6 +2481,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_enforce_refresh_token_ttl",
@@ -2354,6 +2491,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_introspect_all_tokens",
@@ -2363,6 +2501,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_ip_binding_enabled",
@@ -2372,6 +2511,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_named_user_jwt_enabled",
@@ -2381,6 +2521,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_pk_im_tls_enabled",
@@ -2390,6 +2531,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_pkce_required",
@@ -2399,6 +2541,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_refresh_token_rotation_enabled",
@@ -2408,6 +2551,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_secret_required_for_refresh_token",
@@ -2417,6 +2561,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_secret_required_for_token_exchange",
@@ -2426,6 +2571,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_token_exchange_enabled",
@@ -2435,6 +2581,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "oauth_client_credential_user",
@@ -2444,6 +2591,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scopes",
@@ -2453,6 +2601,7 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONNECTED_APP_OAUTH_ACCESS_SCOPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "single_logout_url",
@@ -2462,11 +2611,14 @@ pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConnectedAppOauthConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2528,6 +2680,7 @@ pub(crate) static CONNECTED_APP_OAUTH_ID_TOKEN_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id_token_include_attributes",
@@ -2537,6 +2690,7 @@ pub(crate) static CONNECTED_APP_OAUTH_ID_TOKEN_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id_token_include_custom_perms",
@@ -2546,6 +2700,7 @@ pub(crate) static CONNECTED_APP_OAUTH_ID_TOKEN_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id_token_include_standard_claims",
@@ -2555,6 +2710,7 @@ pub(crate) static CONNECTED_APP_OAUTH_ID_TOKEN_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id_token_validity",
@@ -2562,11 +2718,14 @@ pub(crate) static CONNECTED_APP_OAUTH_ID_TOKEN_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConnectedAppOauthIdToken {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2611,6 +2770,7 @@ pub(crate) static CONNECTED_APP_OAUTH_POLICY_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_token_exchange_flow_enabled",
@@ -2620,6 +2780,7 @@ pub(crate) static CONNECTED_APP_OAUTH_POLICY_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "refresh_token_policy",
@@ -2629,6 +2790,7 @@ pub(crate) static CONNECTED_APP_OAUTH_POLICY_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "single_logout_url",
@@ -2638,11 +2800,14 @@ pub(crate) static CONNECTED_APP_OAUTH_POLICY_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConnectedAppOauthPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2730,6 +2895,7 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "certificate",
@@ -2739,6 +2905,7 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "encryption_certificate",
@@ -2748,6 +2915,7 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "encryption_type",
@@ -2757,6 +2925,7 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SAML_ENCRYPTION_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "entity_url",
@@ -2766,6 +2935,7 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "issuer",
@@ -2775,6 +2945,7 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saml_idp_slo_binding_enum",
@@ -2784,6 +2955,7 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SAML_IDP_SLO_BINDING_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saml_name_id_format",
@@ -2793,6 +2965,7 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SAML_NAME_ID_FORMAT_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saml_signing_algo_type",
@@ -2802,6 +2975,7 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SAML_SIGNING_ALGO_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saml_slo_url",
@@ -2811,6 +2985,7 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saml_subject_custom_attr",
@@ -2820,6 +2995,7 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saml_subject_type",
@@ -2829,11 +3005,14 @@ pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SAML_SUBJECT_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConnectedAppSamlConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -2880,6 +3059,7 @@ pub(crate) static CONNECTED_APP_SESSION_POLICY_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_level",
@@ -2889,6 +3069,7 @@ pub(crate) static CONNECTED_APP_SESSION_POLICY_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_timeout",
@@ -2896,11 +3077,14 @@ pub(crate) static CONNECTED_APP_SESSION_POLICY_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ConnectedAppSessionPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3011,6 +3195,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "can_access_camera",
@@ -3020,6 +3205,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "can_access_microphone",
@@ -3029,6 +3215,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context",
@@ -3038,6 +3225,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CSP_TRUSTED_SITE_CONTEXT_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3047,6 +3235,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "endpoint_url",
@@ -3056,6 +3245,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -3065,6 +3255,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_applicable_to_connect_src",
@@ -3074,6 +3265,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_applicable_to_font_src",
@@ -3083,6 +3275,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_applicable_to_frame_src",
@@ -3092,6 +3285,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_applicable_to_img_src",
@@ -3101,6 +3295,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_applicable_to_media_src",
@@ -3110,6 +3305,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_applicable_to_style_src",
@@ -3119,6 +3315,7 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mobile_extension",
@@ -3128,11 +3325,14 @@ pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("CspTrustedSite"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CspTrustedSite {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CSP_TRUSTED_SITE_DESCRIPTOR;
@@ -3219,6 +3419,8 @@ pub(crate) static CSP_TRUSTED_SITE_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <CspTrustedSiteContext as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CspTrustedSiteContext {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3263,6 +3465,7 @@ pub(crate) static CUSTOM_HTTP_HEADER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "header_field_name",
@@ -3272,6 +3475,7 @@ pub(crate) static CUSTOM_HTTP_HEADER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "header_field_value",
@@ -3281,6 +3485,7 @@ pub(crate) static CUSTOM_HTTP_HEADER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -3290,11 +3495,14 @@ pub(crate) static CUSTOM_HTTP_HEADER_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for CustomHttpHeader {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CUSTOM_HTTP_HEADER_DESCRIPTOR;
@@ -3359,6 +3567,8 @@ pub(crate) static DEVICE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         declared_values: <DeviceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for DeviceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEVICE_TYPE_DESCRIPTOR;
@@ -3384,10 +3594,13 @@ pub(crate) static ENRICHED_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            versions: crate::SUPPORTED_API_VERSIONS,
         }],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EnrichedField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ENRICHED_FIELD_DESCRIPTOR;
@@ -3455,6 +3668,8 @@ pub(crate) static EVENT_RELAY_ADMIN_STATE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <EventRelayAdminState as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EventRelayAdminState {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3512,6 +3727,7 @@ pub(crate) static EVENT_RELAY_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "destination_resource_name",
@@ -3521,6 +3737,7 @@ pub(crate) static EVENT_RELAY_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_channel",
@@ -3530,6 +3747,7 @@ pub(crate) static EVENT_RELAY_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3539,6 +3757,7 @@ pub(crate) static EVENT_RELAY_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "relay_option",
@@ -3548,6 +3767,7 @@ pub(crate) static EVENT_RELAY_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "state",
@@ -3557,6 +3777,7 @@ pub(crate) static EVENT_RELAY_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EVENT_RELAY_ADMIN_STATE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_type",
@@ -3566,11 +3787,14 @@ pub(crate) static EVENT_RELAY_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EVENT_RELAY_USAGE_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("EventRelayConfig"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EventRelayConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EVENT_RELAY_CONFIG_DESCRIPTOR;
@@ -3653,6 +3877,8 @@ pub(crate) static EVENT_RELAY_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <EventRelayUsageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for EventRelayUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3696,6 +3922,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "authentication_protocol",
@@ -3705,6 +3932,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AUTHENTICATION_PROTOCOL_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3714,6 +3942,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_credential_parameters",
@@ -3723,6 +3952,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3732,11 +3962,14 @@ pub(crate) static EXTERNAL_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ExternalCredential"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExternalCredential {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTERNAL_CREDENTIAL_DESCRIPTOR;
@@ -3888,6 +4121,8 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAM_TYPE_DESCRIPTOR: crate::descriptor::
             <ExternalCredentialParamType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExternalCredentialParamType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -3962,6 +4197,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "certificate",
@@ -3971,6 +4207,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3980,6 +4217,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_auth_identity_provider",
@@ -3989,6 +4227,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_group",
@@ -3998,6 +4237,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_name",
@@ -4007,6 +4247,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_type",
@@ -4016,6 +4257,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_CREDENTIAL_PARAM_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_value",
@@ -4025,6 +4267,7 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -4032,11 +4275,14 @@ pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExternalCredentialParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4144,6 +4390,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "auth_provider",
@@ -4153,6 +4400,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "certificate",
@@ -4162,6 +4410,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_configuration",
@@ -4171,6 +4420,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_http_headers",
@@ -4180,6 +4430,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CUSTOM_HTTP_HEADER_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "endpoint",
@@ -4189,6 +4440,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_data_src_descriptors",
@@ -4198,6 +4450,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::metadata::externalapps::EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_writable",
@@ -4207,6 +4460,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -4216,6 +4470,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "named_credential",
@@ -4225,6 +4480,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "oauth_refresh_token",
@@ -4234,6 +4490,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "oauth_scope",
@@ -4243,6 +4500,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "oauth_token",
@@ -4252,6 +4510,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password",
@@ -4261,6 +4520,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "principal_type",
@@ -4270,6 +4530,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_PRINCIPAL_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "protocol",
@@ -4279,6 +4540,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AUTHENTICATION_PROTOCOL_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "repository",
@@ -4288,6 +4550,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -4297,6 +4560,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_DATA_SOURCE_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "username",
@@ -4306,6 +4570,7 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -4315,11 +4580,14 @@ pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ExternalDataSource"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExternalDataSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTERNAL_DATA_SOURCE_DESCRIPTOR;
@@ -4590,6 +4858,8 @@ pub(crate) static EXTERNAL_DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         declared_values: <ExternalDataSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExternalDataSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4659,6 +4929,8 @@ pub(crate) static EXTERNAL_PRINCIPAL_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         declared_values: <ExternalPrincipalType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExternalPrincipalType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4690,6 +4962,7 @@ pub(crate) static EXTERNAL_SERVICE_OPERATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4699,11 +4972,14 @@ pub(crate) static EXTERNAL_SERVICE_OPERATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExternalServiceOperation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -4837,6 +5113,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "cataloged_api_version",
@@ -4846,6 +5123,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4855,6 +5133,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -4864,6 +5143,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "named_credential",
@@ -4873,6 +5153,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "named_credential_reference",
@@ -4882,6 +5163,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operations",
@@ -4891,6 +5173,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_SERVICE_OPERATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "provider_asset_endpoint",
@@ -4900,6 +5183,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "registration_provider",
@@ -4909,6 +5193,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "registration_provider_asset",
@@ -4918,6 +5203,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "registration_provider_type",
@@ -4927,6 +5213,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_SERVICE_REGISTRATION_PROVIDER_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "schema",
@@ -4936,6 +5223,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "schema_absolute_url",
@@ -4945,6 +5233,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "schema_type",
@@ -4954,6 +5243,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "schema_upload_file_extension",
@@ -4963,6 +5253,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "schema_upload_file_name",
@@ -4972,6 +5263,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "schema_url",
@@ -4981,6 +5273,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_binding",
@@ -4990,6 +5283,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_descriptor",
@@ -4999,6 +5293,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -5008,6 +5303,7 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "system_version",
@@ -5015,11 +5311,14 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("ExternalServiceRegistration"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for ExternalServiceRegistration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5164,6 +5463,8 @@ pub(crate) static EXTERNAL_SERVICE_REGISTRATION_PROVIDER_TYPE_DESCRIPTOR:
         <ExternalServiceRegistrationProviderType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
+    versions: crate::SUPPORTED_API_VERSIONS,
+    declared_value_versions: &[],
 };
 impl crate::descriptor::Described for ExternalServiceRegistrationProviderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5355,6 +5656,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allow_merge_fields_in_body",
@@ -5364,6 +5666,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allow_merge_fields_in_header",
@@ -5373,6 +5676,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "auth_provider",
@@ -5382,6 +5686,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "auth_token_endpoint_url",
@@ -5391,6 +5696,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aws_access_key",
@@ -5400,6 +5706,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aws_access_secret",
@@ -5409,6 +5716,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aws_region",
@@ -5418,6 +5726,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aws_service",
@@ -5427,6 +5736,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "callout_status",
@@ -5436,6 +5746,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CALLOUT_STATUS_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "certificate",
@@ -5445,6 +5756,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5454,6 +5766,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "endpoint",
@@ -5463,6 +5776,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "generate_authorization_header",
@@ -5472,6 +5786,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "jwt_audience",
@@ -5481,6 +5796,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "jwt_formula_subject",
@@ -5490,6 +5806,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "jwt_issuer",
@@ -5499,6 +5816,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "jwt_signing_certificate",
@@ -5508,6 +5826,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "jwt_text_subject",
@@ -5517,6 +5836,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "jwt_validity_period_seconds",
@@ -5524,6 +5844,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5533,6 +5854,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "named_credential_parameters",
@@ -5542,6 +5864,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "named_credential_type",
@@ -5551,6 +5874,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &NAMED_CREDENTIAL_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "oauth_refresh_token",
@@ -5560,6 +5884,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "oauth_scope",
@@ -5569,6 +5894,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "oauth_token",
@@ -5578,6 +5904,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_network_connection",
@@ -5587,6 +5914,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password",
@@ -5596,6 +5924,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "principal_type",
@@ -5605,6 +5934,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_PRINCIPAL_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "protocol",
@@ -5614,6 +5944,7 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AUTHENTICATION_PROTOCOL_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "username",
@@ -5623,11 +5954,14 @@ pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("NamedCredential"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for NamedCredential {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NAMED_CREDENTIAL_DESCRIPTOR;
@@ -5750,6 +6084,8 @@ pub(crate) static NAMED_CREDENTIAL_PARAM_TYPE_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <NamedCredentialParamType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for NamedCredentialParamType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -5846,6 +6182,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5855,6 +6192,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_credential",
@@ -5864,6 +6202,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "global_named_principal_credential",
@@ -5873,6 +6212,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "managed_feature_enabled_callout",
@@ -5882,6 +6222,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_network_connection",
@@ -5891,6 +6232,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_name",
@@ -5900,6 +6242,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_type",
@@ -5909,6 +6252,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &NAMED_CREDENTIAL_PARAM_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_value",
@@ -5918,6 +6262,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "read_only_named_credential",
@@ -5927,6 +6272,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -5934,6 +6280,7 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "system_user_named_credential",
@@ -5943,11 +6290,14 @@ pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for NamedCredentialParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6017,6 +6367,8 @@ pub(crate) static NAMED_CREDENTIAL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         declared_values: <NamedCredentialType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for NamedCredentialType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6059,6 +6411,7 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "channel_type",
@@ -6068,6 +6421,7 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PLATFORM_EVENT_CHANNEL_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_type",
@@ -6077,6 +6431,7 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PLATFORM_EVENT_CHANNEL_EVENT_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -6086,11 +6441,14 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("PlatformEventChannel"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PlatformEventChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6166,6 +6524,8 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_EVENT_TYPE_DESCRIPTOR: crate::descripto
             <PlatformEventChannelEventType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PlatformEventChannelEventType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6209,6 +6569,7 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_MEMBER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enriched_fields",
@@ -6218,6 +6579,7 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_MEMBER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ENRICHED_FIELD_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_channel",
@@ -6227,6 +6589,7 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_MEMBER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_expression",
@@ -6236,6 +6599,7 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_MEMBER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "selected_entity",
@@ -6245,11 +6609,14 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_MEMBER_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("PlatformEventChannelMember"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PlatformEventChannelMember {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6318,6 +6685,8 @@ pub(crate) static PLATFORM_EVENT_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::Typ
         declared_values: <PlatformEventChannelType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PlatformEventChannelType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6361,6 +6730,7 @@ pub(crate) static REMOTE_SITE_SETTING_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -6370,6 +6740,7 @@ pub(crate) static REMOTE_SITE_SETTING_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "disable_protocol_security",
@@ -6379,6 +6750,7 @@ pub(crate) static REMOTE_SITE_SETTING_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -6388,6 +6760,7 @@ pub(crate) static REMOTE_SITE_SETTING_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "url",
@@ -6397,11 +6770,14 @@ pub(crate) static REMOTE_SITE_SETTING_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("RemoteSiteSetting"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for RemoteSiteSetting {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REMOTE_SITE_SETTING_DESCRIPTOR;
@@ -6472,6 +6848,8 @@ pub(crate) static SAML_ENCRYPTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <SamlEncryptionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SamlEncryptionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SAML_ENCRYPTION_TYPE_DESCRIPTOR;
@@ -6533,6 +6911,8 @@ pub(crate) static SAML_IDP_SLO_BINDING_DESCRIPTOR: crate::descriptor::TypeDescri
         declared_values: <SamlIdpSLOBinding as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SamlIdpSLOBinding {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SAML_IDP_SLO_BINDING_DESCRIPTOR;
@@ -6601,6 +6981,8 @@ pub(crate) static SAML_NAME_ID_FORMAT_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         declared_values: <SamlNameIdFormatType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SamlNameIdFormatType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6663,6 +7045,8 @@ pub(crate) static SAML_SIGNING_ALGO_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <SamlSigningAlgoType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SamlSigningAlgoType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -6744,6 +7128,8 @@ pub(crate) static SAML_SUBJECT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         declared_values: <SamlSubjectType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for SamlSubjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SAML_SUBJECT_TYPE_DESCRIPTOR;

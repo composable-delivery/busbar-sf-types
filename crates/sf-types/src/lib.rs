@@ -5,6 +5,12 @@
 //! Each category of types is a module behind a Cargo feature; `full` enables them all. Every type implements [`Described`](descriptor::Described), and [`catalog`](descriptor::catalog) lists the enabled types, modules and features. Metadata components implement [`MetadataType`](component::MetadataType).
 /// The Salesforce API version these types were generated for.
 pub const API_VERSION: &str = "68.0";
+/// The API versions whose declarations these types hold: a document can be checked as
+/// any of them. The last is [`API_VERSION`].
+pub const SUPPORTED_API_VERSIONS: descriptor::VersionRange = descriptor::VersionRange::new(
+    descriptor::ApiVersion::new(66),
+    descriptor::ApiVersion::new(68),
+);
 #[cfg(feature = "common")]
 /// The types that components of two or more categories use; always compiled.
 pub mod common;

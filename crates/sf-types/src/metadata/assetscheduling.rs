@@ -35,6 +35,7 @@ pub(crate) static APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -44,6 +45,7 @@ pub(crate) static APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_applicable_duration",
@@ -53,6 +55,7 @@ pub(crate) static APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &POLICY_APPLICABLE_DURATION_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_type",
@@ -62,6 +65,7 @@ pub(crate) static APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ASSIGNMENT_POLICY_TYPE_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "utilization_factor",
@@ -71,11 +75,14 @@ pub(crate) static APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &UTILIZATION_FACTOR_DESCRIPTOR,
                 )),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AppointmentAssignmentPolicy"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for AppointmentAssignmentPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -168,6 +175,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "appointment_assignment_policy",
@@ -177,6 +185,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "appointment_start_time_interval",
@@ -186,6 +195,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ext_cal_event_handler",
@@ -195,6 +205,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_extl_calendar_integ_enabled",
@@ -204,6 +215,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_svc_terr_op_hours_with_shifts_used",
@@ -213,6 +225,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_svc_territory_member_shift_used",
@@ -222,6 +235,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -231,6 +245,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_check_external_calendar",
@@ -240,6 +255,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_consider_calendar_events",
@@ -249,6 +265,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_enforce_excluded_resource",
@@ -258,6 +275,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_enforce_required_resource",
@@ -267,6 +285,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_match_skill",
@@ -276,6 +295,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_match_skill_level",
@@ -285,6 +305,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_respect_visiting_hours",
@@ -294,6 +315,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_use_primary_members",
@@ -303,6 +325,7 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_use_secondary_members",
@@ -312,11 +335,14 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::SUPPORTED_API_VERSIONS,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("AppointmentSchedulingPolicy"),
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for AppointmentSchedulingPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -382,6 +408,8 @@ pub(crate) static ASSIGNMENT_POLICY_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         declared_values: <AssignmentPolicyType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for AssignmentPolicyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -447,6 +475,8 @@ pub(crate) static POLICY_APPLICABLE_DURATION_DESCRIPTOR: crate::descriptor::Type
         declared_values: <PolicyApplicableDuration as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for PolicyApplicableDuration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -509,6 +539,8 @@ pub(crate) static UTILIZATION_FACTOR_DESCRIPTOR: crate::descriptor::TypeDescript
         declared_values: <UtilizationFactor as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
+        versions: crate::SUPPORTED_API_VERSIONS,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for UtilizationFactor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UTILIZATION_FACTOR_DESCRIPTOR;

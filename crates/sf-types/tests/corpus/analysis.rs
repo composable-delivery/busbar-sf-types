@@ -4,12 +4,17 @@ use std::fs;
 use std::path::Path;
 use std::sync::LazyLock;
 
+use busbar_sf_types::descriptor::ApiVersion;
 use busbar_sf_types::dyn_component::{
     parse_component, parse_component_strict, ParseComponentError,
 };
+use busbar_sf_types::SUPPORTED_API_VERSIONS;
 
 use crate::corpus_files::{corpus_files, root_name, CORPORA, FIXTURES};
 use crate::elements::{causes, elements, Cause};
+
+/// The API version every document here is checked as: the latest.
+const LATEST: ApiVersion = SUPPORTED_API_VERSIONS.until();
 
 /// Why strict parsing did not produce a component.
 pub struct Refusal {
@@ -123,7 +128,7 @@ fn analyze(corpus: &'static str, path: String, bytes: &[u8]) -> Analysis {
         return analysis;
     };
     analysis.root = root.clone();
-    match parse_component_strict(&root, text) {
+    match parse_component_strict(&root, LATEST, text) {
         Ok(component) => {
             let (class, differences) = fidelity(text, component.erased_to_metadata_xml());
             analysis.fidelity = Some(class);

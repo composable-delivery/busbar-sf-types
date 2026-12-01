@@ -34,6 +34,7 @@ pub(crate) static MFG_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_mfg_service_console",
@@ -43,11 +44,14 @@ pub(crate) static MFG_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                versions: crate::descriptor::VersionRange::LATEST_ONLY,
             },
         ],
         declared_values: &[],
         registry_type_name: Some("Settings"),
         settings_member: Some("MfgServiceConsole"),
+        versions: crate::descriptor::VersionRange::LATEST_ONLY,
+        declared_value_versions: &[],
     };
 impl crate::descriptor::Described for MfgServiceConsoleSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =

@@ -32,15 +32,19 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::LazyLock;
 
-use busbar_sf_types::descriptor::undeclared_elements;
+use busbar_sf_types::descriptor::{undeclared_elements, ApiVersion};
 use busbar_sf_types::document::{Document, UpdateError};
 use busbar_sf_types::dyn_component::{
     read_component, update_component, DynComponent, UpdateComponentError,
 };
+use busbar_sf_types::SUPPORTED_API_VERSIONS;
 use quick_xml::events::Event;
 use quick_xml::Reader;
 
 use crate::documents::texts;
+
+/// The API version every document here is checked as: the latest.
+const LATEST: ApiVersion = SUPPORTED_API_VERSIONS.until();
 
 /// `(corpus, [documents, pairs, pairs whose update changed the text, comments checked,
 /// undeclared elements checked, pairs whose first update changed only leaf text, injected
@@ -308,7 +312,7 @@ fn kept_content(run: &mut Run, a: &Item, b: &Item, detail: &str) {
     }
 
     // P5: an undeclared element stays when none of its ancestors was removed.
-    let Ok(reported) = undeclared_elements(a.component.descriptor(), &marked_text) else {
+    let Ok(reported) = undeclared_elements(a.component.descriptor(), LATEST, &marked_text) else {
         run.fail(
             "P5",
             a,

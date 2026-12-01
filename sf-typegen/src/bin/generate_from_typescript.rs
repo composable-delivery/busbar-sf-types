@@ -17,6 +17,9 @@
 //!   --omissions <file>       the hand-maintained types, elements and enumeration values that
 //!                            no source declares, merged after the additions (default
 //!                            sf-typegen/schema/omissions.toml; used when the file exists)
+//!   --api-versions <file>    the API versions each type, field and enum value is declared in,
+//!                            which the descriptors state (default
+//!                            sf-typegen/schema/api-versions.json; used when the file exists)
 //!   --requirements <file>    the scratch org features each metadata type needs, which place a
 //!                            component in a category before any name pattern (default
 //!                            sf-typegen/schema/type-requirements.json; used when the file
@@ -46,6 +49,7 @@
 
 use anyhow::{bail, Context, Result};
 use serde::Deserialize;
+use sf_typegen::api_versions::ApiVersionHistory;
 use sf_typegen::categorizer::Categorizer;
 use sf_typegen::declarations::{
     DeclarationSource, DeclarationSources, FieldTarget, FormatterError, Generation, OutputCrate,
@@ -68,6 +72,7 @@ struct Options {
     registry: PathBuf,
     additions: PathBuf,
     omissions: PathBuf,
+    api_versions: PathBuf,
     requirements: PathBuf,
     requirement_categories: PathBuf,
     baseline: PathBuf,
@@ -87,6 +92,7 @@ impl Options {
             registry: PathBuf::from("sf-typegen/registry/source-deploy-retrieve"),
             additions: PathBuf::from("sf-typegen/schema/wsdl-additions.json"),
             omissions: PathBuf::from("sf-typegen/schema/omissions.toml"),
+            api_versions: PathBuf::from("sf-typegen/schema/api-versions.json"),
             requirements: PathBuf::from(REQUIREMENTS_FILE),
             requirement_categories: PathBuf::from(REQUIREMENT_CATEGORIES_FILE),
             baseline: PathBuf::from(BASELINE_FILE),
@@ -116,6 +122,7 @@ impl Options {
                 "--registry" => options.registry = value,
                 "--additions" => options.additions = value,
                 "--omissions" => options.omissions = value,
+                "--api-versions" => options.api_versions = value,
                 "--requirements" => options.requirements = value,
                 "--requirement-categories" => options.requirement_categories = value,
                 "--baseline" => options.baseline = value,
@@ -177,6 +184,13 @@ fn main() -> Result<()> {
         let omissions = Omissions::from_toml(&text)
             .with_context(|| format!("parsing {}", options.omissions.display()))?;
         sources = sources.with_omissions(omissions);
+    }
+    if options.api_versions.is_file() {
+        let text = std::fs::read_to_string(&options.api_versions)
+            .with_context(|| format!("reading {}", options.api_versions.display()))?;
+        let history = ApiVersionHistory::from_json(&text)
+            .with_context(|| format!("parsing {}", options.api_versions.display()))?;
+        sources = sources.with_api_versions(history);
     }
     sources = sources.with_requirement_files(
         &options.requirements,
