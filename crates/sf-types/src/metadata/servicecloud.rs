@@ -74,8 +74,7 @@ impl crate::component::MetadataType for CaseSubjectParticle {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum CaseSubjectParticleType {
     #[default]
     ProvidedString,
@@ -89,10 +88,8 @@ pub enum CaseSubjectParticleType {
     PipeSeparator,
     ColonSeparator,
     HyphenSeparator,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for CaseSubjectParticleType {
+impl crate::declared_enum::DeclaredEnum for CaseSubjectParticleType {
     const DECLARED: &'static [&'static str] = &[
         "ProvidedString",
         "Source",
@@ -122,10 +119,7 @@ impl crate::open_enum::OpenEnum for CaseSubjectParticleType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ProvidedString => "ProvidedString",
             Self::Source => "Source",
@@ -138,18 +132,17 @@ impl crate::open_enum::OpenEnum for CaseSubjectParticleType {
             Self::PipeSeparator => "PipeSeparator",
             Self::ColonSeparator => "ColonSeparator",
             Self::HyphenSeparator => "HyphenSeparator",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for CaseSubjectParticleType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for CaseSubjectParticleType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -161,7 +154,7 @@ impl schemars::JsonSchema for CaseSubjectParticleType {
         concat!(module_path!(), "::CaseSubjectParticleType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`CaseSubjectParticleType`].
@@ -174,7 +167,7 @@ pub(crate) static CASE_SUBJECT_PARTICLE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <CaseSubjectParticleType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <CaseSubjectParticleType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -491,16 +484,13 @@ impl crate::descriptor::Described for EmbeddedServiceAppointmentSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_APPOINTMENT_SETTINGS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmbeddedServiceAuthMethod {
     #[default]
     CommunitiesLogin,
     CustomLogin,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmbeddedServiceAuthMethod {
+impl crate::declared_enum::DeclaredEnum for EmbeddedServiceAuthMethod {
     const DECLARED: &'static [&'static str] = &["CommunitiesLogin", "CustomLogin"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -509,25 +499,21 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceAuthMethod {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::CommunitiesLogin => "CommunitiesLogin",
             Self::CustomLogin => "CustomLogin",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmbeddedServiceAuthMethod {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmbeddedServiceAuthMethod {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -539,7 +525,7 @@ impl schemars::JsonSchema for EmbeddedServiceAuthMethod {
         concat!(module_path!(), "::EmbeddedServiceAuthMethod").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmbeddedServiceAuthMethod`].
@@ -552,7 +538,8 @@ pub(crate) static EMBEDDED_SERVICE_AUTH_METHOD_DESCRIPTOR: crate::descriptor::Ty
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <EmbeddedServiceAuthMethod as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <EmbeddedServiceAuthMethod as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -768,17 +755,14 @@ impl crate::component::MetadataType for EmbeddedServiceBranding {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmbeddedServiceChatFabDisplay {
     #[default]
     IconAndLabel,
     IconOnly,
     LabelOnly,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmbeddedServiceChatFabDisplay {
+impl crate::declared_enum::DeclaredEnum for EmbeddedServiceChatFabDisplay {
     const DECLARED: &'static [&'static str] = &["IconAndLabel", "IconOnly", "LabelOnly"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -788,26 +772,22 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceChatFabDisplay {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::IconAndLabel => "IconAndLabel",
             Self::IconOnly => "IconOnly",
             Self::LabelOnly => "LabelOnly",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmbeddedServiceChatFabDisplay {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmbeddedServiceChatFabDisplay {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -819,7 +799,7 @@ impl schemars::JsonSchema for EmbeddedServiceChatFabDisplay {
         concat!(module_path!(), "::EmbeddedServiceChatFabDisplay").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmbeddedServiceChatFabDisplay`].
@@ -832,7 +812,8 @@ pub(crate) static EMBEDDED_SERVICE_CHAT_FAB_DISPLAY_DESCRIPTOR: crate::descripto
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <EmbeddedServiceChatFabDisplay as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <EmbeddedServiceChatFabDisplay as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -840,16 +821,13 @@ impl crate::descriptor::Described for EmbeddedServiceChatFabDisplay {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_CHAT_FAB_DISPLAY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmbeddedServiceClientVersion {
     #[default]
     WebV1,
     WebV2,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmbeddedServiceClientVersion {
+impl crate::declared_enum::DeclaredEnum for EmbeddedServiceClientVersion {
     const DECLARED: &'static [&'static str] = &["WebV1", "WebV2"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -858,25 +836,21 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceClientVersion {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::WebV1 => "WebV1",
             Self::WebV2 => "WebV2",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmbeddedServiceClientVersion {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmbeddedServiceClientVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -888,7 +862,7 @@ impl schemars::JsonSchema for EmbeddedServiceClientVersion {
         concat!(module_path!(), "::EmbeddedServiceClientVersion").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmbeddedServiceClientVersion`].
@@ -901,7 +875,8 @@ pub(crate) static EMBEDDED_SERVICE_CLIENT_VERSION_DESCRIPTOR: crate::descriptor:
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <EmbeddedServiceClientVersion as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <EmbeddedServiceClientVersion as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -909,16 +884,13 @@ impl crate::descriptor::Described for EmbeddedServiceClientVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_CLIENT_VERSION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmbeddedServiceComponentBundleType {
     #[default]
     AuraDefinitionBundle,
     LightningComponentBundle,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmbeddedServiceComponentBundleType {
+impl crate::declared_enum::DeclaredEnum for EmbeddedServiceComponentBundleType {
     const DECLARED: &'static [&'static str] = &["AuraDefinitionBundle", "LightningComponentBundle"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -927,25 +899,21 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceComponentBundleType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::AuraDefinitionBundle => "AuraDefinitionBundle",
             Self::LightningComponentBundle => "LightningComponentBundle",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmbeddedServiceComponentBundleType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmbeddedServiceComponentBundleType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -957,7 +925,7 @@ impl schemars::JsonSchema for EmbeddedServiceComponentBundleType {
         concat!(module_path!(), "::EmbeddedServiceComponentBundleType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmbeddedServiceComponentBundleType`].
@@ -970,7 +938,8 @@ pub(crate) static EMBEDDED_SERVICE_COMPONENT_BUNDLE_TYPE_DESCRIPTOR:
     feature: "servicecloud",
     bases: &[],
     fields: &[],
-    declared_values: <EmbeddedServiceComponentBundleType as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <EmbeddedServiceComponentBundleType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1368,8 +1337,7 @@ impl crate::descriptor::Described for EmbeddedServiceCustomComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_CUSTOM_COMPONENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmbeddedServiceCustomComponentType {
     #[default]
     LAPrechat,
@@ -1379,10 +1347,8 @@ pub enum EmbeddedServiceCustomComponentType {
     MIAWPrechat,
     MIAWHeader,
     MIAWTextMessage,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmbeddedServiceCustomComponentType {
+impl crate::declared_enum::DeclaredEnum for EmbeddedServiceCustomComponentType {
     const DECLARED: &'static [&'static str] = &[
         "LA_Prechat",
         "LA_Minimized",
@@ -1404,10 +1370,7 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceCustomComponentType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::LAPrechat => "LA_Prechat",
             Self::LAMinimized => "LA_Minimized",
@@ -1416,18 +1379,17 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceCustomComponentType {
             Self::MIAWPrechat => "MIAW_Prechat",
             Self::MIAWHeader => "MIAW_Header",
             Self::MIAWTextMessage => "MIAW_TextMessage",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmbeddedServiceCustomComponentType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmbeddedServiceCustomComponentType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1439,7 +1401,7 @@ impl schemars::JsonSchema for EmbeddedServiceCustomComponentType {
         concat!(module_path!(), "::EmbeddedServiceCustomComponentType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmbeddedServiceCustomComponentType`].
@@ -1452,7 +1414,8 @@ pub(crate) static EMBEDDED_SERVICE_CUSTOM_COMPONENT_TYPE_DESCRIPTOR:
     feature: "servicecloud",
     bases: &[],
     fields: &[],
-    declared_values: <EmbeddedServiceCustomComponentType as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <EmbeddedServiceCustomComponentType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1460,8 +1423,7 @@ impl crate::descriptor::Described for EmbeddedServiceCustomComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_CUSTOM_COMPONENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmbeddedServiceDeploymentFeature {
     #[default]
     None,
@@ -1469,10 +1431,8 @@ pub enum EmbeddedServiceDeploymentFeature {
     LiveAgent,
     Flows,
     FieldService,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmbeddedServiceDeploymentFeature {
+impl crate::declared_enum::DeclaredEnum for EmbeddedServiceDeploymentFeature {
     const DECLARED: &'static [&'static str] = &[
         "None",
         "EmbeddedMessaging",
@@ -1490,28 +1450,24 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceDeploymentFeature {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::None => "None",
             Self::EmbeddedMessaging => "EmbeddedMessaging",
             Self::LiveAgent => "LiveAgent",
             Self::Flows => "Flows",
             Self::FieldService => "FieldService",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmbeddedServiceDeploymentFeature {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmbeddedServiceDeploymentFeature {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1523,7 +1479,7 @@ impl schemars::JsonSchema for EmbeddedServiceDeploymentFeature {
         concat!(module_path!(), "::EmbeddedServiceDeploymentFeature").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmbeddedServiceDeploymentFeature`].
@@ -1536,7 +1492,8 @@ pub(crate) static EMBEDDED_SERVICE_DEPLOYMENT_FEATURE_DESCRIPTOR:
     feature: "servicecloud",
     bases: &[],
     fields: &[],
-    declared_values: <EmbeddedServiceDeploymentFeature as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <EmbeddedServiceDeploymentFeature as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1544,18 +1501,15 @@ impl crate::descriptor::Described for EmbeddedServiceDeploymentFeature {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_DEPLOYMENT_FEATURE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmbeddedServiceDeploymentType {
     #[default]
     Web,
     Mobile,
     API,
     InternalCopilot,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmbeddedServiceDeploymentType {
+impl crate::declared_enum::DeclaredEnum for EmbeddedServiceDeploymentType {
     const DECLARED: &'static [&'static str] = &["Web", "Mobile", "API", "InternalCopilot"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1566,27 +1520,23 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceDeploymentType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Web => "Web",
             Self::Mobile => "Mobile",
             Self::API => "API",
             Self::InternalCopilot => "InternalCopilot",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmbeddedServiceDeploymentType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmbeddedServiceDeploymentType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1598,7 +1548,7 @@ impl schemars::JsonSchema for EmbeddedServiceDeploymentType {
         concat!(module_path!(), "::EmbeddedServiceDeploymentType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmbeddedServiceDeploymentType`].
@@ -1611,7 +1561,8 @@ pub(crate) static EMBEDDED_SERVICE_DEPLOYMENT_TYPE_DESCRIPTOR: crate::descriptor
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <EmbeddedServiceDeploymentType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <EmbeddedServiceDeploymentType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1728,8 +1679,7 @@ impl crate::component::MetadataType for EmbeddedServiceFlowConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmbeddedServiceFlowType {
     #[default]
     FLFlow,
@@ -1737,10 +1687,8 @@ pub enum EmbeddedServiceFlowType {
     FSModifyAppointment,
     FSCancelAppointment,
     LASurvey,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmbeddedServiceFlowType {
+impl crate::declared_enum::DeclaredEnum for EmbeddedServiceFlowType {
     const DECLARED: &'static [&'static str] = &[
         "FL_Flow",
         "FS_NewAppointment",
@@ -1758,28 +1706,24 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceFlowType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::FLFlow => "FL_Flow",
             Self::FSNewAppointment => "FS_NewAppointment",
             Self::FSModifyAppointment => "FS_ModifyAppointment",
             Self::FSCancelAppointment => "FS_CancelAppointment",
             Self::LASurvey => "LA_Survey",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmbeddedServiceFlowType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmbeddedServiceFlowType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1791,7 +1735,7 @@ impl schemars::JsonSchema for EmbeddedServiceFlowType {
         concat!(module_path!(), "::EmbeddedServiceFlowType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmbeddedServiceFlowType`].
@@ -1804,7 +1748,7 @@ pub(crate) static EMBEDDED_SERVICE_FLOW_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <EmbeddedServiceFlowType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <EmbeddedServiceFlowType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1894,17 +1838,14 @@ impl crate::descriptor::Described for EmbeddedServiceForm {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_FORM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmbeddedServiceFormDisplayContext {
     #[default]
     None,
     Conversation,
     Session,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmbeddedServiceFormDisplayContext {
+impl crate::declared_enum::DeclaredEnum for EmbeddedServiceFormDisplayContext {
     const DECLARED: &'static [&'static str] = &["None", "Conversation", "Session"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1914,26 +1855,22 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceFormDisplayContext {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::None => "None",
             Self::Conversation => "Conversation",
             Self::Session => "Session",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmbeddedServiceFormDisplayContext {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmbeddedServiceFormDisplayContext {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1945,7 +1882,7 @@ impl schemars::JsonSchema for EmbeddedServiceFormDisplayContext {
         concat!(module_path!(), "::EmbeddedServiceFormDisplayContext").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmbeddedServiceFormDisplayContext`].
@@ -1958,7 +1895,8 @@ pub(crate) static EMBEDDED_SERVICE_FORM_DISPLAY_CONTEXT_DESCRIPTOR:
     feature: "servicecloud",
     bases: &[],
     fields: &[],
-    declared_values: <EmbeddedServiceFormDisplayContext as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <EmbeddedServiceFormDisplayContext as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -2089,8 +2027,7 @@ impl crate::descriptor::Described for EmbeddedServiceFormField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmbeddedServiceFormFieldType {
     #[default]
     Text,
@@ -2099,10 +2036,8 @@ pub enum EmbeddedServiceFormFieldType {
     Number,
     Checkbox,
     ChoiceList,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmbeddedServiceFormFieldType {
+impl crate::declared_enum::DeclaredEnum for EmbeddedServiceFormFieldType {
     const DECLARED: &'static [&'static str] =
         &["Text", "Email", "Phone", "Number", "Checkbox", "ChoiceList"];
     fn declared(text: &str) -> Option<Self> {
@@ -2116,10 +2051,7 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceFormFieldType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Text => "Text",
             Self::Email => "Email",
@@ -2127,18 +2059,17 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceFormFieldType {
             Self::Number => "Number",
             Self::Checkbox => "Checkbox",
             Self::ChoiceList => "ChoiceList",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmbeddedServiceFormFieldType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmbeddedServiceFormFieldType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2150,7 +2081,7 @@ impl schemars::JsonSchema for EmbeddedServiceFormFieldType {
         concat!(module_path!(), "::EmbeddedServiceFormFieldType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmbeddedServiceFormFieldType`].
@@ -2163,7 +2094,8 @@ pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_TYPE_DESCRIPTOR: crate::descriptor
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <EmbeddedServiceFormFieldType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <EmbeddedServiceFormFieldType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2171,16 +2103,13 @@ impl crate::descriptor::Described for EmbeddedServiceFormFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_FORM_FIELD_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmbeddedServiceFormType {
     #[default]
     PreChat,
     Offline,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmbeddedServiceFormType {
+impl crate::declared_enum::DeclaredEnum for EmbeddedServiceFormType {
     const DECLARED: &'static [&'static str] = &["PreChat", "Offline"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2189,25 +2118,21 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceFormType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::PreChat => "PreChat",
             Self::Offline => "Offline",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmbeddedServiceFormType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmbeddedServiceFormType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2219,7 +2144,7 @@ impl schemars::JsonSchema for EmbeddedServiceFormType {
         concat!(module_path!(), "::EmbeddedServiceFormType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmbeddedServiceFormType`].
@@ -2232,7 +2157,7 @@ pub(crate) static EMBEDDED_SERVICE_FORM_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <EmbeddedServiceFormType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <EmbeddedServiceFormType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2331,15 +2256,12 @@ impl crate::descriptor::Described for EmbeddedServiceLayoutRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_LAYOUT_RULE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmbeddedServiceLayoutType {
     #[default]
     FSAppointmentHome,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmbeddedServiceLayoutType {
+impl crate::declared_enum::DeclaredEnum for EmbeddedServiceLayoutType {
     const DECLARED: &'static [&'static str] = &["FS_AppointmentHome"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2347,24 +2269,20 @@ impl crate::open_enum::OpenEnum for EmbeddedServiceLayoutType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::FSAppointmentHome => "FS_AppointmentHome",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmbeddedServiceLayoutType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmbeddedServiceLayoutType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2376,7 +2294,7 @@ impl schemars::JsonSchema for EmbeddedServiceLayoutType {
         concat!(module_path!(), "::EmbeddedServiceLayoutType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmbeddedServiceLayoutType`].
@@ -2389,7 +2307,8 @@ pub(crate) static EMBEDDED_SERVICE_LAYOUT_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <EmbeddedServiceLayoutType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <EmbeddedServiceLayoutType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3438,8 +3357,7 @@ impl crate::component::MetadataType for EntitlementTemplate {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EswInvitationConditionOperator {
     #[default]
     Equals,
@@ -3451,10 +3369,8 @@ pub enum EswInvitationConditionOperator {
     Contains,
     NotContain,
     StartWith,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EswInvitationConditionOperator {
+impl crate::declared_enum::DeclaredEnum for EswInvitationConditionOperator {
     const DECLARED: &'static [&'static str] = &[
         "Equals",
         "NotEqual",
@@ -3480,10 +3396,7 @@ impl crate::open_enum::OpenEnum for EswInvitationConditionOperator {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Equals => "Equals",
             Self::NotEqual => "NotEqual",
@@ -3494,18 +3407,17 @@ impl crate::open_enum::OpenEnum for EswInvitationConditionOperator {
             Self::Contains => "Contains",
             Self::NotContain => "NotContain",
             Self::StartWith => "StartWith",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EswInvitationConditionOperator {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EswInvitationConditionOperator {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3517,7 +3429,7 @@ impl schemars::JsonSchema for EswInvitationConditionOperator {
         concat!(module_path!(), "::EswInvitationConditionOperator").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EswInvitationConditionOperator`].
@@ -3530,7 +3442,8 @@ pub(crate) static ESW_INVITATION_CONDITION_OPERATOR_DESCRIPTOR: crate::descripto
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <EswInvitationConditionOperator as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <EswInvitationConditionOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3538,8 +3451,7 @@ impl crate::descriptor::Described for EswInvitationConditionOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ESW_INVITATION_CONDITION_OPERATOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EswInvitationConditionResource {
     #[default]
     SecondsOnPage,
@@ -3547,10 +3459,8 @@ pub enum EswInvitationConditionResource {
     NumberOfPageViews,
     UrlMatch,
     CustomVariable,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EswInvitationConditionResource {
+impl crate::declared_enum::DeclaredEnum for EswInvitationConditionResource {
     const DECLARED: &'static [&'static str] = &[
         "SecondsOnPage",
         "SecondsOnSite",
@@ -3568,28 +3478,24 @@ impl crate::open_enum::OpenEnum for EswInvitationConditionResource {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::SecondsOnPage => "SecondsOnPage",
             Self::SecondsOnSite => "SecondsOnSite",
             Self::NumberOfPageViews => "NumberOfPageViews",
             Self::UrlMatch => "UrlMatch",
             Self::CustomVariable => "CustomVariable",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EswInvitationConditionResource {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EswInvitationConditionResource {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3601,7 +3507,7 @@ impl schemars::JsonSchema for EswInvitationConditionResource {
         concat!(module_path!(), "::EswInvitationConditionResource").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EswInvitationConditionResource`].
@@ -3614,7 +3520,8 @@ pub(crate) static ESW_INVITATION_CONDITION_RESOURCE_DESCRIPTOR: crate::descripto
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <EswInvitationConditionResource as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <EswInvitationConditionResource as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3767,16 +3674,13 @@ impl crate::component::MetadataType for LiveChatSensitiveDataRule {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MessagingChannelParameterType {
     #[default]
     Standard,
     Custom,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MessagingChannelParameterType {
+impl crate::declared_enum::DeclaredEnum for MessagingChannelParameterType {
     const DECLARED: &'static [&'static str] = &["Standard", "Custom"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -3785,25 +3689,21 @@ impl crate::open_enum::OpenEnum for MessagingChannelParameterType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Standard => "Standard",
             Self::Custom => "Custom",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MessagingChannelParameterType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MessagingChannelParameterType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3815,7 +3715,7 @@ impl schemars::JsonSchema for MessagingChannelParameterType {
         concat!(module_path!(), "::MessagingChannelParameterType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MessagingChannelParameterType`].
@@ -3828,7 +3728,8 @@ pub(crate) static MESSAGING_CHANNEL_PARAMETER_TYPE_DESCRIPTOR: crate::descriptor
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <MessagingChannelParameterType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <MessagingChannelParameterType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3994,17 +3895,14 @@ impl crate::descriptor::Described for MilestonePauseCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MILESTONE_PAUSE_CRITERIA_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MilestoneTimeUnits {
     #[default]
     Minutes,
     Hours,
     Days,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MilestoneTimeUnits {
+impl crate::declared_enum::DeclaredEnum for MilestoneTimeUnits {
     const DECLARED: &'static [&'static str] = &["Minutes", "Hours", "Days"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -4014,26 +3912,22 @@ impl crate::open_enum::OpenEnum for MilestoneTimeUnits {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Minutes => "Minutes",
             Self::Hours => "Hours",
             Self::Days => "Days",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MilestoneTimeUnits {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MilestoneTimeUnits {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4045,7 +3939,7 @@ impl schemars::JsonSchema for MilestoneTimeUnits {
         concat!(module_path!(), "::MilestoneTimeUnits").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MilestoneTimeUnits`].
@@ -4058,7 +3952,7 @@ pub(crate) static MILESTONE_TIME_UNITS_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <MilestoneTimeUnits as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <MilestoneTimeUnits as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4137,17 +4031,14 @@ impl crate::component::MetadataType for MilestoneType {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MilestoneTypeRecurrenceType {
     #[default]
     None,
     RecursIndependently,
     RecursChained,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MilestoneTypeRecurrenceType {
+impl crate::declared_enum::DeclaredEnum for MilestoneTypeRecurrenceType {
     const DECLARED: &'static [&'static str] = &["none", "recursIndependently", "recursChained"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -4157,26 +4048,22 @@ impl crate::open_enum::OpenEnum for MilestoneTypeRecurrenceType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::None => "none",
             Self::RecursIndependently => "recursIndependently",
             Self::RecursChained => "recursChained",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MilestoneTypeRecurrenceType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MilestoneTypeRecurrenceType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4188,7 +4075,7 @@ impl schemars::JsonSchema for MilestoneTypeRecurrenceType {
         concat!(module_path!(), "::MilestoneTypeRecurrenceType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MilestoneTypeRecurrenceType`].
@@ -4201,7 +4088,8 @@ pub(crate) static MILESTONE_TYPE_RECURRENCE_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <MilestoneTypeRecurrenceType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <MilestoneTypeRecurrenceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4209,16 +4097,13 @@ impl crate::descriptor::Described for MilestoneTypeRecurrenceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MILESTONE_TYPE_RECURRENCE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum SensitiveDataActionType {
     #[default]
     Remove,
     Replace,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for SensitiveDataActionType {
+impl crate::declared_enum::DeclaredEnum for SensitiveDataActionType {
     const DECLARED: &'static [&'static str] = &["Remove", "Replace"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -4227,25 +4112,21 @@ impl crate::open_enum::OpenEnum for SensitiveDataActionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Remove => "Remove",
             Self::Replace => "Replace",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for SensitiveDataActionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for SensitiveDataActionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4257,7 +4138,7 @@ impl schemars::JsonSchema for SensitiveDataActionType {
         concat!(module_path!(), "::SensitiveDataActionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`SensitiveDataActionType`].
@@ -4270,7 +4151,7 @@ pub(crate) static SENSITIVE_DATA_ACTION_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <SensitiveDataActionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <SensitiveDataActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4278,16 +4159,13 @@ impl crate::descriptor::Described for SensitiveDataActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SENSITIVE_DATA_ACTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum SensitiveDataRuleProcessing {
     #[default]
     Persist,
     RealTime,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for SensitiveDataRuleProcessing {
+impl crate::declared_enum::DeclaredEnum for SensitiveDataRuleProcessing {
     const DECLARED: &'static [&'static str] = &["Persist", "RealTime"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -4296,25 +4174,21 @@ impl crate::open_enum::OpenEnum for SensitiveDataRuleProcessing {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Persist => "Persist",
             Self::RealTime => "RealTime",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for SensitiveDataRuleProcessing {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for SensitiveDataRuleProcessing {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4326,7 +4200,7 @@ impl schemars::JsonSchema for SensitiveDataRuleProcessing {
         concat!(module_path!(), "::SensitiveDataRuleProcessing").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`SensitiveDataRuleProcessing`].
@@ -4339,7 +4213,8 @@ pub(crate) static SENSITIVE_DATA_RULE_PROCESSING_DESCRIPTOR: crate::descriptor::
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <SensitiveDataRuleProcessing as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <SensitiveDataRuleProcessing as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4347,16 +4222,13 @@ impl crate::descriptor::Described for SensitiveDataRuleProcessing {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SENSITIVE_DATA_RULE_PROCESSING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum SensitiveDataRuleVersion {
     #[default]
     ONE,
     TWO,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for SensitiveDataRuleVersion {
+impl crate::declared_enum::DeclaredEnum for SensitiveDataRuleVersion {
     const DECLARED: &'static [&'static str] = &["ONE", "TWO"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -4365,25 +4237,21 @@ impl crate::open_enum::OpenEnum for SensitiveDataRuleVersion {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ONE => "ONE",
             Self::TWO => "TWO",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for SensitiveDataRuleVersion {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for SensitiveDataRuleVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4395,7 +4263,7 @@ impl schemars::JsonSchema for SensitiveDataRuleVersion {
         concat!(module_path!(), "::SensitiveDataRuleVersion").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`SensitiveDataRuleVersion`].
@@ -4408,7 +4276,7 @@ pub(crate) static SENSITIVE_DATA_RULE_VERSION_DESCRIPTOR: crate::descriptor::Typ
         feature: "servicecloud",
         bases: &[],
         fields: &[],
-        declared_values: <SensitiveDataRuleVersion as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <SensitiveDataRuleVersion as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

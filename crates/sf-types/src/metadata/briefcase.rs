@@ -90,8 +90,7 @@ impl crate::component::MetadataType for BriefcaseDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum BriefcaseFilterOperator {
     #[default]
     E,
@@ -102,10 +101,8 @@ pub enum BriefcaseFilterOperator {
     H,
     S,
     D,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for BriefcaseFilterOperator {
+impl crate::declared_enum::DeclaredEnum for BriefcaseFilterOperator {
     const DECLARED: &'static [&'static str] = &["e", "n", "l", "g", "m", "h", "s", "d"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -120,10 +117,7 @@ impl crate::open_enum::OpenEnum for BriefcaseFilterOperator {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::E => "e",
             Self::N => "n",
@@ -133,18 +127,17 @@ impl crate::open_enum::OpenEnum for BriefcaseFilterOperator {
             Self::H => "h",
             Self::S => "s",
             Self::D => "d",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for BriefcaseFilterOperator {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for BriefcaseFilterOperator {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -156,7 +149,7 @@ impl schemars::JsonSchema for BriefcaseFilterOperator {
         concat!(module_path!(), "::BriefcaseFilterOperator").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`BriefcaseFilterOperator`].
@@ -169,7 +162,7 @@ pub(crate) static BRIEFCASE_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeD
         feature: "briefcase",
         bases: &[],
         fields: &[],
-        declared_values: <BriefcaseFilterOperator as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <BriefcaseFilterOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -404,16 +397,13 @@ impl crate::descriptor::Described for BriefcaseRuleFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BRIEFCASE_RULE_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum BriefcaseRuleRelationshipType {
     #[default]
     ParentToChild,
     ChildToParent,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for BriefcaseRuleRelationshipType {
+impl crate::declared_enum::DeclaredEnum for BriefcaseRuleRelationshipType {
     const DECLARED: &'static [&'static str] = &["ParentToChild", "ChildToParent"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -422,25 +412,21 @@ impl crate::open_enum::OpenEnum for BriefcaseRuleRelationshipType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ParentToChild => "ParentToChild",
             Self::ChildToParent => "ChildToParent",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for BriefcaseRuleRelationshipType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for BriefcaseRuleRelationshipType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -452,7 +438,7 @@ impl schemars::JsonSchema for BriefcaseRuleRelationshipType {
         concat!(module_path!(), "::BriefcaseRuleRelationshipType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`BriefcaseRuleRelationshipType`].
@@ -465,7 +451,8 @@ pub(crate) static BRIEFCASE_RULE_RELATIONSHIP_TYPE_DESCRIPTOR: crate::descriptor
         feature: "briefcase",
         bases: &[],
         fields: &[],
-        declared_values: <BriefcaseRuleRelationshipType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <BriefcaseRuleRelationshipType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

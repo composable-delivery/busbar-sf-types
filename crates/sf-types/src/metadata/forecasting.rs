@@ -1057,17 +1057,14 @@ impl crate::component::MetadataType for WinProbabilityScoringSetup {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum WinProbabilityScoringStatus {
     #[default]
     Active,
     Inactive,
     Deleted,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for WinProbabilityScoringStatus {
+impl crate::declared_enum::DeclaredEnum for WinProbabilityScoringStatus {
     const DECLARED: &'static [&'static str] = &["Active", "Inactive", "Deleted"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1077,26 +1074,22 @@ impl crate::open_enum::OpenEnum for WinProbabilityScoringStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Active => "Active",
             Self::Inactive => "Inactive",
             Self::Deleted => "Deleted",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for WinProbabilityScoringStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for WinProbabilityScoringStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1108,7 +1101,7 @@ impl schemars::JsonSchema for WinProbabilityScoringStatus {
         concat!(module_path!(), "::WinProbabilityScoringStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`WinProbabilityScoringStatus`].
@@ -1121,7 +1114,8 @@ pub(crate) static WIN_PROBABILITY_SCORING_STATUS_DESCRIPTOR: crate::descriptor::
         feature: "forecasting",
         bases: &[],
         fields: &[],
-        declared_values: <WinProbabilityScoringStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <WinProbabilityScoringStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

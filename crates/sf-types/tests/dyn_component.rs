@@ -89,17 +89,26 @@ fn a_document_that_is_not_xml_is_an_xml_error() {
 }
 
 #[test]
-fn an_undeclared_enum_value_is_kept_and_an_empty_one_is_an_xml_error() {
+fn an_undeclared_enum_value_and_an_empty_required_one_are_xml_errors() {
     let xml = apex_class("").replace("<status>Active</status>", "<status>Sleeping</status>");
-    let component = parse_component("ApexClass", &xml).expect("an undeclared value is kept");
+    let ParseComponentError::Xml(refused) = error(parse_component("ApexClass", &xml)) else {
+        panic!("an undeclared value is an XML error");
+    };
+    let cause = std::error::Error::source(&refused)
+        .expect("the read's error")
+        .to_string();
+    assert!(
+        cause.contains(
+            "unknown variant `Sleeping`, expected one of `Inactive`, `Active`, `Deleted`"
+        ),
+        "{cause}"
+    );
+    let component = parse_component("ApexClass", &apex_class("")).expect("a declared value");
     let class = component
         .as_any()
         .downcast_ref::<ApexClass>()
         .expect("an ApexClass");
-    assert_eq!(
-        class.status,
-        Some(ApexCodeUnitStatus::Other("Sleeping".to_owned()))
-    );
+    assert_eq!(class.status, Some(ApexCodeUnitStatus::Active));
     // The status of an `ApexTrigger` is required, so its empty element is not an absent one.
     let xml = format!(
         r#"<ApexTrigger xmlns="{NAMESPACE}">
@@ -140,9 +149,12 @@ fn undeclared_values(error: ParseComponentError) -> Vec<(String, &'static str)> 
 }
 
 #[test]
-fn an_undeclared_enum_value_is_kept_by_parse_component_and_refused_by_the_strict_one() {
+fn an_undeclared_enum_value_is_an_xml_error_of_parse_component_and_located_by_the_strict_one() {
     let xml = apex_class("").replace("<status>Active</status>", "<status>Sleeping</status>");
-    parse_component("ApexClass", &xml).expect("an undeclared value is kept");
+    assert!(matches!(
+        error(parse_component("ApexClass", &xml)),
+        ParseComponentError::Xml(_)
+    ));
     assert_eq!(
         undeclared_values(error(parse_component_strict("ApexClass", &xml))),
         [("ApexClass/status".to_owned(), "ApexCodeUnitStatus")]

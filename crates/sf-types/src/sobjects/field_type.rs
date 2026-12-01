@@ -1,19 +1,16 @@
 //! [`FieldType`].
 
-use crate::open_enum::{self, OpenEnum};
+use crate::declared_enum::{self, DeclaredEnum};
 
 /// The type of a field's value, as the describe names it (describe `type`).
 ///
-/// Each declared variant is the describe's name for a type and says which Rust type a
-/// generated record holds such a value in. The 26 declared variants are the types a standard
-/// describe at API version 68.0 uses. The enum is an [`OpenEnum`]: a describe that names any
-/// other type, such as one a later Salesforce release adds, reads into
-/// [`Other`](Self::Other) with the text exactly as the describe gave it, and is written back
-/// as that text. A declared name is matched exactly, so `DateTime` is not
-/// [`DateTime`](Self::DateTime), and blank text is refused.
+/// Each variant is the describe's name for a type and says which Rust type a generated record
+/// holds such a value in. The 26 variants are the types a standard describe at API version
+/// 68.0 uses. The enum is a [`DeclaredEnum`]: a describe that names any other type is an
+/// error that holds the name and lists the declared names. A declared name is matched
+/// exactly, so `DateTime` is not [`DateTime`](Self::DateTime).
 ///
-/// Its JSON Schema lists the declared names and accepts any string with a character other than
-/// whitespace.
+/// Its JSON Schema is a string that is one of the declared names.
 ///
 /// # Examples
 ///
@@ -24,14 +21,13 @@ use crate::open_enum::{self, OpenEnum};
 /// assert_eq!(field_type, FieldType::DateTime);
 /// assert_eq!(serde_json::to_value(FieldType::AnyType)?, "anyType");
 ///
-/// let later: FieldType = serde_json::from_str("\"vector\"")?;
-/// assert_eq!(later, FieldType::Other("vector".to_owned()));
-/// assert_eq!(serde_json::to_value(&later)?, "vector");
-/// assert!(serde_json::from_str::<FieldType>("\" \"").is_err());
+/// let undeclared = serde_json::from_str::<FieldType>("\"vector\"")
+///     .expect_err("`vector` is not a declared name")
+///     .to_string();
+/// assert!(undeclared.starts_with("unknown variant `vector`, expected one of `id`, `reference`"));
 /// # Ok::<(), serde_json::Error>(())
 /// ```
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum FieldType {
     /// The record's own ID (`id`): a [`RecordId`](crate::record_id::RecordId).
     Id,
@@ -100,11 +96,9 @@ pub enum FieldType {
     ComplexValue,
     /// A JSON document (`json`): a `serde_json::Value`.
     Json,
-    /// A type the declared variants do not name, with the describe's text exactly.
-    Other(String),
 }
 
-impl OpenEnum for FieldType {
+impl DeclaredEnum for FieldType {
     const DECLARED: &'static [&'static str] = &[
         "id",
         "reference",
@@ -166,11 +160,7 @@ impl OpenEnum for FieldType {
         }
     }
 
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Id => "id",
             Self::Reference => "reference",
@@ -198,20 +188,19 @@ impl OpenEnum for FieldType {
             Self::AnyType => "anyType",
             Self::ComplexValue => "complexvalue",
             Self::Json => "json",
-            Self::Other(text) => text,
         }
     }
 }
 
 impl serde::Serialize for FieldType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        open_enum::serialize(self, serializer)
+        declared_enum::serialize(self, serializer)
     }
 }
 
 impl<'de> serde::Deserialize<'de> for FieldType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        open_enum::deserialize(deserializer)
+        declared_enum::deserialize(deserializer)
     }
 }
 
@@ -226,6 +215,6 @@ impl schemars::JsonSchema for FieldType {
     }
 
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        open_enum::json_schema::<Self>(None)
+        declared_enum::json_schema::<Self>(None)
     }
 }

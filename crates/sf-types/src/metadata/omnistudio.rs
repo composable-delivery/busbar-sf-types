@@ -226,15 +226,12 @@ impl crate::descriptor::Described for ComponentInstancePropertyListItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ComponentInstancePropertyTypeEnum {
     #[default]
     Decorator,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ComponentInstancePropertyTypeEnum {
+impl crate::declared_enum::DeclaredEnum for ComponentInstancePropertyTypeEnum {
     const DECLARED: &'static [&'static str] = &["decorator"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -242,24 +239,20 @@ impl crate::open_enum::OpenEnum for ComponentInstancePropertyTypeEnum {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Decorator => "decorator",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ComponentInstancePropertyTypeEnum {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ComponentInstancePropertyTypeEnum {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -271,7 +264,7 @@ impl schemars::JsonSchema for ComponentInstancePropertyTypeEnum {
         concat!(module_path!(), "::ComponentInstancePropertyTypeEnum").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ComponentInstancePropertyTypeEnum`].
@@ -284,7 +277,8 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_TYPE_ENUM_DESCRIPTOR:
     feature: "omnistudio",
     bases: &[],
     fields: &[],
-    declared_values: <ComponentInstancePropertyTypeEnum as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <ComponentInstancePropertyTypeEnum as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -995,17 +989,14 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for FlexiPageRegion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXI_PAGE_REGION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlexiPageRegionMode {
     #[default]
     Append,
     Prepend,
     Replace,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlexiPageRegionMode {
+impl crate::declared_enum::DeclaredEnum for FlexiPageRegionMode {
     const DECLARED: &'static [&'static str] = &["Append", "Prepend", "Replace"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1015,26 +1006,22 @@ impl crate::open_enum::OpenEnum for FlexiPageRegionMode {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Append => "Append",
             Self::Prepend => "Prepend",
             Self::Replace => "Replace",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlexiPageRegionMode {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlexiPageRegionMode {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1046,7 +1033,7 @@ impl schemars::JsonSchema for FlexiPageRegionMode {
         concat!(module_path!(), "::FlexiPageRegionMode").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlexiPageRegionMode`].
@@ -1059,7 +1046,7 @@ pub(crate) static FLEXI_PAGE_REGION_MODE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "omnistudio",
         bases: &[],
         fields: &[],
-        declared_values: <FlexiPageRegionMode as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlexiPageRegionMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1067,17 +1054,14 @@ impl crate::descriptor::Described for FlexiPageRegionMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLEXI_PAGE_REGION_MODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlexiPageRegionType {
     #[default]
     Region,
     Facet,
     Background,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlexiPageRegionType {
+impl crate::declared_enum::DeclaredEnum for FlexiPageRegionType {
     const DECLARED: &'static [&'static str] = &["Region", "Facet", "Background"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1087,26 +1071,22 @@ impl crate::open_enum::OpenEnum for FlexiPageRegionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Region => "Region",
             Self::Facet => "Facet",
             Self::Background => "Background",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlexiPageRegionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlexiPageRegionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1118,7 +1098,7 @@ impl schemars::JsonSchema for FlexiPageRegionType {
         concat!(module_path!(), "::FlexiPageRegionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlexiPageRegionType`].
@@ -1131,7 +1111,7 @@ pub(crate) static FLEXI_PAGE_REGION_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "omnistudio",
         bases: &[],
         fields: &[],
-        declared_values: <FlexiPageRegionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlexiPageRegionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1184,8 +1164,7 @@ impl crate::descriptor::Described for FlexiPageTemplateInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLEXI_PAGE_TEMPLATE_INSTANCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlexiPageType {
     #[default]
     AppPage,
@@ -1233,10 +1212,8 @@ pub enum FlexiPageType {
     MobileAppPage,
     CCShellPage,
     QuickAction,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlexiPageType {
+impl crate::declared_enum::DeclaredEnum for FlexiPageType {
     const DECLARED: &'static [&'static str] = &[
         "AppPage",
         "ObjectPage",
@@ -1334,10 +1311,7 @@ impl crate::open_enum::OpenEnum for FlexiPageType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::AppPage => "AppPage",
             Self::ObjectPage => "ObjectPage",
@@ -1384,18 +1358,17 @@ impl crate::open_enum::OpenEnum for FlexiPageType {
             Self::MobileAppPage => "MobileAppPage",
             Self::CCShellPage => "CCShellPage",
             Self::QuickAction => "QuickAction",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlexiPageType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlexiPageType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1407,7 +1380,7 @@ impl schemars::JsonSchema for FlexiPageType {
         concat!(module_path!(), "::FlexiPageType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlexiPageType`].
@@ -1420,22 +1393,19 @@ pub(crate) static FLEXI_PAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "omnistudio",
         bases: &[],
         fields: &[],
-        declared_values: <FlexiPageType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlexiPageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for FlexiPageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXI_PAGE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlexipageEventSourceTypeEnum {
     #[default]
     Component,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlexipageEventSourceTypeEnum {
+impl crate::declared_enum::DeclaredEnum for FlexipageEventSourceTypeEnum {
     const DECLARED: &'static [&'static str] = &["Component"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1443,24 +1413,20 @@ impl crate::open_enum::OpenEnum for FlexipageEventSourceTypeEnum {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Component => "Component",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlexipageEventSourceTypeEnum {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlexipageEventSourceTypeEnum {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1472,7 +1438,7 @@ impl schemars::JsonSchema for FlexipageEventSourceTypeEnum {
         concat!(module_path!(), "::FlexipageEventSourceTypeEnum").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlexipageEventSourceTypeEnum`].
@@ -1485,7 +1451,8 @@ pub(crate) static FLEXIPAGE_EVENT_SOURCE_TYPE_ENUM_DESCRIPTOR: crate::descriptor
         feature: "omnistudio",
         bases: &[],
         fields: &[],
-        declared_values: <FlexipageEventSourceTypeEnum as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <FlexipageEventSourceTypeEnum as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1493,8 +1460,7 @@ impl crate::descriptor::Described for FlexipageEventSourceTypeEnum {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLEXIPAGE_EVENT_SOURCE_TYPE_ENUM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlexipageEventTargetTypeEnum {
     #[default]
     FlexipageServices,
@@ -1503,10 +1469,8 @@ pub enum FlexipageEventTargetTypeEnum {
     InvocableExternalServices,
     ActionServices,
     ViewServices,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlexipageEventTargetTypeEnum {
+impl crate::declared_enum::DeclaredEnum for FlexipageEventTargetTypeEnum {
     const DECLARED: &'static [&'static str] = &[
         "FlexipageServices",
         "LwcServices",
@@ -1526,10 +1490,7 @@ impl crate::open_enum::OpenEnum for FlexipageEventTargetTypeEnum {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::FlexipageServices => "FlexipageServices",
             Self::LwcServices => "LwcServices",
@@ -1537,18 +1498,17 @@ impl crate::open_enum::OpenEnum for FlexipageEventTargetTypeEnum {
             Self::InvocableExternalServices => "InvocableExternalServices",
             Self::ActionServices => "ActionServices",
             Self::ViewServices => "ViewServices",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlexipageEventTargetTypeEnum {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlexipageEventTargetTypeEnum {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1560,7 +1520,7 @@ impl schemars::JsonSchema for FlexipageEventTargetTypeEnum {
         concat!(module_path!(), "::FlexipageEventTargetTypeEnum").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlexipageEventTargetTypeEnum`].
@@ -1573,7 +1533,8 @@ pub(crate) static FLEXIPAGE_EVENT_TARGET_TYPE_ENUM_DESCRIPTOR: crate::descriptor
         feature: "omnistudio",
         bases: &[],
         fields: &[],
-        declared_values: <FlexipageEventTargetTypeEnum as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <FlexipageEventTargetTypeEnum as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1633,16 +1594,13 @@ pub(crate) static ITEM_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for ItemInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ITEM_INSTANCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum OmniAnalyticsComponentType {
     #[default]
     Omniscript,
     Flexcard,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for OmniAnalyticsComponentType {
+impl crate::declared_enum::DeclaredEnum for OmniAnalyticsComponentType {
     const DECLARED: &'static [&'static str] = &["Omniscript", "Flexcard"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1651,25 +1609,21 @@ impl crate::open_enum::OpenEnum for OmniAnalyticsComponentType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Omniscript => "Omniscript",
             Self::Flexcard => "Flexcard",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for OmniAnalyticsComponentType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for OmniAnalyticsComponentType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1681,7 +1635,7 @@ impl schemars::JsonSchema for OmniAnalyticsComponentType {
         concat!(module_path!(), "::OmniAnalyticsComponentType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`OmniAnalyticsComponentType`].
@@ -1694,7 +1648,8 @@ pub(crate) static OMNI_ANALYTICS_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "omnistudio",
         bases: &[],
         fields: &[],
-        declared_values: <OmniAnalyticsComponentType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <OmniAnalyticsComponentType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1967,16 +1922,13 @@ impl crate::component::MetadataType for OmniTrackingComponentDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum RegionFlagStatus {
     #[default]
     Disabled,
     Enabled,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for RegionFlagStatus {
+impl crate::declared_enum::DeclaredEnum for RegionFlagStatus {
     const DECLARED: &'static [&'static str] = &["disabled", "enabled"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1985,25 +1937,21 @@ impl crate::open_enum::OpenEnum for RegionFlagStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Disabled => "disabled",
             Self::Enabled => "enabled",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for RegionFlagStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for RegionFlagStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2015,7 +1963,7 @@ impl schemars::JsonSchema for RegionFlagStatus {
         concat!(module_path!(), "::RegionFlagStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`RegionFlagStatus`].
@@ -2028,7 +1976,7 @@ pub(crate) static REGION_FLAG_STATUS_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "omnistudio",
         bases: &[],
         fields: &[],
-        declared_values: <RegionFlagStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <RegionFlagStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

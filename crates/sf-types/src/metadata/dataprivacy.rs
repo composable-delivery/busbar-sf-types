@@ -404,8 +404,7 @@ impl crate::descriptor::Described for ConsentPrefCstmzFormItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ConsentPrefCstmzFormItemType {
     #[default]
     Title,
@@ -414,10 +413,8 @@ pub enum ConsentPrefCstmzFormItemType {
     DisplayOrder,
     PkFormat,
     NameOverride,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ConsentPrefCstmzFormItemType {
+impl crate::declared_enum::DeclaredEnum for ConsentPrefCstmzFormItemType {
     const DECLARED: &'static [&'static str] = &[
         "title",
         "description",
@@ -437,10 +434,7 @@ impl crate::open_enum::OpenEnum for ConsentPrefCstmzFormItemType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Title => "title",
             Self::Description => "description",
@@ -448,18 +442,17 @@ impl crate::open_enum::OpenEnum for ConsentPrefCstmzFormItemType {
             Self::DisplayOrder => "display_order",
             Self::PkFormat => "pk_format",
             Self::NameOverride => "name_override",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ConsentPrefCstmzFormItemType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ConsentPrefCstmzFormItemType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -471,7 +464,7 @@ impl schemars::JsonSchema for ConsentPrefCstmzFormItemType {
         concat!(module_path!(), "::ConsentPrefCstmzFormItemType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ConsentPrefCstmzFormItemType`].
@@ -484,7 +477,8 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR: crate::descripto
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
-        declared_values: <ConsentPrefCstmzFormItemType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <ConsentPrefCstmzFormItemType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -567,8 +561,7 @@ impl crate::descriptor::Described for ConsentPrefFormCmpntAttr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ConsentPrefFormCmpntType {
     #[default]
     RadioGroup,
@@ -585,10 +578,8 @@ pub enum ConsentPrefFormCmpntType {
     Image,
     UnsubscribePanel,
     UnsubscribeCheckbox,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ConsentPrefFormCmpntType {
+impl crate::declared_enum::DeclaredEnum for ConsentPrefFormCmpntType {
     const DECLARED: &'static [&'static str] = &[
         "RadioGroup",
         "CheckboxGroup",
@@ -624,10 +615,7 @@ impl crate::open_enum::OpenEnum for ConsentPrefFormCmpntType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::RadioGroup => "RadioGroup",
             Self::CheckboxGroup => "CheckboxGroup",
@@ -643,18 +631,17 @@ impl crate::open_enum::OpenEnum for ConsentPrefFormCmpntType {
             Self::Image => "Image",
             Self::UnsubscribePanel => "UnsubscribePanel",
             Self::UnsubscribeCheckbox => "UnsubscribeCheckbox",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ConsentPrefFormCmpntType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ConsentPrefFormCmpntType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -666,7 +653,7 @@ impl schemars::JsonSchema for ConsentPrefFormCmpntType {
         concat!(module_path!(), "::ConsentPrefFormCmpntType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ConsentPrefFormCmpntType`].
@@ -679,7 +666,7 @@ pub(crate) static CONSENT_PREF_FORM_CMPNT_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
-        declared_values: <ConsentPrefFormCmpntType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ConsentPrefFormCmpntType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1063,17 +1050,14 @@ impl crate::descriptor::Described for ConsentPreferenceFormSect {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ConsentPreferenceFormType {
     #[default]
     UserDefined,
     AutoGenerated,
     FormGroup,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ConsentPreferenceFormType {
+impl crate::declared_enum::DeclaredEnum for ConsentPreferenceFormType {
     const DECLARED: &'static [&'static str] = &["user-defined", "auto-generated", "form-group"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1083,26 +1067,22 @@ impl crate::open_enum::OpenEnum for ConsentPreferenceFormType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::UserDefined => "user-defined",
             Self::AutoGenerated => "auto-generated",
             Self::FormGroup => "form-group",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ConsentPreferenceFormType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ConsentPreferenceFormType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1114,7 +1094,7 @@ impl schemars::JsonSchema for ConsentPreferenceFormType {
         concat!(module_path!(), "::ConsentPreferenceFormType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ConsentPreferenceFormType`].
@@ -1127,7 +1107,8 @@ pub(crate) static CONSENT_PREFERENCE_FORM_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
-        declared_values: <ConsentPreferenceFormType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <ConsentPreferenceFormType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1528,15 +1509,12 @@ impl crate::descriptor::Described for ConsentTemplateFilterGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_TEMPLATE_FILTER_GROUP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ConsentTemplateFilterOperator {
     #[default]
     EqualTo,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ConsentTemplateFilterOperator {
+impl crate::declared_enum::DeclaredEnum for ConsentTemplateFilterOperator {
     const DECLARED: &'static [&'static str] = &["EqualTo"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1544,24 +1522,20 @@ impl crate::open_enum::OpenEnum for ConsentTemplateFilterOperator {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::EqualTo => "EqualTo",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ConsentTemplateFilterOperator {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ConsentTemplateFilterOperator {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1573,7 +1547,7 @@ impl schemars::JsonSchema for ConsentTemplateFilterOperator {
         concat!(module_path!(), "::ConsentTemplateFilterOperator").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ConsentTemplateFilterOperator`].
@@ -1586,7 +1560,8 @@ pub(crate) static CONSENT_TEMPLATE_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
-        declared_values: <ConsentTemplateFilterOperator as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <ConsentTemplateFilterOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1635,8 +1610,7 @@ impl crate::descriptor::Described for ConsentTemplateObjectFieldFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_TEMPLATE_OBJECT_FIELD_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ConsentTemplateType {
     #[default]
     Basic,
@@ -1644,10 +1618,8 @@ pub enum ConsentTemplateType {
     Detailed,
     Subscription,
     DataCloudSubscription,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ConsentTemplateType {
+impl crate::declared_enum::DeclaredEnum for ConsentTemplateType {
     const DECLARED: &'static [&'static str] = &[
         "basic",
         "channel",
@@ -1665,28 +1637,24 @@ impl crate::open_enum::OpenEnum for ConsentTemplateType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Basic => "basic",
             Self::Channel => "channel",
             Self::Detailed => "detailed",
             Self::Subscription => "subscription",
             Self::DataCloudSubscription => "data_cloud_subscription",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ConsentTemplateType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ConsentTemplateType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1698,7 +1666,7 @@ impl schemars::JsonSchema for ConsentTemplateType {
         concat!(module_path!(), "::ConsentTemplateType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ConsentTemplateType`].
@@ -1711,7 +1679,7 @@ pub(crate) static CONSENT_TEMPLATE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
-        declared_values: <ConsentTemplateType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ConsentTemplateType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1719,17 +1687,14 @@ impl crate::descriptor::Described for ConsentTemplateType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_TEMPLATE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ContactPointEntityType {
     #[default]
     Email,
     Phone,
     Address,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ContactPointEntityType {
+impl crate::declared_enum::DeclaredEnum for ContactPointEntityType {
     const DECLARED: &'static [&'static str] = &["email", "phone", "address"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1739,26 +1704,22 @@ impl crate::open_enum::OpenEnum for ContactPointEntityType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Email => "email",
             Self::Phone => "phone",
             Self::Address => "address",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ContactPointEntityType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ContactPointEntityType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1770,7 +1731,7 @@ impl schemars::JsonSchema for ContactPointEntityType {
         concat!(module_path!(), "::ContactPointEntityType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ContactPointEntityType`].
@@ -1783,7 +1744,7 @@ pub(crate) static CONTACT_POINT_ENTITY_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
-        declared_values: <ContactPointEntityType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ContactPointEntityType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1791,8 +1752,7 @@ impl crate::descriptor::Described for ContactPointEntityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTACT_POINT_ENTITY_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ContactPointType {
     #[default]
     Email,
@@ -1802,10 +1762,8 @@ pub enum ContactPointType {
     MailingAddress,
     InPerson,
     Video,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ContactPointType {
+impl crate::declared_enum::DeclaredEnum for ContactPointType {
     const DECLARED: &'static [&'static str] = &[
         "Email",
         "Phone",
@@ -1827,10 +1785,7 @@ impl crate::open_enum::OpenEnum for ContactPointType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Email => "Email",
             Self::Phone => "Phone",
@@ -1839,18 +1794,17 @@ impl crate::open_enum::OpenEnum for ContactPointType {
             Self::MailingAddress => "MailingAddress",
             Self::InPerson => "InPerson",
             Self::Video => "Video",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ContactPointType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ContactPointType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1862,7 +1816,7 @@ impl schemars::JsonSchema for ContactPointType {
         concat!(module_path!(), "::ContactPointType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ContactPointType`].
@@ -1875,7 +1829,7 @@ pub(crate) static CONTACT_POINT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
-        declared_values: <ContactPointType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ContactPointType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1960,18 +1914,15 @@ impl crate::component::MetadataType for DsarPolicy {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FormInputType {
     #[default]
     Checkboxgroup,
     Radio,
     Radiogroup,
     Toggle,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FormInputType {
+impl crate::declared_enum::DeclaredEnum for FormInputType {
     const DECLARED: &'static [&'static str] = &["checkboxgroup", "radio", "radiogroup", "toggle"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1982,27 +1933,23 @@ impl crate::open_enum::OpenEnum for FormInputType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Checkboxgroup => "checkboxgroup",
             Self::Radio => "radio",
             Self::Radiogroup => "radiogroup",
             Self::Toggle => "toggle",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FormInputType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FormInputType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2014,7 +1961,7 @@ impl schemars::JsonSchema for FormInputType {
         concat!(module_path!(), "::FormInputType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FormInputType`].
@@ -2027,23 +1974,20 @@ pub(crate) static FORM_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
-        declared_values: <FormInputType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FormInputType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for FormInputType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORM_INPUT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum PrefCenterFormEffectiveType {
     #[default]
     Relative,
     Datetime,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for PrefCenterFormEffectiveType {
+impl crate::declared_enum::DeclaredEnum for PrefCenterFormEffectiveType {
     const DECLARED: &'static [&'static str] = &["relative", "datetime"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2052,25 +1996,21 @@ impl crate::open_enum::OpenEnum for PrefCenterFormEffectiveType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Relative => "relative",
             Self::Datetime => "datetime",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for PrefCenterFormEffectiveType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for PrefCenterFormEffectiveType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2082,7 +2022,7 @@ impl schemars::JsonSchema for PrefCenterFormEffectiveType {
         concat!(module_path!(), "::PrefCenterFormEffectiveType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`PrefCenterFormEffectiveType`].
@@ -2095,7 +2035,8 @@ pub(crate) static PREF_CENTER_FORM_EFFECTIVE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
-        declared_values: <PrefCenterFormEffectiveType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <PrefCenterFormEffectiveType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2103,18 +2044,15 @@ impl crate::descriptor::Described for PrefCenterFormEffectiveType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PREF_CENTER_FORM_EFFECTIVE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum PrefCenterFormEffectiveUnit {
     #[default]
     Days,
     Weeks,
     Months,
     Years,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for PrefCenterFormEffectiveUnit {
+impl crate::declared_enum::DeclaredEnum for PrefCenterFormEffectiveUnit {
     const DECLARED: &'static [&'static str] = &["days", "weeks", "months", "years"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2125,27 +2063,23 @@ impl crate::open_enum::OpenEnum for PrefCenterFormEffectiveUnit {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Days => "days",
             Self::Weeks => "weeks",
             Self::Months => "months",
             Self::Years => "years",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for PrefCenterFormEffectiveUnit {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for PrefCenterFormEffectiveUnit {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2157,7 +2091,7 @@ impl schemars::JsonSchema for PrefCenterFormEffectiveUnit {
         concat!(module_path!(), "::PrefCenterFormEffectiveUnit").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`PrefCenterFormEffectiveUnit`].
@@ -2170,7 +2104,8 @@ pub(crate) static PREF_CENTER_FORM_EFFECTIVE_UNIT_DESCRIPTOR: crate::descriptor:
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
-        declared_values: <PrefCenterFormEffectiveUnit as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <PrefCenterFormEffectiveUnit as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2263,16 +2198,13 @@ impl crate::component::MetadataType for PrivacyOrgConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum PrivacyOrgConfigType {
     #[default]
     DsrSearchCriteria,
     DsrSearchScope,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for PrivacyOrgConfigType {
+impl crate::declared_enum::DeclaredEnum for PrivacyOrgConfigType {
     const DECLARED: &'static [&'static str] = &["dsrSearchCriteria", "dsrSearchScope"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2281,25 +2213,21 @@ impl crate::open_enum::OpenEnum for PrivacyOrgConfigType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::DsrSearchCriteria => "dsrSearchCriteria",
             Self::DsrSearchScope => "dsrSearchScope",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for PrivacyOrgConfigType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for PrivacyOrgConfigType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2311,7 +2239,7 @@ impl schemars::JsonSchema for PrivacyOrgConfigType {
         concat!(module_path!(), "::PrivacyOrgConfigType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`PrivacyOrgConfigType`].
@@ -2324,7 +2252,7 @@ pub(crate) static PRIVACY_ORG_CONFIG_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
-        declared_values: <PrivacyOrgConfigType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <PrivacyOrgConfigType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2530,16 +2458,13 @@ impl crate::component::MetadataType for SensitiveDataRuleElmntGrp {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum UnsubscribeActionType {
     #[default]
     Default,
     Event,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for UnsubscribeActionType {
+impl crate::declared_enum::DeclaredEnum for UnsubscribeActionType {
     const DECLARED: &'static [&'static str] = &["default", "event"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2548,25 +2473,21 @@ impl crate::open_enum::OpenEnum for UnsubscribeActionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Default => "default",
             Self::Event => "event",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for UnsubscribeActionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for UnsubscribeActionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2578,7 +2499,7 @@ impl schemars::JsonSchema for UnsubscribeActionType {
         concat!(module_path!(), "::UnsubscribeActionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`UnsubscribeActionType`].
@@ -2591,7 +2512,7 @@ pub(crate) static UNSUBSCRIBE_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
-        declared_values: <UnsubscribeActionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <UnsubscribeActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2599,17 +2520,14 @@ impl crate::descriptor::Described for UnsubscribeActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &UNSUBSCRIBE_ACTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum UnsubscribeInputType {
     #[default]
     None,
     PanelWithButton,
     Checkbox,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for UnsubscribeInputType {
+impl crate::declared_enum::DeclaredEnum for UnsubscribeInputType {
     const DECLARED: &'static [&'static str] = &["none", "panel_with_button", "checkbox"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2619,26 +2537,22 @@ impl crate::open_enum::OpenEnum for UnsubscribeInputType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::None => "none",
             Self::PanelWithButton => "panel_with_button",
             Self::Checkbox => "checkbox",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for UnsubscribeInputType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for UnsubscribeInputType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2650,7 +2564,7 @@ impl schemars::JsonSchema for UnsubscribeInputType {
         concat!(module_path!(), "::UnsubscribeInputType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`UnsubscribeInputType`].
@@ -2663,7 +2577,7 @@ pub(crate) static UNSUBSCRIBE_INPUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "dataprivacy",
         bases: &[],
         fields: &[],
-        declared_values: <UnsubscribeInputType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <UnsubscribeInputType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

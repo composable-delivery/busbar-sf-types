@@ -4,6 +4,7 @@
 //! so the function and the reader cannot drift apart unnoticed.
 
 use busbar_sf_types::common::ActionOverrideType;
+use busbar_sf_types::declared_enum::DeclaredEnum;
 use busbar_sf_types::descriptor::{
     catalog, undeclared_elements, undeclared_values, Described, FieldDescriptor, FieldTarget,
     Multiplicity, Presence, TypeDescriptor, TypeKind, TypeRef, UNDECLARED_MAX_DEPTH,
@@ -12,8 +13,8 @@ use busbar_sf_types::descriptor::{
 use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
 use busbar_sf_types::metadata::objects::{CustomObject, CustomObjectTranslation, Gender};
 use busbar_sf_types::metadata::reports::Report;
-use busbar_sf_types::open_enum::OpenEnum;
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
+use std::error::Error;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 const XSI: &str = "http://www.w3.org/2001/XMLSchema-instance";
@@ -62,6 +63,30 @@ fn read_gender(xml: &str) -> Option<Gender> {
         .gender
 }
 
+/// The cause of a typed read that must fail, as text.
+fn refusal<T: std::fmt::Debug>(result: Result<T, XmlError>, what: &str) -> String {
+    let error = result.expect_err(what);
+    error
+        .source()
+        .unwrap_or_else(|| panic!("{what:?}: {error:?} has no source"))
+        .to_string()
+}
+
+/// Asserts that `message` is a typed read's refusal of `text` as a value of the enum `T`: it
+/// holds the text and every value `T` declares.
+fn assert_names_undeclared<T: DeclaredEnum>(message: &str, text: &str) {
+    assert!(
+        message.contains(&format!("unknown variant `{text}`, expected one of ")),
+        "{text:?}: {message}"
+    );
+    for declared in T::DECLARED {
+        assert!(
+            message.contains(&format!("`{declared}`")),
+            "{text:?}: {declared} is not in: {message}"
+        );
+    }
+}
+
 #[test]
 fn a_declared_value_is_not_reported() {
     assert_eq!(
@@ -96,10 +121,11 @@ fn the_reported_value_names_the_enum_descriptor_and_not_the_text() {
     assert!(!debug.contains("s3cret"), "{debug}");
 }
 
-/// What the function reports is what a typed read keeps in the catch-all variant: the same
-/// text is given to both, in every spelling a document can write it.
+/// What the function reports is what a typed read refuses: the same text is given to both, in
+/// every spelling a document can write it, and the read's error holds the text the function
+/// returns.
 #[test]
-fn a_value_is_reported_exactly_when_a_typed_read_keeps_it_in_the_catch_all_variant() {
+fn a_value_is_reported_exactly_when_a_typed_read_refuses_it_and_both_hold_the_same_text() {
     let spellings = [
         "Active",
         "Inactive",
@@ -128,22 +154,30 @@ fn a_value_is_reported_exactly_when_a_typed_read_keeps_it_in_the_catch_all_varia
     ];
     for spelling in spellings {
         let xml = apex_class(spelling);
-        let status = ApexClass::from_metadata_xml(&xml)
-            .unwrap_or_else(|error| panic!("{spelling:?}: {error}"))
-            .status;
-        let kept = matches!(status, Some(ApexCodeUnitStatus::Other(_)));
-        let reported = !paths(ApexClass::DESCRIPTOR, &xml).is_empty();
-        assert_eq!(reported, kept, "{spelling:?} was read as {status:?}");
+        let values =
+            undeclared_values(ApexClass::DESCRIPTOR, &xml).expect("the document is well-formed");
+        match ApexClass::from_metadata_xml(&xml) {
+            Ok(class) => assert!(
+                values.is_empty(),
+                "{spelling:?} was read as {:?} and reported: {values:?}",
+                class.status
+            ),
+            Err(error) => {
+                let [value] = values.as_slice() else {
+                    panic!("{spelling:?} was refused ({error:?}) and reported: {values:?}");
+                };
+                let message = refusal::<ApexClass>(Err(error), spelling);
+                assert_names_undeclared::<ApexCodeUnitStatus>(&message, value.text());
+            }
+        }
     }
 }
 
 #[test]
-fn a_declared_value_with_whitespace_around_it_is_reported_as_a_read_keeps_it() {
+fn a_declared_value_with_whitespace_around_it_is_reported_as_a_read_refuses_it() {
     let xml = translation("<gender> Feminine </gender>");
-    assert_eq!(
-        read_gender(&xml),
-        Some(Gender::Other(" Feminine ".to_owned()))
-    );
+    let message = refusal(CustomObjectTranslation::from_metadata_xml(&xml), &xml);
+    assert_names_undeclared::<Gender>(&message, " Feminine ");
     assert_eq!(
         found(CustomObjectTranslation::DESCRIPTOR, &xml),
         [("CustomObjectTranslation/gender".to_owned(), "Gender")]
@@ -270,17 +304,19 @@ fn a_value_declared_in_the_case_documents_write_is_declared_and_other_cases_are_
         )
     };
     let read = |kind: &str| {
-        CustomObject::from_metadata_xml(&object(kind))
-            .unwrap_or_else(|error| panic!("{kind}: {error}"))
-            .action_overrides
-            .remove(0)
-            .r#type
+        CustomObject::from_metadata_xml(&object(kind)).map(|mut object| {
+            object
+                .action_overrides
+                .remove(0)
+                .r#type
+                .map(|kind| kind.as_str())
+        })
     };
     for declared in ["LightningComponent", "lightningcomponent"] {
         assert!(ActionOverrideType::DECLARED.contains(&declared));
-        assert!(
-            !matches!(read(declared), Some(ActionOverrideType::Other(_))),
-            "{declared}"
+        assert_eq!(
+            read(declared).unwrap_or_else(|error| panic!("{declared}: {error}")),
+            Some(declared)
         );
         assert_eq!(
             found(CustomObject::DESCRIPTOR, &object(declared)),
@@ -288,10 +324,8 @@ fn a_value_declared_in_the_case_documents_write_is_declared_and_other_cases_are_
             "{declared}"
         );
     }
-    assert!(matches!(
-        read("LIGHTNINGCOMPONENT"),
-        Some(ActionOverrideType::Other(_))
-    ));
+    let message = refusal(read("LIGHTNINGCOMPONENT"), "LIGHTNINGCOMPONENT");
+    assert_names_undeclared::<ActionOverrideType>(&message, "LIGHTNINGCOMPONENT");
     assert_eq!(
         found(CustomObject::DESCRIPTOR, &object("LIGHTNINGCOMPONENT")),
         [(

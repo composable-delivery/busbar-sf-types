@@ -723,16 +723,13 @@ impl crate::component::MetadataType for Flow {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowAccessType {
     #[default]
     Open,
     NamespaceRestricted,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowAccessType {
+impl crate::declared_enum::DeclaredEnum for FlowAccessType {
     const DECLARED: &'static [&'static str] = &["Open", "NamespaceRestricted"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -741,25 +738,21 @@ impl crate::open_enum::OpenEnum for FlowAccessType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Open => "Open",
             Self::NamespaceRestricted => "NamespaceRestricted",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowAccessType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowAccessType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -771,7 +764,7 @@ impl schemars::JsonSchema for FlowAccessType {
         concat!(module_path!(), "::FlowAccessType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowAccessType`].
@@ -784,7 +777,7 @@ pub(crate) static FLOW_ACCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowAccessType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowAccessType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1320,16 +1313,13 @@ impl crate::descriptor::Described for FlowActionCallPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_ACTION_CALL_PATH_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowActionCallTimeoutPath {
     #[default]
     EnableTimeoutPath,
     DisableTimeoutPath,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowActionCallTimeoutPath {
+impl crate::declared_enum::DeclaredEnum for FlowActionCallTimeoutPath {
     const DECLARED: &'static [&'static str] = &["EnableTimeoutPath", "DisableTimeoutPath"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1338,25 +1328,21 @@ impl crate::open_enum::OpenEnum for FlowActionCallTimeoutPath {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::EnableTimeoutPath => "EnableTimeoutPath",
             Self::DisableTimeoutPath => "DisableTimeoutPath",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowActionCallTimeoutPath {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowActionCallTimeoutPath {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1368,7 +1354,7 @@ impl schemars::JsonSchema for FlowActionCallTimeoutPath {
         concat!(module_path!(), "::FlowActionCallTimeoutPath").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowActionCallTimeoutPath`].
@@ -1381,7 +1367,8 @@ pub(crate) static FLOW_ACTION_CALL_TIMEOUT_PATH_DESCRIPTOR: crate::descriptor::T
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowActionCallTimeoutPath as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <FlowActionCallTimeoutPath as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1888,8 +1875,7 @@ pub(crate) static FLOW_ASSIGNMENT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for FlowAssignmentItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ASSIGNMENT_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowAssignmentOperator {
     #[default]
     None,
@@ -1905,10 +1891,8 @@ pub enum FlowAssignmentOperator {
     RemoveUncommon,
     AssignCount,
     RemovePosition,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowAssignmentOperator {
+impl crate::declared_enum::DeclaredEnum for FlowAssignmentOperator {
     const DECLARED: &'static [&'static str] = &[
         "None",
         "Assign",
@@ -1942,10 +1926,7 @@ impl crate::open_enum::OpenEnum for FlowAssignmentOperator {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::None => "None",
             Self::Assign => "Assign",
@@ -1960,18 +1941,17 @@ impl crate::open_enum::OpenEnum for FlowAssignmentOperator {
             Self::RemoveUncommon => "RemoveUncommon",
             Self::AssignCount => "AssignCount",
             Self::RemovePosition => "RemovePosition",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowAssignmentOperator {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowAssignmentOperator {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1983,7 +1963,7 @@ impl schemars::JsonSchema for FlowAssignmentOperator {
         concat!(module_path!(), "::FlowAssignmentOperator").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowAssignmentOperator`].
@@ -1996,7 +1976,7 @@ pub(crate) static FLOW_ASSIGNMENT_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowAssignmentOperator as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowAssignmentOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2061,16 +2041,13 @@ pub(crate) static FLOW_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ATTRIBUTE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowAttributeType {
     #[default]
     LlmPrompt,
     LlmDescription,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowAttributeType {
+impl crate::declared_enum::DeclaredEnum for FlowAttributeType {
     const DECLARED: &'static [&'static str] = &["LlmPrompt", "LlmDescription"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2079,25 +2056,21 @@ impl crate::open_enum::OpenEnum for FlowAttributeType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::LlmPrompt => "LlmPrompt",
             Self::LlmDescription => "LlmDescription",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowAttributeType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowAttributeType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2109,7 +2082,7 @@ impl schemars::JsonSchema for FlowAttributeType {
         concat!(module_path!(), "::FlowAttributeType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowAttributeType`].
@@ -2122,7 +2095,7 @@ pub(crate) static FLOW_ATTRIBUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowAttributeType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowAttributeType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3349,17 +3322,14 @@ impl crate::descriptor::Described for FlowCollectionProcessor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_COLLECTION_PROCESSOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowCollectionProcessorType {
     #[default]
     SortCollectionProcessor,
     RecommendationMapCollectionProcessor,
     FilterCollectionProcessor,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowCollectionProcessorType {
+impl crate::declared_enum::DeclaredEnum for FlowCollectionProcessorType {
     const DECLARED: &'static [&'static str] = &[
         "SortCollectionProcessor",
         "RecommendationMapCollectionProcessor",
@@ -3375,26 +3345,22 @@ impl crate::open_enum::OpenEnum for FlowCollectionProcessorType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::SortCollectionProcessor => "SortCollectionProcessor",
             Self::RecommendationMapCollectionProcessor => "RecommendationMapCollectionProcessor",
             Self::FilterCollectionProcessor => "FilterCollectionProcessor",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowCollectionProcessorType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowCollectionProcessorType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3406,7 +3372,7 @@ impl schemars::JsonSchema for FlowCollectionProcessorType {
         concat!(module_path!(), "::FlowCollectionProcessorType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowCollectionProcessorType`].
@@ -3419,7 +3385,8 @@ pub(crate) static FLOW_COLLECTION_PROCESSOR_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowCollectionProcessorType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <FlowCollectionProcessorType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3496,8 +3463,7 @@ impl crate::descriptor::Described for FlowCollectionSortOption {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_COLLECTION_SORT_OPTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowComparisonOperator {
     #[default]
     None,
@@ -3542,10 +3508,8 @@ pub enum FlowComparisonOperator {
     LastNumberOfMonths,
     NextNumberOfMonths,
     LastNumberOfYears,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowComparisonOperator {
+impl crate::declared_enum::DeclaredEnum for FlowComparisonOperator {
     const DECLARED: &'static [&'static str] = &[
         "None",
         "EqualTo",
@@ -3637,10 +3601,7 @@ impl crate::open_enum::OpenEnum for FlowComparisonOperator {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::None => "None",
             Self::EqualTo => "EqualTo",
@@ -3684,18 +3645,17 @@ impl crate::open_enum::OpenEnum for FlowComparisonOperator {
             Self::LastNumberOfMonths => "LastNumberOfMonths",
             Self::NextNumberOfMonths => "NextNumberOfMonths",
             Self::LastNumberOfYears => "LastNumberOfYears",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowComparisonOperator {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowComparisonOperator {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3707,7 +3667,7 @@ impl schemars::JsonSchema for FlowComparisonOperator {
         concat!(module_path!(), "::FlowComparisonOperator").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowComparisonOperator`].
@@ -3720,7 +3680,7 @@ pub(crate) static FLOW_COMPARISON_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowComparisonOperator as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowComparisonOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3728,8 +3688,7 @@ impl crate::descriptor::Described for FlowComparisonOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_COMPARISON_OPERATOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowComplexValueType {
     #[default]
     JoinDefinition,
@@ -3738,10 +3697,8 @@ pub enum FlowComplexValueType {
     ResourceAnnotationMap,
     ComplexObjectFieldDetails,
     FlowDataCloudId,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowComplexValueType {
+impl crate::declared_enum::DeclaredEnum for FlowComplexValueType {
     const DECLARED: &'static [&'static str] = &[
         "JoinDefinition",
         "FieldReference",
@@ -3761,10 +3718,7 @@ impl crate::open_enum::OpenEnum for FlowComplexValueType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::JoinDefinition => "JoinDefinition",
             Self::FieldReference => "FieldReference",
@@ -3772,18 +3726,17 @@ impl crate::open_enum::OpenEnum for FlowComplexValueType {
             Self::ResourceAnnotationMap => "ResourceAnnotationMap",
             Self::ComplexObjectFieldDetails => "ComplexObjectFieldDetails",
             Self::FlowDataCloudId => "FlowDataCloudId",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowComplexValueType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowComplexValueType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3795,7 +3748,7 @@ impl schemars::JsonSchema for FlowComplexValueType {
         concat!(module_path!(), "::FlowComplexValueType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowComplexValueType`].
@@ -3808,7 +3761,7 @@ pub(crate) static FLOW_COMPLEX_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowComplexValueType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowComplexValueType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5495,8 +5448,7 @@ impl crate::descriptor::Described for FlowElementReferenceOrValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowElementSubtype {
     #[default]
     SortCollectionProcessor,
@@ -5522,10 +5474,8 @@ pub enum FlowElementSubtype {
     PersonalizedPaths,
     SplitPathByDate,
     SplitPathByField,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowElementSubtype {
+impl crate::declared_enum::DeclaredEnum for FlowElementSubtype {
     const DECLARED: &'static [&'static str] = &[
         "SortCollectionProcessor",
         "RecommendationMapCollectionProcessor",
@@ -5589,10 +5539,7 @@ impl crate::open_enum::OpenEnum for FlowElementSubtype {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::SortCollectionProcessor => "SortCollectionProcessor",
             Self::RecommendationMapCollectionProcessor => "RecommendationMapCollectionProcessor",
@@ -5625,18 +5572,17 @@ impl crate::open_enum::OpenEnum for FlowElementSubtype {
             Self::PersonalizedPaths => "PersonalizedPaths",
             Self::SplitPathByDate => "SplitPathByDate",
             Self::SplitPathByField => "SplitPathByField",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowElementSubtype {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowElementSubtype {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -5648,7 +5594,7 @@ impl schemars::JsonSchema for FlowElementSubtype {
         concat!(module_path!(), "::FlowElementSubtype").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowElementSubtype`].
@@ -5661,7 +5607,7 @@ pub(crate) static FLOW_ELEMENT_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowElementSubtype as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowElementSubtype as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -5783,17 +5729,14 @@ pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowEnd {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_END_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowEntryType {
     #[default]
     Always,
     AfterCompletion,
     Never,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowEntryType {
+impl crate::declared_enum::DeclaredEnum for FlowEntryType {
     const DECLARED: &'static [&'static str] = &["Always", "AfterCompletion", "Never"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -5803,26 +5746,22 @@ impl crate::open_enum::OpenEnum for FlowEntryType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Always => "Always",
             Self::AfterCompletion => "AfterCompletion",
             Self::Never => "Never",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowEntryType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowEntryType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -5834,7 +5773,7 @@ impl schemars::JsonSchema for FlowEntryType {
         concat!(module_path!(), "::FlowEntryType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowEntryType`].
@@ -5847,24 +5786,21 @@ pub(crate) static FLOW_ENTRY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowEntryType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowEntryType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for FlowEntryType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ENTRY_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowEnvironment {
     #[default]
     Default,
     Slack,
     Offline,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowEnvironment {
+impl crate::declared_enum::DeclaredEnum for FlowEnvironment {
     const DECLARED: &'static [&'static str] = &["Default", "Slack", "Offline"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -5874,26 +5810,22 @@ impl crate::open_enum::OpenEnum for FlowEnvironment {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Default => "Default",
             Self::Slack => "Slack",
             Self::Offline => "Offline",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowEnvironment {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowEnvironment {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -5905,7 +5837,7 @@ impl schemars::JsonSchema for FlowEnvironment {
         concat!(module_path!(), "::FlowEnvironment").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowEnvironment`].
@@ -5918,7 +5850,7 @@ pub(crate) static FLOW_ENVIRONMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowEnvironment as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowEnvironment as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6484,16 +6416,13 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for FlowExperiment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_EXPERIMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowExperimentFallbackMode {
     #[default]
     BestPerformer,
     Randomize,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowExperimentFallbackMode {
+impl crate::declared_enum::DeclaredEnum for FlowExperimentFallbackMode {
     const DECLARED: &'static [&'static str] = &["BestPerformer", "Randomize"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -6502,25 +6431,21 @@ impl crate::open_enum::OpenEnum for FlowExperimentFallbackMode {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::BestPerformer => "BestPerformer",
             Self::Randomize => "Randomize",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowExperimentFallbackMode {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowExperimentFallbackMode {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -6532,7 +6457,7 @@ impl schemars::JsonSchema for FlowExperimentFallbackMode {
         concat!(module_path!(), "::FlowExperimentFallbackMode").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowExperimentFallbackMode`].
@@ -6545,7 +6470,8 @@ pub(crate) static FLOW_EXPERIMENT_FALLBACK_MODE_DESCRIPTOR: crate::descriptor::T
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowExperimentFallbackMode as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <FlowExperimentFallbackMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -6888,8 +6814,7 @@ impl crate::descriptor::Described for FlowInlineTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_INLINE_TRANSFORM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowInputConfiguratorMode {
     #[default]
     Custom,
@@ -6897,10 +6822,8 @@ pub enum FlowInputConfiguratorMode {
     Transform,
     Formula,
     ValueMapping,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowInputConfiguratorMode {
+impl crate::declared_enum::DeclaredEnum for FlowInputConfiguratorMode {
     const DECLARED: &'static [&'static str] =
         &["Custom", "Resource", "Transform", "Formula", "ValueMapping"];
     fn declared(text: &str) -> Option<Self> {
@@ -6913,28 +6836,24 @@ impl crate::open_enum::OpenEnum for FlowInputConfiguratorMode {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Custom => "Custom",
             Self::Resource => "Resource",
             Self::Transform => "Transform",
             Self::Formula => "Formula",
             Self::ValueMapping => "ValueMapping",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowInputConfiguratorMode {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowInputConfiguratorMode {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -6946,7 +6865,7 @@ impl schemars::JsonSchema for FlowInputConfiguratorMode {
         concat!(module_path!(), "::FlowInputConfiguratorMode").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowInputConfiguratorMode`].
@@ -6959,7 +6878,8 @@ pub(crate) static FLOW_INPUT_CONFIGURATOR_MODE_DESCRIPTOR: crate::descriptor::Ty
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowInputConfiguratorMode as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <FlowInputConfiguratorMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -7591,15 +7511,12 @@ pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for FlowNodeGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_NODE_GROUP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowNodeGroupType {
     #[default]
     Generic,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowNodeGroupType {
+impl crate::declared_enum::DeclaredEnum for FlowNodeGroupType {
     const DECLARED: &'static [&'static str] = &["generic"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -7607,24 +7524,20 @@ impl crate::open_enum::OpenEnum for FlowNodeGroupType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Generic => "generic",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowNodeGroupType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowNodeGroupType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -7636,7 +7549,7 @@ impl schemars::JsonSchema for FlowNodeGroupType {
         concat!(module_path!(), "::FlowNodeGroupType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowNodeGroupType`].
@@ -7649,7 +7562,7 @@ pub(crate) static FLOW_NODE_GROUP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowNodeGroupType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowNodeGroupType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -8637,8 +8550,7 @@ pub(crate) static FLOW_RECORD_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for FlowRecordFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowRecordFilterOperator {
     #[default]
     EqualTo,
@@ -8654,10 +8566,8 @@ pub enum FlowRecordFilterOperator {
     IsChanged,
     In,
     NotIn,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowRecordFilterOperator {
+impl crate::declared_enum::DeclaredEnum for FlowRecordFilterOperator {
     const DECLARED: &'static [&'static str] = &[
         "EqualTo",
         "NotEqualTo",
@@ -8691,10 +8601,7 @@ impl crate::open_enum::OpenEnum for FlowRecordFilterOperator {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::EqualTo => "EqualTo",
             Self::NotEqualTo => "NotEqualTo",
@@ -8709,18 +8616,17 @@ impl crate::open_enum::OpenEnum for FlowRecordFilterOperator {
             Self::IsChanged => "IsChanged",
             Self::In => "In",
             Self::NotIn => "NotIn",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowRecordFilterOperator {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowRecordFilterOperator {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -8732,7 +8638,7 @@ impl schemars::JsonSchema for FlowRecordFilterOperator {
         concat!(module_path!(), "::FlowRecordFilterOperator").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowRecordFilterOperator`].
@@ -8745,7 +8651,7 @@ pub(crate) static FLOW_RECORD_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::Typ
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowRecordFilterOperator as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowRecordFilterOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -9399,16 +9305,13 @@ pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for FlowRecordUpdate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_UPDATE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowReentryMode {
     #[default]
     Individual,
     IndividualAndRelatedRecord,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowReentryMode {
+impl crate::declared_enum::DeclaredEnum for FlowReentryMode {
     const DECLARED: &'static [&'static str] = &["Individual", "IndividualAndRelatedRecord"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -9417,25 +9320,21 @@ impl crate::open_enum::OpenEnum for FlowReentryMode {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Individual => "Individual",
             Self::IndividualAndRelatedRecord => "IndividualAndRelatedRecord",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowReentryMode {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowReentryMode {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -9447,7 +9346,7 @@ impl schemars::JsonSchema for FlowReentryMode {
         concat!(module_path!(), "::FlowReentryMode").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowReentryMode`].
@@ -9460,23 +9359,20 @@ pub(crate) static FLOW_REENTRY_MODE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowReentryMode as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowReentryMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for FlowReentryMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_REENTRY_MODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowRegionContainerType {
     #[default]
     SectionWithHeader,
     SectionWithoutHeader,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowRegionContainerType {
+impl crate::declared_enum::DeclaredEnum for FlowRegionContainerType {
     const DECLARED: &'static [&'static str] = &["SectionWithHeader", "SectionWithoutHeader"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -9485,25 +9381,21 @@ impl crate::open_enum::OpenEnum for FlowRegionContainerType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::SectionWithHeader => "SectionWithHeader",
             Self::SectionWithoutHeader => "SectionWithoutHeader",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowRegionContainerType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowRegionContainerType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -9515,7 +9407,7 @@ impl schemars::JsonSchema for FlowRegionContainerType {
         concat!(module_path!(), "::FlowRegionContainerType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowRegionContainerType`].
@@ -9528,7 +9420,7 @@ pub(crate) static FLOW_REGION_CONTAINER_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowRegionContainerType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowRegionContainerType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -9858,16 +9750,13 @@ pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RULE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowRunAsUser {
     #[default]
     TriggeringUser,
     DefaultWorkflowUser,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowRunAsUser {
+impl crate::declared_enum::DeclaredEnum for FlowRunAsUser {
     const DECLARED: &'static [&'static str] = &["TriggeringUser", "DefaultWorkflowUser"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -9876,25 +9765,21 @@ impl crate::open_enum::OpenEnum for FlowRunAsUser {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::TriggeringUser => "TriggeringUser",
             Self::DefaultWorkflowUser => "DefaultWorkflowUser",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowRunAsUser {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowRunAsUser {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -9906,7 +9791,7 @@ impl schemars::JsonSchema for FlowRunAsUser {
         concat!(module_path!(), "::FlowRunAsUser").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowRunAsUser`].
@@ -9919,25 +9804,22 @@ pub(crate) static FLOW_RUN_AS_USER_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowRunAsUser as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowRunAsUser as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for FlowRunAsUser {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RUN_AS_USER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowRunInMode {
     #[default]
     DefaultMode,
     SystemModeWithSharing,
     SystemModeWithoutSharing,
     UserMode,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowRunInMode {
+impl crate::declared_enum::DeclaredEnum for FlowRunInMode {
     const DECLARED: &'static [&'static str] = &[
         "DefaultMode",
         "SystemModeWithSharing",
@@ -9953,27 +9835,23 @@ impl crate::open_enum::OpenEnum for FlowRunInMode {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::DefaultMode => "DefaultMode",
             Self::SystemModeWithSharing => "SystemModeWithSharing",
             Self::SystemModeWithoutSharing => "SystemModeWithoutSharing",
             Self::UserMode => "UserMode",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowRunInMode {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowRunInMode {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -9985,7 +9863,7 @@ impl schemars::JsonSchema for FlowRunInMode {
         concat!(module_path!(), "::FlowRunInMode").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowRunInMode`].
@@ -9998,7 +9876,7 @@ pub(crate) static FLOW_RUN_IN_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowRunInMode as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowRunInMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10302,8 +10180,7 @@ pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FlowScheduledPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCHEDULED_PATH_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowScheduledPathOffsetUnit {
     #[default]
     Hours,
@@ -10311,10 +10188,8 @@ pub enum FlowScheduledPathOffsetUnit {
     Minutes,
     Months,
     Weeks,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowScheduledPathOffsetUnit {
+impl crate::declared_enum::DeclaredEnum for FlowScheduledPathOffsetUnit {
     const DECLARED: &'static [&'static str] = &["Hours", "Days", "Minutes", "Months", "Weeks"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -10326,28 +10201,24 @@ impl crate::open_enum::OpenEnum for FlowScheduledPathOffsetUnit {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Hours => "Hours",
             Self::Days => "Days",
             Self::Minutes => "Minutes",
             Self::Months => "Months",
             Self::Weeks => "Weeks",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowScheduledPathOffsetUnit {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowScheduledPathOffsetUnit {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -10359,7 +10230,7 @@ impl schemars::JsonSchema for FlowScheduledPathOffsetUnit {
         concat!(module_path!(), "::FlowScheduledPathOffsetUnit").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowScheduledPathOffsetUnit`].
@@ -10372,7 +10243,8 @@ pub(crate) static FLOW_SCHEDULED_PATH_OFFSET_UNIT_DESCRIPTOR: crate::descriptor:
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowScheduledPathOffsetUnit as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <FlowScheduledPathOffsetUnit as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10380,16 +10252,13 @@ impl crate::descriptor::Described for FlowScheduledPathOffsetUnit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SCHEDULED_PATH_OFFSET_UNIT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowScheduledPathTimeSource {
     #[default]
     RecordTriggerEvent,
     RecordField,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowScheduledPathTimeSource {
+impl crate::declared_enum::DeclaredEnum for FlowScheduledPathTimeSource {
     const DECLARED: &'static [&'static str] = &["RecordTriggerEvent", "RecordField"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -10398,25 +10267,21 @@ impl crate::open_enum::OpenEnum for FlowScheduledPathTimeSource {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::RecordTriggerEvent => "RecordTriggerEvent",
             Self::RecordField => "RecordField",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowScheduledPathTimeSource {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowScheduledPathTimeSource {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -10428,7 +10293,7 @@ impl schemars::JsonSchema for FlowScheduledPathTimeSource {
         concat!(module_path!(), "::FlowScheduledPathTimeSource").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowScheduledPathTimeSource`].
@@ -10441,7 +10306,8 @@ pub(crate) static FLOW_SCHEDULED_PATH_TIME_SOURCE_DESCRIPTOR: crate::descriptor:
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowScheduledPathTimeSource as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <FlowScheduledPathTimeSource as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -10449,16 +10315,13 @@ impl crate::descriptor::Described for FlowScheduledPathTimeSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SCHEDULED_PATH_TIME_SOURCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowScheduledPathType {
     #[default]
     AsyncAfterCommit,
     ApprovalRecall,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowScheduledPathType {
+impl crate::declared_enum::DeclaredEnum for FlowScheduledPathType {
     const DECLARED: &'static [&'static str] = &["AsyncAfterCommit", "ApprovalRecall"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -10467,25 +10330,21 @@ impl crate::open_enum::OpenEnum for FlowScheduledPathType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::AsyncAfterCommit => "AsyncAfterCommit",
             Self::ApprovalRecall => "ApprovalRecall",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowScheduledPathType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowScheduledPathType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -10497,7 +10356,7 @@ impl schemars::JsonSchema for FlowScheduledPathType {
         concat!(module_path!(), "::FlowScheduledPathType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowScheduledPathType`].
@@ -10510,7 +10369,7 @@ pub(crate) static FLOW_SCHEDULED_PATH_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowScheduledPathType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowScheduledPathType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11587,16 +11446,13 @@ impl crate::descriptor::Described for FlowScreenFieldInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SCREEN_FIELD_INPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowScreenFieldInputsRevisited {
     #[default]
     UseStoredValues,
     ResetValues,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowScreenFieldInputsRevisited {
+impl crate::declared_enum::DeclaredEnum for FlowScreenFieldInputsRevisited {
     const DECLARED: &'static [&'static str] = &["UseStoredValues", "ResetValues"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -11605,25 +11461,21 @@ impl crate::open_enum::OpenEnum for FlowScreenFieldInputsRevisited {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::UseStoredValues => "UseStoredValues",
             Self::ResetValues => "ResetValues",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowScreenFieldInputsRevisited {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowScreenFieldInputsRevisited {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -11635,7 +11487,7 @@ impl schemars::JsonSchema for FlowScreenFieldInputsRevisited {
         concat!(module_path!(), "::FlowScreenFieldInputsRevisited").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowScreenFieldInputsRevisited`].
@@ -11648,7 +11500,8 @@ pub(crate) static FLOW_SCREEN_FIELD_INPUTS_REVISITED_DESCRIPTOR: crate::descript
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowScreenFieldInputsRevisited as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <FlowScreenFieldInputsRevisited as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -11774,8 +11627,7 @@ impl crate::descriptor::Described for FlowScreenFieldStyleProperties {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SCREEN_FIELD_STYLE_PROPERTIES_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowScreenFieldType {
     #[default]
     DisplayText,
@@ -11796,10 +11648,8 @@ pub enum FlowScreenFieldType {
     RegionContainer,
     Region,
     ObjectProvided,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowScreenFieldType {
+impl crate::declared_enum::DeclaredEnum for FlowScreenFieldType {
     const DECLARED: &'static [&'static str] = &[
         "DisplayText",
         "InputField",
@@ -11843,10 +11693,7 @@ impl crate::open_enum::OpenEnum for FlowScreenFieldType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::DisplayText => "DisplayText",
             Self::InputField => "InputField",
@@ -11866,18 +11713,17 @@ impl crate::open_enum::OpenEnum for FlowScreenFieldType {
             Self::RegionContainer => "RegionContainer",
             Self::Region => "Region",
             Self::ObjectProvided => "ObjectProvided",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowScreenFieldType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowScreenFieldType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -11889,7 +11735,7 @@ impl schemars::JsonSchema for FlowScreenFieldType {
         concat!(module_path!(), "::FlowScreenFieldType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowScreenFieldType`].
@@ -11902,7 +11748,7 @@ pub(crate) static FLOW_SCREEN_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowScreenFieldType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowScreenFieldType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -13084,8 +12930,7 @@ impl crate::descriptor::Described for FlowStageStepAssignee {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_STAGE_STEP_ASSIGNEE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowStageStepAssigneeType {
     #[default]
     User,
@@ -13093,10 +12938,8 @@ pub enum FlowStageStepAssigneeType {
     Queue,
     Invalid,
     Resource,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowStageStepAssigneeType {
+impl crate::declared_enum::DeclaredEnum for FlowStageStepAssigneeType {
     const DECLARED: &'static [&'static str] = &["User", "Group", "Queue", "Invalid", "Resource"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -13108,28 +12951,24 @@ impl crate::open_enum::OpenEnum for FlowStageStepAssigneeType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::User => "User",
             Self::Group => "Group",
             Self::Queue => "Queue",
             Self::Invalid => "Invalid",
             Self::Resource => "Resource",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowStageStepAssigneeType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowStageStepAssigneeType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -13141,7 +12980,7 @@ impl schemars::JsonSchema for FlowStageStepAssigneeType {
         concat!(module_path!(), "::FlowStageStepAssigneeType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowStageStepAssigneeType`].
@@ -13154,7 +12993,8 @@ pub(crate) static FLOW_STAGE_STEP_ASSIGNEE_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowStageStepAssigneeType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <FlowStageStepAssigneeType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -14407,8 +14247,7 @@ pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowStart {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_START_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowStartFrequency {
     #[default]
     OnActivate,
@@ -14419,10 +14258,8 @@ pub enum FlowStartFrequency {
     Yearly,
     Hourly,
     Weekdays,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowStartFrequency {
+impl crate::declared_enum::DeclaredEnum for FlowStartFrequency {
     const DECLARED: &'static [&'static str] = &[
         "OnActivate",
         "Once",
@@ -14446,10 +14283,7 @@ impl crate::open_enum::OpenEnum for FlowStartFrequency {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::OnActivate => "OnActivate",
             Self::Once => "Once",
@@ -14459,18 +14293,17 @@ impl crate::open_enum::OpenEnum for FlowStartFrequency {
             Self::Yearly => "Yearly",
             Self::Hourly => "Hourly",
             Self::Weekdays => "Weekdays",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowStartFrequency {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowStartFrequency {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -14482,7 +14315,7 @@ impl schemars::JsonSchema for FlowStartFrequency {
         concat!(module_path!(), "::FlowStartFrequency").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowStartFrequency`].
@@ -14495,7 +14328,7 @@ pub(crate) static FLOW_START_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowStartFrequency as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowStartFrequency as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -15365,16 +15198,13 @@ impl crate::descriptor::Described for FlowTestDataSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TEST_DATA_SOURCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowTestDataSourceType {
     #[default]
     ApexClass,
     AiGenerated,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowTestDataSourceType {
+impl crate::declared_enum::DeclaredEnum for FlowTestDataSourceType {
     const DECLARED: &'static [&'static str] = &["ApexClass", "AiGenerated"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -15383,25 +15213,21 @@ impl crate::open_enum::OpenEnum for FlowTestDataSourceType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ApexClass => "ApexClass",
             Self::AiGenerated => "AiGenerated",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowTestDataSourceType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowTestDataSourceType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -15413,7 +15239,7 @@ impl schemars::JsonSchema for FlowTestDataSourceType {
         concat!(module_path!(), "::FlowTestDataSourceType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowTestDataSourceType`].
@@ -15426,7 +15252,7 @@ pub(crate) static FLOW_TEST_DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowTestDataSourceType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowTestDataSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -15594,8 +15420,7 @@ pub(crate) static FLOW_TEST_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FlowTestParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowTestParameterType {
     #[default]
     InputTriggeringRecordInitial,
@@ -15603,10 +15428,8 @@ pub enum FlowTestParameterType {
     ScheduledPath,
     InputVariable,
     MockElementOutput,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowTestParameterType {
+impl crate::declared_enum::DeclaredEnum for FlowTestParameterType {
     const DECLARED: &'static [&'static str] = &[
         "InputTriggeringRecordInitial",
         "InputTriggeringRecordUpdated",
@@ -15624,28 +15447,24 @@ impl crate::open_enum::OpenEnum for FlowTestParameterType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::InputTriggeringRecordInitial => "InputTriggeringRecordInitial",
             Self::InputTriggeringRecordUpdated => "InputTriggeringRecordUpdated",
             Self::ScheduledPath => "ScheduledPath",
             Self::InputVariable => "InputVariable",
             Self::MockElementOutput => "MockElementOutput",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowTestParameterType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowTestParameterType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -15657,7 +15476,7 @@ impl schemars::JsonSchema for FlowTestParameterType {
         concat!(module_path!(), "::FlowTestParameterType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowTestParameterType`].
@@ -15670,7 +15489,7 @@ pub(crate) static FLOW_TEST_PARAMETER_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowTestParameterType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowTestParameterType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -15930,16 +15749,13 @@ impl crate::descriptor::Described for FlowTestReferenceOrValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowTestType {
     #[default]
     WithAssertion,
     WithoutAssertion,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowTestType {
+impl crate::declared_enum::DeclaredEnum for FlowTestType {
     const DECLARED: &'static [&'static str] = &["WithAssertion", "WithoutAssertion"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -15948,25 +15764,21 @@ impl crate::open_enum::OpenEnum for FlowTestType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::WithAssertion => "WithAssertion",
             Self::WithoutAssertion => "WithoutAssertion",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowTestType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowTestType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -15978,7 +15790,7 @@ impl schemars::JsonSchema for FlowTestType {
         concat!(module_path!(), "::FlowTestType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowTestType`].
@@ -15991,7 +15803,7 @@ pub(crate) static FLOW_TEST_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowTestType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowTestType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -16084,17 +15896,14 @@ pub(crate) static FLOW_TEXT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for FlowTextTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEXT_TEMPLATE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowTransactionModel {
     #[default]
     Automatic,
     NewTransaction,
     CurrentTransaction,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowTransactionModel {
+impl crate::declared_enum::DeclaredEnum for FlowTransactionModel {
     const DECLARED: &'static [&'static str] =
         &["Automatic", "NewTransaction", "CurrentTransaction"];
     fn declared(text: &str) -> Option<Self> {
@@ -16105,26 +15914,22 @@ impl crate::open_enum::OpenEnum for FlowTransactionModel {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Automatic => "Automatic",
             Self::NewTransaction => "NewTransaction",
             Self::CurrentTransaction => "CurrentTransaction",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowTransactionModel {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowTransactionModel {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -16136,7 +15941,7 @@ impl schemars::JsonSchema for FlowTransactionModel {
         concat!(module_path!(), "::FlowTransactionModel").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowTransactionModel`].
@@ -16149,7 +15954,7 @@ pub(crate) static FLOW_TRANSACTION_MODEL_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowTransactionModel as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowTransactionModel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -16696,8 +16501,7 @@ impl crate::descriptor::Described for FlowTransformValueActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TRANSFORM_VALUE_ACTION_INPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowTransformValueActionType {
     #[default]
     Map,
@@ -16706,10 +16510,8 @@ pub enum FlowTransformValueActionType {
     GetItemByIndex,
     InnerJoin,
     InvocableAction,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowTransformValueActionType {
+impl crate::declared_enum::DeclaredEnum for FlowTransformValueActionType {
     const DECLARED: &'static [&'static str] = &[
         "Map",
         "Count",
@@ -16729,10 +16531,7 @@ impl crate::open_enum::OpenEnum for FlowTransformValueActionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Map => "Map",
             Self::Count => "Count",
@@ -16740,18 +16539,17 @@ impl crate::open_enum::OpenEnum for FlowTransformValueActionType {
             Self::GetItemByIndex => "GetItemByIndex",
             Self::InnerJoin => "InnerJoin",
             Self::InvocableAction => "InvocableAction",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowTransformValueActionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowTransformValueActionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -16763,7 +16561,7 @@ impl schemars::JsonSchema for FlowTransformValueActionType {
         concat!(module_path!(), "::FlowTransformValueActionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowTransformValueActionType`].
@@ -16776,7 +16574,8 @@ pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_TYPE_DESCRIPTOR: crate::descriptor
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowTransformValueActionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <FlowTransformValueActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -16784,8 +16583,7 @@ impl crate::descriptor::Described for FlowTransformValueActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TRANSFORM_VALUE_ACTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowTriggerType {
     #[default]
     None,
@@ -16813,10 +16611,8 @@ pub enum FlowTriggerType {
     List,
     ApiEventTrigger,
     Cadence,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowTriggerType {
+impl crate::declared_enum::DeclaredEnum for FlowTriggerType {
     const DECLARED: &'static [&'static str] = &[
         "None",
         "Scheduled",
@@ -16876,10 +16672,7 @@ impl crate::open_enum::OpenEnum for FlowTriggerType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::None => "None",
             Self::Scheduled => "Scheduled",
@@ -16906,18 +16699,17 @@ impl crate::open_enum::OpenEnum for FlowTriggerType {
             Self::List => "List",
             Self::ApiEventTrigger => "ApiEventTrigger",
             Self::Cadence => "Cadence",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowTriggerType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowTriggerType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -16929,7 +16721,7 @@ impl schemars::JsonSchema for FlowTriggerType {
         concat!(module_path!(), "::FlowTriggerType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowTriggerType`].
@@ -16942,7 +16734,7 @@ pub(crate) static FLOW_TRIGGER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowTriggerType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowTriggerType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -17075,8 +16867,7 @@ impl crate::component::MetadataType for FlowValueMap {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowValueMapDataType {
     #[default]
     String,
@@ -17084,10 +16875,8 @@ pub enum FlowValueMapDataType {
     DateTime,
     Date,
     Number,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowValueMapDataType {
+impl crate::declared_enum::DeclaredEnum for FlowValueMapDataType {
     const DECLARED: &'static [&'static str] = &["String", "Boolean", "DateTime", "Date", "Number"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -17099,28 +16888,24 @@ impl crate::open_enum::OpenEnum for FlowValueMapDataType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::String => "String",
             Self::Boolean => "Boolean",
             Self::DateTime => "DateTime",
             Self::Date => "Date",
             Self::Number => "Number",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowValueMapDataType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowValueMapDataType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -17132,7 +16917,7 @@ impl schemars::JsonSchema for FlowValueMapDataType {
         concat!(module_path!(), "::FlowValueMapDataType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowValueMapDataType`].
@@ -17145,7 +16930,7 @@ pub(crate) static FLOW_VALUE_MAP_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowValueMapDataType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowValueMapDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -17153,17 +16938,14 @@ impl crate::descriptor::Described for FlowValueMapDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_VALUE_MAP_DATA_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowValueMapDefaultStrategy {
     #[default]
     PassThrough,
     FixedValue,
     FailFlow,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowValueMapDefaultStrategy {
+impl crate::declared_enum::DeclaredEnum for FlowValueMapDefaultStrategy {
     const DECLARED: &'static [&'static str] = &["PassThrough", "FixedValue", "FailFlow"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -17173,26 +16955,22 @@ impl crate::open_enum::OpenEnum for FlowValueMapDefaultStrategy {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::PassThrough => "PassThrough",
             Self::FixedValue => "FixedValue",
             Self::FailFlow => "FailFlow",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowValueMapDefaultStrategy {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowValueMapDefaultStrategy {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -17204,7 +16982,7 @@ impl schemars::JsonSchema for FlowValueMapDefaultStrategy {
         concat!(module_path!(), "::FlowValueMapDefaultStrategy").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowValueMapDefaultStrategy`].
@@ -17217,7 +16995,8 @@ pub(crate) static FLOW_VALUE_MAP_DEFAULT_STRATEGY_DESCRIPTOR: crate::descriptor:
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowValueMapDefaultStrategy as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <FlowValueMapDefaultStrategy as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -17269,15 +17048,12 @@ pub(crate) static FLOW_VALUE_MAP_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for FlowValueMapEntry {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VALUE_MAP_ENTRY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowValueMappingType {
     #[default]
     FirstEntry,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowValueMappingType {
+impl crate::declared_enum::DeclaredEnum for FlowValueMappingType {
     const DECLARED: &'static [&'static str] = &["FirstEntry"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -17285,24 +17061,20 @@ impl crate::open_enum::OpenEnum for FlowValueMappingType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::FirstEntry => "FirstEntry",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowValueMappingType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowValueMappingType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -17314,7 +17086,7 @@ impl schemars::JsonSchema for FlowValueMappingType {
         concat!(module_path!(), "::FlowValueMappingType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowValueMappingType`].
@@ -17327,7 +17099,7 @@ pub(crate) static FLOW_VALUE_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowValueMappingType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowValueMappingType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -17504,8 +17276,7 @@ pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowVariable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VARIABLE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowVersionStatus {
     #[default]
     Active,
@@ -17513,10 +17284,8 @@ pub enum FlowVersionStatus {
     Obsolete,
     InvalidDraft,
     UnderReview,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowVersionStatus {
+impl crate::declared_enum::DeclaredEnum for FlowVersionStatus {
     const DECLARED: &'static [&'static str] =
         &["Active", "Draft", "Obsolete", "InvalidDraft", "UnderReview"];
     fn declared(text: &str) -> Option<Self> {
@@ -17529,28 +17298,24 @@ impl crate::open_enum::OpenEnum for FlowVersionStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Active => "Active",
             Self::Draft => "Draft",
             Self::Obsolete => "Obsolete",
             Self::InvalidDraft => "InvalidDraft",
             Self::UnderReview => "UnderReview",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowVersionStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowVersionStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -17562,7 +17327,7 @@ impl schemars::JsonSchema for FlowVersionStatus {
         concat!(module_path!(), "::FlowVersionStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowVersionStatus`].
@@ -17575,7 +17340,7 @@ pub(crate) static FLOW_VERSION_STATUS_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowVersionStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowVersionStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -18285,18 +18050,15 @@ impl crate::descriptor::Described for FlowWaitEventOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_WAIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FlowWaitInteractionType {
     #[default]
     EmailResponse,
     SmsResponse,
     WhatsappResponse,
     RcsResponse,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FlowWaitInteractionType {
+impl crate::declared_enum::DeclaredEnum for FlowWaitInteractionType {
     const DECLARED: &'static [&'static str] = &[
         "EmailResponse",
         "SmsResponse",
@@ -18312,27 +18074,23 @@ impl crate::open_enum::OpenEnum for FlowWaitInteractionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::EmailResponse => "EmailResponse",
             Self::SmsResponse => "SmsResponse",
             Self::WhatsappResponse => "WhatsappResponse",
             Self::RcsResponse => "RcsResponse",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FlowWaitInteractionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FlowWaitInteractionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -18344,7 +18102,7 @@ impl schemars::JsonSchema for FlowWaitInteractionType {
         concat!(module_path!(), "::FlowWaitInteractionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FlowWaitInteractionType`].
@@ -18357,7 +18115,7 @@ pub(crate) static FLOW_WAIT_INTERACTION_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <FlowWaitInteractionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FlowWaitInteractionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -18365,16 +18123,13 @@ impl crate::descriptor::Described for FlowWaitInteractionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_WAIT_INTERACTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum IterationOrder {
     #[default]
     Asc,
     Desc,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for IterationOrder {
+impl crate::declared_enum::DeclaredEnum for IterationOrder {
     const DECLARED: &'static [&'static str] = &["Asc", "Desc"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -18383,25 +18138,21 @@ impl crate::open_enum::OpenEnum for IterationOrder {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Asc => "Asc",
             Self::Desc => "Desc",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for IterationOrder {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for IterationOrder {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -18413,7 +18164,7 @@ impl schemars::JsonSchema for IterationOrder {
         concat!(module_path!(), "::IterationOrder").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`IterationOrder`].
@@ -18426,7 +18177,7 @@ pub(crate) static ITERATION_ORDER_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <IterationOrder as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <IterationOrder as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -18560,8 +18311,7 @@ impl crate::component::MetadataType for ProcessFlowMigration {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum RecordTriggerType {
     #[default]
     Update,
@@ -18569,10 +18319,8 @@ pub enum RecordTriggerType {
     CreateAndUpdate,
     Delete,
     None,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for RecordTriggerType {
+impl crate::declared_enum::DeclaredEnum for RecordTriggerType {
     const DECLARED: &'static [&'static str] =
         &["Update", "Create", "CreateAndUpdate", "Delete", "None"];
     fn declared(text: &str) -> Option<Self> {
@@ -18585,28 +18333,24 @@ impl crate::open_enum::OpenEnum for RecordTriggerType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Update => "Update",
             Self::Create => "Create",
             Self::CreateAndUpdate => "CreateAndUpdate",
             Self::Delete => "Delete",
             Self::None => "None",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for RecordTriggerType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for RecordTriggerType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -18618,7 +18362,7 @@ impl schemars::JsonSchema for RecordTriggerType {
         concat!(module_path!(), "::RecordTriggerType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`RecordTriggerType`].
@@ -18631,7 +18375,7 @@ pub(crate) static RECORD_TRIGGER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "flows",
         bases: &[],
         fields: &[],
-        declared_values: <RecordTriggerType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <RecordTriggerType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

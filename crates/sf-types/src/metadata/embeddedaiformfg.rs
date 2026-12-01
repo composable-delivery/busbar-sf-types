@@ -460,16 +460,13 @@ impl crate::component::MetadataType for AcctMgrTargetSettings {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AdvAccForecastSetStatus {
     #[default]
     Active,
     Inactive,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AdvAccForecastSetStatus {
+impl crate::declared_enum::DeclaredEnum for AdvAccForecastSetStatus {
     const DECLARED: &'static [&'static str] = &["Active", "Inactive"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -478,25 +475,21 @@ impl crate::open_enum::OpenEnum for AdvAccForecastSetStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Active => "Active",
             Self::Inactive => "Inactive",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AdvAccForecastSetStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AdvAccForecastSetStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -508,7 +501,7 @@ impl schemars::JsonSchema for AdvAccForecastSetStatus {
         concat!(module_path!(), "::AdvAccForecastSetStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AdvAccForecastSetStatus`].
@@ -521,7 +514,7 @@ pub(crate) static ADV_ACC_FORECAST_SET_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
-        declared_values: <AdvAccForecastSetStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <AdvAccForecastSetStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1002,18 +995,15 @@ impl crate::component::MetadataType for AdvAccountForecastSet {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AdvAcctFcstCalcFrequency {
     #[default]
     Monthly,
     Quarterly,
     Yearly,
     Weekly,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AdvAcctFcstCalcFrequency {
+impl crate::declared_enum::DeclaredEnum for AdvAcctFcstCalcFrequency {
     const DECLARED: &'static [&'static str] = &["Monthly", "Quarterly", "Yearly", "Weekly"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1024,27 +1014,23 @@ impl crate::open_enum::OpenEnum for AdvAcctFcstCalcFrequency {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Monthly => "Monthly",
             Self::Quarterly => "Quarterly",
             Self::Yearly => "Yearly",
             Self::Weekly => "Weekly",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AdvAcctFcstCalcFrequency {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AdvAcctFcstCalcFrequency {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1056,7 +1042,7 @@ impl schemars::JsonSchema for AdvAcctFcstCalcFrequency {
         concat!(module_path!(), "::AdvAcctFcstCalcFrequency").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AdvAcctFcstCalcFrequency`].
@@ -1069,7 +1055,7 @@ pub(crate) static ADV_ACCT_FCST_CALC_FREQUENCY_DESCRIPTOR: crate::descriptor::Ty
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
-        declared_values: <AdvAcctFcstCalcFrequency as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <AdvAcctFcstCalcFrequency as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1077,16 +1063,13 @@ impl crate::descriptor::Described for AdvAcctFcstCalcFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ADV_ACCT_FCST_CALC_FREQUENCY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AdvAcctFcstFormulaType {
     #[default]
     QUANTITY,
     REVENUE,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AdvAcctFcstFormulaType {
+impl crate::declared_enum::DeclaredEnum for AdvAcctFcstFormulaType {
     const DECLARED: &'static [&'static str] = &["QUANTITY", "REVENUE"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1095,25 +1078,21 @@ impl crate::open_enum::OpenEnum for AdvAcctFcstFormulaType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::QUANTITY => "QUANTITY",
             Self::REVENUE => "REVENUE",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AdvAcctFcstFormulaType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AdvAcctFcstFormulaType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1125,7 +1104,7 @@ impl schemars::JsonSchema for AdvAcctFcstFormulaType {
         concat!(module_path!(), "::AdvAcctFcstFormulaType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AdvAcctFcstFormulaType`].
@@ -1138,7 +1117,7 @@ pub(crate) static ADV_ACCT_FCST_FORMULA_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
-        declared_values: <AdvAcctFcstFormulaType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <AdvAcctFcstFormulaType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1434,16 +1413,13 @@ impl crate::component::MetadataType for AdvAcctForecastPeriodGroup {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum CalculationFrequency {
     #[default]
     Monthly,
     Quarterly,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for CalculationFrequency {
+impl crate::declared_enum::DeclaredEnum for CalculationFrequency {
     const DECLARED: &'static [&'static str] = &["Monthly", "Quarterly"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1452,25 +1428,21 @@ impl crate::open_enum::OpenEnum for CalculationFrequency {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Monthly => "Monthly",
             Self::Quarterly => "Quarterly",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for CalculationFrequency {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for CalculationFrequency {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1482,7 +1454,7 @@ impl schemars::JsonSchema for CalculationFrequency {
         concat!(module_path!(), "::CalculationFrequency").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`CalculationFrequency`].
@@ -1495,7 +1467,7 @@ pub(crate) static CALCULATION_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
-        declared_values: <CalculationFrequency as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <CalculationFrequency as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1503,16 +1475,13 @@ impl crate::descriptor::Described for CalculationFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CALCULATION_FREQUENCY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ForecastFrequency {
     #[default]
     Monthly,
     Quarterly,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ForecastFrequency {
+impl crate::declared_enum::DeclaredEnum for ForecastFrequency {
     const DECLARED: &'static [&'static str] = &["Monthly", "Quarterly"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1521,25 +1490,21 @@ impl crate::open_enum::OpenEnum for ForecastFrequency {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Monthly => "Monthly",
             Self::Quarterly => "Quarterly",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ForecastFrequency {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ForecastFrequency {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1551,7 +1516,7 @@ impl schemars::JsonSchema for ForecastFrequency {
         concat!(module_path!(), "::ForecastFrequency").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ForecastFrequency`].
@@ -1564,23 +1529,20 @@ pub(crate) static FORECAST_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
-        declared_values: <ForecastFrequency as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ForecastFrequency as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for ForecastFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORECAST_FREQUENCY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ForecastPeriodGroupStatus {
     #[default]
     Active,
     Inactive,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ForecastPeriodGroupStatus {
+impl crate::declared_enum::DeclaredEnum for ForecastPeriodGroupStatus {
     const DECLARED: &'static [&'static str] = &["Active", "Inactive"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1589,25 +1551,21 @@ impl crate::open_enum::OpenEnum for ForecastPeriodGroupStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Active => "Active",
             Self::Inactive => "Inactive",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ForecastPeriodGroupStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ForecastPeriodGroupStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1619,7 +1577,7 @@ impl schemars::JsonSchema for ForecastPeriodGroupStatus {
         concat!(module_path!(), "::ForecastPeriodGroupStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ForecastPeriodGroupStatus`].
@@ -1632,7 +1590,8 @@ pub(crate) static FORECAST_PERIOD_GROUP_STATUS_DESCRIPTOR: crate::descriptor::Ty
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
-        declared_values: <ForecastPeriodGroupStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <ForecastPeriodGroupStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1640,16 +1599,13 @@ impl crate::descriptor::Described for ForecastPeriodGroupStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FORECAST_PERIOD_GROUP_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FormulaType {
     #[default]
     QUANTITY,
     REVENUE,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FormulaType {
+impl crate::declared_enum::DeclaredEnum for FormulaType {
     const DECLARED: &'static [&'static str] = &["QUANTITY", "REVENUE"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1658,25 +1614,21 @@ impl crate::open_enum::OpenEnum for FormulaType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::QUANTITY => "QUANTITY",
             Self::REVENUE => "REVENUE",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FormulaType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FormulaType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1688,7 +1640,7 @@ impl schemars::JsonSchema for FormulaType {
         concat!(module_path!(), "::FormulaType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FormulaType`].
@@ -1701,15 +1653,14 @@ pub(crate) static FORMULA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
-        declared_values: <FormulaType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FormulaType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for FormulaType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORMULA_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MappingUsageType {
     #[default]
     ConvertToSalesAgreement,
@@ -1717,10 +1668,8 @@ pub enum MappingUsageType {
     MapJournalToMemberAggregate,
     TransformationMapping,
     CLMFieldMapping,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MappingUsageType {
+impl crate::declared_enum::DeclaredEnum for MappingUsageType {
     const DECLARED: &'static [&'static str] = &[
         "ConvertToSalesAgreement",
         "EligibleProgramRebateType",
@@ -1738,28 +1687,24 @@ impl crate::open_enum::OpenEnum for MappingUsageType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ConvertToSalesAgreement => "ConvertToSalesAgreement",
             Self::EligibleProgramRebateType => "EligibleProgramRebateType",
             Self::MapJournalToMemberAggregate => "MapJournalToMemberAggregate",
             Self::TransformationMapping => "TransformationMapping",
             Self::CLMFieldMapping => "CLMFieldMapping",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MappingUsageType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MappingUsageType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1771,7 +1716,7 @@ impl schemars::JsonSchema for MappingUsageType {
         concat!(module_path!(), "::MappingUsageType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MappingUsageType`].
@@ -1784,7 +1729,7 @@ pub(crate) static MAPPING_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
-        declared_values: <MappingUsageType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <MappingUsageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2013,17 +1958,14 @@ impl crate::descriptor::Described for MfgProgramTemplateItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MfgProgramTemplateStatus {
     #[default]
     Active,
     Inactive,
     Draft,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MfgProgramTemplateStatus {
+impl crate::declared_enum::DeclaredEnum for MfgProgramTemplateStatus {
     const DECLARED: &'static [&'static str] = &["Active", "Inactive", "Draft"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2033,26 +1975,22 @@ impl crate::open_enum::OpenEnum for MfgProgramTemplateStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Active => "Active",
             Self::Inactive => "Inactive",
             Self::Draft => "Draft",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MfgProgramTemplateStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MfgProgramTemplateStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2064,7 +2002,7 @@ impl schemars::JsonSchema for MfgProgramTemplateStatus {
         concat!(module_path!(), "::MfgProgramTemplateStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MfgProgramTemplateStatus`].
@@ -2077,7 +2015,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_STATUS_DESCRIPTOR: crate::descriptor::Typ
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
-        declared_values: <MfgProgramTemplateStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <MfgProgramTemplateStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2085,16 +2023,13 @@ impl crate::descriptor::Described for MfgProgramTemplateStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MFG_PROGRAM_TEMPLATE_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MfgProgramTransformationType {
     #[default]
     BusinessTransformation,
     ForecastSetRelation,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MfgProgramTransformationType {
+impl crate::declared_enum::DeclaredEnum for MfgProgramTransformationType {
     const DECLARED: &'static [&'static str] = &["BusinessTransformation", "ForecastSetRelation"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2103,25 +2038,21 @@ impl crate::open_enum::OpenEnum for MfgProgramTransformationType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::BusinessTransformation => "BusinessTransformation",
             Self::ForecastSetRelation => "ForecastSetRelation",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MfgProgramTransformationType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MfgProgramTransformationType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2133,7 +2064,7 @@ impl schemars::JsonSchema for MfgProgramTransformationType {
         concat!(module_path!(), "::MfgProgramTransformationType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MfgProgramTransformationType`].
@@ -2146,7 +2077,8 @@ pub(crate) static MFG_PROGRAM_TRANSFORMATION_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
-        declared_values: <MfgProgramTransformationType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <MfgProgramTransformationType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2154,18 +2086,15 @@ impl crate::descriptor::Described for MfgProgramTransformationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MFG_PROGRAM_TRANSFORMATION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ObjHierarchyMappingType {
     #[default]
     ParentToParent,
     ParentToChild,
     ChildToChild,
     Support,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ObjHierarchyMappingType {
+impl crate::declared_enum::DeclaredEnum for ObjHierarchyMappingType {
     const DECLARED: &'static [&'static str] =
         &["ParentToParent", "ParentToChild", "ChildToChild", "Support"];
     fn declared(text: &str) -> Option<Self> {
@@ -2177,27 +2106,23 @@ impl crate::open_enum::OpenEnum for ObjHierarchyMappingType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ParentToParent => "ParentToParent",
             Self::ParentToChild => "ParentToChild",
             Self::ChildToChild => "ChildToChild",
             Self::Support => "Support",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ObjHierarchyMappingType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ObjHierarchyMappingType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2209,7 +2134,7 @@ impl schemars::JsonSchema for ObjHierarchyMappingType {
         concat!(module_path!(), "::ObjHierarchyMappingType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ObjHierarchyMappingType`].
@@ -2222,7 +2147,7 @@ pub(crate) static OBJ_HIERARCHY_MAPPING_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
-        declared_values: <ObjHierarchyMappingType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ObjHierarchyMappingType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2445,16 +2370,13 @@ impl crate::component::MetadataType for ObjectHierarchyRelationship {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum TeamMemberHierarchyType {
     #[default]
     ManagerHierarchy,
     ForecastsHierarchy,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for TeamMemberHierarchyType {
+impl crate::declared_enum::DeclaredEnum for TeamMemberHierarchyType {
     const DECLARED: &'static [&'static str] = &["ManagerHierarchy", "ForecastsHierarchy"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2463,25 +2385,21 @@ impl crate::open_enum::OpenEnum for TeamMemberHierarchyType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ManagerHierarchy => "ManagerHierarchy",
             Self::ForecastsHierarchy => "ForecastsHierarchy",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for TeamMemberHierarchyType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for TeamMemberHierarchyType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2493,7 +2411,7 @@ impl schemars::JsonSchema for TeamMemberHierarchyType {
         concat!(module_path!(), "::TeamMemberHierarchyType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`TeamMemberHierarchyType`].
@@ -2506,7 +2424,7 @@ pub(crate) static TEAM_MEMBER_HIERARCHY_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "embeddedaiformfg",
         bases: &[],
         fields: &[],
-        declared_values: <TeamMemberHierarchyType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <TeamMemberHierarchyType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

@@ -1,8 +1,8 @@
 //! The JSON Schema of `CustomObject` lists each enum-typed field's declared values and accepts
-//! any other string, as the enum reads one.
+//! no other string, as the enum reads one.
 
+use busbar_sf_types::declared_enum::DeclaredEnum;
 use busbar_sf_types::metadata::objects::SharingModel;
-use busbar_sf_types::open_enum::OpenEnum;
 use busbar_sf_types::schema_registry::schema_for_type;
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
@@ -75,7 +75,7 @@ fn custom_object_schema() -> Value {
 }
 
 #[test]
-fn custom_field_type_schema_lists_field_type_values_and_accepts_any_string() {
+fn custom_field_type_schema_lists_field_type_values_and_accepts_no_other_string() {
     let root = custom_object_schema();
     let field = dereference(&root, &root["properties"]["fields"]["items"]);
     let found = strings(&root, &field["properties"]["type"]);
@@ -85,11 +85,11 @@ fn custom_field_type_schema_lists_field_type_values_and_accepts_any_string() {
             .all(|v| found.listed.contains(*v)),
         "{found:?}"
     );
-    assert!(found.any, "{found:?}");
+    assert!(!found.any, "{found:?}");
 }
 
 #[test]
-fn custom_object_sharing_model_schema_lists_exactly_the_declared_values_and_accepts_any_string() {
+fn custom_object_sharing_model_schema_lists_exactly_the_declared_values_and_no_other_string() {
     let root = custom_object_schema();
     let found = strings(&root, &root["properties"]["sharingModel"]);
     let declared: BTreeSet<String> = SharingModel::DECLARED
@@ -101,21 +101,16 @@ fn custom_object_sharing_model_schema_lists_exactly_the_declared_values_and_acce
         found,
         Strings {
             listed: declared,
-            any: true
+            any: false
         }
     );
 }
 
-/// The schema of one enum is `anyOf` the declared values and any string, in that order.
+/// The schema of one enum is a string that is one of the declared values, in their order.
 #[test]
-fn an_enum_schema_is_any_of_its_declared_values_and_a_string() {
+fn an_enum_schema_is_a_string_that_is_one_of_its_declared_values() {
     let schema = serde_json::to_value(schemars::schema_for!(SharingModel)).expect("serializes");
-    assert_eq!(
-        schema["anyOf"],
-        json!([
-            { "type": "string", "enum": SharingModel::DECLARED },
-            { "type": "string", "pattern": "\\S" },
-        ]),
-        "{schema}"
-    );
+    assert_eq!(schema["type"], json!("string"), "{schema}");
+    assert_eq!(schema["enum"], json!(SharingModel::DECLARED), "{schema}");
+    assert_eq!(schema.get("anyOf"), None, "{schema}");
 }

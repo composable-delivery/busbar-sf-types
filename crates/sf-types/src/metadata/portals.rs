@@ -397,18 +397,15 @@ impl crate::component::MetadataType for Portal {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum PortalRoles {
     #[default]
     Executive,
     Manager,
     Worker,
     PersonAccount,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for PortalRoles {
+impl crate::declared_enum::DeclaredEnum for PortalRoles {
     const DECLARED: &'static [&'static str] = &["Executive", "Manager", "Worker", "PersonAccount"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -419,27 +416,23 @@ impl crate::open_enum::OpenEnum for PortalRoles {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Executive => "Executive",
             Self::Manager => "Manager",
             Self::Worker => "Worker",
             Self::PersonAccount => "PersonAccount",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for PortalRoles {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for PortalRoles {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -451,7 +444,7 @@ impl schemars::JsonSchema for PortalRoles {
         concat!(module_path!(), "::PortalRoles").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`PortalRoles`].
@@ -464,24 +457,21 @@ pub(crate) static PORTAL_ROLES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "portals",
         bases: &[],
         fields: &[],
-        declared_values: <PortalRoles as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <PortalRoles as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for PortalRoles {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PORTAL_ROLES_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum PortalType {
     #[default]
     CustomerSuccess,
     Partner,
     Network,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for PortalType {
+impl crate::declared_enum::DeclaredEnum for PortalType {
     const DECLARED: &'static [&'static str] = &["CustomerSuccess", "Partner", "Network"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -491,26 +481,22 @@ impl crate::open_enum::OpenEnum for PortalType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::CustomerSuccess => "CustomerSuccess",
             Self::Partner => "Partner",
             Self::Network => "Network",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for PortalType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for PortalType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -522,7 +508,7 @@ impl schemars::JsonSchema for PortalType {
         concat!(module_path!(), "::PortalType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`PortalType`].
@@ -535,7 +521,7 @@ pub(crate) static PORTAL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "portals",
         bases: &[],
         fields: &[],
-        declared_values: <PortalType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <PortalType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

@@ -317,8 +317,7 @@ impl crate::component::MetadataType for MarketSegmentDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MarketSegmentType {
     #[default]
     UI,
@@ -328,10 +327,8 @@ pub enum MarketSegmentType {
     Waterfall,
     Realtime,
     Dynamic,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MarketSegmentType {
+impl crate::declared_enum::DeclaredEnum for MarketSegmentType {
     const DECLARED: &'static [&'static str] = &[
         "UI",
         "DBT",
@@ -353,10 +350,7 @@ impl crate::open_enum::OpenEnum for MarketSegmentType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::UI => "UI",
             Self::DBT => "DBT",
@@ -365,18 +359,17 @@ impl crate::open_enum::OpenEnum for MarketSegmentType {
             Self::Waterfall => "Waterfall",
             Self::Realtime => "Realtime",
             Self::Dynamic => "Dynamic",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MarketSegmentType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MarketSegmentType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -388,7 +381,7 @@ impl schemars::JsonSchema for MarketSegmentType {
         concat!(module_path!(), "::MarketSegmentType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MarketSegmentType`].
@@ -401,7 +394,7 @@ pub(crate) static MARKET_SEGMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "marketing",
         bases: &[],
         fields: &[],
-        declared_values: <MarketSegmentType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <MarketSegmentType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1007,17 +1000,14 @@ impl crate::component::MetadataType for MktDataConnection {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MktDataConnectionAccessType {
     #[default]
     Shared,
     PerUser,
     Personal,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MktDataConnectionAccessType {
+impl crate::declared_enum::DeclaredEnum for MktDataConnectionAccessType {
     const DECLARED: &'static [&'static str] = &["Shared", "PerUser", "Personal"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1027,26 +1017,22 @@ impl crate::open_enum::OpenEnum for MktDataConnectionAccessType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Shared => "Shared",
             Self::PerUser => "PerUser",
             Self::Personal => "Personal",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MktDataConnectionAccessType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MktDataConnectionAccessType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1058,7 +1044,7 @@ impl schemars::JsonSchema for MktDataConnectionAccessType {
         concat!(module_path!(), "::MktDataConnectionAccessType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MktDataConnectionAccessType`].
@@ -1071,7 +1057,8 @@ pub(crate) static MKT_DATA_CONNECTION_ACCESS_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "marketing",
         bases: &[],
         fields: &[],
-        declared_values: <MktDataConnectionAccessType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <MktDataConnectionAccessType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1143,16 +1130,13 @@ impl crate::component::MetadataType for MktDataConnectionCred {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MktDataConnectionMethod {
     #[default]
     Ingress,
     Egress,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MktDataConnectionMethod {
+impl crate::declared_enum::DeclaredEnum for MktDataConnectionMethod {
     const DECLARED: &'static [&'static str] = &["Ingress", "Egress"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1161,25 +1145,21 @@ impl crate::open_enum::OpenEnum for MktDataConnectionMethod {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Ingress => "Ingress",
             Self::Egress => "Egress",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MktDataConnectionMethod {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MktDataConnectionMethod {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1191,7 +1171,7 @@ impl schemars::JsonSchema for MktDataConnectionMethod {
         concat!(module_path!(), "::MktDataConnectionMethod").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MktDataConnectionMethod`].
@@ -1204,7 +1184,7 @@ pub(crate) static MKT_DATA_CONNECTION_METHOD_DESCRIPTOR: crate::descriptor::Type
         feature: "marketing",
         bases: &[],
         fields: &[],
-        declared_values: <MktDataConnectionMethod as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <MktDataConnectionMethod as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1340,8 +1320,7 @@ impl crate::component::MetadataType for MktDataConnectionSrcParam {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MktDataConnectionStatus {
     #[default]
     PROCESSING,
@@ -1353,10 +1332,8 @@ pub enum MktDataConnectionStatus {
     SCHEMAREQUIRED,
     PENDINGWITHADMIN,
     PENDINGWITHADMINEXPIRED,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MktDataConnectionStatus {
+impl crate::declared_enum::DeclaredEnum for MktDataConnectionStatus {
     const DECLARED: &'static [&'static str] = &[
         "PROCESSING",
         "INACTIVE",
@@ -1382,10 +1359,7 @@ impl crate::open_enum::OpenEnum for MktDataConnectionStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::PROCESSING => "PROCESSING",
             Self::INACTIVE => "INACTIVE",
@@ -1396,18 +1370,17 @@ impl crate::open_enum::OpenEnum for MktDataConnectionStatus {
             Self::SCHEMAREQUIRED => "SCHEMA_REQUIRED",
             Self::PENDINGWITHADMIN => "PENDING_WITH_ADMIN",
             Self::PENDINGWITHADMINEXPIRED => "PENDING_WITH_ADMIN_EXPIRED",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MktDataConnectionStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MktDataConnectionStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1419,7 +1392,7 @@ impl schemars::JsonSchema for MktDataConnectionStatus {
         concat!(module_path!(), "::MktDataConnectionStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MktDataConnectionStatus`].
@@ -1432,7 +1405,7 @@ pub(crate) static MKT_DATA_CONNECTION_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "marketing",
         bases: &[],
         fields: &[],
-        declared_values: <MktDataConnectionStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <MktDataConnectionStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1887,15 +1860,12 @@ impl crate::descriptor::Described for MktHierGrpNodeRuleDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MKT_HIER_GRP_NODE_RULE_DEF_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MktHierarchyGroupUsageType {
     #[default]
     MktOps,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MktHierarchyGroupUsageType {
+impl crate::declared_enum::DeclaredEnum for MktHierarchyGroupUsageType {
     const DECLARED: &'static [&'static str] = &["MktOps"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1903,24 +1873,20 @@ impl crate::open_enum::OpenEnum for MktHierarchyGroupUsageType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::MktOps => "MktOps",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MktHierarchyGroupUsageType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MktHierarchyGroupUsageType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1932,7 +1898,7 @@ impl schemars::JsonSchema for MktHierarchyGroupUsageType {
         concat!(module_path!(), "::MktHierarchyGroupUsageType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MktHierarchyGroupUsageType`].
@@ -1945,7 +1911,8 @@ pub(crate) static MKT_HIERARCHY_GROUP_USAGE_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "marketing",
         bases: &[],
         fields: &[],
-        declared_values: <MktHierarchyGroupUsageType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <MktHierarchyGroupUsageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

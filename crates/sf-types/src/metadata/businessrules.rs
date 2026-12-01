@@ -305,8 +305,7 @@ impl crate::component::MetadataType for BusinessHoursEntry {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ContextRuleStatus {
     #[default]
     Draft,
@@ -317,10 +316,8 @@ pub enum ContextRuleStatus {
     ValidationSucceeded,
     ValidationInterrupted,
     Obsolete,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ContextRuleStatus {
+impl crate::declared_enum::DeclaredEnum for ContextRuleStatus {
     const DECLARED: &'static [&'static str] = &[
         "Draft",
         "Inactive",
@@ -344,10 +341,7 @@ impl crate::open_enum::OpenEnum for ContextRuleStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Draft => "Draft",
             Self::Inactive => "Inactive",
@@ -357,18 +351,17 @@ impl crate::open_enum::OpenEnum for ContextRuleStatus {
             Self::ValidationSucceeded => "ValidationSucceeded",
             Self::ValidationInterrupted => "ValidationInterrupted",
             Self::Obsolete => "Obsolete",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ContextRuleStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ContextRuleStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -380,7 +373,7 @@ impl schemars::JsonSchema for ContextRuleStatus {
         concat!(module_path!(), "::ContextRuleStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ContextRuleStatus`].
@@ -393,15 +386,14 @@ pub(crate) static CONTEXT_RULE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "businessrules",
         bases: &[],
         fields: &[],
-        declared_values: <ContextRuleStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ContextRuleStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for ContextRuleStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_RULE_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ContextRuleUsageType {
     #[default]
     UnifiedPromotions,
@@ -413,10 +405,8 @@ pub enum ContextRuleUsageType {
     GlobalPromotionsForRLM,
     ClaimUnderwriting,
     ReferralAssignment,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ContextRuleUsageType {
+impl crate::declared_enum::DeclaredEnum for ContextRuleUsageType {
     const DECLARED: &'static [&'static str] = &[
         "UnifiedPromotions",
         "Default",
@@ -442,10 +432,7 @@ impl crate::open_enum::OpenEnum for ContextRuleUsageType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::UnifiedPromotions => "UnifiedPromotions",
             Self::Default => "Default",
@@ -456,18 +443,17 @@ impl crate::open_enum::OpenEnum for ContextRuleUsageType {
             Self::GlobalPromotionsForRLM => "GlobalPromotionsForRLM",
             Self::ClaimUnderwriting => "ClaimUnderwriting",
             Self::ReferralAssignment => "ReferralAssignment",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ContextRuleUsageType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ContextRuleUsageType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -479,7 +465,7 @@ impl schemars::JsonSchema for ContextRuleUsageType {
         concat!(module_path!(), "::ContextRuleUsageType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ContextRuleUsageType`].
@@ -492,7 +478,7 @@ pub(crate) static CONTEXT_RULE_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "businessrules",
         bases: &[],
         fields: &[],
-        declared_values: <ContextRuleUsageType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ContextRuleUsageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -500,16 +486,13 @@ impl crate::descriptor::Described for ContextRuleUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTEXT_RULE_USAGE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ExecutionType {
     #[default]
     Sequence,
     Priority,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ExecutionType {
+impl crate::declared_enum::DeclaredEnum for ExecutionType {
     const DECLARED: &'static [&'static str] = &["Sequence", "Priority"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -518,25 +501,21 @@ impl crate::open_enum::OpenEnum for ExecutionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Sequence => "Sequence",
             Self::Priority => "Priority",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ExecutionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ExecutionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -548,7 +527,7 @@ impl schemars::JsonSchema for ExecutionType {
         concat!(module_path!(), "::ExecutionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ExecutionType`].
@@ -561,7 +540,7 @@ pub(crate) static EXECUTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "businessrules",
         bases: &[],
         fields: &[],
-        declared_values: <ExecutionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ExecutionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

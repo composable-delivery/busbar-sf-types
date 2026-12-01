@@ -51,12 +51,12 @@ use syn::{Attribute, Expr, ExprLit, Fields, Item, Lit, Meta, Token, Type, UseTre
 
 /// The functions that `deserialize_with` may name, or that a hand-written `impl Deserialize` may
 /// consist of one call to. Each reads a scalar, a unit enum or a string, or reads one structure
-/// at the element it is given, and so counts that element once. `open_enum::deserialize` asks
-/// the deserializer for a string only, as the last test shows.
+/// at the element it is given, and so counts that element once. `declared_enum::deserialize`
+/// asks the deserializer for a string only, as the last test shows.
 const AUDITED_FUNCTIONS: &[&str] = &[
+    "crate::declared_enum::deserialize",
     "crate::empty_element::none_if_empty",
     "crate::enum_list::from_text",
-    "crate::open_enum::deserialize",
     "crate::xsi_value_reader::some",
 ];
 
@@ -781,7 +781,7 @@ fn an_implementation_that_calls_one_audited_function_is_accepted_and_no_other() 
         format!(
             "impl MetadataType for Outer {{}}
              struct Outer {{ kind: Kind }}
-             enum Kind {{ A, Other(String) }}
+             enum Kind {{ A, B(String) }}
              impl<'de> Deserialize<'de> for Kind {{
                  fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {{
                      {body}
@@ -791,18 +791,18 @@ fn an_implementation_that_calls_one_audited_function_is_accepted_and_no_other() 
     };
     assert_eq!(
         reported(&implementation(
-            "crate::open_enum::deserialize(deserializer)"
+            "crate::declared_enum::deserialize(deserializer)"
         )),
         Vec::<String>::new()
     );
     let expected = [
-        "`Kind` (inline.rs): the variant `Other` holds a value",
+        "`Kind` (inline.rs): the variant `B` holds a value",
         "`Kind` has an `impl Deserialize` written by hand",
     ];
     for body in [
         "crate::elsewhere::read(deserializer)",
-        "let kind = crate::open_enum::deserialize(deserializer); kind",
-        "crate::open_enum::deserialize(deserializer, 1)",
+        "let kind = crate::declared_enum::deserialize(deserializer); kind",
+        "crate::declared_enum::deserialize(deserializer, 1)",
     ] {
         assert_eq!(reported(&implementation(body)), expected, "{body}");
     }
@@ -986,27 +986,32 @@ fn quick_xml_counts_an_enum_that_holds_a_value_a_second_time() {
     assert!(error.contains("TooDeeplyNested(1)"), "{error}");
 }
 
-// An enum read through `open_enum::deserialize`, as every generated enum is.
-use busbar_sf_types::sobjects::FieldType as Open;
+// An enum read through `declared_enum::deserialize`, as every generated enum is.
+use busbar_sf_types::sobjects::FieldType as Declared;
 
 #[derive(Debug, serde::Deserialize)]
-struct OpenHolder {
-    kind: Open,
-    kinds: Vec<Open>,
+struct DeclaredHolder {
+    kind: Declared,
+    kinds: Vec<Declared>,
     leaf: Leaf,
 }
 
 #[test]
-fn quick_xml_counts_an_open_enum_not_at_all() {
-    let xml = "<OpenHolder><kind>B</kind><kinds>id</kinds><kinds>C</kinds>\
-               <leaf><text>x</text></leaf></OpenHolder>";
-    // As for a unit enum field, only `OpenHolder` and `leaf` count, whichever variant is read.
-    let holder = read::<OpenHolder>(xml, 2).expect("two structures fit a limit of two");
-    assert_eq!(holder.kind, Open::Other("B".to_owned()));
-    assert_eq!(holder.kinds, [Open::Id, Open::Other("C".to_owned())]);
+fn quick_xml_counts_a_declared_enum_not_at_all() {
+    let xml = "<DeclaredHolder><kind>boolean</kind><kinds>id</kinds><kinds>string</kinds>\
+               <leaf><text>x</text></leaf></DeclaredHolder>";
+    // As for a unit enum field, only `DeclaredHolder` and `leaf` count.
+    let holder = read::<DeclaredHolder>(xml, 2).expect("two structures fit a limit of two");
+    assert_eq!(holder.kind, Declared::Boolean);
+    assert_eq!(holder.kinds, [Declared::Id, Declared::String]);
     assert_eq!(holder.leaf.text, "x");
-    let error = read::<OpenHolder>(xml, 1).expect_err("two structures do not fit a limit of one");
+    let error =
+        read::<DeclaredHolder>(xml, 1).expect_err("two structures do not fit a limit of one");
     assert!(error.contains("TooDeeplyNested(1)"), "{error}");
+    // Text the enum does not declare is refused at the same count, with the text.
+    let undeclared = xml.replace("<kind>boolean</kind>", "<kind>B</kind>");
+    let error = read::<DeclaredHolder>(&undeclared, 2).expect_err("`B` is not declared");
+    assert!(error.contains("unknown variant `B`"), "{error}");
 }
 
 /// Typed reads of a generated self-nesting type through a `Document` parsed under raised limits.

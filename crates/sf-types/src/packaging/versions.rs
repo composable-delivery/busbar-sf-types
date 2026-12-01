@@ -722,18 +722,15 @@ pub(crate) static METADATA_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for MetadataPackage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &METADATA_PACKAGE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MetadataPackagePackageCategory {
     #[default]
     Application,
     Module,
     Package,
     Package2,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MetadataPackagePackageCategory {
+impl crate::declared_enum::DeclaredEnum for MetadataPackagePackageCategory {
     const DECLARED: &'static [&'static str] = &["Application", "Module", "Package", "Package2"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -744,27 +741,23 @@ impl crate::open_enum::OpenEnum for MetadataPackagePackageCategory {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Application => "Application",
             Self::Module => "Module",
             Self::Package => "Package",
             Self::Package2 => "Package2",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MetadataPackagePackageCategory {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MetadataPackagePackageCategory {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -776,7 +769,7 @@ impl schemars::JsonSchema for MetadataPackagePackageCategory {
         concat!(module_path!(), "::MetadataPackagePackageCategory").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MetadataPackagePackageCategory`].
@@ -789,7 +782,8 @@ pub(crate) static METADATA_PACKAGE_PACKAGE_CATEGORY_DESCRIPTOR: crate::descripto
         feature: "packageversions",
         bases: &[],
         fields: &[],
-        declared_values: <MetadataPackagePackageCategory as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <MetadataPackagePackageCategory as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -919,16 +913,13 @@ impl crate::descriptor::Described for MetadataPackageVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &METADATA_PACKAGE_VERSION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MetadataPackageVersionReleaseState {
     #[default]
     Beta,
     Released,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MetadataPackageVersionReleaseState {
+impl crate::declared_enum::DeclaredEnum for MetadataPackageVersionReleaseState {
     const DECLARED: &'static [&'static str] = &["Beta", "Released"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -937,25 +928,21 @@ impl crate::open_enum::OpenEnum for MetadataPackageVersionReleaseState {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Beta => "Beta",
             Self::Released => "Released",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MetadataPackageVersionReleaseState {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MetadataPackageVersionReleaseState {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -967,7 +954,7 @@ impl schemars::JsonSchema for MetadataPackageVersionReleaseState {
         concat!(module_path!(), "::MetadataPackageVersionReleaseState").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MetadataPackageVersionReleaseState`].
@@ -980,7 +967,8 @@ pub(crate) static METADATA_PACKAGE_VERSION_RELEASE_STATE_DESCRIPTOR:
     feature: "packageversions",
     bases: &[],
     fields: &[],
-    declared_values: <MetadataPackageVersionReleaseState as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <MetadataPackageVersionReleaseState as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };

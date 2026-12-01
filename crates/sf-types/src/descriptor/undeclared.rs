@@ -206,9 +206,9 @@ pub fn undeclared_elements(
 /// declares, in document order.
 ///
 /// The document is read, not deserialized: a typed read, such as
-/// [`XmlSerializable::from_metadata_xml`], keeps text an enum does not declare in the enum's
-/// catch-all variant, and this function reports each element that holds such text. The text
-/// itself is not returned.
+/// [`XmlSerializable::from_metadata_xml`], fails at the first text an enum does not declare,
+/// and this function reports each element of the document that holds such text, with its
+/// path.
 ///
 /// The elements are found as [`undeclared_elements`] finds them, with the same root rule,
 /// `xsi:type` rule and local-name comparison, and nothing is checked inside an element that

@@ -100,8 +100,7 @@ pub(crate) static MAP_EXPRESSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for MapExpression {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MAP_EXPRESSION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum RecommendationConditionOperator {
     #[default]
     EQUALS,
@@ -114,10 +113,8 @@ pub enum RecommendationConditionOperator {
     STARTSWITH,
     ENDSWITH,
     CONTAINS,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for RecommendationConditionOperator {
+impl crate::declared_enum::DeclaredEnum for RecommendationConditionOperator {
     const DECLARED: &'static [&'static str] = &[
         "EQUALS",
         "GREATER_THAN",
@@ -145,10 +142,7 @@ impl crate::open_enum::OpenEnum for RecommendationConditionOperator {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::EQUALS => "EQUALS",
             Self::GREATERTHAN => "GREATER_THAN",
@@ -160,18 +154,17 @@ impl crate::open_enum::OpenEnum for RecommendationConditionOperator {
             Self::STARTSWITH => "STARTS_WITH",
             Self::ENDSWITH => "ENDS_WITH",
             Self::CONTAINS => "CONTAINS",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for RecommendationConditionOperator {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for RecommendationConditionOperator {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -183,7 +176,7 @@ impl schemars::JsonSchema for RecommendationConditionOperator {
         concat!(module_path!(), "::RecommendationConditionOperator").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`RecommendationConditionOperator`].
@@ -196,7 +189,8 @@ pub(crate) static RECOMMENDATION_CONDITION_OPERATOR_DESCRIPTOR: crate::descripto
         feature: "nba",
         bases: &[],
         fields: &[],
-        declared_values: <RecommendationConditionOperator as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <RecommendationConditionOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -249,8 +243,7 @@ impl crate::descriptor::Described for RecommendationConditionValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &RECOMMENDATION_CONDITION_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum RecommendationConditionValueType {
     #[default]
     TEXT,
@@ -259,10 +252,8 @@ pub enum RecommendationConditionValueType {
     DATE,
     DATETIME,
     TIME,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for RecommendationConditionValueType {
+impl crate::declared_enum::DeclaredEnum for RecommendationConditionValueType {
     const DECLARED: &'static [&'static str] =
         &["TEXT", "NUMBER", "BOOLEAN", "DATE", "DATE_TIME", "TIME"];
     fn declared(text: &str) -> Option<Self> {
@@ -276,10 +267,7 @@ impl crate::open_enum::OpenEnum for RecommendationConditionValueType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::TEXT => "TEXT",
             Self::NUMBER => "NUMBER",
@@ -287,18 +275,17 @@ impl crate::open_enum::OpenEnum for RecommendationConditionValueType {
             Self::DATE => "DATE",
             Self::DATETIME => "DATE_TIME",
             Self::TIME => "TIME",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for RecommendationConditionValueType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for RecommendationConditionValueType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -310,7 +297,7 @@ impl schemars::JsonSchema for RecommendationConditionValueType {
         concat!(module_path!(), "::RecommendationConditionValueType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`RecommendationConditionValueType`].
@@ -323,7 +310,8 @@ pub(crate) static RECOMMENDATION_CONDITION_VALUE_TYPE_DESCRIPTOR:
     feature: "nba",
     bases: &[],
     fields: &[],
-    declared_values: <RecommendationConditionValueType as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <RecommendationConditionValueType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -2232,16 +2220,13 @@ impl crate::descriptor::Described for StrategyNodeUnionBase {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &STRATEGY_NODE_UNION_BASE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum StrategyReactionType {
     #[default]
     Accepted,
     Rejected,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for StrategyReactionType {
+impl crate::declared_enum::DeclaredEnum for StrategyReactionType {
     const DECLARED: &'static [&'static str] = &["Accepted", "Rejected"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2250,25 +2235,21 @@ impl crate::open_enum::OpenEnum for StrategyReactionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Accepted => "Accepted",
             Self::Rejected => "Rejected",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for StrategyReactionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for StrategyReactionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2280,7 +2261,7 @@ impl schemars::JsonSchema for StrategyReactionType {
         concat!(module_path!(), "::StrategyReactionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`StrategyReactionType`].
@@ -2293,7 +2274,7 @@ pub(crate) static STRATEGY_REACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "nba",
         bases: &[],
         fields: &[],
-        declared_values: <StrategyReactionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <StrategyReactionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

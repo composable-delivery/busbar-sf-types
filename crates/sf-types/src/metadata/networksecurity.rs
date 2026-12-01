@@ -139,8 +139,7 @@ impl crate::component::MetadataType for CorsWhitelistOrigin {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ExternalConnectionStatus {
     #[default]
     Unprovisioned,
@@ -151,10 +150,8 @@ pub enum ExternalConnectionStatus {
     DeletedRemotely,
     TeardownInProgress,
     Ready,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ExternalConnectionStatus {
+impl crate::declared_enum::DeclaredEnum for ExternalConnectionStatus {
     const DECLARED: &'static [&'static str] = &[
         "Unprovisioned",
         "Allocating",
@@ -178,10 +175,7 @@ impl crate::open_enum::OpenEnum for ExternalConnectionStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Unprovisioned => "Unprovisioned",
             Self::Allocating => "Allocating",
@@ -191,18 +185,17 @@ impl crate::open_enum::OpenEnum for ExternalConnectionStatus {
             Self::DeletedRemotely => "DeletedRemotely",
             Self::TeardownInProgress => "TeardownInProgress",
             Self::Ready => "Ready",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ExternalConnectionStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ExternalConnectionStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -214,7 +207,7 @@ impl schemars::JsonSchema for ExternalConnectionStatus {
         concat!(module_path!(), "::ExternalConnectionStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ExternalConnectionStatus`].
@@ -227,7 +220,7 @@ pub(crate) static EXTERNAL_CONNECTION_STATUS_DESCRIPTOR: crate::descriptor::Type
         feature: "networksecurity",
         bases: &[],
         fields: &[],
-        declared_values: <ExternalConnectionStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ExternalConnectionStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -235,16 +228,13 @@ impl crate::descriptor::Described for ExternalConnectionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTERNAL_CONNECTION_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ExternalConnectionType {
     #[default]
     AwsPrivateLink,
     DataCloudPrivateConnection,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ExternalConnectionType {
+impl crate::declared_enum::DeclaredEnum for ExternalConnectionType {
     const DECLARED: &'static [&'static str] = &["AwsPrivateLink", "DataCloudPrivateConnection"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -253,25 +243,21 @@ impl crate::open_enum::OpenEnum for ExternalConnectionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::AwsPrivateLink => "AwsPrivateLink",
             Self::DataCloudPrivateConnection => "DataCloudPrivateConnection",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ExternalConnectionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ExternalConnectionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -283,7 +269,7 @@ impl schemars::JsonSchema for ExternalConnectionType {
         concat!(module_path!(), "::ExternalConnectionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ExternalConnectionType`].
@@ -296,7 +282,7 @@ pub(crate) static EXTERNAL_CONNECTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "networksecurity",
         bases: &[],
         fields: &[],
-        declared_values: <ExternalConnectionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ExternalConnectionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -304,15 +290,12 @@ impl crate::descriptor::Described for ExternalConnectionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTERNAL_CONNECTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum IPAddressFeature {
     #[default]
     EmailIpFiltering,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for IPAddressFeature {
+impl crate::declared_enum::DeclaredEnum for IPAddressFeature {
     const DECLARED: &'static [&'static str] = &["EmailIpFiltering"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -320,24 +303,20 @@ impl crate::open_enum::OpenEnum for IPAddressFeature {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::EmailIpFiltering => "EmailIpFiltering",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for IPAddressFeature {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for IPAddressFeature {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -349,7 +328,7 @@ impl schemars::JsonSchema for IPAddressFeature {
         concat!(module_path!(), "::IPAddressFeature").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`IPAddressFeature`].
@@ -362,7 +341,7 @@ pub(crate) static IP_ADDRESS_FEATURE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "networksecurity",
         bases: &[],
         fields: &[],
-        declared_values: <IPAddressFeature as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <IPAddressFeature as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -496,16 +475,13 @@ impl crate::component::MetadataType for IPAddressRange {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum IPAddressUsageScope {
     #[default]
     Exclusion,
     Inclusion,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for IPAddressUsageScope {
+impl crate::declared_enum::DeclaredEnum for IPAddressUsageScope {
     const DECLARED: &'static [&'static str] = &["Exclusion", "Inclusion"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -514,25 +490,21 @@ impl crate::open_enum::OpenEnum for IPAddressUsageScope {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Exclusion => "Exclusion",
             Self::Inclusion => "Inclusion",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for IPAddressUsageScope {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for IPAddressUsageScope {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -544,7 +516,7 @@ impl schemars::JsonSchema for IPAddressUsageScope {
         concat!(module_path!(), "::IPAddressUsageScope").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`IPAddressUsageScope`].
@@ -557,7 +529,7 @@ pub(crate) static IP_ADDRESS_USAGE_SCOPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "networksecurity",
         bases: &[],
         fields: &[],
-        declared_values: <IPAddressUsageScope as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <IPAddressUsageScope as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -565,17 +537,14 @@ impl crate::descriptor::Described for IPAddressUsageScope {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &IP_ADDRESS_USAGE_SCOPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum InboundConnPropertyName {
     #[default]
     Region,
     AwsVpcEndpointId,
     SourceIpRanges,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for InboundConnPropertyName {
+impl crate::declared_enum::DeclaredEnum for InboundConnPropertyName {
     const DECLARED: &'static [&'static str] = &["Region", "AwsVpcEndpointId", "SourceIpRanges"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -585,26 +554,22 @@ impl crate::open_enum::OpenEnum for InboundConnPropertyName {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Region => "Region",
             Self::AwsVpcEndpointId => "AwsVpcEndpointId",
             Self::SourceIpRanges => "SourceIpRanges",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for InboundConnPropertyName {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for InboundConnPropertyName {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -616,7 +581,7 @@ impl schemars::JsonSchema for InboundConnPropertyName {
         concat!(module_path!(), "::InboundConnPropertyName").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`InboundConnPropertyName`].
@@ -629,7 +594,7 @@ pub(crate) static INBOUND_CONN_PROPERTY_NAME_DESCRIPTOR: crate::descriptor::Type
         feature: "networksecurity",
         bases: &[],
         fields: &[],
-        declared_values: <InboundConnPropertyName as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <InboundConnPropertyName as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -790,8 +755,7 @@ impl crate::component::MetadataType for InboundNetworkConnection {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum OutboundConnPropertyName {
     #[default]
     Region,
@@ -813,10 +777,8 @@ pub enum OutboundConnPropertyName {
     EndpointServiceVariant,
     AssociatedPNRId,
     AzureResourceId,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for OutboundConnPropertyName {
+impl crate::declared_enum::DeclaredEnum for OutboundConnPropertyName {
     const DECLARED: &'static [&'static str] = &[
         "Region",
         "AwsVpcEndpointId",
@@ -872,10 +834,7 @@ impl crate::open_enum::OpenEnum for OutboundConnPropertyName {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Region => "Region",
             Self::AwsVpcEndpointId => "AwsVpcEndpointId",
@@ -904,18 +863,17 @@ impl crate::open_enum::OpenEnum for OutboundConnPropertyName {
             Self::EndpointServiceVariant => "EndpointServiceVariant",
             Self::AssociatedPNRId => "AssociatedPNRId",
             Self::AzureResourceId => "AzureResourceId",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for OutboundConnPropertyName {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for OutboundConnPropertyName {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -927,7 +885,7 @@ impl schemars::JsonSchema for OutboundConnPropertyName {
         concat!(module_path!(), "::OutboundConnPropertyName").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`OutboundConnPropertyName`].
@@ -940,7 +898,7 @@ pub(crate) static OUTBOUND_CONN_PROPERTY_NAME_DESCRIPTOR: crate::descriptor::Typ
         feature: "networksecurity",
         bases: &[],
         fields: &[],
-        declared_values: <OutboundConnPropertyName as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <OutboundConnPropertyName as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

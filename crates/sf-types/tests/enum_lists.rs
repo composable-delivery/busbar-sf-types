@@ -1,12 +1,13 @@
 //! A list of enum values reads each item from the text of its element and writes one element per
-//! item, as a single enum field does. A value that is not declared is the catch-all variant
-//! with its text; empty text is an error.
+//! item, as a single enum field does. A value that is not declared, empty text included, is an
+//! error that holds the text and lists the declared values.
 
 use busbar_sf_types::common::{FormFactor, ReportSummaryType};
+use busbar_sf_types::declared_enum::DeclaredEnum;
 use busbar_sf_types::metadata::applications::CustomApplication;
 use busbar_sf_types::metadata::reports::{Report, ReportColumn, ReportFormat};
-use busbar_sf_types::open_enum::OpenEnum;
-use busbar_sf_types::traits::XmlSerializable;
+use busbar_sf_types::traits::{XmlError, XmlSerializable};
+use std::error::Error;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 
@@ -32,6 +33,37 @@ fn parse_column(column: &str) -> ReportColumn {
         .unwrap_or_else(|error| panic!("{column:?}: {error}"));
     assert_eq!(report.columns.len(), 1, "{column:?}");
     report.columns.remove(0)
+}
+
+/// The cause of the refusal of a `Report` whose single column holds `column`.
+fn column_refusal(column: &str) -> String {
+    refusal(Report::from_metadata_xml(&report(column)), column)
+}
+
+/// The cause of a read of `what` that must fail, as text.
+fn refusal<T: std::fmt::Debug>(result: Result<T, XmlError>, what: &str) -> String {
+    let error = result.expect_err(what);
+    assert_eq!(error.to_string(), "the document does not deserialize");
+    error
+        .source()
+        .unwrap_or_else(|| panic!("{what:?}: {error:?} has no source"))
+        .to_string()
+}
+
+/// Asserts that `message` says `text` is not a value of the enum `T`: it holds the text and
+/// every value `T` declares.
+fn assert_names_undeclared<T: DeclaredEnum>(message: &str, text: &str) {
+    assert!(
+        message.contains(&format!("unknown variant `{text}`, expected one of ")),
+        "{text:?}: {message}"
+    );
+    assert!(!T::DECLARED.is_empty());
+    for declared in T::DECLARED {
+        assert!(
+            message.contains(&format!("`{declared}`")),
+            "{text:?}: {declared} is not in: {message}"
+        );
+    }
 }
 
 #[test]
@@ -111,32 +143,14 @@ fn the_list_on_a_second_column_is_read_separately() {
     );
 }
 
-/// An item that is not a declared value is the catch-all variant with its text, and is written
-/// back as that text.
+/// An item that is not a declared value is an error that holds its text and lists the
+/// declared values, whatever the items around it.
 #[test]
-fn an_undeclared_item_is_other_with_its_text() {
-    let column = parse_column(
+fn an_undeclared_item_is_an_error_that_holds_it_and_lists_the_declared_values() {
+    let message = column_refusal(
         "<aggregateTypes>Sum</aggregateTypes><aggregateTypes>Mean</aggregateTypes><field>X</field>",
     );
-    assert_eq!(
-        column.aggregate_types,
-        [
-            ReportSummaryType::Sum,
-            ReportSummaryType::Other("Mean".to_owned())
-        ]
-    );
-    let report = Report {
-        columns: vec![column],
-        ..Report::default()
-    };
-    let written = report.to_metadata_xml().expect("a writable report");
-    assert!(
-        written
-            .contains("<aggregateTypes>Sum</aggregateTypes><aggregateTypes>Mean</aggregateTypes>"),
-        "{written}"
-    );
-    let reparsed = Report::from_metadata_xml(&written).expect("the written document parses");
-    assert_eq!(reparsed, report);
+    assert_names_undeclared::<ReportSummaryType>(&message, "Mean");
 }
 
 /// The element's name is not mistaken for the item: the item is the element's text.
@@ -144,11 +158,8 @@ fn an_undeclared_item_is_other_with_its_text() {
 fn the_element_name_is_not_a_variant() {
     let column = parse_column("<aggregateTypes>Average</aggregateTypes><field>X</field>");
     assert_eq!(column.aggregate_types, [ReportSummaryType::Average]);
-    let column = parse_column("<aggregateTypes>aggregateTypes</aggregateTypes><field>X</field>");
-    assert_eq!(
-        column.aggregate_types,
-        [ReportSummaryType::Other("aggregateTypes".to_owned())]
-    );
+    let message = column_refusal("<aggregateTypes>aggregateTypes</aggregateTypes><field>X</field>");
+    assert_names_undeclared::<ReportSummaryType>(&message, "aggregateTypes");
 }
 
 #[test]
@@ -169,11 +180,8 @@ fn an_empty_item_is_an_error() {
 /// declared value it pads.
 #[test]
 fn an_item_is_not_trimmed() {
-    let column = parse_column("<aggregateTypes> Sum </aggregateTypes><field>X</field>");
-    assert_eq!(
-        column.aggregate_types,
-        [ReportSummaryType::Other(" Sum ".to_owned())]
-    );
+    let message = column_refusal("<aggregateTypes> Sum </aggregateTypes><field>X</field>");
+    assert_names_undeclared::<ReportSummaryType>(&message, " Sum ");
 }
 
 #[test]
@@ -227,19 +235,15 @@ fn a_single_enum_field_still_reads_its_text() {
     assert_eq!(parsed.format, ReportFormat::Summary);
 }
 
-/// Every declared value reads to its own variant, never to the catch-all, in XML and in JSON,
-/// and is written as its text.
+/// Every declared value reads to its own variant, in XML and in JSON, and is written as its
+/// text.
 #[test]
 fn every_declared_value_reads_to_its_own_variant() {
     assert!(!ReportFormat::DECLARED.is_empty());
     for text in ReportFormat::DECLARED {
         let xml = document("Report", &format!("<format>{text}</format>"));
         let parsed = Report::from_metadata_xml(&xml).unwrap_or_else(|e| panic!("{text}: {e}"));
-        assert!(
-            !matches!(parsed.format, ReportFormat::Other(_)),
-            "{text}: {:?}",
-            parsed.format
-        );
+        assert_eq!(ReportFormat::declared(text), Some(parsed.format), "{text}");
         assert_eq!(parsed.format.as_str(), *text);
         let written = parsed.to_metadata_xml().expect("a writable report");
         assert!(
@@ -251,40 +255,50 @@ fn every_declared_value_reads_to_its_own_variant() {
             serde_json::from_value(serde_json::json!(text)).expect("deserializes");
         assert_eq!(json, parsed.format, "{text}");
         assert_eq!(
-            serde_json::to_value(&json).expect("serializes"),
+            serde_json::to_value(json).expect("serializes"),
             serde_json::json!(text)
         );
     }
 }
 
-/// A single enum field reads a value it does not declare as the catch-all variant with the
-/// exact text, in XML and in JSON, and writes that text back.
+/// A single enum field refuses a value it does not declare, in XML and in JSON, with an error
+/// that holds the exact text, references resolved, and lists the declared values.
 #[test]
-fn a_single_enum_field_keeps_an_undeclared_value() {
+fn a_single_enum_field_refuses_an_undeclared_value_and_names_it() {
     let text = "Matrix & Pivot <2027>";
     let escaped = "Matrix &amp; Pivot &lt;2027&gt;";
     let xml = document("Report", &format!("<format>{escaped}</format>"));
-    let parsed = Report::from_metadata_xml(&xml).expect("a valid document");
-    assert_eq!(parsed.format, ReportFormat::Other(text.to_owned()));
-    assert_eq!(parsed.format.as_str(), text);
-    let written = parsed.to_metadata_xml().expect("a writable report");
-    assert!(
-        written.contains(&format!("<format>{escaped}</format>")),
-        "{written}"
-    );
-    let reparsed = Report::from_metadata_xml(&written).expect("the written document parses");
-    assert_eq!(reparsed, parsed);
+    let message = refusal(Report::from_metadata_xml(&xml), text);
+    assert_names_undeclared::<ReportFormat>(&message, text);
 
-    let json: ReportFormat = serde_json::from_value(serde_json::json!(text)).expect("deserializes");
-    assert_eq!(json, ReportFormat::Other(text.to_owned()));
+    let message = serde_json::from_value::<ReportFormat>(serde_json::json!(text))
+        .expect_err(text)
+        .to_string();
     assert_eq!(
-        serde_json::to_value(&json).expect("serializes"),
-        serde_json::json!(text)
+        message,
+        "unknown variant `Matrix & Pivot <2027>`, expected one of \
+         `MultiBlock`, `Matrix`, `Summary`, `Tabular`"
     );
+    assert_names_undeclared::<ReportFormat>(&message, text);
 }
 
-/// Empty or whitespace-only text is not a value of a required enum field: it is an error, not
-/// the catch-all variant holding it.
+/// A `match` with an arm for each declared value and no wildcard: it compiles only while the
+/// enum has no other variant.
+#[test]
+fn a_match_on_the_declared_values_is_exhaustive() {
+    for text in ReportFormat::DECLARED {
+        let format = ReportFormat::declared(text).expect("a declared value");
+        let matched = match format {
+            ReportFormat::MultiBlock => "MultiBlock",
+            ReportFormat::Matrix => "Matrix",
+            ReportFormat::Summary => "Summary",
+            ReportFormat::Tabular => "Tabular",
+        };
+        assert_eq!(matched, *text);
+    }
+}
+
+/// Empty or whitespace-only text is not a value of a required enum field: it is an error.
 #[test]
 fn a_single_enum_field_refuses_empty_text() {
     for format in ["<format></format>", "<format/>", "<format>  </format>"] {
@@ -325,18 +339,11 @@ fn json_is_an_array_of_strings() {
 }
 
 #[test]
-fn json_reads_an_undeclared_item_as_other_and_writes_its_text() {
-    let column: ReportColumn =
-        serde_json::from_str(r#"{"aggregateTypes":["Sum","Mean"]}"#).expect("deserializes");
-    assert_eq!(
-        column.aggregate_types,
-        [
-            ReportSummaryType::Sum,
-            ReportSummaryType::Other("Mean".to_owned())
-        ]
-    );
-    let value = serde_json::to_value(&column).expect("serializes");
-    assert_eq!(value["aggregateTypes"], serde_json::json!(["Sum", "Mean"]));
+fn json_refuses_an_undeclared_item_and_names_it() {
+    let message = serde_json::from_str::<ReportColumn>(r#"{"aggregateTypes":["Sum","Mean"]}"#)
+        .expect_err("`Mean` is not declared")
+        .to_string();
+    assert_names_undeclared::<ReportSummaryType>(&message, "Mean");
 }
 
 #[test]

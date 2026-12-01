@@ -264,16 +264,13 @@ impl crate::component::MetadataType for IdentityRsolDataSyncDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum IntegrationDataObjectType {
     #[default]
     FinancialAccount,
     Individual,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for IntegrationDataObjectType {
+impl crate::declared_enum::DeclaredEnum for IntegrationDataObjectType {
     const DECLARED: &'static [&'static str] = &["FinancialAccount", "Individual"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -282,25 +279,21 @@ impl crate::open_enum::OpenEnum for IntegrationDataObjectType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::FinancialAccount => "FinancialAccount",
             Self::Individual => "Individual",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for IntegrationDataObjectType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for IntegrationDataObjectType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -312,7 +305,7 @@ impl schemars::JsonSchema for IntegrationDataObjectType {
         concat!(module_path!(), "::IntegrationDataObjectType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`IntegrationDataObjectType`].
@@ -325,7 +318,8 @@ pub(crate) static INTEGRATION_DATA_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
-        declared_values: <IntegrationDataObjectType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <IntegrationDataObjectType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -333,15 +327,12 @@ impl crate::descriptor::Described for IntegrationDataObjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &INTEGRATION_DATA_OBJECT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum IntegrationDataProcessorType {
     #[default]
     Flow,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for IntegrationDataProcessorType {
+impl crate::declared_enum::DeclaredEnum for IntegrationDataProcessorType {
     const DECLARED: &'static [&'static str] = &["Flow"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -349,24 +340,20 @@ impl crate::open_enum::OpenEnum for IntegrationDataProcessorType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Flow => "Flow",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for IntegrationDataProcessorType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for IntegrationDataProcessorType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -378,7 +365,7 @@ impl schemars::JsonSchema for IntegrationDataProcessorType {
         concat!(module_path!(), "::IntegrationDataProcessorType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`IntegrationDataProcessorType`].
@@ -391,7 +378,8 @@ pub(crate) static INTEGRATION_DATA_PROCESSOR_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
-        declared_values: <IntegrationDataProcessorType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <IntegrationDataProcessorType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -399,16 +387,13 @@ impl crate::descriptor::Described for IntegrationDataProcessorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &INTEGRATION_DATA_PROCESSOR_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum IntegrationDataStatus {
     #[default]
     Active,
     Inactive,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for IntegrationDataStatus {
+impl crate::declared_enum::DeclaredEnum for IntegrationDataStatus {
     const DECLARED: &'static [&'static str] = &["Active", "Inactive"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -417,25 +402,21 @@ impl crate::open_enum::OpenEnum for IntegrationDataStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Active => "Active",
             Self::Inactive => "Inactive",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for IntegrationDataStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for IntegrationDataStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -447,7 +428,7 @@ impl schemars::JsonSchema for IntegrationDataStatus {
         concat!(module_path!(), "::IntegrationDataStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`IntegrationDataStatus`].
@@ -460,7 +441,7 @@ pub(crate) static INTEGRATION_DATA_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
-        declared_values: <IntegrationDataStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <IntegrationDataStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -713,8 +694,7 @@ impl crate::component::MetadataType for MeetingPlaybookDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MeetingPlaybookStageTextType {
     #[default]
     MeetingSummaryPrompt,
@@ -732,10 +712,8 @@ pub enum MeetingPlaybookStageTextType {
     MeetingDiscussionGuide,
     PostMeetingActionPrompt,
     MeetingFollowup,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MeetingPlaybookStageTextType {
+impl crate::declared_enum::DeclaredEnum for MeetingPlaybookStageTextType {
     const DECLARED: &'static [&'static str] = &[
         "MeetingSummaryPrompt",
         "AgendaPrompt",
@@ -773,10 +751,7 @@ impl crate::open_enum::OpenEnum for MeetingPlaybookStageTextType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::MeetingSummaryPrompt => "MeetingSummaryPrompt",
             Self::AgendaPrompt => "AgendaPrompt",
@@ -793,18 +768,17 @@ impl crate::open_enum::OpenEnum for MeetingPlaybookStageTextType {
             Self::MeetingDiscussionGuide => "MeetingDiscussionGuide",
             Self::PostMeetingActionPrompt => "PostMeetingActionPrompt",
             Self::MeetingFollowup => "MeetingFollowup",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MeetingPlaybookStageTextType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MeetingPlaybookStageTextType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -816,7 +790,7 @@ impl schemars::JsonSchema for MeetingPlaybookStageTextType {
         concat!(module_path!(), "::MeetingPlaybookStageTextType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MeetingPlaybookStageTextType`].
@@ -829,7 +803,8 @@ pub(crate) static MEETING_PLAYBOOK_STAGE_TEXT_TYPE_DESCRIPTOR: crate::descriptor
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
-        declared_values: <MeetingPlaybookStageTextType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <MeetingPlaybookStageTextType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -837,17 +812,14 @@ impl crate::descriptor::Described for MeetingPlaybookStageTextType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MEETING_PLAYBOOK_STAGE_TEXT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MeetingPlaybookStageType {
     #[default]
     PreMeeting,
     InSession,
     PostMeeting,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MeetingPlaybookStageType {
+impl crate::declared_enum::DeclaredEnum for MeetingPlaybookStageType {
     const DECLARED: &'static [&'static str] = &["PreMeeting", "InSession", "PostMeeting"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -857,26 +829,22 @@ impl crate::open_enum::OpenEnum for MeetingPlaybookStageType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::PreMeeting => "PreMeeting",
             Self::InSession => "InSession",
             Self::PostMeeting => "PostMeeting",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MeetingPlaybookStageType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MeetingPlaybookStageType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -888,7 +856,7 @@ impl schemars::JsonSchema for MeetingPlaybookStageType {
         concat!(module_path!(), "::MeetingPlaybookStageType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MeetingPlaybookStageType`].
@@ -901,7 +869,7 @@ pub(crate) static MEETING_PLAYBOOK_STAGE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "einsteinforfinancialservices",
         bases: &[],
         fields: &[],
-        declared_values: <MeetingPlaybookStageType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <MeetingPlaybookStageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

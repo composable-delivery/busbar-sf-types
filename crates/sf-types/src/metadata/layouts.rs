@@ -523,8 +523,7 @@ impl crate::descriptor::Described for FeedLayoutComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FEED_LAYOUT_COMPONENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FeedLayoutComponentType {
     #[default]
     HelpAndToolLinks,
@@ -536,10 +535,8 @@ pub enum FeedLayoutComponentType {
     Topics,
     CaseUnifiedFiles,
     Visualforce,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FeedLayoutComponentType {
+impl crate::declared_enum::DeclaredEnum for FeedLayoutComponentType {
     const DECLARED: &'static [&'static str] = &[
         "HelpAndToolLinks",
         "CustomButtons",
@@ -565,10 +562,7 @@ impl crate::open_enum::OpenEnum for FeedLayoutComponentType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::HelpAndToolLinks => "HelpAndToolLinks",
             Self::CustomButtons => "CustomButtons",
@@ -579,18 +573,17 @@ impl crate::open_enum::OpenEnum for FeedLayoutComponentType {
             Self::Topics => "Topics",
             Self::CaseUnifiedFiles => "CaseUnifiedFiles",
             Self::Visualforce => "Visualforce",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FeedLayoutComponentType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FeedLayoutComponentType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -602,7 +595,7 @@ impl schemars::JsonSchema for FeedLayoutComponentType {
         concat!(module_path!(), "::FeedLayoutComponentType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FeedLayoutComponentType`].
@@ -615,7 +608,7 @@ pub(crate) static FEED_LAYOUT_COMPONENT_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "layouts",
         bases: &[],
         fields: &[],
-        declared_values: <FeedLayoutComponentType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FeedLayoutComponentType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -687,17 +680,14 @@ pub(crate) static FEED_LAYOUT_FILTER_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for FeedLayoutFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FEED_LAYOUT_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FeedLayoutFilterPosition {
     #[default]
     CenterDropDown,
     LeftFixed,
     LeftFloat,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FeedLayoutFilterPosition {
+impl crate::declared_enum::DeclaredEnum for FeedLayoutFilterPosition {
     const DECLARED: &'static [&'static str] = &["CenterDropDown", "LeftFixed", "LeftFloat"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -707,26 +697,22 @@ impl crate::open_enum::OpenEnum for FeedLayoutFilterPosition {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::CenterDropDown => "CenterDropDown",
             Self::LeftFixed => "LeftFixed",
             Self::LeftFloat => "LeftFloat",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FeedLayoutFilterPosition {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FeedLayoutFilterPosition {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -738,7 +724,7 @@ impl schemars::JsonSchema for FeedLayoutFilterPosition {
         concat!(module_path!(), "::FeedLayoutFilterPosition").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FeedLayoutFilterPosition`].
@@ -751,7 +737,7 @@ pub(crate) static FEED_LAYOUT_FILTER_POSITION_DESCRIPTOR: crate::descriptor::Typ
         feature: "layouts",
         bases: &[],
         fields: &[],
-        declared_values: <FeedLayoutFilterPosition as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FeedLayoutFilterPosition as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -759,17 +745,14 @@ impl crate::descriptor::Described for FeedLayoutFilterPosition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FEED_LAYOUT_FILTER_POSITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum FeedLayoutFilterType {
     #[default]
     AllUpdates,
     FeedItemType,
     Custom,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for FeedLayoutFilterType {
+impl crate::declared_enum::DeclaredEnum for FeedLayoutFilterType {
     const DECLARED: &'static [&'static str] = &["AllUpdates", "FeedItemType", "Custom"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -779,26 +762,22 @@ impl crate::open_enum::OpenEnum for FeedLayoutFilterType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::AllUpdates => "AllUpdates",
             Self::FeedItemType => "FeedItemType",
             Self::Custom => "Custom",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for FeedLayoutFilterType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for FeedLayoutFilterType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -810,7 +789,7 @@ impl schemars::JsonSchema for FeedLayoutFilterType {
         concat!(module_path!(), "::FeedLayoutFilterType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`FeedLayoutFilterType`].
@@ -823,7 +802,7 @@ pub(crate) static FEED_LAYOUT_FILTER_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "layouts",
         bases: &[],
         fields: &[],
-        declared_values: <FeedLayoutFilterType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <FeedLayoutFilterType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1248,16 +1227,13 @@ pub(crate) static LAYOUT_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for LayoutColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_COLUMN_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LayoutHeader {
     #[default]
     PersonalTagging,
     PublicTagging,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LayoutHeader {
+impl crate::declared_enum::DeclaredEnum for LayoutHeader {
     const DECLARED: &'static [&'static str] = &["PersonalTagging", "PublicTagging"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1266,25 +1242,21 @@ impl crate::open_enum::OpenEnum for LayoutHeader {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::PersonalTagging => "PersonalTagging",
             Self::PublicTagging => "PublicTagging",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LayoutHeader {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LayoutHeader {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1296,7 +1268,7 @@ impl schemars::JsonSchema for LayoutHeader {
         concat!(module_path!(), "::LayoutHeader").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LayoutHeader`].
@@ -1309,7 +1281,7 @@ pub(crate) static LAYOUT_HEADER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "layouts",
         bases: &[],
         fields: &[],
-        declared_values: <LayoutHeader as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <LayoutHeader as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2056,17 +2028,14 @@ impl crate::descriptor::Described for ReportChartComponentLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ReportChartComponentSize {
     #[default]
     SMALL,
     MEDIUM,
     LARGE,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ReportChartComponentSize {
+impl crate::declared_enum::DeclaredEnum for ReportChartComponentSize {
     const DECLARED: &'static [&'static str] = &["SMALL", "MEDIUM", "LARGE"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2076,26 +2045,22 @@ impl crate::open_enum::OpenEnum for ReportChartComponentSize {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::SMALL => "SMALL",
             Self::MEDIUM => "MEDIUM",
             Self::LARGE => "LARGE",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ReportChartComponentSize {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ReportChartComponentSize {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2107,7 +2072,7 @@ impl schemars::JsonSchema for ReportChartComponentSize {
         concat!(module_path!(), "::ReportChartComponentSize").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ReportChartComponentSize`].
@@ -2120,7 +2085,7 @@ pub(crate) static REPORT_CHART_COMPONENT_SIZE_DESCRIPTOR: crate::descriptor::Typ
         feature: "layouts",
         bases: &[],
         fields: &[],
-        declared_values: <ReportChartComponentSize as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ReportChartComponentSize as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2498,8 +2463,7 @@ pub(crate) static SUMMARY_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for SummaryLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUMMARY_LAYOUT_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum SummaryLayoutStyle {
     #[default]
     Default,
@@ -2512,10 +2476,8 @@ pub enum SummaryLayoutStyle {
     QuickActionLayoutLeftRight,
     QuickActionLayoutTopDown,
     PathAssistant,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for SummaryLayoutStyle {
+impl crate::declared_enum::DeclaredEnum for SummaryLayoutStyle {
     const DECLARED: &'static [&'static str] = &[
         "Default",
         "QuoteTemplate",
@@ -2543,10 +2505,7 @@ impl crate::open_enum::OpenEnum for SummaryLayoutStyle {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Default => "Default",
             Self::QuoteTemplate => "QuoteTemplate",
@@ -2558,18 +2517,17 @@ impl crate::open_enum::OpenEnum for SummaryLayoutStyle {
             Self::QuickActionLayoutLeftRight => "QuickActionLayoutLeftRight",
             Self::QuickActionLayoutTopDown => "QuickActionLayoutTopDown",
             Self::PathAssistant => "PathAssistant",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for SummaryLayoutStyle {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for SummaryLayoutStyle {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2581,7 +2539,7 @@ impl schemars::JsonSchema for SummaryLayoutStyle {
         concat!(module_path!(), "::SummaryLayoutStyle").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`SummaryLayoutStyle`].
@@ -2594,7 +2552,7 @@ pub(crate) static SUMMARY_LAYOUT_STYLE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "layouts",
         bases: &[],
         fields: &[],
-        declared_values: <SummaryLayoutStyle as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <SummaryLayoutStyle as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

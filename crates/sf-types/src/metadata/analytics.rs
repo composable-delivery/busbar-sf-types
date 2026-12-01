@@ -203,16 +203,13 @@ impl crate::descriptor::Described for AnalyticSnapshotMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ANALYTIC_SNAPSHOT_MAPPING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AnalyticsActionEventType {
     #[default]
     Click,
     Select,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AnalyticsActionEventType {
+impl crate::declared_enum::DeclaredEnum for AnalyticsActionEventType {
     const DECLARED: &'static [&'static str] = &["click", "select"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -221,25 +218,21 @@ impl crate::open_enum::OpenEnum for AnalyticsActionEventType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Click => "click",
             Self::Select => "select",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AnalyticsActionEventType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AnalyticsActionEventType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -251,7 +244,7 @@ impl schemars::JsonSchema for AnalyticsActionEventType {
         concat!(module_path!(), "::AnalyticsActionEventType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AnalyticsActionEventType`].
@@ -264,7 +257,7 @@ pub(crate) static ANALYTICS_ACTION_EVENT_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "analytics",
         bases: &[],
         fields: &[],
-        declared_values: <AnalyticsActionEventType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <AnalyticsActionEventType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -272,8 +265,7 @@ impl crate::descriptor::Described for AnalyticsActionEventType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ANALYTICS_ACTION_EVENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AnalyticsActionType {
     #[default]
     Recordaction,
@@ -281,10 +273,8 @@ pub enum AnalyticsActionType {
     Navigate,
     Parameter,
     Filter,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AnalyticsActionType {
+impl crate::declared_enum::DeclaredEnum for AnalyticsActionType {
     const DECLARED: &'static [&'static str] =
         &["recordaction", "flow", "navigate", "parameter", "filter"];
     fn declared(text: &str) -> Option<Self> {
@@ -297,28 +287,24 @@ impl crate::open_enum::OpenEnum for AnalyticsActionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Recordaction => "recordaction",
             Self::Flow => "flow",
             Self::Navigate => "navigate",
             Self::Parameter => "parameter",
             Self::Filter => "filter",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AnalyticsActionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AnalyticsActionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -330,7 +316,7 @@ impl schemars::JsonSchema for AnalyticsActionType {
         concat!(module_path!(), "::AnalyticsActionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AnalyticsActionType`].
@@ -343,7 +329,7 @@ pub(crate) static ANALYTICS_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "analytics",
         bases: &[],
         fields: &[],
-        declared_values: <AnalyticsActionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <AnalyticsActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -478,16 +464,13 @@ impl crate::component::MetadataType for AnalyticsAgentDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AnalyticsAgentDefinitionMode {
     #[default]
     ACCURACY,
     PERFORMANCE,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AnalyticsAgentDefinitionMode {
+impl crate::declared_enum::DeclaredEnum for AnalyticsAgentDefinitionMode {
     const DECLARED: &'static [&'static str] = &["ACCURACY", "PERFORMANCE"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -496,25 +479,21 @@ impl crate::open_enum::OpenEnum for AnalyticsAgentDefinitionMode {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ACCURACY => "ACCURACY",
             Self::PERFORMANCE => "PERFORMANCE",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AnalyticsAgentDefinitionMode {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AnalyticsAgentDefinitionMode {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -526,7 +505,7 @@ impl schemars::JsonSchema for AnalyticsAgentDefinitionMode {
         concat!(module_path!(), "::AnalyticsAgentDefinitionMode").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AnalyticsAgentDefinitionMode`].
@@ -539,7 +518,8 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_MODE_DESCRIPTOR: crate::descriptor:
         feature: "analytics",
         bases: &[],
         fields: &[],
-        declared_values: <AnalyticsAgentDefinitionMode as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <AnalyticsAgentDefinitionMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -547,15 +527,12 @@ impl crate::descriptor::Described for AnalyticsAgentDefinitionMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ANALYTICS_AGENT_DEFINITION_MODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AnalyticsAgentDefinitionType {
     #[default]
     REASONINGMODE,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AnalyticsAgentDefinitionType {
+impl crate::declared_enum::DeclaredEnum for AnalyticsAgentDefinitionType {
     const DECLARED: &'static [&'static str] = &["REASONING_MODE"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -563,24 +540,20 @@ impl crate::open_enum::OpenEnum for AnalyticsAgentDefinitionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::REASONINGMODE => "REASONING_MODE",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AnalyticsAgentDefinitionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AnalyticsAgentDefinitionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -592,7 +565,7 @@ impl schemars::JsonSchema for AnalyticsAgentDefinitionType {
         concat!(module_path!(), "::AnalyticsAgentDefinitionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AnalyticsAgentDefinitionType`].
@@ -605,7 +578,8 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "analytics",
         bases: &[],
         fields: &[],
-        declared_values: <AnalyticsAgentDefinitionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <AnalyticsAgentDefinitionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1365,16 +1339,13 @@ impl crate::descriptor::Described for AnalyticsDashboardPage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AnalyticsDashboardType {
     #[default]
     Classic,
     DataApp,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AnalyticsDashboardType {
+impl crate::declared_enum::DeclaredEnum for AnalyticsDashboardType {
     const DECLARED: &'static [&'static str] = &["Classic", "DataApp"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1383,25 +1354,21 @@ impl crate::open_enum::OpenEnum for AnalyticsDashboardType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Classic => "Classic",
             Self::DataApp => "DataApp",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AnalyticsDashboardType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AnalyticsDashboardType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1413,7 +1380,7 @@ impl schemars::JsonSchema for AnalyticsDashboardType {
         concat!(module_path!(), "::AnalyticsDashboardType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AnalyticsDashboardType`].
@@ -1426,7 +1393,7 @@ pub(crate) static ANALYTICS_DASHBOARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "analytics",
         bases: &[],
         fields: &[],
-        declared_values: <AnalyticsDashboardType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <AnalyticsDashboardType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1641,18 +1608,15 @@ impl crate::descriptor::Described for AnalyticsDashboardWidget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AnalyticsDynamicTokenType {
     #[default]
     Query,
     Insights,
     Reference,
     Metric,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AnalyticsDynamicTokenType {
+impl crate::declared_enum::DeclaredEnum for AnalyticsDynamicTokenType {
     const DECLARED: &'static [&'static str] = &["query", "insights", "reference", "metric"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1663,27 +1627,23 @@ impl crate::open_enum::OpenEnum for AnalyticsDynamicTokenType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Query => "query",
             Self::Insights => "insights",
             Self::Reference => "reference",
             Self::Metric => "metric",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AnalyticsDynamicTokenType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AnalyticsDynamicTokenType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1695,7 +1655,7 @@ impl schemars::JsonSchema for AnalyticsDynamicTokenType {
         concat!(module_path!(), "::AnalyticsDynamicTokenType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AnalyticsDynamicTokenType`].
@@ -1708,7 +1668,8 @@ pub(crate) static ANALYTICS_DYNAMIC_TOKEN_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "analytics",
         bases: &[],
         fields: &[],
-        declared_values: <AnalyticsDynamicTokenType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <AnalyticsDynamicTokenType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2815,8 +2776,7 @@ impl crate::descriptor::Described for AnalyticsVizWidgetDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ANALYTICS_VIZ_WIDGET_DEF_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AnalyticsWidgetType {
     #[default]
     Visualization,
@@ -2830,10 +2790,8 @@ pub enum AnalyticsWidgetType {
     Extension,
     Summary,
     Navigation,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AnalyticsWidgetType {
+impl crate::declared_enum::DeclaredEnum for AnalyticsWidgetType {
     const DECLARED: &'static [&'static str] = &[
         "visualization",
         "text",
@@ -2863,10 +2821,7 @@ impl crate::open_enum::OpenEnum for AnalyticsWidgetType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Visualization => "visualization",
             Self::Text => "text",
@@ -2879,18 +2834,17 @@ impl crate::open_enum::OpenEnum for AnalyticsWidgetType {
             Self::Extension => "extension",
             Self::Summary => "summary",
             Self::Navigation => "navigation",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AnalyticsWidgetType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AnalyticsWidgetType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2902,7 +2856,7 @@ impl schemars::JsonSchema for AnalyticsWidgetType {
         concat!(module_path!(), "::AnalyticsWidgetType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AnalyticsWidgetType`].
@@ -2915,7 +2869,7 @@ pub(crate) static ANALYTICS_WIDGET_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "analytics",
         bases: &[],
         fields: &[],
-        declared_values: <AnalyticsWidgetType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <AnalyticsWidgetType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3084,17 +3038,14 @@ impl crate::descriptor::Described for AnalyticsWorkspaceAsset {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AnalyticsWorkspaceAssetMetadataSourceType {
     #[default]
     Promoted,
     Reused,
     ReusedEditable,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AnalyticsWorkspaceAssetMetadataSourceType {
+impl crate::declared_enum::DeclaredEnum for AnalyticsWorkspaceAssetMetadataSourceType {
     const DECLARED: &'static [&'static str] = &["Promoted", "Reused", "ReusedEditable"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -3104,26 +3055,22 @@ impl crate::open_enum::OpenEnum for AnalyticsWorkspaceAssetMetadataSourceType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Promoted => "Promoted",
             Self::Reused => "Reused",
             Self::ReusedEditable => "ReusedEditable",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AnalyticsWorkspaceAssetMetadataSourceType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AnalyticsWorkspaceAssetMetadataSourceType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3139,7 +3086,7 @@ impl schemars::JsonSchema for AnalyticsWorkspaceAssetMetadataSourceType {
         .into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AnalyticsWorkspaceAssetMetadataSourceType`].
@@ -3153,7 +3100,7 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_METADATA_SOURCE_TYPE_DESCRIPTOR:
     bases: &[],
     fields: &[],
     declared_values:
-        <AnalyticsWorkspaceAssetMetadataSourceType as crate::open_enum::OpenEnum>::DECLARED,
+        <AnalyticsWorkspaceAssetMetadataSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3161,8 +3108,7 @@ impl crate::descriptor::Described for AnalyticsWorkspaceAssetMetadataSourceType 
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ANALYTICS_WORKSPACE_ASSET_METADATA_SOURCE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AnalyticsWorkspaceAssetType {
     #[default]
     AnalyticsDashboard,
@@ -3173,10 +3119,8 @@ pub enum AnalyticsWorkspaceAssetType {
     MktDataLakeObject,
     MktDataConnection,
     MktDataTransformSetup,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AnalyticsWorkspaceAssetType {
+impl crate::declared_enum::DeclaredEnum for AnalyticsWorkspaceAssetType {
     const DECLARED: &'static [&'static str] = &[
         "AnalyticsDashboard",
         "AnalyticsVisualization",
@@ -3200,10 +3144,7 @@ impl crate::open_enum::OpenEnum for AnalyticsWorkspaceAssetType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::AnalyticsDashboard => "AnalyticsDashboard",
             Self::AnalyticsVisualization => "AnalyticsVisualization",
@@ -3213,18 +3154,17 @@ impl crate::open_enum::OpenEnum for AnalyticsWorkspaceAssetType {
             Self::MktDataLakeObject => "MktDataLakeObject",
             Self::MktDataConnection => "MktDataConnection",
             Self::MktDataTransformSetup => "MktDataTransformSetup",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AnalyticsWorkspaceAssetType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AnalyticsWorkspaceAssetType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3236,7 +3176,7 @@ impl schemars::JsonSchema for AnalyticsWorkspaceAssetType {
         concat!(module_path!(), "::AnalyticsWorkspaceAssetType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AnalyticsWorkspaceAssetType`].
@@ -3249,7 +3189,8 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "analytics",
         bases: &[],
         fields: &[],
-        declared_values: <AnalyticsWorkspaceAssetType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <AnalyticsWorkspaceAssetType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3257,16 +3198,13 @@ impl crate::descriptor::Described for AnalyticsWorkspaceAssetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ANALYTICS_WORKSPACE_ASSET_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AnalyticsWorkspaceAssetUsageType {
     #[default]
     Created,
     Referenced,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AnalyticsWorkspaceAssetUsageType {
+impl crate::declared_enum::DeclaredEnum for AnalyticsWorkspaceAssetUsageType {
     const DECLARED: &'static [&'static str] = &["Created", "Referenced"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -3275,25 +3213,21 @@ impl crate::open_enum::OpenEnum for AnalyticsWorkspaceAssetUsageType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Created => "Created",
             Self::Referenced => "Referenced",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AnalyticsWorkspaceAssetUsageType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AnalyticsWorkspaceAssetUsageType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3305,7 +3239,7 @@ impl schemars::JsonSchema for AnalyticsWorkspaceAssetUsageType {
         concat!(module_path!(), "::AnalyticsWorkspaceAssetUsageType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AnalyticsWorkspaceAssetUsageType`].
@@ -3318,7 +3252,8 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_USAGE_TYPE_DESCRIPTOR:
     feature: "analytics",
     bases: &[],
     fields: &[],
-    declared_values: <AnalyticsWorkspaceAssetUsageType as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <AnalyticsWorkspaceAssetUsageType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3539,17 +3474,14 @@ impl crate::component::MetadataType for ReferencedDashboard {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ReportJobSourceTypes {
     #[default]
     Tabular,
     Summary,
     Snapshot,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ReportJobSourceTypes {
+impl crate::declared_enum::DeclaredEnum for ReportJobSourceTypes {
     const DECLARED: &'static [&'static str] = &["tabular", "summary", "snapshot"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -3559,26 +3491,22 @@ impl crate::open_enum::OpenEnum for ReportJobSourceTypes {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Tabular => "tabular",
             Self::Summary => "summary",
             Self::Snapshot => "snapshot",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ReportJobSourceTypes {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ReportJobSourceTypes {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3590,7 +3518,7 @@ impl schemars::JsonSchema for ReportJobSourceTypes {
         concat!(module_path!(), "::ReportJobSourceTypes").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ReportJobSourceTypes`].
@@ -3603,7 +3531,7 @@ pub(crate) static REPORT_JOB_SOURCE_TYPES_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "analytics",
         bases: &[],
         fields: &[],
-        declared_values: <ReportJobSourceTypes as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ReportJobSourceTypes as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3611,16 +3539,13 @@ impl crate::descriptor::Described for ReportJobSourceTypes {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &REPORT_JOB_SOURCE_TYPES_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum VisualizationFieldDisplayCategoryType {
     #[default]
     Discrete,
     Continuous,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for VisualizationFieldDisplayCategoryType {
+impl crate::declared_enum::DeclaredEnum for VisualizationFieldDisplayCategoryType {
     const DECLARED: &'static [&'static str] = &["Discrete", "Continuous"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -3629,25 +3554,21 @@ impl crate::open_enum::OpenEnum for VisualizationFieldDisplayCategoryType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Discrete => "Discrete",
             Self::Continuous => "Continuous",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for VisualizationFieldDisplayCategoryType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for VisualizationFieldDisplayCategoryType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3659,7 +3580,7 @@ impl schemars::JsonSchema for VisualizationFieldDisplayCategoryType {
         concat!(module_path!(), "::VisualizationFieldDisplayCategoryType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`VisualizationFieldDisplayCategoryType`].
@@ -3673,7 +3594,7 @@ pub(crate) static VISUALIZATION_FIELD_DISPLAY_CATEGORY_TYPE_DESCRIPTOR:
     bases: &[],
     fields: &[],
     declared_values:
-        <VisualizationFieldDisplayCategoryType as crate::open_enum::OpenEnum>::DECLARED,
+        <VisualizationFieldDisplayCategoryType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -3681,8 +3602,7 @@ impl crate::descriptor::Described for VisualizationFieldDisplayCategoryType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &VISUALIZATION_FIELD_DISPLAY_CATEGORY_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum VisualizationFieldFunctionType {
     #[default]
     Sum,
@@ -3725,10 +3645,8 @@ pub enum VisualizationFieldFunctionType {
     FiscalDateTruncQuarter,
     FiscalDateTruncMonth,
     FiscalDateTruncWeek,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for VisualizationFieldFunctionType {
+impl crate::declared_enum::DeclaredEnum for VisualizationFieldFunctionType {
     const DECLARED: &'static [&'static str] = &[
         "Sum",
         "Avg",
@@ -3816,10 +3734,7 @@ impl crate::open_enum::OpenEnum for VisualizationFieldFunctionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Sum => "Sum",
             Self::Avg => "Avg",
@@ -3861,18 +3776,17 @@ impl crate::open_enum::OpenEnum for VisualizationFieldFunctionType {
             Self::FiscalDateTruncQuarter => "FiscalDateTruncQuarter",
             Self::FiscalDateTruncMonth => "FiscalDateTruncMonth",
             Self::FiscalDateTruncWeek => "FiscalDateTruncWeek",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for VisualizationFieldFunctionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for VisualizationFieldFunctionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3884,7 +3798,7 @@ impl schemars::JsonSchema for VisualizationFieldFunctionType {
         concat!(module_path!(), "::VisualizationFieldFunctionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`VisualizationFieldFunctionType`].
@@ -3897,7 +3811,8 @@ pub(crate) static VISUALIZATION_FIELD_FUNCTION_TYPE_DESCRIPTOR: crate::descripto
         feature: "analytics",
         bases: &[],
         fields: &[],
-        declared_values: <VisualizationFieldFunctionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <VisualizationFieldFunctionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3905,16 +3820,13 @@ impl crate::descriptor::Described for VisualizationFieldFunctionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &VISUALIZATION_FIELD_FUNCTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum VisualizationFieldRoleType {
     #[default]
     Dimension,
     Measure,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for VisualizationFieldRoleType {
+impl crate::declared_enum::DeclaredEnum for VisualizationFieldRoleType {
     const DECLARED: &'static [&'static str] = &["Dimension", "Measure"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -3923,25 +3835,21 @@ impl crate::open_enum::OpenEnum for VisualizationFieldRoleType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Dimension => "Dimension",
             Self::Measure => "Measure",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for VisualizationFieldRoleType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for VisualizationFieldRoleType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3953,7 +3861,7 @@ impl schemars::JsonSchema for VisualizationFieldRoleType {
         concat!(module_path!(), "::VisualizationFieldRoleType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`VisualizationFieldRoleType`].
@@ -3966,7 +3874,8 @@ pub(crate) static VISUALIZATION_FIELD_ROLE_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "analytics",
         bases: &[],
         fields: &[],
-        declared_values: <VisualizationFieldRoleType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <VisualizationFieldRoleType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3974,18 +3883,15 @@ impl crate::descriptor::Described for VisualizationFieldRoleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &VISUALIZATION_FIELD_ROLE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum VisualizationFieldType {
     #[default]
     Field,
     MeasureNames,
     MeasureValues,
     MapPosition,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for VisualizationFieldType {
+impl crate::declared_enum::DeclaredEnum for VisualizationFieldType {
     const DECLARED: &'static [&'static str] =
         &["Field", "MeasureNames", "MeasureValues", "MapPosition"];
     fn declared(text: &str) -> Option<Self> {
@@ -3997,27 +3903,23 @@ impl crate::open_enum::OpenEnum for VisualizationFieldType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Field => "Field",
             Self::MeasureNames => "MeasureNames",
             Self::MeasureValues => "MeasureValues",
             Self::MapPosition => "MapPosition",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for VisualizationFieldType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for VisualizationFieldType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4029,7 +3931,7 @@ impl schemars::JsonSchema for VisualizationFieldType {
         concat!(module_path!(), "::VisualizationFieldType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`VisualizationFieldType`].
@@ -4042,7 +3944,7 @@ pub(crate) static VISUALIZATION_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "analytics",
         bases: &[],
         fields: &[],
-        declared_values: <VisualizationFieldType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <VisualizationFieldType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

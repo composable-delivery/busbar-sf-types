@@ -415,8 +415,7 @@ impl crate::component::MetadataType for ActionableListDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ActionableListKPIAggType {
     #[default]
     SUM,
@@ -424,10 +423,8 @@ pub enum ActionableListKPIAggType {
     MIN,
     MAX,
     AVG,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ActionableListKPIAggType {
+impl crate::declared_enum::DeclaredEnum for ActionableListKPIAggType {
     const DECLARED: &'static [&'static str] = &["SUM", "COUNT", "MIN", "MAX", "AVG"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -439,28 +436,24 @@ impl crate::open_enum::OpenEnum for ActionableListKPIAggType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::SUM => "SUM",
             Self::COUNT => "COUNT",
             Self::MIN => "MIN",
             Self::MAX => "MAX",
             Self::AVG => "AVG",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ActionableListKPIAggType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ActionableListKPIAggType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -472,7 +465,7 @@ impl schemars::JsonSchema for ActionableListKPIAggType {
         concat!(module_path!(), "::ActionableListKPIAggType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ActionableListKPIAggType`].
@@ -485,7 +478,7 @@ pub(crate) static ACTIONABLE_LIST_KPI_AGG_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
-        declared_values: <ActionableListKPIAggType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ActionableListKPIAggType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -493,16 +486,13 @@ impl crate::descriptor::Described for ActionableListKPIAggType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTIONABLE_LIST_KPI_AGG_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ActionableListKPIStType {
     #[default]
     ACTIVE,
     INACTIVE,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ActionableListKPIStType {
+impl crate::declared_enum::DeclaredEnum for ActionableListKPIStType {
     const DECLARED: &'static [&'static str] = &["ACTIVE", "INACTIVE"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -511,25 +501,21 @@ impl crate::open_enum::OpenEnum for ActionableListKPIStType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ACTIVE => "ACTIVE",
             Self::INACTIVE => "INACTIVE",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ActionableListKPIStType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ActionableListKPIStType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -541,7 +527,7 @@ impl schemars::JsonSchema for ActionableListKPIStType {
         concat!(module_path!(), "::ActionableListKPIStType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ActionableListKPIStType`].
@@ -554,7 +540,7 @@ pub(crate) static ACTIONABLE_LIST_KPI_ST_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
-        declared_values: <ActionableListKPIStType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ActionableListKPIStType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -607,8 +593,7 @@ impl crate::descriptor::Described for ActionableListMemberStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTIONABLE_LIST_MEMBER_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ActionableListSourceType {
     #[default]
     CrmAnalytics,
@@ -616,10 +601,8 @@ pub enum ActionableListSourceType {
     Crm,
     SalesforceObjects,
     DataCloudDMO,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ActionableListSourceType {
+impl crate::declared_enum::DeclaredEnum for ActionableListSourceType {
     const DECLARED: &'static [&'static str] = &[
         "CrmAnalytics",
         "DataCloudPlatform",
@@ -637,28 +620,24 @@ impl crate::open_enum::OpenEnum for ActionableListSourceType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::CrmAnalytics => "CrmAnalytics",
             Self::DataCloudPlatform => "DataCloudPlatform",
             Self::Crm => "Crm",
             Self::SalesforceObjects => "SalesforceObjects",
             Self::DataCloudDMO => "DataCloudDMO",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ActionableListSourceType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ActionableListSourceType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -670,7 +649,7 @@ impl schemars::JsonSchema for ActionableListSourceType {
         concat!(module_path!(), "::ActionableListSourceType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ActionableListSourceType`].
@@ -683,7 +662,7 @@ pub(crate) static ACTIONABLE_LIST_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
-        declared_values: <ActionableListSourceType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ActionableListSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -691,17 +670,14 @@ impl crate::descriptor::Described for ActionableListSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTIONABLE_LIST_SOURCE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ActionableListType {
     #[default]
     RetailStoreList,
     HealthcareProviderList,
     GeneralList,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ActionableListType {
+impl crate::declared_enum::DeclaredEnum for ActionableListType {
     const DECLARED: &'static [&'static str] =
         &["RetailStoreList", "HealthcareProviderList", "GeneralList"];
     fn declared(text: &str) -> Option<Self> {
@@ -712,26 +688,22 @@ impl crate::open_enum::OpenEnum for ActionableListType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::RetailStoreList => "RetailStoreList",
             Self::HealthcareProviderList => "HealthcareProviderList",
             Self::GeneralList => "GeneralList",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ActionableListType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ActionableListType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -743,7 +715,7 @@ impl schemars::JsonSchema for ActionableListType {
         concat!(module_path!(), "::ActionableListType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ActionableListType`].
@@ -756,7 +728,7 @@ pub(crate) static ACTIONABLE_LIST_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
-        declared_values: <ActionableListType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ActionableListType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -890,17 +862,14 @@ impl crate::component::MetadataType for ActnblListKeyPrfmIndDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DatasetColumnDataType {
     #[default]
     Dimensions,
     Dates,
     Measures,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DatasetColumnDataType {
+impl crate::declared_enum::DeclaredEnum for DatasetColumnDataType {
     const DECLARED: &'static [&'static str] = &["Dimensions", "Dates", "Measures"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -910,26 +879,22 @@ impl crate::open_enum::OpenEnum for DatasetColumnDataType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Dimensions => "Dimensions",
             Self::Dates => "Dates",
             Self::Measures => "Measures",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DatasetColumnDataType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DatasetColumnDataType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -941,7 +906,7 @@ impl schemars::JsonSchema for DatasetColumnDataType {
         concat!(module_path!(), "::DatasetColumnDataType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DatasetColumnDataType`].
@@ -954,7 +919,7 @@ pub(crate) static DATASET_COLUMN_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
-        declared_values: <DatasetColumnDataType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <DatasetColumnDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -962,8 +927,7 @@ impl crate::descriptor::Described for DatasetColumnDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DATASET_COLUMN_DATA_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DatatableDataType {
     #[default]
     Boolean,
@@ -977,10 +941,8 @@ pub enum DatatableDataType {
     Phone,
     Text,
     Url,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DatatableDataType {
+impl crate::declared_enum::DeclaredEnum for DatatableDataType {
     const DECLARED: &'static [&'static str] = &[
         "Boolean", "Currency", "Date", "DateTime", "Email", "Location", "Number", "Percent",
         "Phone", "Text", "Url",
@@ -1001,10 +963,7 @@ impl crate::open_enum::OpenEnum for DatatableDataType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Boolean => "Boolean",
             Self::Currency => "Currency",
@@ -1017,18 +976,17 @@ impl crate::open_enum::OpenEnum for DatatableDataType {
             Self::Phone => "Phone",
             Self::Text => "Text",
             Self::Url => "Url",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DatatableDataType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DatatableDataType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1040,7 +998,7 @@ impl schemars::JsonSchema for DatatableDataType {
         concat!(module_path!(), "::DatatableDataType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DatatableDataType`].
@@ -1053,7 +1011,7 @@ pub(crate) static DATATABLE_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "consentbannersettings",
         bases: &[],
         fields: &[],
-        declared_values: <DatatableDataType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <DatatableDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

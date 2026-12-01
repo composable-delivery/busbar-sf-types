@@ -16,9 +16,9 @@ use std::marker::PhantomData;
 /// or holds only whitespace.
 ///
 /// A value the format marks as absent, such as JSON `null`, is `None`. An element with content
-/// that is not a valid `T` is an error. `T` is a generated enum (an
-/// [`OpenEnum`](crate::open_enum::OpenEnum), which reads any other non-empty text as its
-/// catch-all variant), a number, a [`Decimal`](crate::Decimal) or a boolean; the generated
+/// that is not a valid `T` is an error. `T` is a generated enum (a
+/// [`DeclaredEnum`](crate::declared_enum::DeclaredEnum), for which text that is not blank
+/// and not a declared value is such content), a number, a [`Decimal`](crate::Decimal) or a boolean; the generated
 /// types name this function in `#[serde(deserialize_with = "...")]` on their optional fields of
 /// those types.
 ///

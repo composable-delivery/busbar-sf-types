@@ -135,17 +135,14 @@ impl crate::component::MetadataType for ActionLauncherItemDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ActionLinkExecutionsAllowed {
     #[default]
     Once,
     OncePerUser,
     Unlimited,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ActionLinkExecutionsAllowed {
+impl crate::declared_enum::DeclaredEnum for ActionLinkExecutionsAllowed {
     const DECLARED: &'static [&'static str] = &["Once", "OncePerUser", "Unlimited"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -155,26 +152,22 @@ impl crate::open_enum::OpenEnum for ActionLinkExecutionsAllowed {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Once => "Once",
             Self::OncePerUser => "OncePerUser",
             Self::Unlimited => "Unlimited",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ActionLinkExecutionsAllowed {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ActionLinkExecutionsAllowed {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -186,7 +179,7 @@ impl schemars::JsonSchema for ActionLinkExecutionsAllowed {
         concat!(module_path!(), "::ActionLinkExecutionsAllowed").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ActionLinkExecutionsAllowed`].
@@ -199,7 +192,8 @@ pub(crate) static ACTION_LINK_EXECUTIONS_ALLOWED_DESCRIPTOR: crate::descriptor::
         feature: "quickactions",
         bases: &[],
         fields: &[],
-        declared_values: <ActionLinkExecutionsAllowed as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <ActionLinkExecutionsAllowed as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -318,8 +312,7 @@ impl crate::component::MetadataType for ActionLinkGroupTemplate {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ActionLinkHttpMethod {
     #[default]
     HttpDelete,
@@ -328,10 +321,8 @@ pub enum ActionLinkHttpMethod {
     HttpPatch,
     HttpPost,
     HttpPut,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ActionLinkHttpMethod {
+impl crate::declared_enum::DeclaredEnum for ActionLinkHttpMethod {
     const DECLARED: &'static [&'static str] = &[
         "HttpDelete",
         "HttpHead",
@@ -351,10 +342,7 @@ impl crate::open_enum::OpenEnum for ActionLinkHttpMethod {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::HttpDelete => "HttpDelete",
             Self::HttpHead => "HttpHead",
@@ -362,18 +350,17 @@ impl crate::open_enum::OpenEnum for ActionLinkHttpMethod {
             Self::HttpPatch => "HttpPatch",
             Self::HttpPost => "HttpPost",
             Self::HttpPut => "HttpPut",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ActionLinkHttpMethod {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ActionLinkHttpMethod {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -385,7 +372,7 @@ impl schemars::JsonSchema for ActionLinkHttpMethod {
         concat!(module_path!(), "::ActionLinkHttpMethod").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ActionLinkHttpMethod`].
@@ -398,7 +385,7 @@ pub(crate) static ACTION_LINK_HTTP_METHOD_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "quickactions",
         bases: &[],
         fields: &[],
-        declared_values: <ActionLinkHttpMethod as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ActionLinkHttpMethod as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -562,18 +549,15 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for ActionLinkTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTION_LINK_TEMPLATE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ActionLinkType {
     #[default]
     API,
     APIAsync,
     Download,
     UI,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ActionLinkType {
+impl crate::declared_enum::DeclaredEnum for ActionLinkType {
     const DECLARED: &'static [&'static str] = &["API", "APIAsync", "Download", "UI"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -584,27 +568,23 @@ impl crate::open_enum::OpenEnum for ActionLinkType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::API => "API",
             Self::APIAsync => "APIAsync",
             Self::Download => "Download",
             Self::UI => "UI",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ActionLinkType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ActionLinkType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -616,7 +596,7 @@ impl schemars::JsonSchema for ActionLinkType {
         concat!(module_path!(), "::ActionLinkType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ActionLinkType`].
@@ -629,15 +609,14 @@ pub(crate) static ACTION_LINK_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "quickactions",
         bases: &[],
         fields: &[],
-        declared_values: <ActionLinkType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ActionLinkType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for ActionLinkType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACTION_LINK_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ActionLinkUserVisibility {
     #[default]
     Creator,
@@ -646,10 +625,8 @@ pub enum ActionLinkUserVisibility {
     Manager,
     CustomUser,
     CustomExcludedUser,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ActionLinkUserVisibility {
+impl crate::declared_enum::DeclaredEnum for ActionLinkUserVisibility {
     const DECLARED: &'static [&'static str] = &[
         "Creator",
         "Everyone",
@@ -669,10 +646,7 @@ impl crate::open_enum::OpenEnum for ActionLinkUserVisibility {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Creator => "Creator",
             Self::Everyone => "Everyone",
@@ -680,18 +654,17 @@ impl crate::open_enum::OpenEnum for ActionLinkUserVisibility {
             Self::Manager => "Manager",
             Self::CustomUser => "CustomUser",
             Self::CustomExcludedUser => "CustomExcludedUser",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ActionLinkUserVisibility {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ActionLinkUserVisibility {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -703,7 +676,7 @@ impl schemars::JsonSchema for ActionLinkUserVisibility {
         concat!(module_path!(), "::ActionLinkUserVisibility").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ActionLinkUserVisibility`].
@@ -716,7 +689,7 @@ pub(crate) static ACTION_LINK_USER_VISIBILITY_DESCRIPTOR: crate::descriptor::Typ
         feature: "quickactions",
         bases: &[],
         fields: &[],
-        declared_values: <ActionLinkUserVisibility as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ActionLinkUserVisibility as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -724,18 +697,15 @@ impl crate::descriptor::Described for ActionLinkUserVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTION_LINK_USER_VISIBILITY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ActionSubtype {
     #[default]
     ScreenAction,
     Action,
     Create,
     Update,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ActionSubtype {
+impl crate::declared_enum::DeclaredEnum for ActionSubtype {
     const DECLARED: &'static [&'static str] = &["ScreenAction", "Action", "Create", "Update"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -746,27 +716,23 @@ impl crate::open_enum::OpenEnum for ActionSubtype {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ScreenAction => "ScreenAction",
             Self::Action => "Action",
             Self::Create => "Create",
             Self::Update => "Update",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ActionSubtype {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ActionSubtype {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -778,7 +744,7 @@ impl schemars::JsonSchema for ActionSubtype {
         concat!(module_path!(), "::ActionSubtype").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ActionSubtype`].
@@ -791,7 +757,7 @@ pub(crate) static ACTION_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "quickactions",
         bases: &[],
         fields: &[],
-        declared_values: <ActionSubtype as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ActionSubtype as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -857,17 +823,14 @@ pub(crate) static FIELD_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FieldOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FIELD_OVERRIDE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ItemActionType {
     #[default]
     Omniscript,
     Aura,
     LWC,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ItemActionType {
+impl crate::declared_enum::DeclaredEnum for ItemActionType {
     const DECLARED: &'static [&'static str] = &["Omniscript", "Aura", "LWC"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -877,26 +840,22 @@ impl crate::open_enum::OpenEnum for ItemActionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Omniscript => "Omniscript",
             Self::Aura => "Aura",
             Self::LWC => "LWC",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ItemActionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ItemActionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -908,7 +867,7 @@ impl schemars::JsonSchema for ItemActionType {
         concat!(module_path!(), "::ItemActionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ItemActionType`].
@@ -921,23 +880,20 @@ pub(crate) static ITEM_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "quickactions",
         bases: &[],
         fields: &[],
-        declared_values: <ItemActionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ItemActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for ItemActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ITEM_ACTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ItemCategory {
     #[default]
     DbBased,
     FileBased,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ItemCategory {
+impl crate::declared_enum::DeclaredEnum for ItemCategory {
     const DECLARED: &'static [&'static str] = &["dbBased", "fileBased"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -946,25 +902,21 @@ impl crate::open_enum::OpenEnum for ItemCategory {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::DbBased => "dbBased",
             Self::FileBased => "fileBased",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ItemCategory {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ItemCategory {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -976,7 +928,7 @@ impl schemars::JsonSchema for ItemCategory {
         concat!(module_path!(), "::ItemCategory").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ItemCategory`].
@@ -989,23 +941,20 @@ pub(crate) static ITEM_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "quickactions",
         bases: &[],
         fields: &[],
-        declared_values: <ItemCategory as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ItemCategory as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for ItemCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ITEM_CATEGORY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum PlatformActionGroupCategory {
     #[default]
     Primary,
     Overflow,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for PlatformActionGroupCategory {
+impl crate::declared_enum::DeclaredEnum for PlatformActionGroupCategory {
     const DECLARED: &'static [&'static str] = &["Primary", "Overflow"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1014,25 +963,21 @@ impl crate::open_enum::OpenEnum for PlatformActionGroupCategory {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Primary => "Primary",
             Self::Overflow => "Overflow",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for PlatformActionGroupCategory {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for PlatformActionGroupCategory {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1044,7 +989,7 @@ impl schemars::JsonSchema for PlatformActionGroupCategory {
         concat!(module_path!(), "::PlatformActionGroupCategory").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`PlatformActionGroupCategory`].
@@ -1057,7 +1002,8 @@ pub(crate) static PLATFORM_ACTION_GROUP_CATEGORY_DESCRIPTOR: crate::descriptor::
         feature: "quickactions",
         bases: &[],
         fields: &[],
-        declared_values: <PlatformActionGroupCategory as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <PlatformActionGroupCategory as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1436,8 +1382,7 @@ impl crate::component::MetadataType for QuickAction {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum QuickActionLabel {
     #[default]
     LogACall,
@@ -1485,10 +1430,8 @@ pub enum QuickActionLabel {
     ReplaceAsset,
     OfflineAssessment,
     CloseCase,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for QuickActionLabel {
+impl crate::declared_enum::DeclaredEnum for QuickActionLabel {
     const DECLARED: &'static [&'static str] = &[
         "LogACall",
         "LogANote",
@@ -1586,10 +1529,7 @@ impl crate::open_enum::OpenEnum for QuickActionLabel {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::LogACall => "LogACall",
             Self::LogANote => "LogANote",
@@ -1636,18 +1576,17 @@ impl crate::open_enum::OpenEnum for QuickActionLabel {
             Self::ReplaceAsset => "ReplaceAsset",
             Self::OfflineAssessment => "OfflineAssessment",
             Self::CloseCase => "CloseCase",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for QuickActionLabel {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for QuickActionLabel {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1659,7 +1598,7 @@ impl schemars::JsonSchema for QuickActionLabel {
         concat!(module_path!(), "::QuickActionLabel").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`QuickActionLabel`].
@@ -1672,7 +1611,7 @@ pub(crate) static QUICK_ACTION_LABEL_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "quickactions",
         bases: &[],
         fields: &[],
-        declared_values: <QuickActionLabel as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <QuickActionLabel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1821,17 +1760,14 @@ impl crate::descriptor::Described for QuickActionLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &QUICK_ACTION_LAYOUT_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum QuickActionModalSize {
     #[default]
     Small,
     Medium,
     Large,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for QuickActionModalSize {
+impl crate::declared_enum::DeclaredEnum for QuickActionModalSize {
     const DECLARED: &'static [&'static str] = &["Small", "Medium", "Large"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1841,26 +1777,22 @@ impl crate::open_enum::OpenEnum for QuickActionModalSize {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Small => "Small",
             Self::Medium => "Medium",
             Self::Large => "Large",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for QuickActionModalSize {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for QuickActionModalSize {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1872,7 +1804,7 @@ impl schemars::JsonSchema for QuickActionModalSize {
         concat!(module_path!(), "::QuickActionModalSize").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`QuickActionModalSize`].
@@ -1885,7 +1817,7 @@ pub(crate) static QUICK_ACTION_MODAL_SIZE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "quickactions",
         bases: &[],
         fields: &[],
-        declared_values: <QuickActionModalSize as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <QuickActionModalSize as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1942,8 +1874,7 @@ impl crate::descriptor::Described for QuickActionSendEmailOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &QUICK_ACTION_SEND_EMAIL_OPTIONS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum QuickActionType {
     #[default]
     Create,
@@ -1961,10 +1892,8 @@ pub enum QuickActionType {
     Quip,
     SendConversationMessage,
     Flexipage,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for QuickActionType {
+impl crate::declared_enum::DeclaredEnum for QuickActionType {
     const DECLARED: &'static [&'static str] = &[
         "Create",
         "VisualforcePage",
@@ -2002,10 +1931,7 @@ impl crate::open_enum::OpenEnum for QuickActionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Create => "Create",
             Self::VisualforcePage => "VisualforcePage",
@@ -2022,18 +1948,17 @@ impl crate::open_enum::OpenEnum for QuickActionType {
             Self::Quip => "Quip",
             Self::SendConversationMessage => "SendConversationMessage",
             Self::Flexipage => "Flexipage",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for QuickActionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for QuickActionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2045,7 +1970,7 @@ impl schemars::JsonSchema for QuickActionType {
         concat!(module_path!(), "::QuickActionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`QuickActionType`].
@@ -2058,7 +1983,7 @@ pub(crate) static QUICK_ACTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
         feature: "quickactions",
         bases: &[],
         fields: &[],
-        declared_values: <QuickActionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <QuickActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

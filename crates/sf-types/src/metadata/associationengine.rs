@@ -175,16 +175,13 @@ impl crate::component::MetadataType for InsBillingConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum OnboardingDataObjBusContext {
     #[default]
     KYCVALIDITY,
     DVC,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for OnboardingDataObjBusContext {
+impl crate::declared_enum::DeclaredEnum for OnboardingDataObjBusContext {
     const DECLARED: &'static [&'static str] = &["KYC_VALIDITY", "DVC"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -193,25 +190,21 @@ impl crate::open_enum::OpenEnum for OnboardingDataObjBusContext {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::KYCVALIDITY => "KYC_VALIDITY",
             Self::DVC => "DVC",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for OnboardingDataObjBusContext {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for OnboardingDataObjBusContext {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -223,7 +216,7 @@ impl schemars::JsonSchema for OnboardingDataObjBusContext {
         concat!(module_path!(), "::OnboardingDataObjBusContext").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`OnboardingDataObjBusContext`].
@@ -236,7 +229,8 @@ pub(crate) static ONBOARDING_DATA_OBJ_BUS_CONTEXT_DESCRIPTOR: crate::descriptor:
         feature: "associationengine",
         bases: &[],
         fields: &[],
-        declared_values: <OnboardingDataObjBusContext as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <OnboardingDataObjBusContext as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -244,16 +238,13 @@ impl crate::descriptor::Described for OnboardingDataObjBusContext {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ONBOARDING_DATA_OBJ_BUS_CONTEXT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum OnboardingDataObjGrpCompType {
     #[default]
     StandardMinimumValidity,
     Formula,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for OnboardingDataObjGrpCompType {
+impl crate::declared_enum::DeclaredEnum for OnboardingDataObjGrpCompType {
     const DECLARED: &'static [&'static str] = &["StandardMinimumValidity", "Formula"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -262,25 +253,21 @@ impl crate::open_enum::OpenEnum for OnboardingDataObjGrpCompType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::StandardMinimumValidity => "StandardMinimumValidity",
             Self::Formula => "Formula",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for OnboardingDataObjGrpCompType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for OnboardingDataObjGrpCompType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -292,7 +279,7 @@ impl schemars::JsonSchema for OnboardingDataObjGrpCompType {
         concat!(module_path!(), "::OnboardingDataObjGrpCompType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`OnboardingDataObjGrpCompType`].
@@ -305,7 +292,8 @@ pub(crate) static ONBOARDING_DATA_OBJ_GRP_COMP_TYPE_DESCRIPTOR: crate::descripto
         feature: "associationengine",
         bases: &[],
         fields: &[],
-        declared_values: <OnboardingDataObjGrpCompType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <OnboardingDataObjGrpCompType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -313,17 +301,14 @@ impl crate::descriptor::Described for OnboardingDataObjGrpCompType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ONBOARDING_DATA_OBJ_GRP_COMP_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum OnboardingDataObjGrpUsageType {
     #[default]
     ValidityPeriod,
     DocumentValidation,
     QualityChecks,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for OnboardingDataObjGrpUsageType {
+impl crate::declared_enum::DeclaredEnum for OnboardingDataObjGrpUsageType {
     const DECLARED: &'static [&'static str] =
         &["ValidityPeriod", "DocumentValidation", "QualityChecks"];
     fn declared(text: &str) -> Option<Self> {
@@ -334,26 +319,22 @@ impl crate::open_enum::OpenEnum for OnboardingDataObjGrpUsageType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ValidityPeriod => "ValidityPeriod",
             Self::DocumentValidation => "DocumentValidation",
             Self::QualityChecks => "QualityChecks",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for OnboardingDataObjGrpUsageType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for OnboardingDataObjGrpUsageType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -365,7 +346,7 @@ impl schemars::JsonSchema for OnboardingDataObjGrpUsageType {
         concat!(module_path!(), "::OnboardingDataObjGrpUsageType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`OnboardingDataObjGrpUsageType`].
@@ -378,7 +359,8 @@ pub(crate) static ONBOARDING_DATA_OBJ_GRP_USAGE_TYPE_DESCRIPTOR: crate::descript
         feature: "associationengine",
         bases: &[],
         fields: &[],
-        declared_values: <OnboardingDataObjGrpUsageType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <OnboardingDataObjGrpUsageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -481,16 +463,13 @@ impl crate::descriptor::Described for OnboardingDataObjGrpVer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ONBOARDING_DATA_OBJ_GRP_VER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum OnboardingDataObjVerGrpStatus {
     #[default]
     Active,
     Inactive,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for OnboardingDataObjVerGrpStatus {
+impl crate::declared_enum::DeclaredEnum for OnboardingDataObjVerGrpStatus {
     const DECLARED: &'static [&'static str] = &["Active", "Inactive"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -499,25 +478,21 @@ impl crate::open_enum::OpenEnum for OnboardingDataObjVerGrpStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Active => "Active",
             Self::Inactive => "Inactive",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for OnboardingDataObjVerGrpStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for OnboardingDataObjVerGrpStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -529,7 +504,7 @@ impl schemars::JsonSchema for OnboardingDataObjVerGrpStatus {
         concat!(module_path!(), "::OnboardingDataObjVerGrpStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`OnboardingDataObjVerGrpStatus`].
@@ -542,7 +517,8 @@ pub(crate) static ONBOARDING_DATA_OBJ_VER_GRP_STATUS_DESCRIPTOR: crate::descript
         feature: "associationengine",
         bases: &[],
         fields: &[],
-        declared_values: <OnboardingDataObjVerGrpStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <OnboardingDataObjVerGrpStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1133,15 +1109,12 @@ impl crate::component::MetadataType for RecordAggregationDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum RecordAggregationDefinitionAggregationType {
     #[default]
     Record,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for RecordAggregationDefinitionAggregationType {
+impl crate::declared_enum::DeclaredEnum for RecordAggregationDefinitionAggregationType {
     const DECLARED: &'static [&'static str] = &["Record"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1149,24 +1122,20 @@ impl crate::open_enum::OpenEnum for RecordAggregationDefinitionAggregationType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Record => "Record",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for RecordAggregationDefinitionAggregationType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for RecordAggregationDefinitionAggregationType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1182,7 +1151,7 @@ impl schemars::JsonSchema for RecordAggregationDefinitionAggregationType {
         .into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`RecordAggregationDefinitionAggregationType`].
@@ -1196,7 +1165,7 @@ pub(crate) static RECORD_AGGREGATION_DEFINITION_AGGREGATION_TYPE_DESCRIPTOR:
     bases: &[],
     fields: &[],
     declared_values:
-        <RecordAggregationDefinitionAggregationType as crate::open_enum::OpenEnum>::DECLARED,
+        <RecordAggregationDefinitionAggregationType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1204,17 +1173,14 @@ impl crate::descriptor::Described for RecordAggregationDefinitionAggregationType
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &RECORD_AGGREGATION_DEFINITION_AGGREGATION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum RecordAggregationDefinitionStatus {
     #[default]
     Draft,
     Active,
     Inactive,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for RecordAggregationDefinitionStatus {
+impl crate::declared_enum::DeclaredEnum for RecordAggregationDefinitionStatus {
     const DECLARED: &'static [&'static str] = &["Draft", "Active", "Inactive"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1224,26 +1190,22 @@ impl crate::open_enum::OpenEnum for RecordAggregationDefinitionStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Draft => "Draft",
             Self::Active => "Active",
             Self::Inactive => "Inactive",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for RecordAggregationDefinitionStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for RecordAggregationDefinitionStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1255,7 +1217,7 @@ impl schemars::JsonSchema for RecordAggregationDefinitionStatus {
         concat!(module_path!(), "::RecordAggregationDefinitionStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`RecordAggregationDefinitionStatus`].
@@ -1268,7 +1230,8 @@ pub(crate) static RECORD_AGGREGATION_DEFINITION_STATUS_DESCRIPTOR:
     feature: "associationengine",
     bases: &[],
     fields: &[],
-    declared_values: <RecordAggregationDefinitionStatus as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <RecordAggregationDefinitionStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1352,17 +1315,14 @@ impl crate::descriptor::Described for RecordAggregationJoinCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &RECORD_AGGREGATION_JOIN_CONDITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum RecordAggregationJoinConditionType {
     #[default]
     AggregateTo,
     Intermediate,
     AggregateFrom,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for RecordAggregationJoinConditionType {
+impl crate::declared_enum::DeclaredEnum for RecordAggregationJoinConditionType {
     const DECLARED: &'static [&'static str] = &["AggregateTo", "Intermediate", "AggregateFrom"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1372,26 +1332,22 @@ impl crate::open_enum::OpenEnum for RecordAggregationJoinConditionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::AggregateTo => "AggregateTo",
             Self::Intermediate => "Intermediate",
             Self::AggregateFrom => "AggregateFrom",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for RecordAggregationJoinConditionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for RecordAggregationJoinConditionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1403,7 +1359,7 @@ impl schemars::JsonSchema for RecordAggregationJoinConditionType {
         concat!(module_path!(), "::RecordAggregationJoinConditionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`RecordAggregationJoinConditionType`].
@@ -1416,7 +1372,8 @@ pub(crate) static RECORD_AGGREGATION_JOIN_CONDITION_TYPE_DESCRIPTOR:
     feature: "associationengine",
     bases: &[],
     fields: &[],
-    declared_values: <RecordAggregationJoinConditionType as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <RecordAggregationJoinConditionType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1713,16 +1670,13 @@ impl crate::component::MetadataType for RecordAlertDataSource {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum RecordAlertDataSourceType {
     #[default]
     APEX,
     BusinessRulesEngine,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for RecordAlertDataSourceType {
+impl crate::declared_enum::DeclaredEnum for RecordAlertDataSourceType {
     const DECLARED: &'static [&'static str] = &["APEX", "BusinessRulesEngine"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1731,25 +1685,21 @@ impl crate::open_enum::OpenEnum for RecordAlertDataSourceType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::APEX => "APEX",
             Self::BusinessRulesEngine => "BusinessRulesEngine",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for RecordAlertDataSourceType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for RecordAlertDataSourceType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1761,7 +1711,7 @@ impl schemars::JsonSchema for RecordAlertDataSourceType {
         concat!(module_path!(), "::RecordAlertDataSourceType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`RecordAlertDataSourceType`].
@@ -1774,7 +1724,8 @@ pub(crate) static RECORD_ALERT_DATA_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "associationengine",
         bases: &[],
         fields: &[],
-        declared_values: <RecordAlertDataSourceType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <RecordAlertDataSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1892,16 +1843,13 @@ impl crate::component::MetadataType for RecordAlertTemplate {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum RecordSourceType {
     #[default]
     BROKERAGE,
     CARRIER,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for RecordSourceType {
+impl crate::declared_enum::DeclaredEnum for RecordSourceType {
     const DECLARED: &'static [&'static str] = &["BROKERAGE", "CARRIER"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1910,25 +1858,21 @@ impl crate::open_enum::OpenEnum for RecordSourceType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::BROKERAGE => "BROKERAGE",
             Self::CARRIER => "CARRIER",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for RecordSourceType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for RecordSourceType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1940,7 +1884,7 @@ impl schemars::JsonSchema for RecordSourceType {
         concat!(module_path!(), "::RecordSourceType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`RecordSourceType`].
@@ -1953,23 +1897,20 @@ pub(crate) static RECORD_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "associationengine",
         bases: &[],
         fields: &[],
-        declared_values: <RecordSourceType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <RecordSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for RecordSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RECORD_SOURCE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum RelatedOnboardingDataObjRole {
     #[default]
     Parent,
     Child,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for RelatedOnboardingDataObjRole {
+impl crate::declared_enum::DeclaredEnum for RelatedOnboardingDataObjRole {
     const DECLARED: &'static [&'static str] = &["Parent", "Child"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1978,25 +1919,21 @@ impl crate::open_enum::OpenEnum for RelatedOnboardingDataObjRole {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Parent => "Parent",
             Self::Child => "Child",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for RelatedOnboardingDataObjRole {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for RelatedOnboardingDataObjRole {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2008,7 +1945,7 @@ impl schemars::JsonSchema for RelatedOnboardingDataObjRole {
         concat!(module_path!(), "::RelatedOnboardingDataObjRole").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`RelatedOnboardingDataObjRole`].
@@ -2021,7 +1958,8 @@ pub(crate) static RELATED_ONBOARDING_DATA_OBJ_ROLE_DESCRIPTOR: crate::descriptor
         feature: "associationengine",
         bases: &[],
         fields: &[],
-        declared_values: <RelatedOnboardingDataObjRole as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <RelatedOnboardingDataObjRole as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

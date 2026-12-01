@@ -131,15 +131,12 @@ impl crate::component::MetadataType for GenOpAgentConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum GenOpFeature {
     #[default]
     ServicePlan,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for GenOpFeature {
+impl crate::declared_enum::DeclaredEnum for GenOpFeature {
     const DECLARED: &'static [&'static str] = &["ServicePlan"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -147,24 +144,20 @@ impl crate::open_enum::OpenEnum for GenOpFeature {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ServicePlan => "ServicePlan",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for GenOpFeature {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for GenOpFeature {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -176,7 +169,7 @@ impl schemars::JsonSchema for GenOpFeature {
         concat!(module_path!(), "::GenOpFeature").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`GenOpFeature`].
@@ -189,7 +182,7 @@ pub(crate) static GEN_OP_FEATURE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "serviceplanner",
         bases: &[],
         fields: &[],
-        declared_values: <GenOpFeature as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <GenOpFeature as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

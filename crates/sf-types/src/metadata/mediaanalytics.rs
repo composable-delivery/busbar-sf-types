@@ -155,8 +155,7 @@ impl crate::component::MetadataType for PipelineInspMetricConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum PipelineInspectionMetric {
     #[default]
     TotalPipeline,
@@ -166,10 +165,8 @@ pub enum PipelineInspectionMetric {
     BestCase,
     OpenPipeline,
     ClosedLost,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for PipelineInspectionMetric {
+impl crate::declared_enum::DeclaredEnum for PipelineInspectionMetric {
     const DECLARED: &'static [&'static str] = &[
         "TotalPipeline",
         "ClosedWon",
@@ -191,10 +188,7 @@ impl crate::open_enum::OpenEnum for PipelineInspectionMetric {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::TotalPipeline => "TotalPipeline",
             Self::ClosedWon => "ClosedWon",
@@ -203,18 +197,17 @@ impl crate::open_enum::OpenEnum for PipelineInspectionMetric {
             Self::BestCase => "BestCase",
             Self::OpenPipeline => "OpenPipeline",
             Self::ClosedLost => "ClosedLost",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for PipelineInspectionMetric {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for PipelineInspectionMetric {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -226,7 +219,7 @@ impl schemars::JsonSchema for PipelineInspectionMetric {
         concat!(module_path!(), "::PipelineInspectionMetric").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`PipelineInspectionMetric`].
@@ -239,7 +232,7 @@ pub(crate) static PIPELINE_INSPECTION_METRIC_DESCRIPTOR: crate::descriptor::Type
         feature: "mediaanalytics",
         bases: &[],
         fields: &[],
-        declared_values: <PipelineInspectionMetric as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <PipelineInspectionMetric as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

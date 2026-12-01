@@ -157,8 +157,7 @@ impl crate::component::MetadataType for EmpSvcInvocableActionDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmployeeUseCaseMethod {
     #[default]
     Get,
@@ -166,10 +165,8 @@ pub enum EmployeeUseCaseMethod {
     Put,
     Patch,
     Delete,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmployeeUseCaseMethod {
+impl crate::declared_enum::DeclaredEnum for EmployeeUseCaseMethod {
     const DECLARED: &'static [&'static str] = &["Get", "Post", "Put", "Patch", "Delete"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -181,28 +178,24 @@ impl crate::open_enum::OpenEnum for EmployeeUseCaseMethod {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Get => "Get",
             Self::Post => "Post",
             Self::Put => "Put",
             Self::Patch => "Patch",
             Self::Delete => "Delete",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmployeeUseCaseMethod {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmployeeUseCaseMethod {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -214,7 +207,7 @@ impl schemars::JsonSchema for EmployeeUseCaseMethod {
         concat!(module_path!(), "::EmployeeUseCaseMethod").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmployeeUseCaseMethod`].
@@ -227,7 +220,7 @@ pub(crate) static EMPLOYEE_USE_CASE_METHOD_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "invocable",
         bases: &[],
         fields: &[],
-        declared_values: <EmployeeUseCaseMethod as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <EmployeeUseCaseMethod as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -235,17 +228,14 @@ impl crate::descriptor::Described for EmployeeUseCaseMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMPLOYEE_USE_CASE_METHOD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum EmployeeUseCaseStatus {
     #[default]
     Draft,
     Inactive,
     Active,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for EmployeeUseCaseStatus {
+impl crate::declared_enum::DeclaredEnum for EmployeeUseCaseStatus {
     const DECLARED: &'static [&'static str] = &["Draft", "Inactive", "Active"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -255,26 +245,22 @@ impl crate::open_enum::OpenEnum for EmployeeUseCaseStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Draft => "Draft",
             Self::Inactive => "Inactive",
             Self::Active => "Active",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for EmployeeUseCaseStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for EmployeeUseCaseStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -286,7 +272,7 @@ impl schemars::JsonSchema for EmployeeUseCaseStatus {
         concat!(module_path!(), "::EmployeeUseCaseStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`EmployeeUseCaseStatus`].
@@ -299,7 +285,7 @@ pub(crate) static EMPLOYEE_USE_CASE_STATUS_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "invocable",
         bases: &[],
         fields: &[],
-        declared_values: <EmployeeUseCaseStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <EmployeeUseCaseStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -307,8 +293,7 @@ impl crate::descriptor::Described for EmployeeUseCaseStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMPLOYEE_USE_CASE_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum InvocableActionExtAttributeDataType {
     #[default]
     String,
@@ -317,10 +302,8 @@ pub enum InvocableActionExtAttributeDataType {
     Date,
     Double,
     Long,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for InvocableActionExtAttributeDataType {
+impl crate::declared_enum::DeclaredEnum for InvocableActionExtAttributeDataType {
     const DECLARED: &'static [&'static str] =
         &["String", "Boolean", "Integer", "Date", "Double", "Long"];
     fn declared(text: &str) -> Option<Self> {
@@ -334,10 +317,7 @@ impl crate::open_enum::OpenEnum for InvocableActionExtAttributeDataType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::String => "String",
             Self::Boolean => "Boolean",
@@ -345,18 +325,17 @@ impl crate::open_enum::OpenEnum for InvocableActionExtAttributeDataType {
             Self::Date => "Date",
             Self::Double => "Double",
             Self::Long => "Long",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for InvocableActionExtAttributeDataType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for InvocableActionExtAttributeDataType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -368,7 +347,7 @@ impl schemars::JsonSchema for InvocableActionExtAttributeDataType {
         concat!(module_path!(), "::InvocableActionExtAttributeDataType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`InvocableActionExtAttributeDataType`].
@@ -381,7 +360,8 @@ pub(crate) static INVOCABLE_ACTION_EXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR:
     feature: "invocable",
     bases: &[],
     fields: &[],
-    declared_values: <InvocableActionExtAttributeDataType as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <InvocableActionExtAttributeDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -389,18 +369,15 @@ impl crate::descriptor::Described for InvocableActionExtAttributeDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &INVOCABLE_ACTION_EXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum InvocableActionExtTargetType {
     #[default]
     ActionDefinition,
     ActionParameter,
     TypeDefinition,
     TypeProperty,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for InvocableActionExtTargetType {
+impl crate::declared_enum::DeclaredEnum for InvocableActionExtTargetType {
     const DECLARED: &'static [&'static str] = &[
         "ActionDefinition",
         "ActionParameter",
@@ -416,27 +393,23 @@ impl crate::open_enum::OpenEnum for InvocableActionExtTargetType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ActionDefinition => "ActionDefinition",
             Self::ActionParameter => "ActionParameter",
             Self::TypeDefinition => "TypeDefinition",
             Self::TypeProperty => "TypeProperty",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for InvocableActionExtTargetType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for InvocableActionExtTargetType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -448,7 +421,7 @@ impl schemars::JsonSchema for InvocableActionExtTargetType {
         concat!(module_path!(), "::InvocableActionExtTargetType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`InvocableActionExtTargetType`].
@@ -461,7 +434,8 @@ pub(crate) static INVOCABLE_ACTION_EXT_TARGET_TYPE_DESCRIPTOR: crate::descriptor
         feature: "invocable",
         bases: &[],
         fields: &[],
-        declared_values: <InvocableActionExtTargetType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <InvocableActionExtTargetType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

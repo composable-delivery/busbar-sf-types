@@ -64,16 +64,13 @@ impl crate::traits::SettingsType for AssociationEngineSettings {
     const SCRATCH_DEF_KEY: &'static str = "associationEngineSettings";
     const MEMBER_NAME: &'static str = "AssociationEngine";
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AssociationEventType {
     #[default]
     Create,
     Update,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AssociationEventType {
+impl crate::declared_enum::DeclaredEnum for AssociationEventType {
     const DECLARED: &'static [&'static str] = &["Create", "Update"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -82,25 +79,21 @@ impl crate::open_enum::OpenEnum for AssociationEventType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Create => "Create",
             Self::Update => "Update",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AssociationEventType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AssociationEventType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -112,7 +105,7 @@ impl schemars::JsonSchema for AssociationEventType {
         concat!(module_path!(), "::AssociationEventType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AssociationEventType`].
@@ -125,7 +118,7 @@ pub(crate) static ASSOCIATION_EVENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
-        declared_values: <AssociationEventType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <AssociationEventType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -133,17 +126,14 @@ impl crate::descriptor::Described for AssociationEventType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ASSOCIATION_EVENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AssociationStatusType {
     #[default]
     Draft,
     Active,
     Inactive,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AssociationStatusType {
+impl crate::declared_enum::DeclaredEnum for AssociationStatusType {
     const DECLARED: &'static [&'static str] = &["Draft", "Active", "Inactive"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -153,26 +143,22 @@ impl crate::open_enum::OpenEnum for AssociationStatusType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Draft => "Draft",
             Self::Active => "Active",
             Self::Inactive => "Inactive",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AssociationStatusType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AssociationStatusType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -184,7 +170,7 @@ impl schemars::JsonSchema for AssociationStatusType {
         concat!(module_path!(), "::AssociationStatusType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AssociationStatusType`].
@@ -197,7 +183,7 @@ pub(crate) static ASSOCIATION_STATUS_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
-        declared_values: <AssociationStatusType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <AssociationStatusType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -205,15 +191,12 @@ impl crate::descriptor::Described for AssociationStatusType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ASSOCIATION_STATUS_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AssociationType {
     #[default]
     BranchManagement,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AssociationType {
+impl crate::declared_enum::DeclaredEnum for AssociationType {
     const DECLARED: &'static [&'static str] = &["BranchManagement"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -221,24 +204,20 @@ impl crate::open_enum::OpenEnum for AssociationType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::BranchManagement => "BranchManagement",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AssociationType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AssociationType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -250,7 +229,7 @@ impl schemars::JsonSchema for AssociationType {
         concat!(module_path!(), "::AssociationType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AssociationType`].
@@ -263,7 +242,7 @@ pub(crate) static ASSOCIATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
-        declared_values: <AssociationType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <AssociationType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -528,8 +507,7 @@ impl crate::component::MetadataType for Icon {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum IconUsageType {
     #[default]
     PersonLifeEvent,
@@ -539,10 +517,8 @@ pub enum IconUsageType {
     AssetMilestone,
     FinancialAccountMilestone,
     CollectionPlanMilestone,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for IconUsageType {
+impl crate::declared_enum::DeclaredEnum for IconUsageType {
     const DECLARED: &'static [&'static str] = &[
         "PersonLifeEvent",
         "InsurancePolicy",
@@ -564,10 +540,7 @@ impl crate::open_enum::OpenEnum for IconUsageType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::PersonLifeEvent => "PersonLifeEvent",
             Self::InsurancePolicy => "InsurancePolicy",
@@ -576,18 +549,17 @@ impl crate::open_enum::OpenEnum for IconUsageType {
             Self::AssetMilestone => "AssetMilestone",
             Self::FinancialAccountMilestone => "FinancialAccountMilestone",
             Self::CollectionPlanMilestone => "CollectionPlanMilestone",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for IconUsageType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for IconUsageType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -599,7 +571,7 @@ impl schemars::JsonSchema for IconUsageType {
         concat!(module_path!(), "::IconUsageType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`IconUsageType`].
@@ -612,7 +584,7 @@ pub(crate) static ICON_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
-        declared_values: <IconUsageType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <IconUsageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -957,17 +929,14 @@ impl crate::component::MetadataType for ParticipantRole {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ParticipantRoleAccessLevel {
     #[default]
     None,
     Read,
     Edit,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ParticipantRoleAccessLevel {
+impl crate::declared_enum::DeclaredEnum for ParticipantRoleAccessLevel {
     const DECLARED: &'static [&'static str] = &["None", "Read", "Edit"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -977,26 +946,22 @@ impl crate::open_enum::OpenEnum for ParticipantRoleAccessLevel {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::None => "None",
             Self::Read => "Read",
             Self::Edit => "Edit",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ParticipantRoleAccessLevel {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ParticipantRoleAccessLevel {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1008,7 +973,7 @@ impl schemars::JsonSchema for ParticipantRoleAccessLevel {
         concat!(module_path!(), "::ParticipantRoleAccessLevel").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ParticipantRoleAccessLevel`].
@@ -1021,7 +986,8 @@ pub(crate) static PARTICIPANT_ROLE_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::T
         feature: "actionableeventorchestration",
         bases: &[],
         fields: &[],
-        declared_values: <ParticipantRoleAccessLevel as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <ParticipantRoleAccessLevel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

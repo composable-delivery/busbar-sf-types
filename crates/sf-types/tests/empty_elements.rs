@@ -1,6 +1,7 @@
 //! An empty element on an optional field parses as absent for an enum, a number and a boolean,
 //! in each spelling Salesforce writes it.
 
+use busbar_sf_types::declared_enum::DeclaredEnum;
 use busbar_sf_types::dyn_component::parse_component;
 use busbar_sf_types::metadata::identity::Certificate;
 use busbar_sf_types::metadata::objects::{CustomObjectTranslation, Gender};
@@ -115,8 +116,8 @@ fn an_empty_optional_string_stays_an_empty_string() {
     assert_eq!(parsed.full_name.as_deref(), Some("  \n "));
 }
 
-/// A number or a boolean that does not parse is an error. An enum has no invalid non-empty
-/// value: see `an_optional_enum_keeps_an_undeclared_value_and_an_empty_one_is_none`.
+/// A number or a boolean that does not parse is an error. For an enum, see
+/// `an_optional_enum_refuses_an_undeclared_value_and_an_empty_one_is_none`.
 #[test]
 fn a_non_empty_invalid_value_is_still_an_error() {
     let cases = [
@@ -156,35 +157,60 @@ fn padded_values_parse_as_they_did_before() {
     assert_eq!(parsed.key_size, Some(2048));
     assert_eq!(parsed.private_key_exportable, Some(true));
     // An enum value is not trimmed, so padded text is not the declared value it pads.
-    let xml = document("CustomObjectTranslation", "<gender> Feminine </gender>");
-    let parsed = CustomObjectTranslation::from_metadata_xml(&xml).expect("a valid document");
-    assert_eq!(parsed.gender, Some(Gender::Other(" Feminine ".to_owned())));
+    assert_names_undeclared_gender(&gender_refusal("<gender> Feminine </gender>"), " Feminine ");
 }
 
-/// An optional enum reads a value it does not declare as the catch-all variant with its text,
-/// and a declared value as its own variant; an empty element stays `None`.
+/// The cause of the refusal of a `CustomObjectTranslation` whose body is `body`.
+fn gender_refusal(body: &str) -> String {
+    let error =
+        CustomObjectTranslation::from_metadata_xml(&document("CustomObjectTranslation", body))
+            .expect_err(body);
+    std::error::Error::source(&error)
+        .unwrap_or_else(|| panic!("{body:?}: {error:?} has no source"))
+        .to_string()
+}
+
+/// Asserts that `message` says `text` is not a value of `Gender`: it holds the text and every
+/// value `Gender` declares.
+fn assert_names_undeclared_gender(message: &str, text: &str) {
+    assert!(
+        message.contains(&format!("unknown variant `{text}`, expected one of ")),
+        "{text:?}: {message}"
+    );
+    for declared in Gender::DECLARED {
+        assert!(
+            message.contains(&format!("`{declared}`")),
+            "{text:?}: {declared} is not in: {message}"
+        );
+    }
+}
+
+/// An optional enum refuses a value it does not declare, with an error that holds the text and
+/// lists the declared values, and reads a declared value as its variant; an empty element
+/// stays `None`.
 #[test]
-fn an_optional_enum_keeps_an_undeclared_value_and_an_empty_one_is_none() {
+fn an_optional_enum_refuses_an_undeclared_value_and_an_empty_one_is_none() {
     let read = |body: &str| {
         CustomObjectTranslation::from_metadata_xml(&document("CustomObjectTranslation", body))
             .unwrap_or_else(|error| panic!("{body:?}: {error}"))
             .gender
     };
     assert_eq!(read("<gender>Feminine</gender>"), Some(Gender::Feminine));
-    assert_eq!(
-        read("<gender>Plural</gender>"),
-        Some(Gender::Other("Plural".to_owned()))
+    assert_names_undeclared_gender(&gender_refusal("<gender>Plural</gender>"), "Plural");
+    assert_names_undeclared_gender(
+        &gender_refusal("<fullName>t</fullName><gender>Plural</gender>"),
+        "Plural",
     );
     for empty in spellings("gender") {
         assert_eq!(read(&empty), None, "{empty:?}");
     }
     let parsed = CustomObjectTranslation::from_metadata_xml(&document(
         "CustomObjectTranslation",
-        "<fullName>t</fullName><gender>Plural</gender>",
+        "<fullName>t</fullName><gender>Feminine</gender>",
     ))
     .expect("a valid document");
     let written = parsed.to_metadata_xml().expect("serializes");
-    assert!(written.contains("<gender>Plural</gender>"), "{written}");
+    assert!(written.contains("<gender>Feminine</gender>"), "{written}");
 }
 
 /// Parses `body` as `root` and writes it back.

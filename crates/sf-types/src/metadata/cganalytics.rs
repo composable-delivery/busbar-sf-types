@@ -296,16 +296,13 @@ impl crate::component::WithContent for DiscoveryAIModel {
         self.content.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DiscoveryAIModelStatus {
     #[default]
     Disabled,
     Enabled,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DiscoveryAIModelStatus {
+impl crate::declared_enum::DeclaredEnum for DiscoveryAIModelStatus {
     const DECLARED: &'static [&'static str] = &["Disabled", "Enabled"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -314,25 +311,21 @@ impl crate::open_enum::OpenEnum for DiscoveryAIModelStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Disabled => "Disabled",
             Self::Enabled => "Enabled",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DiscoveryAIModelStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DiscoveryAIModelStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -344,7 +337,7 @@ impl schemars::JsonSchema for DiscoveryAIModelStatus {
         concat!(module_path!(), "::DiscoveryAIModelStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DiscoveryAIModelStatus`].
@@ -357,7 +350,7 @@ pub(crate) static DISCOVERY_AI_MODEL_STATUS_DESCRIPTOR: crate::descriptor::TypeD
         feature: "cganalytics",
         bases: &[],
         fields: &[],
-        declared_values: <DiscoveryAIModelStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <DiscoveryAIModelStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -365,8 +358,7 @@ impl crate::descriptor::Described for DiscoveryAIModelStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_AI_MODEL_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DiscoveryAlgorithmType {
     #[default]
     Glm,
@@ -374,10 +366,8 @@ pub enum DiscoveryAlgorithmType {
     Xgboost,
     Drf,
     Best,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DiscoveryAlgorithmType {
+impl crate::declared_enum::DeclaredEnum for DiscoveryAlgorithmType {
     const DECLARED: &'static [&'static str] = &["Glm", "Gbm", "Xgboost", "Drf", "Best"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -389,28 +379,24 @@ impl crate::open_enum::OpenEnum for DiscoveryAlgorithmType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Glm => "Glm",
             Self::Gbm => "Gbm",
             Self::Xgboost => "Xgboost",
             Self::Drf => "Drf",
             Self::Best => "Best",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DiscoveryAlgorithmType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DiscoveryAlgorithmType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -422,7 +408,7 @@ impl schemars::JsonSchema for DiscoveryAlgorithmType {
         concat!(module_path!(), "::DiscoveryAlgorithmType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DiscoveryAlgorithmType`].
@@ -435,7 +421,7 @@ pub(crate) static DISCOVERY_ALGORITHM_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "cganalytics",
         bases: &[],
         fields: &[],
-        declared_values: <DiscoveryAlgorithmType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <DiscoveryAlgorithmType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -705,16 +691,13 @@ pub(crate) static DISCOVERY_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for DiscoveryFieldMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DISCOVERY_FIELD_MAP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DiscoveryFieldMapSourceType {
     #[default]
     SalesforceField,
     AnalyticsDatasetField,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DiscoveryFieldMapSourceType {
+impl crate::declared_enum::DeclaredEnum for DiscoveryFieldMapSourceType {
     const DECLARED: &'static [&'static str] = &["SalesforceField", "AnalyticsDatasetField"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -723,25 +706,21 @@ impl crate::open_enum::OpenEnum for DiscoveryFieldMapSourceType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::SalesforceField => "SalesforceField",
             Self::AnalyticsDatasetField => "AnalyticsDatasetField",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DiscoveryFieldMapSourceType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DiscoveryFieldMapSourceType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -753,7 +732,7 @@ impl schemars::JsonSchema for DiscoveryFieldMapSourceType {
         concat!(module_path!(), "::DiscoveryFieldMapSourceType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DiscoveryFieldMapSourceType`].
@@ -766,7 +745,8 @@ pub(crate) static DISCOVERY_FIELD_MAP_SOURCE_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "cganalytics",
         bases: &[],
         fields: &[],
-        declared_values: <DiscoveryFieldMapSourceType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <DiscoveryFieldMapSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -845,8 +825,7 @@ pub(crate) static DISCOVERY_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for DiscoveryFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DISCOVERY_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DiscoveryFilterFieldType {
     #[default]
     Text,
@@ -854,10 +833,8 @@ pub enum DiscoveryFilterFieldType {
     Date,
     DateTime,
     Boolean,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DiscoveryFilterFieldType {
+impl crate::declared_enum::DeclaredEnum for DiscoveryFilterFieldType {
     const DECLARED: &'static [&'static str] = &["Text", "Number", "Date", "DateTime", "Boolean"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -869,28 +846,24 @@ impl crate::open_enum::OpenEnum for DiscoveryFilterFieldType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Text => "Text",
             Self::Number => "Number",
             Self::Date => "Date",
             Self::DateTime => "DateTime",
             Self::Boolean => "Boolean",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DiscoveryFilterFieldType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DiscoveryFilterFieldType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -902,7 +875,7 @@ impl schemars::JsonSchema for DiscoveryFilterFieldType {
         concat!(module_path!(), "::DiscoveryFilterFieldType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DiscoveryFilterFieldType`].
@@ -915,7 +888,7 @@ pub(crate) static DISCOVERY_FILTER_FIELD_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "cganalytics",
         bases: &[],
         fields: &[],
-        declared_values: <DiscoveryFilterFieldType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <DiscoveryFilterFieldType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -923,8 +896,7 @@ impl crate::descriptor::Described for DiscoveryFilterFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_FILTER_FIELD_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DiscoveryFilterOperator {
     #[default]
     Equal,
@@ -942,10 +914,8 @@ pub enum DiscoveryFilterOperator {
     EndsWith,
     IsNull,
     IsNotNull,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DiscoveryFilterOperator {
+impl crate::declared_enum::DeclaredEnum for DiscoveryFilterOperator {
     const DECLARED: &'static [&'static str] = &[
         "Equal",
         "NotEqual",
@@ -983,10 +953,7 @@ impl crate::open_enum::OpenEnum for DiscoveryFilterOperator {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Equal => "Equal",
             Self::NotEqual => "NotEqual",
@@ -1003,18 +970,17 @@ impl crate::open_enum::OpenEnum for DiscoveryFilterOperator {
             Self::EndsWith => "EndsWith",
             Self::IsNull => "IsNull",
             Self::IsNotNull => "IsNotNull",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DiscoveryFilterOperator {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DiscoveryFilterOperator {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1026,7 +992,7 @@ impl schemars::JsonSchema for DiscoveryFilterOperator {
         concat!(module_path!(), "::DiscoveryFilterOperator").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DiscoveryFilterOperator`].
@@ -1039,7 +1005,7 @@ pub(crate) static DISCOVERY_FILTER_OPERATOR_DESCRIPTOR: crate::descriptor::TypeD
         feature: "cganalytics",
         bases: &[],
         fields: &[],
-        declared_values: <DiscoveryFilterOperator as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <DiscoveryFilterOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1092,16 +1058,13 @@ impl crate::descriptor::Described for DiscoveryFilterValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_FILTER_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DiscoveryFilterValueType {
     #[default]
     Constant,
     PlaceHolder,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DiscoveryFilterValueType {
+impl crate::declared_enum::DeclaredEnum for DiscoveryFilterValueType {
     const DECLARED: &'static [&'static str] = &["Constant", "PlaceHolder"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1110,25 +1073,21 @@ impl crate::open_enum::OpenEnum for DiscoveryFilterValueType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Constant => "Constant",
             Self::PlaceHolder => "PlaceHolder",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DiscoveryFilterValueType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DiscoveryFilterValueType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1140,7 +1099,7 @@ impl schemars::JsonSchema for DiscoveryFilterValueType {
         concat!(module_path!(), "::DiscoveryFilterValueType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DiscoveryFilterValueType`].
@@ -1153,7 +1112,7 @@ pub(crate) static DISCOVERY_FILTER_VALUE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "cganalytics",
         bases: &[],
         fields: &[],
-        declared_values: <DiscoveryFilterValueType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <DiscoveryFilterValueType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1569,17 +1528,14 @@ impl crate::descriptor::Described for DiscoveryModelField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_MODEL_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DiscoveryModelFieldType {
     #[default]
     Text,
     Number,
     Date,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DiscoveryModelFieldType {
+impl crate::declared_enum::DeclaredEnum for DiscoveryModelFieldType {
     const DECLARED: &'static [&'static str] = &["Text", "Number", "Date"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1589,26 +1545,22 @@ impl crate::open_enum::OpenEnum for DiscoveryModelFieldType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Text => "Text",
             Self::Number => "Number",
             Self::Date => "Date",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DiscoveryModelFieldType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DiscoveryModelFieldType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1620,7 +1572,7 @@ impl schemars::JsonSchema for DiscoveryModelFieldType {
         concat!(module_path!(), "::DiscoveryModelFieldType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DiscoveryModelFieldType`].
@@ -1633,7 +1585,7 @@ pub(crate) static DISCOVERY_MODEL_FIELD_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "cganalytics",
         bases: &[],
         fields: &[],
-        declared_values: <DiscoveryModelFieldType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <DiscoveryModelFieldType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1641,16 +1593,13 @@ impl crate::descriptor::Described for DiscoveryModelFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_MODEL_FIELD_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DiscoveryModelRuntimeType {
     #[default]
     Discovery,
     H2O,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DiscoveryModelRuntimeType {
+impl crate::declared_enum::DeclaredEnum for DiscoveryModelRuntimeType {
     const DECLARED: &'static [&'static str] = &["Discovery", "H2O"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1659,25 +1608,21 @@ impl crate::open_enum::OpenEnum for DiscoveryModelRuntimeType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Discovery => "Discovery",
             Self::H2O => "H2O",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DiscoveryModelRuntimeType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DiscoveryModelRuntimeType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1689,7 +1634,7 @@ impl schemars::JsonSchema for DiscoveryModelRuntimeType {
         concat!(module_path!(), "::DiscoveryModelRuntimeType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DiscoveryModelRuntimeType`].
@@ -1702,7 +1647,8 @@ pub(crate) static DISCOVERY_MODEL_RUNTIME_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "cganalytics",
         bases: &[],
         fields: &[],
-        declared_values: <DiscoveryModelRuntimeType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <DiscoveryModelRuntimeType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1710,16 +1656,13 @@ impl crate::descriptor::Described for DiscoveryModelRuntimeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_MODEL_RUNTIME_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DiscoveryModelSourceType {
     #[default]
     Discovery,
     UserUpload,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DiscoveryModelSourceType {
+impl crate::declared_enum::DeclaredEnum for DiscoveryModelSourceType {
     const DECLARED: &'static [&'static str] = &["Discovery", "UserUpload"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1728,25 +1671,21 @@ impl crate::open_enum::OpenEnum for DiscoveryModelSourceType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Discovery => "Discovery",
             Self::UserUpload => "UserUpload",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DiscoveryModelSourceType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DiscoveryModelSourceType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1758,7 +1697,7 @@ impl schemars::JsonSchema for DiscoveryModelSourceType {
         concat!(module_path!(), "::DiscoveryModelSourceType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DiscoveryModelSourceType`].
@@ -1771,7 +1710,7 @@ pub(crate) static DISCOVERY_MODEL_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "cganalytics",
         bases: &[],
         fields: &[],
-        declared_values: <DiscoveryModelSourceType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <DiscoveryModelSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1846,17 +1785,14 @@ impl crate::descriptor::Described for DiscoveryModelTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_MODEL_TRANSFORM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DiscoveryOutcomeGoal {
     #[default]
     Minimize,
     Maximize,
     None,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DiscoveryOutcomeGoal {
+impl crate::declared_enum::DeclaredEnum for DiscoveryOutcomeGoal {
     const DECLARED: &'static [&'static str] = &["Minimize", "Maximize", "None"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1866,26 +1802,22 @@ impl crate::open_enum::OpenEnum for DiscoveryOutcomeGoal {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Minimize => "Minimize",
             Self::Maximize => "Maximize",
             Self::None => "None",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DiscoveryOutcomeGoal {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DiscoveryOutcomeGoal {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1897,7 +1829,7 @@ impl schemars::JsonSchema for DiscoveryOutcomeGoal {
         concat!(module_path!(), "::DiscoveryOutcomeGoal").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DiscoveryOutcomeGoal`].
@@ -1910,7 +1842,7 @@ pub(crate) static DISCOVERY_OUTCOME_GOAL_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "cganalytics",
         bases: &[],
         fields: &[],
-        declared_values: <DiscoveryOutcomeGoal as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <DiscoveryOutcomeGoal as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1918,18 +1850,15 @@ impl crate::descriptor::Described for DiscoveryOutcomeGoal {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_OUTCOME_GOAL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DiscoveryPredictionType {
     #[default]
     Unknown,
     Regression,
     Classification,
     MulticlassClassification,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DiscoveryPredictionType {
+impl crate::declared_enum::DeclaredEnum for DiscoveryPredictionType {
     const DECLARED: &'static [&'static str] = &[
         "Unknown",
         "Regression",
@@ -1945,27 +1874,23 @@ impl crate::open_enum::OpenEnum for DiscoveryPredictionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Unknown => "Unknown",
             Self::Regression => "Regression",
             Self::Classification => "Classification",
             Self::MulticlassClassification => "MulticlassClassification",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DiscoveryPredictionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DiscoveryPredictionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1977,7 +1902,7 @@ impl schemars::JsonSchema for DiscoveryPredictionType {
         concat!(module_path!(), "::DiscoveryPredictionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DiscoveryPredictionType`].
@@ -1990,7 +1915,7 @@ pub(crate) static DISCOVERY_PREDICTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "cganalytics",
         bases: &[],
         fields: &[],
-        declared_values: <DiscoveryPredictionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <DiscoveryPredictionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2043,16 +1968,13 @@ impl crate::descriptor::Described for DiscoveryPrescribableField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_PRESCRIBABLE_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum DiscoveryPushbackType {
     #[default]
     AiRecordInsight,
     Direct,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for DiscoveryPushbackType {
+impl crate::declared_enum::DeclaredEnum for DiscoveryPushbackType {
     const DECLARED: &'static [&'static str] = &["AiRecordInsight", "Direct"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2061,25 +1983,21 @@ impl crate::open_enum::OpenEnum for DiscoveryPushbackType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::AiRecordInsight => "AiRecordInsight",
             Self::Direct => "Direct",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for DiscoveryPushbackType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for DiscoveryPushbackType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2091,7 +2009,7 @@ impl schemars::JsonSchema for DiscoveryPushbackType {
         concat!(module_path!(), "::DiscoveryPushbackType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`DiscoveryPushbackType`].
@@ -2104,7 +2022,7 @@ pub(crate) static DISCOVERY_PUSHBACK_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "cganalytics",
         bases: &[],
         fields: &[],
-        declared_values: <DiscoveryPushbackType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <DiscoveryPushbackType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

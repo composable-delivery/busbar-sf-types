@@ -592,16 +592,13 @@ impl crate::component::MetadataType for MobileSecurityAssignment {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MobileSecurityCertPinType {
     #[default]
     AuthServer,
     Resource,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MobileSecurityCertPinType {
+impl crate::declared_enum::DeclaredEnum for MobileSecurityCertPinType {
     const DECLARED: &'static [&'static str] = &["AuthServer", "Resource"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -610,25 +607,21 @@ impl crate::open_enum::OpenEnum for MobileSecurityCertPinType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::AuthServer => "AuthServer",
             Self::Resource => "Resource",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MobileSecurityCertPinType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MobileSecurityCertPinType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -640,7 +633,7 @@ impl schemars::JsonSchema for MobileSecurityCertPinType {
         concat!(module_path!(), "::MobileSecurityCertPinType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MobileSecurityCertPinType`].
@@ -653,7 +646,8 @@ pub(crate) static MOBILE_SECURITY_CERT_PIN_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "mobilesecurity",
         bases: &[],
         fields: &[],
-        declared_values: <MobileSecurityCertPinType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <MobileSecurityCertPinType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -661,16 +655,13 @@ impl crate::descriptor::Described for MobileSecurityCertPinType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MOBILE_SECURITY_CERT_PIN_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MobileSecurityMobilePlatform {
     #[default]
     Android,
     IOS,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MobileSecurityMobilePlatform {
+impl crate::declared_enum::DeclaredEnum for MobileSecurityMobilePlatform {
     const DECLARED: &'static [&'static str] = &["Android", "iOS"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -679,25 +670,21 @@ impl crate::open_enum::OpenEnum for MobileSecurityMobilePlatform {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Android => "Android",
             Self::IOS => "iOS",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MobileSecurityMobilePlatform {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MobileSecurityMobilePlatform {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -709,7 +696,7 @@ impl schemars::JsonSchema for MobileSecurityMobilePlatform {
         concat!(module_path!(), "::MobileSecurityMobilePlatform").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MobileSecurityMobilePlatform`].
@@ -722,7 +709,8 @@ pub(crate) static MOBILE_SECURITY_MOBILE_PLATFORM_DESCRIPTOR: crate::descriptor:
         feature: "mobilesecurity",
         bases: &[],
         fields: &[],
-        declared_values: <MobileSecurityMobilePlatform as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <MobileSecurityMobilePlatform as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -900,17 +888,14 @@ impl crate::component::MetadataType for MobileSecurityPolicy {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MobileSecurityPolicyRuleValueType {
     #[default]
     Boolean,
     Text,
     TextList,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MobileSecurityPolicyRuleValueType {
+impl crate::declared_enum::DeclaredEnum for MobileSecurityPolicyRuleValueType {
     const DECLARED: &'static [&'static str] = &["Boolean", "Text", "TextList"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -920,26 +905,22 @@ impl crate::open_enum::OpenEnum for MobileSecurityPolicyRuleValueType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Boolean => "Boolean",
             Self::Text => "Text",
             Self::TextList => "TextList",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MobileSecurityPolicyRuleValueType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MobileSecurityPolicyRuleValueType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -951,7 +932,7 @@ impl schemars::JsonSchema for MobileSecurityPolicyRuleValueType {
         concat!(module_path!(), "::MobileSecurityPolicyRuleValueType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MobileSecurityPolicyRuleValueType`].
@@ -964,7 +945,8 @@ pub(crate) static MOBILE_SECURITY_POLICY_RULE_VALUE_TYPE_DESCRIPTOR:
     feature: "mobilesecurity",
     bases: &[],
     fields: &[],
-    declared_values: <MobileSecurityPolicyRuleValueType as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <MobileSecurityPolicyRuleValueType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -972,18 +954,15 @@ impl crate::descriptor::Described for MobileSecurityPolicyRuleValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MOBILE_SECURITY_POLICY_RULE_VALUE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MobileSecurityPolicySeverityLevel {
     #[default]
     Warn,
     Error,
     Critical,
     Info,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MobileSecurityPolicySeverityLevel {
+impl crate::declared_enum::DeclaredEnum for MobileSecurityPolicySeverityLevel {
     const DECLARED: &'static [&'static str] = &["Warn", "Error", "Critical", "Info"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -994,27 +973,23 @@ impl crate::open_enum::OpenEnum for MobileSecurityPolicySeverityLevel {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Warn => "Warn",
             Self::Error => "Error",
             Self::Critical => "Critical",
             Self::Info => "Info",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MobileSecurityPolicySeverityLevel {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MobileSecurityPolicySeverityLevel {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1026,7 +1001,7 @@ impl schemars::JsonSchema for MobileSecurityPolicySeverityLevel {
         concat!(module_path!(), "::MobileSecurityPolicySeverityLevel").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MobileSecurityPolicySeverityLevel`].
@@ -1039,7 +1014,8 @@ pub(crate) static MOBILE_SECURITY_POLICY_SEVERITY_LEVEL_DESCRIPTOR:
     feature: "mobilesecurity",
     bases: &[],
     fields: &[],
-    declared_values: <MobileSecurityPolicySeverityLevel as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <MobileSecurityPolicySeverityLevel as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1047,8 +1023,7 @@ impl crate::descriptor::Described for MobileSecurityPolicySeverityLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MOBILE_SECURITY_POLICY_SEVERITY_LEVEL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MobileSecurityPolicyType {
     #[default]
     JailbrokenDevice,
@@ -1086,10 +1061,8 @@ pub enum MobileSecurityPolicyType {
     AllowedDeviceList,
     LogCertPin,
     BlockEditingMenu,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MobileSecurityPolicyType {
+impl crate::declared_enum::DeclaredEnum for MobileSecurityPolicyType {
     const DECLARED: &'static [&'static str] = &[
         "JailbrokenDevice",
         "MinimumOsVersion",
@@ -1167,10 +1140,7 @@ impl crate::open_enum::OpenEnum for MobileSecurityPolicyType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::JailbrokenDevice => "JailbrokenDevice",
             Self::MinimumOsVersion => "MinimumOsVersion",
@@ -1207,18 +1177,17 @@ impl crate::open_enum::OpenEnum for MobileSecurityPolicyType {
             Self::AllowedDeviceList => "AllowedDeviceList",
             Self::LogCertPin => "LogCertPin",
             Self::BlockEditingMenu => "BlockEditingMenu",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MobileSecurityPolicyType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MobileSecurityPolicyType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1230,7 +1199,7 @@ impl schemars::JsonSchema for MobileSecurityPolicyType {
         concat!(module_path!(), "::MobileSecurityPolicyType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MobileSecurityPolicyType`].
@@ -1243,7 +1212,7 @@ pub(crate) static MOBILE_SECURITY_POLICY_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "mobilesecurity",
         bases: &[],
         fields: &[],
-        declared_values: <MobileSecurityPolicyType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <MobileSecurityPolicyType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

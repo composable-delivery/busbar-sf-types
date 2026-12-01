@@ -703,8 +703,8 @@ impl Generated {
     /// The declared variants of the one generated enum named `name` as (Rust name, its wire
     /// text when that differs from the Rust name), in declaration order.
     ///
-    /// The wire texts are the enum's `OpenEnum::DECLARED`, one for each unit variant in the
-    /// same order; the catch-all variant, which holds a field, is not listed.
+    /// The wire texts are the enum's `DeclaredEnum::DECLARED`, one for each unit variant in
+    /// the same order.
     pub fn enum_variants(&self, name: &str) -> Vec<(String, Option<String>)> {
         let (file, item) = self.enum_named(name);
         let units: Vec<String> = item
@@ -729,8 +729,7 @@ impl Generated {
             .collect()
     }
 
-    /// The variants of the one generated enum named `name` that hold fields, by Rust name: the
-    /// catch-all variant.
+    /// The variants of the one generated enum named `name` that hold fields, by Rust name.
     pub fn enum_field_variants(&self, name: &str) -> Vec<String> {
         self.enum_named(name)
             .1
@@ -987,8 +986,8 @@ impl Generated {
     }
 }
 
-/// The texts of `const DECLARED: &[&str] = &[…]` in the `OpenEnum` implementation of the enum
-/// named `name` in `file`.
+/// The texts of `const DECLARED: &[&str] = &[…]` in the `DeclaredEnum` implementation of the
+/// enum named `name` in `file`.
 fn declared_wires(file: &File, name: &str) -> Vec<String> {
     let implementation = file
         .items
@@ -996,7 +995,9 @@ fn declared_wires(file: &File, name: &str) -> Vec<String> {
         .find_map(|item| match item {
             Item::Impl(i)
                 if i.trait_.as_ref().is_some_and(|(path, _)| {
-                    path.segments.last().is_some_and(|s| s.ident == "OpenEnum")
+                    path.segments
+                        .last()
+                        .is_some_and(|s| s.ident == "DeclaredEnum")
                 }) && matches!(&*i.self_ty, Type::Path(p)
                     if p.path.segments.last().is_some_and(|s| s.ident == name)) =>
             {
@@ -1004,7 +1005,7 @@ fn declared_wires(file: &File, name: &str) -> Vec<String> {
             }
             _ => None,
         })
-        .unwrap_or_else(|| panic!("no OpenEnum implementation for {name}"));
+        .unwrap_or_else(|| panic!("no DeclaredEnum implementation for {name}"));
     let value = implementation
         .items
         .iter()
@@ -1012,7 +1013,7 @@ fn declared_wires(file: &File, name: &str) -> Vec<String> {
             syn::ImplItem::Const(c) if c.ident == "DECLARED" => Some(&c.expr),
             _ => None,
         })
-        .unwrap_or_else(|| panic!("no DECLARED in the OpenEnum implementation for {name}"));
+        .unwrap_or_else(|| panic!("no DECLARED in the DeclaredEnum implementation for {name}"));
     let Expr::Reference(reference) = value else {
         panic!("{name}: DECLARED is not a reference to an array");
     };

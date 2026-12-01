@@ -74,8 +74,7 @@ impl crate::traits::SettingsType for IndustriesConnectedServiceSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesConnectedServiceSettings";
     const MEMBER_NAME: &'static str = "IndustriesConnectedService";
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum TelActnDefStepAttrDataType {
     #[default]
     Float,
@@ -90,10 +89,8 @@ pub enum TelActnDefStepAttrDataType {
     Int8,
     Int16,
     Int32,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for TelActnDefStepAttrDataType {
+impl crate::declared_enum::DeclaredEnum for TelActnDefStepAttrDataType {
     const DECLARED: &'static [&'static str] = &[
         "Float", "Integer", "Double", "Boolean", "String", "Uint8", "Uint16", "Uint32", "Uint64",
         "Int8", "Int16", "Int32",
@@ -115,10 +112,7 @@ impl crate::open_enum::OpenEnum for TelActnDefStepAttrDataType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Float => "Float",
             Self::Integer => "Integer",
@@ -132,18 +126,17 @@ impl crate::open_enum::OpenEnum for TelActnDefStepAttrDataType {
             Self::Int8 => "Int8",
             Self::Int16 => "Int16",
             Self::Int32 => "Int32",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for TelActnDefStepAttrDataType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for TelActnDefStepAttrDataType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -155,7 +148,7 @@ impl schemars::JsonSchema for TelActnDefStepAttrDataType {
         concat!(module_path!(), "::TelActnDefStepAttrDataType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`TelActnDefStepAttrDataType`].
@@ -168,7 +161,8 @@ pub(crate) static TEL_ACTN_DEF_STEP_ATTR_DATA_TYPE_DESCRIPTOR: crate::descriptor
         feature: "assetconnectedservices",
         bases: &[],
         fields: &[],
-        declared_values: <TelActnDefStepAttrDataType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <TelActnDefStepAttrDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -667,16 +661,13 @@ impl crate::component::MetadataType for TelemetryActnDefStepAttr {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum TelemetryActnDefStepAttrType {
     #[default]
     Actuator,
     Sensor,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for TelemetryActnDefStepAttrType {
+impl crate::declared_enum::DeclaredEnum for TelemetryActnDefStepAttrType {
     const DECLARED: &'static [&'static str] = &["Actuator", "Sensor"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -685,25 +676,21 @@ impl crate::open_enum::OpenEnum for TelemetryActnDefStepAttrType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Actuator => "Actuator",
             Self::Sensor => "Sensor",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for TelemetryActnDefStepAttrType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for TelemetryActnDefStepAttrType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -715,7 +702,7 @@ impl schemars::JsonSchema for TelemetryActnDefStepAttrType {
         concat!(module_path!(), "::TelemetryActnDefStepAttrType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`TelemetryActnDefStepAttrType`].
@@ -728,7 +715,8 @@ pub(crate) static TELEMETRY_ACTN_DEF_STEP_ATTR_TYPE_DESCRIPTOR: crate::descripto
         feature: "assetconnectedservices",
         bases: &[],
         fields: &[],
-        declared_values: <TelemetryActnDefStepAttrType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <TelemetryActnDefStepAttrType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -736,16 +724,13 @@ impl crate::descriptor::Described for TelemetryActnDefStepAttrType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &TELEMETRY_ACTN_DEF_STEP_ATTR_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum TelemetryActnDefStepOpType {
     #[default]
     Retrieve,
     Submit,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for TelemetryActnDefStepOpType {
+impl crate::declared_enum::DeclaredEnum for TelemetryActnDefStepOpType {
     const DECLARED: &'static [&'static str] = &["Retrieve", "Submit"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -754,25 +739,21 @@ impl crate::open_enum::OpenEnum for TelemetryActnDefStepOpType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Retrieve => "Retrieve",
             Self::Submit => "Submit",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for TelemetryActnDefStepOpType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for TelemetryActnDefStepOpType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -784,7 +765,7 @@ impl schemars::JsonSchema for TelemetryActnDefStepOpType {
         concat!(module_path!(), "::TelemetryActnDefStepOpType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`TelemetryActnDefStepOpType`].
@@ -797,7 +778,8 @@ pub(crate) static TELEMETRY_ACTN_DEF_STEP_OP_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "assetconnectedservices",
         bases: &[],
         fields: &[],
-        declared_values: <TelemetryActnDefStepOpType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <TelemetryActnDefStepOpType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

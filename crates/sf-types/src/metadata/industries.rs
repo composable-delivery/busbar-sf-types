@@ -171,17 +171,14 @@ impl crate::component::MetadataType for HealthInsDataSyncDefn {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum HealthInsDataSyncDefnStatus {
     #[default]
     Active,
     Inactive,
     Paused,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for HealthInsDataSyncDefnStatus {
+impl crate::declared_enum::DeclaredEnum for HealthInsDataSyncDefnStatus {
     const DECLARED: &'static [&'static str] = &["Active", "Inactive", "Paused"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -191,26 +188,22 @@ impl crate::open_enum::OpenEnum for HealthInsDataSyncDefnStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Active => "Active",
             Self::Inactive => "Inactive",
             Self::Paused => "Paused",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for HealthInsDataSyncDefnStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for HealthInsDataSyncDefnStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -222,7 +215,7 @@ impl schemars::JsonSchema for HealthInsDataSyncDefnStatus {
         concat!(module_path!(), "::HealthInsDataSyncDefnStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`HealthInsDataSyncDefnStatus`].
@@ -235,7 +228,8 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_STATUS_DESCRIPTOR: crate::descriptor
         feature: "industries",
         bases: &[],
         fields: &[],
-        declared_values: <HealthInsDataSyncDefnStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <HealthInsDataSyncDefnStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -243,17 +237,14 @@ impl crate::descriptor::Described for HealthInsDataSyncDefnStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &HEALTH_INS_DATA_SYNC_DEFN_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum HealthInsExecutionType {
     #[default]
     Flow,
     Apex,
     DPE,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for HealthInsExecutionType {
+impl crate::declared_enum::DeclaredEnum for HealthInsExecutionType {
     const DECLARED: &'static [&'static str] = &["Flow", "Apex", "DPE"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -263,26 +254,22 @@ impl crate::open_enum::OpenEnum for HealthInsExecutionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Flow => "Flow",
             Self::Apex => "Apex",
             Self::DPE => "DPE",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for HealthInsExecutionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for HealthInsExecutionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -294,7 +281,7 @@ impl schemars::JsonSchema for HealthInsExecutionType {
         concat!(module_path!(), "::HealthInsExecutionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`HealthInsExecutionType`].
@@ -307,7 +294,7 @@ pub(crate) static HEALTH_INS_EXECUTION_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "industries",
         bases: &[],
         fields: &[],
-        declared_values: <HealthInsExecutionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <HealthInsExecutionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -315,16 +302,13 @@ impl crate::descriptor::Described for HealthInsExecutionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &HEALTH_INS_EXECUTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum HealthInsSyncMode {
     #[default]
     Full,
     Incremental,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for HealthInsSyncMode {
+impl crate::declared_enum::DeclaredEnum for HealthInsSyncMode {
     const DECLARED: &'static [&'static str] = &["Full", "Incremental"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -333,25 +317,21 @@ impl crate::open_enum::OpenEnum for HealthInsSyncMode {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Full => "Full",
             Self::Incremental => "Incremental",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for HealthInsSyncMode {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for HealthInsSyncMode {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -363,7 +343,7 @@ impl schemars::JsonSchema for HealthInsSyncMode {
         concat!(module_path!(), "::HealthInsSyncMode").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`HealthInsSyncMode`].
@@ -376,7 +356,7 @@ pub(crate) static HEALTH_INS_SYNC_MODE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "industries",
         bases: &[],
         fields: &[],
-        declared_values: <HealthInsSyncMode as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <HealthInsSyncMode as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

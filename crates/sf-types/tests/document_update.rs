@@ -586,18 +586,21 @@ fn a_document_of_another_type_is_refused_and_left_unchanged() {
 
 #[test]
 fn a_document_that_does_not_read_as_the_type_is_refused_and_left_unchanged() {
-    // An enum keeps any non-empty text, so the value that does not read is a number.
-    let xml = format!(
-        "<ApexClass xmlns=\"{NAMESPACE}\"><apiVersion>Secret-state</apiVersion></ApexClass>"
-    );
-    let mut document = Document::parse(&xml).expect("parses");
-    let error = document
-        .update(&ApexClass::default())
-        .expect_err("does not read");
-    assert!(matches!(error, UpdateError::Read(_)), "{error:?}");
-    assert!(std::error::Error::source(&error).is_some());
-    assert!(!error.to_string().contains("Secret-state"), "{error}");
-    assert_eq!(document.to_xml(), xml);
+    // Text that is not a number, and text that is not a value the enum declares.
+    for element in [
+        "<apiVersion>Secret-state</apiVersion>",
+        "<status>Secret-state</status>",
+    ] {
+        let xml = format!("<ApexClass xmlns=\"{NAMESPACE}\">{element}</ApexClass>");
+        let mut document = Document::parse(&xml).expect("parses");
+        let error = document
+            .update(&ApexClass::default())
+            .expect_err("does not read");
+        assert!(matches!(error, UpdateError::Read(_)), "{error:?}");
+        assert!(std::error::Error::source(&error).is_some());
+        assert!(!error.to_string().contains("Secret-state"), "{error}");
+        assert_eq!(document.to_xml(), xml);
+    }
 }
 
 #[test]

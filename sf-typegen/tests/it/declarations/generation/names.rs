@@ -9,12 +9,11 @@ use std::process::Command;
 /// The declared variants of an enum, in declaration order, as (Rust name, literal).
 type Variants = &'static [(&'static str, &'static str)];
 
-/// Each enum of the `enum_variants` fixture with the name of its catch-all variant and its
-/// declared variants: one row per clause of the variant rule.
-const ENUMS: &[(&str, &str, Variants)] = &[
+/// Each enum of the `enum_variants` fixture with its declared variants: one row per clause of
+/// the variant rule.
+const ENUMS: &[(&str, Variants)] = &[
     (
         "ZzMode",
-        "Other",
         &[
             // A hyphen is not an identifier character: it becomes `_`, and each part is
             // capitalised.
@@ -40,7 +39,6 @@ const ENUMS: &[(&str, &str, Variants)] = &[
     ),
     (
         "ZzSymbols",
-        "Other",
         &[
             // The empty literal.
             ("Empty", ""),
@@ -54,7 +52,6 @@ const ENUMS: &[(&str, &str, Variants)] = &[
     ),
     (
         "ZzEmptyFirst",
-        "Other",
         &[
             // The literal `Empty` first keeps the name; the empty literal after it takes `2`.
             ("Empty", "Empty"),
@@ -63,8 +60,7 @@ const ENUMS: &[(&str, &str, Variants)] = &[
     ),
     (
         "ZzOtherTaken",
-        // `Other` and `Undeclared` are declared values, so the catch-all is `Undeclared2`.
-        "Undeclared2",
+        // `Other` and `Undeclared` are declared values like any other: each is a unit variant.
         &[
             ("Other", "Other"),
             ("Undeclared", "Undeclared"),
@@ -76,7 +72,7 @@ const ENUMS: &[(&str, &str, Variants)] = &[
 #[test]
 fn enum_variant_names_follow_the_variant_rule_with_their_wire_text_where_it_differs() {
     let generated = generate("enum_variants");
-    for (name, _, variants) in ENUMS {
+    for (name, variants) in ENUMS {
         let expected: Vec<(String, Option<String>)> = variants
             .iter()
             .map(|(rust, literal)| {
@@ -88,20 +84,25 @@ fn enum_variant_names_follow_the_variant_rule_with_their_wire_text_where_it_diff
     }
 }
 
-/// Every generated enum is `#[non_exhaustive]` and ends with one catch-all variant: `Other`,
-/// or the first free name of `Undeclared`, `Undeclared2`, … when a declared value takes it.
+/// Every generated enum has a unit variant for each declared value and no other variant, and
+/// is not `#[non_exhaustive]`, so a `match` on it outside the crate needs no wildcard.
 #[test]
-fn every_enum_is_non_exhaustive_with_one_catch_all_variant() {
+fn every_enum_is_exhaustive_with_no_variant_but_its_declared_values() {
     let generated = generate("enum_variants");
-    for (name, catch_all, _) in ENUMS {
+    for (name, variants) in ENUMS {
         assert_eq!(
             generated.enum_field_variants(name),
-            [(*catch_all).to_owned()],
+            Vec::<String>::new(),
+            "{name}"
+        );
+        assert_eq!(
+            generated.enum_variants(name).len(),
+            variants.len(),
             "{name}"
         );
         let attributes = generated.enum_attribute_paths(name);
         assert!(
-            attributes.iter().any(|path| path == "non_exhaustive"),
+            !attributes.iter().any(|path| path == "non_exhaustive"),
             "{name}: {attributes:?}"
         );
     }
@@ -113,32 +114,38 @@ const ROUND_TRIP_MODULE_PREFIX: &str = "variant_round_trip_";
 
 /// A `#[cfg(test)]` module for the generated crate asserting that each variant of the enum at
 /// `path` is its literal on the wire, both ways, that the first is the `Default`, and that
-/// undeclared text is the `catch_all` variant holding it while blank text is refused.
-fn round_trip_tests(
-    index: usize,
-    path: &str,
-    catch_all: &str,
-    variants: &[(&str, &str)],
-) -> String {
+/// undeclared text, blank text included, is an error that holds the text and lists the
+/// declared values.
+///
+/// The module's `literal_of` is a `match` on the enum with one arm for each of `variants` and
+/// no wildcard, so the module compiles only when the enum has no other variant.
+fn round_trip_tests(index: usize, path: &str, variants: &[(&str, &str)]) -> String {
     let mut cases = String::new();
+    let mut arms = String::new();
     for (rust, literal) in variants {
         cases.push_str(&format!("        ({path}::{rust}, {literal:?}),\n"));
+        arms.push_str(&format!("        {path}::{rust} => {literal:?},\n"));
     }
+    let count = variants.len();
     let (first_rust, first_literal) = variants[0];
-    let blank: Vec<&str> = [" ", "\t\n"]
+    let undeclared: Vec<&str> = ["zz undeclared", " ", "\t\n"]
         .into_iter()
         .chain((!variants.iter().any(|(_, literal)| literal.is_empty())).then_some(""))
         .collect();
     format!(
         "\n#[cfg(test)]\nmod {ROUND_TRIP_MODULE_PREFIX}{index} {{\n\
+         const CASES: [({path}, &str); {count}] = [\n{cases}    ];\n\
+         fn literal_of(variant: {path}) -> &'static str {{\n\
+         match variant {{\n{arms}    }}\n\
+         }}\n\
          #[test]\n\
          fn each_variant_is_its_literal_on_the_wire() {{\n\
-         let cases = [\n{cases}    ];\n\
-         for (variant, literal) in cases {{\n\
+         for (variant, literal) in CASES {{\n\
+         assert_eq!(literal_of(variant), literal);\n\
          let text = serde_json::to_string(&variant).expect(\"serializes\");\n\
          assert_eq!(text, serde_json::to_string(literal).expect(\"a string\"), \"{{literal}}\");\n\
          let back: {path} = serde_json::from_str(&text).expect(\"deserializes\");\n\
-         assert_eq!(serde_json::to_string(&back).expect(\"serializes\"), text, \"{{literal}}\");\n\
+         assert_eq!(back, variant, \"{{literal}}\");\n\
          }}\n\
          }}\n\
          #[test]\n\
@@ -150,13 +157,18 @@ fn round_trip_tests(
          assert_eq!(serde_json::to_string(&{path}::{first_rust}).expect(\"serializes\"), {quoted:?});\n\
          }}\n\
          #[test]\n\
-         fn undeclared_text_is_the_catch_all_and_blank_text_is_refused() {{\n\
-         let read: {path} = serde_json::from_str(\"\\\"zz undeclared\\\"\").expect(\"deserializes\");\n\
-         assert_eq!(read, {path}::{catch_all}(\"zz undeclared\".to_owned()));\n\
-         assert_eq!(serde_json::to_string(&read).expect(\"serializes\"), \"\\\"zz undeclared\\\"\");\n\
-         for text in {blank:?} {{\n\
-         let result = serde_json::from_value::<{path}>(serde_json::Value::String(text.to_owned()));\n\
-         assert!(result.is_err(), \"{{text:?}}: {{result:?}}\");\n\
+         fn undeclared_text_is_an_error_that_holds_it_and_lists_the_declared_values() {{\n\
+         for text in {undeclared:?} {{\n\
+         let error = serde_json::from_value::<{path}>(serde_json::Value::String(text.to_owned()))\n\
+         .expect_err(text)\n\
+         .to_string();\n\
+         assert!(\n\
+         error.starts_with(&format!(\"unknown variant `{{text}}`, expected \")),\n\
+         \"{{text:?}}: {{error}}\"\n\
+         );\n\
+         for (_, literal) in CASES {{\n\
+         assert!(error.contains(&format!(\"`{{literal}}`\")), \"{{text:?}}: {{error}}\");\n\
+         }}\n\
          }}\n\
          }}\n\
          }}\n",
@@ -168,7 +180,7 @@ fn round_trip_tests(
 const ROUND_TRIP_TESTS: [&str; 3] = [
     "each_variant_is_its_literal_on_the_wire",
     "the_first_variant_is_the_default",
-    "undeclared_text_is_the_catch_all_and_blank_text_is_refused",
+    "undeclared_text_is_an_error_that_holds_it_and_lists_the_declared_values",
 ];
 
 #[test]
@@ -177,12 +189,11 @@ fn each_enum_variant_round_trips_to_its_exact_literal_in_the_compiled_crate() {
     let lib = krate.src.join("lib.rs");
     let mut text = fs::read_to_string(&lib).expect("the generated lib.rs");
     let mut features = Vec::new();
-    for (index, (name, catch_all, variants)) in ENUMS.iter().enumerate() {
+    for (index, (name, variants)) in ENUMS.iter().enumerate() {
         let t = named(&krate.generation, name);
         text.push_str(&round_trip_tests(
             index,
             &format!("crate::{}::{}", t.module, t.rust_name),
-            catch_all,
             variants,
         ));
         features.push(t.feature.clone());

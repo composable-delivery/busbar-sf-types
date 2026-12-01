@@ -61,7 +61,9 @@ By kind in the regenerated crate: Index 1, MetadataBase 5, NestedValue 870. The 
 
 ## Enum variants
 
-A variant is now its string literal in upper camel case: non-identifier characters become `_`, parentheses are dropped, the text is split at each `_`, and each part gets a capital first letter and keeps the case of the rest (`chatterPost` -> `ChatterPost`, `TRAIN_AND_DEPLOY` -> `TRAINANDDEPLOY`, `gRPC` -> `GRPC`). The empty literal is `Empty` and a literal with no letter or digit is `Symbol`. A `#[serde(rename)]` keeps every wire value unchanged.
+A variant is now its string literal in upper camel case: non-identifier characters become `_`, parentheses are dropped, the text is split at each `_`, and each part gets a capital first letter and keeps the case of the rest (`chatterPost` -> `ChatterPost`, `TRAIN_AND_DEPLOY` -> `TRAINANDDEPLOY`, `gRPC` -> `GRPC`). The empty literal is `Empty` and a literal with no letter or digit is `Symbol`. Every wire value is unchanged.
+
+A generated enum implements `declared_enum::DeclaredEnum` (`DECLARED`, `declared(&str)`, `as_str()`) and derives `Copy`. It is read and written through the trait: text the enum does not declare is refused with serde's unknown-variant error, which holds the text and lists the declared values, and the enum's JSON Schema is `{"type": "string", "enum": [<declared>]}`.
 
 ## Types added, by module
 
@@ -321,13 +323,13 @@ New, as generated data:
 
 ## Breaking: `parse_component_strict` refuses a document that holds an undeclared enum value
 
-A generated enum is open: a read keeps text the enum does not declare in its catch-all variant. That is unchanged for `parse_component`, `read_component`, `Document::read` and `XmlSerializable::from_metadata_xml`. A strict read can now learn of such text.
+A generated enum holds exactly its declared values: `parse_component`, `read_component`, `Document::read` and `XmlSerializable::from_metadata_xml` fail at the first text an enum does not declare, with an error that holds the text and lists the declared values. A strict read reports every such element of the document, with its path.
 
 | Item | Is |
 |---|---|
 | `descriptor::undeclared_values(&TypeDescriptor, &str)` | every element of a document whose field holds a generated enum and whose text is not one of the enum's declared values, in document order, found the way `undeclared_elements` finds elements and under the same limits; at most `UNDECLARED_MAX_REPORTED` are returned |
 | `descriptor::UndeclaredValue` | one such element: `path()`, in the form of `UndeclaredElement::path`, and `enum_type()`, the descriptor of the enum. It does not hold the text, so its `Debug` output does not quote the document |
-| `TypeDescriptor::declared_values()` | the wire text of each value a `TypeKind::Enum` declares, which for a generated enum is its `OpenEnum::DECLARED`; empty for a type of another kind |
+| `TypeDescriptor::declared_values()` | the wire text of each value a `TypeKind::Enum` declares, which for a generated enum is its `DeclaredEnum::DECLARED`; empty for a type of another kind |
 | `TypeDescriptor::with_declared_values` | the same fact for a descriptor built outside the crate |
 | `ParseComponentError::UndeclaredValues(Vec<UndeclaredValue>)` | the refusal of `parse_component_strict`; its message lists at most the first 10 paths and no text |
 

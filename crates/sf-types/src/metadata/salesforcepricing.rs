@@ -143,8 +143,7 @@ impl crate::component::MetadataType for PricingActionParameters {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum PricingElementType {
     #[default]
     ListPrice,
@@ -160,10 +159,8 @@ pub enum PricingElementType {
     RuleFetch,
     AssetDiscovery,
     PriceRevision,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for PricingElementType {
+impl crate::declared_enum::DeclaredEnum for PricingElementType {
     const DECLARED: &'static [&'static str] = &[
         "ListPrice",
         "AttributeDiscount",
@@ -197,10 +194,7 @@ impl crate::open_enum::OpenEnum for PricingElementType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ListPrice => "ListPrice",
             Self::AttributeDiscount => "AttributeDiscount",
@@ -215,18 +209,17 @@ impl crate::open_enum::OpenEnum for PricingElementType {
             Self::RuleFetch => "RuleFetch",
             Self::AssetDiscovery => "AssetDiscovery",
             Self::PriceRevision => "PriceRevision",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for PricingElementType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for PricingElementType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -238,7 +231,7 @@ impl schemars::JsonSchema for PricingElementType {
         concat!(module_path!(), "::PricingElementType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`PricingElementType`].
@@ -251,7 +244,7 @@ pub(crate) static PRICING_ELEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "salesforcepricing",
         bases: &[],
         fields: &[],
-        declared_values: <PricingElementType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <PricingElementType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

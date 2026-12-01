@@ -178,8 +178,7 @@ impl crate::component::MetadataType for BenefitAction {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum BenefitActionDataType {
     #[default]
     String,
@@ -189,10 +188,8 @@ pub enum BenefitActionDataType {
     Picklist,
     EntityPicklist,
     Number,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for BenefitActionDataType {
+impl crate::declared_enum::DeclaredEnum for BenefitActionDataType {
     const DECLARED: &'static [&'static str] = &[
         "String",
         "Date",
@@ -214,10 +211,7 @@ impl crate::open_enum::OpenEnum for BenefitActionDataType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::String => "String",
             Self::Date => "Date",
@@ -226,18 +220,17 @@ impl crate::open_enum::OpenEnum for BenefitActionDataType {
             Self::Picklist => "Picklist",
             Self::EntityPicklist => "EntityPicklist",
             Self::Number => "Number",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for BenefitActionDataType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for BenefitActionDataType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -249,7 +242,7 @@ impl schemars::JsonSchema for BenefitActionDataType {
         concat!(module_path!(), "::BenefitActionDataType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`BenefitActionDataType`].
@@ -262,7 +255,7 @@ pub(crate) static BENEFIT_ACTION_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <BenefitActionDataType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <BenefitActionDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -401,8 +394,7 @@ impl crate::descriptor::Described for BenefitActionParameterValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BENEFIT_ACTION_PARAMETER_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum BusinessKnowledgeModel {
     #[default]
     CreditPoints,
@@ -533,10 +525,8 @@ pub enum BusinessKnowledgeModel {
     PennyPerfectPricingComputation,
     AdvancedPromotionExecution,
     GPMPromotionExecution,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for BusinessKnowledgeModel {
+impl crate::declared_enum::DeclaredEnum for BusinessKnowledgeModel {
     const DECLARED: &'static [&'static str] = &[
         "CreditPoints",
         "DebitPoints",
@@ -824,10 +814,7 @@ impl crate::open_enum::OpenEnum for BusinessKnowledgeModel {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::CreditPoints => "CreditPoints",
             Self::DebitPoints => "DebitPoints",
@@ -967,18 +954,17 @@ impl crate::open_enum::OpenEnum for BusinessKnowledgeModel {
             Self::PennyPerfectPricingComputation => "PennyPerfectPricingComputation",
             Self::AdvancedPromotionExecution => "AdvancedPromotionExecution",
             Self::GPMPromotionExecution => "GPMPromotionExecution",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for BusinessKnowledgeModel {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for BusinessKnowledgeModel {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -990,7 +976,7 @@ impl schemars::JsonSchema for BusinessKnowledgeModel {
         concat!(module_path!(), "::BusinessKnowledgeModel").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`BusinessKnowledgeModel`].
@@ -1003,7 +989,7 @@ pub(crate) static BUSINESS_KNOWLEDGE_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <BusinessKnowledgeModel as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <BusinessKnowledgeModel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2612,8 +2598,7 @@ impl crate::descriptor::Described for ExpressionSetVariableField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ExpsSetAggregationFunction {
     #[default]
     Sum,
@@ -2623,10 +2608,8 @@ pub enum ExpsSetAggregationFunction {
     ListSum,
     ListAvg,
     ListSize,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ExpsSetAggregationFunction {
+impl crate::declared_enum::DeclaredEnum for ExpsSetAggregationFunction {
     const DECLARED: &'static [&'static str] =
         &["Sum", "Avg", "Min", "Max", "ListSum", "ListAvg", "ListSize"];
     fn declared(text: &str) -> Option<Self> {
@@ -2641,10 +2624,7 @@ impl crate::open_enum::OpenEnum for ExpsSetAggregationFunction {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Sum => "Sum",
             Self::Avg => "Avg",
@@ -2653,18 +2633,17 @@ impl crate::open_enum::OpenEnum for ExpsSetAggregationFunction {
             Self::ListSum => "ListSum",
             Self::ListAvg => "ListAvg",
             Self::ListSize => "ListSize",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ExpsSetAggregationFunction {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ExpsSetAggregationFunction {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2676,7 +2655,7 @@ impl schemars::JsonSchema for ExpsSetAggregationFunction {
         concat!(module_path!(), "::ExpsSetAggregationFunction").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ExpsSetAggregationFunction`].
@@ -2689,7 +2668,8 @@ pub(crate) static EXPS_SET_AGGREGATION_FUNCTION_DESCRIPTOR: crate::descriptor::T
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <ExpsSetAggregationFunction as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <ExpsSetAggregationFunction as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2697,8 +2677,7 @@ impl crate::descriptor::Described for ExpsSetAggregationFunction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPS_SET_AGGREGATION_FUNCTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ExpsSetConditionOperator {
     #[default]
     Equals,
@@ -2711,10 +2690,8 @@ pub enum ExpsSetConditionOperator {
     DoesNotContain,
     IsNull,
     IsNotNull,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ExpsSetConditionOperator {
+impl crate::declared_enum::DeclaredEnum for ExpsSetConditionOperator {
     const DECLARED: &'static [&'static str] = &[
         "Equals",
         "NotEquals",
@@ -2742,10 +2719,7 @@ impl crate::open_enum::OpenEnum for ExpsSetConditionOperator {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Equals => "Equals",
             Self::NotEquals => "NotEquals",
@@ -2757,18 +2731,17 @@ impl crate::open_enum::OpenEnum for ExpsSetConditionOperator {
             Self::DoesNotContain => "DoesNotContain",
             Self::IsNull => "IsNull",
             Self::IsNotNull => "IsNotNull",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ExpsSetConditionOperator {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ExpsSetConditionOperator {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2780,7 +2753,7 @@ impl schemars::JsonSchema for ExpsSetConditionOperator {
         concat!(module_path!(), "::ExpsSetConditionOperator").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ExpsSetConditionOperator`].
@@ -2793,7 +2766,7 @@ pub(crate) static EXPS_SET_CONDITION_OPERATOR_DESCRIPTOR: crate::descriptor::Typ
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <ExpsSetConditionOperator as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ExpsSetConditionOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2801,8 +2774,7 @@ impl crate::descriptor::Described for ExpsSetConditionOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPS_SET_CONDITION_OPERATOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ExpsSetStatus {
     #[default]
     Draft,
@@ -2810,10 +2782,8 @@ pub enum ExpsSetStatus {
     Inactive,
     InvalidDraft,
     Obsolete,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ExpsSetStatus {
+impl crate::declared_enum::DeclaredEnum for ExpsSetStatus {
     const DECLARED: &'static [&'static str] =
         &["Draft", "Active", "Inactive", "InvalidDraft", "Obsolete"];
     fn declared(text: &str) -> Option<Self> {
@@ -2826,28 +2796,24 @@ impl crate::open_enum::OpenEnum for ExpsSetStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Draft => "Draft",
             Self::Active => "Active",
             Self::Inactive => "Inactive",
             Self::InvalidDraft => "InvalidDraft",
             Self::Obsolete => "Obsolete",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ExpsSetStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ExpsSetStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2859,7 +2825,7 @@ impl schemars::JsonSchema for ExpsSetStatus {
         concat!(module_path!(), "::ExpsSetStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ExpsSetStatus`].
@@ -2872,15 +2838,14 @@ pub(crate) static EXPS_SET_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <ExpsSetStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ExpsSetStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ExpsSetStepType {
     #[default]
     Condition,
@@ -2893,10 +2858,8 @@ pub enum ExpsSetStepType {
     ListFilter,
     AdvancedListFilter,
     ListBranch,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ExpsSetStepType {
+impl crate::declared_enum::DeclaredEnum for ExpsSetStepType {
     const DECLARED: &'static [&'static str] = &[
         "Condition",
         "AdvancedCondition",
@@ -2924,10 +2887,7 @@ impl crate::open_enum::OpenEnum for ExpsSetStepType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Condition => "Condition",
             Self::AdvancedCondition => "AdvancedCondition",
@@ -2939,18 +2899,17 @@ impl crate::open_enum::OpenEnum for ExpsSetStepType {
             Self::ListFilter => "ListFilter",
             Self::AdvancedListFilter => "AdvancedListFilter",
             Self::ListBranch => "ListBranch",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ExpsSetStepType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ExpsSetStepType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2962,7 +2921,7 @@ impl schemars::JsonSchema for ExpsSetStepType {
         concat!(module_path!(), "::ExpsSetStepType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ExpsSetStepType`].
@@ -2975,15 +2934,14 @@ pub(crate) static EXPS_SET_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <ExpsSetStepType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ExpsSetStepType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetStepType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_STEP_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ExpsSetValueType {
     #[default]
     Literal,
@@ -2991,10 +2949,8 @@ pub enum ExpsSetValueType {
     PickList,
     Formula,
     Lookup,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ExpsSetValueType {
+impl crate::declared_enum::DeclaredEnum for ExpsSetValueType {
     const DECLARED: &'static [&'static str] =
         &["Literal", "Parameter", "PickList", "Formula", "Lookup"];
     fn declared(text: &str) -> Option<Self> {
@@ -3007,28 +2963,24 @@ impl crate::open_enum::OpenEnum for ExpsSetValueType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Literal => "Literal",
             Self::Parameter => "Parameter",
             Self::PickList => "PickList",
             Self::Formula => "Formula",
             Self::Lookup => "Lookup",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ExpsSetValueType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ExpsSetValueType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3040,7 +2992,7 @@ impl schemars::JsonSchema for ExpsSetValueType {
         concat!(module_path!(), "::ExpsSetValueType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ExpsSetValueType`].
@@ -3053,24 +3005,21 @@ pub(crate) static EXPS_SET_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <ExpsSetValueType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ExpsSetValueType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for ExpsSetValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXPS_SET_VALUE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ExpsSetVariableLookupType {
     #[default]
     SubExpression,
     DecisionMatrix,
     DecisionTable,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ExpsSetVariableLookupType {
+impl crate::declared_enum::DeclaredEnum for ExpsSetVariableLookupType {
     const DECLARED: &'static [&'static str] = &["SubExpression", "DecisionMatrix", "DecisionTable"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -3080,26 +3029,22 @@ impl crate::open_enum::OpenEnum for ExpsSetVariableLookupType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::SubExpression => "SubExpression",
             Self::DecisionMatrix => "DecisionMatrix",
             Self::DecisionTable => "DecisionTable",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ExpsSetVariableLookupType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ExpsSetVariableLookupType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3111,7 +3056,7 @@ impl schemars::JsonSchema for ExpsSetVariableLookupType {
         concat!(module_path!(), "::ExpsSetVariableLookupType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ExpsSetVariableLookupType`].
@@ -3124,7 +3069,8 @@ pub(crate) static EXPS_SET_VARIABLE_LOOKUP_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <ExpsSetVariableLookupType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <ExpsSetVariableLookupType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3132,8 +3078,7 @@ impl crate::descriptor::Described for ExpsSetVariableLookupType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPS_SET_VARIABLE_LOOKUP_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ExpsSetVariableType {
     #[default]
     Variable,
@@ -3144,10 +3089,8 @@ pub enum ExpsSetVariableType {
     ContextCustomAttributeTag,
     LocalNode,
     LocalListVariable,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ExpsSetVariableType {
+impl crate::declared_enum::DeclaredEnum for ExpsSetVariableType {
     const DECLARED: &'static [&'static str] = &[
         "Variable",
         "Constant",
@@ -3171,10 +3114,7 @@ impl crate::open_enum::OpenEnum for ExpsSetVariableType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Variable => "Variable",
             Self::Constant => "Constant",
@@ -3184,18 +3124,17 @@ impl crate::open_enum::OpenEnum for ExpsSetVariableType {
             Self::ContextCustomAttributeTag => "ContextCustomAttributeTag",
             Self::LocalNode => "LocalNode",
             Self::LocalListVariable => "LocalListVariable",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ExpsSetVariableType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ExpsSetVariableType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3207,7 +3146,7 @@ impl schemars::JsonSchema for ExpsSetVariableType {
         concat!(module_path!(), "::ExpsSetVariableType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ExpsSetVariableType`].
@@ -3220,7 +3159,7 @@ pub(crate) static EXPS_SET_VARIABLE_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <ExpsSetVariableType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ExpsSetVariableType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3706,15 +3645,12 @@ impl crate::traits::SettingsType for IndustriesLoyaltySettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesLoyaltySettings";
     const MEMBER_NAME: &'static str = "IndustriesLoyalty";
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LoyaltyPgmProcActParamOper {
     #[default]
     Equals,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LoyaltyPgmProcActParamOper {
+impl crate::declared_enum::DeclaredEnum for LoyaltyPgmProcActParamOper {
     const DECLARED: &'static [&'static str] = &["Equals"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -3722,24 +3658,20 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcActParamOper {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Equals => "Equals",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LoyaltyPgmProcActParamOper {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcActParamOper {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3751,7 +3683,7 @@ impl schemars::JsonSchema for LoyaltyPgmProcActParamOper {
         concat!(module_path!(), "::LoyaltyPgmProcActParamOper").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LoyaltyPgmProcActParamOper`].
@@ -3764,7 +3696,8 @@ pub(crate) static LOYALTY_PGM_PROC_ACT_PARAM_OPER_DESCRIPTOR: crate::descriptor:
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <LoyaltyPgmProcActParamOper as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <LoyaltyPgmProcActParamOper as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3772,16 +3705,13 @@ impl crate::descriptor::Described for LoyaltyPgmProcActParamOper {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_ACT_PARAM_OPER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LoyaltyPgmProcActParamType {
     #[default]
     Literal,
     Parameter,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LoyaltyPgmProcActParamType {
+impl crate::declared_enum::DeclaredEnum for LoyaltyPgmProcActParamType {
     const DECLARED: &'static [&'static str] = &["Literal", "Parameter"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -3790,25 +3720,21 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcActParamType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Literal => "Literal",
             Self::Parameter => "Parameter",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LoyaltyPgmProcActParamType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcActParamType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3820,7 +3746,7 @@ impl schemars::JsonSchema for LoyaltyPgmProcActParamType {
         concat!(module_path!(), "::LoyaltyPgmProcActParamType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LoyaltyPgmProcActParamType`].
@@ -3833,7 +3759,8 @@ pub(crate) static LOYALTY_PGM_PROC_ACT_PARAM_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <LoyaltyPgmProcActParamType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <LoyaltyPgmProcActParamType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3841,8 +3768,7 @@ impl crate::descriptor::Described for LoyaltyPgmProcActParamType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_ACT_PARAM_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LoyaltyPgmProcActionType {
     #[default]
     CreditPoints,
@@ -3870,10 +3796,8 @@ pub enum LoyaltyPgmProcActionType {
     GetCustomerPromotionAttrValue,
     UpdateCustomerPromotionAttrValue,
     GetMemberPartnerLinkageStatus,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LoyaltyPgmProcActionType {
+impl crate::declared_enum::DeclaredEnum for LoyaltyPgmProcActionType {
     const DECLARED: &'static [&'static str] = &[
         "CreditPoints",
         "DebitPoints",
@@ -3935,10 +3859,7 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcActionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::CreditPoints => "CreditPoints",
             Self::DebitPoints => "DebitPoints",
@@ -3965,18 +3886,17 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcActionType {
             Self::GetCustomerPromotionAttrValue => "GetCustomerPromotionAttrValue",
             Self::UpdateCustomerPromotionAttrValue => "UpdateCustomerPromotionAttrValue",
             Self::GetMemberPartnerLinkageStatus => "GetMemberPartnerLinkageStatus",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LoyaltyPgmProcActionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcActionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3988,7 +3908,7 @@ impl schemars::JsonSchema for LoyaltyPgmProcActionType {
         concat!(module_path!(), "::LoyaltyPgmProcActionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LoyaltyPgmProcActionType`].
@@ -4001,7 +3921,7 @@ pub(crate) static LOYALTY_PGM_PROC_ACTION_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <LoyaltyPgmProcActionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <LoyaltyPgmProcActionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4009,8 +3929,7 @@ impl crate::descriptor::Described for LoyaltyPgmProcActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_ACTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LoyaltyPgmProcCondOperator {
     #[default]
     Equals,
@@ -4023,10 +3942,8 @@ pub enum LoyaltyPgmProcCondOperator {
     DoesNotContain,
     IsNull,
     IsNotNull,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LoyaltyPgmProcCondOperator {
+impl crate::declared_enum::DeclaredEnum for LoyaltyPgmProcCondOperator {
     const DECLARED: &'static [&'static str] = &[
         "Equals",
         "NotEquals",
@@ -4054,10 +3971,7 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcCondOperator {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Equals => "Equals",
             Self::NotEquals => "NotEquals",
@@ -4069,18 +3983,17 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcCondOperator {
             Self::DoesNotContain => "DoesNotContain",
             Self::IsNull => "IsNull",
             Self::IsNotNull => "IsNotNull",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LoyaltyPgmProcCondOperator {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcCondOperator {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4092,7 +4005,7 @@ impl schemars::JsonSchema for LoyaltyPgmProcCondOperator {
         concat!(module_path!(), "::LoyaltyPgmProcCondOperator").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LoyaltyPgmProcCondOperator`].
@@ -4105,7 +4018,8 @@ pub(crate) static LOYALTY_PGM_PROC_COND_OPERATOR_DESCRIPTOR: crate::descriptor::
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <LoyaltyPgmProcCondOperator as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <LoyaltyPgmProcCondOperator as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4113,18 +4027,15 @@ impl crate::descriptor::Described for LoyaltyPgmProcCondOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_COND_OPERATOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LoyaltyPgmProcCondType {
     #[default]
     Literal,
     Parameter,
     Formula,
     Lookup,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LoyaltyPgmProcCondType {
+impl crate::declared_enum::DeclaredEnum for LoyaltyPgmProcCondType {
     const DECLARED: &'static [&'static str] = &["Literal", "Parameter", "Formula", "Lookup"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -4135,27 +4046,23 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcCondType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Literal => "Literal",
             Self::Parameter => "Parameter",
             Self::Formula => "Formula",
             Self::Lookup => "Lookup",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LoyaltyPgmProcCondType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcCondType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4167,7 +4074,7 @@ impl schemars::JsonSchema for LoyaltyPgmProcCondType {
         concat!(module_path!(), "::LoyaltyPgmProcCondType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LoyaltyPgmProcCondType`].
@@ -4180,7 +4087,7 @@ pub(crate) static LOYALTY_PGM_PROC_COND_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <LoyaltyPgmProcCondType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <LoyaltyPgmProcCondType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4188,16 +4095,13 @@ impl crate::descriptor::Described for LoyaltyPgmProcCondType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_COND_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LoyaltyPgmProcCrudActType {
     #[default]
     Create,
     Update,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LoyaltyPgmProcCrudActType {
+impl crate::declared_enum::DeclaredEnum for LoyaltyPgmProcCrudActType {
     const DECLARED: &'static [&'static str] = &["create", "update"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -4206,25 +4110,21 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcCrudActType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Create => "create",
             Self::Update => "update",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LoyaltyPgmProcCrudActType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcCrudActType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4236,7 +4136,7 @@ impl schemars::JsonSchema for LoyaltyPgmProcCrudActType {
         concat!(module_path!(), "::LoyaltyPgmProcCrudActType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LoyaltyPgmProcCrudActType`].
@@ -4249,7 +4149,8 @@ pub(crate) static LOYALTY_PGM_PROC_CRUD_ACT_TYPE_DESCRIPTOR: crate::descriptor::
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <LoyaltyPgmProcCrudActType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <LoyaltyPgmProcCrudActType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4257,17 +4158,14 @@ impl crate::descriptor::Described for LoyaltyPgmProcCrudActType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_CRUD_ACT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LoyaltyPgmProcExecutionType {
     #[default]
     RealTime,
     Batch,
     BatchAndRealTime,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LoyaltyPgmProcExecutionType {
+impl crate::declared_enum::DeclaredEnum for LoyaltyPgmProcExecutionType {
     const DECLARED: &'static [&'static str] = &["RealTime", "Batch", "BatchAndRealTime"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -4277,26 +4175,22 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcExecutionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::RealTime => "RealTime",
             Self::Batch => "Batch",
             Self::BatchAndRealTime => "BatchAndRealTime",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LoyaltyPgmProcExecutionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcExecutionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4308,7 +4202,7 @@ impl schemars::JsonSchema for LoyaltyPgmProcExecutionType {
         concat!(module_path!(), "::LoyaltyPgmProcExecutionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LoyaltyPgmProcExecutionType`].
@@ -4321,7 +4215,8 @@ pub(crate) static LOYALTY_PGM_PROC_EXECUTION_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <LoyaltyPgmProcExecutionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <LoyaltyPgmProcExecutionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4329,8 +4224,7 @@ impl crate::descriptor::Described for LoyaltyPgmProcExecutionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_EXECUTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LoyaltyPgmProcParmDataType {
     #[default]
     Text,
@@ -4339,10 +4233,8 @@ pub enum LoyaltyPgmProcParmDataType {
     DateTime,
     Sobject,
     Boolean,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LoyaltyPgmProcParmDataType {
+impl crate::declared_enum::DeclaredEnum for LoyaltyPgmProcParmDataType {
     const DECLARED: &'static [&'static str] =
         &["Text", "Numeric", "Date", "DateTime", "Sobject", "Boolean"];
     fn declared(text: &str) -> Option<Self> {
@@ -4356,10 +4248,7 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcParmDataType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Text => "Text",
             Self::Numeric => "Numeric",
@@ -4367,18 +4256,17 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcParmDataType {
             Self::DateTime => "DateTime",
             Self::Sobject => "Sobject",
             Self::Boolean => "Boolean",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LoyaltyPgmProcParmDataType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcParmDataType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4390,7 +4278,7 @@ impl schemars::JsonSchema for LoyaltyPgmProcParmDataType {
         concat!(module_path!(), "::LoyaltyPgmProcParmDataType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LoyaltyPgmProcParmDataType`].
@@ -4403,7 +4291,8 @@ pub(crate) static LOYALTY_PGM_PROC_PARM_DATA_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <LoyaltyPgmProcParmDataType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <LoyaltyPgmProcParmDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4411,17 +4300,14 @@ impl crate::descriptor::Described for LoyaltyPgmProcParmDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_PARM_DATA_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LoyaltyPgmProcParmType {
     #[default]
     Variable,
     Constant,
     Formula,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LoyaltyPgmProcParmType {
+impl crate::declared_enum::DeclaredEnum for LoyaltyPgmProcParmType {
     const DECLARED: &'static [&'static str] = &["Variable", "Constant", "Formula"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -4431,26 +4317,22 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcParmType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Variable => "Variable",
             Self::Constant => "Constant",
             Self::Formula => "Formula",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LoyaltyPgmProcParmType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcParmType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4462,7 +4344,7 @@ impl schemars::JsonSchema for LoyaltyPgmProcParmType {
         concat!(module_path!(), "::LoyaltyPgmProcParmType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LoyaltyPgmProcParmType`].
@@ -4475,7 +4357,7 @@ pub(crate) static LOYALTY_PGM_PROC_PARM_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <LoyaltyPgmProcParmType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <LoyaltyPgmProcParmType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4483,17 +4365,14 @@ impl crate::descriptor::Described for LoyaltyPgmProcParmType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_PARM_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LoyaltyPgmProcRuleStatus {
     #[default]
     Draft,
     Active,
     Inactive,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LoyaltyPgmProcRuleStatus {
+impl crate::declared_enum::DeclaredEnum for LoyaltyPgmProcRuleStatus {
     const DECLARED: &'static [&'static str] = &["Draft", "Active", "Inactive"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -4503,26 +4382,22 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcRuleStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Draft => "Draft",
             Self::Active => "Active",
             Self::Inactive => "Inactive",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LoyaltyPgmProcRuleStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcRuleStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4534,7 +4409,7 @@ impl schemars::JsonSchema for LoyaltyPgmProcRuleStatus {
         concat!(module_path!(), "::LoyaltyPgmProcRuleStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LoyaltyPgmProcRuleStatus`].
@@ -4547,7 +4422,7 @@ pub(crate) static LOYALTY_PGM_PROC_RULE_STATUS_DESCRIPTOR: crate::descriptor::Ty
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <LoyaltyPgmProcRuleStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <LoyaltyPgmProcRuleStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4555,18 +4430,15 @@ impl crate::descriptor::Described for LoyaltyPgmProcRuleStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_RULE_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LoyaltyPgmProcRuleType {
     #[default]
     Condition,
     Action,
     ConditionGroup,
     DefaultPath,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LoyaltyPgmProcRuleType {
+impl crate::declared_enum::DeclaredEnum for LoyaltyPgmProcRuleType {
     const DECLARED: &'static [&'static str] =
         &["Condition", "Action", "ConditionGroup", "DefaultPath"];
     fn declared(text: &str) -> Option<Self> {
@@ -4578,27 +4450,23 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcRuleType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Condition => "Condition",
             Self::Action => "Action",
             Self::ConditionGroup => "ConditionGroup",
             Self::DefaultPath => "DefaultPath",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LoyaltyPgmProcRuleType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcRuleType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4610,7 +4478,7 @@ impl schemars::JsonSchema for LoyaltyPgmProcRuleType {
         concat!(module_path!(), "::LoyaltyPgmProcRuleType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LoyaltyPgmProcRuleType`].
@@ -4623,7 +4491,7 @@ pub(crate) static LOYALTY_PGM_PROC_RULE_TYPE_DESCRIPTOR: crate::descriptor::Type
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <LoyaltyPgmProcRuleType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <LoyaltyPgmProcRuleType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -4631,17 +4499,14 @@ impl crate::descriptor::Described for LoyaltyPgmProcRuleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PGM_PROC_RULE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LoyaltyPgmProcStatus {
     #[default]
     Draft,
     Active,
     Inactive,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LoyaltyPgmProcStatus {
+impl crate::declared_enum::DeclaredEnum for LoyaltyPgmProcStatus {
     const DECLARED: &'static [&'static str] = &["Draft", "Active", "Inactive"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -4651,26 +4516,22 @@ impl crate::open_enum::OpenEnum for LoyaltyPgmProcStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Draft => "Draft",
             Self::Active => "Active",
             Self::Inactive => "Inactive",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LoyaltyPgmProcStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LoyaltyPgmProcStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -4682,7 +4543,7 @@ impl schemars::JsonSchema for LoyaltyPgmProcStatus {
         concat!(module_path!(), "::LoyaltyPgmProcStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LoyaltyPgmProcStatus`].
@@ -4695,7 +4556,7 @@ pub(crate) static LOYALTY_PGM_PROC_STATUS_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "b2bloyaltymanagement",
         bases: &[],
         fields: &[],
-        declared_values: <LoyaltyPgmProcStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <LoyaltyPgmProcStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

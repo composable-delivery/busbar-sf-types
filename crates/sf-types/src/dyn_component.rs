@@ -249,7 +249,8 @@ impl From<XmlError> for ParseComponentError {
 /// `type_name`, such as `ApexClass` or `AccountSettings`.
 ///
 /// This is [`XmlSerializable::from_metadata_xml`] for the named type: an element the type does
-/// not declare is ignored. [`parse_component_strict`] reports such an element instead.
+/// not declare is ignored, and text an enum of the type does not declare is an error of the
+/// read. [`parse_component_strict`] reports every such element and every such text instead.
 ///
 /// The text is scanned once, under [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), and
 /// then deserialized; the scan also checks the root element and what follows it, as

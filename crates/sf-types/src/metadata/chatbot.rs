@@ -574,17 +574,14 @@ pub(crate) static BOT_DIALOG_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for BotDialogGroup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_DIALOG_GROUP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum BotSourceType {
     #[default]
     None,
     B2ASandboxBot,
     B2AProdBot,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for BotSourceType {
+impl crate::declared_enum::DeclaredEnum for BotSourceType {
     const DECLARED: &'static [&'static str] = &["None", "B2ASandboxBot", "B2AProdBot"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -594,26 +591,22 @@ impl crate::open_enum::OpenEnum for BotSourceType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::None => "None",
             Self::B2ASandboxBot => "B2ASandboxBot",
             Self::B2AProdBot => "B2AProdBot",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for BotSourceType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for BotSourceType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -625,7 +618,7 @@ impl schemars::JsonSchema for BotSourceType {
         concat!(module_path!(), "::BotSourceType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`BotSourceType`].
@@ -638,7 +631,7 @@ pub(crate) static BOT_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "chatbot",
         bases: &[],
         fields: &[],
-        declared_values: <BotSourceType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <BotSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1384,15 +1377,12 @@ impl crate::component::MetadataType for BotVersion {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ConvDefBlockVersionStatus {
     #[default]
     Published,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ConvDefBlockVersionStatus {
+impl crate::declared_enum::DeclaredEnum for ConvDefBlockVersionStatus {
     const DECLARED: &'static [&'static str] = &["Published"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1400,24 +1390,20 @@ impl crate::open_enum::OpenEnum for ConvDefBlockVersionStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Published => "Published",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ConvDefBlockVersionStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ConvDefBlockVersionStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1429,7 +1415,7 @@ impl schemars::JsonSchema for ConvDefBlockVersionStatus {
         concat!(module_path!(), "::ConvDefBlockVersionStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ConvDefBlockVersionStatus`].
@@ -1442,7 +1428,8 @@ pub(crate) static CONV_DEF_BLOCK_VERSION_STATUS_DESCRIPTOR: crate::descriptor::T
         feature: "chatbot",
         bases: &[],
         fields: &[],
-        declared_values: <ConvDefBlockVersionStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <ConvDefBlockVersionStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1604,16 +1591,13 @@ impl crate::descriptor::Described for ConversationDefinitionNlpProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_DEFINITION_NLP_PROVIDER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ConversationDefinitionNlpProviderType {
     #[default]
     EinsteinAi,
     Apex,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ConversationDefinitionNlpProviderType {
+impl crate::declared_enum::DeclaredEnum for ConversationDefinitionNlpProviderType {
     const DECLARED: &'static [&'static str] = &["EinsteinAi", "Apex"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1622,25 +1606,21 @@ impl crate::open_enum::OpenEnum for ConversationDefinitionNlpProviderType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::EinsteinAi => "EinsteinAi",
             Self::Apex => "Apex",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ConversationDefinitionNlpProviderType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ConversationDefinitionNlpProviderType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1652,7 +1632,7 @@ impl schemars::JsonSchema for ConversationDefinitionNlpProviderType {
         concat!(module_path!(), "::ConversationDefinitionNlpProviderType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ConversationDefinitionNlpProviderType`].
@@ -1666,7 +1646,7 @@ pub(crate) static CONVERSATION_DEFINITION_NLP_PROVIDER_TYPE_DESCRIPTOR:
     bases: &[],
     fields: &[],
     declared_values:
-        <ConversationDefinitionNlpProviderType as crate::open_enum::OpenEnum>::DECLARED,
+        <ConversationDefinitionNlpProviderType as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };
@@ -1749,8 +1729,7 @@ impl crate::descriptor::Described for ConversationSystemDialog {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_SYSTEM_DIALOG_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ConversationSystemDialogType {
     #[default]
     TransferFailed,
@@ -1759,10 +1738,8 @@ pub enum ConversationSystemDialogType {
     Disambiguation,
     DisambiguationFailed,
     KnowledgeAction,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ConversationSystemDialogType {
+impl crate::declared_enum::DeclaredEnum for ConversationSystemDialogType {
     const DECLARED: &'static [&'static str] = &[
         "TransferFailed",
         "ErrorHandling",
@@ -1782,10 +1759,7 @@ impl crate::open_enum::OpenEnum for ConversationSystemDialogType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::TransferFailed => "TransferFailed",
             Self::ErrorHandling => "ErrorHandling",
@@ -1793,18 +1767,17 @@ impl crate::open_enum::OpenEnum for ConversationSystemDialogType {
             Self::Disambiguation => "Disambiguation",
             Self::DisambiguationFailed => "DisambiguationFailed",
             Self::KnowledgeAction => "KnowledgeAction",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ConversationSystemDialogType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ConversationSystemDialogType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1816,7 +1789,7 @@ impl schemars::JsonSchema for ConversationSystemDialogType {
         concat!(module_path!(), "::ConversationSystemDialogType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ConversationSystemDialogType`].
@@ -1829,7 +1802,8 @@ pub(crate) static CONVERSATION_SYSTEM_DIALOG_TYPE_DESCRIPTOR: crate::descriptor:
         feature: "chatbot",
         bases: &[],
         fields: &[],
-        declared_values: <ConversationSystemDialogType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <ConversationSystemDialogType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2326,8 +2300,7 @@ pub(crate) static ML_SLOT_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for MlSlotClass {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_SLOT_CLASS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MlSlotClassDataType {
     #[default]
     Text,
@@ -2336,10 +2309,8 @@ pub enum MlSlotClassDataType {
     Date,
     DateTime,
     Currency,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MlSlotClassDataType {
+impl crate::declared_enum::DeclaredEnum for MlSlotClassDataType {
     const DECLARED: &'static [&'static str] =
         &["Text", "Number", "Boolean", "Date", "DateTime", "Currency"];
     fn declared(text: &str) -> Option<Self> {
@@ -2353,10 +2324,7 @@ impl crate::open_enum::OpenEnum for MlSlotClassDataType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Text => "Text",
             Self::Number => "Number",
@@ -2364,18 +2332,17 @@ impl crate::open_enum::OpenEnum for MlSlotClassDataType {
             Self::Date => "Date",
             Self::DateTime => "DateTime",
             Self::Currency => "Currency",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MlSlotClassDataType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MlSlotClassDataType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2387,7 +2354,7 @@ impl schemars::JsonSchema for MlSlotClassDataType {
         concat!(module_path!(), "::MlSlotClassDataType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MlSlotClassDataType`].
@@ -2400,7 +2367,7 @@ pub(crate) static ML_SLOT_CLASS_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "chatbot",
         bases: &[],
         fields: &[],
-        declared_values: <MlSlotClassDataType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <MlSlotClassDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2408,16 +2375,13 @@ impl crate::descriptor::Described for MlSlotClassDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ML_SLOT_CLASS_DATA_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum MlSlotClassExtractionType {
     #[default]
     Pattern,
     Value,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for MlSlotClassExtractionType {
+impl crate::declared_enum::DeclaredEnum for MlSlotClassExtractionType {
     const DECLARED: &'static [&'static str] = &["Pattern", "Value"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -2426,25 +2390,21 @@ impl crate::open_enum::OpenEnum for MlSlotClassExtractionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Pattern => "Pattern",
             Self::Value => "Value",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for MlSlotClassExtractionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for MlSlotClassExtractionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2456,7 +2416,7 @@ impl schemars::JsonSchema for MlSlotClassExtractionType {
         concat!(module_path!(), "::MlSlotClassExtractionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`MlSlotClassExtractionType`].
@@ -2469,7 +2429,8 @@ pub(crate) static ML_SLOT_CLASS_EXTRACTION_TYPE_DESCRIPTOR: crate::descriptor::T
         feature: "chatbot",
         bases: &[],
         fields: &[],
-        declared_values: <MlSlotClassExtractionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <MlSlotClassExtractionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

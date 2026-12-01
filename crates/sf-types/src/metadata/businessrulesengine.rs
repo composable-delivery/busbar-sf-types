@@ -162,16 +162,13 @@ impl crate::descriptor::Described for ExpressionSetObjectAliasField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ExpsSetObjectDataType {
     #[default]
     SObject,
     JSON,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ExpsSetObjectDataType {
+impl crate::declared_enum::DeclaredEnum for ExpsSetObjectDataType {
     const DECLARED: &'static [&'static str] = &["sObject", "JSON"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -180,25 +177,21 @@ impl crate::open_enum::OpenEnum for ExpsSetObjectDataType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::SObject => "sObject",
             Self::JSON => "JSON",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ExpsSetObjectDataType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ExpsSetObjectDataType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -210,7 +203,7 @@ impl schemars::JsonSchema for ExpsSetObjectDataType {
         concat!(module_path!(), "::ExpsSetObjectDataType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ExpsSetObjectDataType`].
@@ -223,7 +216,7 @@ pub(crate) static EXPS_SET_OBJECT_DATA_TYPE_DESCRIPTOR: crate::descriptor::TypeD
         feature: "businessrulesengine",
         bases: &[],
         fields: &[],
-        declared_values: <ExpsSetObjectDataType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ExpsSetObjectDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

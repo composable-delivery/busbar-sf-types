@@ -213,10 +213,10 @@ impl TypeDescriptor {
     /// order; empty for a type of another kind.
     ///
     /// For a generated enum this is its
-    /// [`OpenEnum::DECLARED`](crate::open_enum::OpenEnum::DECLARED): the texts a read gives a
-    /// declared variant, compared exactly. A read keeps any other text in the enum's catch-all
-    /// variant, and [`undeclared_values`](super::undeclared_values) reports the elements that
-    /// hold such text.
+    /// [`DeclaredEnum::DECLARED`](crate::declared_enum::DeclaredEnum::DECLARED): the texts a
+    /// read gives a variant, compared exactly. A read refuses any other text, and
+    /// [`undeclared_values`](super::undeclared_values) reports the elements that hold such
+    /// text.
     ///
     /// # Examples
     ///

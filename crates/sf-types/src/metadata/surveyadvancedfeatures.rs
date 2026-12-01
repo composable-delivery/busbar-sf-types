@@ -227,16 +227,13 @@ impl crate::component::MetadataType for BusinessProcessGroup {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ExpFeedbackCollType {
     #[default]
     SURVEY,
     PHONECALL,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ExpFeedbackCollType {
+impl crate::declared_enum::DeclaredEnum for ExpFeedbackCollType {
     const DECLARED: &'static [&'static str] = &["SURVEY", "PHONE_CALL"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -245,25 +242,21 @@ impl crate::open_enum::OpenEnum for ExpFeedbackCollType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::SURVEY => "SURVEY",
             Self::PHONECALL => "PHONE_CALL",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ExpFeedbackCollType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ExpFeedbackCollType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -275,7 +268,7 @@ impl schemars::JsonSchema for ExpFeedbackCollType {
         concat!(module_path!(), "::ExpFeedbackCollType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ExpFeedbackCollType`].
@@ -288,7 +281,7 @@ pub(crate) static EXP_FEEDBACK_COLL_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "surveyadvancedfeatures",
         bases: &[],
         fields: &[],
-        declared_values: <ExpFeedbackCollType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ExpFeedbackCollType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -296,8 +289,7 @@ impl crate::descriptor::Described for ExpFeedbackCollType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXP_FEEDBACK_COLL_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum SurveyQuestionType {
     #[default]
     MultiChoice,
@@ -320,10 +312,8 @@ pub enum SurveyQuestionType {
     ShortText,
     Attachment,
     Matrix,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for SurveyQuestionType {
+impl crate::declared_enum::DeclaredEnum for SurveyQuestionType {
     const DECLARED: &'static [&'static str] = &[
         "MultiChoice",
         "RadioButton",
@@ -371,10 +361,7 @@ impl crate::open_enum::OpenEnum for SurveyQuestionType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::MultiChoice => "MultiChoice",
             Self::RadioButton => "RadioButton",
@@ -396,18 +383,17 @@ impl crate::open_enum::OpenEnum for SurveyQuestionType {
             Self::ShortText => "ShortText",
             Self::Attachment => "Attachment",
             Self::Matrix => "Matrix",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for SurveyQuestionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for SurveyQuestionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -419,7 +405,7 @@ impl schemars::JsonSchema for SurveyQuestionType {
         concat!(module_path!(), "::SurveyQuestionType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`SurveyQuestionType`].
@@ -432,7 +418,7 @@ pub(crate) static SURVEY_QUESTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
         feature: "surveyadvancedfeatures",
         bases: &[],
         fields: &[],
-        declared_values: <SurveyQuestionType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <SurveyQuestionType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

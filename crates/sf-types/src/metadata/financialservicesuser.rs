@@ -3431,8 +3431,7 @@ impl crate::descriptor::Described for OmniscriptDefinitionElement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OMNISCRIPT_DEFINITION_ELEMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum OmniscriptElementType {
     #[default]
     Aggregate,
@@ -3465,10 +3464,8 @@ pub enum OmniscriptElementType {
     Time,
     URL,
     Validation,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for OmniscriptElementType {
+impl crate::declared_enum::DeclaredEnum for OmniscriptElementType {
     const DECLARED: &'static [&'static str] = &[
         "Aggregate",
         "Block",
@@ -3536,10 +3533,7 @@ impl crate::open_enum::OpenEnum for OmniscriptElementType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Aggregate => "Aggregate",
             Self::Block => "Block",
@@ -3571,18 +3565,17 @@ impl crate::open_enum::OpenEnum for OmniscriptElementType {
             Self::Time => "Time",
             Self::URL => "URL",
             Self::Validation => "Validation",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for OmniscriptElementType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for OmniscriptElementType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3594,7 +3587,7 @@ impl schemars::JsonSchema for OmniscriptElementType {
         concat!(module_path!(), "::OmniscriptElementType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`OmniscriptElementType`].
@@ -3607,7 +3600,7 @@ pub(crate) static OMNISCRIPT_ELEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDes
         feature: "financialservicesuser",
         bases: &[],
         fields: &[],
-        declared_values: <OmniscriptElementType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <OmniscriptElementType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -3615,16 +3608,13 @@ impl crate::descriptor::Described for OmniscriptElementType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OMNISCRIPT_ELEMENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum OmniscriptUsageType {
     #[default]
     Referral,
     HouseHold,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for OmniscriptUsageType {
+impl crate::declared_enum::DeclaredEnum for OmniscriptUsageType {
     const DECLARED: &'static [&'static str] = &["Referral", "HouseHold"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -3633,25 +3623,21 @@ impl crate::open_enum::OpenEnum for OmniscriptUsageType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Referral => "Referral",
             Self::HouseHold => "HouseHold",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for OmniscriptUsageType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for OmniscriptUsageType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -3663,7 +3649,7 @@ impl schemars::JsonSchema for OmniscriptUsageType {
         concat!(module_path!(), "::OmniscriptUsageType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`OmniscriptUsageType`].
@@ -3676,7 +3662,7 @@ pub(crate) static OMNISCRIPT_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "financialservicesuser",
         bases: &[],
         fields: &[],
-        declared_values: <OmniscriptUsageType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <OmniscriptUsageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

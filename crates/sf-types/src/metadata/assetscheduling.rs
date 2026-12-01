@@ -328,15 +328,12 @@ impl crate::component::MetadataType for AppointmentSchedulingPolicy {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AssignmentPolicyType {
     #[default]
     LoadBalancing,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AssignmentPolicyType {
+impl crate::declared_enum::DeclaredEnum for AssignmentPolicyType {
     const DECLARED: &'static [&'static str] = &["loadBalancing"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -344,24 +341,20 @@ impl crate::open_enum::OpenEnum for AssignmentPolicyType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::LoadBalancing => "loadBalancing",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AssignmentPolicyType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AssignmentPolicyType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -373,7 +366,7 @@ impl schemars::JsonSchema for AssignmentPolicyType {
         concat!(module_path!(), "::AssignmentPolicyType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AssignmentPolicyType`].
@@ -386,7 +379,7 @@ pub(crate) static ASSIGNMENT_POLICY_TYPE_DESCRIPTOR: crate::descriptor::TypeDesc
         feature: "assetscheduling",
         bases: &[],
         fields: &[],
-        declared_values: <AssignmentPolicyType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <AssignmentPolicyType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -394,17 +387,14 @@ impl crate::descriptor::Described for AssignmentPolicyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ASSIGNMENT_POLICY_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum PolicyApplicableDuration {
     #[default]
     ParameterBased,
     Monthly,
     Weekly,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for PolicyApplicableDuration {
+impl crate::declared_enum::DeclaredEnum for PolicyApplicableDuration {
     const DECLARED: &'static [&'static str] = &["ParameterBased", "Monthly", "Weekly"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -414,26 +404,22 @@ impl crate::open_enum::OpenEnum for PolicyApplicableDuration {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ParameterBased => "ParameterBased",
             Self::Monthly => "Monthly",
             Self::Weekly => "Weekly",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for PolicyApplicableDuration {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for PolicyApplicableDuration {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -445,7 +431,7 @@ impl schemars::JsonSchema for PolicyApplicableDuration {
         concat!(module_path!(), "::PolicyApplicableDuration").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`PolicyApplicableDuration`].
@@ -458,7 +444,7 @@ pub(crate) static POLICY_APPLICABLE_DURATION_DESCRIPTOR: crate::descriptor::Type
         feature: "assetscheduling",
         bases: &[],
         fields: &[],
-        declared_values: <PolicyApplicableDuration as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <PolicyApplicableDuration as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -466,16 +452,13 @@ impl crate::descriptor::Described for PolicyApplicableDuration {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &POLICY_APPLICABLE_DURATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum UtilizationFactor {
     #[default]
     TotalAppointmentDuration,
     NumberOfAppointments,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for UtilizationFactor {
+impl crate::declared_enum::DeclaredEnum for UtilizationFactor {
     const DECLARED: &'static [&'static str] = &["TotalAppointmentDuration", "NumberOfAppointments"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -484,25 +467,21 @@ impl crate::open_enum::OpenEnum for UtilizationFactor {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::TotalAppointmentDuration => "TotalAppointmentDuration",
             Self::NumberOfAppointments => "NumberOfAppointments",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for UtilizationFactor {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for UtilizationFactor {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -514,7 +493,7 @@ impl schemars::JsonSchema for UtilizationFactor {
         concat!(module_path!(), "::UtilizationFactor").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`UtilizationFactor`].
@@ -527,7 +506,7 @@ pub(crate) static UTILIZATION_FACTOR_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "assetscheduling",
         bases: &[],
         fields: &[],
-        declared_values: <UtilizationFactor as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <UtilizationFactor as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

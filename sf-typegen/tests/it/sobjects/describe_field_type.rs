@@ -117,7 +117,7 @@ fn sf_types_wire_names(path: &str, name: &str) -> Vec<String> {
         .collect()
 }
 
-/// The strings of the `DECLARED` constant of the `OpenEnum` implementation for the type `name`
+/// The strings of the `DECLARED` constant of the `DeclaredEnum` implementation for the type `name`
 /// in the file `path` of `busbar-sf-types`.
 fn sf_types_declared_names(path: &str, name: &str) -> Vec<String> {
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))

@@ -48,12 +48,12 @@ pub(super) fn is_generated(start: &[u8]) -> bool {
 pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "component",
     "date_or_timestamp",
+    "declared_enum",
     "descriptor",
     "document",
     "dyn_component",
     "empty_element",
     "enum_list",
-    "open_enum",
     "record_id",
     "registry",
     "sobjects",
@@ -178,39 +178,17 @@ fn holds_one_xsi_value(field: &Field) -> bool {
         && field.target == Target::Scalar(ScalarKind::XsiValue)
 }
 
-/// The name of the catch-all variant of an enum whose declared variants are `variants`: `Other`,
-/// else the first of `Undeclared`, `Undeclared2`, `Undeclared3`, … that no declared variant
-/// has.
-fn catch_all_name(variants: &[(String, String)]) -> String {
-    let taken = |name: &str| {
-        variants
-            .iter()
-            .any(|(rust, _)| rust.trim_start_matches("r#") == name)
-    };
-    if !taken("Other") {
-        return "Other".to_owned();
-    }
-    let mut name = "Undeclared".to_owned();
-    let mut n = 2;
-    while taken(&name) {
-        name = format!("Undeclared{n}");
-        n += 1;
-    }
-    name
-}
-
 /// The items of a generated enum named `name` (`rust_name` unraw for its schema), declared by
-/// `variants` as (Rust name, wire text): the `#[non_exhaustive]` enum with a unit variant for
-/// each declared value, the first its `Default`, and a catch-all variant holding any other
-/// text, with its `OpenEnum`, `Serialize`, `Deserialize` and `JsonSchema` implementations.
-fn open_enum(
+/// `variants` as (Rust name, wire text): the enum with a unit variant for each declared value
+/// and no other variant, the first its `Default`, with its `DeclaredEnum`, `Serialize`,
+/// `Deserialize` and `JsonSchema` implementations.
+fn declared_enum(
     name: &Ident,
     rust_name: &str,
     variants: &[(String, String)],
     doc: Option<&TokenStream>,
     description: Option<&str>,
 ) -> TokenStream {
-    let catch_all = ident(&catch_all_name(variants));
     let declared: Vec<Ident> = variants.iter().map(|(rust, _)| ident(rust)).collect();
     let wires: Vec<&str> = variants.iter().map(|(_, wire)| wire.as_str()).collect();
     let units = declared.iter().enumerate().map(|(i, variant)| {
@@ -225,14 +203,11 @@ fn open_enum(
     };
     quote! {
         #doc
-        #[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-        #[non_exhaustive]
+        #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
         pub enum #name {
             #(#units,)*
-            /// A value that is not one of the declared ones, with its text.
-            #catch_all(String),
         }
-        impl crate::open_enum::OpenEnum for #name {
+        impl crate::declared_enum::DeclaredEnum for #name {
             const DECLARED: &'static [&'static str] = &[#(#wires),*];
             fn declared(text: &str) -> Option<Self> {
                 match text {
@@ -240,24 +215,20 @@ fn open_enum(
                     _ => None,
                 }
             }
-            fn undeclared(text: String) -> Self {
-                Self::#catch_all(text)
-            }
-            fn as_str(&self) -> &str {
+            fn as_str(&self) -> &'static str {
                 match self {
                     #(Self::#declared => #wires,)*
-                    Self::#catch_all(text) => text,
                 }
             }
         }
         impl serde::Serialize for #name {
             fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-                crate::open_enum::serialize(self, serializer)
+                crate::declared_enum::serialize(self, serializer)
             }
         }
         impl<'de> serde::Deserialize<'de> for #name {
             fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-                crate::open_enum::deserialize(deserializer)
+                crate::declared_enum::deserialize(deserializer)
             }
         }
         #[cfg(feature = "schemars")]
@@ -269,7 +240,7 @@ fn open_enum(
                 concat!(module_path!(), #schema_id).into()
             }
             fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-                crate::open_enum::json_schema::<Self>(#description)
+                crate::declared_enum::json_schema::<Self>(#description)
             }
         }
     }
@@ -733,7 +704,7 @@ impl<'m> Emitter<'m> {
                 .unwrap_or_default(),
             Body::Enum(variants) => {
                 let description = overlay.and_then(|o| o.description.as_deref());
-                open_enum(&name, &t.rust_name, variants, doc.as_ref(), description)
+                declared_enum(&name, &t.rust_name, variants, doc.as_ref(), description)
             }
             Body::Struct(fields) => {
                 let fields = fields.iter().map(|f| {
@@ -852,7 +823,7 @@ impl<'m> Emitter<'m> {
         // An enum's descriptor names the constant its reader matches text against, so the two
         // cannot disagree about what is declared.
         let declared_values = if t.kind == TypeKind::Enum {
-            quote! { <#name as crate::open_enum::OpenEnum>::DECLARED }
+            quote! { <#name as crate::declared_enum::DeclaredEnum>::DECLARED }
         } else {
             quote! { &[] }
         };
@@ -1114,7 +1085,7 @@ impl<'m> Emitter<'m> {
             #![doc = " The traits and every enabled type, for `use busbar_sf_types::prelude::*;`."]
             pub use crate::component::{MetadataType, WithContent};
             pub use crate::descriptor::{catalog, Described};
-            pub use crate::open_enum::OpenEnum;
+            pub use crate::declared_enum::DeclaredEnum;
             #(#uses)*
         }
     }

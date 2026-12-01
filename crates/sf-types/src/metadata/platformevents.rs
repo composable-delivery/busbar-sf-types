@@ -66,16 +66,13 @@ pub(crate) static APP_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for AppSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &APP_SETTINGS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ConnectedAppType {
     #[default]
     CONNECTEDAPP,
     EXTERNALCLIENTAPP,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ConnectedAppType {
+impl crate::declared_enum::DeclaredEnum for ConnectedAppType {
     const DECLARED: &'static [&'static str] = &["CONNECTED_APP", "EXTERNAL_CLIENT_APP"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -84,25 +81,21 @@ impl crate::open_enum::OpenEnum for ConnectedAppType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::CONNECTEDAPP => "CONNECTED_APP",
             Self::EXTERNALCLIENTAPP => "EXTERNAL_CLIENT_APP",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ConnectedAppType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ConnectedAppType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -114,7 +107,7 @@ impl schemars::JsonSchema for ConnectedAppType {
         concat!(module_path!(), "::ConnectedAppType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ConnectedAppType`].
@@ -127,7 +120,7 @@ pub(crate) static CONNECTED_APP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
         feature: "platformevents",
         bases: &[],
         fields: &[],
-        declared_values: <ConnectedAppType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ConnectedAppType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1139,16 +1132,13 @@ impl crate::descriptor::Described for PlatformCachePartitionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PLATFORM_CACHE_PARTITION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum PlatformCacheType {
     #[default]
     Session,
     Organization,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for PlatformCacheType {
+impl crate::declared_enum::DeclaredEnum for PlatformCacheType {
     const DECLARED: &'static [&'static str] = &["Session", "Organization"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1157,25 +1147,21 @@ impl crate::open_enum::OpenEnum for PlatformCacheType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Session => "Session",
             Self::Organization => "Organization",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for PlatformCacheType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for PlatformCacheType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1187,7 +1173,7 @@ impl schemars::JsonSchema for PlatformCacheType {
         concat!(module_path!(), "::PlatformCacheType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`PlatformCacheType`].
@@ -1200,7 +1186,7 @@ pub(crate) static PLATFORM_CACHE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
         feature: "platformevents",
         bases: &[],
         fields: &[],
-        declared_values: <PlatformCacheType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <PlatformCacheType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1457,16 +1443,13 @@ impl crate::component::MetadataType for PlatformEventSubscriberConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum PlatformEventsMigrationStatus {
     #[default]
     MIGRATING,
     COMPLETED,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for PlatformEventsMigrationStatus {
+impl crate::declared_enum::DeclaredEnum for PlatformEventsMigrationStatus {
     const DECLARED: &'static [&'static str] = &["MIGRATING", "COMPLETED"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1475,25 +1458,21 @@ impl crate::open_enum::OpenEnum for PlatformEventsMigrationStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::MIGRATING => "MIGRATING",
             Self::COMPLETED => "COMPLETED",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for PlatformEventsMigrationStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for PlatformEventsMigrationStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1505,7 +1484,7 @@ impl schemars::JsonSchema for PlatformEventsMigrationStatus {
         concat!(module_path!(), "::PlatformEventsMigrationStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`PlatformEventsMigrationStatus`].
@@ -1518,7 +1497,8 @@ pub(crate) static PLATFORM_EVENTS_MIGRATION_STATUS_DESCRIPTOR: crate::descriptor
         feature: "platformevents",
         bases: &[],
         fields: &[],
-        declared_values: <PlatformEventsMigrationStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <PlatformEventsMigrationStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

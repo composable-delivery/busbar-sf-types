@@ -282,8 +282,7 @@ pub(crate) static CONTEXT_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for ContextAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_ATTRIBUTE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ContextAttributeDataType {
     #[default]
     String,
@@ -297,10 +296,8 @@ pub enum ContextAttributeDataType {
     Reference,
     Selfreference,
     Lookup,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ContextAttributeDataType {
+impl crate::declared_enum::DeclaredEnum for ContextAttributeDataType {
     const DECLARED: &'static [&'static str] = &[
         "string",
         "number",
@@ -330,10 +327,7 @@ impl crate::open_enum::OpenEnum for ContextAttributeDataType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::String => "string",
             Self::Number => "number",
@@ -346,18 +340,17 @@ impl crate::open_enum::OpenEnum for ContextAttributeDataType {
             Self::Reference => "reference",
             Self::Selfreference => "selfreference",
             Self::Lookup => "lookup",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ContextAttributeDataType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ContextAttributeDataType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -369,7 +362,7 @@ impl schemars::JsonSchema for ContextAttributeDataType {
         concat!(module_path!(), "::ContextAttributeDataType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ContextAttributeDataType`].
@@ -382,7 +375,7 @@ pub(crate) static CONTEXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "contextservice",
         bases: &[],
         fields: &[],
-        declared_values: <ContextAttributeDataType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ContextAttributeDataType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -390,18 +383,15 @@ impl crate::descriptor::Described for ContextAttributeDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTEXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ContextAttributeFieldType {
     #[default]
     Input,
     Output,
     Inputoutput,
     Aggregate,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ContextAttributeFieldType {
+impl crate::declared_enum::DeclaredEnum for ContextAttributeFieldType {
     const DECLARED: &'static [&'static str] = &["input", "output", "inputoutput", "aggregate"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -412,27 +402,23 @@ impl crate::open_enum::OpenEnum for ContextAttributeFieldType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Input => "input",
             Self::Output => "output",
             Self::Inputoutput => "inputoutput",
             Self::Aggregate => "aggregate",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ContextAttributeFieldType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ContextAttributeFieldType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -444,7 +430,7 @@ impl schemars::JsonSchema for ContextAttributeFieldType {
         concat!(module_path!(), "::ContextAttributeFieldType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ContextAttributeFieldType`].
@@ -457,7 +443,8 @@ pub(crate) static CONTEXT_ATTRIBUTE_FIELD_TYPE_DESCRIPTOR: crate::descriptor::Ty
         feature: "contextservice",
         bases: &[],
         fields: &[],
-        declared_values: <ContextAttributeFieldType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <ContextAttributeFieldType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1398,18 +1385,15 @@ impl crate::component::MetadataType for ContextMappingConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ContextMappingConfigUsageType {
     #[default]
     Claim,
     CaseIntakeForm,
     DiseaseDefinition,
     GenericDocumentProcessing,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ContextMappingConfigUsageType {
+impl crate::declared_enum::DeclaredEnum for ContextMappingConfigUsageType {
     const DECLARED: &'static [&'static str] = &[
         "Claim",
         "CaseIntakeForm",
@@ -1425,27 +1409,23 @@ impl crate::open_enum::OpenEnum for ContextMappingConfigUsageType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Claim => "Claim",
             Self::CaseIntakeForm => "CaseIntakeForm",
             Self::DiseaseDefinition => "DiseaseDefinition",
             Self::GenericDocumentProcessing => "GenericDocumentProcessing",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ContextMappingConfigUsageType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ContextMappingConfigUsageType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1457,7 +1437,7 @@ impl schemars::JsonSchema for ContextMappingConfigUsageType {
         concat!(module_path!(), "::ContextMappingConfigUsageType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ContextMappingConfigUsageType`].
@@ -1470,7 +1450,8 @@ pub(crate) static CONTEXT_MAPPING_CONFIG_USAGE_TYPE_DESCRIPTOR: crate::descripto
         feature: "contextservice",
         bases: &[],
         fields: &[],
-        declared_values: <ContextMappingConfigUsageType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <ContextMappingConfigUsageType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1510,18 +1491,15 @@ impl crate::descriptor::Described for ContextMappingIntent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTEXT_MAPPING_INTENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ContextMappingIntentType {
     #[default]
     Hydration,
     Association,
     Persistence,
     Translation,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ContextMappingIntentType {
+impl crate::declared_enum::DeclaredEnum for ContextMappingIntentType {
     const DECLARED: &'static [&'static str] =
         &["hydration", "association", "persistence", "translation"];
     fn declared(text: &str) -> Option<Self> {
@@ -1533,27 +1511,23 @@ impl crate::open_enum::OpenEnum for ContextMappingIntentType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Hydration => "hydration",
             Self::Association => "association",
             Self::Persistence => "persistence",
             Self::Translation => "translation",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ContextMappingIntentType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ContextMappingIntentType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1565,7 +1539,7 @@ impl schemars::JsonSchema for ContextMappingIntentType {
         concat!(module_path!(), "::ContextMappingIntentType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ContextMappingIntentType`].
@@ -1578,7 +1552,7 @@ pub(crate) static CONTEXT_MAPPING_INTENT_TYPE_DESCRIPTOR: crate::descriptor::Typ
         feature: "contextservice",
         bases: &[],
         fields: &[],
-        declared_values: <ContextMappingIntentType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ContextMappingIntentType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1957,15 +1931,12 @@ pub(crate) static CONTEXT_TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for ContextTag {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_TAG_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ContextTfrmSourceType {
     #[default]
     Dpe,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ContextTfrmSourceType {
+impl crate::declared_enum::DeclaredEnum for ContextTfrmSourceType {
     const DECLARED: &'static [&'static str] = &["dpe"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1973,24 +1944,20 @@ impl crate::open_enum::OpenEnum for ContextTfrmSourceType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Dpe => "dpe",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ContextTfrmSourceType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ContextTfrmSourceType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2002,7 +1969,7 @@ impl schemars::JsonSchema for ContextTfrmSourceType {
         concat!(module_path!(), "::ContextTfrmSourceType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ContextTfrmSourceType`].
@@ -2015,7 +1982,7 @@ pub(crate) static CONTEXT_TFRM_SOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "contextservice",
         bases: &[],
         fields: &[],
-        declared_values: <ContextTfrmSourceType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ContextTfrmSourceType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -2196,8 +2163,7 @@ impl crate::component::MetadataType for InsPolicyLifecycleConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum InsPolicyLifecycleProcess {
     #[default]
     Renew,
@@ -2208,10 +2174,8 @@ pub enum InsPolicyLifecycleProcess {
     Reinstate,
     BulkReinstate,
     BulkEndorseDraft,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for InsPolicyLifecycleProcess {
+impl crate::declared_enum::DeclaredEnum for InsPolicyLifecycleProcess {
     const DECLARED: &'static [&'static str] = &[
         "Renew",
         "Repurpose",
@@ -2235,10 +2199,7 @@ impl crate::open_enum::OpenEnum for InsPolicyLifecycleProcess {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Renew => "Renew",
             Self::Repurpose => "Repurpose",
@@ -2248,18 +2209,17 @@ impl crate::open_enum::OpenEnum for InsPolicyLifecycleProcess {
             Self::Reinstate => "Reinstate",
             Self::BulkReinstate => "Bulk_Reinstate",
             Self::BulkEndorseDraft => "Bulk_Endorse_Draft",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for InsPolicyLifecycleProcess {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for InsPolicyLifecycleProcess {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -2271,7 +2231,7 @@ impl schemars::JsonSchema for InsPolicyLifecycleProcess {
         concat!(module_path!(), "::InsPolicyLifecycleProcess").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`InsPolicyLifecycleProcess`].
@@ -2284,7 +2244,8 @@ pub(crate) static INS_POLICY_LIFECYCLE_PROCESS_DESCRIPTOR: crate::descriptor::Ty
         feature: "contextservice",
         bases: &[],
         fields: &[],
-        declared_values: <InsPolicyLifecycleProcess as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <InsPolicyLifecycleProcess as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

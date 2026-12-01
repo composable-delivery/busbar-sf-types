@@ -365,16 +365,13 @@ impl crate::descriptor::Described for DigitalExperienceModuleCollection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DIGITAL_EXPERIENCE_MODULE_COLLECTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ManagedContentSpaceModuleStatusEnum {
     #[default]
     ENABLED,
     DISABLED,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ManagedContentSpaceModuleStatusEnum {
+impl crate::declared_enum::DeclaredEnum for ManagedContentSpaceModuleStatusEnum {
     const DECLARED: &'static [&'static str] = &["ENABLED", "DISABLED"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -383,25 +380,21 @@ impl crate::open_enum::OpenEnum for ManagedContentSpaceModuleStatusEnum {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::ENABLED => "ENABLED",
             Self::DISABLED => "DISABLED",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ManagedContentSpaceModuleStatusEnum {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ManagedContentSpaceModuleStatusEnum {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -413,7 +406,7 @@ impl schemars::JsonSchema for ManagedContentSpaceModuleStatusEnum {
         concat!(module_path!(), "::ManagedContentSpaceModuleStatusEnum").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ManagedContentSpaceModuleStatusEnum`].
@@ -426,7 +419,8 @@ pub(crate) static MANAGED_CONTENT_SPACE_MODULE_STATUS_ENUM_DESCRIPTOR:
     feature: "digitalexperience",
     bases: &[],
     fields: &[],
-    declared_values: <ManagedContentSpaceModuleStatusEnum as crate::open_enum::OpenEnum>::DECLARED,
+    declared_values:
+        <ManagedContentSpaceModuleStatusEnum as crate::declared_enum::DeclaredEnum>::DECLARED,
     registry_type_name: None,
     settings_member: None,
 };

@@ -103,17 +103,14 @@ impl crate::component::WithContent for ApexClass {
         self.content.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ApexCodeUnitStatus {
     #[default]
     Inactive,
     Active,
     Deleted,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ApexCodeUnitStatus {
+impl crate::declared_enum::DeclaredEnum for ApexCodeUnitStatus {
     const DECLARED: &'static [&'static str] = &["Inactive", "Active", "Deleted"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -123,26 +120,22 @@ impl crate::open_enum::OpenEnum for ApexCodeUnitStatus {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Inactive => "Inactive",
             Self::Active => "Active",
             Self::Deleted => "Deleted",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ApexCodeUnitStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ApexCodeUnitStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -154,7 +147,7 @@ impl schemars::JsonSchema for ApexCodeUnitStatus {
         concat!(module_path!(), "::ApexCodeUnitStatus").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ApexCodeUnitStatus`].
@@ -167,7 +160,7 @@ pub(crate) static APEX_CODE_UNIT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
         feature: "apex",
         bases: &[],
         fields: &[],
-        declared_values: <ApexCodeUnitStatus as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ApexCodeUnitStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -390,8 +383,7 @@ impl crate::component::MetadataType for ApexEmailNotifications {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ApexLogLevel {
     #[default]
     NONE,
@@ -403,10 +395,8 @@ pub enum ApexLogLevel {
     INFO,
     WARN,
     ERROR,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for ApexLogLevel {
+impl crate::declared_enum::DeclaredEnum for ApexLogLevel {
     const DECLARED: &'static [&'static str] = &[
         "NONE", "INTERNAL", "FINEST", "FINER", "FINE", "DEBUG", "INFO", "WARN", "ERROR",
     ];
@@ -424,10 +414,7 @@ impl crate::open_enum::OpenEnum for ApexLogLevel {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::NONE => "NONE",
             Self::INTERNAL => "INTERNAL",
@@ -438,18 +425,17 @@ impl crate::open_enum::OpenEnum for ApexLogLevel {
             Self::INFO => "INFO",
             Self::WARN => "WARN",
             Self::ERROR => "ERROR",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for ApexLogLevel {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for ApexLogLevel {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -461,7 +447,7 @@ impl schemars::JsonSchema for ApexLogLevel {
         concat!(module_path!(), "::ApexLogLevel").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`ApexLogLevel`].
@@ -474,7 +460,7 @@ pub(crate) static APEX_LOG_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "apex",
         bases: &[],
         fields: &[],
-        declared_values: <ApexLogLevel as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <ApexLogLevel as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -952,8 +938,7 @@ impl crate::component::MetadataType for DebugLevel {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum LogType {
     #[default]
     None,
@@ -962,10 +947,8 @@ pub enum LogType {
     Profiling,
     Callout,
     Detail,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for LogType {
+impl crate::declared_enum::DeclaredEnum for LogType {
     const DECLARED: &'static [&'static str] =
         &["None", "Debugonly", "Db", "Profiling", "Callout", "Detail"];
     fn declared(text: &str) -> Option<Self> {
@@ -979,10 +962,7 @@ impl crate::open_enum::OpenEnum for LogType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::None => "None",
             Self::Debugonly => "Debugonly",
@@ -990,18 +970,17 @@ impl crate::open_enum::OpenEnum for LogType {
             Self::Profiling => "Profiling",
             Self::Callout => "Callout",
             Self::Detail => "Detail",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for LogType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for LogType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1013,7 +992,7 @@ impl schemars::JsonSchema for LogType {
         concat!(module_path!(), "::LogType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`LogType`].
@@ -1026,24 +1005,21 @@ pub(crate) static LOG_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
         feature: "apex",
         bases: &[],
         fields: &[],
-        declared_values: <LogType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <LogType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
 impl crate::descriptor::Described for LogType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOG_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum SControlContentSource {
     #[default]
     HTML,
     URL,
     Snippet,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for SControlContentSource {
+impl crate::declared_enum::DeclaredEnum for SControlContentSource {
     const DECLARED: &'static [&'static str] = &["HTML", "URL", "Snippet"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1053,26 +1029,22 @@ impl crate::open_enum::OpenEnum for SControlContentSource {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::HTML => "HTML",
             Self::URL => "URL",
             Self::Snippet => "Snippet",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for SControlContentSource {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for SControlContentSource {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1084,7 +1056,7 @@ impl schemars::JsonSchema for SControlContentSource {
         concat!(module_path!(), "::SControlContentSource").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`SControlContentSource`].
@@ -1097,7 +1069,7 @@ pub(crate) static S_CONTROL_CONTENT_SOURCE_DESCRIPTOR: crate::descriptor::TypeDe
         feature: "apex",
         bases: &[],
         fields: &[],
-        declared_values: <SControlContentSource as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <SControlContentSource as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -1341,16 +1313,13 @@ impl crate::component::WithContent for StaticResource {
         self.content.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum StaticResourceCacheControl {
     #[default]
     Private,
     Public,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for StaticResourceCacheControl {
+impl crate::declared_enum::DeclaredEnum for StaticResourceCacheControl {
     const DECLARED: &'static [&'static str] = &["Private", "Public"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -1359,25 +1328,21 @@ impl crate::open_enum::OpenEnum for StaticResourceCacheControl {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Private => "Private",
             Self::Public => "Public",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for StaticResourceCacheControl {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for StaticResourceCacheControl {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -1389,7 +1354,7 @@ impl schemars::JsonSchema for StaticResourceCacheControl {
         concat!(module_path!(), "::StaticResourceCacheControl").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`StaticResourceCacheControl`].
@@ -1402,7 +1367,8 @@ pub(crate) static STATIC_RESOURCE_CACHE_CONTROL_DESCRIPTOR: crate::descriptor::T
         feature: "apex",
         bases: &[],
         fields: &[],
-        declared_values: <StaticResourceCacheControl as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <StaticResourceCacheControl as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };

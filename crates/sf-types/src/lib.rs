@@ -12,6 +12,7 @@ pub mod component;
 /// One module for each type whose contents span categories.
 pub mod cross_category;
 pub mod date_or_timestamp;
+pub mod declared_enum;
 pub mod descriptor;
 mod descriptor_table;
 pub mod document;
@@ -204,7 +205,6 @@ pub(crate) mod empty_element;
 pub(crate) mod enum_list;
 /// The `metadata` modules.
 pub mod metadata;
-pub mod open_enum;
 /// The `packaging` modules.
 pub mod packaging;
 pub mod prelude;

@@ -103,15 +103,12 @@ impl crate::component::MetadataType for AssessmentConfiguration {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AssessmentConfigurationOption {
     #[default]
     Send,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AssessmentConfigurationOption {
+impl crate::declared_enum::DeclaredEnum for AssessmentConfigurationOption {
     const DECLARED: &'static [&'static str] = &["Send"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -119,24 +116,20 @@ impl crate::open_enum::OpenEnum for AssessmentConfigurationOption {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::Send => "Send",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AssessmentConfigurationOption {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AssessmentConfigurationOption {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -148,7 +141,7 @@ impl schemars::JsonSchema for AssessmentConfigurationOption {
         concat!(module_path!(), "::AssessmentConfigurationOption").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AssessmentConfigurationOption`].
@@ -161,7 +154,8 @@ pub(crate) static ASSESSMENT_CONFIGURATION_OPTION_DESCRIPTOR: crate::descriptor:
         feature: "assessments",
         bases: &[],
         fields: &[],
-        declared_values: <AssessmentConfigurationOption as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values:
+            <AssessmentConfigurationOption as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
@@ -169,15 +163,12 @@ impl crate::descriptor::Described for AssessmentConfigurationOption {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ASSESSMENT_CONFIGURATION_OPTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
-#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AssessmentType {
     #[default]
     DiscoveryFramework,
-    /// A value that is not one of the declared ones, with its text.
-    Other(String),
 }
-impl crate::open_enum::OpenEnum for AssessmentType {
+impl crate::declared_enum::DeclaredEnum for AssessmentType {
     const DECLARED: &'static [&'static str] = &["DiscoveryFramework"];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -185,24 +176,20 @@ impl crate::open_enum::OpenEnum for AssessmentType {
             _ => None,
         }
     }
-    fn undeclared(text: String) -> Self {
-        Self::Other(text)
-    }
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &'static str {
         match self {
             Self::DiscoveryFramework => "DiscoveryFramework",
-            Self::Other(text) => text,
         }
     }
 }
 impl serde::Serialize for AssessmentType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        crate::open_enum::serialize(self, serializer)
+        crate::declared_enum::serialize(self, serializer)
     }
 }
 impl<'de> serde::Deserialize<'de> for AssessmentType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::open_enum::deserialize(deserializer)
+        crate::declared_enum::deserialize(deserializer)
     }
 }
 #[cfg(feature = "schemars")]
@@ -214,7 +201,7 @@ impl schemars::JsonSchema for AssessmentType {
         concat!(module_path!(), "::AssessmentType").into()
     }
     fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        crate::open_enum::json_schema::<Self>(None)
+        crate::declared_enum::json_schema::<Self>(None)
     }
 }
 /// The descriptor of [`AssessmentType`].
@@ -227,7 +214,7 @@ pub(crate) static ASSESSMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
         feature: "assessments",
         bases: &[],
         fields: &[],
-        declared_values: <AssessmentType as crate::open_enum::OpenEnum>::DECLARED,
+        declared_values: <AssessmentType as crate::declared_enum::DeclaredEnum>::DECLARED,
         registry_type_name: None,
         settings_member: None,
     };
