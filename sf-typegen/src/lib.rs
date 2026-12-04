@@ -1,27 +1,27 @@
+//! Generation of the `busbar-sf-types` crate from Salesforce's TypeScript declarations.
+//!
+//! [`declarations`] reads the declarations and writes the crate; [`categories`] places each
+//! type in a module by name and [`categorizer`] by the scratch org features it needs; [`graph`] and [`categorization`] analyse the type graph. [`sobjects`]
+//! generates typed records of the objects [`SOBJECTS`] lists from their describe, and
+//! [`registry`] the table of metadata types from Salesforce's registry file.
+//! [`schema_additions`] lists what Metadata API WSDL files hold that the declarations lack.
+//! [`type_requirements`] lists the scratch-org features and settings each metadata type needs.
+//! [`api_versions`] lists the API versions each type, field and enum value is declared in.
+
+pub mod api_versions;
 pub mod categories;
 pub mod categorization;
+pub mod categorizer;
+pub mod declarations;
 pub mod error;
 pub mod graph;
-pub mod modular_generator;
-pub mod traits_gen;
-pub mod type_expr;
+pub mod registry;
+pub mod schema_additions;
+pub mod sobjects;
+pub mod type_requirements;
 
-// Build utilities were historically used for WSDL-based generation.
-// Those modules have been removed/renamed as this crate is now a TypeScript → Rust type generator.
-// Keep this module behind an opt-in feature only once it's been updated to the new architecture.
-//#[cfg(feature = "build-utils")]
-//pub mod build_utils;
-
-/// Re-export error types.
-///
-/// NOTE: the crate is now a type generator (not WSDL-specific), but the error type
-/// name is kept for compatibility with existing internal code.
-pub use error::{Result, WsdlError};
-
-pub use categories::{find_category, TypeCategory, CATEGORIES};
-
-pub use modular_generator::{
-    FieldDef, GenerationResult, ModularGenerator, ModularGeneratorConfig, TypeDefinitions,
+pub use categories::{
+    find_category, ListedSObject, TypeCategory, ABSTRACT_METADATA_BASES, CATEGORIES, INDEX_TYPES,
+    SOBJECTS,
 };
-
-pub use type_expr::TypeExpr;
+pub use error::{Result, WsdlError};

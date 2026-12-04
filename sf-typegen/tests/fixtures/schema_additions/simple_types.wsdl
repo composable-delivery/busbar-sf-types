@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions targetNamespace="urn:fixture" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="urn:fixture">
+ <types>
+  <xsd:schema elementFormDefault="qualified" targetNamespace="urn:fixture">
+   <xsd:complexType name="Holder">
+    <xsd:sequence>
+     <xsd:element name="chain" minOccurs="0" type="tns:Chained"/>
+     <xsd:element name="count" minOccurs="0" type="tns:Count"/>
+     <xsd:element name="ghost" minOccurs="0" maxOccurs="unbounded" type="tns:Ghost"/>
+     <xsd:element name="ident" type="tns:ID"/>
+     <xsd:element name="scope" minOccurs="0" type="tns:Scope"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:simpleType name="ID">
+    <xsd:restriction base="xsd:string">
+     <xsd:length value="18"/>
+    </xsd:restriction>
+   </xsd:simpleType>
+   <xsd:simpleType name="Scope">
+    <xsd:restriction base="xsd:string"/>
+   </xsd:simpleType>
+   <xsd:simpleType name="Chained">
+    <xsd:restriction base="tns:Scope"/>
+   </xsd:simpleType>
+   <xsd:simpleType name="Count">
+    <xsd:restriction base="xsd:int"/>
+   </xsd:simpleType>
+  </xsd:schema>
+ </types>
+ <service name="FixtureService">
+  <port binding="tns:FixtureBinding" name="Fixture">
+   <soap:address location="https://leaky-host.example.test/services/Soap/m/68.0"/>
+  </port>
+ </service>
+</definitions>

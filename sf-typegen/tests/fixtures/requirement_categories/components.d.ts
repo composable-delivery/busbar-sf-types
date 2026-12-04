@@ -1,0 +1,15 @@
+import { Metadata } from './metadata';
+export type ZzOne = Metadata & { label?: string };
+export type ZzThird = Metadata & { label?: string };
+export type ZzTwo = Metadata & { label?: string };
+export type ZzTied = Metadata & { label?: string };
+export type ZzFeatureSettings = Metadata & { enabled?: boolean };
+export type ZzSlackThing = Metadata & { label?: string };
+export type ApexNoisy = Metadata & { label?: string };
+export type ApexPlain = Metadata & { label?: string };
+export type ApexListed = Metadata & { label?: string };
+export type ZzListedSettings = Metadata & { enabled?: boolean };
+export type ZzNothing = Metadata & { label?: string };
+export type ZzUsesPart = Metadata & { part: ZzPart; status: ZzStatus };
+export type ZzPart = { size: string };
+export type ZzStatus = 'On' | 'Off';

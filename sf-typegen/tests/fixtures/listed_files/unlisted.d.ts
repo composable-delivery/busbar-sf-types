@@ -1,0 +1,3 @@
+type FlowUnlisted = {
+    label: string;
+};

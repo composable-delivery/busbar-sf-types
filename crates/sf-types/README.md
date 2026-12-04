@@ -1,4 +1,4 @@
-# sf-generated-types
+# busbar-sf-types
 
 Auto-generated Salesforce metadata types with modular feature flags.
 
@@ -13,7 +13,8 @@ Types are organized by domain, allowing you to include only what you need:
 | Feature | Description | ~Types |
 |---------|-------------|--------|
 | `common` | Core enums used across types (default) | 45 |
-| `settings` | Org settings for scratch org definitions | 261 |
+| `settings` | Org settings that an org with no added feature supports | 223 settings types |
+| `scratch-org-settings` | `ScratchOrgSettings`, the `settings` object of a scratch org definition; enables `settings` and the feature of every settings type that needs a scratch org feature | 1 |
 | `full` | All types (enables everything) | 2680+ |
 
 ### Metadata Domain Features (Phase 1)
@@ -114,7 +115,7 @@ Convenience feature combinations for common use cases:
 
 | Bundle | Features Included |
 |--------|-------------------|
-| `org-shape` | Org settings capture (`settings`) |
+| `org-shape` | Org settings capture (`scratch-org-settings`) |
 | `deployments` | Deploy operations (`objects`, `layouts`, `permissions`, `apex`, `flows`, `automation`) |
 | `metadata-etl` | Full metadata access (`full`) |
 | `package-dev` | Package development (`packaging`, `objects`, `permissions`, `apex`) |
@@ -133,19 +134,19 @@ Add to your `Cargo.toml`:
 ```toml
 [dependencies]
 # For org settings only (minimal footprint, ~5s compile)
-sf-generated-types = { version = "0.1", features = ["settings"] }
+busbar-sf-types = { version = "0.1", features = ["settings"] }
 
 # For deployment operations (~20s compile)
-sf-generated-types = { version = "0.1", features = ["deployments"] }
+busbar-sf-types = { version = "0.1", features = ["deployments"] }
 
 # For AI/ML development
-sf-generated-types = { version = "0.1", features = ["ai-dev"] }
+busbar-sf-types = { version = "0.1", features = ["ai-dev"] }
 
 # For sales operations
-sf-generated-types = { version = "0.1", features = ["sales-operations"] }
+busbar-sf-types = { version = "0.1", features = ["sales-operations"] }
 
 # For all types (~1.5min compile)
-sf-generated-types = { version = "0.1", features = ["full"] }
+busbar-sf-types = { version = "0.1", features = ["full"] }
 ```
 
 ## Usage
@@ -240,7 +241,7 @@ let objects: Vec<CustomObject> = client
 ## Module Structure
 
 ```
-sf-generated-types/
+busbar-sf-types/
 ├── common/              # Core enums (FieldType, DeployStatus, etc.)
 ├── metadata/            # Core metadata types (80+ modules)
 │   ├── objects.rs       # CustomObject, CustomField, etc.
@@ -258,25 +259,23 @@ sf-generated-types/
 │   ├── servicecloud.rs  # EmbeddedService*, Case*, etc.
 │   ├── ... (70+ more domain modules)
 │   └── mod.rs           # Module exports
-├── settings/            # Org settings types (~261 types)
-├── packaging/           # Package types (Package2, etc.)
-├── traits.rs            # MetadataType, SettingsType traits
-└── uncategorized.rs     # Types not yet categorized (~627 types)
+├── settings/            # Org settings types, and the scratch org definition container
+├── packaging/           # Package types (Package2, bundles, versions, etc.)
+└── traits.rs            # MetadataType, SettingsType traits
 ```
 
 ## Categorization Coverage
 
-| Metric | Phase 0 | Phase 1 | Phase 2 (Current) |
-|--------|---------|---------|-------------------|
-| Categories | 15 | 39 | 83 |
-| Categorized Types | ~838 (31%) | ~1,671 (62%) | **~2,054 (77%)** |
-| Uncategorized Types | ~1,843 (69%) | ~1,010 (38%) | **~627 (23%)** |
-| `uncategorized.rs` Lines | 35,658 | 22,479 | **15,855** |
+Every metadata component and settings type is in a module; the crate has no `uncategorized`
+module. A type goes to a module in this order:
 
-The remaining uncategorized types are mostly:
-- Small groups (1-4 types) that don't form clear categories
-- Internal test types (`Ftest*`)
-- Edge cases and deprecated types
+1. A component that needs a Salesforce feature or licence is in a module of its own, named
+   for the scratch org feature in lower case (`metadata::fieldservice`), behind a Cargo
+   feature of the same name. A component that an org with no added feature supports needs
+   none, whatever the sample definitions list beside it.
+2. Any other component is in the module of the category whose name patterns match it.
+3. The nested types and enums that only some components use are in the module of those
+   components; types that components of several modules use are in `common`.
 
 ## Regenerating Types
 

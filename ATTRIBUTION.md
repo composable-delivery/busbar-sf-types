@@ -11,6 +11,34 @@ The types in this crate are generated from:
 - **Original License**: BSD-3-Clause
 - **Copyright**: Salesforce, Inc.
 
+## Metadata Type Registry
+
+The table of metadata types in the `registry` module is generated from a file of Salesforce's source-deploy-retrieve library:
+
+- **File**: `metadataRegistry.json`, copied unchanged into `sf-typegen/registry/source-deploy-retrieve/` with the project's `LICENSE.txt` and a `SOURCE` file naming the commit
+- **Source Repository**: [forcedotcom/source-deploy-retrieve](https://github.com/forcedotcom/source-deploy-retrieve)
+- **Original License**: Apache-2.0
+- **Copyright**: Salesforce, Inc.
+
+## Metadata Type Requirements
+
+The file `sf-typegen/schema/type-requirements.json`, which lists the scratch org features and settings each metadata type needs, is read from Salesforce's Metadata Coverage Report:
+
+- **Page**: `https://developer.salesforce.com/docs/success/metadata-coverage-report/references/metadata-types/v<version>/metadata-types.html`, saved from a browser as HTML
+- **Source**: the page is Salesforce documentation; no licence is stated here for it
+- **Copyright**: © Salesforce, Inc.
+- **Kept**: the file holds type names and the feature names and setting keys of their sample scratch org definitions; the page is not copied into the repository
+
+## Test Fixtures
+
+The tests and benchmarks of `busbar-sf-types` parse metadata documents copied from two public repositories into `crates/sf-types/tests/fixtures/`:
+
+- **Directories**: `npsp/` and `source-deploy-retrieve/`
+- **Contents**: each holds only the files that are metadata documents, copied unchanged, with the project's licence file and a `SOURCE` file naming the repository and commit
+- **source-deploy-retrieve**: [forcedotcom/source-deploy-retrieve](https://github.com/forcedotcom/source-deploy-retrieve), Apache-2.0, Copyright Salesforce, Inc.
+- **NPSP**: [SalesforceFoundation/NPSP](https://github.com/SalesforceFoundation/NPSP), BSD-3-Clause, Copyright (c) 2015 Salesforce.org
+- **Packaging**: the fixtures are not part of the published crate
+
 ## Codegen Tooling
 
 The Rust code generation infrastructure is provided by:

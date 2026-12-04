@@ -28,3 +28,6 @@ objectPermissions = "List of object-level permissions (CRUD)."
 description = "Represents a page layout for a standard or custom object."
 [Layout.fields]
 layoutSections = "Sections containing fields and other components in the layout."
+
+[PackageInstallCreateRequest]
+description = "Request body for installing a package."

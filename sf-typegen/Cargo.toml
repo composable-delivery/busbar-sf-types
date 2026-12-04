@@ -19,32 +19,38 @@ petgraph = { version = "0.8.3", features = ["serde-1"] }
 # Serialization
 serde.workspace = true
 serde_json.workspace = true
-toml = "0.9"
+# Rewrites only the [features] table of the generated crate's manifest
+toml_edit = { version = "0.25.19", features = ["serde"] }
+
+# Reads the committed `describeMetadata` result (the same version the library uses)
+quick-xml = "0.42.0"
 
 # TypeScript AST parsing - using oxc
 oxc_parser = "0.134.0"
 oxc_ast = "0.134.0"
 oxc_allocator = "0.134.0"
 oxc_span = "0.134.0"
-oxc_diagnostics = "0.134.0"
 
 # Code generation utilities
 convert_case = "0.11"
+# The generated Rust is built as token trees and printed by prettyplease
+proc-macro2 = "1.0.107"
+quote = "1.0.47"
+syn = { version = "3.0.10", features = ["full"] }
+prettyplease = "0.3.0"
+
+# SnapshotSource::input_sha256 of the committed describe files
+sha2 = "0.11.1"
 
 # Error handling
 thiserror.workspace = true
 anyhow.workspace = true
 
-# Async runtime
-tokio.workspace = true
-
-# HTTP client for fetching from GitHub
-reqwest = { workspace = true, features = ["blocking"] }
-async-trait.workspace = true
-http.workspace = true
-
+[dev-dependencies]
 # Temporary file handling
 tempfile.workspace = true
+# Generated Rust is asserted on as parsed items, never as text
+syn = { version = "3.0.10", features = ["full", "visit", "extra-traits"] }
 
 [features]
 default = ["build-utils"]

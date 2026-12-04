@@ -77,13 +77,13 @@ Add to your `Cargo.toml`:
 ```toml
 [dependencies]
 # For org settings only (minimal footprint, ~5s compile)
-sf-generated-types = { git = "https://github.com/kantext-dev/busbar-sf-types", features = ["settings"] }
+busbar-sf-types = { git = "https://github.com/kantext-dev/busbar-sf-types", features = ["settings"] }
 
 # For deployment operations (~20s compile)
-sf-generated-types = { git = "https://github.com/kantext-dev/busbar-sf-types", features = ["deployments"] }
+busbar-sf-types = { git = "https://github.com/kantext-dev/busbar-sf-types", features = ["deployments"] }
 
 # For JSON Schema support
-sf-generated-types = { git = "https://github.com/kantext-dev/busbar-sf-types", features = ["full", "schemars"] }
+busbar-sf-types = { git = "https://github.com/kantext-dev/busbar-sf-types", features = ["full", "schemars"] }
 ```
 
 #### Example Code
@@ -119,7 +119,7 @@ This crate supports generating JSON Schemas for Salesforce metadata types via th
 You can run the included schema generator to produce JSON schema files for types like `CustomObject`, `PermissionSet`, etc.:
 
 ```bash
-cargo run -p sf-generated-types --bin schema-gen --features "full schemars" -- schemas/
+cargo run -p busbar-sf-types --bin schema-gen --features "full schemars" -- schemas/
 ```
 
 This will output files like `schemas/CustomObject.json` and `schemas/SecuritySettings.json`.

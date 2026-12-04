@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions targetNamespace="urn:fixture" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="urn:fixture">
+ <types>
+  <xsd:schema elementFormDefault="qualified" targetNamespace="urn:fixture">
+   <xsd:complexType name="Holder">
+    <xsd:sequence>
+     <xsd:element name="word" minOccurs="0" type="tns:string"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="string">
+    <xsd:sequence>
+     <xsd:element name="text" minOccurs="0" type="xsd:string"/>
+    </xsd:sequence>
+   </xsd:complexType>
+  </xsd:schema>
+ </types>
+ <service name="FixtureService">
+  <port binding="tns:FixtureBinding" name="Fixture">
+   <soap:address location="https://leaky-host.example.test/services/Soap/m/68.0"/>
+  </port>
+ </service>
+</definitions>
