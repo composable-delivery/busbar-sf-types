@@ -172,7 +172,7 @@ fn without_a_manifest_no_manifest_is_written() {
 
 #[test]
 fn manifest_that_is_not_toml_is_a_manifest_error() {
-    let run = run("feature_dependencies", "invalid_manifest");
+    let run = run_text("feature_dependencies", "[package\nname = \"broken\"\n");
     let error = run.generation.expect_err("the manifest is not TOML");
     assert!(
         matches!(&error, GenerationError::Manifest { path, .. } if path == Path::new(&run.path)),
