@@ -203,6 +203,8 @@ impl RecordCrate {
             .arg("--manifest-path")
             .arg(&self.manifest)
             .env("CARGO_TARGET_DIR", &target)
+            // The caller reads the diagnostics as text, so they carry no colour codes.
+            .env("CARGO_TERM_COLOR", "never")
             .env_remove("RUSTFLAGS");
         if !features.is_empty() {
             cargo.args(["--features", &features.join(",")]);
