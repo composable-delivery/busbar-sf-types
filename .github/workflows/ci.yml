@@ -157,6 +157,13 @@ jobs:
       - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+      # The generator's tests read the declarations under node_modules.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+      - run: npm ci
+      # One test runs `cargo tree --offline` over every feature, so every locked crate is fetched.
+      - run: cargo fetch --locked
       # Note: --all-features requires >8GB memory and will OOM in standard CI.
       # Testing with default features provides good coverage.
       - run: cargo test --workspace
