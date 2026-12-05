@@ -51,8 +51,12 @@ anyhow.workspace = true
 tempfile.workspace = true
 # Generated Rust is asserted on as parsed items, never as text
 syn = { version = "3.0.10", features = ["full", "visit", "extra-traits"] }
-# The crates the tests generate and build offline depend on it for a multipicklist field, and no
-# other crate of the workspace puts it in Cargo.lock.
+# The crates the tests generate are built offline, so Cargo.lock has to hold what the generator
+# writes into their manifests: these four, each with the features the generator gives it and its
+# default features.
+jiff = { version = "1.0.1", features = ["serde"] }
+rust_decimal = "1.43.0"
+secrecy = { version = "0.10.3", features = ["serde"] }
 serde_with = "3.24.0"
 
 [features]
