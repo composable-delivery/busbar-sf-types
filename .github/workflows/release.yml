@@ -1,5 +1,8 @@
 name: Release
 
+# Publishes busbar-sf-types to crates.io, then tags the commit and creates the GitHub release.
+# Nothing is tagged or released unless the publish succeeds.
+
 on:
   push:
     tags:
@@ -11,118 +14,84 @@ on:
         required: true
         type: string
 
-# Explicit permissions for security
 permissions:
-  contents: write # Needed for creating releases
+  contents: read
 
 env:
   RUST_BACKTRACE: 1
-  CARGO_TERM_COLOR: always
+  RELEASE_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || '' }}
 
 jobs:
-  # Create GitHub release
-  create-release:
-    name: Create Release
-    runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
-    outputs:
-      upload_url: ${{ steps.create_release.outputs.upload_url }}
-      version: ${{ steps.get_version.outputs.version }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-
-      - name: Get version from tag or input
-        id: get_version
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "version=${{ inputs.version }}" >> $GITHUB_OUTPUT
-          else
-            echo "version=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Create and push tag (manual release)
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          RELEASE_VERSION: ${{ steps.get_version.outputs.version }}
-        run: |
-          if git rev-parse "v${RELEASE_VERSION}" >/dev/null 2>&1; then
-            echo "Tag v${RELEASE_VERSION} already exists. Aborting."
-            exit 1
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag "v${RELEASE_VERSION}"
-          git push origin "v${RELEASE_VERSION}"
-
-      - name: Create Release
-        id: create_release
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: v${{ steps.get_version.outputs.version }}
-          release_name: Release v${{ steps.get_version.outputs.version }}
-          draft: false
-          prerelease: false
-          body: |
-            See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/v${{ steps.get_version.outputs.version }}/CHANGELOG.md) for details.
-
-  # Publish to crates.io
   publish:
     name: Publish to crates.io
     runs-on: ubuntu-latest
     environment: crates.io
-    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v6
 
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache cargo registry
-        uses: actions/cache@v5
-        with:
-          path: ~/.cargo/registry
-          key: ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-cargo-registry-
-
-      - name: Cache cargo index
-        uses: actions/cache@v5
-        with:
-          path: ~/.cargo/git
-          key: ${{ runner.os }}-cargo-git-${{ hashFiles('**/Cargo.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-cargo-git-
-
-      - name: Verify versions match (busbar-sf-types)
+      - name: Take the version from the input or the tag
+        id: version
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TAG_VERSION="${{ inputs.version }}"
-          else
-            TAG_VERSION="${GITHUB_REF#refs/tags/v}"
-          fi
+          version="${RELEASE_VERSION:-${GITHUB_REF#refs/tags/v}}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
-          # Check workspace Cargo.toml since crate uses version.workspace = true
-          CARGO_VERSION=$(grep '^\[workspace.package\]' -A 10 Cargo.toml | grep '^version = ' | head -1 | sed 's/version = "\(.*\)"/\1/')
-          if [ "$TAG_VERSION" != "$CARGO_VERSION" ]; then
-            echo "Tag version ($TAG_VERSION) does not match workspace Cargo.toml version ($CARGO_VERSION)"
+      - name: Check that the version is the workspace version and is not tagged
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          workspace_version=$(cargo metadata --no-deps --format-version 1 \
+            | jq -r '.packages[] | select(.name == "busbar-sf-types") | .version')
+          if [ "$VERSION" != "$workspace_version" ]; then
+            echo "::error::Release version $VERSION is not the version of busbar-sf-types, $workspace_version"
             exit 1
           fi
-        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] \
+            && git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
+            echo "::error::Tag v$VERSION already exists"
+            exit 1
+          fi
 
-      - name: Run tests
-        run: cargo test --workspace --verbose
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
 
-      - name: Check formatting
-        run: cargo fmt --all --check
+      - uses: Swatinem/rust-cache@v2
 
-      - name: Run clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
+      # The generator's tests read the declarations under node_modules.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+      - run: npm ci
+
+      # One test runs `cargo tree --offline` over every feature, so every locked crate is fetched.
+      - run: cargo fetch --locked
+
+      - run: cargo fmt --all --check
+
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - run: cargo test --workspace
 
       - name: Publish busbar-sf-types
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-        run: cargo publish -p busbar-sf-types
+        run: cargo publish --locked -p busbar-sf-types
+
+  release:
+    name: Create the GitHub release
+    runs-on: ubuntu-latest
+    needs: [publish]
+    permissions:
+      contents: write
+    steps:
+      # Creates the tag at the published commit when the run was started by hand.
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.publish.outputs.version }}
+        run: |
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "v$VERSION" \
+            --notes "Changes: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/v$VERSION/CHANGES-$VERSION.md"
