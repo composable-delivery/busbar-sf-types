@@ -491,7 +491,7 @@ fn each_alias_of_an_object_type_is_its_own_type_with_its_target_as_base() {
 #[test]
 fn changes_file_lists_each_alias_of_an_object_type_as_added() {
     let text =
-        std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../CHANGES-0.1.md"))
+        std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../CHANGES-0.0.2.md"))
             .expect("the changes file");
     let added = text
         .split("\n## ")

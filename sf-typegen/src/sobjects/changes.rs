@@ -8,7 +8,7 @@ use super::{DescribeField, DescribeFieldType, DescribeSObject, SObjectApi, SECRE
 /// versions 68.0 and 69.0, and whether each breaks a caller of the generated records.
 ///
 /// [`to_markdown`](Self::to_markdown) writes it as `CHANGES-sobjects-<old>-<new>.md`, in the
-/// form of the crate's `CHANGES-0.1.md`.
+/// form of the crate's `CHANGES-0.0.2.md`.
 ///
 /// # Examples
 ///
