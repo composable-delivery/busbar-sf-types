@@ -32,8 +32,9 @@ You can add overlay content that appears in these doc comments—pull in descrip
 ## Development
 
 1. Clone the repository
-2. Most changes involve modifying overlay files or adding documentation
-3. For code changes, ensure existing tests pass
+2. Fetch the test fixtures, a submodule: `git submodule update --init`
+3. Most changes involve modifying overlay files or adding documentation
+4. For code changes, ensure existing tests pass. The tests that parse the fixtures need more features than the default: `cargo test -p busbar-sf-types --features full,dyn-component,registry,scratch-org-settings`
 
 ## Questions?
 

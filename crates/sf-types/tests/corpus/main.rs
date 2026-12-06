@@ -1,4 +1,5 @@
-//! Parses every metadata document of three public repositories and pins what happens to each.
+//! Parses every metadata document of the retrieves of one org at three API versions and pins
+//! what happens to each.
 //!
 //! The tables below record the behaviour of the parsers as it is. A document that does not
 //! parse appears in a refused row; a change in any row fails the test with every difference
@@ -27,63 +28,88 @@ use tables::{
 
 /// `(corpus, documents, parsed strictly)`.
 const EXPECTED_TOTALS: &[(&str, usize, usize)] = &[
-    ("npsp-source", 9651, 9648),
-    ("npsp-mdapi", 791, 791),
-    ("sdr", 686, 599),
+    ("66.0", 5987, 5978),
+    ("67.0", 5997, 5988),
+    ("68.0", 6031, 6016),
 ];
 
 /// `(corpus, root element, reason, count)` of the documents strict parsing refuses.
 ///
-/// No row has a reason that begins `undeclared values`: no document of the corpora holds an
-/// enum value that its type does not declare.
+/// Every row is a document an org returned that its type does not read: a known defect of the
+/// crate, pinned so that it cannot grow unnoticed.
+///
+/// | Root element | Why it is refused |
+/// |---|---|
+/// | `BusinessHoursSettings` | a time of day, `00:00:00.000Z`, is declared as a date |
+/// | `InstalledPackage`, `DebugLevel` | an empty element is declared as a boolean |
+/// | `ManagedContentType` | `MCNodeType` does not declare the value `MEDIA` |
+/// | the settings types of 68.0 | the type does not declare an element the org returns |
 const EXPECTED_REFUSED: &[(&str, &str, &str, usize)] = &[
-    ("npsp-source", "FeatureParameterBoolean", "not valid", 3),
-    ("sdr", "ApplicationVisibility", "no type", 1),
-    ("sdr", "ClassAccess", "no type", 3),
-    ("sdr", "FieldPermission", "no type", 66),
-    ("sdr", "ObjectPermission", "no type", 4),
-    ("sdr", "TabSetting", "no type", 10),
-    ("sdr", "WebApplication", "no type", 3),
+    ("66.0", "BusinessHoursSettings", "not valid", 1),
+    ("66.0", "InstalledPackage", "not valid", 6),
+    ("66.0", "ManagedContentType", "undeclared values: ManagedContentType/managedContentNodeTypes/nodeType (MCNodeType)", 2),
+    ("67.0", "BusinessHoursSettings", "not valid", 1),
+    ("67.0", "InstalledPackage", "not valid", 6),
+    ("67.0", "ManagedContentType", "undeclared values: ManagedContentType/managedContentNodeTypes/nodeType (MCNodeType)", 2),
+    ("68.0", "AnalyticsSettings", "undeclared: AnalyticsSettings/enableDmoCreation, AnalyticsSettings/enableSdmCreation", 1),
+    ("68.0", "BusinessHoursSettings", "not valid", 1),
+    ("68.0", "CaseSettings", "undeclared: CaseSettings/enableSwarmContributionAnalysis, CaseSettings/enableSwarmSummarization", 1),
+    ("68.0", "DebugLevel", "not valid", 1),
+    ("68.0", "IndustriesLoyaltySettings", "undeclared: IndustriesLoyaltySettings/enableMbrEngagementAttributeRetainProgress", 1),
+    ("68.0", "InstalledPackage", "not valid", 6),
+    ("68.0", "ManagedContentType", "undeclared values: ManagedContentType/managedContentNodeTypes/nodeType (MCNodeType)", 2),
+    ("68.0", "ServiceCloudNotificationOrchestratorSettings", "undeclared: ServiceCloudNotificationOrchestratorSettings/enablePortalNotifications", 1),
+    ("68.0", "ServiceItsmIntelligenceUddSettings", "undeclared: ServiceItsmIntelligenceUddSettings/enableProActnSearchConfig", 1),
 ];
 
 /// `(corpus, root element, count)` of the documents strict parsing refuses as undeclared that
 /// `parse_component` also refuses.
-const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[];
+const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[
+    ("66.0", "ManagedContentType", 2),
+    ("67.0", "ManagedContentType", 2),
+    ("68.0", "ManagedContentType", 2),
+];
 
 /// `(corpus, [same elements in the same order, same elements in another order, content differs,
 /// write failed, unreadable])` for the documents that parse strictly. The third count is a
 /// known loss: the written document differs from the original in an element, an attribute or
 /// the text of a leaf.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
-    ("npsp-source", [3729, 5710, 209, 0, 0]),
-    ("npsp-mdapi", [657, 129, 5, 0, 0]),
-    ("sdr", [490, 48, 61, 0, 0]),
+    ("66.0", [5896, 20, 62, 0, 0]),
+    ("67.0", [5906, 20, 62, 0, 0]),
+    ("68.0", [5927, 27, 62, 0, 0]),
 ];
 
 /// `(corpus, root element, count)` of the documents whose content differs after a write; each
 /// row is a known loss.
 const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
-    ("npsp-mdapi", "CompanySettings", 1),
-    ("npsp-mdapi", "CustomMetadata", 1),
-    ("npsp-mdapi", "CustomObject", 1),
-    ("npsp-mdapi", "PermissionSet", 1),
-    ("npsp-mdapi", "StandardValueSet", 1),
-    ("npsp-source", "ApexClass", 59),
-    ("npsp-source", "ApexComponent", 1),
-    ("npsp-source", "ApexPage", 2),
-    ("npsp-source", "ApexTrigger", 1),
-    ("npsp-source", "AuraDefinitionBundle", 6),
-    ("npsp-source", "CustomFieldTranslation", 1),
-    ("npsp-source", "CustomMetadata", 1),
-    ("npsp-source", "CustomObjectTranslation", 111),
-    ("npsp-source", "FeatureParameterBoolean", 3),
-    ("npsp-source", "LightningComponentBundle", 24),
-    ("sdr", "CustomLabel", 3),
-    ("sdr", "CustomObjectTranslation", 6),
-    ("sdr", "PermissionSet", 20),
-    ("sdr", "SharingCriteriaRule", 20),
-    ("sdr", "SharingRules", 10),
-    ("sdr", "Workflow", 2),
+    ("66.0", "CustomMetadata", 1),
+    ("66.0", "CustomObjectTranslation", 27),
+    ("66.0", "DuplicateRule", 5),
+    ("66.0", "EmployeeUserSettings", 1),
+    ("66.0", "IdentityProviderSettings", 1),
+    ("66.0", "LightningComponentBundle", 24),
+    ("66.0", "ProfilePasswordPolicy", 1),
+    ("66.0", "ProfileSessionSetting", 1),
+    ("66.0", "Territory2Settings", 1),
+    ("67.0", "CustomMetadata", 1),
+    ("67.0", "CustomObjectTranslation", 27),
+    ("67.0", "DuplicateRule", 5),
+    ("67.0", "EmployeeUserSettings", 1),
+    ("67.0", "IdentityProviderSettings", 1),
+    ("67.0", "LightningComponentBundle", 24),
+    ("67.0", "ProfilePasswordPolicy", 1),
+    ("67.0", "ProfileSessionSetting", 1),
+    ("67.0", "Territory2Settings", 1),
+    ("68.0", "CustomMetadata", 1),
+    ("68.0", "CustomObjectTranslation", 27),
+    ("68.0", "DuplicateRule", 5),
+    ("68.0", "EmployeeUserSettings", 1),
+    ("68.0", "IdentityProviderSettings", 1),
+    ("68.0", "LightningComponentBundle", 24),
+    ("68.0", "ProfilePasswordPolicy", 1),
+    ("68.0", "ProfileSessionSetting", 1),
+    ("68.0", "Territory2Settings", 1),
 ];
 
 fn describe(analysis: &Analysis) -> String {

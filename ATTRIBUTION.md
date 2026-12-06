@@ -31,12 +31,11 @@ The file `sf-typegen/schema/type-requirements.json`, which lists the scratch org
 
 ## Test Fixtures
 
-The tests and benchmarks of `busbar-sf-types` parse metadata documents copied from two public repositories into `crates/sf-types/tests/fixtures/`:
+The tests and benchmarks of `busbar-sf-types` parse the metadata documents of [composable-delivery/sf-metadata-fixtures](https://github.com/composable-delivery/sf-metadata-fixtures): the Metadata API retrieves of one scratch org at API versions 66.0, 67.0 and 68.0.
 
-- **Directories**: `npsp/` and `source-deploy-retrieve/`
-- **Contents**: each holds only the files that are metadata documents, copied unchanged, with the project's licence file and a `SOURCE` file naming the repository and commit
-- **source-deploy-retrieve**: [forcedotcom/source-deploy-retrieve](https://github.com/forcedotcom/source-deploy-retrieve), Apache-2.0, Copyright Salesforce, Inc.
-- **NPSP**: [SalesforceFoundation/NPSP](https://github.com/SalesforceFoundation/NPSP), BSD-3-Clause, Copyright (c) 2015 Salesforce.org
+- **Where**: `crates/sf-types/tests/fixtures/` is a git submodule of that repository; no fixture file is committed to this one
+- **Sources and licences**: the `ATTRIBUTION.md` of that repository names where the org's metadata comes from, with each source's commit and licence
+- **Cited, not copied**: `sf-typegen/schema/omissions.toml` cites by URL files of [forcedotcom/source-deploy-retrieve](https://github.com/forcedotcom/source-deploy-retrieve) (Apache-2.0) and [SalesforceFoundation/NPSP](https://github.com/SalesforceFoundation/NPSP) (BSD-3-Clause) that hold an element the retrieves do not
 - **Packaging**: the fixtures are not part of the published crate
 
 ## Codegen Tooling

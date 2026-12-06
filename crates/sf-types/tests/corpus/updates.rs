@@ -54,9 +54,9 @@ use crate::documents::texts;
 /// The count of undeclared elements checked is 0 for every set because no fixture holds an
 /// undeclared element. The injected-element pass is what exercises that property.
 const EXPECTED_TESTED: &[(&str, [usize; 8])] = &[
-    ("npsp-mdapi", [791, 779, 761, 11, 0, 336, 519, 519]),
-    ("npsp-source", [9648, 9636, 8686, 1226, 0, 6049, 8734, 8734]),
-    ("sdr", [599, 597, 487, 213, 0, 275, 488, 488]),
+    ("66.0", [5978, 5741, 4266, 4852, 0, 2431, 3763, 3763]),
+    ("67.0", [5988, 5737, 4262, 4852, 0, 2430, 3760, 3760]),
+    ("68.0", [6021, 5740, 4265, 4852, 0, 2431, 3763, 3763]),
 ];
 
 /// `(property, corpus, root element, reason, count)` of the documents and pairs a property
@@ -74,16 +74,15 @@ struct Item {
 
 /// Every document of every fixture set that parses and reads, in the order of its path.
 fn items() -> Vec<Item> {
-    let (texts, _) = texts();
-    texts
+    texts()
         .into_iter()
-        .filter_map(|(corpus, path, text)| {
-            let document = Document::parse(&text).ok()?;
+        .filter_map(|(corpus, file)| {
+            let document = Document::parse(&file.xml).ok()?;
             let root = document.root_local_name().to_owned();
             let component = read_component(&root, &document).ok()?;
             Some(Item {
                 corpus,
-                path,
+                path: file.path,
                 root,
                 document,
                 component,

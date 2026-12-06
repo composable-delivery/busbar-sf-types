@@ -12,27 +12,45 @@ use busbar_sf_types::metadata::lwc::{
 use busbar_sf_types::metadata::objects::CustomObjectTranslation;
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
 
+// The fixtures are files of the checkout of sf-metadata-fixtures under `tests/fixtures`. When
+// one of them is absent this file does not compile; `git submodule update --init` fetches the
+// checkout.
+
 /// A bundle with two properties that carry only attributes, and `objects` after them.
 const BUNDLE_WITH_PROPERTIES: &str =
-    include_str!("fixtures/npsp/force-app/main/default/lwc/rd2ChangeLog/rd2ChangeLog.js-meta.xml");
+    include_str!("fixtures/retrieved/68.0/lwc/rd2ChangeLog/rd2ChangeLog.js-meta.xml");
 /// A bundle whose target configuration holds an `actionType`.
-const BUNDLE_WITH_ACTION_TYPE: &str = include_str!(
-    "fixtures/npsp/force-app/main/default/lwc/refundPayment/refundPayment.js-meta.xml"
-);
+const BUNDLE_WITH_ACTION_TYPE: &str =
+    include_str!("fixtures/retrieved/68.0/lwc/refundPayment/refundPayment.js-meta.xml");
 /// A bundle with `objects` before its `property` elements.
-const BUNDLE_WITH_OBJECTS_FIRST: &str = include_str!(
-    "fixtures/npsp/force-app/main/default/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
-);
+const BUNDLE_WITH_OBJECTS_FIRST: &str =
+    include_str!("fixtures/retrieved/68.0/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml");
 
 const FEATURE_PARAMETER_BOOLEAN: &str = include_str!(
-    "fixtures/npsp/force-app/main/default/featureParameters/IsEnabled_GiftEntry.featureParameterBoolean-meta.xml"
+    "fixtures/retrieved/68.0/featureParameters/IsEnabled_GiftEntry.featureParameterBoolean"
 );
 const FEATURE_PARAMETER_INTEGER_UNDER_BOOLEAN_ROOT: &str = include_str!(
-    "fixtures/npsp/force-app/main/default/featureParameters/Data_CountErrorLog.featureParameterInteger-meta.xml"
+    "fixtures/retrieved/68.0/featureParameters/Data_CountErrorLog.featureParameterInteger"
 );
-const OBJECT_TRANSLATION: &str = include_str!(
-    "fixtures/source-deploy-retrieve/sampleProjects/customTranslationProject/originalMdapi/objectTranslations/customObject__c-es.objectTranslation"
-);
+/// A translation whose quick action has one parameter with a nil value. The retrieve holds no
+/// translation of a quick action parameter; the omissions file cites the public document that
+/// has this shape.
+const OBJECT_TRANSLATION: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fields>
+        <label>Importe</label>
+        <name>Amount__c</name>
+    </fields>
+    <quickActions>
+        <label>Preguntar</label>
+        <name>Ask</name>
+        <quickActionParametersTranslation>
+            <name>User Utterance</name>
+            <value xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        </quickActionParametersTranslation>
+    </quickActions>
+</CustomObjectTranslation>
+"#;
 
 #[test]
 fn a_boolean_feature_parameter_reads_and_writes_back() {

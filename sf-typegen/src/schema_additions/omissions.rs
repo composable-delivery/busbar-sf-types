@@ -28,8 +28,8 @@ fn declared_type(type_name: &str) -> &str {
 /// named for what it declares, and each has an `evidence` string that says where the thing was
 /// observed: a path relative to the repository, or a Salesforce API version and document type.
 /// The reader does not open the path; the crate's `committed_omissions` test does, for the
-/// committed file. An evidence that is not a path is a source note this repository does not
-/// check. A correction of a type that no document holds states a `reference` in place of an
+/// committed file. An evidence that is not a path, such as the URL of a file in a public
+/// repository, is a source note this repository does not check. A correction of a type that no document holds states a `reference` in place of an
 /// `evidence`, as described below.
 ///
 /// ```toml

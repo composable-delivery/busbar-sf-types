@@ -1,14 +1,12 @@
 //! Reads every fixture document once and records how the parsers treat it.
 use std::error::Error;
-use std::fs;
-use std::path::Path;
 use std::sync::LazyLock;
 
 use busbar_sf_types::dyn_component::{
     parse_component, parse_component_strict, ParseComponentError,
 };
 
-use crate::corpus_files::{corpus_files, root_name, CORPORA, FIXTURES};
+use crate::corpus_files::{corpus_documents, CorpusDocument, CORPORA};
 use crate::elements::{causes, elements, Cause};
 
 /// Why strict parsing did not produce a component.
@@ -58,9 +56,9 @@ impl Fidelity {
 /// Everything recorded about one document.
 pub struct Analysis {
     pub corpus: &'static str,
-    /// The path relative to [`FIXTURES`].
+    /// The path relative to the checkout of the fixtures.
     pub path: String,
-    /// The root element name; empty when the file could not be classified.
+    /// The root element name.
     pub root: String,
     pub strict: Strict,
     /// For an undeclared refusal: the error of the lenient parse, if it failed.
@@ -73,15 +71,10 @@ pub struct Analysis {
 
 /// The analysis of every document of every corpus.
 pub static ANALYSES: LazyLock<Vec<Analysis>> = LazyLock::new(|| {
-    let root = Path::new(FIXTURES);
     let mut analyses = Vec::new();
     for (corpus, directory) in CORPORA {
-        for file in corpus_files(&root.join(directory)) {
-            let relative = file
-                .strip_prefix(root)
-                .expect("a corpus file lies below the fixtures directory");
-            let bytes = fs::read(&file).expect("a fixture file is readable");
-            analyses.push(analyze(corpus, relative.display().to_string(), &bytes));
+        for document in corpus_documents(directory) {
+            analyses.push(analyze(corpus, document));
         }
     }
     analyses
@@ -97,32 +90,18 @@ fn source_chain(error: &dyn Error) -> Vec<String> {
     chain
 }
 
-fn unclassified(reason: &str) -> Strict {
-    Strict::Refused(Refusal {
-        reason: reason.to_owned(),
-        chain: Vec::new(),
-    })
-}
-
-fn analyze(corpus: &'static str, path: String, bytes: &[u8]) -> Analysis {
+fn analyze(corpus: &'static str, document: CorpusDocument) -> Analysis {
+    let CorpusDocument { path, root, xml } = document;
+    let text = xml.as_str();
     let mut analysis = Analysis {
         corpus,
         path,
-        root: String::new(),
+        root: root.clone(),
         strict: Strict::Parsed,
         lenient_failure: None,
         fidelity: None,
         causes: Vec::new(),
     };
-    let Ok(text) = std::str::from_utf8(bytes) else {
-        analysis.strict = unclassified("not UTF-8");
-        return analysis;
-    };
-    let Some(root) = root_name(text) else {
-        analysis.strict = unclassified("no root element");
-        return analysis;
-    };
-    analysis.root = root.clone();
     match parse_component_strict(&root, text) {
         Ok(component) => {
             let (class, differences) = fidelity(text, component.erased_to_metadata_xml());

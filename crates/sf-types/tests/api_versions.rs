@@ -158,9 +158,10 @@ const FLOW: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
     <status>Active</status>
 </Flow>"#;
 
-/// The account settings of the NPSP fixtures.
-const ACCOUNT_SETTINGS: &str =
-    include_str!("fixtures/npsp/unpackaged/config/trial_tso/settings/Account.settings");
+/// The account settings of the org retrieved at 68.0, a file of the checkout of
+/// sf-metadata-fixtures under `tests/fixtures`. When it is absent this file does not compile;
+/// `git submodule update --init` fetches the checkout.
+const ACCOUNT_SETTINGS: &str = include_str!("fixtures/retrieved/68.0/settings/Account.settings");
 
 #[test]
 fn a_version_is_its_major_number_written_with_point_zero() {

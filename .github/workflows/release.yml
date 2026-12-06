@@ -29,7 +29,10 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
+      # The fixtures are a submodule: the generator's tests open the files the omissions cite.
       - uses: actions/checkout@v6
+        with:
+          submodules: true
 
       - name: Take the version from the input or the tag
         id: version

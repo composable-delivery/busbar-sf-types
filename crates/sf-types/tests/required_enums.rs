@@ -176,14 +176,14 @@ fn a_partial_scratch_definition_of_social_customer_service_settings_is_refused()
     assert_eq!(social.enable_social_approvals, Some(true));
 }
 
-/// The corpus document that the correction of `ApexClass.status` cites.
+/// A class written without a status, as the document that the correction of `ApexClass.status`
+/// cites is.
 #[test]
-fn the_cited_class_without_a_status_is_read_with_none() {
-    let path = concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/tests/fixtures/npsp/force-app/infrastructure/apex-mocks/main/classes/fflib_IDGenerator.cls-meta.xml"
-    );
-    let xml = std::fs::read_to_string(path).unwrap_or_else(|error| panic!("{path}: {error}"));
-    let class = ApexClass::from_metadata_xml(&xml).expect("a valid document");
+fn a_class_without_a_status_is_read_with_none() {
+    let xml = r#"<?xml version="1.0" encoding="UTF-8"?>
+<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+</ApexClass>"#;
+    let class = ApexClass::from_metadata_xml(xml).expect("a valid document");
     assert_eq!(class.status, None);
 }

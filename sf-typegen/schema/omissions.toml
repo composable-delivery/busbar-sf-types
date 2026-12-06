@@ -4,10 +4,13 @@
 # Maintained by hand. The generator merges the entries after the additions and refuses an entry
 # that the declarations or the additions already declare, so an entry is removed when a source
 # starts to declare what it names. Every entry has an `evidence` that says where the thing was
-# observed: a path relative to the repository, or a Salesforce API version and document type.
+# observed: a path relative to the repository, the https URL of a file in a public repository at
+# a commit, or a Salesforce API version and document type.
 # A path is checked: the committed_omissions test opens the file, parses it as XML and fails,
 # naming the entry, when the file is absent or lacks the element, attribute or value the entry
-# omits. An evidence that is not a path is a source note that this repository does not check.
+# omits. The paths name files of the retrieve under crates/sf-types/tests/fixtures, a checkout
+# of sf-metadata-fixtures. An evidence that is not a path is a source note that this repository
+# does not check; a URL is cited where the retrieve holds no document with what the entry names.
 #
 # A [[correction]] with `optional = true` whose `type` and `list` are the type and the list
 # shape the source declares only makes a required element optional. The generator compares the
@@ -26,7 +29,7 @@
 [[type]]
 name = "FeatureParameterBoolean"
 base = "Metadata"
-evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/featureParameters/IsEnabled_GiftEntry.featureParameterBoolean-meta.xml"
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/featureParameters/IsEnabled_GiftEntry.featureParameterBoolean"
 
 [[type.element]]
 name = "dataflowDirection"
@@ -49,7 +52,7 @@ list = false
 [[type]]
 name = "FeatureParameterDate"
 base = "Metadata"
-evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/featureParameters/P10_Application_Date.featureParameterDate-meta.xml"
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/featureParameters/P10_Application_Date.featureParameterDate"
 
 [[type.element]]
 name = "dataflowDirection"
@@ -72,7 +75,7 @@ list = false
 [[type]]
 name = "FeatureParameterInteger"
 base = "Metadata"
-evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/featureParameters/Data_MaxNumRelatedOpps.featureParameterInteger-meta.xml"
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/featureParameters/Data_MaxNumRelatedOpps.featureParameterInteger"
 
 [[type.element]]
 name = "dataflowDirection"
@@ -94,7 +97,7 @@ list = false
 
 [[type]]
 name = "TargetConfigs"
-evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
 
 [[type.element]]
 name = "targetConfig"
@@ -104,7 +107,7 @@ list = true
 
 [[type]]
 name = "TargetConfig"
-evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
 
 [[type.attribute]]
 name = "targets"
@@ -131,7 +134,7 @@ list = true
 
 [[type]]
 name = "TargetConfigObjects"
-evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
 
 [[type.element]]
 name = "object"
@@ -141,7 +144,7 @@ list = true
 
 [[type]]
 name = "TargetConfigProperty"
-evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/lwc/rd2ChangeLog/rd2ChangeLog.js-meta.xml"
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/lwc/rd2ChangeLog/rd2ChangeLog.js-meta.xml"
 
 [[type.attribute]]
 name = "datasource"
@@ -180,7 +183,7 @@ optional = false
 
 [[type]]
 name = "QuickActionParametersTranslation"
-evidence = "crates/sf-types/tests/fixtures/source-deploy-retrieve/sampleProjects/customTranslationProject/originalMdapi/objectTranslations/customObject__c-es.objectTranslation"
+evidence = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/test/snapshot/sampleProjects/customTranslationProject/originalMdapi/objectTranslations/customObject__c-es.objectTranslation"
 
 [[type.element]]
 name = "name"
@@ -197,7 +200,7 @@ list = false
 [[enum]]
 name = "FeatureParameterDataflowDirection"
 values = ["LmoToSubscriber", "SubscriberToLmo"]
-evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/featureParameters/IsEnabled_GiftEntry.featureParameterBoolean-meta.xml"
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/featureParameters/IsEnabled_GiftEntry.featureParameterBoolean"
 
 [[element]]
 on = "QuickActionTranslation"
@@ -205,7 +208,7 @@ name = "quickActionParametersTranslation"
 type = "QuickActionParametersTranslation"
 optional = true
 list = true
-evidence = "crates/sf-types/tests/fixtures/source-deploy-retrieve/sampleProjects/customTranslationProject/originalMdapi/objectTranslations/customObject__c-es.objectTranslation"
+evidence = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/test/snapshot/sampleProjects/customTranslationProject/originalMdapi/objectTranslations/customObject__c-es.objectTranslation"
 
 [[element]]
 on = "FlexiPageRegion"
@@ -213,7 +216,7 @@ name = "componentInstances"
 type = "ComponentInstance"
 optional = true
 list = true
-evidence = "crates/sf-types/tests/fixtures/npsp/unpackaged/config/trial/flexipages/NPSP_Campaign_Record_Page.flexipage"
+evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/trial/flexipages/NPSP_Campaign_Record_Page.flexipage"
 
 [[element]]
 on = "CustomSite"
@@ -221,7 +224,7 @@ name = "allowGuestPaymentsApi"
 type = "boolean"
 optional = true
 list = false
-evidence = "crates/sf-types/tests/fixtures/source-deploy-retrieve/sampleProjects/digitalExperienceBundle/originalMdapi/sites/Capricorn_Coffee_B.site"
+evidence = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/test/snapshot/sampleProjects/digitalExperienceBundle/originalMdapi/sites/Capricorn_Coffee_B.site"
 
 [[element]]
 on = "AiAgentDefinitionVersion"
@@ -229,7 +232,7 @@ name = "masterLabel"
 type = "string"
 optional = true
 list = false
-evidence = "crates/sf-types/tests/fixtures/source-deploy-retrieve/sampleProjects/aiAgentDefinitionVersion/originalMdapi/aiAgentDefinitionVersions/ASA1#1/ASA1#1.aiAgentDefinitionVersion-meta.xml"
+evidence = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/test/snapshot/sampleProjects/aiAgentDefinitionVersion/originalMdapi/aiAgentDefinitionVersions/ASA1%231/ASA1%231.aiAgentDefinitionVersion-meta.xml"
 
 [[element]]
 on = "AiAgentDefinitionVersion"
@@ -237,7 +240,7 @@ name = "relatedAiAgentDefinition"
 type = "string"
 optional = true
 list = false
-evidence = "crates/sf-types/tests/fixtures/source-deploy-retrieve/sampleProjects/aiAgentDefinitionVersion/originalMdapi/aiAgentDefinitionVersions/ASA1#1/ASA1#1.aiAgentDefinitionVersion-meta.xml"
+evidence = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/test/snapshot/sampleProjects/aiAgentDefinitionVersion/originalMdapi/aiAgentDefinitionVersions/ASA1%231/ASA1%231.aiAgentDefinitionVersion-meta.xml"
 
 [[element]]
 on = "AiAgentDefinitionVersion"
@@ -245,7 +248,7 @@ name = "versionNumber"
 type = "int"
 optional = true
 list = false
-evidence = "crates/sf-types/tests/fixtures/source-deploy-retrieve/sampleProjects/aiAgentDefinitionVersion/originalMdapi/aiAgentDefinitionVersions/ASA1#1/ASA1#1.aiAgentDefinitionVersion-meta.xml"
+evidence = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/test/snapshot/sampleProjects/aiAgentDefinitionVersion/originalMdapi/aiAgentDefinitionVersions/ASA1%231/ASA1%231.aiAgentDefinitionVersion-meta.xml"
 
 [[element]]
 on = "CustomField"
@@ -253,7 +256,7 @@ name = "displayLocationInDecimal"
 type = "boolean"
 optional = true
 list = false
-evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/objects/Address__c/fields/Geolocation__c.field-meta.xml"
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/objects/Address__c.object"
 
 [[element]]
 on = "ProfileFieldLevelSecurity"
@@ -261,7 +264,7 @@ name = "hidden"
 type = "boolean"
 optional = true
 list = false
-evidence = "crates/sf-types/tests/fixtures/npsp/unpackaged/config/qa/profiles/sysadmin_test.profile"
+evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/qa/profiles/sysadmin_test.profile"
 
 [[element]]
 on = "SessionSettings"
@@ -269,7 +272,7 @@ name = "enableXssProtection"
 type = "boolean"
 optional = true
 list = false
-evidence = "crates/sf-types/tests/fixtures/npsp/unpackaged/config/trial_tso/settings/Security.settings"
+evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/trial_tso/settings/Security.settings"
 
 # The TypeScript declarations give `targetConfigs` as a string; documents hold elements.
 [[correction]]
@@ -279,7 +282,7 @@ declared = "string"
 type = "TargetConfigs"
 optional = true
 list = false
-evidence = "crates/sf-types/tests/fixtures/npsp/force-app/main/default/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"
 
 # The TypeScript declarations give `blockId` as a string; a report writes `<blockId xsi:nil="true"/>`
 # for a block that has no id, which a string does not keep.
@@ -290,7 +293,7 @@ declared = "string"
 type = "XsiValue"
 optional = false
 list = false
-evidence = "crates/sf-types/tests/fixtures/npsp/unpackaged/config/reports/reports/NPSP_Fundraising_Reports/GAU_Allocations_Payments.report"
+evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/reports/reports/NPSP_Fundraising_Reports/GAU_Allocations_Payments.report"
 
 # The TypeScript declarations give `status` as required; an Apex class is written without it.
 [[correction]]
@@ -300,7 +303,7 @@ declared = "ApexCodeUnitStatus"
 type = "ApexCodeUnitStatus"
 optional = true
 list = false
-evidence = "crates/sf-types/tests/fixtures/npsp/force-app/infrastructure/apex-mocks/main/classes/fflib_IDGenerator.cls-meta.xml"
+evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/force-app/infrastructure/apex-mocks/main/classes/fflib_IDGenerator.cls-meta.xml"
 
 # The TypeScript declarations give `testLevel` as required. `DeployOptions` is the argument of
 # the Metadata API call `deploy()`, which no document holds. A deployment requested without the
@@ -319,4 +322,4 @@ reference = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec
 [[enum_value]]
 enum = "ActionOverrideType"
 value = "lightningcomponent"
-evidence = "crates/sf-types/tests/fixtures/npsp/unpackaged/config/rd2_post_config/objects/npe03__Recurring_Donation__c.object"
+evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/rd2_post_config/objects/npe03__Recurring_Donation__c.object"

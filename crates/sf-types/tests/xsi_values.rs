@@ -300,20 +300,45 @@ fn json_of_a_whole_record_round_trips() {
     assert_eq!(back, nil);
 }
 
-/// The three documents of the customTranslationProject sample whose
-/// `quickActionParametersTranslation` has the element `<value xsi:nil="true"/>`.
-const NIL_TRANSLATIONS: [&str; 3] = [
-    "tests/fixtures/source-deploy-retrieve/sampleProjects/customTranslationProject/originalMdapi/objectTranslations/customObject__c-es.objectTranslation",
-    "tests/fixtures/source-deploy-retrieve/sampleProjects/customTranslationProject/__snapshots__/verify-source-files.expected/force-app/main/default/objectTranslations/customObject__c-es/customObject__c-es.objectTranslation-meta.xml",
-    "tests/fixtures/source-deploy-retrieve/sampleProjects/customTranslationProject/__snapshots__/verify-md-files.expected/objectTranslations/customObject__c-es.objectTranslation",
+/// Two translations whose `quickActionParametersTranslation` has a nil `value`: one declares
+/// the `xsi` prefix on the element, the other on the root.
+const NIL_TRANSLATIONS: [(&str, &str); 2] = [
+    (
+        "prefix declared on the value",
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <quickActions>
+        <label>Preguntar</label>
+        <name>Ask</name>
+        <quickActionParametersTranslation>
+            <name>User Utterance</name>
+            <value xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        </quickActionParametersTranslation>
+    </quickActions>
+</CustomObjectTranslation>
+"#,
+    ),
+    (
+        "prefix declared on the root",
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <quickActions>
+        <label>Preguntar</label>
+        <name>Ask</name>
+        <quickActionParametersTranslation>
+            <name>User Utterance</name>
+            <value xsi:nil="true"/>
+        </quickActionParametersTranslation>
+    </quickActions>
+</CustomObjectTranslation>
+"#,
+    ),
 ];
 
 #[test]
 fn a_nil_value_of_a_quick_action_parameter_is_written_back_as_nil() {
-    for path in NIL_TRANSLATIONS {
-        let full = format!("{}/{path}", env!("CARGO_MANIFEST_DIR"));
-        let xml = std::fs::read_to_string(&full).unwrap_or_else(|error| panic!("{path}: {error}"));
-        let parsed = CustomObjectTranslation::from_metadata_xml(&xml)
+    for (path, xml) in NIL_TRANSLATIONS {
+        let parsed = CustomObjectTranslation::from_metadata_xml(xml)
             .unwrap_or_else(|e| panic!("{path}: {e}"));
         let parameters = parsed
             .quick_actions

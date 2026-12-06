@@ -4,33 +4,31 @@
 //! A failure prints paths and byte offsets, never text of a document.
 
 use std::collections::BTreeMap;
-use std::fs;
-use std::path::Path;
 
 use busbar_sf_types::document::{Document, DocumentError};
 use busbar_sf_types::dyn_component::{
     parse_component, parse_component_strict, read_component, DynComponent, ParseComponentError,
 };
 
-use crate::corpus_files::{corpus_files, root_name, CORPORA, FIXTURES};
+use crate::corpus_files::{corpus_documents, CorpusDocument, CORPORA};
 
 /// `(corpus, reason, count)` of the files `Document::parse` refuses.
 const EXPECTED_REFUSED: &[(&str, &str, usize)] = &[];
 
-/// `(corpus, files, accepted)`: the files that were read as text, and the files of them that
+/// `(corpus, files, accepted)`: the metadata documents of the corpus, and the ones of them that
 /// `Document::parse` accepted.
 const EXPECTED_ACCEPTED: &[(&str, usize, usize)] = &[
-    ("npsp-source", 9651, 9651),
-    ("npsp-mdapi", 791, 791),
-    ("sdr", 686, 686),
+    ("66.0", 5987, 5987),
+    ("67.0", 5997, 5997),
+    ("68.0", 6031, 6031),
 ];
 
-/// `(corpus, accepted, refused, unknown type)` of the typed read of every file whose text has
-/// a root element, through [`read_component`].
+/// `(corpus, accepted, refused, unknown type)` of the typed read of every metadata document,
+/// through [`read_component`].
 const EXPECTED_TYPED: &[(&str, usize, usize, usize)] = &[
-    ("npsp-source", 9648, 3, 0),
-    ("npsp-mdapi", 791, 0, 0),
-    ("sdr", 599, 0, 87),
+    ("66.0", 5978, 9, 0),
+    ("67.0", 5988, 9, 0),
+    ("68.0", 6021, 10, 0),
 ];
 
 /// The reason `Document::parse` refused a file, without the offset.
@@ -57,51 +55,26 @@ fn first_difference(a: &str, b: &str) -> usize {
         .unwrap_or_else(|| a.len().min(b.len()))
 }
 
-/// `(corpus, path relative to the fixtures, text)` of a file that is UTF-8 text.
-type Text = (&'static str, String, String);
-
-/// `(corpus, path relative to the fixtures)` of a file that is not UTF-8.
-type NotUtf8 = (&'static str, String);
-
-/// Every file of every corpus, split into the files that are UTF-8 text and the files that
-/// are not.
-pub(super) fn texts() -> (Vec<Text>, Vec<NotUtf8>) {
-    let root = Path::new(FIXTURES);
-    let mut texts = Vec::new();
-    let mut not_utf8 = Vec::new();
-    for (corpus, directory) in CORPORA {
-        for file in corpus_files(&root.join(directory)) {
-            let relative = file
-                .strip_prefix(root)
-                .expect("a corpus file lies below the fixtures directory")
-                .display()
-                .to_string();
-            let bytes = fs::read(&file).expect("a fixture file is readable");
-            match String::from_utf8(bytes) {
-                Ok(text) => texts.push((corpus, relative, text)),
-                Err(_) => not_utf8.push((corpus, relative)),
-            }
-        }
-    }
-    (texts, not_utf8)
+/// Every metadata document of every corpus, with the name of its corpus.
+pub(super) fn texts() -> Vec<(&'static str, CorpusDocument)> {
+    CORPORA
+        .iter()
+        .flat_map(|&(corpus, directory)| {
+            corpus_documents(directory)
+                .into_iter()
+                .map(move |document| (corpus, document))
+        })
+        .collect()
 }
 
 #[test]
 fn every_accepted_file_comes_back_byte_for_byte() {
-    let (texts, not_utf8) = texts();
-    assert!(
-        not_utf8.is_empty(),
-        "files that are not UTF-8: {}",
-        not_utf8
-            .iter()
-            .map(|(_, path)| path.as_str())
-            .collect::<Vec<_>>()
-            .join(", ")
-    );
+    let texts = texts();
     let mut files: BTreeMap<&str, (usize, usize)> = BTreeMap::new();
     let mut refused: BTreeMap<(&str, &str), Vec<String>> = BTreeMap::new();
     let mut changed = Vec::new();
-    for (corpus, path, text) in &texts {
+    for (corpus, file) in &texts {
+        let (path, text) = (&file.path, &file.xml);
         let counts = files.entry(corpus).or_default();
         counts.0 += 1;
         match Document::parse(text) {
@@ -198,22 +171,20 @@ impl Outcome {
 
 #[test]
 fn the_typed_read_accepts_and_refuses_what_the_parse_functions_do() {
-    let (texts, _) = texts();
+    let texts = texts();
     let mut typed_counts: BTreeMap<&str, (usize, usize, usize)> = BTreeMap::new();
     let mut disagreements = Vec::new();
-    for (corpus, path, text) in &texts {
-        let Some(root) = root_name(text) else {
-            continue;
-        };
-        let lenient = Outcome::of(parse_component(&root, text));
-        let strict = parse_component_strict(&root, text);
+    for (corpus, file) in &texts {
+        let (path, root, text) = (&file.path, &file.root, &file.xml);
+        let lenient = Outcome::of(parse_component(root, text));
+        let strict = parse_component_strict(root, text);
         let strict_undeclared = matches!(
             strict,
             Err(ParseComponentError::Undeclared(_) | ParseComponentError::UndeclaredValues(_))
         );
         let strict = Outcome::of(strict);
         let typed = match Document::parse(text) {
-            Ok(document) => Outcome::of(read_component(&root, &document)),
+            Ok(document) => Outcome::of(read_component(root, &document)),
             Err(_) => Outcome::Refused,
         };
         let counts = typed_counts.entry(corpus).or_default();

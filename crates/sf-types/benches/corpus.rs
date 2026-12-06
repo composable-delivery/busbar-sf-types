@@ -1,5 +1,5 @@
-//! Throughput of reading, parsing and writing the metadata documents of three public
-//! repositories that parse strictly.
+//! Throughput of reading, parsing and writing the metadata documents, retrieved from one org at
+//! three API versions, that parse strictly.
 //!
 //! Each corpus is one Criterion group whose throughput is the total bytes of its documents;
 //! every iteration covers the whole set. The documents are the ones the `corpus` test pins as
@@ -16,9 +16,7 @@
 //!
 //! Neither parse function can be called without the scan, so no function measures the typed
 //! parse alone.
-use std::fs;
 use std::hint::black_box;
-use std::path::Path;
 
 use busbar_sf_types::dyn_component::{parse_component, parse_component_strict, DynComponent};
 use criterion::{criterion_group, criterion_main, Criterion, Throughput};
@@ -28,11 +26,10 @@ use quick_xml::Reader;
 #[path = "../tests/corpus_files/mod.rs"]
 mod corpus_files;
 
-use corpus_files::{corpus_files, root_name, CORPORA, FIXTURES};
+use corpus_files::{corpus_documents, CORPORA};
 
 /// The number of documents of each corpus that parse strictly, as pinned by the `corpus` test.
-const PARSING_DOCUMENTS: [(&str, usize); 3] =
-    [("npsp-source", 9648), ("npsp-mdapi", 791), ("sdr", 599)];
+const PARSING_DOCUMENTS: [(&str, usize); 3] = [("66.0", 5978), ("67.0", 5988), ("68.0", 6016)];
 
 /// A document that parses strictly: its root element name and text.
 struct Document {
@@ -44,19 +41,16 @@ struct Document {
 ///
 /// # Panics
 ///
-/// Panics when a file is not readable text, when a file has no root element, or when the number
-/// of documents that parse strictly is not the pinned number.
+/// Panics when the number of documents that parse strictly is not the pinned number.
 fn load(name: &str, directory: &str) -> Vec<Document> {
-    let mut documents = Vec::new();
-    for file in corpus_files(&Path::new(FIXTURES).join(directory)) {
-        let xml = fs::read_to_string(&file)
-            .unwrap_or_else(|error| panic!("{} is not readable text: {error}", file.display()));
-        let type_name =
-            root_name(&xml).unwrap_or_else(|| panic!("{} has no root element", file.display()));
-        if parse_component_strict(&type_name, &xml).is_ok() {
-            documents.push(Document { type_name, xml });
-        }
-    }
+    let documents: Vec<Document> = corpus_documents(directory)
+        .into_iter()
+        .filter(|file| parse_component_strict(&file.root, &file.xml).is_ok())
+        .map(|file| Document {
+            type_name: file.root,
+            xml: file.xml,
+        })
+        .collect();
     let pinned = PARSING_DOCUMENTS
         .iter()
         .find(|(corpus, _)| *corpus == name)

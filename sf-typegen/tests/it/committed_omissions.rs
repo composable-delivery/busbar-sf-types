@@ -22,6 +22,28 @@ fn committed() -> Omissions {
         .unwrap_or_else(|error| panic!("{} is an omissions file: {error}", path.display()))
 }
 
+/// Whether `evidence` is a path relative to the repository. A URL and a note of an API version
+/// and document type are not.
+fn is_path(evidence: &str) -> bool {
+    evidence.contains('/') && !evidence.starts_with("https://")
+}
+
+/// The path of the evidence `evidence`.
+///
+/// # Panics
+///
+/// Panics, naming the command that fetches it, when the checkout of sf-metadata-fixtures that
+/// holds the cited files is absent.
+fn evidence_path(evidence: &str) -> PathBuf {
+    let fixtures = repository().join("crates/sf-types/tests/fixtures");
+    assert!(
+        fixtures.join("retrieved").is_dir(),
+        "{} holds no checkout of sf-metadata-fixtures; run `git submodule update --init`",
+        fixtures.display()
+    );
+    repository().join(evidence)
+}
+
 /// The corrections that state a `reference` in place of an `evidence`.
 fn referenced(omissions: &Omissions) -> impl Iterator<Item = &OmittedCorrection> {
     omissions
@@ -77,8 +99,8 @@ fn every_evidence_that_is_a_path_names_a_file_of_the_repository() {
     let omissions = committed();
     for (entry, evidence) in evidence(&omissions) {
         assert!(!evidence.trim().is_empty(), "{entry} has no evidence");
-        if evidence.contains('/') {
-            let path = repository().join(evidence);
+        if is_path(evidence) {
+            let path = evidence_path(evidence);
             assert!(
                 path.is_file(),
                 "the evidence of {entry} names {evidence}, which is not a file"
@@ -403,11 +425,11 @@ fn every_evidence_that_is_a_path_holds_what_the_entry_omits() {
     let mut offending: Vec<String> = Vec::new();
     let mut checked = 0;
     for (entry, evidence, claim) in claims(&omissions, &committed_made_optional()) {
-        if !evidence.contains('/') {
+        if !is_path(evidence) {
             continue;
         }
         checked += 1;
-        let path = repository().join(evidence);
+        let path = evidence_path(evidence);
         let text = match std::fs::read_to_string(&path) {
             Ok(text) => text,
             Err(error) => {
