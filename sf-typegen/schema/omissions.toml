@@ -408,6 +408,54 @@ optional = true
 list = false
 evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/objectTranslations/Contact-iw.objectTranslation"
 
+# The TypeScript declarations give each of these as required; an org writes it without a value,
+# as `xsi:nil="true"`. A validate-only deploy treats that element as it treats no element, and
+# refuses or misreads the empty element a required string would be written as.
+[[correction]]
+on = "EmployeeUserSettings"
+name = "emailEncoding"
+declared = "string"
+type = "string"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/settings/EmployeeUser.settings"
+
+[[correction]]
+on = "EmployeeUserSettings"
+name = "profile"
+declared = "string"
+type = "string"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/settings/EmployeeUser.settings"
+
+[[correction]]
+on = "IdentityProviderSettings"
+name = "certificateName"
+declared = "string"
+type = "string"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/settings/IdentityProvider.settings"
+
+[[correction]]
+on = "ProfilePasswordPolicy"
+name = "profile"
+declared = "string"
+type = "string"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/profilePasswordPolicies/Read_Only_profilePasswordPolicy1637020333583.profilePasswordPolicy"
+
+[[correction]]
+on = "ProfileSessionSetting"
+name = "profile"
+declared = "string"
+type = "string"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/profileSessionSettings/Read_Only_profileSessionSetting1637020333761.profileSessionSetting"
+
 # The TypeScript declarations give `testLevel` as required. `DeployOptions` is the argument of
 # the Metadata API call `deploy()`, which no document holds. A deployment requested without the
 # element runs the service's default tests, and the default deploy options of Salesforce's

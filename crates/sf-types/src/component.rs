@@ -14,8 +14,11 @@ use serde::{de::DeserializeOwned, Serialize};
 pub enum XsiNamespaces {
     /// The document never declares them.
     Never,
-    /// The document always declares both, as Salesforce writes a custom metadata record.
-    Always,
+    /// The document declares both when it holds an attribute in the `xsi` namespace
+    /// (`xsi:nil`, `xsi:type`), and neither when it holds none. Salesforce writes a custom
+    /// metadata record with values with both declarations and one without values with
+    /// neither.
+    BothWhenUsed,
     /// The document declares `xmlns:xsi` when it holds an attribute in the `xsi` namespace
     /// (`xsi:nil`, `xsi:type`), and `xmlns:xsd` when the value of an `xsi:type` uses the `xsd`
     /// prefix.

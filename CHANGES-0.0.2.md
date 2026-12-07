@@ -417,6 +417,8 @@ The retrieves of one org at API 66.0, 67.0 and 68.0 hold documents that the Type
 | `InstalledPackage::activate_rss`, a `bool` in 0.0.1 | `Option<bool>`: an org writes `<activateRSS xsi:nil="true"/>` |
 | `DebugLevel::nba` | `Option<ApexLogLevel>`, which the declarations give as required: an org at 68.0 writes a debug level without it |
 | `LookupFilterTranslation::error_message` | `Option<String>`, which the declarations give as required: an org writes the translation of a lookup filter without it |
+| `EmployeeUserSettings::email_encoding` and `profile`, `IdentityProviderSettings::certificate_name`, `ProfilePasswordPolicy::profile`, `ProfileSessionSetting::profile` | `Option<String>`, which the declarations give as required: an org writes each as `xsi:nil="true"`. A validate-only deploy gives one result for that element and for no element, and refuses the empty element a required string is written as |
+| a `CustomMetadata` record without values | written with the metadata namespace alone, as an org writes it; `XsiNamespaces::BothWhenUsed` declares `xsi` and `xsd` when the record holds a value |
 | `MCNodeType::MEDIA` | a value the declarations lack |
 | `enableDmoCreation` and `enableSdmCreation` of `AnalyticsSettings`, `enableSwarmContributionAnalysis` and `enableSwarmSummarization` of `CaseSettings`, `enableMbrEngagementAttributeRetainProgress` of `IndustriesLoyaltySettings`, `enablePortalNotifications` of `ServiceCloudNotificationOrchestratorSettings`, `enableProActnSearchConfig` of `ServiceItsmIntelligenceUddSettings` | elements of 68.0 the declarations lack |
 | `LightningComponentBundle::fqn` | the attribute `fqn` of the root element, which the declarations lack |

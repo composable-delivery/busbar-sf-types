@@ -46,16 +46,18 @@ const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[];
 /// known loss: the written document differs from the original in an element, an attribute or
 /// the text of a leaf.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
-    ("66.0", [5922, 22, 43, 0, 0]),
-    ("67.0", [5932, 22, 43, 0, 0]),
-    ("68.0", [5954, 34, 43, 0, 0]),
+    ("66.0", [5923, 22, 42, 0, 0]),
+    ("67.0", [5933, 22, 42, 0, 0]),
+    ("68.0", [5955, 34, 42, 0, 0]),
 ];
 
 /// `(corpus, root element, count)` of the documents whose content differs after a write; each
 /// row is a known loss.
 ///
-/// Every row but `CustomMetadata` is one cause: the org wrote an element without a value, and
-/// the type reads it as an absent value and writes no element.
+/// Every row is one cause: the org wrote an element without a value, and the type reads it as
+/// an absent value and writes no element. A validate-only deploy to the org the documents
+/// came from gives the same result for each document with the element as the org wrote it and
+/// without the element.
 ///
 /// | Root element | The element without a value |
 /// |---|---|
@@ -63,12 +65,8 @@ const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
 /// | `DuplicateRule` | `duplicateRuleFilter` and `objectMapping` with `xsi:nil="true"` |
 /// | `InstalledPackage` | `activateRSS` with `xsi:nil="true"` |
 /// | `Territory2Settings` | `apexClassName` with `xsi:nil="true"` |
-/// | `EmployeeUserSettings`, `IdentityProviderSettings`, `ProfilePasswordPolicy`, `ProfileSessionSetting` | a text element with `xsi:nil="true"`, written back empty without the attribute |
-///
-/// The `CustomMetadata` document is a record without values: the written root declares the
-/// namespaces `xsd` and `xsi`, which the original does not.
+/// | `EmployeeUserSettings`, `IdentityProviderSettings`, `ProfilePasswordPolicy`, `ProfileSessionSetting` | a text element with `xsi:nil="true"` |
 const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
-    ("66.0", "CustomMetadata", 1),
     ("66.0", "CustomObjectTranslation", 26),
     ("66.0", "DuplicateRule", 5),
     ("66.0", "EmployeeUserSettings", 1),
@@ -77,7 +75,6 @@ const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
     ("66.0", "ProfilePasswordPolicy", 1),
     ("66.0", "ProfileSessionSetting", 1),
     ("66.0", "Territory2Settings", 1),
-    ("67.0", "CustomMetadata", 1),
     ("67.0", "CustomObjectTranslation", 26),
     ("67.0", "DuplicateRule", 5),
     ("67.0", "EmployeeUserSettings", 1),
@@ -86,7 +83,6 @@ const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
     ("67.0", "ProfilePasswordPolicy", 1),
     ("67.0", "ProfileSessionSetting", 1),
     ("67.0", "Territory2Settings", 1),
-    ("68.0", "CustomMetadata", 1),
     ("68.0", "CustomObjectTranslation", 26),
     ("68.0", "DuplicateRule", 5),
     ("68.0", "EmployeeUserSettings", 1),

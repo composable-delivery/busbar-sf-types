@@ -151,7 +151,10 @@ pub trait XmlSerializable: MetadataType {
                 )
             })?;
         let (xsi, xsd) = match Self::XSI_NAMESPACES {
-            XsiNamespaces::Always => (true, true),
+            XsiNamespaces::BothWhenUsed => {
+                let (xsi, _) = xsi_use(&xml)?;
+                (xsi, xsi)
+            }
             XsiNamespaces::WhenUsed => xsi_use(&xml)?,
             _ => (false, false),
         };

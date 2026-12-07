@@ -273,22 +273,22 @@ fn declared_enum(
 pub(super) enum XsiPolicy {
     /// `XsiNamespaces::WhenUsed`: the type holds an `XsiValue` an omissions entry declares.
     WhenUsed,
-    /// `XsiNamespaces::Always`: the type holds an `XsiValue` of [`XSI_VALUE_FIELDS`].
-    Always,
+    /// `XsiNamespaces::BothWhenUsed`: the type holds an `XsiValue` of [`XSI_VALUE_FIELDS`].
+    BothWhenUsed,
 }
 
 impl XsiPolicy {
     fn variant(self) -> &'static str {
         match self {
             Self::WhenUsed => "WhenUsed",
-            Self::Always => "Always",
+            Self::BothWhenUsed => "BothWhenUsed",
         }
     }
 }
 
 /// The types of `model` that can hold an `XsiValue`, each with its policy: a struct with a
 /// field of that kind, or with a field of a type that can hold one. A type is
-/// [`XsiPolicy::Always`] when any `XsiValue` it holds is one of [`XSI_VALUE_FIELDS`].
+/// [`XsiPolicy::BothWhenUsed`] when any `XsiValue` it holds is one of [`XSI_VALUE_FIELDS`].
 pub(super) fn xsi_holders(model: &Model) -> BTreeMap<TypeId, XsiPolicy> {
     let mut holders: BTreeMap<TypeId, XsiPolicy> = BTreeMap::new();
     loop {
@@ -299,7 +299,7 @@ pub(super) fn xsi_holders(model: &Model) -> BTreeMap<TypeId, XsiPolicy> {
                 .iter()
                 .filter_map(|f| match f.target {
                     Target::Scalar(ScalarKind::XsiValue) => Some(if f.xsi_always {
-                        XsiPolicy::Always
+                        XsiPolicy::BothWhenUsed
                     } else {
                         XsiPolicy::WhenUsed
                     }),

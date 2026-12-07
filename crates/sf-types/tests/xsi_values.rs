@@ -237,17 +237,6 @@ fn a_written_record_declares_the_namespaces_after_the_metadata_namespace() {
 }
 
 #[test]
-fn a_written_record_without_values_declares_the_namespaces() {
-    let xml = CustomMetadata::default().to_metadata_xml().expect("writes");
-    assert!(
-        xml.contains(&format!(
-            r#"xmlns="{METADATA}" xmlns:xsi="{XSI}" xmlns:xsd="{XSD}""#
-        )),
-        "unexpected {xml}"
-    );
-}
-
-#[test]
 fn a_type_that_cannot_hold_a_value_is_written_with_the_metadata_namespace_only() {
     let class = ApexClass {
         full_name: Some("Greeter".to_owned()),
@@ -447,10 +436,10 @@ fn text_that_looks_like_an_xsi_attribute_declares_no_namespace() {
     );
 }
 
+/// An org writes a record without values with the metadata namespace alone.
 #[test]
-fn a_custom_metadata_record_with_no_values_declares_both_namespaces() {
+fn a_custom_metadata_record_with_no_values_declares_neither_namespace() {
     let written = CustomMetadata::default().to_metadata_xml().expect("writes");
-    let root =
-        format!("<CustomMetadata xmlns=\"{METADATA}\" xmlns:xsi=\"{XSI}\" xmlns:xsd=\"{XSD}\"");
+    let root = format!("<CustomMetadata xmlns=\"{METADATA}\"");
     assert_eq!(root_tag(&written), root, "{written}");
 }

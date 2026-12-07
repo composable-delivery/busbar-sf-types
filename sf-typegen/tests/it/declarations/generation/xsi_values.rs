@@ -94,20 +94,20 @@ fn a_field_in_the_table_that_is_not_declared_any_is_not_changed() {
 }
 
 #[test]
-fn a_document_type_that_holds_a_value_of_the_table_always_declares_the_namespaces() {
+fn a_document_type_that_holds_a_value_of_the_table_declares_both_namespaces_when_used() {
     let generated = generate("xsi_values");
     assert_eq!(
         generated.xsi_namespaces("CustomMetadata").as_deref(),
-        Some("Always")
+        Some("BothWhenUsed")
     );
 }
 
 #[test]
-fn a_document_type_that_reaches_a_value_through_another_type_always_declares_the_namespaces() {
+fn a_document_type_that_reaches_a_value_through_another_type_declares_both_namespaces_when_used() {
     let generated = generate("xsi_values");
     assert_eq!(
         generated.xsi_namespaces("CustomMetadataBundle").as_deref(),
-        Some("Always")
+        Some("BothWhenUsed")
     );
 }
 

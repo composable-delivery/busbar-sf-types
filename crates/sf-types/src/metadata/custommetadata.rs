@@ -534,7 +534,8 @@ impl crate::descriptor::Described for CustomMetadata {
 }
 impl crate::component::MetadataType for CustomMetadata {
     const METADATA_TYPE_NAME: &'static str = "CustomMetadata";
-    const XSI_NAMESPACES: crate::component::XsiNamespaces = crate::component::XsiNamespaces::Always;
+    const XSI_NAMESPACES: crate::component::XsiNamespaces =
+        crate::component::XsiNamespaces::BothWhenUsed;
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }

@@ -14611,8 +14611,12 @@ impl crate::traits::SettingsType for EmployeeFieldAccessSettings {
 pub struct EmployeeUserSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "emailEncoding", default)]
-    pub email_encoding: String,
+    #[serde(
+        rename = "emailEncoding",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub email_encoding: Option<String>,
     #[serde(
         rename = "enableEmployeeAutoCreateUser",
         default,
@@ -14629,8 +14633,8 @@ pub struct EmployeeUserSettings {
     pub enable_employee_is_source_of_truth: Option<bool>,
     #[serde(rename = "permset", default, skip_serializing_if = "Option::is_none")]
     pub permset: Option<String>,
-    #[serde(rename = "profile", default)]
-    pub profile: String,
+    #[serde(rename = "profile", default, skip_serializing_if = "Option::is_none")]
+    pub profile: Option<String>,
     #[serde(
         rename = "usernameSuffix",
         default,
@@ -14662,7 +14666,7 @@ pub(crate) static EMPLOYEE_USER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
             crate::descriptor::FieldDescriptor {
                 rust_name: "email_encoding",
                 wire_name: "emailEncoding",
-                presence: crate::descriptor::Presence::Required,
+                presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
@@ -14698,7 +14702,7 @@ pub(crate) static EMPLOYEE_USER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDesc
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile",
                 wire_name: "profile",
-                presence: crate::descriptor::Presence::Required,
+                presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
@@ -22095,8 +22099,12 @@ impl crate::traits::SettingsType for IdeasSettings {
 pub struct IdentityProviderSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "certificateName", default)]
-    pub certificate_name: String,
+    #[serde(
+        rename = "certificateName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub certificate_name: Option<String>,
     #[serde(rename = "enableIdentityProvider", default)]
     pub enable_identity_provider: bool,
 }
@@ -22124,7 +22132,7 @@ pub(crate) static IDENTITY_PROVIDER_SETTINGS_DESCRIPTOR: crate::descriptor::Type
             crate::descriptor::FieldDescriptor {
                 rust_name: "certificate_name",
                 wire_name: "certificateName",
-                presence: crate::descriptor::Presence::Required,
+                presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,

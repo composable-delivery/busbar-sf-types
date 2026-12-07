@@ -3816,8 +3816,8 @@ pub struct ProfilePasswordPolicy {
     pub password_history: i32,
     #[serde(rename = "passwordQuestion", default)]
     pub password_question: i32,
-    #[serde(rename = "profile", default)]
-    pub profile: String,
+    #[serde(rename = "profile", default, skip_serializing_if = "Option::is_none")]
+    pub profile: Option<String>,
 }
 /// The descriptor of [`ProfilePasswordPolicy`].
 pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3928,7 +3928,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile",
                 wire_name: "profile",
-                presence: crate::descriptor::Presence::Required,
+                presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
@@ -4071,8 +4071,8 @@ pub struct ProfileSessionSetting {
     pub external_community_user_identity_verif: bool,
     #[serde(rename = "forceLogout", default)]
     pub force_logout: bool,
-    #[serde(rename = "profile", default)]
-    pub profile: String,
+    #[serde(rename = "profile", default, skip_serializing_if = "Option::is_none")]
+    pub profile: Option<String>,
     #[serde(
         rename = "requiredSessionLevel",
         default,
@@ -4129,7 +4129,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile",
                 wire_name: "profile",
-                presence: crate::descriptor::Presence::Required,
+                presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
