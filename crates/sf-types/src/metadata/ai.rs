@@ -12207,7 +12207,7 @@ pub struct PromptVersion {
     )]
     pub element_relative_position: Option<PromptElementRelativePosition>,
     #[serde(rename = "endDate", default, skip_serializing_if = "Option::is_none")]
-    pub end_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub end_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "experience",
         default,
@@ -12274,7 +12274,7 @@ pub struct PromptVersion {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub published_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub published_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "referenceElementContext",
         default,
@@ -12296,7 +12296,7 @@ pub struct PromptVersion {
     )]
     pub should_ignore_global_delay: Option<bool>,
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
-    pub start_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub start_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "stepNumber",
         default,
@@ -12504,7 +12504,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -12630,7 +12630,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -12666,7 +12666,7 @@ pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {

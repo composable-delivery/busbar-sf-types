@@ -333,7 +333,7 @@ fn presence_multiplicity_and_target_agree_with_the_written_field_types() {
                     (FieldTarget::Type(target), Shape::Type(written)) => {
                         assert_eq!(format!("crate::{target}"), *written, "{at}");
                     }
-                    (FieldTarget::Scalar(ScalarKind::DateOrTimestamp), Shape::DateOrTimestamp)
+                    (FieldTarget::Scalar(ScalarKind::TemporalValue), Shape::TemporalValue)
                     | (FieldTarget::Scalar(ScalarKind::XsiValue), Shape::XsiValue)
                     | (FieldTarget::Untyped, Shape::Value) => {}
                     (FieldTarget::Scalar(ScalarKind::String), Shape::Primitive(p)) => {

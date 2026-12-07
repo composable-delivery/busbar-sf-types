@@ -20,25 +20,25 @@ pub struct BusinessHoursEntry {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub friday_end_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub friday_end_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "fridayStartTime",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub friday_start_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub friday_start_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "mondayEndTime",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub monday_end_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub monday_end_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "mondayStartTime",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub monday_start_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub monday_start_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(
@@ -46,37 +46,37 @@ pub struct BusinessHoursEntry {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub saturday_end_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub saturday_end_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "saturdayStartTime",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub saturday_start_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub saturday_start_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "sundayEndTime",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub sunday_end_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub sunday_end_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "sundayStartTime",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub sunday_start_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub sunday_start_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "thursdayEndTime",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub thursday_end_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub thursday_end_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "thursdayStartTime",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub thursday_start_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub thursday_start_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "timeZoneId",
         default,
@@ -88,25 +88,25 @@ pub struct BusinessHoursEntry {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub tuesday_end_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub tuesday_end_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "tuesdayStartTime",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub tuesday_start_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub tuesday_start_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "wednesdayEndTime",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub wednesday_end_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub wednesday_end_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "wednesdayStartTime",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub wednesday_start_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub wednesday_start_time: Option<crate::temporal_value::TemporalValue>,
 }
 /// The descriptor of [`BusinessHoursEntry`].
 pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -153,7 +153,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -162,7 +162,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -171,7 +171,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -180,7 +180,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -198,7 +198,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -207,7 +207,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -216,7 +216,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -225,7 +225,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -234,7 +234,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -243,7 +243,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -261,7 +261,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -270,7 +270,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -279,7 +279,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -288,7 +288,7 @@ pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
         ],
@@ -559,7 +559,7 @@ pub struct RuleDefinition {
     )]
     pub description: Option<String>,
     #[serde(rename = "endDate", default, skip_serializing_if = "Option::is_none")]
-    pub end_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub end_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "rulePayload", default)]
@@ -574,7 +574,7 @@ pub struct RuleDefinition {
     )]
     pub sequence_number: Option<i32>,
     #[serde(rename = "startDate")]
-    pub start_date: crate::date_or_timestamp::DateOrTimestamp,
+    pub start_date: crate::temporal_value::TemporalValue,
     #[serde(
         rename = "usageSubType",
         default,
@@ -618,7 +618,7 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -661,7 +661,7 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -808,7 +808,7 @@ pub struct RulesetDefinition {
     #[serde(rename = "apiName", default)]
     pub api_name: String,
     #[serde(rename = "endDate", default, skip_serializing_if = "Option::is_none")]
-    pub end_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub end_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "executionType")]
     pub execution_type: ExecutionType,
     #[serde(rename = "label", default)]
@@ -816,7 +816,7 @@ pub struct RulesetDefinition {
     #[serde(rename = "ruleDefinitions", default)]
     pub rule_definitions: Vec<RuleDefinition>,
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
-    pub start_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub start_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "status")]
     pub status: ContextRuleStatus,
     #[serde(rename = "usageType", default)]
@@ -847,7 +847,7 @@ pub(crate) static RULESET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -883,7 +883,7 @@ pub(crate) static RULESET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {

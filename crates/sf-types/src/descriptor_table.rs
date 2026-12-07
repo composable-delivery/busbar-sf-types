@@ -8444,6 +8444,7 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
             "einsteinassistant",
             "emergencymanagement",
             "eventlogfile",
+            "fleetmanagement",
             "fslmpsettingsdeployment",
             "genaiassessmentquestions",
             "genreplyrecommendations",

@@ -394,7 +394,7 @@ pub struct DataCalcInsightTemplate {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub schedule_end_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub schedule_end_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "scheduleInterval",
         default,
@@ -406,7 +406,7 @@ pub struct DataCalcInsightTemplate {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub schedule_start_date_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub schedule_start_date_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "sourceDataGraphName",
         default,
@@ -558,7 +558,7 @@ pub(crate) static DATA_CALC_INSIGHT_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -576,7 +576,7 @@ pub(crate) static DATA_CALC_INSIGHT_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5138,7 +5138,7 @@ pub struct DataStreamTemplate {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub refresh_start_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub refresh_start_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "sourceObjectName",
         default,
@@ -5298,7 +5298,7 @@ pub(crate) static DATA_STREAM_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5877,7 +5877,7 @@ pub struct IdpConfiguration {
     )]
     pub filter_by_dmo: Option<String>,
     #[serde(rename = "lastRunOn", default, skip_serializing_if = "Option::is_none")]
-    pub last_run_on: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub last_run_on: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "mlModel", default, skip_serializing_if = "Option::is_none")]
@@ -6020,7 +6020,7 @@ pub(crate) static IDP_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {

@@ -41,6 +41,13 @@ pub struct ServiceCloudNotificationOrchestratorSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_teams_notifications: Option<bool>,
+    #[serde(
+        rename = "enablePortalNotifications",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_portal_notifications: Option<bool>,
 }
 /// The descriptor of [`ServiceCloudNotificationOrchestratorSettings`].
 pub(crate) static SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR:
@@ -92,6 +99,13 @@ pub(crate) static SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR:
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_teams_notifications",
             wire_name: "enableTeamsNotifications",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "enable_portal_notifications",
+            wire_name: "enablePortalNotifications",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),

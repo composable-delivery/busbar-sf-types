@@ -242,7 +242,7 @@ impl TypeDescriptor {
     /// | Type | Name |
     /// |---|---|
     /// | a [`TypeKind::Settings`] type, such as `SecuritySettings` | `Settings` |
-    /// | a [`TypeKind::MetadataComponent`] the registry lists, such as `ApexClass` or `IndustriesManufacturingSettings` | the type's own [`salesforce_name`](Self::salesforce_name) |
+    /// | a [`TypeKind::MetadataComponent`] the registry lists, such as `ApexClass` or `LeadConvertSettings` | the type's own [`salesforce_name`](Self::salesforce_name) |
     /// | a type that reads the document of a child type, such as the type of `CustomFieldTranslation` | the child type's name |
     /// | any other type | `None` |
     ///
@@ -342,14 +342,16 @@ pub enum TypeKind {
     /// [`extends`](TypeDescriptor::extends) is true for it.
     MetadataComponent,
     /// A Metadata API component that holds one area of org settings, such as
-    /// `SecuritySettings`: a metadata component whose name ends in `Settings` and that the
-    /// registry lists only under its type `Settings`, extended or not. An org has one
-    /// component of the type, named by
+    /// `SecuritySettings`: a metadata component whose name ends in `Settings` and that an
+    /// org deploys as a member of the registry type `Settings`, extended or not. An org has
+    /// one component of the type, named by
     /// [`settings_member`](TypeDescriptor::settings_member).
     ///
     /// A type whose name ends in `Settings` and that the registry lists by that name, such as
-    /// `IndustriesManufacturingSettings` or `LeadConvertSettings`, has a directory and a file
-    /// suffix of its own and is a [`MetadataComponent`](Self::MetadataComponent).
+    /// `LeadConvertSettings`, has a directory and a file suffix of its own and is a
+    /// [`MetadataComponent`](Self::MetadataComponent). `IndustriesManufacturingSettings` is
+    /// the exception: the registry lists a type of that name, and an org returns the
+    /// component as `settings/IndustriesManufacturing.settings`, so it is a settings type.
     Settings,
     /// An abstract base: a type Salesforce declares only so that other metadata types can
     /// extend it, such as `Metadata`, `MetadataWithContent`, `RoleOrTerritory` or

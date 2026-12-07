@@ -9,7 +9,8 @@
 //! - P3: updating again with the same value leaves the text.
 //! - P4: every comment whose nearest enclosing element was not removed or replaced is still
 //!   there, and the root tag is the same, except for namespace declarations added to it that
-//!   the root of the value holds.
+//!   the root of the value holds and for the attributes the type declares, which are the
+//!   value's.
 //! - P5: every element the type does not declare (as `undeclared_elements` reports for the
 //!   document) that is not inside a removed or replaced element is still there. The fixtures
 //!   declare every element they hold, so a second pass gives P5 and P4 something to find: it
@@ -54,9 +55,9 @@ use crate::documents::texts;
 /// The count of undeclared elements checked is 0 for every set because no fixture holds an
 /// undeclared element. The injected-element pass is what exercises that property.
 const EXPECTED_TESTED: &[(&str, [usize; 8])] = &[
-    ("66.0", [5978, 5741, 4266, 4852, 0, 2431, 3763, 3763]),
-    ("67.0", [5988, 5737, 4262, 4852, 0, 2430, 3760, 3760]),
-    ("68.0", [6021, 5740, 4265, 4852, 0, 2431, 3763, 3763]),
+    ("66.0", [5987, 5750, 4295, 4852, 0, 2416, 3772, 3772]),
+    ("67.0", [5997, 5746, 4291, 4852, 0, 2415, 3769, 3769]),
+    ("68.0", [6031, 5749, 4294, 4852, 0, 2416, 3772, 3772]),
 ];
 
 /// `(property, corpus, root element, reason, count)` of the documents and pairs a property
@@ -235,7 +236,14 @@ fn pair(run: &mut Run, a: &Item, b: &Item) {
         .erased_to_metadata_xml()
         .map(|xml| root_tag(&xml))
         .unwrap_or_default();
-    if !root_tag_kept(&a.document.to_xml(), &once, &written_root) {
+    let declared: Vec<&str> = b
+        .component
+        .descriptor()
+        .fields()
+        .iter()
+        .filter_map(|field| field.attribute_name())
+        .collect();
+    if !root_tag_kept(&a.document.to_xml(), &once, &written_root, &declared) {
         run.fail("P4", a, "the root tag changed", detail.clone());
     }
 
@@ -529,12 +537,32 @@ fn round_trip(run: &mut Run, a: &Item, updated: &Document, detail: &str) {
     }
 }
 
+/// The text ` name="value"` of the attribute `name` of the tag `tag`, when it has one.
+fn attribute_text<'t>(tag: &'t str, name: &str) -> Option<&'t str> {
+    let start = tag.find(&format!(" {name}=\""))?;
+    let value = start + name.len() + 3;
+    let end = value + tag.get(value..)?.find('"')?;
+    tag.get(start..=end)
+}
+
 /// Whether the root tag of `after` is the root tag of `before`, except that namespace
 /// declarations `xmlns:prefix="uri"` that the root tag `written` of the value holds were
-/// added, and that the end of an empty-element tag may have become the end of a start tag when
-/// the root received content.
-fn root_tag_kept(before: &str, after: &str, written: &str) -> bool {
-    let (before, after) = (root_tag(before), root_tag(after));
+/// added, that each attribute of `declared`, which the type declares, is as `written` has it,
+/// and that the end of an empty-element tag may have become the end of a start tag when the
+/// root received content.
+fn root_tag_kept(before: &str, after: &str, written: &str, declared: &[&str]) -> bool {
+    let (mut before, mut after) = (root_tag(before), root_tag(after));
+    for name in declared {
+        let of_value = attribute_text(written, name);
+        if attribute_text(&after, name) != of_value {
+            return false;
+        }
+        for tag in [&mut before, &mut after] {
+            if let Some(text) = attribute_text(tag, name).map(str::to_owned) {
+                *tag = tag.replacen(&text, "", 1);
+            }
+        }
+    }
     if before == after {
         return true;
     }

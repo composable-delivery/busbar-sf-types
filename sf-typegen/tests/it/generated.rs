@@ -2,7 +2,7 @@
 //! items.
 //!
 //! A field's type is reduced to a [`Shape`]: the wrappers (`Option`, `Vec`, `BTreeMap<String, _>`,
-//! `Box`) around a leaf that is a primitive, `DateOrTimestamp`, `serde_json::Value`, or a
+//! `Box`) around a leaf that is a primitive, `TemporalValue`, `serde_json::Value`, or a
 //! generated struct or enum named by the absolute path of the module that defines it. A name
 //! resolves when it is defined in the field's own module, imported there by an explicit `use`,
 //! or written as a `crate::` or `super::` path to its defining module; a glob import is not
@@ -30,8 +30,8 @@ pub enum Shape {
     Type(String),
     /// `String`, `bool`, a number type, or `Decimal`.
     Primitive(String),
-    /// `crate::date_or_timestamp::DateOrTimestamp`.
-    DateOrTimestamp,
+    /// `crate::temporal_value::TemporalValue`.
+    TemporalValue,
     /// `crate::xsi_value::XsiValue`.
     XsiValue,
     /// `serde_json::Value`.
@@ -1167,10 +1167,8 @@ fn resolve(modules: &BTreeMap<String, File>, module: &str, ty: &Type) -> Shape {
             Shape::Primitive("Decimal".to_owned())
         }
         ([.., m, t], _) if m == "xsi_value" && t == "XsiValue" => Shape::XsiValue,
-        ([single], _) if single == "DateOrTimestamp" => Shape::DateOrTimestamp,
-        ([.., m, t], _) if m == "date_or_timestamp" && t == "DateOrTimestamp" => {
-            Shape::DateOrTimestamp
-        }
+        ([single], _) if single == "TemporalValue" => Shape::TemporalValue,
+        ([.., m, t], _) if m == "temporal_value" && t == "TemporalValue" => Shape::TemporalValue,
         _ => match absolute_path(modules, module, &idents) {
             Some(absolute) => match item_at(modules, &absolute) {
                 Some((_, Item::Type(alias))) => {

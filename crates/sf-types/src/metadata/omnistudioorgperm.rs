@@ -9,7 +9,7 @@ pub struct AssessmentDefinitionMetadata {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub approval_date_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub approval_date_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "displayType",
         default,
@@ -21,19 +21,19 @@ pub struct AssessmentDefinitionMetadata {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub effective_from_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub effective_from_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "effectiveToDate",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub effective_to_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub effective_to_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "lastRevisedDateTime",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub last_revised_date_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub last_revised_date_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "performerType",
         default,
@@ -59,7 +59,7 @@ pub(crate) static ASSESSMENT_DEFINITION_METADATA_DESCRIPTOR: crate::descriptor::
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -77,7 +77,7 @@ pub(crate) static ASSESSMENT_DEFINITION_METADATA_DESCRIPTOR: crate::descriptor::
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -86,7 +86,7 @@ pub(crate) static ASSESSMENT_DEFINITION_METADATA_DESCRIPTOR: crate::descriptor::
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -95,7 +95,7 @@ pub(crate) static ASSESSMENT_DEFINITION_METADATA_DESCRIPTOR: crate::descriptor::
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {

@@ -5149,9 +5149,9 @@ pub struct FlowElementReferenceOrValue {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub date_time_value: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub date_time_value: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "dateValue", default, skip_serializing_if = "Option::is_none")]
-    pub date_value: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub date_value: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "elementReference",
         default,
@@ -5224,7 +5224,7 @@ pub struct FlowElementReferenceOrValue {
     )]
     pub string_value: Option<String>,
     #[serde(rename = "timeValue", default, skip_serializing_if = "Option::is_none")]
-    pub time_value: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub time_value: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "transform", default, skip_serializing_if = "Option::is_none")]
     pub transform: Option<FlowInlineTransform>,
     #[serde(
@@ -5301,7 +5301,7 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5310,7 +5310,7 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -5409,7 +5409,7 @@ pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor:
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -6236,7 +6236,7 @@ pub struct FlowExperiment {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub personalization_end_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub personalization_end_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "primaryMetric",
         default,
@@ -6380,7 +6380,7 @@ pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -9900,9 +9900,9 @@ pub struct FlowSchedule {
     )]
     pub days_of_week_to_run: Option<String>,
     #[serde(rename = "endDate", default, skip_serializing_if = "Option::is_none")]
-    pub end_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub end_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "endTime", default, skip_serializing_if = "Option::is_none")]
-    pub end_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub end_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "frequency",
         default,
@@ -9918,9 +9918,9 @@ pub struct FlowSchedule {
     )]
     pub frequency_number: Option<i32>,
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
-    pub start_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub start_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "startTime", default, skip_serializing_if = "Option::is_none")]
-    pub start_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub start_time: Option<crate::temporal_value::TemporalValue>,
 }
 /// The descriptor of [`FlowSchedule`].
 pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9954,7 +9954,7 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -9963,7 +9963,7 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -9988,7 +9988,7 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -9997,7 +9997,7 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
         ],
@@ -15600,9 +15600,9 @@ pub struct FlowTestReferenceOrValue {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub date_time_value: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub date_time_value: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "dateValue", default, skip_serializing_if = "Option::is_none")]
-    pub date_value: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub date_value: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "elementReference",
         default,
@@ -15638,7 +15638,7 @@ pub struct FlowTestReferenceOrValue {
     )]
     pub string_value: Option<String>,
     #[serde(rename = "timeValue", default, skip_serializing_if = "Option::is_none")]
-    pub time_value: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub time_value: Option<crate::temporal_value::TemporalValue>,
 }
 /// The descriptor of [`FlowTestReferenceOrValue`].
 pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -15674,7 +15674,7 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -15683,7 +15683,7 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -15737,7 +15737,7 @@ pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
         ],
@@ -17690,7 +17690,7 @@ pub struct FlowWaitEvent {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub resume_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub resume_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "resumeDateReference",
         default,
@@ -17702,7 +17702,7 @@ pub struct FlowWaitEvent {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub resume_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub resume_time: Option<crate::temporal_value::TemporalValue>,
 }
 /// The descriptor of [`FlowWaitEvent`].
 pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -17905,7 +17905,7 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -17923,7 +17923,7 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
         ],

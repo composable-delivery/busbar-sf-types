@@ -145,7 +145,7 @@ fn member_equality(model: &Model, member: &Field) -> Equality {
             | ScalarKind::Int
             | ScalarKind::Long
             | ScalarKind::Decimal
-            | ScalarKind::DateOrTimestamp
+            | ScalarKind::TemporalValue
             | ScalarKind::XsiValue,
         ) => Equality::EqAndHash,
         Target::Scalar(ScalarKind::Number) => Equality::PartialEqOnly,
@@ -176,8 +176,8 @@ fn member_type(model: &Model, member: &Field) -> String {
         Target::Scalar(ScalarKind::Int) => "i32".to_owned(),
         Target::Scalar(ScalarKind::Long) => "i64".to_owned(),
         Target::Scalar(ScalarKind::Decimal) => "crate::Decimal".to_owned(),
-        Target::Scalar(ScalarKind::DateOrTimestamp) => {
-            "crate::date_or_timestamp::DateOrTimestamp".to_owned()
+        Target::Scalar(ScalarKind::TemporalValue) => {
+            "crate::temporal_value::TemporalValue".to_owned()
         }
         Target::Scalar(ScalarKind::XsiValue) => "crate::xsi_value::XsiValue".to_owned(),
         Target::Untyped(..) => "serde_json::Value".to_owned(),

@@ -49,7 +49,7 @@ pub(super) fn is_generated(start: &[u8]) -> bool {
 /// its name here.
 pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "component",
-    "date_or_timestamp",
+    "temporal_value",
     "declared_enum",
     "descriptor",
     "document",
@@ -601,8 +601,8 @@ impl<'m> Emitter<'m> {
             Target::Scalar(ScalarKind::Int) => quote! { i32 },
             Target::Scalar(ScalarKind::Long) => quote! { i64 },
             Target::Scalar(ScalarKind::Decimal) => quote! { crate::Decimal },
-            Target::Scalar(ScalarKind::DateOrTimestamp) => {
-                quote! { crate::date_or_timestamp::DateOrTimestamp }
+            Target::Scalar(ScalarKind::TemporalValue) => {
+                quote! { crate::temporal_value::TemporalValue }
             }
             Target::Scalar(ScalarKind::XsiValue) => quote! { crate::xsi_value::XsiValue },
             Target::Untyped(..) => quote! { serde_json::Value },
@@ -638,7 +638,7 @@ impl<'m> Emitter<'m> {
             ) => true,
             Target::Type(_) => self.is_generated_enum(field),
             Target::Scalar(
-                ScalarKind::String | ScalarKind::DateOrTimestamp | ScalarKind::XsiValue,
+                ScalarKind::String | ScalarKind::TemporalValue | ScalarKind::XsiValue,
             )
             | Target::Untyped(..) => false,
         }
@@ -703,7 +703,7 @@ impl<'m> Emitter<'m> {
     fn absent_reads_as_default(&self, field: &Field) -> bool {
         match (&field.multiplicity, &field.target) {
             (Multiplicity::List | Multiplicity::Map, _) | (_, Target::Untyped(..)) => true,
-            (_, Target::Scalar(kind)) => *kind != ScalarKind::DateOrTimestamp,
+            (_, Target::Scalar(kind)) => *kind != ScalarKind::TemporalValue,
             (_, Target::Type(id)) => {
                 self.model.types[*id].default && !self.is_generated_enum(field)
             }
@@ -1312,7 +1312,7 @@ fn scalar_variant(kind: ScalarKind) -> &'static str {
         ScalarKind::Int => "Int",
         ScalarKind::Long => "Long",
         ScalarKind::Decimal => "Decimal",
-        ScalarKind::DateOrTimestamp => "DateOrTimestamp",
+        ScalarKind::TemporalValue => "TemporalValue",
         ScalarKind::XsiValue => "XsiValue",
     }
 }

@@ -40,7 +40,7 @@ pub struct SharedRustName {
 /// Why a field's TypeScript type has no Rust type.
 ///
 /// What is not here has one: `string`, `boolean` and `number` are scalars; a JavaScript
-/// `Date` is the generated crate's `DateOrTimestamp`; a union of string literals is an enum; `T | null` and
+/// `Date` is the generated crate's `TemporalValue`; a union of string literals is an enum; `T | null` and
 /// `T | undefined` are `Option<T>`; `T[]` and `Array<T>` are `Vec<T>`; `Record<string, T>`
 /// and `{ [key: string]: T }` are `BTreeMap<String, T>`; and an object type written inline as
 /// a field's type is a struct generated for it, named for its owner and field.

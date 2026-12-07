@@ -3396,6 +3396,13 @@ pub struct IndustriesLoyaltySettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_use_prom_pty_usage_for_engmt_trail: Option<bool>,
+    #[serde(
+        rename = "enableMbrEngagementAttributeRetainProgress",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_mbr_engagement_attribute_retain_progress: Option<bool>,
 }
 /// The descriptor of [`IndustriesLoyaltySettings`].
 pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3619,6 +3626,15 @@ pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_use_prom_pty_usage_for_engmt_trail",
                 wire_name: "enableUsePromPtyUsageForEngmtTrail",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_mbr_engagement_attribute_retain_progress",
+                wire_name: "enableMbrEngagementAttributeRetainProgress",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(

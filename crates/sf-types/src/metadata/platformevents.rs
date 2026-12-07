@@ -1199,7 +1199,7 @@ pub struct PlatformEventMigration {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "endDate", default, skip_serializing_if = "Option::is_none")]
-    pub end_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub end_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "eventObject", default)]
     pub event_object: String,
     #[serde(
@@ -1219,7 +1219,7 @@ pub struct PlatformEventMigration {
     )]
     pub migration_status: Option<PlatformEventsMigrationStatus>,
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
-    pub start_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub start_date: Option<crate::temporal_value::TemporalValue>,
 }
 /// The descriptor of [`PlatformEventMigration`].
 pub(crate) static PLATFORM_EVENT_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1248,7 +1248,7 @@ pub(crate) static PLATFORM_EVENT_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1291,7 +1291,7 @@ pub(crate) static PLATFORM_EVENT_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
         ],

@@ -3916,6 +3916,11 @@
     {
       "relationship": "Contains",
       "source": "ScratchOrgSettings",
+      "target": "IndustriesManufacturingSettings"
+    },
+    {
+      "relationship": "Contains",
+      "source": "ScratchOrgSettings",
       "target": "IndustriesMfgAdvnOrderSettings"
     },
     {

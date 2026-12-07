@@ -4867,8 +4867,12 @@ impl crate::descriptor::Described for LookupFilter {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LookupFilterTranslation {
-    #[serde(rename = "errorMessage", default)]
-    pub error_message: String,
+    #[serde(
+        rename = "errorMessage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub error_message: Option<String>,
     #[serde(rename = "informationalMessage", default)]
     pub informational_message: String,
 }
@@ -4885,7 +4889,7 @@ pub(crate) static LOOKUP_FILTER_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeD
             crate::descriptor::FieldDescriptor {
                 rust_name: "error_message",
                 wire_name: "errorMessage",
-                presence: crate::descriptor::Presence::Required,
+                presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,

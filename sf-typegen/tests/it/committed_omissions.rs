@@ -1,11 +1,12 @@
 //! The committed `sf-typegen/schema/omissions.toml`: it loads, each entry's evidence that is a
-//! path names a file of the repository, and that file holds what the entry omits, or lacks the
-//! element that the entry only makes optional. A correction that states a `reference` has no
+//! path names a file of the repository, and that file holds what the entry omits, or holds no
+//! value of the element that the entry only makes optional. A correction that states a `reference` has no
 //! evidence, only makes its element optional, and names an `https` URL, which no test opens.
 
-use crate::generated::committed_sources;
+use crate::generated::{committed_generation, committed_sources};
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::Reader;
+use sf_typegen::declarations::FieldTarget;
 use sf_typegen::schema_additions::{Omissions, OmittedCorrection};
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -79,12 +80,17 @@ fn evidence(omissions: &Omissions) -> Vec<(String, &str)> {
         .attributes
         .iter()
         .map(|entry| (entry.entry(), entry.evidence.as_str()));
+    let settings_members = omissions
+        .settings_members
+        .iter()
+        .map(|entry| (entry.entry(), entry.evidence.as_str()));
     types
         .chain(elements)
         .chain(enums)
         .chain(values)
         .chain(corrections)
         .chain(attributes)
+        .chain(settings_members)
         .collect()
 }
 
@@ -196,11 +202,13 @@ fn a_reference_is_refused_beside_an_evidence_on_a_type_change_and_when_not_an_ht
 }
 
 /// One element of a parsed document: its local name, the local names of its attributes and of
-/// its child elements, and its own text.
+/// its child elements, the local names of the child elements that state `xsi:nil="true"`, and
+/// its own text.
 struct Node {
     name: String,
     attributes: Vec<String>,
     children: Vec<String>,
+    nil_children: Vec<String>,
     text: String,
 }
 
@@ -209,6 +217,24 @@ impl Node {
         self.children.iter().any(|child| child == member)
             || self.attributes.iter().any(|attribute| attribute == member)
     }
+
+    /// Whether the element has a child element `name` that holds a value: one that does not
+    /// state `xsi:nil="true"`.
+    fn has_value_of(&self, name: &str) -> bool {
+        let named = |children: &[String]| children.iter().filter(|child| *child == name).count();
+        named(&self.children) > named(&self.nil_children)
+    }
+}
+
+/// Whether the element states that it has no value, with an attribute `nil` whose value is
+/// `true`.
+fn is_nil(start: &BytesStart<'_>) -> bool {
+    start.attributes().flatten().any(|attribute| {
+        let local = attribute.key.local_name();
+        let name: &str = local.as_ref();
+        let value: &str = attribute.value.as_ref();
+        name == "nil" && value == "true"
+    })
 }
 
 fn local_name(start: &BytesStart<'_>) -> String {
@@ -242,11 +268,15 @@ fn parse_nodes(text: &str) -> Result<Vec<Node>, String> {
                 let name = local_name(&start);
                 if let Some(&parent) = open.last() {
                     nodes[parent].children.push(name.clone());
+                    if is_nil(&start) {
+                        nodes[parent].nil_children.push(name.clone());
+                    }
                 }
                 nodes.push(Node {
                     name,
                     attributes: attribute_names(&start),
                     children: Vec::new(),
+                    nil_children: Vec::new(),
                     text: String::new(),
                 });
                 if !is_empty {
@@ -285,10 +315,17 @@ enum Claim<'a> {
     },
     /// An element of the type `on`.
     Element { on: &'a str, name: &'a str },
-    /// An element named for the type `on` that has no child element `name`.
-    Absent { on: &'a str, name: &'a str },
+    /// An element of the type `on`, which is one named by `holders`, that has no value of
+    /// `name`: no child element `name`, or only ones that state `xsi:nil="true"`.
+    Absent {
+        on: &'a str,
+        name: &'a str,
+        holders: Vec<String>,
+    },
     /// An XML attribute of the root element.
     RootAttribute { name: &'a str },
+    /// A root element of this name.
+    Root { name: &'a str },
     /// An element whose text is one of these values.
     Text { values: Vec<&'a str> },
 }
@@ -320,22 +357,27 @@ impl Claim<'_> {
                     .any(|node| node.children.iter().any(|c| c == name)))
                 .then(|| format!("no element has a child element `{name}`"))
             }
-            Claim::Absent { on, name } => {
+            Claim::Absent { on, name, holders } => {
                 let mut owners = nodes
                     .iter()
-                    .filter(|node| node.name == *on || node.name == lower_first(on))
+                    .filter(|node| holders.contains(&node.name))
                     .peekable();
                 if owners.peek().is_none() {
-                    return Some(format!("no element is named `{on}`"));
+                    return Some(format!("no element is named for `{on}`: {holders:?}"));
                 }
-                (!owners.any(|node| !node.children.iter().any(|c| c == name)))
-                    .then(|| format!("every `{on}` element has a child element `{name}`"))
+                (!owners.any(|node| !node.has_value_of(name))).then(|| {
+                    format!("every `{on}` element has a child element `{name}` with a value")
+                })
             }
             Claim::RootAttribute { name } => {
                 let holds = nodes
                     .first()
                     .is_some_and(|root| root.attributes.iter().any(|a| a == name));
                 (!holds).then(|| format!("the root element has no attribute `{name}`"))
+            }
+            Claim::Root { name } => {
+                let holds = nodes.first().is_some_and(|root| root.name == *name);
+                (!holds).then(|| format!("the root element is not named `{name}`"))
             }
             Claim::Text { values } => {
                 let holds = nodes
@@ -347,8 +389,37 @@ impl Claim<'_> {
     }
 }
 
+/// The names of the elements that hold the type `type_name`: the type's name, as the root
+/// element of a document has it, the name with a lower-case first letter, and the name of
+/// every element the committed types declare with that type.
+fn holders(type_name: &str) -> Vec<String> {
+    let generation = committed_generation();
+    let rust_names: BTreeSet<&str> = generation
+        .types
+        .iter()
+        .filter(|descriptor| descriptor.salesforce_name.as_deref() == Some(type_name))
+        .map(|descriptor| descriptor.rust_name.as_str())
+        .collect();
+    let fields = generation
+        .types
+        .iter()
+        .flat_map(|descriptor| &descriptor.fields)
+        .filter(|field| match &field.target {
+            FieldTarget::Type(path) => rust_names.contains(path.rust_name.as_str()),
+            FieldTarget::Scalar(_) | FieldTarget::Untyped => false,
+        })
+        .map(|field| field.wire_name.clone());
+    let mut names: Vec<String> = [type_name.to_owned(), lower_first(type_name)]
+        .into_iter()
+        .chain(fields)
+        .collect();
+    names.sort_unstable();
+    names.dedup();
+    names
+}
+
 /// Every entry with the claim its evidence is cited for. A correction in `made_optional` is
-/// cited for the absence of its element, every other correction for the element.
+/// cited for an element without a value of its element, every other correction for the element.
 fn claims<'o>(
     omissions: &'o Omissions,
     made_optional: &MadeOptional,
@@ -387,6 +458,7 @@ fn claims<'o>(
             Claim::Absent {
                 on: &entry.on,
                 name: &entry.name,
+                holders: holders(&entry.on),
             }
         } else {
             Claim::Element {
@@ -398,6 +470,12 @@ fn claims<'o>(
     }
     for entry in &omissions.attributes {
         let claim = Claim::RootAttribute { name: &entry.name };
+        claims.push((entry.entry(), entry.evidence.as_str(), claim));
+    }
+    for entry in &omissions.settings_members {
+        let claim = Claim::Root {
+            name: &entry.type_name,
+        };
         claims.push((entry.entry(), entry.evidence.as_str(), claim));
     }
     for entry in &omissions.enums {
@@ -454,6 +532,37 @@ fn every_evidence_that_is_a_path_holds_what_the_entry_omits() {
     );
 }
 
+/// A settings member is a file named for the member in the directory `settings`.
+#[test]
+fn every_settings_member_cites_a_file_of_the_settings_directory_named_for_its_member() {
+    let omissions = committed();
+    assert!(!omissions.settings_members.is_empty());
+    for entry in &omissions.settings_members {
+        let path = Path::new(&entry.evidence);
+        let member = entry
+            .type_name
+            .strip_suffix("Settings")
+            .unwrap_or_else(|| panic!("{} ends in Settings", entry.entry()));
+        let name = |path: &Path| {
+            path.file_name()
+                .and_then(|name| name.to_str())
+                .map(str::to_owned)
+        };
+        assert_eq!(
+            name(path),
+            Some(format!("{member}.settings")),
+            "{}",
+            entry.entry()
+        );
+        assert_eq!(
+            path.parent().and_then(name),
+            Some("settings".to_owned()),
+            "{}",
+            entry.entry()
+        );
+    }
+}
+
 #[test]
 fn a_claim_is_refuted_by_a_document_that_lacks_the_element() {
     let nodes =
@@ -469,22 +578,52 @@ fn a_claim_is_refuted_by_a_document_that_lacks_the_element() {
     };
     assert!(present.refuted_by(&nodes).is_none());
     assert!(absent.refuted_by(&nodes).is_some());
-    let omitted = |on, name| Claim::Absent { on, name }.refuted_by(&nodes);
+    let omitted = |on: &'static str, name| {
+        Claim::Absent {
+            on,
+            name,
+            holders: vec![on.to_owned()],
+        }
+        .refuted_by(&nodes)
+    };
     assert_eq!(omitted("Root", "missing"), None);
     assert_eq!(
         omitted("Root", "item"),
-        Some("every `Root` element has a child element `item`".to_owned())
+        Some("every `Root` element has a child element `item` with a value".to_owned())
     );
+    let nil = parse_nodes("<Root xmlns:xsi=\"urn:i\"><item xsi:nil=\"true\"/></Root>")
+        .expect("the document is XML");
+    let without_value = |nodes: &[Node]| {
+        Claim::Absent {
+            on: "Root",
+            name: "item",
+            holders: vec!["Root".to_owned()],
+        }
+        .refuted_by(nodes)
+    };
+    assert_eq!(without_value(&nil), None);
+    let valued =
+        parse_nodes("<Root xmlns:xsi=\"urn:i\"><item xsi:nil=\"true\"/><item>one</item></Root>")
+            .expect("the document is XML");
+    assert!(without_value(&valued).is_some());
     assert_eq!(
         omitted("Elsewhere", "missing"),
-        Some("no element is named `Elsewhere`".to_owned())
+        Some("no element is named for `Elsewhere`: [\"Elsewhere\"]".to_owned())
     );
+    let held = Claim::Absent {
+        on: "Item",
+        name: "missing",
+        holders: vec!["item".to_owned()],
+    };
+    assert_eq!(held.refuted_by(&nodes), None);
     assert!(Claim::RootAttribute { name: "a" }
         .refuted_by(&nodes)
         .is_none());
     assert!(Claim::RootAttribute { name: "b" }
         .refuted_by(&nodes)
         .is_some());
+    assert!(Claim::Root { name: "Root" }.refuted_by(&nodes).is_none());
+    assert!(Claim::Root { name: "item" }.refuted_by(&nodes).is_some());
     assert!(Claim::Text {
         values: vec!["two"]
     }

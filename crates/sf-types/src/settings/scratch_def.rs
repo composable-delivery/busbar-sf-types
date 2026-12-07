@@ -1001,6 +1001,14 @@ pub struct ScratchOrgSettings {
         crate::settings::org_settings::IndustriesMaczPricingSettings,
     >,
     #[serde(
+        rename = "industriesManufacturingSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub industries_manufacturing_settings: Option<
+        crate::metadata::fleetmanagement::IndustriesManufacturingSettings,
+    >,
+    #[serde(
         rename = "industriesMfgAdvnOrderSettings",
         default,
         skip_serializing_if = "Option::is_none"
@@ -3699,6 +3707,17 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
             ),
         },
         crate::descriptor::FieldDescriptor {
+            rust_name: "industries_manufacturing_settings",
+            wire_name: "industriesManufacturingSettings",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Type(
+                crate::descriptor::TypeRef::new(
+                    &crate::metadata::fleetmanagement::INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR,
+                ),
+            ),
+        },
+        crate::descriptor::FieldDescriptor {
             rust_name: "industries_mfg_advn_order_settings",
             wire_name: "industriesMfgAdvnOrderSettings",
             presence: crate::descriptor::Presence::Optional,
@@ -6372,6 +6391,12 @@ impl ScratchOrgSettings {
                 crate::traits::XmlSerializable::to_metadata_xml(value)?,
             ));
         }
+        if let Some(value) = &self.industries_manufacturing_settings {
+            files.push((
+                "IndustriesManufacturing".to_owned(),
+                crate::traits::XmlSerializable::to_metadata_xml(value)?,
+            ));
+        }
         if let Some(value) = &self.industries_mfg_advn_order_settings {
             files.push((
                 "IndustriesMfgAdvnOrder".to_owned(),
@@ -7509,6 +7534,7 @@ impl ScratchOrgSettings {
             && self.industries_loyalty_settings.is_none()
             && self.industries_ls_commercial_settings.is_none()
             && self.industries_macz_pricing_settings.is_none()
+            && self.industries_manufacturing_settings.is_none()
             && self.industries_mfg_advn_order_settings.is_none()
             && self.industries_mfg_sample_management_settings.is_none()
             && self.industries_pricing_settings.is_none()

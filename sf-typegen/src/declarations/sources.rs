@@ -356,8 +356,9 @@ impl DeclarationSources {
     /// The registry lists every type of org settings under its one type `Settings`. A metadata
     /// component whose name ends in `Settings` is a [`TypeKind::Settings`](super::TypeKind::Settings)
     /// type unless the registry lists a type of that name, top-level or child: such a type,
-    /// like `IndustriesManufacturingSettings`, has a directory and a suffix of its own and is a
-    /// [`TypeKind::MetadataComponent`](super::TypeKind::MetadataComponent). Each
+    /// like `LeadConvertSettings`, has a directory and a suffix of its own and is a
+    /// [`TypeKind::MetadataComponent`](super::TypeKind::MetadataComponent), unless a
+    /// `[[settings_member]]` of the omissions names it. Each
     /// [`TypeDescriptor::registry_type_name`](super::TypeDescriptor::registry_type_name) is
     /// the registry type the components of the type are deployed under, when the registry
     /// lists it. Without a registry every component whose name ends in `Settings` is a settings

@@ -28,85 +28,70 @@ use tables::{
 
 /// `(corpus, documents, parsed strictly)`.
 const EXPECTED_TOTALS: &[(&str, usize, usize)] = &[
-    ("66.0", 5987, 5978),
-    ("67.0", 5997, 5988),
-    ("68.0", 6031, 6016),
+    ("66.0", 5987, 5987),
+    ("67.0", 5997, 5997),
+    ("68.0", 6031, 6031),
 ];
 
-/// `(corpus, root element, reason, count)` of the documents strict parsing refuses.
-///
-/// Every row is a document an org returned that its type does not read: a known defect of the
-/// crate, pinned so that it cannot grow unnoticed.
-///
-/// | Root element | Why it is refused |
-/// |---|---|
-/// | `BusinessHoursSettings` | a time of day, `00:00:00.000Z`, is declared as a date |
-/// | `InstalledPackage`, `DebugLevel` | an empty element is declared as a boolean |
-/// | `ManagedContentType` | `MCNodeType` does not declare the value `MEDIA` |
-/// | the settings types of 68.0 | the type does not declare an element the org returns |
-const EXPECTED_REFUSED: &[(&str, &str, &str, usize)] = &[
-    ("66.0", "BusinessHoursSettings", "not valid", 1),
-    ("66.0", "InstalledPackage", "not valid", 6),
-    ("66.0", "ManagedContentType", "undeclared values: ManagedContentType/managedContentNodeTypes/nodeType (MCNodeType)", 2),
-    ("67.0", "BusinessHoursSettings", "not valid", 1),
-    ("67.0", "InstalledPackage", "not valid", 6),
-    ("67.0", "ManagedContentType", "undeclared values: ManagedContentType/managedContentNodeTypes/nodeType (MCNodeType)", 2),
-    ("68.0", "AnalyticsSettings", "undeclared: AnalyticsSettings/enableDmoCreation, AnalyticsSettings/enableSdmCreation", 1),
-    ("68.0", "BusinessHoursSettings", "not valid", 1),
-    ("68.0", "CaseSettings", "undeclared: CaseSettings/enableSwarmContributionAnalysis, CaseSettings/enableSwarmSummarization", 1),
-    ("68.0", "DebugLevel", "not valid", 1),
-    ("68.0", "IndustriesLoyaltySettings", "undeclared: IndustriesLoyaltySettings/enableMbrEngagementAttributeRetainProgress", 1),
-    ("68.0", "InstalledPackage", "not valid", 6),
-    ("68.0", "ManagedContentType", "undeclared values: ManagedContentType/managedContentNodeTypes/nodeType (MCNodeType)", 2),
-    ("68.0", "ServiceCloudNotificationOrchestratorSettings", "undeclared: ServiceCloudNotificationOrchestratorSettings/enablePortalNotifications", 1),
-    ("68.0", "ServiceItsmIntelligenceUddSettings", "undeclared: ServiceItsmIntelligenceUddSettings/enableProActnSearchConfig", 1),
-];
+/// `(corpus, root element, reason, count)` of the documents strict parsing refuses: none. A
+/// row here would be a document an org returned that its type does not read.
+const EXPECTED_REFUSED: &[(&str, &str, &str, usize)] = &[];
 
 /// `(corpus, root element, count)` of the documents strict parsing refuses as undeclared that
 /// `parse_component` also refuses.
-const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[
-    ("66.0", "ManagedContentType", 2),
-    ("67.0", "ManagedContentType", 2),
-    ("68.0", "ManagedContentType", 2),
-];
+const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[];
 
 /// `(corpus, [same elements in the same order, same elements in another order, content differs,
 /// write failed, unreadable])` for the documents that parse strictly. The third count is a
 /// known loss: the written document differs from the original in an element, an attribute or
 /// the text of a leaf.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
-    ("66.0", [5896, 20, 62, 0, 0]),
-    ("67.0", [5906, 20, 62, 0, 0]),
-    ("68.0", [5927, 27, 62, 0, 0]),
+    ("66.0", [5922, 22, 43, 0, 0]),
+    ("67.0", [5932, 22, 43, 0, 0]),
+    ("68.0", [5954, 34, 43, 0, 0]),
 ];
 
 /// `(corpus, root element, count)` of the documents whose content differs after a write; each
 /// row is a known loss.
+///
+/// Every row but `CustomMetadata` is one cause: the org wrote an element without a value, and
+/// the type reads it as an absent value and writes no element.
+///
+/// | Root element | The element without a value |
+/// |---|---|
+/// | `CustomObjectTranslation` | `<gender>` or `<startsWith>` that holds only a comment |
+/// | `DuplicateRule` | `duplicateRuleFilter` and `objectMapping` with `xsi:nil="true"` |
+/// | `InstalledPackage` | `activateRSS` with `xsi:nil="true"` |
+/// | `Territory2Settings` | `apexClassName` with `xsi:nil="true"` |
+/// | `EmployeeUserSettings`, `IdentityProviderSettings`, `ProfilePasswordPolicy`, `ProfileSessionSetting` | a text element with `xsi:nil="true"`, written back empty without the attribute |
+///
+/// The `CustomMetadata` document is a record without values: the written root declares the
+/// namespaces `xsd` and `xsi`, which the original does not.
 const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
     ("66.0", "CustomMetadata", 1),
-    ("66.0", "CustomObjectTranslation", 27),
+    ("66.0", "CustomObjectTranslation", 26),
     ("66.0", "DuplicateRule", 5),
     ("66.0", "EmployeeUserSettings", 1),
     ("66.0", "IdentityProviderSettings", 1),
-    ("66.0", "LightningComponentBundle", 24),
+    ("66.0", "InstalledPackage", 6),
     ("66.0", "ProfilePasswordPolicy", 1),
     ("66.0", "ProfileSessionSetting", 1),
     ("66.0", "Territory2Settings", 1),
     ("67.0", "CustomMetadata", 1),
-    ("67.0", "CustomObjectTranslation", 27),
+    ("67.0", "CustomObjectTranslation", 26),
     ("67.0", "DuplicateRule", 5),
     ("67.0", "EmployeeUserSettings", 1),
     ("67.0", "IdentityProviderSettings", 1),
-    ("67.0", "LightningComponentBundle", 24),
+    ("67.0", "InstalledPackage", 6),
     ("67.0", "ProfilePasswordPolicy", 1),
     ("67.0", "ProfileSessionSetting", 1),
     ("67.0", "Territory2Settings", 1),
     ("68.0", "CustomMetadata", 1),
-    ("68.0", "CustomObjectTranslation", 27),
+    ("68.0", "CustomObjectTranslation", 26),
     ("68.0", "DuplicateRule", 5),
     ("68.0", "EmployeeUserSettings", 1),
     ("68.0", "IdentityProviderSettings", 1),
-    ("68.0", "LightningComponentBundle", 24),
+    ("68.0", "InstalledPackage", 6),
     ("68.0", "ProfilePasswordPolicy", 1),
     ("68.0", "ProfileSessionSetting", 1),
     ("68.0", "Territory2Settings", 1),

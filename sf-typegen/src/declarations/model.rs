@@ -5,7 +5,9 @@ use super::documents::Document;
 use super::naming::{field_ident_name, pascal_case, snake_case, type_ident_name};
 use super::resolution::{Binding, DeclarationId, Program, ResolveError};
 use super::typescript::{Definition, Member, TsKind, TsType};
-use super::{GenerationError, Multiplicity, Presence, ScalarKind, TypeKind, UnresolvedReason};
+use super::{
+    GenerationError, Multiplicity, OmissionsError, Presence, ScalarKind, TypeKind, UnresolvedReason,
+};
 use crate::categories::{ABSTRACT_METADATA_BASES, INDEX_TYPES};
 use crate::categorizer::{Categorizer, Category};
 use crate::registry::raw::{RegistryFile, RegistryType};
@@ -140,8 +142,14 @@ pub(super) enum Target {
 
 impl Model {
     /// Builds every type from the program's declarations, each placed in the category that
-    /// `categorizer` gives it. A type that `registry` lists by name is never a
-    /// [`TypeKind::Settings`] type.
+    /// `categorizer` gives it. A type that `registry` lists by name is a
+    /// [`TypeKind::Settings`] type only when the omissions of `program` state it is a member
+    /// of `Settings`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`OmissionsError::SettingsMemberNotRegistered`] when the omissions state that of
+    /// a type `registry` does not list.
     pub fn build(
         program: &Program,
         categorizer: Categorizer,
@@ -150,6 +158,16 @@ impl Model {
         let mut registered = BTreeSet::new();
         if let Some(registry) = registry {
             registered_names(&registry.types, &mut registered);
+            if let Some(name) = program
+                .settings_members
+                .iter()
+                .find(|name| !registered.contains(*name))
+            {
+                return Err(OmissionsError::SettingsMemberNotRegistered {
+                    entry: format!("settings member `{name}`"),
+                }
+                .into());
+            }
         }
         Builder::new(program, categorizer, registered)?.finish()
     }
@@ -745,7 +763,7 @@ impl<'p> Builder<'p> {
             }
             Binding::NotFound => match (path, args) {
                 ([name], []) if name == "Date" => Ok((
-                    Resolved::One(Target::Scalar(ScalarKind::DateOrTimestamp)),
+                    Resolved::One(Target::Scalar(ScalarKind::TemporalValue)),
                     false,
                 )),
                 ([name], [element]) if name == "Array" || name == "ReadonlyArray" => {
@@ -937,9 +955,12 @@ impl<'p> Builder<'p> {
                 .as_deref()
                 .is_some_and(|name| ABSTRACT_METADATA_BASES.contains(&name));
             // The registry lists every org settings type under the one type `Settings`. A type
-            // it lists by name has a directory and a suffix of its own, whatever its name.
+            // it lists by name has a directory and a suffix of its own, whatever its name,
+            // unless the omissions state that an org deploys it as a member of `Settings`.
             let name = t.salesforce_name.as_deref().unwrap_or(&t.rust_name);
-            let org_settings = settings_member(name).is_some() && !self.registered.contains(name);
+            let org_settings = settings_member(name).is_some()
+                && (!self.registered.contains(name)
+                    || self.program.settings_members.contains(name));
             let kind = if index {
                 TypeKind::Index
             } else if metadata.contains(&id) || (reaches_metadata && abstract_base) {
@@ -1101,7 +1122,7 @@ impl<'p> Builder<'p> {
                     f.presence == Presence::Required
                         && f.multiplicity == Multiplicity::One
                         && match f.target {
-                            Target::Scalar(ScalarKind::DateOrTimestamp) => true,
+                            Target::Scalar(ScalarKind::TemporalValue) => true,
                             Target::Type(t) => !self.types[t].default,
                             _ => false,
                         }
@@ -1231,7 +1252,7 @@ fn registered_names(types: &BTreeMap<String, RegistryType>, names: &mut BTreeSet
 
 /// The name of the one component of an org settings type named `type_name`: the name without
 /// [`SETTINGS_SUFFIX`]. `None` when the name does not end in the suffix or is the suffix alone.
-fn settings_member(type_name: &str) -> Option<&str> {
+pub(super) fn settings_member(type_name: &str) -> Option<&str> {
     type_name
         .strip_suffix(SETTINGS_SUFFIX)
         .filter(|member| !member.is_empty())

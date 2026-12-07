@@ -220,7 +220,7 @@ pub struct DataMaskPolicy {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub last_run_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub last_run_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "locale",
         default,
@@ -255,7 +255,7 @@ pub struct DataMaskPolicy {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub scheduled_start: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub scheduled_start: Option<crate::temporal_value::TemporalValue>,
 }
 /// The descriptor of [`DataMaskPolicy`].
 pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -336,7 +336,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -390,7 +390,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
         ],

@@ -4181,6 +4181,7 @@ digraph TypeDependencies {
   "ScratchOrgSettings" -> "IndustriesLoyaltySettings" [label="contains"];
   "ScratchOrgSettings" -> "IndustriesLsCommercialSettings" [label="contains"];
   "ScratchOrgSettings" -> "IndustriesMaczPricingSettings" [label="contains"];
+  "ScratchOrgSettings" -> "IndustriesManufacturingSettings" [label="contains"];
   "ScratchOrgSettings" -> "IndustriesMfgAdvnOrderSettings" [label="contains"];
   "ScratchOrgSettings" -> "IndustriesMfgSampleManagementSettings" [label="contains"];
   "ScratchOrgSettings" -> "IndustriesPricingSettings" [label="contains"];

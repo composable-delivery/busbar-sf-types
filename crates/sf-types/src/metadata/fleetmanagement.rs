@@ -152,7 +152,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
     crate::descriptor::TypeDescriptor {
         rust_name: "IndustriesManufacturingSettings",
         salesforce_name: Some("IndustriesManufacturingSettings"),
-        kind: crate::descriptor::TypeKind::MetadataComponent,
+        kind: crate::descriptor::TypeKind::Settings,
         module: "metadata::fleetmanagement",
         feature: "fleetmanagement",
         bases: &[crate::descriptor::TypeRef::new(
@@ -350,8 +350,8 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
             },
         ],
         declared_values: &[],
-        registry_type_name: Some("IndustriesManufacturingSettings"),
-        settings_member: None,
+        registry_type_name: Some("Settings"),
+        settings_member: Some("IndustriesManufacturing"),
     };
 impl crate::descriptor::Described for IndustriesManufacturingSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
@@ -362,4 +362,9 @@ impl crate::component::MetadataType for IndustriesManufacturingSettings {
     fn api_name(&self) -> Option<&str> {
         self.full_name.as_deref()
     }
+}
+impl crate::traits::JsonSerializable for IndustriesManufacturingSettings {}
+impl crate::traits::SettingsType for IndustriesManufacturingSettings {
+    const SCRATCH_DEF_KEY: &'static str = "industriesManufacturingSettings";
+    const MEMBER_NAME: &'static str = "IndustriesManufacturing";
 }

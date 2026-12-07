@@ -7,6 +7,7 @@
 //! attributes of the omitted types are recorded in the [`Program`], which the model reads.
 
 use super::additions::{self, enum_values, is_string_alias, mapped_scalar, struct_members};
+use super::model::settings_member;
 use super::resolution::Program;
 use super::typescript::{Member, TsKind, TsType};
 use super::GenerationError;
@@ -149,6 +150,20 @@ pub enum OmissionsError {
         /// The type the source declares.
         found: String,
     },
+    /// A settings member names a type whose name is not a name followed by `Settings`, so
+    /// the type has no member name.
+    #[error("{entry} names a type whose name is not a name followed by `Settings`")]
+    NotNamedSettings {
+        /// The entry.
+        entry: String,
+    },
+    /// A settings member names a type the registry does not list, which is a settings type
+    /// without the entry.
+    #[error("{entry} names a type the registry does not list as a type of its own, so it is a settings type without the entry: remove it from the omissions file")]
+    SettingsMemberNotRegistered {
+        /// The entry.
+        entry: String,
+    },
     /// A correction keeps the type and the list shape the source declares and makes the
     /// element optional, and the source declares the element optional: it is written with `?`,
     /// or `null` or `undefined` is an alternative of its type.
@@ -174,6 +189,12 @@ pub(super) fn merge(
 /// Merges `omissions`, which [`check`] accepted against `program`, into it.
 fn merge_checked(program: &mut Program, omissions: &Omissions) -> Result<(), GenerationError> {
     program.xsi_values.extend(omissions.xsi_value_elements());
+    program.settings_members.extend(
+        omissions
+            .settings_members
+            .iter()
+            .map(|entry| entry.type_name.clone()),
+    );
     for entry in &omissions.types {
         if !entry.attributes.is_empty() {
             program
@@ -360,6 +381,22 @@ fn check(program: &Program, omissions: &Omissions) -> Result<(), OmissionsError>
             if declared.contains(&entry.value.as_str()) {
                 return Err(OmissionsError::NoLongerAnOmission { entry: label });
             }
+        }
+    }
+    let mut members = BTreeSet::new();
+    for entry in &omissions.settings_members {
+        let label = entry.entry();
+        if !members.insert(entry.type_name.as_str()) {
+            return Err(OmissionsError::Repeated { entry: label });
+        }
+        if settings_member(&entry.type_name).is_none() {
+            return Err(OmissionsError::NotNamedSettings { entry: label });
+        }
+        if !known(&entry.type_name) {
+            return Err(OmissionsError::NotDeclared {
+                entry: label,
+                name: entry.type_name.clone(),
+            });
         }
     }
     Ok(())

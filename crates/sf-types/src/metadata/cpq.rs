@@ -580,13 +580,13 @@ pub struct PriceRule {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub effective_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub effective_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "expirationDate",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub expiration_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub expiration_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "priceRuleActions", default)]
@@ -645,7 +645,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -654,7 +654,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {

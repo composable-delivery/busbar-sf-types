@@ -3081,7 +3081,7 @@ pub struct CnfgMgmtRcnRuleSugg {
     #[serde(rename = "cnfgItemTypeDef", default)]
     pub cnfg_item_type_def: String,
     #[serde(rename = "cnfgMgmtRcnRuleSuggGenAt")]
-    pub cnfg_mgmt_rcn_rule_sugg_gen_at: crate::date_or_timestamp::DateOrTimestamp,
+    pub cnfg_mgmt_rcn_rule_sugg_gen_at: crate::temporal_value::TemporalValue,
     #[serde(rename = "cnfgMgmtRcnRuleSuggPriorities", default)]
     pub cnfg_mgmt_rcn_rule_sugg_priorities: String,
     #[serde(rename = "cnfgMgmtRcnRuleSuggReasoning", default)]
@@ -3147,7 +3147,7 @@ pub(crate) static CNFG_MGMT_RCN_RULE_SUGG_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {

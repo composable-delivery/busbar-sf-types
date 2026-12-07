@@ -782,8 +782,13 @@ pub struct DebugLevel {
     pub database: ApexLogLevel,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "nba")]
-    pub nba: ApexLogLevel,
+    #[serde(
+        rename = "nba",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nba: Option<ApexLogLevel>,
     #[serde(rename = "system")]
     pub system: ApexLogLevel,
     #[serde(rename = "validation")]
@@ -873,7 +878,7 @@ pub(crate) static DEBUG_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             crate::descriptor::FieldDescriptor {
                 rust_name: "nba",
                 wire_name: "nba",
-                presence: crate::descriptor::Presence::Required,
+                presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &APEX_LOG_LEVEL_DESCRIPTOR,

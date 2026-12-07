@@ -102,7 +102,7 @@ fn declared_rust_type(member: &FieldDescriptor) -> String {
         FieldTarget::Scalar(ScalarKind::Int) => "i32".to_owned(),
         FieldTarget::Scalar(ScalarKind::Long) => "i64".to_owned(),
         FieldTarget::Scalar(ScalarKind::Decimal) => "rust_decimal::Decimal".to_owned(),
-        FieldTarget::Scalar(ScalarKind::DateOrTimestamp) => "DateOrTimestamp".to_owned(),
+        FieldTarget::Scalar(ScalarKind::TemporalValue) => "TemporalValue".to_owned(),
         FieldTarget::Scalar(ScalarKind::XsiValue) => "XsiValue".to_owned(),
         FieldTarget::Untyped => "serde_json::Value".to_owned(),
     };

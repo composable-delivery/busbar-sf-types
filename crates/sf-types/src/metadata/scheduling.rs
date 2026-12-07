@@ -3014,7 +3014,7 @@ pub struct TimeSheetTemplate {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "startDate")]
-    pub start_date: crate::date_or_timestamp::DateOrTimestamp,
+    pub start_date: crate::temporal_value::TemporalValue,
     #[serde(rename = "timeSheetTemplateAssignments", default)]
     pub time_sheet_template_assignments: Vec<TimeSheetTemplateAssignment>,
     #[serde(rename = "workWeekEndDay")]
@@ -3092,7 +3092,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {

@@ -29,7 +29,7 @@ mod corpus_files;
 use corpus_files::{corpus_documents, CORPORA};
 
 /// The number of documents of each corpus that parse strictly, as pinned by the `corpus` test.
-const PARSING_DOCUMENTS: [(&str, usize); 3] = [("66.0", 5978), ("67.0", 5988), ("68.0", 6016)];
+const PARSING_DOCUMENTS: [(&str, usize); 3] = [("66.0", 5987), ("67.0", 5997), ("68.0", 6031)];
 
 /// A document that parses strictly: its root element name and text.
 struct Document {

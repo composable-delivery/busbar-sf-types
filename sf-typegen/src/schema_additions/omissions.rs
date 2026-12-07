@@ -90,7 +90,8 @@ fn declared_type(type_name: &str) -> &str {
 /// declares the element required when documents omit it. The declared type is compared as the
 /// generator resolves it, not as text, so `declared = "number"` with `type = "int"` keeps the
 /// type of an element that an addition makes an `int`. Its `evidence` is a document that holds
-/// an element named for the `on` type without the element, and the generator refuses the entry
+/// an element named for the `on` type without a value of the element (the element is absent,
+/// or states `xsi:nil="true"`), and the generator refuses the entry
 /// once the source declares the element optional, with `?` or with a `null` or `undefined`
 /// alternative.
 /// [`DeclarationSources::corrections_that_only_make_optional`](crate::declarations::DeclarationSources::corrections_that_only_make_optional)
@@ -163,6 +164,18 @@ fn declared_type(type_name: &str) -> &str {
 /// attributes of the element, and its `list` is `false`. The generated crate compiles
 /// `XsiValue` with every Cargo feature that has such an element.
 ///
+/// A `[[settings_member]]` names a component that an org deploys as a member of the type
+/// `Settings` although the registry lists a type of the component's name. Without the entry
+/// the generator takes the component for one of that registry type, in a directory of its
+/// own. The `type` ends in `Settings`, and the `evidence` is a file an org returned in the
+/// directory `settings`, named for the member, whose root element is the type.
+///
+/// ```toml
+/// [[settings_member]]           # settings/Example.settings, with the root ExampleSettings
+/// type = "ExampleSettings"
+/// evidence = "crates/sf-types/tests/fixtures/settings/Example.settings"
+/// ```
+///
 /// Entries are merged into the declarations by the code that merges [`SchemaAdditions`], after
 /// the additions. An entry that the declarations or the additions already declare is refused
 /// when the generator merges it.
@@ -187,6 +200,31 @@ pub struct Omissions {
     /// Each XML attribute of the root element of a declared type that no source declares.
     #[serde(default, rename = "attribute")]
     pub attributes: Vec<OmittedDeclaredAttribute>,
+    /// Each component an org deploys as a member of `Settings` that the registry lists as a
+    /// type of its own.
+    #[serde(default, rename = "settings_member")]
+    pub settings_members: Vec<OmittedSettingsMember>,
+}
+
+/// A component that an org deploys as a member of the type `Settings` and that the registry
+/// lists as a type of its own, as an entry of the omissions file.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OmittedSettingsMember {
+    /// The name of the component's type, which ends in `Settings`.
+    #[serde(rename = "type")]
+    pub type_name: String,
+    /// Where an org was observed to return the component in the directory `settings`.
+    #[serde(default)]
+    pub evidence: String,
+}
+
+impl OmittedSettingsMember {
+    /// Returns the name that errors give the entry.
+    #[must_use]
+    pub fn entry(&self) -> String {
+        format!("settings member `{}`", self.type_name)
+    }
 }
 
 /// An XML attribute that a declared type lacks, as an entry of the omissions file.
@@ -488,6 +526,12 @@ impl Omissions {
                     .iter()
                     .find(|entry| blank(&entry.evidence))
                     .map(OmittedDeclaredAttribute::entry)
+            })
+            .or_else(|| {
+                self.settings_members
+                    .iter()
+                    .find(|entry| blank(&entry.evidence))
+                    .map(OmittedSettingsMember::entry)
             })
     }
 

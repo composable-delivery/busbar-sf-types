@@ -201,7 +201,7 @@ pub struct WebStoreTemplate {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub checkout_valid_after_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub checkout_valid_after_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "commerceEinsteinActivitiesTracked",
         default,
@@ -407,7 +407,7 @@ pub(crate) static WEB_STORE_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescript
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {

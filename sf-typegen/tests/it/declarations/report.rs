@@ -165,15 +165,15 @@ fn report_is_ordered_by_owner_and_field() {
 }
 
 #[test]
-fn date_field_is_a_date_or_timestamp() {
+fn date_field_is_a_temporal_value() {
     let generated = generate("dates");
     assert_eq!(
         generated.shape("FlowSchedule", "end_date"),
-        Shape::DateOrTimestamp
+        Shape::TemporalValue
     );
     assert_eq!(
         generated.shape("FlowSchedule", "start_date"),
-        opt(Shape::DateOrTimestamp)
+        opt(Shape::TemporalValue)
     );
 }
 

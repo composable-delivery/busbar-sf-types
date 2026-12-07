@@ -9,7 +9,7 @@ pub struct InboundCertificate {
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
     #[serde(rename = "expirationDate")]
-    pub expiration_date: crate::date_or_timestamp::DateOrTimestamp,
+    pub expiration_date: crate::temporal_value::TemporalValue,
     #[serde(rename = "issuer", default)]
     pub issuer: String,
     #[serde(rename = "masterLabel", default)]
@@ -53,7 +53,7 @@ pub(crate) static INBOUND_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {

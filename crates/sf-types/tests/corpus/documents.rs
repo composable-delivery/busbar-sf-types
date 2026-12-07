@@ -26,9 +26,9 @@ const EXPECTED_ACCEPTED: &[(&str, usize, usize)] = &[
 /// `(corpus, accepted, refused, unknown type)` of the typed read of every metadata document,
 /// through [`read_component`].
 const EXPECTED_TYPED: &[(&str, usize, usize, usize)] = &[
-    ("66.0", 5978, 9, 0),
-    ("67.0", 5988, 9, 0),
-    ("68.0", 6021, 10, 0),
+    ("66.0", 5987, 0, 0),
+    ("67.0", 5997, 0, 0),
+    ("68.0", 6031, 0, 0),
 ];
 
 /// The reason `Document::parse` refused a file, without the offset.

@@ -305,9 +305,11 @@ A known consequence for scratch org definitions: `SocialCustomerServiceSettings`
 
 ## Breaking: a settings type is one the registry lists only under `Settings`
 
-`TypeKind::Settings` was every metadata component whose name ends in `Settings`. It is now such a component whose name the source-deploy-retrieve registry does not list as a type of its own: 305 types. The committed evidence agrees with the rule: all 186 components that a scratch org lists under the type `Settings` (`sf-typegen/schema/baseline-types.json`) are settings types, and no type that the committed `describeMetadata` result lists by its own name is one.
+`TypeKind::Settings` was every metadata component whose name ends in `Settings`. It is now such a component whose name the source-deploy-retrieve registry does not list as a type of its own, or that an org deploys as a member of `Settings` although the registry lists it: 306 types. The committed evidence agrees with the rule: all 186 components that a scratch org lists under the type `Settings` (`sf-typegen/schema/baseline-types.json`) are settings types, and no type that the committed `describeMetadata` result lists by its own name is one.
 
-15 types that the registry lists by name, each with a directory and a file suffix of its own, are now `TypeKind::MetadataComponent`: `AccountForecastSettings`, `AcctMgrTargetSettings`, `CareBenefitVerifySettings`, `EmbeddedServiceMenuSettings`, `ExtlClntAppCanvasSettings`, `ExtlClntAppGlobalOauthSettings`, `ExtlClntAppMobileSettings`, `ExtlClntAppNotificationSettings`, `ExtlClntAppOauthSecuritySettings`, `ExtlClntAppOauthSettings`, `ExtlClntAppPushSettings`, `IframeWhiteListUrlSettings`, `IndustriesManufacturingSettings`, `LeadConvertSettings`, `SalesAgreementSettings`. They no longer implement `SettingsType` or `JsonSerializable`, and `ScratchOrgSettings` no longer has a field for any of them, so the feature `scratch-org-settings` no longer enables `consumergoods`, `embeddedaiformfg` or `fleetmanagement`. Their modules and their `MetadataType` implementations are unchanged.
+14 types that the registry lists by name, each with a directory and a file suffix of its own, are now `TypeKind::MetadataComponent`: `AccountForecastSettings`, `AcctMgrTargetSettings`, `CareBenefitVerifySettings`, `EmbeddedServiceMenuSettings`, `ExtlClntAppCanvasSettings`, `ExtlClntAppGlobalOauthSettings`, `ExtlClntAppMobileSettings`, `ExtlClntAppNotificationSettings`, `ExtlClntAppOauthSecuritySettings`, `ExtlClntAppOauthSettings`, `ExtlClntAppPushSettings`, `IframeWhiteListUrlSettings`, `LeadConvertSettings`, `SalesAgreementSettings`. They no longer implement `SettingsType` or `JsonSerializable`, and `ScratchOrgSettings` no longer has a field for any of them, so the feature `scratch-org-settings` no longer enables `consumergoods` or `embeddedaiformfg`. Their modules and their `MetadataType` implementations are unchanged.
+
+`IndustriesManufacturingSettings` stays a settings type, with the member `IndustriesManufacturing`. The registry lists a type of that name with a directory of its own, and an org returns the component as `settings/IndustriesManufacturing.settings`; `registry::type_named("IndustriesManufacturingSettings")` still gives the registry's entry, whose `descriptor()` is the type.
 
 New, as generated data:
 
@@ -404,6 +406,20 @@ A reply with at most one field is what an org answers for a type it does not hav
 The generated table lists an entry of the file only when the generated types have what it names: 80 types, 202 fields and 4 former fields. The generator's summary, and `Generation::unlisted_api_versions`, list the rest: 7 fields of `PolicyRuleValueSet` that the TypeScript declarations do not give the type. A field that the replies show nothing of at 66.0, absent at 67.0 and declared at 68.0 has the range `68.0` alone; the four such fields are of types that are themselves absent at 66.0.
 
 Generation fails when the last version of the file is not `API_VERSION`.
+
+## Declared from what an org returns
+
+The retrieves of one org at API 66.0, 67.0 and 68.0 hold documents that the TypeScript declarations do not describe. Each of these is declared in `sf-typegen/schema/omissions.toml` with the retrieved file as its evidence, and every metadata document of the three retrieves is read by its type.
+
+| Item | In 0.0.2 |
+|---|---|
+| a field declared as a JavaScript `Date`, which 0.0.1 typed `serde_json::Value` | `temporal_value::TemporalValue`: a calendar date, a timestamp or a time of day, such as the `08:00:00.000Z` of a `BusinessHoursEntry`, read with `date()`, `timestamp()` and `time()` and written back as it was read |
+| `InstalledPackage::activate_rss`, a `bool` in 0.0.1 | `Option<bool>`: an org writes `<activateRSS xsi:nil="true"/>` |
+| `DebugLevel::nba` | `Option<ApexLogLevel>`, which the declarations give as required: an org at 68.0 writes a debug level without it |
+| `LookupFilterTranslation::error_message` | `Option<String>`, which the declarations give as required: an org writes the translation of a lookup filter without it |
+| `MCNodeType::MEDIA` | a value the declarations lack |
+| `enableDmoCreation` and `enableSdmCreation` of `AnalyticsSettings`, `enableSwarmContributionAnalysis` and `enableSwarmSummarization` of `CaseSettings`, `enableMbrEngagementAttributeRetainProgress` of `IndustriesLoyaltySettings`, `enablePortalNotifications` of `ServiceCloudNotificationOrchestratorSettings`, `enableProActnSearchConfig` of `ServiceItsmIntelligenceUddSettings` | elements of 68.0 the declarations lack |
+| `LightningComponentBundle::fqn` | the attribute `fqn` of the root element, which the declarations lack |
 
 ## Corrected: a legacy suffix is recognised, and never given to a new file
 

@@ -157,7 +157,7 @@ pub struct DocumentExtractionDef {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub batch_processing_start_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub batch_processing_start_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "batchUser", default, skip_serializing_if = "Option::is_none")]
     pub batch_user: Option<String>,
     #[serde(
@@ -223,7 +223,7 @@ pub(crate) static DOCUMENT_EXTRACTION_DEF_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -644,7 +644,7 @@ pub struct DocumentExtrctDefProcFldr {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub last_processed_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub last_processed_time: Option<crate::temporal_value::TemporalValue>,
 }
 /// The descriptor of [`DocumentExtrctDefProcFldr`].
 pub(crate) static DOCUMENT_EXTRCT_DEF_PROC_FLDR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -689,7 +689,7 @@ pub(crate) static DOCUMENT_EXTRCT_DEF_PROC_FLDR_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
         ],

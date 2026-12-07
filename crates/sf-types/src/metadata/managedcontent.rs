@@ -141,6 +141,7 @@ pub enum MCNodeType {
     URL,
     DATETIME,
     DATE,
+    MEDIA,
 }
 impl crate::declared_enum::DeclaredEnum for MCNodeType {
     const DECLARED: &'static [&'static str] = &[
@@ -152,6 +153,7 @@ impl crate::declared_enum::DeclaredEnum for MCNodeType {
         "URL",
         "DATETIME",
         "DATE",
+        "MEDIA",
     ];
     fn declared(text: &str) -> Option<Self> {
         match text {
@@ -163,6 +165,7 @@ impl crate::declared_enum::DeclaredEnum for MCNodeType {
             "URL" => Some(Self::URL),
             "DATETIME" => Some(Self::DATETIME),
             "DATE" => Some(Self::DATE),
+            "MEDIA" => Some(Self::MEDIA),
             _ => None,
         }
     }
@@ -176,6 +179,7 @@ impl crate::declared_enum::DeclaredEnum for MCNodeType {
             Self::URL => "URL",
             Self::DATETIME => "DATETIME",
             Self::DATE => "DATE",
+            Self::MEDIA => "MEDIA",
         }
     }
 }

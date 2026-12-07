@@ -2669,6 +2669,20 @@ pub struct AnalyticsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_tableau_command_center: Option<bool>,
+    #[serde(
+        rename = "enableDmoCreation",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_dmo_creation: Option<bool>,
+    #[serde(
+        rename = "enableSdmCreation",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_sdm_creation: Option<bool>,
 }
 /// The descriptor of [`AnalyticsSettings`].
 pub(crate) static ANALYTICS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4060,6 +4074,24 @@ pub(crate) static ANALYTICS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_tableau_command_center",
                 wire_name: "enableTableauCommandCenter",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_dmo_creation",
+                wire_name: "enableDmoCreation",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_sdm_creation",
+                wire_name: "enableSdmCreation",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
@@ -5865,6 +5897,20 @@ pub struct CaseSettings {
     pub visible_in_css_checkbox: Option<bool>,
     #[serde(rename = "webToCase", default, skip_serializing_if = "Option::is_none")]
     pub web_to_case: Option<WebToCaseSettings>,
+    #[serde(
+        rename = "enableSwarmContributionAnalysis",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_swarm_contribution_analysis: Option<bool>,
+    #[serde(
+        rename = "enableSwarmSummarization",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_swarm_summarization: Option<bool>,
 }
 /// The descriptor of [`CaseSettings`].
 pub(crate) static CASE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6462,6 +6508,24 @@ pub(crate) static CASE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &WEB_TO_CASE_SETTINGS_DESCRIPTOR,
                 )),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_swarm_contribution_analysis",
+                wire_name: "enableSwarmContributionAnalysis",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "enable_swarm_summarization",
+                wire_name: "enableSwarmSummarization",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
             },
         ],
         declared_values: &[],
@@ -21521,7 +21585,7 @@ pub struct Holiday {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub activity_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub activity_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "businessHours", default)]
     pub business_hours: Vec<String>,
     #[serde(
@@ -21531,7 +21595,7 @@ pub struct Holiday {
     )]
     pub description: Option<String>,
     #[serde(rename = "endTime", default, skip_serializing_if = "Option::is_none")]
-    pub end_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub end_time: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "isRecurring",
         default,
@@ -21562,7 +21626,7 @@ pub struct Holiday {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub recurrence_end_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub recurrence_end_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "recurrenceInstance",
         default,
@@ -21587,7 +21651,7 @@ pub struct Holiday {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub recurrence_start_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub recurrence_start_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "recurrenceType",
         default,
@@ -21595,7 +21659,7 @@ pub struct Holiday {
     )]
     pub recurrence_type: Option<String>,
     #[serde(rename = "startTime", default, skip_serializing_if = "Option::is_none")]
-    pub start_time: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub start_time: Option<crate::temporal_value::TemporalValue>,
 }
 /// The descriptor of [`Holiday`].
 pub(crate) static HOLIDAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -21613,7 +21677,7 @@ pub(crate) static HOLIDAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -21640,7 +21704,7 @@ pub(crate) static HOLIDAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -21690,7 +21754,7 @@ pub(crate) static HOLIDAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -21724,7 +21788,7 @@ pub(crate) static HOLIDAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -21742,7 +21806,7 @@ pub(crate) static HOLIDAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
         ],
@@ -46869,6 +46933,13 @@ pub struct ServiceItsmIntelligenceUddSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_svc_ctlg_apex_template: Option<bool>,
+    #[serde(
+        rename = "enableProActnSearchConfig",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_pro_actn_search_config: Option<bool>,
 }
 /// The descriptor of [`ServiceItsmIntelligenceUddSettings`].
 pub(crate) static SERVICE_ITSM_INTELLIGENCE_UDD_SETTINGS_DESCRIPTOR:
@@ -47074,6 +47145,13 @@ pub(crate) static SERVICE_ITSM_INTELLIGENCE_UDD_SETTINGS_DESCRIPTOR:
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_svc_ctlg_apex_template",
             wire_name: "enableSvcCtlgApexTemplate",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "enable_pro_actn_search_config",
+            wire_name: "enableProActnSearchConfig",
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),

@@ -134,6 +134,9 @@ pub(super) struct Program {
     /// the type and the list shape the source declares for a member it declares required.
     /// Each is the name of the type that holds the member and the member's name.
     pub made_optional: BTreeSet<(String, String)>,
+    /// The names of the types the omissions state an org deploys as members of `Settings`
+    /// although the registry lists a type of the name.
+    pub settings_members: BTreeSet<String>,
     by_path: BTreeMap<PathBuf, FileId>,
     roots: Vec<SourceRoot>,
 }
@@ -182,6 +185,7 @@ impl Program {
             attributes: BTreeMap::new(),
             xsi_values: BTreeSet::new(),
             made_optional: BTreeSet::new(),
+            settings_members: BTreeSet::new(),
             by_path,
             roots,
         };

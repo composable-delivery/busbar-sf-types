@@ -17,7 +17,7 @@ mod fixture_files;
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 
 /// The number of generated settings types, recorded for the committed generated types.
-const SETTINGS_TYPES: usize = 305;
+const SETTINGS_TYPES: usize = 306;
 
 /// The generated types whose kind is [`TypeKind::Settings`].
 fn settings_types() -> impl Iterator<Item = &'static TypeDescriptor> {
@@ -174,16 +174,6 @@ fn every_settings_file_of_the_fixtures_is_read_by_the_type_its_name_gives() {
     for path in &files {
         let member = member_of(path).expect("a settings file");
         members.push(member);
-        if MEMBERS_NO_SETTINGS_TYPE_HAS.contains(&member) {
-            assert_eq!(
-                settings_types()
-                    .filter(|descriptor| descriptor.settings_member() == Some(member))
-                    .count(),
-                0,
-                "{member} now has a settings type"
-            );
-            continue;
-        }
         let descriptor = settings_type_of(member);
         let entry = registered(descriptor);
         let directory = path
@@ -213,36 +203,41 @@ fn every_settings_file_of_the_fixtures_is_read_by_the_type_its_name_gives() {
     assert_eq!(members.len(), SETTINGS_MEMBERS, "{members:?}");
     refused.sort_unstable();
     refused.dedup();
-    assert_eq!(refused, REFUSED_SETTINGS);
+    assert_eq!(refused, [""; 0]);
 }
-
-/// The members an org returns a settings file of that no settings type has: a known defect of
-/// the crate, which takes each of these types for a component of its own registry type.
-const MEMBERS_NO_SETTINGS_TYPE_HAS: [&str; 1] = ["IndustriesManufacturing"];
 
 /// The number of settings members the retrieves hold a file of.
 const SETTINGS_MEMBERS: usize = 258;
 
-/// The settings files of the retrieves that their type does not read, as `member: error`. Each
-/// is a known defect of the crate: business hours hold times of day, which the type declares
-/// as dates.
-const REFUSED_SETTINGS: [&str; 1] = ["BusinessHours: the document is not valid for the type"];
-
+/// The registry lists a type named `IndustriesManufacturingSettings` with a directory of its
+/// own. An org returns the component as `settings/IndustriesManufacturing.settings`, so the
+/// type is a settings type, and the registry type of its name still gives its descriptor.
 #[test]
-fn a_type_named_settings_that_the_registry_lists_is_deployed_under_its_own_registry_type() {
+fn a_registry_listed_type_an_org_returns_under_settings_is_a_settings_type() {
     let manufacturing = IndustriesManufacturingSettings::DESCRIPTOR;
-    assert_eq!(manufacturing.kind(), TypeKind::MetadataComponent);
-    assert_eq!(manufacturing.settings_member(), None);
+    assert_eq!(manufacturing.kind(), TypeKind::Settings);
+    assert_eq!(
+        manufacturing.settings_member(),
+        Some("IndustriesManufacturing")
+    );
+    assert_eq!(
+        IndustriesManufacturingSettings::MEMBER_NAME,
+        "IndustriesManufacturing"
+    );
     let entry = registered(manufacturing);
     assert_eq!(
         (entry.name(), entry.directory_name(), entry.suffix()),
-        (
-            "IndustriesManufacturingSettings",
-            "IndustriesManufacturingSettings",
-            Some("settings")
-        )
+        ("Settings", "settings", Some("settings"))
     );
+    let own = registry::type_named("IndustriesManufacturingSettings")
+        .expect("the registry lists the type by its name");
+    assert!(own
+        .descriptor()
+        .is_some_and(|found| std::ptr::eq(found, manufacturing)));
+}
 
+#[test]
+fn a_type_named_settings_that_the_registry_lists_is_deployed_under_its_own_registry_type() {
     let lead_convert = LeadConvertSettings::DESCRIPTOR;
     assert_eq!(lead_convert.kind(), TypeKind::MetadataComponent);
     assert_eq!(lead_convert.settings_member(), None);
@@ -258,12 +253,12 @@ fn a_type_named_settings_that_the_registry_lists_is_deployed_under_its_own_regis
 }
 
 #[test]
-fn no_settings_type_has_the_name_of_a_registry_type() {
+fn the_one_settings_type_with_the_name_of_a_registry_type_is_industries_manufacturing() {
     let listed: Vec<&str> = settings_types()
         .map(name_of)
         .filter(|name| registry::type_named(name).is_some())
         .collect();
-    assert_eq!(listed, [""; 0]);
+    assert_eq!(listed, ["IndustriesManufacturingSettings"]);
 }
 
 #[test]

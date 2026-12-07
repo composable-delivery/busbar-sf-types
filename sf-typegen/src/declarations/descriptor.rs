@@ -61,9 +61,10 @@ pub enum TypeKind {
     /// [`ABSTRACT_METADATA_BASES`](crate::categories::ABSTRACT_METADATA_BASES), whose
     /// Salesforce name ends in `Settings` after at least one other character, and whose name
     /// the registry of the sources does not list as a type of its own. A type the registry
-    /// lists, such as `IndustriesManufacturingSettings`, is a
-    /// [`MetadataComponent`](Self::MetadataComponent) of that registry type. Extended or not
-    /// changes nothing.
+    /// lists, such as `LeadConvertSettings`, is a
+    /// [`MetadataComponent`](Self::MetadataComponent) of that registry type, unless a
+    /// `[[settings_member]]` of the omissions states that an org deploys it as a member of
+    /// `Settings`. Extended or not changes nothing.
     Settings,
     /// A struct named in [`ABSTRACT_METADATA_BASES`](crate::categories::ABSTRACT_METADATA_BASES),
     /// such as `Metadata`, `MetadataWithContent` or `RoleOrTerritory`: declared only for other
@@ -152,9 +153,9 @@ pub enum ScalarKind {
     /// `number` that the WSDL gives as `xsd:double`, written as the generated crate's
     /// `Decimal`, which keeps the scale a document wrote.
     Decimal,
-    /// The JavaScript `Date`, written as the generated crate's `DateOrTimestamp`, which holds
-    /// either a calendar date or a timestamp, because the declaration does not say which.
-    DateOrTimestamp,
+    /// The JavaScript `Date`, written as the generated crate's `TemporalValue`, which holds
+    /// a calendar date, a timestamp or a time of day, because the declaration does not say which.
+    TemporalValue,
     /// An element that states its XML Schema type, written as the generated crate's
     /// `XsiValue`. A field is this kind only when [`XSI_VALUE_FIELDS`](crate::declarations::XSI_VALUE_FIELDS)
     /// names it, or an omissions entry declares it with the type

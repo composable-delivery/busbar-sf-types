@@ -991,7 +991,7 @@ pub struct OmniTrackingGroup {
     #[serde(rename = "developerName", default)]
     pub developer_name: String,
     #[serde(rename = "endDate", default, skip_serializing_if = "Option::is_none")]
-    pub end_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub end_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "groupType")]
     pub group_type: OmniTrackingGroupType,
     #[serde(rename = "isActive", default)]
@@ -1020,7 +1020,7 @@ pub struct OmniTrackingGroup {
     )]
     pub omni_tracking_group_key: Option<String>,
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
-    pub start_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub start_date: Option<crate::temporal_value::TemporalValue>,
 }
 /// The descriptor of [`OmniTrackingGroup`].
 pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1067,7 +1067,7 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1137,7 +1137,7 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
         ],

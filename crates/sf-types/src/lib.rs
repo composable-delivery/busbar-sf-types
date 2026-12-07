@@ -28,7 +28,6 @@ pub mod common;
 pub mod component;
 /// One module for each type whose contents span categories.
 pub mod cross_category;
-pub mod date_or_timestamp;
 pub mod declared_enum;
 pub mod descriptor;
 mod descriptor_table;
@@ -233,6 +232,7 @@ pub mod schema_registry;
 /// The `settings` modules.
 pub mod settings;
 pub mod sobjects;
+pub mod temporal_value;
 pub mod traits;
 pub mod values;
 #[cfg(feature = "api-versions")]

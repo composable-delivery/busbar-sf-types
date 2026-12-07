@@ -752,7 +752,7 @@ pub struct DeployMessage {
     #[serde(rename = "created", default)]
     pub created: bool,
     #[serde(rename = "createdDate")]
-    pub created_date: crate::date_or_timestamp::DateOrTimestamp,
+    pub created_date: crate::temporal_value::TemporalValue,
     #[serde(rename = "deleted", default)]
     pub deleted: bool,
     #[serde(rename = "fileName", default)]
@@ -830,7 +830,7 @@ pub(crate) static DEPLOY_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1041,13 +1041,13 @@ pub struct DeployResult {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub completed_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub completed_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "createdBy", default)]
     pub created_by: String,
     #[serde(rename = "createdByName", default)]
     pub created_by_name: String,
     #[serde(rename = "createdDate")]
-    pub created_date: crate::date_or_timestamp::DateOrTimestamp,
+    pub created_date: crate::temporal_value::TemporalValue,
     #[serde(rename = "deployExtensionResults", default)]
     pub deploy_extension_results: Vec<DeployExtensionResult>,
     #[serde(rename = "details", default)]
@@ -1076,7 +1076,7 @@ pub struct DeployResult {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub last_modified_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub last_modified_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "notifications", default)]
     pub notifications: Vec<DeployNotification>,
     #[serde(rename = "numberComponentErrors", default)]
@@ -1103,7 +1103,7 @@ pub struct DeployResult {
     #[serde(rename = "runTestsEnabled", default)]
     pub run_tests_enabled: bool,
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
-    pub start_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub start_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "stateDetail",
         default,
@@ -1165,7 +1165,7 @@ pub(crate) static DEPLOY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1192,7 +1192,7 @@ pub(crate) static DEPLOY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1264,7 +1264,7 @@ pub(crate) static DEPLOY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1349,7 +1349,7 @@ pub(crate) static DEPLOY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -7861,7 +7861,7 @@ pub struct FileProperties {
     #[serde(rename = "createdByName", default)]
     pub created_by_name: String,
     #[serde(rename = "createdDate")]
-    pub created_date: crate::date_or_timestamp::DateOrTimestamp,
+    pub created_date: crate::temporal_value::TemporalValue,
     #[serde(rename = "fileName", default)]
     pub file_name: String,
     #[serde(rename = "fullName", default)]
@@ -7873,7 +7873,7 @@ pub struct FileProperties {
     #[serde(rename = "lastModifiedByName", default)]
     pub last_modified_by_name: String,
     #[serde(rename = "lastModifiedDate")]
-    pub last_modified_date: crate::date_or_timestamp::DateOrTimestamp,
+    pub last_modified_date: crate::temporal_value::TemporalValue,
     #[serde(
         rename = "manageableState",
         default,
@@ -7924,7 +7924,7 @@ pub(crate) static FILE_PROPERTIES_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -7978,7 +7978,7 @@ pub(crate) static FILE_PROPERTIES_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {

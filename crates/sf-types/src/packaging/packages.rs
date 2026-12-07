@@ -244,8 +244,13 @@ impl crate::descriptor::Described for InstallValidationStatus {
 pub struct InstalledPackage {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "activateRSS", default)]
-    pub activate_rss: bool,
+    #[serde(
+        rename = "activateRSS",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activate_rss: Option<bool>,
     #[serde(rename = "password", default, skip_serializing_if = "Option::is_none")]
     pub password: Option<String>,
     #[serde(
@@ -281,7 +286,7 @@ pub(crate) static INSTALLED_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescripto
             crate::descriptor::FieldDescriptor {
                 rust_name: "activate_rss",
                 wire_name: "activateRSS",
-                presence: crate::descriptor::Presence::Required,
+                presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,

@@ -6,11 +6,15 @@
 //! holds, and the types the committed `describeMetadata` result lists by a name of their own.
 
 use crate::generated::{
-    committed_generation, fixture_source, generate, generate_from, named, sources, Generated,
+    committed_generation, fixture_source, generate, generate_error_from, generate_from, named,
+    sources, Generated,
 };
-use sf_typegen::declarations::{TypeDescriptor, TypeKind, BASELINE_FILE};
+use sf_typegen::declarations::{
+    DeclarationSources, GenerationError, OmissionsError, TypeDescriptor, TypeKind, BASELINE_FILE,
+};
 use sf_typegen::registry::describe::MetadataDescribe;
 use sf_typegen::registry::MetadataRegistry;
+use sf_typegen::schema_additions::Omissions;
 use sf_typegen::type_requirements::BaselineTypes;
 use std::collections::BTreeSet;
 use std::fs;
@@ -35,9 +39,28 @@ const REGISTRY: &str = r#"{
   "childTypes": {}
 }"#;
 
-fn with_registry() -> Generated {
+/// The sources of the fixture with the registry.
+fn registered_sources() -> DeclarationSources {
     let registry = MetadataRegistry::parse(REGISTRY, SOURCE).unwrap_or_else(|e| panic!("{e}"));
-    generate_from(sources([fixture_source("settings_types")]).with_registry(registry.file))
+    sources([fixture_source("settings_types")]).with_registry(registry.file)
+}
+
+fn with_registry() -> Generated {
+    generate_from(registered_sources())
+}
+
+/// The omissions that state `type_name` is a member of `Settings`.
+fn settings_member(type_name: &str) -> Omissions {
+    let toml = format!("[[settings_member]]\ntype = \"{type_name}\"\nevidence = \"a fixture\"\n");
+    Omissions::from_toml(&toml).unwrap_or_else(|error| panic!("omissions: {error}"))
+}
+
+/// The error of the registered sources with the omissions `toml`.
+fn refused(omissions: Omissions) -> OmissionsError {
+    match generate_error_from(registered_sources().with_omissions(omissions)) {
+        GenerationError::Omissions(error) => error,
+        other => panic!("not an omissions error: {other:?}"),
+    }
 }
 
 /// The kind, registry type name and settings member of the type named `name`.
@@ -74,6 +97,65 @@ fn a_settings_named_component_the_registry_lists_is_a_component_of_that_registry
     );
     assert!(!generated.implements(name, "SettingsType"));
     assert!(generated.implements(name, "MetadataType"));
+}
+
+#[test]
+fn a_registry_listed_component_the_omissions_name_a_settings_member_is_a_settings_type() {
+    let name = "IndustriesManufacturingSettings";
+    let generated = generate_from(registered_sources().with_omissions(settings_member(name)));
+    assert_eq!(
+        placed(&generated, name),
+        (
+            TypeKind::Settings,
+            Some("Settings"),
+            Some("IndustriesManufacturing")
+        )
+    );
+    assert!(generated.implements(name, "SettingsType"));
+    assert!(generated.implements(name, "MetadataType"));
+    assert_eq!(
+        generated.field_names("ScratchOrgSettings"),
+        ["industries_manufacturing_settings", "security_settings"]
+    );
+}
+
+#[test]
+fn a_settings_member_the_registry_does_not_list_is_refused() {
+    assert_eq!(
+        refused(settings_member("SecuritySettings")),
+        OmissionsError::SettingsMemberNotRegistered {
+            entry: "settings member `SecuritySettings`".to_owned()
+        }
+    );
+}
+
+#[test]
+fn a_settings_member_not_named_settings_undeclared_or_repeated_is_refused() {
+    for name in ["Widget", "Settings"] {
+        assert_eq!(
+            refused(settings_member(name)),
+            OmissionsError::NotNamedSettings {
+                entry: format!("settings member `{name}`")
+            }
+        );
+    }
+    assert_eq!(
+        refused(settings_member("AbsentSettings")),
+        OmissionsError::NotDeclared {
+            entry: "settings member `AbsentSettings`".to_owned(),
+            name: "AbsentSettings".to_owned()
+        }
+    );
+    let mut twice = settings_member("IndustriesManufacturingSettings");
+    twice
+        .settings_members
+        .extend(twice.settings_members.clone());
+    assert_eq!(
+        refused(twice),
+        OmissionsError::Repeated {
+            entry: "settings member `IndustriesManufacturingSettings`".to_owned()
+        }
+    );
 }
 
 #[test]
@@ -214,7 +296,6 @@ fn the_committed_settings_named_components_of_a_registry_type_of_their_own_are_t
             "ExtlClntAppOauthSettings",
             "ExtlClntAppPushSettings",
             "IframeWhiteListUrlSettings",
-            "IndustriesManufacturingSettings",
             "LeadConvertSettings",
             "SalesAgreementSettings",
         ]
@@ -229,7 +310,7 @@ fn the_committed_settings_named_components_of_a_registry_type_of_their_own_are_t
 #[test]
 fn a_committed_settings_type_states_the_settings_registry_type_and_its_member() {
     let settings = committed_settings();
-    assert_eq!(settings.len(), 305);
+    assert_eq!(settings.len(), 306);
     for descriptor in settings {
         let name = descriptor
             .salesforce_name

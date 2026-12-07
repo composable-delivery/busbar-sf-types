@@ -728,7 +728,7 @@ pub struct MobileSecurityPolicy {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub effective_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub effective_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "isEnabled", default)]
     pub is_enabled: bool,
     #[serde(
@@ -789,7 +789,7 @@ pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {

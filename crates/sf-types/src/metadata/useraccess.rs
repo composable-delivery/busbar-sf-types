@@ -174,7 +174,7 @@ pub struct UserAuthCertificate {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub expiration_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub expiration_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "serialNumber", default)]
@@ -227,7 +227,7 @@ pub(crate) static USER_AUTH_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDescr
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {

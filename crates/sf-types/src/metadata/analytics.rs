@@ -880,13 +880,13 @@ pub struct AnalyticsDashboard {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub last_draft_modified_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub last_draft_modified_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "lastPublishedDate",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub last_published_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub last_published_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "layouts", default)]
     pub layouts: Vec<AnalyticsDashboardLayout>,
     #[serde(rename = "masterLabel", default)]
@@ -994,7 +994,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -1003,7 +1003,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -2122,13 +2122,13 @@ pub struct AnalyticsVisualization {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub last_draft_modified_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub last_draft_modified_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(
         rename = "lastPublishedDate",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub last_published_date: Option<crate::date_or_timestamp::DateOrTimestamp>,
+    pub last_published_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(
@@ -2245,7 +2245,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {
@@ -2254,7 +2254,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(
-                    crate::descriptor::ScalarKind::DateOrTimestamp,
+                    crate::descriptor::ScalarKind::TemporalValue,
                 ),
             },
             crate::descriptor::FieldDescriptor {

@@ -26,7 +26,7 @@ use syn::{File, Item};
 /// type the inputs declare as an interface, alias or string-literal union (types imported
 /// from other npm packages such as `Connection` and `SfProject`, `any`, `unknown`,
 /// namespace-qualified names), plus 106 fields that name an alias the census could not
-/// classify as a struct or an enum. The census's 65 `Date` fields are `DateOrTimestamp` and
+/// classify as a struct or an enum. The census's 65 `Date` fields are `TemporalValue` and
 /// its 20 inline object literals are generated structs, so neither counts.
 const VALUE_FIELD_CEILING: usize = 186;
 

@@ -444,9 +444,12 @@ pub(crate) static CAPABILITIES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for Capabilities {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CAPABILITIES_DESCRIPTOR;
 }
+/// The XML attributes of the element are the fields named `@fqn`. One serde name serves XML and JSON, so a JSON key for an attribute begins with `@`.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningComponentBundle {
+    #[serde(rename = "@fqn", default, skip_serializing_if = "Option::is_none")]
+    pub fqn: Option<String>,
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "ai", default, skip_serializing_if = "Option::is_none")]
@@ -530,6 +533,15 @@ pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::Type
             &crate::common::METADATA_DESCRIPTOR,
         )],
         fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "fqn",
+                wire_name: "@fqn",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+            },
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
                 wire_name: "fullName",

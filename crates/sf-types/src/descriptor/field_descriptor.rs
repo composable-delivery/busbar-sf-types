@@ -175,9 +175,9 @@ pub enum ScalarKind {
     /// A number that the schema gives as `xsd:double` (Rust [`Decimal`](crate::Decimal)), which
     /// keeps the scale a document wrote.
     Decimal,
-    /// A calendar date or a timestamp (the JavaScript `Date`, Rust
-    /// [`DateOrTimestamp`](crate::date_or_timestamp::DateOrTimestamp)).
-    DateOrTimestamp,
+    /// A calendar date, a timestamp or a time of day (the JavaScript `Date`, Rust
+    /// [`TemporalValue`](crate::temporal_value::TemporalValue)).
+    TemporalValue,
     /// An element that states its XML Schema type through `xsi:type` or `xsi:nil` (Rust
     /// `XsiValue`, in the module `xsi_value`, compiled with the Cargo feature of every type
     /// that has a field of it).

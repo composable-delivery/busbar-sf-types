@@ -14,8 +14,10 @@
 #
 # A [[correction]] with `optional = true` whose `type` and `list` are the type and the list
 # shape the source declares only makes a required element optional. The generator compares the
-# declared type as it resolves it, not as text. Its evidence is a document that omits the element:
-# the test fails when the file has no element named for the `on` type that lacks it.
+# declared type as it resolves it, not as text. Its evidence is a document that holds no value
+# of the element: the test fails when the file has no element of the `on` type (the root
+# element of that name, or an element the types declare with that type) that lacks the element
+# or holds it only as `xsi:nil="true"`.
 #
 # A [[correction]] of a type that no metadata document holds, such as the argument of an API
 # call, states a `reference` in place of `evidence`: the URL of documentation or of client
@@ -23,8 +25,12 @@
 # test requires that such an entry has no `evidence`, only makes its element optional, and
 # names an https URL.
 #
+# A [[settings_member]] names a type the registry lists as a type of its own that an org deploys
+# as a member of `Settings`. Its evidence is a file of the directory `settings`, named for the
+# member, whose root element is the type: the test checks the three.
+#
 # Tables: [[type]] with [[type.element]] and [[type.attribute]], [[element]], [[attribute]],
-# [[correction]], [[enum]], [[enum_value]].
+# [[correction]], [[enum]], [[enum_value]], [[settings_member]].
 
 [[type]]
 name = "FeatureParameterBoolean"
@@ -274,6 +280,70 @@ optional = true
 list = false
 evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/trial_tso/settings/Security.settings"
 
+[[element]]
+on = "AnalyticsSettings"
+name = "enableDmoCreation"
+type = "boolean"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/settings/Analytics.settings"
+
+[[element]]
+on = "AnalyticsSettings"
+name = "enableSdmCreation"
+type = "boolean"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/settings/Analytics.settings"
+
+[[element]]
+on = "CaseSettings"
+name = "enableSwarmContributionAnalysis"
+type = "boolean"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/settings/Case.settings"
+
+[[element]]
+on = "CaseSettings"
+name = "enableSwarmSummarization"
+type = "boolean"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/settings/Case.settings"
+
+[[element]]
+on = "IndustriesLoyaltySettings"
+name = "enableMbrEngagementAttributeRetainProgress"
+type = "boolean"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/settings/IndustriesLoyalty.settings"
+
+[[element]]
+on = "ServiceCloudNotificationOrchestratorSettings"
+name = "enablePortalNotifications"
+type = "boolean"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/settings/ServiceCloudNotificationOrchestrator.settings"
+
+[[element]]
+on = "ServiceItsmIntelligenceUddSettings"
+name = "enableProActnSearchConfig"
+type = "boolean"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/settings/ServiceItsmIntelligenceUdd.settings"
+
+# An org writes the name of a bundle as the attribute `fqn` of the root element.
+[[attribute]]
+on = "LightningComponentBundle"
+name = "fqn"
+type = "string"
+optional = true
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/lwc/accordionSection/accordionSection.js-meta.xml"
+
 # The TypeScript declarations give `targetConfigs` as a string; documents hold elements.
 [[correction]]
 on = "LightningComponentBundle"
@@ -305,6 +375,39 @@ optional = true
 list = false
 evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/force-app/infrastructure/apex-mocks/main/classes/fflib_IDGenerator.cls-meta.xml"
 
+# The TypeScript declarations give `nba` as required; an org at API 68.0 writes a debug level
+# without it.
+[[correction]]
+on = "DebugLevel"
+name = "nba"
+declared = "ApexLogLevel"
+type = "ApexLogLevel"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/debugLevels/SFDC_DevConsole.debugLevel"
+
+# The TypeScript declarations give `activateRSS` as required; an org writes it without a value,
+# as `<activateRSS xsi:nil="true"/>`.
+[[correction]]
+on = "InstalledPackage"
+name = "activateRSS"
+declared = "boolean"
+type = "boolean"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/installedPackages/npe01.installedPackage"
+
+# The TypeScript declarations give `errorMessage` as required; the translation of a lookup
+# filter is written without it.
+[[correction]]
+on = "LookupFilterTranslation"
+name = "errorMessage"
+declared = "string"
+type = "string"
+optional = true
+list = false
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/objectTranslations/Contact-iw.objectTranslation"
+
 # The TypeScript declarations give `testLevel` as required. `DeployOptions` is the argument of
 # the Metadata API call `deploy()`, which no document holds. A deployment requested without the
 # element runs the service's default tests, and the default deploy options of Salesforce's
@@ -323,3 +426,14 @@ reference = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec
 enum = "ActionOverrideType"
 value = "lightningcomponent"
 evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/rd2_post_config/objects/npe03__Recurring_Donation__c.object"
+
+[[enum_value]]
+enum = "MCNodeType"
+value = "MEDIA"
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/managedContentTypes/cms_image.managedContentType"
+
+# The registry lists `IndustriesManufacturingSettings` with a directory of its own. An org lists
+# the component as the member `IndustriesManufacturing` of `Settings`, and returns it there.
+[[settings_member]]
+type = "IndustriesManufacturingSettings"
+evidence = "crates/sf-types/tests/fixtures/retrieved/68.0/settings/IndustriesManufacturing.settings"

@@ -251,7 +251,7 @@ fn compatible(target: &DeclaredTarget, element: &Element, union: &WsdlUnion) -> 
                 !union.types.contains_key(name)
             }
         }
-        DeclaredTarget::Scalar(ScalarKind::DateOrTimestamp) => {
+        DeclaredTarget::Scalar(ScalarKind::TemporalValue) => {
             scalar && matches!(name, "date" | "dateTime" | "time" | "string")
         }
         DeclaredTarget::Struct(declared) | DeclaredTarget::Enum(declared) => {
@@ -272,7 +272,7 @@ fn describe(target: &DeclaredTarget) -> String {
         DeclaredTarget::Scalar(ScalarKind::Int) => "number of kind int".to_owned(),
         DeclaredTarget::Scalar(ScalarKind::Long) => "number of kind long".to_owned(),
         DeclaredTarget::Scalar(ScalarKind::Decimal) => "number of kind double".to_owned(),
-        DeclaredTarget::Scalar(ScalarKind::DateOrTimestamp) => "Date".to_owned(),
+        DeclaredTarget::Scalar(ScalarKind::TemporalValue) => "Date".to_owned(),
         DeclaredTarget::Scalar(ScalarKind::XsiValue) => "an xsi value".to_owned(),
         DeclaredTarget::Untyped => "an untyped value".to_owned(),
     }
