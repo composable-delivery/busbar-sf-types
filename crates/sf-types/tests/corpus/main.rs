@@ -7,6 +7,8 @@
 //!
 //! A strictly parsed document is written back and compared with the original element by
 //! element: the path, the attributes and, for an element with no child element, the exact text.
+//! An element that states `xsi:nil="true"` compares as no element, because the org the
+//! documents came from deploys the two alike.
 //! A row that counts documents whose content differs after the write, or that lists the types
 //! of such documents, is a known loss of the crate, not an accepted behaviour: the tables pin
 //! it so that it cannot grow unnoticed.
@@ -46,51 +48,20 @@ const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[];
 /// known loss: the written document differs from the original in an element, an attribute or
 /// the text of a leaf.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
-    ("66.0", [5923, 22, 42, 0, 0]),
-    ("67.0", [5933, 22, 42, 0, 0]),
-    ("68.0", [5955, 34, 42, 0, 0]),
+    ("66.0", [5939, 22, 26, 0, 0]),
+    ("67.0", [5949, 22, 26, 0, 0]),
+    ("68.0", [5971, 34, 26, 0, 0]),
 ];
 
 /// `(corpus, root element, count)` of the documents whose content differs after a write; each
 /// row is a known loss.
 ///
-/// Every row is one cause: the org wrote an element without a value, and the type reads it as
-/// an absent value and writes no element. A validate-only deploy to the org the documents
-/// came from gives the same result for each document with the element as the org wrote it and
-/// without the element.
-///
-/// | Root element | The element without a value |
-/// |---|---|
-/// | `CustomObjectTranslation` | `<gender>` or `<startsWith>` that holds only a comment |
-/// | `DuplicateRule` | `duplicateRuleFilter` and `objectMapping` with `xsi:nil="true"` |
-/// | `InstalledPackage` | `activateRSS` with `xsi:nil="true"` |
-/// | `Territory2Settings` | `apexClassName` with `xsi:nil="true"` |
-/// | `EmployeeUserSettings`, `IdentityProviderSettings`, `ProfilePasswordPolicy`, `ProfileSessionSetting` | a text element with `xsi:nil="true"` |
+/// Every row is one cause: a translation holds `<gender>` or `<startsWith>` with a comment and
+/// no value, which the type reads as an absent value and writes as no element.
 const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
     ("66.0", "CustomObjectTranslation", 26),
-    ("66.0", "DuplicateRule", 5),
-    ("66.0", "EmployeeUserSettings", 1),
-    ("66.0", "IdentityProviderSettings", 1),
-    ("66.0", "InstalledPackage", 6),
-    ("66.0", "ProfilePasswordPolicy", 1),
-    ("66.0", "ProfileSessionSetting", 1),
-    ("66.0", "Territory2Settings", 1),
     ("67.0", "CustomObjectTranslation", 26),
-    ("67.0", "DuplicateRule", 5),
-    ("67.0", "EmployeeUserSettings", 1),
-    ("67.0", "IdentityProviderSettings", 1),
-    ("67.0", "InstalledPackage", 6),
-    ("67.0", "ProfilePasswordPolicy", 1),
-    ("67.0", "ProfileSessionSetting", 1),
-    ("67.0", "Territory2Settings", 1),
     ("68.0", "CustomObjectTranslation", 26),
-    ("68.0", "DuplicateRule", 5),
-    ("68.0", "EmployeeUserSettings", 1),
-    ("68.0", "IdentityProviderSettings", 1),
-    ("68.0", "InstalledPackage", 6),
-    ("68.0", "ProfilePasswordPolicy", 1),
-    ("68.0", "ProfileSessionSetting", 1),
-    ("68.0", "Territory2Settings", 1),
 ];
 
 fn describe(analysis: &Analysis) -> String {

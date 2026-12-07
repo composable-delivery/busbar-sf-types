@@ -7,7 +7,8 @@
 pub(super) mod at;
 
 use super::{
-    catalog, FieldDescriptor, FieldTarget, Multiplicity, TypeDescriptor, TypeKind, TypeRef,
+    catalog, FieldDescriptor, FieldTarget, Multiplicity, Presence, ScalarKind, TypeDescriptor,
+    TypeKind, TypeRef,
 };
 use crate::document::{scan, Limits, Sink, Token};
 use crate::traits::XmlError;
@@ -81,6 +82,27 @@ impl UndeclaredValue {
     }
 }
 
+/// One element of a document that states `xsi:nil="true"` and whose field cannot be without a
+/// value.
+///
+/// [`nil_required_elements`] returns one for each such element, in document order.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct NilRequiredElement {
+    path: String,
+}
+
+impl NilRequiredElement {
+    /// Returns the element names from the root to the element, joined by `/`, such as
+    /// `ProfilePasswordPolicy/profile`.
+    ///
+    /// Each name is the element's local name. It has the form of
+    /// [`UndeclaredElement::path`].
+    #[must_use]
+    pub fn path(&self) -> &str {
+        &self.path
+    }
+}
+
 /// The most elements [`undeclared_elements`] and [`undeclared_values`] accept open at once,
 /// the root included, and the deepest nesting a typed read follows.
 ///
@@ -127,6 +149,8 @@ pub(crate) struct Undeclared {
     pub(crate) elements: Vec<UndeclaredElement>,
     /// What [`undeclared_values`] returns.
     pub(crate) values: Vec<UndeclaredValue>,
+    /// What [`nil_required_elements`] returns.
+    pub(crate) nil_required: Vec<NilRequiredElement>,
 }
 
 /// Returns every element of the metadata XML document `xml` that the type described by
@@ -280,8 +304,63 @@ pub fn undeclared_values(
     Ok(undeclared(descriptor, xml)?.values)
 }
 
-/// Scans `xml` once and returns both what [`undeclared_elements`] and what
-/// [`undeclared_values`] return for `descriptor`.
+/// Returns every element of the metadata XML document `xml` that states `xsi:nil="true"` and
+/// whose field, in the type described by `descriptor`, cannot be without a value, in document
+/// order.
+///
+/// An org writes an element that has no value as `<profile xsi:nil="true"/>`. A typed read,
+/// such as [`XmlSerializable::from_metadata_xml`], gives `None` for it in an optional field.
+/// In a field that is not optional it has nothing to give: it reads a string as empty, which
+/// is another document when written back, and refuses most other types. This function reports
+/// each such element, so that the type can be corrected to declare the field optional.
+///
+/// The elements are found as [`undeclared_elements`] finds them, with the same root rule and
+/// local-name comparison, and nothing is checked inside an element that function reports or
+/// does not check. A declared element is reported when its attribute `xsi:nil` is `true` or
+/// `1` and its field is not one of these:
+///
+/// | Field | A nil element is |
+/// |---|---|
+/// | [`Presence::Optional`] and [`Multiplicity::One`] | read as `None` |
+/// | a [`ScalarKind::XsiValue`] | kept, with the attribute |
+/// | [`FieldTarget::Untyped`] or [`Multiplicity::Map`] | not checked |
+///
+/// The whole text is read under [`Limits::DEFAULT`], as [`undeclared_elements`] reads it, and
+/// at most [`UNDECLARED_MAX_REPORTED`] elements are returned.
+///
+/// # Errors
+///
+/// Returns [`XmlError::Deserialize`] in the cases [`undeclared_elements`] does.
+///
+/// # Examples
+///
+/// ```
+/// # #[cfg(feature = "apex")] {
+/// use busbar_sf_types::descriptor::{nil_required_elements, Described};
+/// use busbar_sf_types::metadata::apex::ApexClass;
+///
+/// let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata"
+///     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+///     <apiVersion xsi:nil="true"/>
+/// </ApexClass>"#;
+///
+/// let nil = nil_required_elements(ApexClass::DESCRIPTOR, xml)?;
+/// assert_eq!(nil.len(), 1);
+/// assert_eq!(nil[0].path(), "ApexClass/apiVersion");
+/// # }
+/// # Ok::<(), busbar_sf_types::traits::XmlError>(())
+/// ```
+///
+/// [`XmlSerializable::from_metadata_xml`]: crate::traits::XmlSerializable::from_metadata_xml
+pub fn nil_required_elements(
+    descriptor: &'static TypeDescriptor,
+    xml: &str,
+) -> Result<Vec<NilRequiredElement>, XmlError> {
+    Ok(undeclared(descriptor, xml)?.nil_required)
+}
+
+/// Scans `xml` once and returns what [`undeclared_elements`], [`undeclared_values`] and
+/// [`nil_required_elements`] return for `descriptor`.
 ///
 /// # Errors
 ///
@@ -332,18 +411,32 @@ impl Checker {
         matches!(self.scopes.last(), Some(Scope::Value(_)))
     }
 
+    /// The path of the child `name` of the innermost open element that is checked.
+    fn path_of(&self, name: &str) -> String {
+        let mut path = self.path.join("/");
+        if !path.is_empty() {
+            path.push('/');
+        }
+        path.push_str(name);
+        path
+    }
+
     fn open(&mut self, start: &BytesStart<'_>, empty: bool) -> Result<(), XmlError> {
         let name = local_name(start);
         let checked = match self.scopes.last() {
             Some(&parent) => child_scope(parent, name, start, self.at)?,
             None => root_scope(self.descriptor, name, self.at),
         };
+        let requires_value = match self.scopes.last() {
+            Some(Scope::Fields(owner)) => owner.field(name).is_some_and(requires_value),
+            _ => false,
+        };
+        if checked.is_ok() && requires_value && states_nil(start)? {
+            let path = self.path_of(name);
+            record(&mut self.found.nil_required, NilRequiredElement { path });
+        }
         let scope = checked.unwrap_or_else(|reported| {
-            let mut path = self.path.join("/");
-            if !path.is_empty() {
-                path.push('/');
-            }
-            path.push_str(name);
+            let path = self.path_of(name);
             record(
                 &mut self.found.elements,
                 UndeclaredElement { path, reported },
@@ -494,6 +587,34 @@ fn field_scope(
         }
     };
     Ok(at.holds_type(held).map(|()| scope(held)))
+}
+
+/// Whether an element that holds `field` cannot state `xsi:nil`: the field is checked and has
+/// no way to hold an absent value.
+fn requires_value(field: &FieldDescriptor) -> bool {
+    let unchecked = field.multiplicity() == Multiplicity::Map
+        || matches!(
+            field.target(),
+            FieldTarget::Untyped | FieldTarget::Scalar(ScalarKind::XsiValue)
+        );
+    let optional =
+        field.presence() == Presence::Optional && field.multiplicity() == Multiplicity::One;
+    !unchecked && !optional
+}
+
+/// Whether the element's `xsi:nil` attribute is `true` or `1`.
+fn states_nil(start: &BytesStart<'_>) -> Result<bool, XmlError> {
+    for attribute in start.attributes() {
+        let attribute = attribute.map_err(malformed)?;
+        let key = attribute.key;
+        let is_xsi_nil = key.local_name().as_ref() == "nil"
+            && key.prefix().is_some_and(|prefix| prefix.as_ref() == "xsi");
+        if is_xsi_nil {
+            let value = unescape(&attribute.value).map_err(malformed)?;
+            return Ok(matches!(value.trim(), "true" | "1"));
+        }
+    }
+    Ok(false)
 }
 
 /// Returns the type the element's `xsi:type` attribute names, when the catalog holds a type

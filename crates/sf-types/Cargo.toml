@@ -96,6 +96,10 @@ name = "undeclared_values"
 required-features = ["full"]
 
 [[test]]
+name = "nil_required"
+required-features = ["full", "dyn-component"]
+
+[[test]]
 name = "api_versions"
 required-features = ["full", "dyn-component"]
 

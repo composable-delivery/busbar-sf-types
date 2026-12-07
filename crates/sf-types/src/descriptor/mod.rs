@@ -37,8 +37,9 @@ pub use type_ref::TypeRef;
 #[cfg(feature = "dyn-component")]
 pub(crate) use undeclared::{at::Reported, undeclared, Undeclared};
 pub use undeclared::{
-    undeclared_elements, undeclared_values, UndeclaredElement, UndeclaredValue,
-    UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN, UNDECLARED_MAX_REPORTED,
+    nil_required_elements, undeclared_elements, undeclared_values, NilRequiredElement,
+    UndeclaredElement, UndeclaredValue, UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN,
+    UNDECLARED_MAX_REPORTED,
 };
 #[cfg(feature = "api-versions")]
 pub use versions::*;

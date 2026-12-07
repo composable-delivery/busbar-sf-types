@@ -7,7 +7,7 @@ use busbar_sf_types::dyn_component::{
 };
 
 use crate::corpus_files::{corpus_documents, CorpusDocument, CORPORA};
-use crate::elements::{causes, elements, Cause};
+use crate::elements::{causes, elements, nil_as_absent, Cause};
 
 /// Why strict parsing did not produce a component.
 pub struct Refusal {
@@ -130,6 +130,13 @@ fn analyze(corpus: &'static str, document: CorpusDocument) -> Analysis {
                     places.dedup();
                     (format!("undeclared values: {}", places.join(", ")), true)
                 }
+                ParseComponentError::NilRequired(elements) => {
+                    let mut paths: Vec<&str> =
+                        elements.iter().map(|element| element.path()).collect();
+                    paths.sort_unstable();
+                    paths.dedup();
+                    (format!("nil where required: {}", paths.join(", ")), false)
+                }
                 _ => ("other refusal".to_owned(), false),
             };
             if undeclared {
@@ -160,6 +167,7 @@ fn fidelity<E>(original: &str, written: Result<String, E>) -> (Fidelity, Vec<Cau
     let (Some(before), Some(after)) = (elements(original), elements(&written)) else {
         return (Fidelity::Unreadable, Vec::new());
     };
+    let (before, after) = (nil_as_absent(before), nil_as_absent(after));
     if before == after {
         return (Fidelity::Same, Vec::new());
     }

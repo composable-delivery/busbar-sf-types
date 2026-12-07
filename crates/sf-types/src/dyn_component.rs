@@ -47,7 +47,8 @@ mod parser;
 
 use crate::component::MetadataType;
 use crate::descriptor::{
-    undeclared, Described, Reported, TypeDescriptor, Undeclared, UndeclaredElement, UndeclaredValue,
+    undeclared, Described, NilRequiredElement, Reported, TypeDescriptor, Undeclared,
+    UndeclaredElement, UndeclaredValue,
 };
 use crate::document::{check_root, Document, Limits, UpdateError};
 use crate::traits::{deserialize_unchecked, XmlError, XmlSerializable};
@@ -163,8 +164,9 @@ const UNDECLARED_DISPLAYED: usize = 10;
 ///
 /// A message is fixed text or element paths: the message of [`Xml`](Self::Xml) does not repeat
 /// the [`XmlError`], which is reachable through [`source`](std::error::Error::source), and the
-/// messages of [`Undeclared`](Self::Undeclared) and
-/// [`UndeclaredValues`](Self::UndeclaredValues) list at most the first 10 paths. No message
+/// messages of [`Undeclared`](Self::Undeclared),
+/// [`UndeclaredValues`](Self::UndeclaredValues) and [`NilRequired`](Self::NilRequired) list at
+/// most the first 10 paths. No message
 /// and no [`Debug`] output holds the text of an element; [`UndeclaredValue::text`] returns the
 /// text of an undeclared value.
 ///
@@ -194,6 +196,10 @@ pub enum ParseComponentError {
     /// The document declares nothing the type lacks, and holds elements whose text is not a
     /// value the enum of their field declares. Only the strict parses return it.
     UndeclaredValues(Vec<UndeclaredValue>),
+    /// The document declares nothing the type lacks, and holds elements that state
+    /// `xsi:nil="true"` in a field that cannot be without a value. Only the strict parses
+    /// return it.
+    NilRequired(Vec<NilRequiredElement>),
     /// The API version is not one of the
     /// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS). Only
     /// [`parse_component_strict_at`] returns it.
@@ -243,6 +249,22 @@ impl fmt::Display for ParseComponentError {
                 let found = values.iter().map(|v| (v.path(), &v.reported));
                 write_found(f, ", in: ", found)
             }
+            Self::NilRequired(elements) => {
+                f.write_str(
+                    "the document states xsi:nil for elements the type requires a value of: ",
+                )?;
+                let more = elements.len().saturating_sub(UNDECLARED_DISPLAYED);
+                for (index, element) in elements.iter().take(UNDECLARED_DISPLAYED).enumerate() {
+                    if index > 0 {
+                        f.write_str(", ")?;
+                    }
+                    f.write_str(element.path())?;
+                }
+                if more > 0 {
+                    write!(f, " and {more} more")?;
+                }
+                Ok(())
+            }
             #[cfg(feature = "api-versions")]
             Self::UnsupportedApiVersion(error) => error.fmt(f),
         }
@@ -253,7 +275,10 @@ impl std::error::Error for ParseComponentError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Xml(error) => Some(error),
-            Self::UnknownType { .. } | Self::Undeclared(_) | Self::UndeclaredValues(_) => None,
+            Self::UnknownType { .. }
+            | Self::Undeclared(_)
+            | Self::UndeclaredValues(_)
+            | Self::NilRequired(_) => None,
             #[cfg(feature = "api-versions")]
             Self::UnsupportedApiVersion(_) => None,
         }
@@ -340,7 +365,10 @@ pub fn read_component(
 /// Returns [`ParseComponentError::UnknownType`] when no enabled component type has the name,
 /// [`ParseComponentError::Undeclared`] when the document holds an element the type does not
 /// declare, [`ParseComponentError::UndeclaredValues`] when it holds no such element and holds
-/// an element whose text is not a value the enum of its field declares, and
+/// an element whose text is not a value the enum of its field declares,
+/// [`ParseComponentError::NilRequired`] when it holds neither and holds an element that states
+/// `xsi:nil="true"` in a field that cannot be without a value, as
+/// [`nil_required_elements`](crate::descriptor::nil_required_elements) finds it, and
 /// [`ParseComponentError::Xml`] when the document is not valid for the type.
 ///
 /// [`undeclared_elements`]: crate::descriptor::undeclared_elements
@@ -419,6 +447,9 @@ fn parse_declared(
     }
     if !found.values.is_empty() {
         return Err(ParseComponentError::UndeclaredValues(found.values));
+    }
+    if !found.nil_required.is_empty() {
+        return Err(ParseComponentError::NilRequired(found.nil_required));
     }
     Ok((parser.parse)(xml, &Limits::DEFAULT)?)
 }

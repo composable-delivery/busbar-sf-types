@@ -423,6 +423,12 @@ The retrieves of one org at API 66.0, 67.0 and 68.0 hold documents that the Type
 | `enableDmoCreation` and `enableSdmCreation` of `AnalyticsSettings`, `enableSwarmContributionAnalysis` and `enableSwarmSummarization` of `CaseSettings`, `enableMbrEngagementAttributeRetainProgress` of `IndustriesLoyaltySettings`, `enablePortalNotifications` of `ServiceCloudNotificationOrchestratorSettings`, `enableProActnSearchConfig` of `ServiceItsmIntelligenceUddSettings` | elements of 68.0 the declarations lack |
 | `LightningComponentBundle::fqn` | the attribute `fqn` of the root element, which the declarations lack |
 
+## New: the strict parse refuses `xsi:nil` on an element that cannot be without a value
+
+An org writes an element that has no value as `<profile xsi:nil="true"/>`. In an optional field a typed read gives `None`. In a field that is not optional it reads a string as empty, which is written back as an empty element: another document, which a validate-only deploy refuses where it accepts the original.
+
+`parse_component_strict` and `parse_component_strict_at` return `ParseComponentError::NilRequired` for such a document, with the path of each element, after the checks for undeclared elements and values. `descriptor::nil_required_elements` returns the same elements. An optional field that holds one value, an `XsiValue` and a field whose content is not checked are never reported. `parse_component` is unchanged.
+
 ## Corrected: a legacy suffix is recognised, and never given to a new file
 
 The documentation of `RegisteredType::legacy_suffix` said the legacy suffix is written in place of `suffix` when converting to the metadata format. It is the reverse: a legacy suffix is an older, mistaken suffix by which existing source files of the type are still recognised, and a new file of the type is written with `suffix`. source-deploy-retrieve replaces the legacy suffix by `suffix` when it converts such a file, except that a conversion to the source format that merges into an existing source file keeps that file's name, legacy suffix included. Two types have one, `CustomPageWebLink` (`custompageweblink`, written `weblink`) and the child type `Index` (`indexe`, written `index`). `registry::type_with_suffix` finds a type by either suffix, which its documentation now states. No behaviour changed.

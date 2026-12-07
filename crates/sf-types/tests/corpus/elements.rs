@@ -88,6 +88,33 @@ pub fn elements(xml: &str) -> Option<Vec<Element>> {
     }
 }
 
+/// Returns `elements` as they compare when an element that states `xsi:nil="true"` is taken
+/// for no element: without each such element, and without the declaration `xmlns:xsi` of the
+/// root when no attribute that is left has the prefix.
+///
+/// A validate-only deploy to the org the fixtures were retrieved from gives one result for a
+/// document with the nil element and for the document without it, so a typed write that
+/// leaves the element out writes the same component.
+pub fn nil_as_absent(mut elements: Vec<Element>) -> Vec<Element> {
+    let nil = |element: &Element| {
+        element
+            .attributes
+            .iter()
+            .any(|(name, value)| name == "xsi:nil" && matches!(value.trim(), "true" | "1"))
+    };
+    elements.retain(|element| !nil(element));
+    let uses_xsi = elements
+        .iter()
+        .flat_map(|element| &element.attributes)
+        .any(|(name, _)| name.starts_with("xsi:"));
+    if !uses_xsi {
+        if let Some(root) = elements.first_mut() {
+            root.attributes.retain(|(name, _)| name != "xmlns:xsi");
+        }
+    }
+    elements
+}
+
 fn local_name(start: &BytesStart) -> Option<String> {
     Some(start.local_name().into_inner().to_owned())
 }
@@ -215,6 +242,41 @@ mod tests {
         a.sort();
         b.sort();
         a == b
+    }
+
+    fn same_with_nil_as_absent(a: &str, b: &str) -> bool {
+        let read = |xml| nil_as_absent(elements(xml).expect("the document is readable"));
+        read(a) == read(b)
+    }
+
+    #[test]
+    fn a_nil_element_is_no_element_and_its_unused_declaration_is_dropped() {
+        let nil = r#"<R xmlns:xsi="urn:i"><a xsi:nil="true"/><b>t</b></R>"#;
+        assert!(!same(nil, "<R><b>t</b></R>"));
+        assert!(same_with_nil_as_absent(nil, "<R><b>t</b></R>"));
+    }
+
+    #[test]
+    fn an_empty_element_that_is_not_nil_is_still_a_difference() {
+        assert!(!same_with_nil_as_absent(
+            "<R><a/><b>t</b></R>",
+            "<R><b>t</b></R>"
+        ));
+        let stated_false = r#"<R xmlns:xsi="urn:i"><a xsi:nil="false"/></R>"#;
+        assert!(!same_with_nil_as_absent(stated_false, "<R/>"));
+    }
+
+    #[test]
+    fn the_xsi_declaration_is_kept_while_another_attribute_uses_it() {
+        let typed = r#"<R xmlns:xsi="urn:i"><a xsi:nil="true"/><b xsi:type="t">v</b></R>"#;
+        assert!(!same_with_nil_as_absent(
+            typed,
+            r#"<R><b xsi:type="t">v</b></R>"#
+        ));
+        assert!(same_with_nil_as_absent(
+            typed,
+            r#"<R xmlns:xsi="urn:i"><b xsi:type="t">v</b></R>"#
+        ));
     }
 
     #[test]
