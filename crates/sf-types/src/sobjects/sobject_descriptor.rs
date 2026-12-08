@@ -293,12 +293,12 @@ impl SObjectDescriptor {
     ///
     /// # Examples
     ///
-    /// ```no_run
+    /// ```
     /// # #[cfg(feature = "sobject-permission-set-assignment")] {
     /// use busbar_sf_types::sobjects::permission_set_assignment::PermissionSetAssignment;
     /// use busbar_sf_types::sobjects::Record;
     ///
-    /// let field = PermissionSetAssignment::DESCRIPTOR.field("ExpirationDate");
+    /// let field =PermissionSetAssignment::DESCRIPTOR.field("ExpirationDate");
     /// assert!(field.is_some_and(|field| field.updateable));
     /// # }
     /// ```
@@ -311,7 +311,7 @@ impl SObjectDescriptor {
     ///
     /// # Examples
     ///
-    /// ```no_run
+    /// ```
     /// # #[cfg(feature = "sobject-permission-set-assignment")] {
     /// use busbar_sf_types::sobjects::permission_set_assignment::PermissionSetAssignment;
     /// use busbar_sf_types::sobjects::Record;

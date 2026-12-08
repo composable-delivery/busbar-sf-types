@@ -1,15 +1,16 @@
 //! Typed records of standard Salesforce objects (sObjects), generated from their describe.
 //!
 //! Each listed object is one module behind its own Cargo feature, `sobject-<kebab name>`,
-//! such as `sobject-permission-set-assignment` for the module `permission_set_assignment`. The module
-//! holds what `sf-typegen` emits for the object:
+//! such as `sobject-permission-set-assignment` for the module `permission_set_assignment`. The
+//! facts of each object are those of a describe of the object, which [`SnapshotSource`] names
+//! (the snapshot). The module holds:
 //!
 //! | Item | What it is |
 //! |---|---|
 //! | `<Object>` | The record: every field an `Option`, read from the server. It implements [`Record`] |
-//! | `New<Object>` | **Only for an object the snapshot describes as `createable`**: the fields createable in the snapshot, secrets left out; a field that must be given is not an `Option`. It implements [`NewRecord`]. `Organization` and `SubscriberPackageVersion` have none: a body that can never be sent is not generated |
+//! | `New<Object>` | **Only for an object the snapshot describes as `createable`**: the fields createable in the snapshot, secrets left out; a field that must be given is not an `Option`. It implements [`NewRecord`]. `Organization` and `SubscriberPackageVersion` have none: a body that can never be sent has no type |
 //! | `<Object>Field` | One variant per field, implementing [`RecordField`]; its [`descriptor`](RecordField::descriptor) states the field's facts |
-//! | `<Object><Field>Value` | One closed enum per restricted picklist field, implementing [`ListedValue`], unless the object's declared type already has the enum (see [below](#one-type-per-salesforce-object)). A `New<Object>` field holds it; a record field holds a [`Picklist`] of it |
+//! | `<Object><Field>Value` | One closed enum per restricted picklist field, implementing [`ListedValue`], unless the object's type of [the declarations](crate#terms) already has the enum (see [below](#one-type-per-salesforce-object)). A `New<Object>` field holds it; a record field holds a [`Picklist`] of it |
 //! | `references::<Relationship>` | One [`Reference`] per reference field and listed target, behind the target's feature |
 //! | `children::<Relationship>` | One [`Children`] per named child relationship whose child is listed, behind the child's feature |
 //! | `<Object>WithoutSecrets` | Every field but the secret ones, for an object that has a secret field |
@@ -21,8 +22,7 @@
 //! described in the [`SnapshotSource`], never a guarantee.
 //!
 //! A field whose platform rule is stricter than its describe type holds a checked type of
-//! [`values`](crate::values), as `sf-typegen`'s `VALUE_TYPE_FIELDS` lists, such as
-//! `NewScratchOrgInfo.org_name: OrgName`.
+//! [`values`](crate::values), such as `NewScratchOrgInfo.org_name: OrgName`.
 //!
 //! # Relationships
 //!
@@ -38,37 +38,21 @@
 //!
 //! # One type per Salesforce object
 //!
-//! Some objects are described by both of `sf-typegen`'s inputs: the Tooling describe and a
-//! declared type, such as `PackageInstallRequest` and `SubscriberPackageVersion` in
-//! `packaging::packages` (feature `packaging`). Such an object has **one** Rust
-//! type, the declared one, and the describe adds its facts to it:
+//! `PackageInstallRequest` and `SubscriberPackageVersion` are also types of
+//! [the declarations](crate#terms), in `packaging::packages` (feature `packaging`). Each is
+//! **one** Rust type: `sobjects::package_install_request::PackageInstallRequest` is that
+//! struct, re-exported, and so is `<Object>WithoutSecrets`. The type implements both
+//! [`Described`](crate::descriptor::Described) (a
+//! [`TypeDescriptor`](crate::descriptor::TypeDescriptor)) and [`Record`] (an
+//! [`SObjectDescriptor`]), and `<Object>Field` and `New<Object>` are in the record module.
 //!
-//! | Question | Rule |
-//! |---|---|
-//! | Which objects | each `sf_typegen::categories::SOBJECTS` entry whose `declared_type` names a declared type; a metadata type that merely shares a name, such as the metadata `busbar_sf_types::PermissionSet`, is a different thing (a component, not a record) and stays a separate type |
-//! | Who writes the struct | the declarations generator, in the declared module, reading the committed describe; its value enums and `<Object>WithoutSecrets` sit beside it; `<Object>WithoutSecrets` is written beside the struct in the declared module and re-exported from the record module, as the same single type |
-//! | Who writes the rest | the sObject generator, in `sobjects::<module>`: `<Object>Field`, `New<Object>`, the descriptor static and `impl Record`, with `pub use` of the declared struct, so `sobjects::<module>::<Object>` is the same type |
-//! | A field's type | the describe's, for every field it describes (scalars, `RecordId`, [`DateTime`], `Option`, `SecretString`); the declared struct for a `complexvalue` field; the declared enum for a restricted picklist whose declared values equal the describe's, else a generated value enum |
-//! | A member only in the declaration | kept, such as `attributes` |
-//! | A disagreement | recorded as an `sf_typegen::sobjects::ToolingConflict` in the generation report, and in the changes file when a public type changes |
-//! | Features | the declared feature (`packaging`) holds the struct and pulls `secrecy`, because a secret is a `SecretString` under every feature; `sobject-<kebab> = ["packaging"]` holds the record items |
-//! | Descriptors | the type implements both [`Described`](crate::descriptor::Described) (its `TypeDescriptor`) and [`Record`] (its `SObjectDescriptor`) |
+//! The other records of this module are not types of the declarations and have an
+//! [`SObjectDescriptor`] only.
 //!
-//! # Descriptor names
+//! # A record and a metadata type of one name
 //!
-//! Each descriptor is reached through its trait, `<T as Described>::DESCRIPTOR` or
-//! `<R as Record>::DESCRIPTOR`. The statics behind them are named by family, so no two can
-//! collide even in one module:
-//!
-//! | Family | Static | Visibility |
-//! |---|---|---|
-//! | declared type ([`TypeDescriptor`](crate::descriptor::TypeDescriptor)) | `<TYPE>_DESCRIPTOR`, unchanged | `pub(crate)` |
-//! | sObject record ([`SObjectDescriptor`]) | `<OBJECT>_SOBJECT_DESCRIPTOR` | `pub` |
-//!
-//! A declared type whose screaming name ends in `_SOBJECT` would collide with a record's;
-//! `sf-typegen` refuses that generation (`SObjectGenerationError::NameCollision`). Record
-//! types live under `sobjects::` and metadata types at the crate root, so a user who wants
-//! both names one by its module:
+//! A record is under `sobjects::` and a metadata type at the crate root, so a program that
+//! wants both of the name `PermissionSet` names one by its module:
 //!
 //! ```
 //! # #[cfg(all(feature = "permissions", feature = "sobject-permission-set"))] {
@@ -94,8 +78,8 @@
 //! `Debug`, and neither `Serialize` nor `JsonSchema`, so it cannot be written to a log or a
 //! response by accident. Its `<Object>WithoutSecrets` holds every other field and is a full
 //! serde value. A field is secret when its describe type is [`FieldType::EncryptedString`] or
-//! when `sf-typegen` names it in its secret-field list; [`SObjectFieldDescriptor::secret`]
-//! states which.
+//! when Salesforce's documentation says its value grants access;
+//! [`SObjectFieldDescriptor::secret`] states which.
 //!
 //! No `New<Object>` type holds a secret. A createable secret field, such as
 //! `PackageInstallRequest.Password`, is left out of it, its descriptor says

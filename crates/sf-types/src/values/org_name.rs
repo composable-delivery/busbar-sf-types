@@ -13,10 +13,8 @@ use super::{TextPattern, CONTROL_OR_FORMAT_CHARACTER_PATTERN};
 /// `Cc` and `Cf`), every other character, non-ASCII ones among them, and a leading or trailing
 /// space. The limit of 80 characters is the length of the `Organization` object's `Name` field.
 ///
-/// The rule is the stricter of two: the framework's earlier name type allowed only these ASCII
-/// characters, and this crate's earlier rule allowed any text with no `Cc` or `Cf` character.
-/// To be confirmed: may be widened with a citation of Salesforce's documentation of
-/// `ScratchOrgInfo.OrgName`.
+/// The rule is stricter than the length limit alone: every character outside the set above is
+/// refused.
 ///
 /// Its [`FromStr`] accepts exactly the texts of at most 80 characters that [`ORG_NAME_PATTERN`]
 /// matches, by the rule of [`TextPattern`], and its JSON Schema is a string of 1 to 80

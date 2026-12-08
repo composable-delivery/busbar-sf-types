@@ -192,6 +192,11 @@ jobs:
       # The tests that parse the fixtures need every metadata type, which the default features
       # do not build.
       - run: cargo test -p busbar-sf-types --features full,dyn-component,registry,scratch-org-settings
+      # The examples in the documentation of the modules behind features the fixture tests do
+      # not enable.
+      - run: >-
+          cargo test -p busbar-sf-types --doc --features
+          apex,objects,settings,packaging,dyn-component,registry,api-versions,text-pattern,origin,sobject-active-scratch-org,sobject-apex-class,sobject-apex-trigger,sobject-organization,sobject-package-install-request,sobject-permission-set,sobject-permission-set-assignment,sobject-scratch-org-info,sobject-subscriber-package-version,sobject-user
 
   docs:
     name: Documentation
@@ -202,11 +207,18 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Build docs (deny warnings)
-        # Note: --all-features requires >8GB memory and will OOM in standard CI.
-        # Building docs without --all-features still validates doc comments.
         run: cargo doc --workspace --no-deps
         env:
           RUSTDOCFLAGS: -D warnings
+      # The features docs.rs builds with, from [package.metadata.docs.rs]: every feature but
+      # `schemars`, whose derives take the build past the memory docs.rs allows.
+      - name: Build the crate's docs with the features docs.rs uses (deny warnings)
+        run: >-
+          cargo doc -p busbar-sf-types --no-deps --features
+          full,dyn-component,registry,text-pattern,origin,sobject-active-scratch-org,sobject-apex-class,sobject-apex-trigger,sobject-organization,sobject-package-install-request,sobject-permission-set,sobject-permission-set-assignment,sobject-scratch-org-info,sobject-subscriber-package-version,sobject-user
+        env:
+          RUSTDOCFLAGS: -D warnings
+          CARGO_PROFILE_DEV_DEBUG: line-tables-only
 
   playwright:
     name: Playwright Tests

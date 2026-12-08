@@ -2,7 +2,7 @@
 //!
 //! Salesforce writes the value of a custom metadata record as
 //! `<value xsi:type="xsd:boolean">false</value>`, and an absent one as
-//! `<value xsi:nil="true"/>`. The declarations type such a field as `any`, which holds neither
+//! `<value xsi:nil="true"/>`. [The declarations](crate#terms) type such a field as `any`, which holds neither
 //! the `xsi:type` attribute nor the `xsi:nil` attribute. [`XsiValue`] holds both attributes
 //! and the element's text as written, so a document that has no other attribute and no child
 //! element on the `value` element is written back with the same `value` element.

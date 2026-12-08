@@ -5,7 +5,7 @@
 //! |---|---|---|---|
 //! | [`DurationDays`] | 1 to 30 | always | `ScratchOrgInfo.DurationDays` |
 //! | [`Features`] | `;`-separated names | always | `ScratchOrgInfo.Features` |
-//! | `Username` | an email address form, at most 80 characters | `text-pattern` | `ScratchOrgInfo.{Username, SignupUsername}`, `User.Username` (in `New…` only) |
+//! | `Username` | an email address form, at most 80 characters | `text-pattern` | `ScratchOrgInfo.Username`, `User.Username` (in `New…` only) |
 //! | `OrgName` | 1 to 80 ASCII characters | `text-pattern` | `ScratchOrgInfo.OrgName` (in `New…` only) |
 //! | `Origin` | an HTTPS origin | `origin` | `ScratchOrgInfo.LoginUrl` (on the record) |
 //!

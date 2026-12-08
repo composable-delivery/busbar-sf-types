@@ -433,6 +433,14 @@ An org writes an element that has no value as `<profile xsi:nil="true"/>`. In an
 
 The doc comment of each generated type that the Metadata API Developer Guide documents on a page of its own ends with a link to that page: 711 types. A type with no other description is introduced by one sentence that names it. The link is also in the description of the type's JSON Schema, which `schemars` takes from the doc comment. No text of the guide is in the crate.
 
+## Breaking: `MetadataType::IS_FOLDER_TYPE` and `SUPPORTS_WILDCARD` are removed
+
+No type set either constant, so each stated its default for every type: `Report`, `Dashboard`, `Document` and `EmailTemplate` were said not to be in folders. With the `registry` feature, `registry::type_named` gives a type's folder type and whether a manifest may list both the wildcard and names.
+
+## New: the prelude exports the traits that read and write
+
+`busbar_sf_types::prelude` exports `XmlSerializable`, `JsonSerializable`, `SettingsType`, `ToolingType` and `PackageComponent` beside `MetadataType`, `WithContent`, `Described` and `DeclaredEnum`.
+
 ## Corrected: a legacy suffix is recognised, and never given to a new file
 
 The documentation of `RegisteredType::legacy_suffix` said the legacy suffix is written in place of `suffix` when converting to the metadata format. It is the reverse: a legacy suffix is an older, mistaken suffix by which existing source files of the type are still recognised, and a new file of the type is written with `suffix`. source-deploy-retrieve replaces the legacy suffix by `suffix` when it converts such a file, except that a conversion to the source format that merges into an existing source file keeps that file's name, legacy suffix included. Two types have one, `CustomPageWebLink` (`custompageweblink`, written `weblink`) and the child type `Index` (`indexe`, written `index`). `registry::type_with_suffix` finds a type by either suffix, which its documentation now states. No behaviour changed.

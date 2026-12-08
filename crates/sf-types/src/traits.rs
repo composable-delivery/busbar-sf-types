@@ -1,7 +1,17 @@
-//! Core traits for type-safe Salesforce API interactions.
+//! The traits that read and write the generated types, and the error of reading and writing.
 //!
-//! These traits can be used as bounds in API client generics to enable
-//! type-safe metadata operations.
+//! | Trait | Provides | Implemented by |
+//! |---|---|---|
+//! | [`MetadataType`] | The Metadata API name, root element and `fullName` of a component | the generated types that are the document of a component, a settings type or a registry child type |
+//! | [`XmlSerializable`] | [`from_metadata_xml`](XmlSerializable::from_metadata_xml) and [`to_metadata_xml`](XmlSerializable::to_metadata_xml) | every [`MetadataType`] |
+//! | [`PackageComponent`] | [`package_member`](PackageComponent::package_member), the name a `package.xml` lists | every [`MetadataType`] |
+//! | [`JsonSerializable`] | The value as JSON and back | the settings types and the Tooling API records of the `packaging` module |
+//! | [`SettingsType`] | The key of a type in a scratch org definition and the name of its one component | the generated types of [`TypeKind::Settings`](crate::descriptor::TypeKind::Settings) |
+//! | [`ToolingType`] | The Tooling API object name of a record | the Tooling API records of the `packaging` module |
+//!
+//! [`XmlError`] is the error of the typed reads and writes, of
+//! [`Document::read`](crate::document::Document::read) and of the document checks of
+//! [`descriptor`](crate::descriptor).
 
 use crate::descriptor::UNDECLARED_MAX_DEPTH;
 use crate::document::check_root;
@@ -82,9 +92,15 @@ const XSI_NAMESPACE: &str = "http://www.w3.org/2001/XMLSchema-instance";
 /// The namespace that the `xsd` prefix of a type such as `xsd:boolean` stands for.
 const XSD_NAMESPACE: &str = "http://www.w3.org/2001/XMLSchema";
 
-/// Trait for types that support JSON serialization for scratch org definitions.
+/// A type that is written to and read from a JSON value with its own serde implementations.
+///
+/// The settings types implement it, and their JSON is what a scratch org definition holds for
+/// them; the Tooling API records of the `packaging` module implement it, and their JSON is the
+/// record. The methods are named for the first use and serialize every implementor the same
+/// way.
 pub trait JsonSerializable: Serialize + DeserializeOwned + Send + Sync + Clone + 'static {
-    /// Returns the value as the JSON that a scratch org definition holds for it.
+    /// Returns the value as JSON: for a settings type, what a scratch org definition holds for
+    /// it.
     ///
     /// # Errors
     ///
@@ -93,7 +109,8 @@ pub trait JsonSerializable: Serialize + DeserializeOwned + Send + Sync + Clone +
         serde_json::to_value(self)
     }
 
-    /// Reads a value from the JSON that a scratch org definition holds for it.
+    /// Reads a value from JSON: for a settings type, what a scratch org definition holds for
+    /// it.
     ///
     /// # Errors
     ///
@@ -126,9 +143,51 @@ pub trait SettingsType: JsonSerializable {
     const MEMBER_NAME: &'static str;
 }
 
-/// Trait for types that support XML serialization (Metadata API format).
+/// Reads and writes a [`MetadataType`] as the XML document of a Metadata API component.
+///
+/// Every [`MetadataType`] implements it. A typed write is a new document, not an edit of the
+/// text that was read: it keeps neither the order of the elements nor the comments.
+/// [`Document`](crate::document::Document) holds the text losslessly.
+///
+/// # Examples
+///
+/// ```
+/// # #[cfg(feature = "apex")] {
+/// use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
+/// use busbar_sf_types::traits::XmlSerializable;
+///
+/// let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
+///     <apiVersion>66.0</apiVersion>
+///     <status>Active</status>
+/// </ApexClass>"#;
+///
+/// let mut class = ApexClass::from_metadata_xml(xml)?;
+/// assert_eq!(class.status, Some(ApexCodeUnitStatus::Active));
+///
+/// class.status = Some(ApexCodeUnitStatus::Inactive);
+/// let written = class.to_metadata_xml()?;
+/// assert!(written.starts_with("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ApexClass xmlns="));
+/// assert!(written.contains("<status>Inactive</status>"));
+/// assert_eq!(ApexClass::from_metadata_xml(&written)?, class);
+/// # }
+/// # Ok::<(), busbar_sf_types::traits::XmlError>(())
+/// ```
 pub trait XmlSerializable: MetadataType {
-    /// Serialize to Salesforce Metadata API XML format with proper namespace.
+    /// Writes the value as the XML document of a component.
+    ///
+    /// The text starts with the XML declaration `<?xml version="1.0" encoding="UTF-8"?>` and a
+    /// newline. The root element is named
+    /// [`XML_ROOT_ELEMENT`](MetadataType::XML_ROOT_ELEMENT) and declares the default namespace
+    /// `http://soap.sforce.com/2006/04/metadata`. It declares `xmlns:xsi` and `xmlns:xsd` only
+    /// as the type's [`XSI_NAMESPACES`](MetadataType::XSI_NAMESPACES) says, and only when the
+    /// written text uses an attribute with the `xsi` prefix. An optional field that is `None`
+    /// is not written.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`XmlError::Serialize`] when the value does not serialize, when the serialized
+    /// text does not start with the root element, or when the scan for `xsi` attributes
+    /// refuses the serialized text.
     fn to_metadata_xml(&self) -> Result<String, XmlError> {
         // The root element is `XML_ROOT_ELEMENT`, not the name of the Rust struct: a document
         // type's root is the name of the registry child type it stands for.
@@ -186,7 +245,7 @@ pub trait XmlSerializable: MetadataType {
     ///
     /// # Errors
     ///
-    /// Returns [`XmlError::Deserialize`] when the document is not well-formed, passes a bound
+    /// Returns [`XmlError::Deserialize`] when the document is not well-formed, exceeds a bound
     /// of [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), has a root element of
     /// another name, has other content after the
     /// root element, is not valid for the type, or has more than
@@ -263,6 +322,17 @@ pub trait PackageComponent: MetadataType {
 }
 
 impl<T: MetadataType> PackageComponent for T {}
+
+/// The examples of the crate's README, compiled and run as documentation tests when the
+/// features they use are enabled.
+#[cfg(all(
+    doctest,
+    feature = "apex",
+    feature = "dyn-component",
+    feature = "registry"
+))]
+#[doc = include_str!("../README.md")]
+mod readme_examples {}
 
 #[cfg(all(test, feature = "ai"))]
 mod tests {

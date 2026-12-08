@@ -1,9 +1,15 @@
 //! Traits of Metadata API components: [`MetadataType`] and [`WithContent`].
 //!
-//! Only a type whose [`TypeKind`](crate::descriptor::TypeKind) is a metadata component (its
-//! chain of bases reaches `Metadata`) implements [`MetadataType`]. A nested value type such
-//! as `FlowStart` implements none of these traits: it has no name of its own in a deployment,
-//! and its [`TypeDescriptor`](crate::descriptor::TypeDescriptor) says what it is.
+//! [`MetadataType`] is implemented by every type whose
+//! [`TypeKind`](crate::descriptor::TypeKind) is
+//! [`MetadataComponent`](crate::descriptor::TypeKind::MetadataComponent) or
+//! [`Settings`](crate::descriptor::TypeKind::Settings) (its chain of bases reaches
+//! `Metadata`), and by the nested value types that are the document of a child type of
+//! [the registry](crate#terms) in source format, such as `CustomFieldTranslation`; those have
+//! a [`registry_type_name`](crate::descriptor::TypeDescriptor::registry_type_name). Any other
+//! nested value type, such as `FlowStart`, implements none of these traits: it has no name of
+//! its own in a deployment, and its
+//! [`TypeDescriptor`](crate::descriptor::TypeDescriptor) says what it is.
 
 use crate::descriptor::Described;
 use serde::{de::DeserializeOwned, Serialize};
@@ -45,12 +51,6 @@ pub trait MetadataType:
     /// The generated implementation sets it for a type that holds an `XsiValue`, directly or
     /// through its fields; every other type takes [`XsiNamespaces::Never`].
     const XSI_NAMESPACES: XsiNamespaces = XsiNamespaces::Never;
-
-    /// Whether components of this type are stored in folders.
-    const IS_FOLDER_TYPE: bool = false;
-
-    /// Whether a `package.xml` may name every component of this type with `*`.
-    const SUPPORTS_WILDCARD: bool = true;
 
     /// Returns the component's `fullName`, as the document holds it.
     ///

@@ -1,4 +1,4 @@
-//! [`RegisteredType`]: one entry of the registry.
+//! [`RegisteredType`]: one entry of [the registry](crate#terms).
 
 use super::{Adapter, Decomposition, Recomposition, Transformer};
 use crate::descriptor::TypeDescriptor;

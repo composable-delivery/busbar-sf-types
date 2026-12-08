@@ -9,13 +9,16 @@ use crate::descriptor::{UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN};
 /// deserializes a type: [`Document::parse`](super::Document::parse),
 /// [`XmlSerializable::from_metadata_xml`](crate::traits::XmlSerializable::from_metadata_xml),
 /// [`undeclared_elements`](crate::descriptor::undeclared_elements) and the functions of
-/// `dyn_component` module (the `dyn-component` feature). A text that passes a bound exactly is accepted;
-/// a text one past it is refused with the [`DocumentError`](super::DocumentError) variant
-/// that names the bound.
+/// `dyn_component` module (the `dyn-component` feature). A text exactly at a bound is
+/// accepted; a text one past it is refused with the [`DocumentError`](super::DocumentError)
+/// variant that names the bound. [`Document::parse`](super::Document::parse) returns that
+/// error; the other readers return an [`XmlError::Deserialize`](crate::traits::XmlError) whose
+/// source it is, and a parse function of `dyn_component` wraps that in its own error.
 ///
-/// [`Limits::DEFAULT`] is what each of those readers uses, except
-/// [`Document::parse_within`](super::Document::parse_within), which takes the limits as an
-/// argument. The fields are private so that a limit can be added without breaking a caller:
+/// [`Limits::DEFAULT`] is what each of those readers uses.
+/// [`Document::parse_within`](super::Document::parse_within) takes the limits as an argument,
+/// and a [`Document`](super::Document) keeps the limits it was parsed under: its
+/// [`read`](super::Document::read) and [`update`](super::Document::update) use them. The fields are private so that a limit can be added without breaking a caller:
 /// start from [`Limits::DEFAULT`], change a limit with its `with_` method, and read one with
 /// the method of its name.
 ///
@@ -44,8 +47,8 @@ impl Limits {
     /// | Limit | Value | Reason |
     /// |---|---|---|
     /// | `max_input_bytes` | 33 554 432 (32 MiB) | Over thirty times the largest metadata file of the test corpora, so a real file is never refused, and small enough that the text and a tree of it fit in memory. |
-    /// | `max_depth` | [`UNDECLARED_MAX_DEPTH`] (128) | The limit [`undeclared_elements`](crate::descriptor::undeclared_elements) has always enforced; Metadata API documents are under 20 levels deep. |
-    /// | `max_name_len` | [`UNDECLARED_MAX_NAME_LEN`] (255) | The limit [`undeclared_elements`](crate::descriptor::undeclared_elements) has always enforced; a Salesforce API name is at most 80 characters. |
+    /// | `max_depth` | [`UNDECLARED_MAX_DEPTH`] (128) | The deepest nesting a typed read can follow on the call stack; Metadata API documents are under 20 levels deep. |
+    /// | `max_name_len` | [`UNDECLARED_MAX_NAME_LEN`] (255) | The longest element name the document checks accept; a Salesforce API name is at most 80 characters. |
     /// | `max_attributes` | 64 | A metadata element has a handful of attributes (`xmlns`, `xsi:type`, `xsi:nil`); this is an order of magnitude more, and bounds the work done per tag. |
     /// | `max_nodes` | 4 000 000 | Bounds the memory of a tree independently of the byte count: a document of empty elements has a node for every four bytes. A 32 MiB indented document of real metadata holds about a million nodes. |
     pub const DEFAULT: Self = Self {

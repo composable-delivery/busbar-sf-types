@@ -44,7 +44,7 @@ pub enum UpdateError {
         expected: String,
     },
     /// The serialized value is not a document this crate reads, for instance because it is
-    /// nested deeper than [`Limits::DEFAULT`](super::Limits::DEFAULT) allows.
+    /// nested deeper than the limits the document was parsed under allow.
     #[error("the serialized value is not a document this crate reads")]
     Serialized(#[source] DocumentError),
     /// The merge did not produce a document that reads as the value: reading the result as

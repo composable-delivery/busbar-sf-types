@@ -4,8 +4,10 @@
 //! type's name is known, as text, [`parse_component`] parses the document into the generated
 //! type of that name and returns it as a [`DynComponent`].
 //!
-//! [`read_component`] reads a [`Document`] as the type that a string names, and
-//! [`update_component`] writes a [`DynComponent`] back into a [`Document`].
+//! [`parse_component_strict`] first checks that the document holds nothing the type does not
+//! declare, and `parse_component_strict_at` (with the `api-versions` feature) makes that check
+//! for an API version. [`read_component`] reads a [`Document`] as the type that a string names,
+//! and [`update_component`] writes a [`DynComponent`] back into a [`Document`].
 //!
 //! This module is behind the `dyn-component` Cargo feature, because it instantiates a
 //! deserializer for every enabled component type. A name is looked up among the types whose
@@ -13,10 +15,10 @@
 //! other unknown name.
 //!
 //! A name is a metadata component or settings type, or the name of a child type of the
-//! source-deploy-retrieve metadata registry, such as `CustomFieldTranslation`. In source format a child
-//! type is a document of its own, whose root element is the child type's name; its generated
-//! type implements [`MetadataType`] under that name, and [`DynComponent::descriptor`] returns
-//! the descriptor of that generated type.
+//! [registry](crate#terms), such as `CustomFieldTranslation`. In source format a child type
+//! is a document of its own, whose root element is the child type's name; its generated type
+//! implements [`MetadataType`] under that name, and [`DynComponent::descriptor`] returns the
+//! descriptor of that generated type.
 //!
 //! [`UnknownType`]: ParseComponentError::UnknownType
 //!
@@ -156,8 +158,8 @@ impl<T: MetadataType + fmt::Debug> DynComponent for T {
     }
 }
 
-/// How many paths the messages of [`ParseComponentError::Undeclared`] and
-/// [`ParseComponentError::UndeclaredValues`] list.
+/// How many paths the messages of [`ParseComponentError::Undeclared`],
+/// [`ParseComponentError::UndeclaredValues`] and [`ParseComponentError::NilRequired`] list.
 const UNDECLARED_DISPLAYED: usize = 10;
 
 /// The reason a document was not parsed into the component type named for it.
@@ -170,7 +172,9 @@ const UNDECLARED_DISPLAYED: usize = 10;
 /// and no [`Debug`] output holds the text of an element; [`UndeclaredValue::text`] returns the
 /// text of an undeclared value.
 ///
-/// With the `api-versions` feature, the two messages also state API versions. A document
+/// With the `api-versions` feature, the messages of [`Undeclared`](Self::Undeclared) and
+/// [`UndeclaredValues`](Self::UndeclaredValues) also state API versions; the message of
+/// [`NilRequired`](Self::NilRequired) does not. A document
 /// checked as a version before the last supported one is named with it, and each path is
 /// followed by the versions that are known to declare what it names: `(declared in 68.0)`,
 /// or, for a former field or value whose versions contain the version checked,
@@ -314,7 +318,7 @@ impl From<XmlError> for ParseComponentError {
 ///
 /// Returns [`ParseComponentError::UnknownType`] when no enabled component type has the name,
 /// and [`ParseComponentError::Xml`] when the document is not valid for the type, has a root
-/// element of another name, or passes a bound of
+/// element of another name, or exceeds a bound of
 /// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT).
 pub fn parse_component(
     type_name: &str,
@@ -347,18 +351,21 @@ pub fn read_component(
 
 /// Parses the metadata document `xml` into the generated type whose Salesforce name is
 /// `type_name`, after checking that the document holds no element and no enum value that the
-/// type does not declare.
+/// type does not declare and no `xsi:nil` in a field that needs a value.
 ///
-/// The check is [`undeclared_elements`] and [`undeclared_values`] with the type's descriptor,
-/// made in one scan of the whole text under
+/// The check is [`undeclared_elements`], [`undeclared_values`] and
+/// [`nil_required_elements`](crate::descriptor::nil_required_elements) with the type's
+/// descriptor, made in one scan of the whole text under
 /// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT); the document is deserialized only
 /// when the check finds nothing. A document whose root element has another name is reported
 /// as undeclared.
 ///
-/// Elements are reported before values: a document that holds both is refused with
-/// [`ParseComponentError::Undeclared`], which lists the elements alone, and
+/// The results are reported in the order elements, values, nil elements: a document that holds
+/// undeclared elements and undeclared values is refused with
+/// [`ParseComponentError::Undeclared`], which lists the elements alone;
 /// [`ParseComponentError::UndeclaredValues`] is returned only for a document that holds no
-/// undeclared element. [`undeclared_values`] gives the values of either document.
+/// undeclared element, and [`ParseComponentError::NilRequired`] only for one that holds
+/// neither. [`undeclared_values`] gives the values of either document.
 ///
 /// # Errors
 ///
@@ -383,14 +390,16 @@ pub fn parse_component_strict(
 
 /// Parses the metadata document `xml` into the generated type whose Salesforce name is
 /// `type_name`, after checking that the document holds no element and no enum value that the
-/// type does not declare at the API version `version`, the version the document's package
+/// type does not declare at the API version `version`, and no `xsi:nil` in a field that needs a
+/// value; `version` is the version the document's package
 /// states. Only the `api-versions` feature has this function.
 ///
 /// It is [`parse_component_strict`] with the check made by
-/// [`undeclared_elements_at`](crate::descriptor::undeclared_elements_at) and
-/// [`undeclared_values_at`](crate::descriptor::undeclared_values_at) for `version`: the check
-/// is against the types of the last supported version, less what an org is known not to
-/// declare at `version`. A type, a field or a value whose history is not known is accepted at
+/// [`undeclared_elements_at`](crate::descriptor::undeclared_elements_at),
+/// [`undeclared_values_at`](crate::descriptor::undeclared_values_at) for `version`, and the
+/// check of [`nil_required_elements`](crate::descriptor::nil_required_elements) in the same
+/// scan. The check is against the types of the last supported version, less what an org is
+/// known not to declare at `version`. A type, a field or a value whose history is not known is accepted at
 /// every supported version, and an element or a value that an org declared only at earlier
 /// versions is refused at every version, because the types do not hold it. A document whose
 /// type an org is known not to declare at `version` is reported as undeclared.
@@ -472,9 +481,13 @@ fn parse_declared(
 /// [`UpdateError::Serialized`] when the serialized component is not a document this crate
 /// reads, [`UpdateError::Namespace`] when a prefix declaration or an attribute the update
 /// writes is bound to another namespace in the document, [`UpdateError::ExceedsLimits`] when
-/// the result passes the [`Limits`] the document was parsed under,
+/// the result exceeds the [`Limits`] the document was parsed under,
 /// and [`UpdateError::NotApplied`] when the result lost content of the document or does not
 /// read back as the component. The document is unchanged when an error is returned.
+///
+/// The serialized component is first parsed as a [`Document`] under
+/// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), to find its root element; the
+/// update then reads the serialized texts under the limits of `document`.
 pub fn update_component(
     document: &mut Document,
     component: &dyn DynComponent,

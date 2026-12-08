@@ -24,15 +24,19 @@ pub struct Catalog {
 ///
 /// # Examples
 ///
-/// ```no_run
+/// ```
+/// # #[cfg(feature = "apex")] {
 /// let catalog = busbar_sf_types::descriptor::catalog();
 /// let components = catalog
 ///     .types()
 ///     .iter()
 ///     .filter(|t| t.kind().is_metadata_component())
 ///     .count();
-/// println!("{components} metadata component types compiled in");
-/// println!("{}", serde_json::to_string_pretty(&catalog)?);
+/// assert!(components > 0);
+/// let apex_class = catalog.types_named("ApexClass").next().expect("ApexClass is compiled in");
+/// assert_eq!(apex_class.feature(), "apex");
+/// assert!(serde_json::to_string_pretty(&catalog)?.contains("\"ApexClass\""));
+/// # }
 /// # Ok::<(), serde_json::Error>(())
 /// ```
 #[must_use]

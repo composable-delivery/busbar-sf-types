@@ -10,7 +10,7 @@ use std::str::FromStr;
 /// `Date` holds it.
 ///
 /// Salesforce's WSDL distinguishes `xsd:date`, `xsd:dateTime` and `xsd:time`, but the
-/// TypeScript declarations write all three as `Date`, so a field may hold any of them. The
+/// TypeScript [declarations](crate#terms) write all three as `Date`, so a field may hold any of them. The
 /// text is read as:
 ///
 /// - a calendar date when it is exactly `YYYY-MM-DD`, such as `2024-01-15`;

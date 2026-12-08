@@ -9,7 +9,7 @@
 //! it was.
 //!
 //! The text is read under [`Limits`], which bound its size, depth, names, attributes and
-//! nodes. [`DocumentError`] says which bound a text passed, or that it is not a document this
+//! nodes. [`DocumentError`] says which bound a text exceeded, or that it is not a document this
 //! crate reads. [`UpdateError`] says why an update was refused.
 //!
 //! # Examples
@@ -238,6 +238,52 @@ impl Document {
     /// stand directly inside an element that is replaced whole, or whose text changes, are the
     /// value of the element and are replaced with it.
     ///
+    /// After `Ok` the document reads as a value that serializes to the same text as `value`,
+    /// and the document equals the document parsed from its own text. Updating a document
+    /// with the value it reads leaves [`to_xml`](Self::to_xml) unchanged, and updating it
+    /// twice with one value is the same as updating it once. The document is unchanged when
+    /// the call returns an error.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # #[cfg(feature = "apex")] {
+    /// use busbar_sf_types::document::Document;
+    /// use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
+    ///
+    /// let mut document = Document::parse(
+    ///     "<ApexClass xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n\
+    ///      \t<!-- kept -->\n\t<status>Active</status>\n\t<apiVersion>66.0</apiVersion>\n</ApexClass>\n",
+    /// )?;
+    /// let mut class: ApexClass = document.read()?;
+    /// class.status = Some(ApexCodeUnitStatus::Deleted);
+    /// document.update(&class)?;
+    /// assert_eq!(
+    ///     document.to_xml(),
+    ///     "<ApexClass xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n\
+    ///      \t<!-- kept -->\n\t<status>Deleted</status>\n\t<apiVersion>66.0</apiVersion>\n</ApexClass>\n",
+    /// );
+    /// # }
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// Returns [`UpdateError::RootMismatch`] when the local name of the root element is not
+    /// [`T::XML_ROOT_ELEMENT`](MetadataType::XML_ROOT_ELEMENT), [`UpdateError::Read`] when
+    /// the document does not read as `T`, which includes a document nested deeper than
+    /// [`UNDECLARED_MAX_DEPTH`](crate::descriptor::UNDECLARED_MAX_DEPTH) elements whatever its
+    /// limits allow, [`UpdateError::Serialize`] when a value does not
+    /// serialize, [`UpdateError::Serialized`] when a serialized text is not a document
+    /// that [`parse_within`](Self::parse_within) reads under the limits of the document, for
+    /// instance because it is nested deeper than they allow, [`UpdateError::Namespace`]
+    /// when a prefix the update writes is bound to another namespace in the document,
+    /// [`UpdateError::ExceedsLimits`] when the result exceeds the limits of the document, and
+    /// [`UpdateError::NotApplied`] when the result lost content of the document that the
+    /// merge did not remove, or does not read back as the value.
+    ///
+    /// # How child elements are merged
+    ///
     /// The child elements of an element are merged in groups of one local name, and a
     /// namespace prefix does not make a name differ:
     ///
@@ -270,6 +316,8 @@ impl Document {
     ///   An element that is a leaf in `base`, in `new` and in the document is merged in place,
     ///   and its comments and processing instructions go with its text when the text changes.
     ///
+    /// # Attributes
+    ///
     /// The attributes of an element are merged one at a time, and the attributes of the root
     /// element like those of any element, except for the namespace declarations. An attribute
     /// of the document that `base` does not have is content `T` does not declare, and stays
@@ -279,6 +327,8 @@ impl Document {
     /// whatever prefix each of the three documents binds to that namespace, and are written
     /// with the prefix the document binds, or with the prefix of `new` and a declaration on
     /// the root when it binds none.
+    ///
+    /// # Layout of inserted elements
     ///
     /// An item is removed with the whitespace that precedes it, so a removal leaves no blank
     /// line. A new item is inserted after the element that precedes it in the order of the
@@ -311,6 +361,8 @@ impl Document {
     /// element inserted or replaced, a line ending and an indentation of at most 16 bytes for
     /// each level of its depth. Two runs of text that a removal leaves side by side become
     /// one.
+    ///
+    /// # Namespaces
     ///
     /// The name of an inserted element is written in the namespace that the document uses for
     /// the elements of the type. It has no prefix when the root element of the document has
@@ -356,6 +408,8 @@ impl Document {
     /// An element that is changed in place keeps its name, and a name that is already written
     /// in the document is not checked.
     ///
+    /// # Checks on the result
+    ///
     /// The result is built apart from the document and checked before it replaces the
     /// document:
     ///
@@ -377,59 +431,13 @@ impl Document {
     ///   return in a text, the result must serialize to what the serialized value reads back
     ///   as.
     ///
-    /// After `Ok` the document reads as a value that serializes to the same text as `value`,
-    /// and the document equals the document parsed from its own text. Updating a document
-    /// with the value it reads leaves [`to_xml`](Self::to_xml) unchanged, and updating it
-    /// twice with one value is the same as updating it once. The document is unchanged when
-    /// the call returns an error. The result does not depend on the hash values that the
-    /// merge compares items by, which are made with a random state for each update.
+    /// # Memory
     ///
     /// At its peak an update holds four trees: the document, the copy that the merge changes
     /// and replaces the document with, and the trees parsed from the two serialized texts. The
     /// two parsed trees are read under the limits of the document, so each has at most
     /// [`max_nodes`](Limits::max_nodes) nodes, and the copy has the nodes of the document plus
     /// the nodes the merge adds, which its limits are checked against when the merge ends.
-    /// When the merge ends it moves the nodes of the copy into a second list, so for that step
-    /// the node list of the copy is held twice, and the nodes the merge removed are freed
-    /// there.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # #[cfg(feature = "apex")] {
-    /// use busbar_sf_types::document::Document;
-    /// use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
-    ///
-    /// let mut document = Document::parse(
-    ///     "<ApexClass xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n\
-    ///      \t<!-- kept -->\n\t<status>Active</status>\n\t<apiVersion>66.0</apiVersion>\n</ApexClass>\n",
-    /// )?;
-    /// let mut class: ApexClass = document.read()?;
-    /// class.status = Some(ApexCodeUnitStatus::Deleted);
-    /// document.update(&class)?;
-    /// assert_eq!(
-    ///     document.to_xml(),
-    ///     "<ApexClass xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n\
-    ///      \t<!-- kept -->\n\t<status>Deleted</status>\n\t<apiVersion>66.0</apiVersion>\n</ApexClass>\n",
-    /// );
-    /// # }
-    /// # Ok::<(), Box<dyn std::error::Error>>(())
-    /// ```
-    ///
-    /// # Errors
-    ///
-    /// Returns [`UpdateError::RootMismatch`] when the local name of the root element is not
-    /// [`T::XML_ROOT_ELEMENT`](MetadataType::XML_ROOT_ELEMENT), [`UpdateError::Read`] when
-    /// the document does not read as `T`, which includes a document nested deeper than
-    /// [`UNDECLARED_MAX_DEPTH`](crate::descriptor::UNDECLARED_MAX_DEPTH) elements whatever its
-    /// limits allow, [`UpdateError::Serialize`] when a value does not
-    /// serialize, [`UpdateError::Serialized`] when a serialized text is not a document
-    /// that [`parse_within`](Self::parse_within) reads under the limits of the document, for
-    /// instance because it is nested deeper than they allow, [`UpdateError::Namespace`]
-    /// when a prefix the update writes is bound to another namespace in the document,
-    /// [`UpdateError::ExceedsLimits`] when the result passes the limits of the document, and
-    /// [`UpdateError::NotApplied`] when the result lost content of the document that the
-    /// merge did not remove, or does not read back as the value.
     pub fn update<T: MetadataType>(&mut self, value: &T) -> Result<(), UpdateError> {
         if self.root_local_name() != T::XML_ROOT_ELEMENT {
             return Err(UpdateError::RootMismatch {

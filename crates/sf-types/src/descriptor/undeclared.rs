@@ -103,10 +103,11 @@ impl NilRequiredElement {
     }
 }
 
-/// The most elements [`undeclared_elements`] and [`undeclared_values`] accept open at once,
-/// the root included, and the deepest nesting a typed read follows.
+/// The most elements the document checks accept open at once, the root included, and the
+/// deepest nesting a typed read follows.
 ///
-/// A document nested deeper is an error for both functions. A typed read
+/// The document checks are [`undeclared_elements`], [`undeclared_values`] and
+/// [`nil_required_elements`]. A document nested deeper is an error for each. A typed read
 /// ([`Document::read`](crate::document::Document::read),
 /// [`Document::update`](crate::document::Document::update),
 /// [`XmlSerializable::from_metadata_xml`](crate::traits::XmlSerializable::from_metadata_xml))
@@ -115,14 +116,14 @@ impl NilRequiredElement {
 /// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT) has this value as its `max_depth`.
 pub const UNDECLARED_MAX_DEPTH: usize = 128;
 
-/// The longest local name, in bytes, that [`undeclared_elements`] and [`undeclared_values`]
-/// accept for an element.
+/// The longest local name, in bytes, that the document checks accept for an element.
 ///
-/// A document holding an element with a longer name is an error.
+/// The document checks are [`undeclared_elements`], [`undeclared_values`] and
+/// [`nil_required_elements`]. A document holding an element with a longer name is an error.
 pub const UNDECLARED_MAX_NAME_LEN: usize = 255;
 
-/// The most elements [`undeclared_elements`] returns, and the most [`undeclared_values`]
-/// returns.
+/// The most results each of [`undeclared_elements`], [`undeclared_values`] and
+/// [`nil_required_elements`] returns.
 ///
 /// When a result reaches this length the function records no more, so a result of exactly
 /// this length may be incomplete.

@@ -1,4 +1,4 @@
-//! [`Username`], a Salesforce user name such as a scratch org's `SignupUsername`.
+//! [`Username`], a Salesforce user name such as `admin@example.com`.
 
 use std::fmt;
 use std::str::FromStr;
@@ -15,11 +15,8 @@ use super::{TextPattern, CONTROL_OR_FORMAT_CHARACTER_PATTERN};
 /// `Cc` and `Cf`), every space and other character, non-ASCII ones among them, a second `@`,
 /// and a domain with no `.`, such as `a@b`.
 ///
-/// The rule is the stricter of two: the framework's earlier user name type allowed only these
-/// ASCII characters (and a domain with no `.`), and this crate's earlier rule required the
-/// dotted domain but allowed any character outside `Cc`, `Cf` and `Z`. To be confirmed: may be
-/// widened with a citation of Salesforce's documentation, which may accept forms of an email
-/// address, such as a quoted local part, that this type refuses.
+/// The rule is stricter than the grammar of an email address: forms such as a quoted local
+/// part are refused, though Salesforce may accept them.
 ///
 /// The text is held as given. Salesforce compares user names without regard to case; this
 /// type's `Eq`, `Ord` and `Hash` compare the text exactly.

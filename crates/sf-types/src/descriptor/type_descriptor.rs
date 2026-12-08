@@ -12,8 +12,8 @@ use serde::Serialize;
 /// sObject descriptors are built.
 ///
 /// The [`fields`](Self::fields) are every field of the generated struct, in declaration order,
-/// including those merged in from the [`bases`](Self::bases): a type written in TypeScript as
-/// `Metadata & { ... }` has `Metadata`'s `fullName` as its first field. An enum has no fields;
+/// including those merged in from the [`bases`](Self::bases): a type that
+/// [the declarations](crate#terms) write as `Metadata & { ... }` has `Metadata`'s `fullName` as its first field. An enum has no fields;
 /// it has [`declared_values`](Self::declared_values), which a struct has none of.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -236,7 +236,7 @@ impl TypeDescriptor {
         self.declared_values
     }
 
-    /// Returns the name of the type of the source-deploy-retrieve registry whose entry
+    /// Returns the name of the type of [the registry](crate#terms) whose entry
     /// describes the document of this type: its directory and its file suffix.
     ///
     /// | Type | Name |
@@ -319,11 +319,12 @@ impl TypeDescriptor {
 
 /// What kind of Salesforce type a generated type is.
 ///
-/// The generator decides the kind from the TypeScript declarations and the source-deploy-retrieve
-/// registry: a struct is a metadata component when its chain of bases reaches the declaration
-/// named `Metadata`, unless the generator's list of abstract metadata bases names it, and a
-/// metadata component is a [`Settings`](Self::Settings) type when its name ends in `Settings`
-/// and the registry lists no type of that name.
+/// The kind follows from [the declarations](crate#terms) and [the registry](crate#terms): a
+/// struct is a metadata component when its chain of bases reaches the declaration named
+/// `Metadata`, unless it is one of the abstract metadata bases, which are listed by name, and
+/// a metadata component is a [`Settings`](Self::Settings) type when its name ends in
+/// `Settings` and the registry lists no type of that name; `IndustriesManufacturingSettings`
+/// is a settings type although the registry lists its name.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[serde(rename_all = "snake_case")]
@@ -362,6 +363,11 @@ pub enum TypeKind {
     MetadataBase,
     /// A struct that appears only inside other types, such as `FlowStart` inside `Flow`: its
     /// bases do not reach `Metadata`, and it has no name of its own in a deployment.
+    ///
+    /// A nested value type that is the document of a child type of
+    /// [the registry](crate#terms) in source format, such as `CustomFieldTranslation`, has a
+    /// [`registry_type_name`](TypeDescriptor::registry_type_name) and implements
+    /// [`component::MetadataType`](crate::component::MetadataType) under that name.
     NestedValue,
     /// An enum generated from a union of string literals, such as `FieldType`.
     Enum,

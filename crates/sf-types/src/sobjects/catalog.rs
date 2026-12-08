@@ -51,11 +51,14 @@ impl SObjectCatalog {
     ///
     /// # Examples
     ///
-    /// ```no_run
+    /// ```
     /// use busbar_sf_types::sobjects::{catalog, SObjectApi};
     ///
     /// let object = catalog().object(SObjectApi::Rest, "PermissionSetAssignment");
-    /// println!("{:?}", object.map(|object| object.feature));
+    /// # #[cfg(feature = "sobject-permission-set-assignment")]
+    /// assert_eq!(object.map(|object| object.feature), Some("sobject-permission-set-assignment"));
+    /// # #[cfg(not(feature = "sobject-permission-set-assignment"))]
+    /// assert!(object.is_none());
     /// ```
     #[must_use]
     pub fn object(&self, api: SObjectApi, api_name: &str) -> Option<&'static SObjectDescriptor> {
@@ -73,14 +76,16 @@ impl SObjectCatalog {
     ///
     /// # Examples
     ///
-    /// ```no_run
+    /// ```
     /// use busbar_sf_types::record_id::RecordId;
     /// use busbar_sf_types::sobjects::catalog;
     ///
     /// let id: RecordId = "0Pa000000000001".parse()?;
-    /// for object in catalog().objects_with_key_prefix(id.key_prefix()) {
-    ///     println!("{}", object.api_name);
-    /// }
+    /// let objects = catalog().objects_with_key_prefix(id.key_prefix());
+    /// # #[cfg(feature = "sobject-permission-set-assignment")]
+    /// assert!(objects.iter().any(|object| object.api_name == "PermissionSetAssignment"));
+    /// # #[cfg(not(feature = "sobject-permission-set-assignment"))]
+    /// assert!(objects.is_empty());
     /// # Ok::<(), busbar_sf_types::record_id::ParseRecordIdError>(())
     /// ```
     #[must_use]

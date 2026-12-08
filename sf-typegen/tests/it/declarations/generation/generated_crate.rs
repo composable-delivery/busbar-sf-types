@@ -10,7 +10,7 @@
 
 use crate::generated::{fixture, named, package, sources};
 use sf_typegen::declarations::{
-    DeclarationSource, DeclarationSources, Generation, OutputCrate, HAND_WRITTEN_MODULES,
+    DeclarationSource, DeclarationSources, Generation, OutputCrate, CRATE_DOC, HAND_WRITTEN_MODULES,
 };
 use sf_typegen::schema_additions::Omissions;
 use std::fs;
@@ -144,6 +144,8 @@ fn fixture_crate_with(
     for module in hand_written_paths(&hand_written) {
         copy(&hand_written.join(&module), &src.join(&module));
     }
+    // The generated `lib.rs` includes the hand-written crate documentation.
+    copy(&hand_written.join(CRATE_DOC), &src.join(CRATE_DOC));
     let generation = configure(sources([DeclarationSource::all_under_root(
         package("fixture"),
         fixture(declarations),

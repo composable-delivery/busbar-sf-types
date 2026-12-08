@@ -1,0 +1,134 @@
+Rust types for Salesforce metadata: the documents of the Metadata API, org settings,
+packaging records and a few standard objects, with the facts about each type as data.
+
+The metadata types are generated from the TypeScript declarations Salesforce publishes in
+the npm packages `@salesforce/types` and `@salesforce/packaging`, for the API version
+[`API_VERSION`]. The standard-object records are generated from an org's describe of each
+object. The types hold data and convert it; the crate has no HTTP client and calls no API.
+
+# Reading and writing a metadata document
+
+A metadata type reads the XML document of a component and writes one. The functions are
+those of [`XmlSerializable`](traits::XmlSerializable), which every type that is a document
+implements.
+
+```
+# #[cfg(feature = "apex")] {
+use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
+use busbar_sf_types::traits::XmlSerializable;
+
+let xml = r#"<?xml version="1.0" encoding="UTF-8"?>
+<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <status>Active</status>
+</ApexClass>"#;
+
+let mut class = ApexClass::from_metadata_xml(xml)?;
+assert_eq!(class.status, Some(ApexCodeUnitStatus::Active));
+
+class.status = Some(ApexCodeUnitStatus::Inactive);
+let written = class.to_metadata_xml()?;
+assert!(written.contains("<status>Inactive</status>"));
+assert!(written.contains("<apiVersion>66.0</apiVersion>"));
+# }
+# Ok::<(), busbar_sf_types::traits::XmlError>(())
+```
+
+A typed write is a new document: it does not keep the order of the elements, the comments
+or the empty elements of the text that was read. To change a document and keep the rest of
+it as written, hold it as a [`Document`](document::Document):
+
+```
+# #[cfg(feature = "apex")] {
+use busbar_sf_types::document::Document;
+use busbar_sf_types::metadata::apex::ApexClass;
+
+let xml = "<?xml version=\"1.0\"?>\n<ApexClass xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n\
+    <status>Active</status>\n    <apiVersion>66.0</apiVersion>\n</ApexClass>\n";
+
+let mut document = Document::parse(xml)?;
+let mut class: ApexClass = document.read()?;
+class.api_version = "67.0".parse().expect("a decimal");
+document.update(&class)?;
+assert_eq!(document.to_xml(), xml.replace("66.0", "67.0"));
+# }
+# Ok::<(), Box<dyn std::error::Error>>(())
+```
+
+When the type of a document is known only as text, such as the name of the directory a file
+was found in, the `dyn-component` feature parses it by name; `dyn_component` is the module.
+The `registry` feature gives the directory, file suffix and child types of each metadata
+type; `registry` is the module.
+
+# Modules
+
+| Module | Holds | Compiled with |
+|---|---|---|
+| [`metadata`] | The types of the Metadata API, one module for each category, such as `metadata::apex` | the feature named for the category, such as `apex` |
+| [`settings`] | Org settings types, and the `settings` object of a scratch org definition | `settings`, `scratch-org-settings` |
+| [`packaging`] | Tooling API records and requests of packaging | `packaging` |
+| [`cross_category`] | One module for each type whose contents span categories | the features of the categories it spans |
+| `common` | The types that two or more categories use | `common`, a default feature that every category feature enables |
+| [`traits`], [`component`] | The traits the generated types implement: reading and writing XML and JSON, and the name, directory and suffix of a component | always |
+| [`document`] | [`Document`](document::Document), a metadata document held as a lossless tree, and the limits a text is read under | always |
+| `dyn_component` | Parsing, checking and updating a document as the type a string names | `dyn-component` |
+| [`descriptor`] | The name, kind, module, feature and fields of each generated type as static data, the [`catalog`](descriptor::catalog) of all of them, and the checks of a document against a type | always; the API versions of a type, field or enum value with `api-versions` |
+| `registry` | The metadata types of Salesforce's source-deploy-retrieve registry: names, directories, suffixes, child types | `registry` |
+| [`sobjects`] | Typed records of standard objects, and the facts of each field | the vocabulary always; each object with its `sobject-…` feature |
+| [`values`] | Checked values, such as a user name or an org's origin | some always, the rest with `text-pattern` or `origin` |
+| [`record_id`] | Record IDs and key prefixes | always |
+| [`temporal_value`], `xsi_value`, [`declared_enum`] | The types of fields that hold a date or time, a value with an `xsi:type`, and the trait of every generated enum | `xsi_value` with the features of the types that hold one |
+| `schema_registry` | The JSON Schema of each enabled type, by name | `schemars` |
+| [`prelude`] | The traits and every enabled generated type, for a glob import | always |
+
+Every generated type whose Rust name no other generated type has is also exported at the
+crate root, so `busbar_sf_types::ApexClass` and `busbar_sf_types::metadata::apex::ApexClass`
+are one type. A type that shares its name with a type of another module is named by its
+module path only.
+
+# Cargo features
+
+The default feature is `common`. Nothing else is enabled by default, so a dependency names
+the categories it uses:
+
+```toml
+[dependencies]
+busbar-sf-types = { version = "0.0.2", features = ["apex", "objects", "dyn-component"] }
+```
+
+| Feature | Enables |
+|---|---|
+| one for each category, such as `apex`, `objects`, `flows`, `permissions` | The module of that category under [`metadata`], and the features of the categories its types refer to. [`catalog().features()`](descriptor::Catalog::features) lists them all, and each [`TypeDescriptor`](descriptor::TypeDescriptor) names its own |
+| `settings`, `scratch-org-settings` | The org settings types an org with no added feature supports; every settings type and the typed `settings` object of a scratch org definition |
+| `packaging` | The Tooling API records and requests of packaging |
+| `full` | Every category, `settings`, `scratch-org-settings`, `packaging` and `api-versions`. It does not enable `dyn-component`, `registry`, `schemars`, `text-pattern`, `origin` or any `sobject-…` feature |
+| `dyn-component` | `dyn_component`. It instantiates a deserializer for every enabled document type, which is why `full` leaves it out |
+| `registry` | `registry` |
+| `api-versions` | The API versions in which an org is known to declare a type, a field or an enum value, the constant `SUPPORTED_API_VERSIONS`, and the checks of a document as the API version its package states |
+| `schemars` | [`schemars::JsonSchema`](https://docs.rs/schemars) on every generated type, and `schema_registry`, whose `schema_for_type` returns the schema of the enabled type a string names. The documentation on docs.rs is built without this feature, because deriving a schema for every type takes the build past the memory docs.rs allows |
+| `text-pattern`, `origin` | The checked values of [`values`] that need the `regex`, `url` and `http` crates |
+| `sobject-…`, such as `sobject-user` | The typed record of one standard object in [`sobjects`] |
+| `deployments`, `package-dev`, `org-shape` and the other bundles | A set of category features for one kind of work; `Cargo.toml` lists what each enables |
+
+Compiling every category takes several minutes and several gigabytes of memory. Enable the
+categories a program uses.
+
+# Descriptions of the types
+
+Every type generated from the declarations implements
+[`Described`](descriptor::Described), whose descriptor states the type's Salesforce name, its
+kind, its module and feature, and each field's wire name, type and whether it is required.
+[`catalog`](descriptor::catalog) lists the descriptors of the enabled types. A type that the
+Metadata API Developer Guide documents on a page of its own links to that page from its
+documentation here.
+
+# Terms
+
+- **The declarations** are the TypeScript declarations of `@salesforce/types` and
+  `@salesforce/packaging` that the metadata types are generated from.
+- **The registry** is `metadataRegistry.json` of Salesforce's
+  [source-deploy-retrieve](https://github.com/forcedotcom/source-deploy-retrieve) library,
+  which states the directory, suffix and file layout of each metadata type in a project.
+- **A document type** is a generated type that is the root of a metadata file: a metadata
+  component, a settings type, or a child type that source format writes as a file of its
+  own, such as `CustomField`.

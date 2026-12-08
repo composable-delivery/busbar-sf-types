@@ -1,6 +1,6 @@
 //! Static descriptions of the generated types: their names, kinds, modules, features and fields.
 //!
-//! Every type this crate generates implements [`Described`], whose
+//! Every type generated from [the declarations](crate#terms) implements [`Described`], whose
 //! [`DESCRIPTOR`](Described::DESCRIPTOR) is a [`TypeDescriptor`]: the type's Rust name, its
 //! Salesforce name, its [`TypeKind`], the module and Cargo feature that hold it, its direct
 //! bases, and one [`FieldDescriptor`] per field. A field's [`FieldTarget`] is either another
@@ -13,8 +13,53 @@
 //! crate's `[features]` table. All of it is `&'static` data built at compile time; nothing is
 //! allocated or registered at run time.
 //!
+//! The records of [`sobjects`](crate::sobjects) have an
+//! [`SObjectDescriptor`](crate::sobjects::SObjectDescriptor) instead.
+//!
 //! The descriptors state facts only. Grouping, reachability and any other analysis over them
 //! belongs to the software that reads them.
+//!
+//! # Checking a document against a type
+//!
+//! Three functions check the text of a metadata document against the descriptor of the type
+//! it should be, without deserializing it:
+//!
+//! | Function | Finds |
+//! |---|---|
+//! | [`undeclared_elements`] | an element that is not a field of its parent's type |
+//! | [`undeclared_values`] | an element whose text is not a value of the enum its field holds |
+//! | [`nil_required_elements`] | an element that states `xsi:nil="true"` in a field that cannot be without a value |
+//!
+//! Each returns its findings in document order, with the path of each element, and a typed
+//! read does not report them: it ignores an undeclared element and fails at the first
+//! undeclared value. All three read the text under
+//! [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), accept at most
+//! [`UNDECLARED_MAX_DEPTH`] open elements and names of at most [`UNDECLARED_MAX_NAME_LEN`]
+//! bytes, and return at most [`UNDECLARED_MAX_REPORTED`] findings.
+//!
+//! With the `api-versions` feature, `undeclared_elements_at` and `undeclared_values_at` make
+//! the first two checks for an `ApiVersion`, so that an element or value an org declares only
+//! at another version is found; `ApiVersion`, `VersionRange` and `MemberVersions` state the
+//! versions of a type, field or value.
+//!
+//! ```
+//! # #[cfg(feature = "apex")] {
+//! use busbar_sf_types::descriptor::{undeclared_elements, undeclared_values, Described};
+//! use busbar_sf_types::metadata::apex::ApexClass;
+//!
+//! let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
+//!     <apiVersion>66.0</apiVersion>
+//!     <status>Retired</status>
+//!     <packageName>unknown</packageName>
+//! </ApexClass>"#;
+//!
+//! let elements = undeclared_elements(ApexClass::DESCRIPTOR, xml)?;
+//! assert_eq!(elements[0].path(), "ApexClass/packageName");
+//! let values = undeclared_values(ApexClass::DESCRIPTOR, xml)?;
+//! assert_eq!(values[0].path(), "ApexClass/status");
+//! # }
+//! # Ok::<(), busbar_sf_types::traits::XmlError>(())
+//! ```
 
 mod catalog;
 mod described;

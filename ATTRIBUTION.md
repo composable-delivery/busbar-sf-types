@@ -11,6 +11,30 @@ The types in this crate are generated from:
 - **Original License**: BSD-3-Clause
 - **Copyright**: Salesforce, Inc.
 
+## Packaging Types
+
+The types of the `packaging` module are generated from:
+
+- **npm Package**: [@salesforce/packaging](https://www.npmjs.com/package/@salesforce/packaging)
+- **Source Repository**: [forcedotcom/packaging](https://github.com/forcedotcom/packaging)
+- **Original License**: Apache-2.0
+- **Copyright**: Salesforce, Inc.
+
+## Object Describes
+
+The records of the `sobjects` module, and the picklist values of the packaging records, are generated from the describe results of standard objects that an org returns, kept in `sf-typegen/describe/`:
+
+- **Source**: the sObject describe of the REST and Tooling APIs of one Salesforce org
+- **Kept**: the names, types and capabilities of the fields of the objects listed; no record of the org
+
+## Documentation Links
+
+A generated type links to its page of the Metadata API Developer Guide. The links are read from the index of pages Salesforce publishes at `https://developer.salesforce.com/docs/llms-platform-obj-meta-tool.txt`:
+
+- **Kept**: `sf-typegen/schema/documentation-pages.json` holds the title of the guide and the URL of each page
+- **Not kept**: no text of the documentation is in this repository or in the crate
+- **Copyright**: the documentation is © Salesforce, Inc.
+
 ## Metadata Type Registry
 
 The table of metadata types in the `registry` module is generated from a file of Salesforce's source-deploy-retrieve library:
@@ -74,16 +98,7 @@ Codegen by Muselab LLC
 
 ## Version Tracking
 
-Each version of this crate corresponds to a specific version of `@salesforce/types`. The crate version is aligned with the npm package version:
-
-- `@salesforce/types@1.0.0` → crate `1.0.0`
-- `@salesforce/types@1.1.0` → crate `1.1.0`
-- `@salesforce/types@1.1.0` (with codegen fixes) → crate `1.1.1` (patch)
-
-You can find which @salesforce/types version generated your types by:
-1. Checking the crate version in your Cargo.toml
-2. Looking at the git commit that introduced the version
-3. Checking `.typegen-reports/salesforce_types_version.txt` in this repository
+The crate has its own version; it does not follow the version of `@salesforce/types`. The versions of the npm packages a release was generated from are those `package-lock.json` holds at the release's commit, and `busbar_sf_types::API_VERSION` is the Salesforce API version of the types.
 
 ## License
 

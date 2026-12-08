@@ -109,9 +109,19 @@ impl FieldDescriptor {
 /// # Examples
 ///
 /// ```
-/// use busbar_sf_types::descriptor::Presence;
+/// # #[cfg(feature = "apex")] {
+/// use busbar_sf_types::descriptor::{Described, Multiplicity, Presence};
+/// use busbar_sf_types::metadata::apex::ApexClass;
 ///
-/// assert_ne!(Presence::Optional, Presence::Required);
+/// let api_version = ApexClass::DESCRIPTOR.field("apiVersion").expect("ApexClass has apiVersion");
+/// assert_eq!(api_version.presence(), Presence::Required);
+/// assert_eq!(api_version.multiplicity(), Multiplicity::One);
+///
+/// let status = ApexClass::DESCRIPTOR.field("status").expect("ApexClass has status");
+/// assert_eq!(status.presence(), Presence::Optional);
+/// let target = status.target_type().expect("status holds a generated enum");
+/// assert_eq!(target.rust_name(), "ApexCodeUnitStatus");
+/// # }
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
