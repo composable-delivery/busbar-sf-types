@@ -2,11 +2,16 @@
 
 Rust types for Salesforce metadata, and the generator that writes them.
 
+The guides are at <https://docs.muselab.com/busbar-sf-types/>, and the reference of every item is on [docs.rs](https://docs.rs/busbar-sf-types).
+
 | Directory | Holds |
 |---|---|
 | [`crates/sf-types`](crates/sf-types) | The crate [`busbar-sf-types`](https://crates.io/crates/busbar-sf-types). Its [README](crates/sf-types/README.md) and its [documentation](https://docs.rs/busbar-sf-types) say how to use it |
 | [`sf-typegen`](sf-typegen) | The generator, and the committed inputs it reads |
 | `crates/sf-types/tests/fixtures` | A git submodule: the Metadata API retrieves of one scratch org at each supported API version, which the tests parse |
+| [`docs`](docs) | The pages of the documentation site, as Markdown |
+| [`site`](site) | The Astro Starlight application that builds the documentation site from `docs`; [CONTRIBUTING.md](CONTRIBUTING.md#documentation-site) says how to build it |
+| [`assets`](assets) | The graph of the types and what each refers to, which the generator writes |
 
 ## What is generated and what is written by hand
 

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "export NODE_AUTH_TOKEN=\"$GITHUB_TOKEN_PACKAGES\" && npm ci",
+  "build": {
+    "env": {
+      "MUSELAB_BRAND": "true"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/busbar-sf-types/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/busbar-sf-types/:path*/",
+      "destination": "/:path*/index.html"
+    },
+    {
+      "source": "/busbar-sf-types/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/busbar-sf-types/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}
