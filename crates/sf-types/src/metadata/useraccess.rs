@@ -160,6 +160,9 @@ pub(crate) static SCOPED_ACCESS_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for ScopedAccessRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCOPED_ACCESS_RULE_DESCRIPTOR;
 }
+/// The Metadata API type `UserAuthCertificate`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_userauthcertificate.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UserAuthCertificate {
@@ -277,6 +280,9 @@ impl crate::component::WithContent for UserAuthCertificate {
         self.content.as_deref()
     }
 }
+/// The Metadata API type `UserProvisioningConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_userprovisioningconfig.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UserProvisioningConfig {

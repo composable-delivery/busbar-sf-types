@@ -258,6 +258,9 @@ pub(crate) static APP_COMPONENT_LIST_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for AppComponentList {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &APP_COMPONENT_LIST_DESCRIPTOR;
 }
+/// The Metadata API type `AppFrameworkApp`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appframeworkapp.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppFrameworkApp {
@@ -509,6 +512,9 @@ impl crate::descriptor::Described for AppFrameworkInstalledAsset {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &APP_FRAMEWORK_INSTALLED_ASSET_DESCRIPTOR;
 }
+/// The Metadata API type `AppFrameworkTemplateBundle`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appframeworktemplatebundle.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppFrameworkTemplateBundle {
@@ -670,6 +676,9 @@ impl crate::component::MetadataType for AppFrameworkTemplateBundle {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `AppMenu`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appmenu.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppMenu {
@@ -1423,6 +1432,9 @@ impl crate::component::MetadataType for ApptBookingUrlConfig {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CustomApplication`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customapplication.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomApplication {

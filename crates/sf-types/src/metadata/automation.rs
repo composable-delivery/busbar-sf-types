@@ -419,6 +419,9 @@ pub(crate) static APPROVAL_PAGE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for ApprovalPageField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &APPROVAL_PAGE_FIELD_DESCRIPTOR;
 }
+/// The Metadata API type `ApprovalProcess`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_approvalprocess.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ApprovalProcess {
@@ -1221,6 +1224,9 @@ impl crate::component::MetadataType for AssignmentRule {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `AssignmentRules`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_assignmentrule.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AssignmentRules {
@@ -1341,6 +1347,9 @@ impl crate::component::MetadataType for AutoResponseRule {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `AutoResponseRules`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_autoresponserules.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AutoResponseRules {
@@ -1844,6 +1853,9 @@ impl crate::descriptor::Described for BusinessHoursSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BUSINESS_HOURS_SOURCE_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `CleanDataService`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_cleandataservice.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CleanDataService {
@@ -2256,6 +2268,9 @@ impl crate::descriptor::Described for DupeSecurityOptionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DUPE_SECURITY_OPTION_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `DuplicateRule`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_duplicaterule.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DuplicateRule {
@@ -2844,6 +2859,9 @@ impl crate::component::MetadataType for EscalationRule {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `EscalationRules`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_escalationrules.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EscalationRules {
@@ -3503,6 +3521,9 @@ pub(crate) static MATCHING_METHOD_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for MatchingMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MATCHING_METHOD_DESCRIPTOR;
 }
+/// The Metadata API type `MatchingRule`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_matchingrule.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MatchingRule {
@@ -5056,6 +5077,9 @@ impl crate::descriptor::Described for StepRejectBehaviorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &STEP_REJECT_BEHAVIOR_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `Workflow`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_workflow.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Workflow {

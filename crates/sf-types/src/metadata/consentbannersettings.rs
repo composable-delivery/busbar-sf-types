@@ -179,6 +179,9 @@ impl crate::descriptor::Described for ActionableListDatasetColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR;
 }
+/// The Metadata API type `ActionableListDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actionablelistdefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActionableListDefinition {

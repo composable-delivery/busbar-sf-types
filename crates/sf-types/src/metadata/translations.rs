@@ -728,6 +728,9 @@ impl crate::descriptor::Described for ConversationMessageConstantValueTranslatio
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_MESSAGE_CONSTANT_VALUE_TRANSLATION_DESCRIPTOR;
 }
+/// The Metadata API type `ConversationMessageDefinitionTranslation`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_conversationmessagedefinitiontranslation.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationMessageDefinitionTranslation {
@@ -3616,6 +3619,9 @@ impl crate::descriptor::Described for TimelineObjectDefinitionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &TIMELINE_OBJECT_DEFINITION_TRANSLATION_DESCRIPTOR;
 }
+/// The Metadata API type `Translations`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_translations.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Translations {

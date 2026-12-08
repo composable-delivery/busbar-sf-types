@@ -443,6 +443,9 @@ impl crate::descriptor::Described for InvocableActionExtTargetType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &INVOCABLE_ACTION_EXT_TARGET_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `InvocableActionExtension`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_invocableactionextension.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InvocableActionExtension {

@@ -57,6 +57,9 @@ impl crate::descriptor::Described for AccountPlanObjMeasCalcCond {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACCOUNT_PLAN_OBJ_MEAS_CALC_COND_DESCRIPTOR;
 }
+/// The Metadata API type `AccountPlanObjMeasCalcDef`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountplanobjmeascalcdef.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountPlanObjMeasCalcDef {
@@ -195,6 +198,9 @@ impl crate::component::MetadataType for AccountPlanObjMeasCalcDef {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `AccountPlanSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountplansettings.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountPlanSettings {

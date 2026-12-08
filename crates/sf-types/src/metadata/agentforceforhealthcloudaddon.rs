@@ -701,6 +701,9 @@ impl crate::descriptor::Described for DocumentExtrctDefProcFldr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DOCUMENT_EXTRCT_DEF_PROC_FLDR_DESCRIPTOR;
 }
+/// The Metadata API type `EinsteinAISettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_einsteinaisettings.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EinsteinAISettings {
@@ -827,6 +830,9 @@ impl crate::traits::SettingsType for EinsteinAISettings {
     const SCRATCH_DEF_KEY: &'static str = "einsteinAiSettings";
     const MEMBER_NAME: &'static str = "EinsteinAI";
 }
+/// The Metadata API type `EinsteinGptSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_einsteingptsettings.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EinsteinGptSettings {

@@ -6,6 +6,7 @@ mod additions;
 mod checked_tables;
 mod cross_category;
 mod descriptors;
+mod documentation_links;
 mod dyn_component_parser;
 mod enum_lists;
 mod features;

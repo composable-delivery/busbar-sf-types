@@ -116,6 +116,9 @@ pub(crate) static AURA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for AuraDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AURA_DEFINITION_DESCRIPTOR;
 }
+/// The Metadata API type `AuraDefinitionBundle`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_auradefinitionbundle.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AuraDefinitionBundle {
@@ -444,6 +447,9 @@ pub(crate) static CAPABILITIES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for Capabilities {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CAPABILITIES_DESCRIPTOR;
 }
+/// The Metadata API type `LightningComponentBundle`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningcomponentbundle.htm).
 /// The XML attributes of the element are the fields named `@fqn`. One serde name serves XML and JSON, so a JSON key for an attribute begins with `@`.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -665,6 +671,9 @@ impl crate::component::MetadataType for LightningComponentBundle {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `LightningExperienceTheme`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningexperiencetheme.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningExperienceTheme {
@@ -791,6 +800,9 @@ impl crate::component::MetadataType for LightningExperienceTheme {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `LightningMessageChannel`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningmessagechannel.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningMessageChannel {
@@ -935,6 +947,9 @@ impl crate::descriptor::Described for LightningMessageField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIGHTNING_MESSAGE_FIELD_DESCRIPTOR;
 }
+/// The Metadata API type `LightningOnboardingConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningonboardingconfig.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningOnboardingConfig {

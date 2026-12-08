@@ -91,6 +91,9 @@ impl crate::component::WithContent for DigitalExperience {
         self.content.as_deref()
     }
 }
+/// The Metadata API type `DigitalExperienceBundle`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_digitalexperiencebundle.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DigitalExperienceBundle {

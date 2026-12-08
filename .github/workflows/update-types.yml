@@ -41,6 +41,14 @@ jobs:
       - name: Install dependencies (fetches @salesforce/types)
         run: npm ci
 
+      # The links from the generated types to Salesforce's documentation come from the
+      # guide's table of contents; no text of the guide is kept.
+      - name: Refresh the documentation pages
+        run: |
+          curl --fail --silent --show-error --output "$RUNNER_TEMP/api_meta.json" \
+            https://developer.salesforce.com/docs/get_document/atlas.en-us.api_meta.meta
+          cargo run -p sf-typegen --bin documentation_pages -- --guide "$RUNNER_TEMP/api_meta.json"
+
       - name: Regenerate Rust types
         run: bash ./scripts/generate.sh
 
@@ -97,7 +105,7 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add crates/sf-types/src/ .typegen-reports/
+          git add crates/sf-types/src/ .typegen-reports/ sf-typegen/schema/documentation-pages.json
           
           # If this is a PR (e.g. from Dependabot), commit to the branch
           if [ "${{ github.event_name }}" == "pull_request" ]; then

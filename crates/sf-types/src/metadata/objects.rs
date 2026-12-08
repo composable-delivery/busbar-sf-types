@@ -153,6 +153,9 @@ impl crate::descriptor::Described for ArticleTypeTemplate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ARTICLE_TYPE_TEMPLATE_DESCRIPTOR;
 }
+/// The Metadata API type `BusinessProcess`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_businessprocess.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BusinessProcess {
@@ -482,6 +485,9 @@ pub(crate) static CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for Channel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHANNEL_DESCRIPTOR;
 }
+/// The Metadata API type `CompactLayout`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_compactlayout.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CompactLayout {
@@ -545,6 +551,9 @@ impl crate::component::MetadataType for CompactLayout {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CustomField`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/customfield.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomField {
@@ -1699,6 +1708,9 @@ impl crate::component::MetadataType for CustomFieldTranslation {
         Some(self.name.as_str())
     }
 }
+/// The Metadata API type `CustomIndex`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customindex.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomIndex {
@@ -1773,6 +1785,8 @@ impl crate::component::MetadataType for CustomIndex {
     }
 }
 /// Represents a custom object or standard object configuration.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/customobject.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomObject {
@@ -2723,6 +2737,9 @@ impl crate::component::MetadataType for CustomObjectBinding {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CustomObjectTranslation`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customobjecttranslation.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomObjectTranslation {
@@ -2996,6 +3013,9 @@ pub(crate) static CUSTOM_SETTINGS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for CustomSettingsType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CUSTOM_SETTINGS_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `CustomValue`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customvalue.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomValue {
@@ -3561,6 +3581,9 @@ pub(crate) static FIELD_MANAGEABILITY_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FieldManageability {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FIELD_MANAGEABILITY_DESCRIPTOR;
 }
+/// The Metadata API type `FieldSet`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fieldset.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldSet {
@@ -4071,6 +4094,9 @@ pub(crate) static GENDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for Gender {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &GENDER_DESCRIPTOR;
 }
+/// The Metadata API type `GlobalValueSet`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_globalvalueset.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GlobalValueSet {
@@ -4160,6 +4186,9 @@ impl crate::component::MetadataType for GlobalValueSet {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `GlobalValueSetTranslation`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_globalvaluesettranslation.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GlobalValueSetTranslation {
@@ -4213,6 +4242,9 @@ impl crate::component::MetadataType for GlobalValueSetTranslation {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `HistoryRetentionPolicy`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_historyretentionpolicy.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct HistoryRetentionPolicy {
@@ -4269,6 +4301,9 @@ impl crate::descriptor::Described for HistoryRetentionPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &HISTORY_RETENTION_POLICY_DESCRIPTOR;
 }
+/// The Metadata API type `Index`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_index.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Index {
@@ -4545,6 +4580,9 @@ pub(crate) static LAYOUT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for LayoutTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_TRANSLATION_DESCRIPTOR;
 }
+/// The Metadata API type `ListView`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_listview.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ListView {
@@ -6180,6 +6218,9 @@ pub(crate) static POSSESSIVE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for Possessive {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &POSSESSIVE_DESCRIPTOR;
 }
+/// The Metadata API type `ProfileSearchLayouts`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_profilesearchlayouts.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProfileSearchLayouts {
@@ -6346,6 +6387,9 @@ impl crate::descriptor::Described for QuickActionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &QUICK_ACTION_TRANSLATION_DESCRIPTOR;
 }
+/// The Metadata API type `RecordType`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_recordtype.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordType {
@@ -6525,6 +6569,9 @@ impl crate::descriptor::Described for RecordTypeTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &RECORD_TYPE_TRANSLATION_DESCRIPTOR;
 }
+/// The Metadata API type `SearchLayouts`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_searchlayouts.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SearchLayouts {
@@ -6814,6 +6861,9 @@ pub(crate) static SHARING_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for SharingModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SHARING_MODEL_DESCRIPTOR;
 }
+/// The Metadata API type `SharingReason`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_apexsharingreason.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharingReason {
@@ -6911,6 +6961,9 @@ impl crate::descriptor::Described for SharingReasonTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SHARING_REASON_TRANSLATION_DESCRIPTOR;
 }
+/// The Metadata API type `SharingRecalculation`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_apexsharingrecalculation.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharingRecalculation {
@@ -7261,6 +7314,9 @@ impl crate::component::MetadataType for StandardValue {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `StandardValueSet`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_standardvalueset.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StandardValueSet {
@@ -7339,6 +7395,9 @@ impl crate::component::MetadataType for StandardValueSet {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `StandardValueSetTranslation`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_standardvaluesettranslation.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StandardValueSetTranslation {
@@ -7648,6 +7707,9 @@ pub(crate) static TREAT_BLANKS_AS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for TreatBlanksAs {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TREAT_BLANKS_AS_DESCRIPTOR;
 }
+/// The Metadata API type `ValidationRule`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_validationformulas.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ValidationRule {
@@ -8028,6 +8090,9 @@ pub(crate) static VALUE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for ValueTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &VALUE_TRANSLATION_DESCRIPTOR;
 }
+/// The Metadata API type `WebLink`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_weblink.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WebLink {

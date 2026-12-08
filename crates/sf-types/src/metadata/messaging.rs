@@ -185,6 +185,9 @@ pub(crate) static CHANNEL_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for ChannelMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHANNEL_MODE_DESCRIPTOR;
 }
+/// The Metadata API type `ChatterExtension`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_chatterextensions.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ChatterExtension {
@@ -631,6 +634,9 @@ impl crate::descriptor::Described for ConvIntelligenceService {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONV_INTELLIGENCE_SERVICE_DESCRIPTOR;
 }
+/// The Metadata API type `ConvIntelligenceSignalRule`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_convintelligencesignalrule.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConvIntelligenceSignalRule {
@@ -2045,6 +2051,9 @@ impl crate::descriptor::Described for ConversationMessageContentCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_MESSAGE_CONTENT_CATEGORY_DESCRIPTOR;
 }
+/// The Metadata API type `ConversationMessageDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_conversationmessagedefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationMessageDefinition {
@@ -5215,6 +5224,9 @@ impl crate::descriptor::Described for MessagingAutoResponseType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MESSAGING_AUTO_RESPONSE_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `MessagingChannel`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_messagingchannel.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MessagingChannel {

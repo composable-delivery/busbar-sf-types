@@ -241,6 +241,9 @@ impl crate::descriptor::Described for PropertyDisplayType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PROPERTY_DISPLAY_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `SvcCatalogCategory`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_svccatalogcategory.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SvcCatalogCategory {
@@ -689,6 +692,9 @@ impl crate::descriptor::Described for SvcCatalogFulfillFlowItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR;
 }
+/// The Metadata API type `SvcCatalogFulfillmentFlow`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_svccatalogfulfillmentflow.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SvcCatalogFulfillmentFlow {

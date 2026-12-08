@@ -27,7 +27,18 @@ One of the most impactful contributions is enriching the `///` doc comments on s
 - Provide context and guidance for users of the generated types
 - Help document Salesforce-specific behavior and gotchas
 
-You can add overlay content that appears in these doc comments—pull in descriptions from Salesforce documentation, add usage examples, or clarify field purposes.
+Overlay content in `sf-typegen/overlays.toml` appears in these doc comments: describe a type or field, add a usage example, or clarify a field's purpose. Write it in your own words. Salesforce's documentation is copyrighted, so its text is not copied into this repository.
+
+Each type that has a page in Salesforce's Metadata API Developer Guide links to it. The links come from `sf-typegen/schema/documentation-pages.json`, which holds the file name of each page and no text of the guide. To refresh it:
+
+```bash
+curl --fail --silent --show-error --output /tmp/api_meta.json \
+    https://developer.salesforce.com/docs/get_document/atlas.en-us.api_meta.meta
+cargo run -p sf-typegen --bin documentation_pages -- --guide /tmp/api_meta.json
+./scripts/generate.sh
+```
+
+The `Update Salesforce Types` workflow does the same before it regenerates.
 
 ## Development
 

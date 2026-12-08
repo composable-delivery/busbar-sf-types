@@ -129,6 +129,9 @@ impl crate::descriptor::Described for BuildingEnergyIntensityType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BUILDING_ENERGY_INTENSITY_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `FuelType`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fueltype.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FuelType {
@@ -260,6 +263,9 @@ impl crate::component::MetadataType for FuelType {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `FuelTypeSustnUom`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fueltypesustnuom.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FuelTypeSustnUom {
@@ -480,6 +486,9 @@ impl crate::component::MetadataType for StnryAssetEnvSrcCnfg {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `SustainabilityUom`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sustainabilityuom.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SustainabilityUom {
@@ -638,6 +647,9 @@ impl crate::component::MetadataType for SustainabilityUom {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `SustnUomConversion`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sustnuomconversion.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SustnUomConversion {

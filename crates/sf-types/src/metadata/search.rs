@@ -485,6 +485,9 @@ impl crate::descriptor::Described for SearchCriteriaConfigurationResultDisplayFo
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SEARCH_CRITERIA_CONFIGURATION_RESULT_DISPLAY_FORMAT_DESCRIPTOR;
 }
+/// The Metadata API type `SearchCustomization`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_searchcustomization.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SearchCustomization {
@@ -924,6 +927,9 @@ impl crate::descriptor::Described for SearchOrgWideFieldConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SEARCH_ORG_WIDE_FIELD_CONFIG_DESCRIPTOR;
 }
+/// The Metadata API type `SearchOrgWideObjectConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_searchorgwideobjectconfig.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SearchOrgWideObjectConfig {
@@ -1560,6 +1566,9 @@ impl crate::component::MetadataType for SearchableObjDataSyncInfo {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `SynonymDictionary`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_synonymdictionary.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SynonymDictionary {

@@ -175,6 +175,9 @@ pub(crate) static DATA_MASK_LOCALE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for DataMaskLocale {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_MASK_LOCALE_DESCRIPTOR;
 }
+/// The Metadata API type `DataMaskPolicy`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datamaskpolicy.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataMaskPolicy {

@@ -64,6 +64,9 @@ impl crate::descriptor::Described for VirtualVisitComprehendServiceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &VIRTUAL_VISIT_COMPREHEND_SERVICE_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `VirtualVisitConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_virtualvisitconfig.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct VirtualVisitConfig {

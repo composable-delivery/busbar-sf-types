@@ -811,6 +811,8 @@ impl crate::descriptor::Described for FeedLayoutFilterType {
         &FEED_LAYOUT_FILTER_TYPE_DESCRIPTOR;
 }
 /// Represents a page layout for a standard or custom object.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_layouts.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Layout {

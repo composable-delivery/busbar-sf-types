@@ -637,6 +637,9 @@ impl crate::descriptor::Described for AdvAccountForecastPeriod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ADV_ACCOUNT_FORECAST_PERIOD_DESCRIPTOR;
 }
+/// The Metadata API type `AdvAccountForecastSet`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_advaccountforecastset.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AdvAccountForecastSet {
@@ -1736,6 +1739,9 @@ pub(crate) static MAPPING_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for MappingUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MAPPING_USAGE_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `MfgProgramTemplate`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mfgprogramtemplate.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MfgProgramTemplate {
@@ -2155,6 +2161,9 @@ impl crate::descriptor::Described for ObjHierarchyMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OBJ_HIERARCHY_MAPPING_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `ObjectHierarchyRelationship`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/mfg_objecthierarchyrelationshipsettings_metadata_api.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ObjectHierarchyRelationship {

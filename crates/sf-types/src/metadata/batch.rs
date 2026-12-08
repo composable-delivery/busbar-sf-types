@@ -94,6 +94,9 @@ pub(crate) static PUBLIC_GROUPS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for PublicGroups {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PUBLIC_GROUPS_DESCRIPTOR;
 }
+/// The Metadata API type `Queue`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_queue.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Queue {
@@ -334,6 +337,9 @@ pub(crate) static QUEUE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for QueueMembers {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUEUE_MEMBERS_DESCRIPTOR;
 }
+/// The Metadata API type `QueueRoutingConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_queueroutingconfig.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QueueRoutingConfig {

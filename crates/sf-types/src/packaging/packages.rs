@@ -239,6 +239,9 @@ impl crate::descriptor::Described for InstallValidationStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &INSTALL_VALIDATION_STATUS_DESCRIPTOR;
 }
+/// The Metadata API type `InstalledPackage`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_installedpackage.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InstalledPackage {
@@ -994,6 +997,9 @@ impl crate::traits::ToolingType for InstalledSubscriberPackageVersion {
     const TOOLING_TYPE_NAME: &'static str = "InstalledSubscriberPackageVersion";
 }
 impl crate::traits::JsonSerializable for InstalledSubscriberPackageVersion {}
+/// The Metadata API type `Package`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_package.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Package {

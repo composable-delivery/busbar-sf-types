@@ -193,6 +193,9 @@ pub(crate) static EXTENSION_POINT_NAME_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for ExtensionPointName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTENSION_POINT_NAME_DESCRIPTOR;
 }
+/// The Metadata API type `ProductAttributeSet`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_productattributeset.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProductAttributeSet {
@@ -342,6 +345,9 @@ impl crate::descriptor::Described for ProductAttributeSetItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR;
 }
+/// The Metadata API type `RegisteredExternalService`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_registeredexternalservice.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RegisteredExternalService {

@@ -185,6 +185,9 @@ impl crate::component::MetadataType for CanvasMetadata {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ExternalAIModel`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externalaimodel.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalAIModel {
@@ -308,6 +311,9 @@ impl crate::component::MetadataType for ExternalAIModel {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ExternalAuthIdentityProvider`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externalauthidentityprovider.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalAuthIdentityProvider {
@@ -492,6 +498,9 @@ impl crate::descriptor::Described for ExternalAuthIdentityProviderParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTERNAL_AUTH_IDENTITY_PROVIDER_PARAMETER_DESCRIPTOR;
 }
+/// The Metadata API type `ExternalClientApplication`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externalclientapplication.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalClientApplication {
@@ -686,6 +695,9 @@ impl crate::component::MetadataType for ExternalClientApplication {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ExternalDataConnector`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externaldataconnector.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalDataConnector {
@@ -1294,6 +1306,9 @@ impl crate::component::MetadataType for ExternalDataTranField {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ExternalDataTranObject`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externaldatatranobject.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalDataTranObject {
@@ -1486,6 +1501,9 @@ impl crate::descriptor::Described for ExternalModelStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTERNAL_MODEL_STATUS_DESCRIPTOR;
 }
+/// The Metadata API type `ExtlClntAppConfigurablePolicies`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappconfigurablepolicies.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppConfigurablePolicies {
@@ -1806,6 +1824,9 @@ impl crate::descriptor::Described for ExtlClntAppManagedType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTL_CLNT_APP_MANAGED_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `ExtlClntAppMobileConfigurablePolicies`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappmobileconfigurablepolicies.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppMobileConfigurablePolicies {
@@ -1945,6 +1966,9 @@ impl crate::descriptor::Described for ExtlClntAppNameIdFormatType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTL_CLNT_APP_NAME_ID_FORMAT_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `ExtlClntAppOauthConfigurablePolicies`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappoauthconfigurablepolicies.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppOauthConfigurablePolicies {
@@ -2375,6 +2399,9 @@ impl crate::descriptor::Described for ExtlClntAppOauthPoliciesAttribute {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTL_CLNT_APP_OAUTH_POLICIES_ATTRIBUTE_DESCRIPTOR;
 }
+/// The Metadata API type `ExtlClntAppPushConfigurablePolicies`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntapppushconfigurablepolicies.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppPushConfigurablePolicies {
@@ -2505,6 +2532,9 @@ impl crate::descriptor::Described for ExtlClntAppSamlBindingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTL_CLNT_APP_SAML_BINDING_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `ExtlClntAppSamlConfigurablePolicies`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappsamlconfigurablepolicies.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppSamlConfigurablePolicies {

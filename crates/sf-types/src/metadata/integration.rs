@@ -602,6 +602,9 @@ pub(crate) static CALLOUT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for CalloutStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CALLOUT_STATUS_DESCRIPTOR;
 }
+/// The Metadata API type `CatalogedApi`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_catalogedapi.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CatalogedApi {
@@ -732,6 +735,9 @@ impl crate::component::MetadataType for CatalogedApi {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CatalogedApiArtifactVersionInfo`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_catalogedapiartifactversioninfo.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CatalogedApiArtifactVersionInfo {
@@ -936,6 +942,9 @@ impl crate::descriptor::Described for CatalogedApiInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CATALOGED_API_INSTANCE_DESCRIPTOR;
 }
+/// The Metadata API type `CatalogedApiVersion`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_catalogedapiversion.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CatalogedApiVersion {
@@ -1041,6 +1050,9 @@ impl crate::component::MetadataType for CatalogedApiVersion {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ConnectedApp`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_connectedapp.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConnectedApp {
@@ -2906,6 +2918,9 @@ impl crate::descriptor::Described for ConnectedAppSessionPolicy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONNECTED_APP_SESSION_POLICY_DESCRIPTOR;
 }
+/// The Metadata API type `CspTrustedSite`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_csptrustedsite.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CspTrustedSite {
@@ -3460,6 +3475,9 @@ impl crate::descriptor::Described for EventRelayAdminState {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EVENT_RELAY_ADMIN_STATE_DESCRIPTOR;
 }
+/// The Metadata API type `EventRelayConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_eventrelayconfig.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EventRelayConfig {
@@ -3658,6 +3676,9 @@ impl crate::descriptor::Described for EventRelayUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EVENT_RELAY_USAGE_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `ExternalCredential`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externalcredential.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalCredential {
@@ -4042,6 +4063,9 @@ impl crate::descriptor::Described for ExternalCredentialParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR;
 }
+/// The Metadata API type `ExternalDataSource`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externaldatasource.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalDataSource {
@@ -4709,6 +4733,9 @@ impl crate::descriptor::Described for ExternalServiceOperation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTERNAL_SERVICE_OPERATION_DESCRIPTOR;
 }
+/// The Metadata API type `ExternalServiceRegistration`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externalserviceregistration.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalServiceRegistration {
@@ -5169,6 +5196,9 @@ impl crate::descriptor::Described for ExternalServiceRegistrationProviderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTERNAL_SERVICE_REGISTRATION_PROVIDER_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `NamedCredential`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_namedcredential.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct NamedCredential {
@@ -6022,6 +6052,9 @@ impl crate::descriptor::Described for NamedCredentialType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &NAMED_CREDENTIAL_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `PlatformEventChannel`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformeventchannel.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PlatformEventChannel {
@@ -6171,6 +6204,9 @@ impl crate::descriptor::Described for PlatformEventChannelEventType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PLATFORM_EVENT_CHANNEL_EVENT_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `PlatformEventChannelMember`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformeventchannelmember.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PlatformEventChannelMember {
@@ -6323,6 +6359,9 @@ impl crate::descriptor::Described for PlatformEventChannelType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PLATFORM_EVENT_CHANNEL_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `RemoteSiteSetting`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_remotesitesetting.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RemoteSiteSetting {

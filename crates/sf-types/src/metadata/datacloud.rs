@@ -717,6 +717,9 @@ pub(crate) static DATA_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for DataCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_CATEGORY_DESCRIPTOR;
 }
+/// The Metadata API type `DataCategoryGroup`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datacategorygroup.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataCategoryGroup {
@@ -1064,6 +1067,9 @@ impl crate::component::MetadataType for DataConnectionParamTmpl {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataConnector`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dataconnector.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataConnector {
@@ -2136,6 +2142,9 @@ impl crate::descriptor::Described for DataConnectorFeature {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DATA_CONNECTOR_FEATURE_DESCRIPTOR;
 }
+/// The Metadata API type `DataConnectorIngestApi`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dataconnectoringestapi.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataConnectorIngestApi {
@@ -2296,6 +2305,9 @@ impl crate::descriptor::Described for DataConnectorReleaseLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DATA_CONNECTOR_RELEASE_LEVEL_DESCRIPTOR;
 }
+/// The Metadata API type `DataConnectorS3`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dataconnectors3.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataConnectorS3 {
@@ -2743,6 +2755,9 @@ impl crate::descriptor::Described for DataImportRefreshMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DATA_IMPORT_REFRESH_MODE_DESCRIPTOR;
 }
+/// The Metadata API type `DataKitObjectDependency`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datakitobjectdependency.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataKitObjectDependency {
@@ -2851,6 +2866,9 @@ impl crate::component::MetadataType for DataKitObjectDependency {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataKitObjectTemplate`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datakitobjecttemplate.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataKitObjectTemplate {
@@ -3070,6 +3088,9 @@ impl crate::component::MetadataType for DataModelObject {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataObjectBuildOrgTemplate`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dataobjectbuildorgtemplate.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataObjectBuildOrgTemplate {
@@ -3192,6 +3213,9 @@ impl crate::component::MetadataType for DataObjectBuildOrgTemplate {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataObjectSearchIndexConf`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dataobjectsearchindexconf.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataObjectSearchIndexConf {
@@ -3375,6 +3399,9 @@ pub(crate) static DATA_OBJECT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for DataObjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_OBJECT_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `DataPackageKitDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datapackagekitdefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataPackageKitDefinition {
@@ -3585,6 +3612,9 @@ impl crate::component::MetadataType for DataPackageKitDefinition {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataPackageKitObject`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datapackagekitobject.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataPackageKitObject {
@@ -3671,6 +3701,9 @@ impl crate::component::MetadataType for DataPackageKitObject {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataSource`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datasource.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataSource {
@@ -3734,6 +3767,9 @@ impl crate::component::MetadataType for DataSource {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataSourceBundleDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datasourcebundledefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataSourceBundleDefinition {
@@ -3854,6 +3890,9 @@ impl crate::component::MetadataType for DataSourceBundleDefinition {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataSourceField`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datasourcefield.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataSourceField {
@@ -4198,6 +4237,9 @@ impl crate::component::MetadataType for DataSourceField {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataSourceObject`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datasourceobject.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataSourceObject {
@@ -4495,6 +4537,9 @@ impl crate::component::MetadataType for DataSourceObject {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataSourceTenant`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datasourcetenant.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataSourceTenant {
@@ -4558,6 +4603,9 @@ impl crate::component::MetadataType for DataSourceTenant {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataSrcDataModelFieldMap`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datasrcdatamodelfieldmap.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataSrcDataModelFieldMap {
@@ -4748,6 +4796,9 @@ impl crate::component::MetadataType for DataStreamBundle {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataStreamDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datastreamdefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataStreamDefinition {
@@ -5071,6 +5122,9 @@ impl crate::component::MetadataType for DataStreamDefinition {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataStreamTemplate`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datastreamtemplate.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataStreamTemplate {
@@ -5386,6 +5440,9 @@ impl crate::component::MetadataType for DataTransform {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DataWeaveResource`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dataweaveresource.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataWeaveResource {
@@ -6163,6 +6220,9 @@ impl crate::descriptor::Described for IdpConfigurationStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &IDP_CONFIGURATION_STATUS_DESCRIPTOR;
 }
+/// The Metadata API type `InternalDataConnector`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_internaldataconnector.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InternalDataConnector {
@@ -6635,6 +6695,9 @@ pub(crate) static STREAM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for StreamType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STREAM_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `StreamingAppDataConnector`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_streamingappdataconnector.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StreamingAppDataConnector {

@@ -1290,6 +1290,9 @@ pub(crate) static SCHEDULING_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for SchedulingCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_CATEGORY_DESCRIPTOR;
 }
+/// The Metadata API type `SchedulingObjective`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_schedulingobjective.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SchedulingObjective {
@@ -1976,6 +1979,9 @@ impl crate::descriptor::Described for SchedulingPolicyRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SCHEDULING_POLICY_RULE_DESCRIPTOR;
 }
+/// The Metadata API type `SchedulingRule`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_schedulingrule.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SchedulingRule {
@@ -2233,6 +2239,9 @@ pub(crate) static SCHEDULING_RULE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for SchedulingRuleType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_RULE_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `Territory2`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_territory2.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Territory2 {
@@ -2464,6 +2473,9 @@ impl crate::descriptor::Described for Territory2AccessLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &TERRITORY_2_ACCESS_LEVEL_DESCRIPTOR;
 }
+/// The Metadata API type `Territory2Model`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_territory2model.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Territory2Model {
@@ -2572,6 +2584,9 @@ impl crate::component::MetadataType for Territory2Model {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `Territory2Rule`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_territory2rule.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Territory2Rule {
@@ -2773,6 +2788,9 @@ impl crate::descriptor::Described for Territory2RuleItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &TERRITORY_2_RULE_ITEM_DESCRIPTOR;
 }
+/// The Metadata API type `Territory2Type`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_territory2type.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Territory2Type {
@@ -2996,6 +3014,9 @@ pub(crate) static TIME_SHEET_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for TimeSheetFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TIME_SHEET_FREQUENCY_DESCRIPTOR;
 }
+/// The Metadata API type `TimeSheetTemplate`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_timesheettemplate.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TimeSheetTemplate {

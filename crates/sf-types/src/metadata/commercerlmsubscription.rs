@@ -312,6 +312,9 @@ impl crate::traits::SettingsType for IndustriesConstraintsSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesConstraintsSettings";
     const MEMBER_NAME: &'static str = "IndustriesConstraints";
 }
+/// The Metadata API type `IndustriesRatingSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriesratingsettings.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IndustriesRatingSettings {

@@ -15,6 +15,7 @@ mod committed_crate;
 mod committed_omissions;
 mod committed_sobjects;
 mod declarations;
+mod documentation_pages;
 mod error_chains;
 mod generated;
 mod schema_additions;

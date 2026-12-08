@@ -2103,6 +2103,9 @@ pub(crate) static FORMAT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FormatType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FORMAT_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `UIBundle`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_uibundle.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UIBundle {
@@ -2288,6 +2291,9 @@ impl crate::descriptor::Described for UiFormatSpecification {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &UI_FORMAT_SPECIFICATION_DESCRIPTOR;
 }
+/// The Metadata API type `UiFormatSpecificationSet`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_uiformatspecificationset.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UiFormatSpecificationSet {

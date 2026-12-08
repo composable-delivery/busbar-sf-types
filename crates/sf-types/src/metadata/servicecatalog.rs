@@ -155,6 +155,9 @@ impl crate::descriptor::Described for ServiceAISetupDefStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SERVICE_AI_SETUP_DEF_STATUS_DESCRIPTOR;
 }
+/// The Metadata API type `ServiceAISetupDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_serviceAIsetupdefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceAISetupDefinition {
@@ -245,6 +248,9 @@ impl crate::component::MetadataType for ServiceAISetupDefinition {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ServiceAISetupField`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_serviceAIsetupfield.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceAISetupField {
@@ -436,6 +442,9 @@ impl crate::descriptor::Described for ServiceAISetupFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SERVICE_AI_SETUP_FIELD_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `ServiceChannel`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_servicechannel.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceChannel {
@@ -853,6 +862,9 @@ impl crate::descriptor::Described for ServiceChannelStatusFieldMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SERVICE_CHANNEL_STATUS_FIELD_MAPPING_DESCRIPTOR;
 }
+/// The Metadata API type `ServicePresenceStatus`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_servicepresencestatus.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServicePresenceStatus {

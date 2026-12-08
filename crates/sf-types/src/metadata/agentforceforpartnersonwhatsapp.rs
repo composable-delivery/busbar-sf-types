@@ -126,6 +126,9 @@ pub(crate) static CONSENT_OWNER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for ConsentOwner {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONSENT_OWNER_DESCRIPTOR;
 }
+/// The Metadata API type `ConversationChannelDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_conversationchanneldefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationChannelDefinition {
@@ -525,6 +528,9 @@ impl crate::component::MetadataType for ConversationChannelDefinition {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ConversationVendorInfo`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_conversationvendorinfo.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationVendorInfo {
@@ -1217,6 +1223,9 @@ impl crate::descriptor::Described for CustomChannelConnectedAppType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CUSTOM_CHANNEL_CONNECTED_APP_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `LiveMessageSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_livemessagesettings.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LiveMessageSettings {

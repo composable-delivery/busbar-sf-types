@@ -9,7 +9,7 @@ use super::model::{
     SCRATCH_ORG_SETTINGS,
 };
 use super::naming::screaming_snake_case;
-use super::overlays::Overlays;
+use super::overlays::Documentation;
 use super::placement::CROSS_CATEGORY;
 use super::versions::{Members, VersionTable};
 use super::{Multiplicity, Presence, ScalarKind, TypeKind};
@@ -121,7 +121,7 @@ pub(super) struct DeclaredItems {
 pub(super) fn files(
     model: &Model,
     features: &Features,
-    overlays: &Overlays,
+    documentation: Documentation<'_>,
     declared: &BTreeMap<TypeId, DeclaredItems>,
     documents: &BTreeMap<TypeId, Document>,
     api_version: &str,
@@ -130,7 +130,7 @@ pub(super) fn files(
     Emitter::new(
         model,
         features,
-        overlays,
+        documentation,
         declared,
         documents,
         api_version,
@@ -146,7 +146,7 @@ struct Emitter<'m> {
     versions: &'m VersionTable,
     model: &'m Model,
     features: &'m Features,
-    overlays: &'m Overlays,
+    documentation: Documentation<'m>,
     declared: &'m BTreeMap<TypeId, DeclaredItems>,
     documents: &'m BTreeMap<TypeId, Document>,
     statics: Vec<String>,
@@ -321,7 +321,7 @@ impl<'m> Emitter<'m> {
     fn new(
         model: &'m Model,
         features: &'m Features,
-        overlays: &'m Overlays,
+        documentation: Documentation<'m>,
         declared: &'m BTreeMap<TypeId, DeclaredItems>,
         documents: &'m BTreeMap<TypeId, Document>,
         api_version: &'m str,
@@ -356,7 +356,7 @@ impl<'m> Emitter<'m> {
             versions,
             model,
             features,
-            overlays,
+            documentation,
             declared,
             documents,
             statics,
@@ -713,13 +713,15 @@ impl<'m> Emitter<'m> {
     fn item(&self, id: TypeId) -> TokenStream {
         let t = &self.model.types[id];
         let name = ident(&t.rust_name);
-        let overlay = t
-            .salesforce_name
-            .as_ref()
-            .and_then(|name| self.overlays.get(name));
-        let doc = overlay.and_then(|o| o.description.as_ref()).map(|text| {
-            let text = format!(" {text}");
-            quote! { #[doc = #text] }
+        let overlay = self.documentation.overlay(t);
+        let paragraphs = self.documentation.paragraphs(t);
+        let doc = (!paragraphs.is_empty()).then(|| {
+            let lines = paragraphs.iter().enumerate().map(|(index, paragraph)| {
+                let separator = (index > 0).then(|| quote! { #[doc = ""] });
+                let text = format!(" {paragraph}");
+                quote! { #separator #[doc = #text] }
+            });
+            quote! { #(#lines)* }
         });
         let definition = match &t.body {
             _ if self.declared.contains_key(&id) => self

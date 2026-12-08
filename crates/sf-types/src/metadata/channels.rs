@@ -93,6 +93,9 @@ pub(crate) static AGGREGATOR_NAME_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for AggregatorName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AGGREGATOR_NAME_DESCRIPTOR;
 }
+/// The Metadata API type `ChannelLayout`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_articletype_channellayout.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ChannelLayout {

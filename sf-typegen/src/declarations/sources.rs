@@ -3,6 +3,7 @@
 use super::{DeclarationSource, GenerationError, PackageName};
 use crate::api_versions::ApiVersionHistory;
 use crate::categorizer::{Categorizer, IgnoredFeatures};
+use crate::documentation_pages::DocumentationPages;
 use crate::registry::RegistryFile;
 use crate::schema_additions::{Omissions, SchemaAdditions};
 use crate::type_requirements::{BaselineTypes, TypeRequirements};
@@ -66,6 +67,7 @@ pub struct DeclarationSources {
     additions: Option<SchemaAdditions>,
     omissions: Option<Omissions>,
     api_versions: Option<ApiVersionHistory>,
+    documentation_pages: Option<DocumentationPages>,
     requirements: Option<TypeRequirements>,
     ignored_features: Option<IgnoredFeatures>,
     baseline: Option<BaselineTypes>,
@@ -98,6 +100,7 @@ impl DeclarationSources {
             additions: None,
             omissions: None,
             api_versions: None,
+            documentation_pages: None,
             requirements: None,
             ignored_features: None,
             baseline: None,
@@ -347,6 +350,34 @@ impl DeclarationSources {
     #[must_use]
     pub fn api_versions(&self) -> Option<&ApiVersionHistory> {
         self.api_versions.as_ref()
+    }
+
+    /// The same set, with the page of Salesforce's documentation for each metadata type.
+    ///
+    /// The doc comment of a generated type whose Salesforce name has a page ends with a
+    /// paragraph that links to it. A type without a description from the overlays of
+    /// [`with_overlays`](Self::with_overlays) gets one sentence that names it before the
+    /// link:
+    ///
+    /// ```text
+    /// /// The Metadata API type `ApexClass`.
+    /// ///
+    /// /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_classes.htm).
+    /// ```
+    ///
+    /// A [`TypeKind::ToolingRecord`](super::TypeKind::ToolingRecord) or
+    /// [`TypeKind::Index`](super::TypeKind::Index) type gets no link: it is no type of the
+    /// Metadata API, whatever its name. A page that names no generated type changes nothing.
+    #[must_use]
+    pub fn with_documentation_pages(mut self, pages: DocumentationPages) -> Self {
+        self.documentation_pages = Some(pages);
+        self
+    }
+
+    /// Returns the documentation pages, if the set has them.
+    #[must_use]
+    pub fn documentation_pages(&self) -> Option<&DocumentationPages> {
+        self.documentation_pages.as_ref()
     }
 
     /// The same set, with the metadata registry of Salesforce's source-deploy-retrieve library,

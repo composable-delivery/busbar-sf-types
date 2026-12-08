@@ -59,6 +59,9 @@ pub(crate) static AUTHORING_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for AuthoringMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AUTHORING_MODE_DESCRIPTOR;
 }
+/// The Metadata API type `DisclosureDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_disclosuredefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DisclosureDefinition {
@@ -154,6 +157,9 @@ impl crate::component::MetadataType for DisclosureDefinition {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DisclosureDefinitionVersion`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_disclosuredefinitionversion.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DisclosureDefinitionVersion {
@@ -368,6 +374,9 @@ impl crate::component::MetadataType for DisclosureDefinitionVersion {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DisclosureType`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_disclosuretype.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DisclosureType {

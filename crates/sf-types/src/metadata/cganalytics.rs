@@ -87,6 +87,9 @@ impl crate::component::MetadataType for AnalyticsDatasetDefinition {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DiscoveryAIModel`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_discoveryaimodel.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DiscoveryAIModel {
@@ -1120,6 +1123,9 @@ impl crate::descriptor::Described for DiscoveryFilterValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_FILTER_VALUE_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `DiscoveryGoal`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_discoverygoal.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DiscoveryGoal {
@@ -2030,6 +2036,9 @@ impl crate::descriptor::Described for DiscoveryPushbackType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_PUSHBACK_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `DiscoveryStory`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_discoverystory.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DiscoveryStory {

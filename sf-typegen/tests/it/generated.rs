@@ -15,6 +15,7 @@ use sf_typegen::declarations::{
     PackageName, TypeDescriptor, TypeKind, BASELINE_FILE, REQUIREMENTS_FILE,
     REQUIREMENT_CATEGORIES_FILE,
 };
+use sf_typegen::documentation_pages::DocumentationPages;
 use sf_typegen::registry::read_registry;
 use sf_typegen::schema_additions::{Omissions, SchemaAdditions};
 use std::collections::{BTreeMap, BTreeSet};
@@ -171,8 +172,8 @@ pub fn committed_registry_dir() -> PathBuf {
     workspace_root().join("sf-typegen/registry/source-deploy-retrieve")
 }
 
-/// The sources `generate_from_typescript` reads by default: the declarations, the schema
-/// additions and omissions, the requirements, ignored features and baseline, and the registry.
+/// The sources `generate_from_typescript` reads by default: the declarations, the
+/// documentation pages, the schema additions and omissions, the requirements, ignored features and baseline, and the registry.
 pub fn committed_sources() -> DeclarationSources {
     let root = workspace_root();
     let types_root = root.join("node_modules/@salesforce/types/lib");
@@ -199,7 +200,10 @@ pub fn committed_sources() -> DeclarationSources {
         .expect("the committed omissions");
     let registry = read_registry(&committed_registry_dir())
         .unwrap_or_else(|e| panic!("the committed registry is read: {e}"));
+    let pages = DocumentationPages::from_json(&text("sf-typegen/schema/documentation-pages.json"))
+        .expect("the committed documentation pages");
     sources([listed, packaging, own])
+        .with_documentation_pages(pages)
         .with_registry(registry.file)
         .with_additions(additions)
         .with_omissions(omissions)
@@ -613,6 +617,11 @@ impl Generated {
 }
 
 impl Generated {
+    /// Every item at the top of every generated file.
+    pub fn items(&self) -> impl Iterator<Item = &Item> {
+        self.modules.values().flat_map(|file| &file.items)
+    }
+
     /// The one generated struct named `name`, with the path of its module.
     pub fn struct_named(&self, name: &str) -> (&str, &ItemStruct) {
         let found: Vec<(&str, &ItemStruct)> = self

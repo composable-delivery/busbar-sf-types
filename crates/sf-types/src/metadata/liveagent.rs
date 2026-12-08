@@ -229,6 +229,9 @@ impl crate::descriptor::Described for EmbeddedServiceFontSize {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_FONT_SIZE_DESCRIPTOR;
 }
+/// The Metadata API type `EmbeddedServiceLiveAgent`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_embeddedserviceliveagent.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmbeddedServiceLiveAgent {
@@ -716,6 +719,9 @@ impl crate::descriptor::Described for EmbeddedServiceScenario {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_SCENARIO_DESCRIPTOR;
 }
+/// The Metadata API type `LiveChatAgentConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_livechatagentconfig.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LiveChatAgentConfig {
@@ -1205,6 +1211,9 @@ impl crate::component::MetadataType for LiveChatAgentConfig {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `LiveChatButton`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_livechatbutton.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LiveChatButton {
@@ -2236,6 +2245,9 @@ impl crate::descriptor::Described for LiveChatButtonType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIVE_CHAT_BUTTON_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `LiveChatDeployment`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_livechatdeployment.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LiveChatDeployment {

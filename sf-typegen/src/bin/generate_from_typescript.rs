@@ -9,6 +9,7 @@
 //!   --packaging-root <dir>   the @salesforce/packaging package (default node_modules/@salesforce/packaging)
 //!   --declarations <dir>     the repository's own declarations (default sf-typegen/declarations)
 //!   --overlays <file>        documentation overlays (default sf-typegen/overlays.toml)
+//!   --documentation-pages <file>  the documentation page of each metadata type (default sf-typegen/schema/documentation-pages.json)
 //!   --registry <dir>         the source-deploy-retrieve registry, whose child types make
 //!                            document types (default sf-typegen/registry/source-deploy-retrieve)
 //!   --additions <file>       the types, elements and enumeration values that the declarations
@@ -55,6 +56,7 @@ use sf_typegen::declarations::{
     DeclarationSource, DeclarationSources, FieldTarget, FormatterError, Generation, OutputCrate,
     PackageName, TypeKind, BASELINE_FILE, REQUIREMENTS_FILE, REQUIREMENT_CATEGORIES_FILE,
 };
+use sf_typegen::documentation_pages::DocumentationPages;
 use sf_typegen::graph::{RelationshipType, TypeGraph};
 use sf_typegen::registry::read_registry;
 use sf_typegen::schema_additions::{Omissions, SchemaAdditions};
@@ -69,6 +71,7 @@ struct Options {
     packaging_root: PathBuf,
     declarations: PathBuf,
     overlays: PathBuf,
+    documentation_pages: PathBuf,
     registry: PathBuf,
     additions: PathBuf,
     omissions: PathBuf,
@@ -89,6 +92,7 @@ impl Options {
             packaging_root: PathBuf::from("node_modules/@salesforce/packaging"),
             declarations: PathBuf::from("sf-typegen/declarations"),
             overlays: PathBuf::from("sf-typegen/overlays.toml"),
+            documentation_pages: PathBuf::from("sf-typegen/schema/documentation-pages.json"),
             registry: PathBuf::from("sf-typegen/registry/source-deploy-retrieve"),
             additions: PathBuf::from("sf-typegen/schema/wsdl-additions.json"),
             omissions: PathBuf::from("sf-typegen/schema/omissions.toml"),
@@ -119,6 +123,7 @@ impl Options {
                 "--packaging-root" => options.packaging_root = value,
                 "--declarations" => options.declarations = value,
                 "--overlays" => options.overlays = value,
+                "--documentation-pages" => options.documentation_pages = value,
                 "--registry" => options.registry = value,
                 "--additions" => options.additions = value,
                 "--omissions" => options.omissions = value,
@@ -167,6 +172,13 @@ fn main() -> Result<()> {
     let mut sources = DeclarationSources::new(sources)?;
     if options.overlays.is_file() {
         sources = sources.with_overlays(&options.overlays);
+    }
+    if options.documentation_pages.is_file() {
+        let text = std::fs::read_to_string(&options.documentation_pages)
+            .with_context(|| format!("reading {}", options.documentation_pages.display()))?;
+        let pages = DocumentationPages::from_json(&text)
+            .with_context(|| format!("parsing {}", options.documentation_pages.display()))?;
+        sources = sources.with_documentation_pages(pages);
     }
     if options.registry.is_dir() {
         sources = sources.with_registry(read_registry(&options.registry)?.file);

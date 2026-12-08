@@ -572,6 +572,9 @@ pub(crate) static LOGIN_FLOW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for LoginFlowType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOGIN_FLOW_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `MutingPermissionSet`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mutingpermissionset.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MutingPermissionSet {
@@ -879,6 +882,8 @@ impl crate::component::MetadataType for MutingPermissionSet {
     }
 }
 /// Represents a set of permissions that can be assigned to users.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_permissionset.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PermissionSet {
@@ -1763,6 +1768,9 @@ impl crate::descriptor::Described for PermissionSetGenComputingSummaryDefAccess 
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PERMISSION_SET_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR;
 }
+/// The Metadata API type `PermissionSetGroup`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_permissionsetgroup.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PermissionSetGroup {
@@ -1894,6 +1902,9 @@ impl crate::component::MetadataType for PermissionSetGroup {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `PermissionSetLicenseDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_permissionsetlicensedefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PermissionSetLicenseDefinition {
@@ -2485,6 +2496,9 @@ impl crate::descriptor::Described for PermissionSetUserPermission {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PERMISSION_SET_USER_PERMISSION_DESCRIPTOR;
 }
+/// The Metadata API type `Profile`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_profile.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Profile {
@@ -3769,6 +3783,9 @@ impl crate::descriptor::Described for ProfileLoginIpRange {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PROFILE_LOGIN_IP_RANGE_DESCRIPTOR;
 }
+/// The Metadata API type `ProfilePasswordPolicy`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_profilepasswordpolicy.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProfilePasswordPolicy {
@@ -4062,6 +4079,9 @@ impl crate::descriptor::Described for ProfileServicePresenceStatusAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PROFILE_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR;
 }
+/// The Metadata API type `ProfileSessionSetting`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_profilesessionsetting.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProfileSessionSetting {
@@ -4336,6 +4356,9 @@ impl crate::descriptor::Described for PsldComponentAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PSLD_COMPONENT_ACCESS_DESCRIPTOR;
 }
+/// The Metadata API type `RestrictionRule`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_restrictionrule.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RestrictionRule {
@@ -4486,6 +4509,9 @@ impl crate::component::MetadataType for RestrictionRule {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `Role`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_role.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Role {
@@ -4629,6 +4655,9 @@ impl crate::component::MetadataType for Role {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `SharingBaseRule`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sharingbaserule.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharingBaseRule {
@@ -5125,6 +5154,9 @@ impl crate::component::MetadataType for SharingOwnerRule {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `SharingRules`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sharingrules.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharingRules {
@@ -5210,6 +5242,9 @@ impl crate::component::MetadataType for SharingRules {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `SharingSet`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sharingset.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharingSet {

@@ -378,6 +378,9 @@ impl crate::descriptor::Described for EmailServicesErrorAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMAIL_SERVICES_ERROR_ACTION_DESCRIPTOR;
 }
+/// The Metadata API type `EmailServicesFunction`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailservicesfunction.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmailServicesFunction {
@@ -618,6 +621,9 @@ impl crate::component::MetadataType for EmailServicesFunction {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `EmailTemplate`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailtemplate.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmailTemplate {
@@ -1207,6 +1213,9 @@ impl crate::descriptor::Described for EmailTemplateUiType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMAIL_TEMPLATE_UI_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `Letterhead`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_letterhead.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Letterhead {

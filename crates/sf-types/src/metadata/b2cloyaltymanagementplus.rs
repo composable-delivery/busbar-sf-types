@@ -840,6 +840,9 @@ impl crate::component::MetadataType for ExplainabilityActionVersion {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ExplainabilityMsgTemplate`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_explainabilitymsgtemplate.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExplainabilityMsgTemplate {
@@ -953,6 +956,9 @@ impl crate::component::MetadataType for ExplainabilityMsgTemplate {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ExpressionSetMessageToken`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_expressionsetmessagetoken.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExpressionSetMessageToken {
@@ -1133,6 +1139,9 @@ impl crate::descriptor::Described for ExpressionSetStepType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPRESSION_SET_STEP_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `IdentityVerificationProcDef`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_identityverificationprocdef.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IdentityVerificationProcDef {
@@ -1471,6 +1480,9 @@ impl crate::descriptor::Described for IntegrationProviderAttr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &INTEGRATION_PROVIDER_ATTR_DESCRIPTOR;
 }
+/// The Metadata API type `IntegrationProviderDef`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_integrationproviderdef.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IntegrationProviderDef {
@@ -1753,6 +1765,9 @@ impl crate::component::MetadataType for IntegrationProviderDef {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ServiceProcess`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_serviceprocess.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceProcess {

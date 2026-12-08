@@ -201,6 +201,9 @@ impl crate::descriptor::Described for ActionLinkExecutionsAllowed {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTION_LINK_EXECUTIONS_ALLOWED_DESCRIPTOR;
 }
+/// The Metadata API type `ActionLinkGroupTemplate`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actionlinkgrouptemplate.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActionLinkGroupTemplate {
@@ -1011,6 +1014,9 @@ impl crate::descriptor::Described for PlatformActionGroupCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PLATFORM_ACTION_GROUP_CATEGORY_DESCRIPTOR;
 }
+/// The Metadata API type `QuickAction`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_quickaction.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QuickAction {

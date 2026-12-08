@@ -176,6 +176,9 @@ impl crate::descriptor::Described for EnablementFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ENABLEMENT_FILTER_OPERATOR_DESCRIPTOR;
 }
+/// The Metadata API type `EnablementMeasureDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_enablementmeasuredefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnablementMeasureDefinition {
@@ -525,6 +528,9 @@ impl crate::descriptor::Described for EnablementMeasureSourceObjectDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR;
 }
+/// The Metadata API type `EnablementProgramDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_enablementprogramdefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnablementProgramDefinition {
@@ -1432,6 +1438,9 @@ impl crate::descriptor::Described for EnblProgramMeasureStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ENBL_PROGRAM_MEASURE_STATUS_DESCRIPTOR;
 }
+/// The Metadata API type `EnblProgramTaskSubCategory`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_enblprogramtasksubcategory.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnblProgramTaskSubCategory {
@@ -1518,6 +1527,9 @@ impl crate::component::MetadataType for EnblProgramTaskSubCategory {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `LearningItemType`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_learningitemtype.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LearningItemType {

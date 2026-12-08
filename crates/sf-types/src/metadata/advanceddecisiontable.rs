@@ -301,6 +301,9 @@ impl crate::descriptor::Described for BatchDataSrcFilterCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR;
 }
+/// The Metadata API type `BatchProcessJobDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_batchprocessjobdefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchProcessJobDefinition {
@@ -1097,6 +1100,9 @@ impl crate::descriptor::Described for DecisionMatrixDefStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DECISION_MATRIX_DEF_STATUS_DESCRIPTOR;
 }
+/// The Metadata API type `DecisionMatrixDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_decisionmatrixdefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DecisionMatrixDefinition {
@@ -1558,6 +1564,9 @@ pub(crate) static DECISION_MATRIX_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for DecisionMatrixType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DECISION_MATRIX_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `DecisionTable`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_decisiontable.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DecisionTable {
@@ -2265,6 +2274,9 @@ impl crate::descriptor::Described for DecisionTableDataSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DECISION_TABLE_DATA_SOURCE_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `DecisionTableDatasetLink`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_decisiontabledatasetlink.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DecisionTableDatasetLink {
@@ -3669,6 +3681,9 @@ impl crate::descriptor::Described for DecisionTblDatasetParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DECISION_TBL_DATASET_PARAMETER_DESCRIPTOR;
 }
+/// The Metadata API type `ExpressionSetDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_expressionsetdefinition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExpressionSetDefinition {

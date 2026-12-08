@@ -62,6 +62,9 @@ pub(crate) static CLASSIFICATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for ClassificationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CLASSIFICATION_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `FieldRestrictionRule`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fieldrestrictionrule.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldRestrictionRule {
@@ -221,6 +224,9 @@ impl crate::component::MetadataType for FieldRestrictionRule {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `FieldSrcTrgtRelationship`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fieldsrctrgtrelationship.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldSrcTrgtRelationship {

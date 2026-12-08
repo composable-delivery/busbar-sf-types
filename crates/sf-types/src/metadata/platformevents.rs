@@ -198,6 +198,9 @@ impl crate::descriptor::Described for NotificationChannels {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &NOTIFICATION_CHANNELS_DESCRIPTOR;
 }
+/// The Metadata API type `NotificationTypeConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_notificationtypeconfig.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct NotificationTypeConfig {
@@ -972,6 +975,9 @@ impl crate::component::MetadataType for NtfcnDefinition {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `PlatformCachePartition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformcachepartition.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PlatformCachePartition {
@@ -1193,6 +1199,9 @@ pub(crate) static PLATFORM_CACHE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for PlatformCacheType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PLATFORM_CACHE_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `PlatformEventMigration`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformeventmigration.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PlatformEventMigration {
@@ -1309,6 +1318,9 @@ impl crate::component::MetadataType for PlatformEventMigration {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `PlatformEventSubscriberConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformeventsubscriberconfig.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PlatformEventSubscriberConfig {

@@ -106,6 +106,9 @@ impl crate::descriptor::Described for PresenceConfigUserAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PRESENCE_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR;
 }
+/// The Metadata API type `PresenceDeclineReason`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_presencedeclinereason.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PresenceDeclineReason {
@@ -159,6 +162,9 @@ impl crate::component::MetadataType for PresenceDeclineReason {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `PresenceUserConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_presenceuserconfig.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PresenceUserConfig {
@@ -460,6 +466,9 @@ impl crate::component::MetadataType for PresenceUserConfig {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `Skill`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_skills.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Skill {

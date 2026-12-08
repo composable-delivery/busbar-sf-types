@@ -221,6 +221,9 @@ impl crate::descriptor::Described for ByocTrustedAggregator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BYOC_TRUSTED_AGGREGATOR_DESCRIPTOR;
 }
+/// The Metadata API type `CallCenter`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_callcenter.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CallCenter {
@@ -479,6 +482,9 @@ pub(crate) static CALL_CENTER_SECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for CallCenterSection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CALL_CENTER_SECTION_DESCRIPTOR;
 }
+/// The Metadata API type `CallCoachingMediaProvider`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_callcoachingmediaprovider.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CallCoachingMediaProvider {
@@ -745,6 +751,9 @@ impl crate::descriptor::Described for ContactCenterChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTACT_CENTER_CHANNEL_DESCRIPTOR;
 }
+/// The Metadata API type `ScndTelephPrvdOtbdDtl`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_scndtelephprvdotbddtl.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ScndTelephPrvdOtbdDtl {
@@ -870,6 +879,9 @@ impl crate::component::MetadataType for ScndTelephPrvdOtbdDtl {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `SecondaryTelephonyProvider`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_secondarytelephonyprovider.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SecondaryTelephonyProvider {
@@ -980,6 +992,9 @@ impl crate::component::MetadataType for SecondaryTelephonyProvider {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `TelephonyProvider`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_telephonyprovider.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TelephonyProvider {
@@ -1152,6 +1167,9 @@ pub(crate) static TRUNK_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for TrunkType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &TRUNK_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `TrustedTelephonyProvider`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_trustedtelephonyprovider.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TrustedTelephonyProvider {

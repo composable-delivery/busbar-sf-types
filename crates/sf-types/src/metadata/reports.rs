@@ -810,6 +810,9 @@ pub(crate) static CHART_UNITS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for ChartUnits {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHART_UNITS_DESCRIPTOR;
 }
+/// The Metadata API type `Dashboard`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dashboard.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Dashboard {
@@ -3772,6 +3775,9 @@ pub(crate) static OBJECT_RELATIONSHIP_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for ObjectRelationship {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OBJECT_RELATIONSHIP_DESCRIPTOR;
 }
+/// The Metadata API type `Report`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_report.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Report {
@@ -7022,6 +7028,9 @@ impl crate::descriptor::Described for ReportTimeFrameFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &REPORT_TIME_FRAME_FILTER_DESCRIPTOR;
 }
+/// The Metadata API type `ReportType`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_reporttype.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportType {

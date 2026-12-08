@@ -6,7 +6,7 @@ use super::emit;
 use super::features::{self, Features};
 use super::manifest;
 use super::model::{Model, Target, TypeId};
-use super::overlays;
+use super::overlays::{self, Documentation};
 use super::resolution::Program;
 use super::tables;
 use super::versions::Versions;
@@ -739,7 +739,10 @@ impl DeclarationSources {
         let emitted = emit::files(
             &model,
             &features,
-            &overlays,
+            Documentation {
+                overlays: &overlays,
+                pages: self.documentation_pages(),
+            },
             &declared,
             &documents.types,
             &api_version,

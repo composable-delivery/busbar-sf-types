@@ -62,6 +62,9 @@ pub(crate) static ACCESS_METHOD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for AccessMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACCESS_METHOD_DESCRIPTOR;
 }
+/// The Metadata API type `ActionOverride`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/actionoverride.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActionOverride {
@@ -11084,6 +11087,9 @@ pub(crate) static FOLDER_ACCESS_TYPES_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FolderAccessTypes {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FOLDER_ACCESS_TYPES_DESCRIPTOR;
 }
+/// The Metadata API type `FolderShare`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_foldershare.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FolderShare {
@@ -20581,6 +20587,9 @@ pub(crate) static MESSAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for MessageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MESSAGE_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `Metadata`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/metadata.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Metadata {
@@ -20675,6 +20684,9 @@ pub(crate) static METADATA_ENRICHMENTS_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for MetadataEnrichments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &METADATA_ENRICHMENTS_DESCRIPTOR;
 }
+/// The Metadata API type `MetadataWithContent`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_metadatawithcontent.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MetadataWithContent {
@@ -22149,6 +22161,9 @@ pub(crate) static PRODUCT_GROUPING_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for ProductGrouping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRODUCT_GROUPING_DESCRIPTOR;
 }
+/// The Metadata API type `ProfileActionOverride`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_profileactionoverride.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProfileActionOverride {
@@ -22591,6 +22606,9 @@ pub(crate) static REPORT_SUMMARY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for ReportSummaryType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_SUMMARY_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `RoleOrTerritory`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_roleorterritory.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RoleOrTerritory {
@@ -22841,6 +22859,9 @@ impl crate::descriptor::Described for SessionSecurityLevel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SESSION_SECURITY_LEVEL_DESCRIPTOR;
 }
+/// The Metadata API type `SharedTo`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sharedto.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharedTo {

@@ -336,6 +336,9 @@ impl crate::descriptor::Described for ManagedContentNodeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MANAGED_CONTENT_NODE_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `ManagedContentType`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_managedcontenttype.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ManagedContentType {
@@ -658,6 +661,9 @@ impl crate::component::MetadataType for ManagedTopic {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `TopicsForObjects`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_topicsforobjects.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TopicsForObjects {

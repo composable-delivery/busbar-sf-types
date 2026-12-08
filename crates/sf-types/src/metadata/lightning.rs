@@ -121,6 +121,9 @@ pub(crate) static DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for Domain {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DOMAIN_DESCRIPTOR;
 }
+/// The Metadata API type `LightningBolt`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningbolt.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningBolt {
@@ -685,6 +688,9 @@ impl crate::descriptor::Described for LightningOutAppRuntimeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIGHTNING_OUT_APP_RUNTIME_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `LightningTypeBundle`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningtypebundle.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningTypeBundle {

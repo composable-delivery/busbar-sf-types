@@ -50,6 +50,9 @@ impl crate::descriptor::Described for AuthProvParamFwdAllowlist {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &AUTH_PROV_PARAM_FWD_ALLOWLIST_DESCRIPTOR;
 }
+/// The Metadata API type `AuthProvider`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_authproviders.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AuthProvider {
@@ -685,6 +688,9 @@ pub(crate) static AUTH_PROVIDER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for AuthProviderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AUTH_PROVIDER_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `Certificate`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_certificate.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Certificate {
@@ -925,6 +931,9 @@ impl crate::descriptor::Described for IdentityVerificationDataSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &IDENTITY_VERIFICATION_DATA_SOURCE_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `IdentityVerificationProcDtl`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_identityverificationprocdtl.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IdentityVerificationProcDtl {
@@ -1192,6 +1201,9 @@ impl crate::component::MetadataType for IdentityVerificationProcDtl {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `IdentityVerificationProcFld`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_identityverificationprocfld.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IdentityVerificationProcFld {
@@ -1771,6 +1783,9 @@ impl crate::descriptor::Described for MuleSoftControlPlane {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MULE_SOFT_CONTROL_PLANE_DESCRIPTOR;
 }
+/// The Metadata API type `MyDomainDiscoverableLogin`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mydomaindiscoverablelogin.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MyDomainDiscoverableLogin {
@@ -1854,6 +1869,9 @@ impl crate::component::MetadataType for MyDomainDiscoverableLogin {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `OauthCustomScope`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_oauthcustomscope.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OauthCustomScope {
@@ -2076,6 +2094,9 @@ impl crate::descriptor::Described for OauthTokenExchHandlerApp {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OAUTH_TOKEN_EXCH_HANDLER_APP_DESCRIPTOR;
 }
+/// The Metadata API type `OauthTokenExchangeHandler`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_oauthtokenexchangehandler.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OauthTokenExchangeHandler {
@@ -2464,6 +2485,9 @@ pub(crate) static SAML_SP_SLO_BINDING_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for SamlSpSLOBinding {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SAML_SP_SLO_BINDING_DESCRIPTOR;
 }
+/// The Metadata API type `SamlSsoConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_samlssoconfig.htm).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SamlSsoConfig {
