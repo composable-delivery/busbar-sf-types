@@ -42,6 +42,11 @@ name = "corpus"
 harness = false
 required-features = ["full", "dyn-component"]
 
+[[bench]]
+name = "corpus_memory"
+harness = false
+required-features = ["full", "dyn-component"]
+
 [[bin]]
 name = "schema-gen"
 path = "src/bin/schema_gen.rs"

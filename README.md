@@ -50,6 +50,15 @@ cargo test -p busbar-sf-types --features full,dyn-component,registry,scratch-org
 
 The second test command parses every document of the fixtures. It compiles every category of types, which takes several minutes and several gigabytes of memory.
 
+## Benchmark
+
+```bash
+cargo bench -p busbar-sf-types --bench corpus --features full,dyn-component          # throughput
+cargo bench -p busbar-sf-types --bench corpus_memory --features full,dyn-component   # heap memory
+```
+
+Both run over the documents of the fixtures. The `Benchmarks` workflow runs them on a push to `main` and on request, and puts the results in the summary of the run.
+
 ## Contributing and licence
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). The project is licensed under BSD-3-Clause; see [LICENSE](LICENSE). [ATTRIBUTION.md](ATTRIBUTION.md) names the sources the types are generated from, with the licence and copyright holder of each.

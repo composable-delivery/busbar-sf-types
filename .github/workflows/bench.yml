@@ -1,0 +1,84 @@
+name: Benchmarks
+
+# Runs the two benchmarks of busbar-sf-types over the fixtures: `corpus` (throughput) and
+# `corpus_memory` (heap memory). The results are in the summary of the run and in its artifact.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "crates/sf-types/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - ".github/workflows/bench.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  corpus:
+    name: Fixture benchmarks (ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      # The fixtures are a submodule: the retrieves of one org at each supported API version.
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: bench
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      # The memory numbers are exact: the benchmark counts allocations and takes no samples.
+      - name: Measure heap memory
+        run: >-
+          cargo bench -p busbar-sf-types --bench corpus_memory --locked
+          --features full,dyn-component | tee memory.log
+
+      # The throughput numbers are those of a shared runner: compare them within one run.
+      - name: Measure throughput
+        run: >-
+          cargo bench -p busbar-sf-types --bench corpus --locked
+          --features full,dyn-component -- --warm-up-time 1 --measurement-time 5
+          | tee throughput.log
+
+      - name: Summarize
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### Heap memory (\`corpus_memory\`)"
+            echo ""
+            echo '```text'
+            cat memory.log
+            echo '```'
+            echo ""
+            echo "### Throughput on \`ubuntu-latest\` (\`corpus\`)"
+            echo ""
+            echo '```text'
+            grep -E "documents,|time:|thrpt:|^[0-9.]+/" throughput.log || cat throughput.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-results
+          path: |
+            memory.log
+            throughput.log
+            target/criterion/
+          retention-days: 30
