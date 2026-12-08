@@ -736,6 +736,9 @@ impl crate::descriptor::Described for InsRatePlanCmsnConfigCalcType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &INS_RATE_PLAN_CMSN_CONFIG_CALC_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `InsRatePlanTypeConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-insrateplantypeconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InsRatePlanTypeConfig {

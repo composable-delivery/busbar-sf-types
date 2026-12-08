@@ -178,7 +178,7 @@ impl crate::descriptor::Described for EnablementFilterOperator {
 }
 /// The Metadata API type `EnablementMeasureDefinition`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_enablementmeasuredefinition.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-enablementmeasuredefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnablementMeasureDefinition {
@@ -530,7 +530,7 @@ impl crate::descriptor::Described for EnablementMeasureSourceObjectDefinition {
 }
 /// The Metadata API type `EnablementProgramDefinition`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_enablementprogramdefinition.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-enablementprogramdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnablementProgramDefinition {
@@ -1440,7 +1440,7 @@ impl crate::descriptor::Described for EnblProgramMeasureStatus {
 }
 /// The Metadata API type `EnblProgramTaskSubCategory`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_enblprogramtasksubcategory.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-enblprogramtasksubcategory.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnblProgramTaskSubCategory {
@@ -1529,7 +1529,7 @@ impl crate::component::MetadataType for EnblProgramTaskSubCategory {
 }
 /// The Metadata API type `LearningItemType`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_learningitemtype.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-learningitemtype.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LearningItemType {

@@ -3,7 +3,7 @@
 //! Components that need the ACCOUNTINGSUBLEDGERGROWTHEDITION scratch org feature.
 /// The Metadata API type `AccountingFieldMapping`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountingfieldmapping.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-accountingfieldmapping.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountingFieldMapping {
@@ -171,7 +171,7 @@ impl crate::component::MetadataType for AccountingFieldMapping {
 }
 /// The Metadata API type `AccountingModelConfig`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountingmodelconfig.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-accountingmodelconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountingModelConfig {
@@ -419,7 +419,7 @@ impl crate::component::MetadataType for AccountingModelConfig {
 }
 /// The Metadata API type `AccountingSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountingsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-accountingsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountingSettings {
@@ -2008,7 +2008,7 @@ impl crate::descriptor::Described for BatchCalcJobDefType {
 }
 /// The Metadata API type `BatchCalcJobDefinition`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_batchcalcjobdefinition.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-batchcalcjobdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobDefinition {

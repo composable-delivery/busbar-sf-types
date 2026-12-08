@@ -3,7 +3,7 @@
 //! Org settings types that an org with no added feature supports, for org context and scratch org definitions.
 /// The Metadata API type `AccountIntelligenceSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountintelligencesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-accountintelligencesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountIntelligenceSettings {
@@ -101,7 +101,7 @@ impl crate::traits::SettingsType for AccountIntelligenceSettings {
 }
 /// The Metadata API type `AccountSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-accountsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountSettings {
@@ -294,7 +294,7 @@ impl crate::traits::SettingsType for AccountSettings {
 }
 /// The Metadata API type `ActionsSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actionssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actionssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActionsSettings {
@@ -423,7 +423,7 @@ impl crate::traits::SettingsType for ActionsSettings {
 }
 /// The Metadata API type `ActivitiesSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_activitiessettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-activitiessettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActivitiesSettings {
@@ -903,7 +903,7 @@ impl crate::traits::SettingsType for ActivitiesSettings {
 }
 /// The Metadata API type `AddressSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_addresssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-addresssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AddressSettings {
@@ -1081,7 +1081,7 @@ impl crate::traits::SettingsType for AdminSuccessSettings {
 }
 /// The Metadata API type `AgentPlatformSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_agentplatformsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-agentplatformsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AgentPlatformSettings {
@@ -1147,7 +1147,7 @@ impl crate::traits::SettingsType for AgentPlatformSettings {
 }
 /// The Metadata API type `AgentforceForDevelopersSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_agentforcefordeveloperssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-agentforcefordeveloperssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AgentforceForDevelopersSettings {
@@ -1408,6 +1408,9 @@ impl crate::traits::SettingsType for AgentforceSessionTracingSettings {
     const SCRATCH_DEF_KEY: &'static str = "agentforceSessionTracingSettings";
     const MEMBER_NAME: &'static str = "AgentforceSessionTracing";
 }
+/// The Metadata API type `Ai4mSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-ai4msettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Ai4mSettings {
@@ -1616,7 +1619,7 @@ impl crate::traits::SettingsType for Ai4mSettings {
 }
 /// The Metadata API type `AnalyticsSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_analyticssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-analyticssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AnalyticsSettings {
@@ -4143,7 +4146,7 @@ impl crate::traits::SettingsType for AnalyticsSettings {
 }
 /// The Metadata API type `ApexSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_apexsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-apexsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ApexSettings {
@@ -4524,7 +4527,7 @@ impl crate::traits::SettingsType for ApexSettings {
 }
 /// The Metadata API type `AppAnalyticsSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appanalyticssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-appanalyticssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppAnalyticsSettings {
@@ -4638,7 +4641,7 @@ impl crate::traits::SettingsType for AppAnalyticsSettings {
 }
 /// The Metadata API type `AppExperienceSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appexperiencesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-appexperiencesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppExperienceSettings {
@@ -4896,7 +4899,7 @@ impl crate::descriptor::Described for ApptAssistantRadiusUnit {
 }
 /// The Metadata API type `AutomatedContactsSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_automatedcontactssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-automatedcontactssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AutomatedContactsSettings {
@@ -5088,7 +5091,7 @@ impl crate::traits::SettingsType for BlockchainSettings {
 }
 /// The Metadata API type `BotSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_botsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-botsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotSettings {
@@ -5153,7 +5156,7 @@ impl crate::traits::SettingsType for BotSettings {
 }
 /// The Metadata API type `BusinessHoursSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_businesshourssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-businesshourssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BusinessHoursSettings {
@@ -5223,6 +5226,9 @@ impl crate::traits::SettingsType for BusinessHoursSettings {
     const SCRATCH_DEF_KEY: &'static str = "businessHoursSettings";
     const MEMBER_NAME: &'static str = "BusinessHours";
 }
+/// The Metadata API type `BusinessValueMetricsSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-businessvaluemetricssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BusinessValueMetricsSettings {
@@ -5288,7 +5294,7 @@ impl crate::traits::SettingsType for BusinessValueMetricsSettings {
 }
 /// The Metadata API type `CampaignSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_campaignsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-campaignsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CampaignSettings {
@@ -5511,7 +5517,7 @@ impl crate::traits::SettingsType for CampaignSettings {
 }
 /// The Metadata API type `CaseSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_casesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-casesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CaseSettings {
@@ -6661,7 +6667,7 @@ impl crate::descriptor::Described for CaseSubjectOption {
 }
 /// The Metadata API type `ChatterEmailsMDSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_chatteremailmdsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-chatteremailsmdsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ChatterEmailsMDSettings {
@@ -6871,7 +6877,7 @@ impl crate::traits::SettingsType for ChatterEmailsMDSettings {
 }
 /// The Metadata API type `ChatterSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_chattersettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-chattersettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ChatterSettings {
@@ -7160,7 +7166,7 @@ impl crate::traits::SettingsType for ChatterSettings {
 }
 /// The Metadata API type `CodeBuilderSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_codebuildersettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-codebuildersettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CodeBuilderSettings {
@@ -7242,7 +7248,7 @@ impl crate::traits::SettingsType for CodeBuilderSettings {
 }
 /// The Metadata API type `CommerceSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_commercesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-commercesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CommerceSettings {
@@ -7659,7 +7665,7 @@ impl crate::traits::SettingsType for CommerceSettings {
 }
 /// The Metadata API type `CommunitiesSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_communitiessettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-communitiessettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CommunitiesSettings {
@@ -8092,7 +8098,7 @@ impl crate::traits::SettingsType for CommunitiesSettings {
 }
 /// The Metadata API type `CompanySettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_companyprofilesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-companysettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CompanySettings {
@@ -8255,7 +8261,7 @@ impl crate::descriptor::Described for Complexity {
 }
 /// The Metadata API type `ConnectedAppSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_connectedappsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-connectedappsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConnectedAppSettings {
@@ -8353,7 +8359,7 @@ impl crate::traits::SettingsType for ConnectedAppSettings {
 }
 /// The Metadata API type `ContentSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_contentsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-contentsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContentSettings {
@@ -8898,7 +8904,7 @@ impl crate::traits::SettingsType for ContentSettings {
 }
 /// The Metadata API type `ContractSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_contractsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-contractsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContractSettings {
@@ -9039,6 +9045,9 @@ impl crate::traits::SettingsType for ContractSettings {
     const SCRATCH_DEF_KEY: &'static str = "contractSettings";
     const MEMBER_NAME: &'static str = "Contract";
 }
+/// The Metadata API type `ConversationServiceIntegrationSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-conversationserviceintegrationsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationServiceIntegrationSettings {
@@ -9212,7 +9221,7 @@ impl crate::traits::SettingsType for ConversationServiceIntegrationSettings {
 }
 /// The Metadata API type `ConversationalIntelligenceSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_conversationalintelligencesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-conversationalintelligencesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationalIntelligenceSettings {
@@ -9683,7 +9692,7 @@ impl crate::descriptor::Described for Currency {
 }
 /// The Metadata API type `CurrencySettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_currencysettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-currencysettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CurrencySettings {
@@ -9838,7 +9847,7 @@ impl crate::traits::SettingsType for CurrencySettings {
 }
 /// The Metadata API type `CustomAddressFieldSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customaddressfieldsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customaddressfieldsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomAddressFieldSettings {
@@ -9967,7 +9976,7 @@ impl crate::traits::SettingsType for CustomPreferencePageSettings {
 }
 /// The Metadata API type `CustomerDataPlatformSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customerdataplatformsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customerdataplatformsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomerDataPlatformSettings {
@@ -10031,6 +10040,9 @@ impl crate::traits::SettingsType for CustomerDataPlatformSettings {
     const SCRATCH_DEF_KEY: &'static str = "customerDataPlatformSettings";
     const MEMBER_NAME: &'static str = "CustomerDataPlatform";
 }
+/// The Metadata API type `CustomerIntelligenceSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customerintelligencesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomerIntelligenceSettings {
@@ -10445,7 +10457,7 @@ impl crate::descriptor::Described for DashboardMobileSettings {
 }
 /// The Metadata API type `DataDotComSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datadotcomsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-datadotcomsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataDotComSettings {
@@ -10655,7 +10667,7 @@ impl crate::traits::SettingsType for DataDotComSettings {
 }
 /// The Metadata API type `DataImportManagementSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dataimportmanagementsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-dataimportmanagementsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataImportManagementSettings {
@@ -10737,7 +10749,7 @@ impl crate::traits::SettingsType for DataImportManagementSettings {
 }
 /// The Metadata API type `DataMaskSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datamasksettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-datamasksettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataMaskSettings {
@@ -10802,7 +10814,7 @@ impl crate::traits::SettingsType for DataMaskSettings {
 }
 /// The Metadata API type `DeploymentSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_deploymentsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-deploymentsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DeploymentSettings {
@@ -10867,7 +10879,7 @@ impl crate::traits::SettingsType for DeploymentSettings {
 }
 /// The Metadata API type `DevHubSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_devhubsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-devhubsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DevHubSettings {
@@ -11375,7 +11387,7 @@ impl crate::traits::SettingsType for DiscoverySettings {
 }
 /// The Metadata API type `DocumentChecklistSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_documentchecklistsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-documentchecklistsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DocumentChecklistSettings {
@@ -11584,7 +11596,7 @@ impl crate::traits::SettingsType for DxGlobalTermsSettings {
 }
 /// The Metadata API type `DynamicFormsSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dynamicformssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-dynamicformssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DynamicFormsSettings {
@@ -11650,7 +11662,7 @@ impl crate::traits::SettingsType for DynamicFormsSettings {
 }
 /// The Metadata API type `EACSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_eacsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-eacsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EACSettings {
@@ -12432,6 +12444,9 @@ impl crate::traits::SettingsType for EinsteinDocumentCaptureSettings {
     const SCRATCH_DEF_KEY: &'static str = "einsteinDocumentCaptureSettings";
     const MEMBER_NAME: &'static str = "EinsteinDocumentCapture";
 }
+/// The Metadata API type `EinsteinGPTSalesEmailsSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-einsteingptsalesemailssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EinsteinGPTSalesEmailsSettings {
@@ -12497,7 +12512,7 @@ impl crate::traits::SettingsType for EinsteinGPTSalesEmailsSettings {
 }
 /// The Metadata API type `EmailAdministrationSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailadministrationsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-emailadministrationsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmailAdministrationSettings {
@@ -12915,7 +12930,7 @@ impl crate::traits::SettingsType for EmailAdministrationSettings {
 }
 /// The Metadata API type `EmailAuthorizationSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailauthorizationsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-emailauthorizationsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmailAuthorizationSettings {
@@ -12981,7 +12996,7 @@ impl crate::traits::SettingsType for EmailAuthorizationSettings {
 }
 /// The Metadata API type `EmailIntegrationSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailintegrationsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-emailintegrationsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmailIntegrationSettings {
@@ -13319,7 +13334,7 @@ impl crate::traits::SettingsType for EmailIntegrationSettings {
 }
 /// The Metadata API type `EmailTemplateSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailtemplatesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-emailtemplatesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmailTemplateSettings {
@@ -14524,7 +14539,7 @@ impl crate::descriptor::Described for EmbeddedServiceMenuItem {
 }
 /// The Metadata API type `EmbeddedServiceMenuSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_embeddedservicemenusettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-embeddedservicemenusettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmbeddedServiceMenuSettings {
@@ -14734,7 +14749,7 @@ impl crate::traits::SettingsType for EmployeeFieldAccessSettings {
 }
 /// The Metadata API type `EmployeeUserSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_employeeusersettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-employeeusersettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmployeeUserSettings {
@@ -14868,7 +14883,7 @@ impl crate::traits::SettingsType for EmployeeUserSettings {
 }
 /// The Metadata API type `EncryptionKeySettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_encryptionkeysettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-encryptionkeysettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EncryptionKeySettings {
@@ -15046,7 +15061,7 @@ impl crate::traits::SettingsType for EncryptionKeySettings {
 }
 /// The Metadata API type `EnhancedNotesSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_enhancednotessettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-enhancednotessettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnhancedNotesSettings {
@@ -15126,6 +15141,9 @@ impl crate::traits::SettingsType for EnhancedNotesSettings {
     const SCRATCH_DEF_KEY: &'static str = "enhancedNotesSettings";
     const MEMBER_NAME: &'static str = "EnhancedNotes";
 }
+/// The Metadata API type `EnhancedServiceWFMSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-enhancedservicewfmsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnhancedServiceWFMSettings {
@@ -15270,7 +15288,7 @@ impl crate::traits::SettingsType for EnterpriseApiSettings {
 }
 /// The Metadata API type `EntitlementSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_entitlementsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-entitlementsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EntitlementSettings {
@@ -15675,7 +15693,7 @@ impl crate::traits::SettingsType for EssentialsSettings {
 }
 /// The Metadata API type `EventSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_eventsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-eventsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EventSettings {
@@ -15974,6 +15992,9 @@ impl crate::traits::SettingsType for EvfSettings {
     const SCRATCH_DEF_KEY: &'static str = "evfSettings";
     const MEMBER_NAME: &'static str = "Evf";
 }
+/// The Metadata API type `EvidenceMgmtSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-evidencemgmtsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EvidenceMgmtSettings {
@@ -16071,7 +16092,7 @@ impl crate::traits::SettingsType for EvidenceMgmtSettings {
 }
 /// The Metadata API type `ExperienceBundleSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_experiencebundlesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-experiencebundlesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExperienceBundleSettings {
@@ -16317,7 +16338,7 @@ impl crate::descriptor::Described for ExternalAppIdTokenConfig {
 }
 /// The Metadata API type `ExternalClientAppSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externalclientappsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-externalclientappsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalClientAppSettings {
@@ -16596,7 +16617,7 @@ impl crate::descriptor::Described for ExtlClntAppApplePushConfig {
 }
 /// The Metadata API type `ExtlClntAppCanvasSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappcanvassettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-extlclntappcanvassettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppCanvasSettings {
@@ -16751,7 +16772,7 @@ impl crate::component::MetadataType for ExtlClntAppCanvasSettings {
 }
 /// The Metadata API type `ExtlClntAppGlobalOauthSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappglobaloauthsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-extlclntappglobaloauthsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppGlobalOauthSettings {
@@ -17117,7 +17138,7 @@ impl crate::component::MetadataType for ExtlClntAppGlobalOauthSettings {
 }
 /// The Metadata API type `ExtlClntAppMobileSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappmobilesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-extlclntappmobilesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppMobileSettings {
@@ -17195,7 +17216,7 @@ impl crate::component::MetadataType for ExtlClntAppMobileSettings {
 }
 /// The Metadata API type `ExtlClntAppNotificationSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappnotificationsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-extlclntappnotificationsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppNotificationSettings {
@@ -17375,6 +17396,9 @@ impl crate::descriptor::Described for ExtlClntAppOauthIpRange {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTL_CLNT_APP_OAUTH_IP_RANGE_DESCRIPTOR;
 }
+/// The Metadata API type `ExtlClntAppOauthSecuritySettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-extlclntappoauthsecuritysettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppOauthSecuritySettings {
@@ -17529,7 +17553,7 @@ impl crate::descriptor::Described for ExtlClntAppOauthSecurityTokenIpRange {
 }
 /// The Metadata API type `ExtlClntAppOauthSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappoauthsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-extlclntappoauthsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppOauthSettings {
@@ -17822,7 +17846,7 @@ impl crate::descriptor::Described for ExtlClntAppOauthSettingsAttribute {
 }
 /// The Metadata API type `ExtlClntAppPushSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntapppushsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-extlclntapppushsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppPushSettings {
@@ -18070,7 +18094,7 @@ impl crate::descriptor::Described for FeedItemSettings {
 }
 /// The Metadata API type `FieldServiceSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fieldservicesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-fieldservicesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldServiceSettings {
@@ -19561,7 +19585,7 @@ impl crate::descriptor::Described for FileTypeDispositionAssignmentBean {
 }
 /// The Metadata API type `FileUploadAndDownloadSecuritySettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fileuploadanddownloadsecuritysettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-fileuploadanddownloadsecuritysettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FileUploadAndDownloadSecuritySettings {
@@ -19640,7 +19664,7 @@ impl crate::traits::SettingsType for FileUploadAndDownloadSecuritySettings {
 }
 /// The Metadata API type `FilesConnectSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_filesconnectsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-filesconnectsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FilesConnectSettings {
@@ -19835,7 +19859,7 @@ impl crate::descriptor::Described for FiscalYearSettings {
 }
 /// The Metadata API type `FlowSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_flowsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flowsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowSettings {
@@ -20623,7 +20647,7 @@ impl crate::descriptor::Described for ForecastingObjectListSelectedSettings {
 }
 /// The Metadata API type `ForecastingObjectListSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_forecastingobjectlistsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-forecastingobjectlistsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ForecastingObjectListSettings {
@@ -20714,7 +20738,7 @@ impl crate::descriptor::Described for ForecastingObjectListUnselectedSettings {
 }
 /// The Metadata API type `ForecastingSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_forecastingsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-forecastingsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ForecastingSettings {
@@ -21245,6 +21269,9 @@ impl crate::traits::SettingsType for FormulaSettings {
     const SCRATCH_DEF_KEY: &'static str = "formulaSettings";
     const MEMBER_NAME: &'static str = "Formula";
 }
+/// The Metadata API type `GRCIntelligenceUddSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-grcintelligenceuddsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GRCIntelligenceUddSettings {
@@ -21453,7 +21480,7 @@ impl crate::traits::SettingsType for GenerativeCampaignsSettings {
 }
 /// The Metadata API type `GoogleAppsSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_googleappssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-googleappssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GoogleAppsSettings {
@@ -21645,7 +21672,7 @@ impl crate::traits::SettingsType for GoogleAppsSettings {
 }
 /// The Metadata API type `HelpSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_helpsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-helpsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct HelpSettings {
@@ -22089,7 +22116,7 @@ impl crate::descriptor::Described for IFrameWhitelistContext {
 }
 /// The Metadata API type `IdeasSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_ideassettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-ideassettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IdeasSettings {
@@ -22288,7 +22315,7 @@ impl crate::traits::SettingsType for IdeasSettings {
 }
 /// The Metadata API type `IdentityProviderSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_identityprovidersettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-identityprovidersettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IdentityProviderSettings {
@@ -22409,7 +22436,7 @@ impl crate::descriptor::Described for IframeWhiteListUrl {
 }
 /// The Metadata API type `IframeWhiteListUrlSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_iframewhitelisturlsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-iframewhitelisturlsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IframeWhiteListUrlSettings {
@@ -22465,7 +22492,7 @@ impl crate::component::MetadataType for IframeWhiteListUrlSettings {
 }
 /// The Metadata API type `IncidentMgmtSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_incidentmgmtsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-incidentmgmtsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IncidentMgmtSettings {
@@ -23489,6 +23516,9 @@ impl crate::traits::SettingsType for IncidentMgmtSettings {
     const SCRATCH_DEF_KEY: &'static str = "incidentMgmtSettings";
     const MEMBER_NAME: &'static str = "IncidentMgmt";
 }
+/// The Metadata API type `IndustriesCommunicationsSalesSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-industriescommunicationssalessettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IndustriesCommunicationsSalesSettings {
@@ -23592,7 +23622,7 @@ impl crate::traits::SettingsType for IndustriesCommunicationsSalesSettings {
 }
 /// The Metadata API type `IndustriesEinsteinFeatureSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/industrieseinsteinfeaturesettings_metadata_api.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-industrieseinsteinfeaturesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IndustriesEinsteinFeatureSettings {
@@ -24058,6 +24088,9 @@ impl crate::traits::SettingsType for IndustriesMaczPricingSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesMaczPricingSettings";
     const MEMBER_NAME: &'static str = "IndustriesMaczPricing";
 }
+/// The Metadata API type `IndustriesMfgAdvnOrderSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-industriesmfgadvnordersettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IndustriesMfgAdvnOrderSettings {
@@ -24234,7 +24267,7 @@ impl crate::traits::SettingsType for IndustriesRepossessionSettings {
 }
 /// The Metadata API type `IndustriesSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriessettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-industriessettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IndustriesSettings {
@@ -33133,7 +33166,7 @@ impl crate::traits::SettingsType for IndustriesSettings {
 }
 /// The Metadata API type `IndustriesUnifiedInventorySettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriesunifiedinventorysettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-industriesunifiedinventorysettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IndustriesUnifiedInventorySettings {
@@ -33221,6 +33254,9 @@ impl crate::traits::SettingsType for IndustriesUnifiedInventorySettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesUnifiedInventorySettings";
     const MEMBER_NAME: &'static str = "IndustriesUnifiedInventory";
 }
+/// The Metadata API type `InsuranceBrokerageSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-insurancebrokeragesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InsuranceBrokerageSettings {
@@ -33551,7 +33587,7 @@ impl crate::traits::SettingsType for InvMgmtForUnusableQtySettings {
 }
 /// The Metadata API type `InvocableActionSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_invocableactionsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-invocableactionsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InvocableActionSettings {
@@ -34190,6 +34226,9 @@ impl crate::descriptor::Described for KnowledgeCommunitiesSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &KNOWLEDGE_COMMUNITIES_SETTINGS_DESCRIPTOR;
 }
+/// The Metadata API type `KnowledgeGenerationSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-knowledgegenerationsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct KnowledgeGenerationSettings {
@@ -34493,7 +34532,7 @@ impl crate::descriptor::Described for KnowledgeLanguageSettings {
 }
 /// The Metadata API type `KnowledgeSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_knowledgesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-knowledgesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct KnowledgeSettings {
@@ -35161,7 +35200,7 @@ impl crate::descriptor::Described for KnowledgeWorkOrderLineItemFieldsSettings {
 }
 /// The Metadata API type `LanguageSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_languagesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-languagesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LanguageSettings {
@@ -35401,7 +35440,7 @@ impl crate::traits::SettingsType for LanguageSettings {
 }
 /// The Metadata API type `LeadConfigSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_leadconfigsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-leadconfigsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LeadConfigSettings {
@@ -35610,7 +35649,7 @@ impl crate::traits::SettingsType for LeadConfigSettings {
 }
 /// The Metadata API type `LeadConvertSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_leadconvertsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-leadconvertsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LeadConvertSettings {
@@ -35696,6 +35735,9 @@ impl crate::component::MetadataType for LeadConvertSettings {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `LeadScoreSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-leadscoresettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LeadScoreSettings {
@@ -35760,7 +35802,7 @@ impl crate::traits::SettingsType for LeadScoreSettings {
 }
 /// The Metadata API type `LightningExperienceSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningexperiencesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-lightningexperiencesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningExperienceSettings {
@@ -36593,7 +36635,7 @@ impl crate::traits::SettingsType for LightningExperienceSettings {
 }
 /// The Metadata API type `LiveAgentSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_liveagentsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-liveagentsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LiveAgentSettings {
@@ -36758,7 +36800,7 @@ impl crate::descriptor::Described for LockoutInterval {
 }
 /// The Metadata API type `MCETransformationsSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mcetransformationssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mcetransformationssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MCETransformationsSettings {
@@ -36872,7 +36914,7 @@ impl crate::traits::SettingsType for MCETransformationsSettings {
 }
 /// The Metadata API type `MacroSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_macrosettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-macrosettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MacroSettings {
@@ -36969,7 +37011,7 @@ impl crate::traits::SettingsType for MacroSettings {
 }
 /// The Metadata API type `MailMergeSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mailmergesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mailmergesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MailMergeSettings {
@@ -37048,6 +37090,9 @@ impl crate::traits::SettingsType for MailMergeSettings {
     const SCRATCH_DEF_KEY: &'static str = "mailMergeSettings";
     const MEMBER_NAME: &'static str = "MailMerge";
 }
+/// The Metadata API type `MapsAndLocationSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mapsandlocationsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MapsAndLocationSettings {
@@ -37197,7 +37242,7 @@ impl crate::descriptor::Described for MaxLoginAttempts {
 }
 /// The Metadata API type `MeetingsSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_meetingssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-meetingssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MeetingsSettings {
@@ -37355,6 +37400,9 @@ impl crate::traits::SettingsType for MissionforceLogisticsSettings {
     const SCRATCH_DEF_KEY: &'static str = "missionforceLogisticsSettings";
     const MEMBER_NAME: &'static str = "MissionforceLogistics";
 }
+/// The Metadata API type `MissionforceSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-missionforcesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MissionforceSettings {
@@ -37420,7 +37468,7 @@ impl crate::traits::SettingsType for MissionforceSettings {
 }
 /// The Metadata API type `MktPlanningOpsSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mktplanningopssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mktplanningopssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktPlanningOpsSettings {
@@ -37486,7 +37534,7 @@ impl crate::traits::SettingsType for MktPlanningOpsSettings {
 }
 /// The Metadata API type `MobileSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mobilesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mobilesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MobileSettings {
@@ -37756,6 +37804,9 @@ impl crate::traits::SettingsType for MobileSettings {
     const SCRATCH_DEF_KEY: &'static str = "mobileSettings";
     const MEMBER_NAME: &'static str = "Mobile";
 }
+/// The Metadata API type `MsTeamsAppSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-msteamsappsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MsTeamsAppSettings {
@@ -37821,7 +37872,7 @@ impl crate::traits::SettingsType for MsTeamsAppSettings {
 }
 /// The Metadata API type `MyDomainSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mydomainsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mydomainsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MyDomainSettings {
@@ -38365,7 +38416,7 @@ impl crate::traits::SettingsType for MyDomainSettings {
 }
 /// The Metadata API type `NameSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_namesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-namesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct NameSettings {
@@ -38493,7 +38544,7 @@ impl crate::descriptor::Described for NetworkAccess {
 }
 /// The Metadata API type `NotificationsSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_notificationssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-notificationssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct NotificationsSettings {
@@ -38591,7 +38642,7 @@ impl crate::traits::SettingsType for NotificationsSettings {
 }
 /// The Metadata API type `OauthOidcSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_oauthoidcsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-oauthoidcsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OauthOidcSettings {
@@ -38718,6 +38769,9 @@ impl crate::traits::SettingsType for OauthOidcSettings {
     const SCRATCH_DEF_KEY: &'static str = "oauthOidcSettings";
     const MEMBER_NAME: &'static str = "OauthOidc";
 }
+/// The Metadata API type `ObjectLinkingSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-objectlinkingsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ObjectLinkingSettings {
@@ -39021,7 +39075,7 @@ impl crate::traits::SettingsType for OmniChannelPricingSettings {
 }
 /// The Metadata API type `OmniChannelSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omnichannelsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-omnichannelsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniChannelSettings {
@@ -39553,7 +39607,7 @@ impl crate::descriptor::Described for OpportunityListFieldsUnselectedSettings {
 }
 /// The Metadata API type `OpportunitySettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_opportunityssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-opportunitysettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OpportunitySettings {
@@ -39985,7 +40039,7 @@ impl crate::traits::SettingsType for OpportunitySettings {
 }
 /// The Metadata API type `OrderManagementSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_ordermanagementsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-ordermanagementsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OrderManagementSettings {
@@ -40275,7 +40329,7 @@ impl crate::traits::SettingsType for OrderManagementSettings {
 }
 /// The Metadata API type `OrderSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_ordersettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-ordersettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OrderSettings {
@@ -40693,7 +40747,7 @@ impl crate::descriptor::Described for OrgDomainShard {
 }
 /// The Metadata API type `OrgSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_orgsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-orgsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OrgSettings {
@@ -40854,7 +40908,7 @@ impl crate::traits::SettingsType for OrgSettings {
 }
 /// The Metadata API type `PardotEinsteinSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_pardoteinsteinsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-pardoteinsteinsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PardotEinsteinSettings {
@@ -40936,7 +40990,7 @@ impl crate::traits::SettingsType for PardotEinsteinSettings {
 }
 /// The Metadata API type `PardotSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_pardotsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-pardotsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PardotSettings {
@@ -41161,7 +41215,7 @@ impl crate::traits::SettingsType for PardotSettings {
 }
 /// The Metadata API type `PartyDataModelSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_partydatamodelsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-partydatamodelsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PartyDataModelSettings {
@@ -41468,7 +41522,7 @@ impl crate::descriptor::Described for PasswordPolicies {
 }
 /// The Metadata API type `PathAssistantSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_pathassistantsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-pathassistantsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PathAssistantSettings {
@@ -41609,7 +41663,7 @@ impl crate::traits::SettingsType for PaymentsManagementEnabledSettings {
 }
 /// The Metadata API type `PaymentsSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_paymentssettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-paymentssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PaymentsSettings {
@@ -41674,7 +41728,7 @@ impl crate::traits::SettingsType for PaymentsSettings {
 }
 /// The Metadata API type `PicklistSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_picklistsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-picklistsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PicklistSettings {
@@ -41739,7 +41793,7 @@ impl crate::traits::SettingsType for PicklistSettings {
 }
 /// The Metadata API type `PlatformEncryptionSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformencryptionsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-platformencryptionsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PlatformEncryptionSettings {
@@ -41901,7 +41955,7 @@ impl crate::traits::SettingsType for PlatformEncryptionSettings {
 }
 /// The Metadata API type `PlatformEventSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformeventsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-platformeventsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PlatformEventSettings {
@@ -42235,7 +42289,7 @@ impl crate::traits::SettingsType for PortalsSettings {
 }
 /// The Metadata API type `PredictionBuilderSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_predictionbuildersettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-predictionbuildersettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PredictionBuilderSettings {
@@ -42380,7 +42434,7 @@ impl crate::traits::SettingsType for PrivacyAgentSettings {
 }
 /// The Metadata API type `PrivacySettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_privacysettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-privacysettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PrivacySettings {
@@ -42730,6 +42784,9 @@ impl crate::traits::SettingsType for PrivacySettings {
     const SCRATCH_DEF_KEY: &'static str = "privacySettings";
     const MEMBER_NAME: &'static str = "Privacy";
 }
+/// The Metadata API type `PrmCoreSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-prmcoresettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PrmCoreSettings {
@@ -43152,7 +43209,7 @@ impl crate::traits::SettingsType for ProductDiscoverySettings {
 }
 /// The Metadata API type `ProductSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_productsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-productsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProductSettings {
@@ -43636,7 +43693,7 @@ impl crate::descriptor::Described for QuotasSettings {
 }
 /// The Metadata API type `QuoteSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_quotessettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-quotesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QuoteSettings {
@@ -43756,7 +43813,7 @@ impl crate::descriptor::Described for RealTimeEvent {
 }
 /// The Metadata API type `RealTimeEventSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_realtimeeventsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-realtimeeventsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RealTimeEventSettings {
@@ -43959,7 +44016,7 @@ impl crate::traits::SettingsType for RecordCompanionSettings {
 }
 /// The Metadata API type `RecordPageSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_recordpagesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-recordpagesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordPageSettings {
@@ -44038,6 +44095,9 @@ impl crate::traits::SettingsType for RecordPageSettings {
     const SCRATCH_DEF_KEY: &'static str = "recordPageSettings";
     const MEMBER_NAME: &'static str = "RecordPage";
 }
+/// The Metadata API type `ReferralManagementSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-referralmanagementsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReferralManagementSettings {
@@ -44133,6 +44193,9 @@ impl crate::traits::SettingsType for ReferralManagementSettings {
     const SCRATCH_DEF_KEY: &'static str = "referralManagementSettings";
     const MEMBER_NAME: &'static str = "ReferralManagement";
 }
+/// The Metadata API type `ReleaseMgmtSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-releasemgmtsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReleaseMgmtSettings {
@@ -44246,7 +44309,7 @@ impl crate::traits::SettingsType for ReleaseMgmtSettings {
 }
 /// The Metadata API type `RetailExecutionSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/metadata_api_retexset.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-retailexecutionsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RetailExecutionSettings {
@@ -44484,6 +44547,9 @@ impl crate::traits::SettingsType for RiskMgmtSettings {
     const SCRATCH_DEF_KEY: &'static str = "riskMgmtSettings";
     const MEMBER_NAME: &'static str = "RiskMgmt";
 }
+/// The Metadata API type `SalesBotsSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-salesbotssettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SalesBotsSettings {
@@ -44546,6 +44612,9 @@ impl crate::traits::SettingsType for SalesBotsSettings {
     const SCRATCH_DEF_KEY: &'static str = "salesBotsSettings";
     const MEMBER_NAME: &'static str = "SalesBots";
 }
+/// The Metadata API type `SalesCloudSurfacesSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-salescloudsurfacessettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SalesCloudSurfacesSettings {
@@ -44641,6 +44710,9 @@ impl crate::traits::SettingsType for SalesCloudSurfacesSettings {
     const SCRATCH_DEF_KEY: &'static str = "salesCloudSurfacesSettings";
     const MEMBER_NAME: &'static str = "SalesCloudSurfaces";
 }
+/// The Metadata API type `SalesEmailAssistantSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-salesemailassistantsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SalesEmailAssistantSettings {
@@ -44706,7 +44778,7 @@ impl crate::traits::SettingsType for SalesEmailAssistantSettings {
 }
 /// The Metadata API type `SandboxSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sandboxsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sandboxsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SandboxSettings {
@@ -44866,7 +44938,7 @@ impl crate::traits::SettingsType for SceGlobalModelOptOutSettings {
 }
 /// The Metadata API type `SchemaSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_schemasettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-schemasettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SchemaSettings {
@@ -44979,7 +45051,7 @@ impl crate::traits::SettingsType for SchemaSettings {
 }
 /// The Metadata API type `SearchSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_searchsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-searchsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SearchSettings {
@@ -45508,6 +45580,9 @@ impl crate::traits::SettingsType for SecurityAgentSettings {
     const SCRATCH_DEF_KEY: &'static str = "securityAgentSettings";
     const MEMBER_NAME: &'static str = "SecurityAgent";
 }
+/// The Metadata API type `SecurityHubSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-securityhubsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SecurityHubSettings {
@@ -45589,7 +45664,7 @@ impl crate::traits::SettingsType for SecurityHubSettings {
 }
 /// Represents the security settings for an organization.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_securitysettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-securitysettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SecuritySettings {
@@ -46054,6 +46129,9 @@ impl crate::traits::SettingsType for ServiceAIRecommendationsSettings {
     const SCRATCH_DEF_KEY: &'static str = "serviceAiRecommendationsSettings";
     const MEMBER_NAME: &'static str = "ServiceAIRecommendations";
 }
+/// The Metadata API type `ServiceCatalogSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-servicecatalogsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceCatalogSettings {
@@ -46151,7 +46229,7 @@ impl crate::traits::SettingsType for ServiceCatalogSettings {
 }
 /// The Metadata API type `ServiceCloudVoiceSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_servicecloudvoicesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-servicecloudvoicesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceCloudVoiceSettings {
@@ -46455,6 +46533,9 @@ impl crate::traits::SettingsType for ServiceCloudVoiceSettings {
     const SCRATCH_DEF_KEY: &'static str = "serviceCloudVoiceSettings";
     const MEMBER_NAME: &'static str = "ServiceCloudVoice";
 }
+/// The Metadata API type `ServiceHamSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-servicehamsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceHamSettings {
@@ -46707,6 +46788,9 @@ impl crate::traits::SettingsType for ServiceIssueManagementSettings {
     const SCRATCH_DEF_KEY: &'static str = "serviceIssueManagementSettings";
     const MEMBER_NAME: &'static str = "ServiceIssueManagement";
 }
+/// The Metadata API type `ServiceItamSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-serviceitamsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceItamSettings {
@@ -46770,6 +46854,9 @@ impl crate::traits::SettingsType for ServiceItamSettings {
     const SCRATCH_DEF_KEY: &'static str = "serviceItamSettings";
     const MEMBER_NAME: &'static str = "ServiceItam";
 }
+/// The Metadata API type `ServiceItomSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-serviceitomsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceItomSettings {
@@ -47082,6 +47169,9 @@ impl crate::traits::SettingsType for ServiceItsmChangeManagementSettings {
     const SCRATCH_DEF_KEY: &'static str = "serviceItsmChangeManagementSettings";
     const MEMBER_NAME: &'static str = "ServiceItsmChangeManagement";
 }
+/// The Metadata API type `ServiceItsmIntelligenceUddSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-serviceitsmintelligenceuddsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceItsmIntelligenceUddSettings {
@@ -47519,6 +47609,9 @@ impl crate::traits::SettingsType for ServiceItsmIntelligenceUddSettings {
     const SCRATCH_DEF_KEY: &'static str = "serviceItsmIntelligenceUddSettings";
     const MEMBER_NAME: &'static str = "ServiceItsmIntelligenceUdd";
 }
+/// The Metadata API type `ServiceRepAssistantSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-servicerepassistantsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceRepAssistantSettings {
@@ -47952,7 +48045,7 @@ impl crate::traits::SettingsType for ServiceRepAssistantSettings {
 }
 /// The Metadata API type `ServiceSetupAssistantSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_servicesetupassistantsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-servicesetupassistantsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceSetupAssistantSettings {
@@ -49192,7 +49285,7 @@ impl crate::traits::SettingsType for SetupCopilotSettings {
 }
 /// The Metadata API type `SharingSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sharingsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sharingsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharingSettings {
@@ -49648,7 +49741,7 @@ impl crate::descriptor::Described for SingleSignOnSettings {
 }
 /// The Metadata API type `SiteSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sitesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sitesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SiteSettings {
@@ -49745,7 +49838,7 @@ impl crate::traits::SettingsType for SiteSettings {
 }
 /// The Metadata API type `SocialCustomerServiceSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_socialcustomerservicesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-socialcustomerservicesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SocialCustomerServiceSettings {
@@ -49932,6 +50025,9 @@ impl crate::traits::SettingsType for SocialCustomerServiceSettings {
     const SCRATCH_DEF_KEY: &'static str = "socialCustomerServiceSettings";
     const MEMBER_NAME: &'static str = "SocialCustomerService";
 }
+/// The Metadata API type `SourceTrackingSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sourcetrackingsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SourceTrackingSettings {
@@ -49995,6 +50091,9 @@ impl crate::traits::SettingsType for SourceTrackingSettings {
     const SCRATCH_DEF_KEY: &'static str = "sourceTrackingSettings";
     const MEMBER_NAME: &'static str = "SourceTracking";
 }
+/// The Metadata API type `SpiffSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-spiffsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SpiffSettings {
@@ -50210,7 +50309,7 @@ impl crate::traits::SettingsType for StatisticalDealInsightsSettings {
 }
 /// The Metadata API type `SubscriptionManagementSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_subscriptionmanagementsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-subscriptionmanagementsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SubscriptionManagementSettings {
@@ -50340,7 +50439,7 @@ impl crate::traits::SettingsType for SubscriptionManagementSettings {
 }
 /// The Metadata API type `SurveySettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_surveysettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-surveysettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SurveySettings {
@@ -50580,7 +50679,7 @@ impl crate::traits::SettingsType for SystemNotificationSettings {
 }
 /// The Metadata API type `Territory2Settings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_territory2settings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-territory2settings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Territory2Settings {
@@ -50911,6 +51010,9 @@ impl crate::descriptor::Described for Territory2SupportedObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &TERRITORY_2_SUPPORTED_OBJECT_DESCRIPTOR;
 }
+/// The Metadata API type `ThunderbirdVoiceSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-thunderbirdvoicesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ThunderbirdVoiceSettings {
@@ -51106,7 +51208,7 @@ impl crate::descriptor::Described for TlsClientAuthCertParamType {
 }
 /// The Metadata API type `TrailheadSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_trailheadsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-trailheadsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TrailheadSettings {
@@ -51262,7 +51364,7 @@ impl crate::traits::SettingsType for TransactableMarketplacePrivateOfferSettings
 }
 /// The Metadata API type `TrialOrgSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_trialorgsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-trialorgsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TrialOrgSettings {
@@ -51325,6 +51427,9 @@ impl crate::traits::SettingsType for TrialOrgSettings {
     const SCRATCH_DEF_KEY: &'static str = "trialOrgSettings";
     const MEMBER_NAME: &'static str = "TrialOrg";
 }
+/// The Metadata API type `UIBundleSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-uibundlesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UIBundleSettings {
@@ -51517,7 +51622,7 @@ impl crate::descriptor::Described for UntrustedRedirectEnum {
 }
 /// The Metadata API type `UserEngagementSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_userengagementsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-userengagementsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UserEngagementSettings {
@@ -52047,7 +52152,7 @@ impl crate::traits::SettingsType for UserEngagementSettings {
 }
 /// The Metadata API type `UserInterfaceSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_userinterfacesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-userinterfacesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UserInterfaceSettings {
@@ -52625,7 +52730,7 @@ impl crate::traits::SettingsType for UserInterfaceSettings {
 }
 /// The Metadata API type `UserManagementSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_usermanagementsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-usermanagementsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UserManagementSettings {
@@ -53172,7 +53277,7 @@ impl crate::descriptor::Described for VisibleOrRequired {
 }
 /// The Metadata API type `VoiceSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_voicesettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-voicesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct VoiceSettings {
@@ -53611,7 +53716,7 @@ impl crate::descriptor::Described for WeightedSourceCategory {
 }
 /// The Metadata API type `WorkDotComSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_WorkDotComSettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-workdotcomsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkDotComSettings {
@@ -53948,6 +54053,9 @@ impl crate::descriptor::Described for WorkOrderDurationSource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &WORK_ORDER_DURATION_SOURCE_DESCRIPTOR;
 }
+/// The Metadata API type `WorkforceManagementSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-workforcemanagementsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkforceManagementSettings {
@@ -54043,6 +54151,9 @@ impl crate::traits::SettingsType for WorkforceManagementSettings {
     const SCRATCH_DEF_KEY: &'static str = "workforceManagementSettings";
     const MEMBER_NAME: &'static str = "WorkforceManagement";
 }
+/// The Metadata API type `WorkforceSchedulingSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-workforceschedulingsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkforceSchedulingSettings {

@@ -70,7 +70,7 @@ impl crate::descriptor::Described for ActivationFlowType {
 }
 /// The Metadata API type `ActivationPlatform`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_activationplatform.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-activationplatform.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActivationPlatform {
@@ -350,7 +350,7 @@ impl crate::component::MetadataType for ActivationPlatform {
 }
 /// The Metadata API type `ActivationPlatformActvAttr`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_activationplatformactvattr.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-activationplatformactvattr.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActivationPlatformActvAttr {
@@ -673,7 +673,7 @@ impl crate::descriptor::Described for ActivationPlatformCreationType {
 }
 /// The Metadata API type `ActivationPlatformField`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_activationplatformfield.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-activationplatformfield.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActivationPlatformField {
@@ -1452,6 +1452,9 @@ impl crate::descriptor::Described for ActivationPlatformType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTIVATION_PLATFORM_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `ActivationTarget`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-activationtarget.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActivationTarget {
@@ -1491,7 +1494,7 @@ impl crate::component::MetadataType for ActivationTarget {
 }
 /// The Metadata API type `ActvPfrmDataConnectorS3`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actvpfrmdataconnectors3.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actvpfrmdataconnectors3.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActvPfrmDataConnectorS3 {
@@ -1569,7 +1572,7 @@ impl crate::component::MetadataType for ActvPfrmDataConnectorS3 {
 }
 /// The Metadata API type `ActvPlatformAdncIdentifier`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actvplatformadncidentifier.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actvplatformadncidentifier.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActvPlatformAdncIdentifier {
@@ -1663,7 +1666,7 @@ impl crate::component::MetadataType for ActvPlatformAdncIdentifier {
 }
 /// The Metadata API type `ActvPlatformFieldValue`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actvplatformfieldvalue.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actvplatformfieldvalue.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActvPlatformFieldValue {
@@ -1750,6 +1753,9 @@ impl crate::component::MetadataType for ActvPlatformFieldValue {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ActvPlatformOAuthConnector`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actvplatformoauthconnector.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActvPlatformOAuthConnector {
@@ -1825,6 +1831,9 @@ impl crate::component::MetadataType for ActvPlatformOAuthConnector {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `EnablementCompetencyDef`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-enablementcompetencydef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnablementCompetencyDef {

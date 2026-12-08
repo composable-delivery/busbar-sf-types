@@ -254,6 +254,9 @@ impl crate::descriptor::Described for StepStandardActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &STEP_STANDARD_ACTION_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `TenantSecurityPlaybookDef`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-tenantsecurityplaybookdef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TenantSecurityPlaybookDef {
@@ -318,6 +321,9 @@ impl crate::component::MetadataType for TenantSecurityPlaybookDef {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `TenantSecurityPlaybookDefStep`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-tenantsecurityplaybookdefstep.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TenantSecurityPlaybookDefStep {
@@ -411,6 +417,9 @@ impl crate::component::MetadataType for TenantSecurityPlaybookDefStep {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `TenantSecurityPlaybookDefVer`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-tenantsecurityplaybookdefver.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TenantSecurityPlaybookDefVer {
@@ -504,6 +513,9 @@ impl crate::component::MetadataType for TenantSecurityPlaybookDefVer {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `TenantSecurityStepDef`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-tenantsecuritystepdef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TenantSecurityStepDef {
@@ -568,6 +580,9 @@ impl crate::component::MetadataType for TenantSecurityStepDef {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `TenantSecurityStepDefVer`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-tenantsecuritystepdefver.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TenantSecurityStepDefVer {

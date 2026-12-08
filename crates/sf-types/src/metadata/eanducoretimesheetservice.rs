@@ -60,6 +60,9 @@ impl crate::traits::SettingsType for LaborCostOptimCrewMgmtSettings {
     const SCRATCH_DEF_KEY: &'static str = "laborCostOptimCrewMgmtSettings";
     const MEMBER_NAME: &'static str = "LaborCostOptimCrewMgmt";
 }
+/// The Metadata API type `LaborCostOptimizationSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-laborcostoptimizationsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LaborCostOptimizationSettings {

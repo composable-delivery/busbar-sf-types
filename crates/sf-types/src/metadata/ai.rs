@@ -3,7 +3,7 @@
 //! AI, Machine Learning, Einstein, Prompt Templates.
 /// The Metadata API type `AIApplication`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiapplication.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aiapplication.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AIApplication {
@@ -95,7 +95,7 @@ impl crate::component::MetadataType for AIApplication {
 }
 /// The Metadata API type `AIApplicationConfig`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiapplicationconfig.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aiapplicationconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AIApplicationConfig {
@@ -735,6 +735,9 @@ pub(crate) static AI_FILTER_UNIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for AIFilterUnit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AI_FILTER_UNIT_DESCRIPTOR;
 }
+/// The Metadata API type `AIGeneratedDescriptionEnrichment`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aigenerateddescriptionenrichment.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AIGeneratedDescriptionEnrichment {
@@ -1118,7 +1121,7 @@ impl crate::descriptor::Described for AIScoringModelDefVersionMode {
 }
 /// The Metadata API type `AIScoringModelDefinition`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiscoringmodeldefinition.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aiscoringmodeldefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AIScoringModelDefinition {
@@ -1349,7 +1352,7 @@ impl crate::descriptor::Described for AIScoringStep {
 }
 /// The Metadata API type `AIUsecaseDefinition`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiusecasedefinition.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aiusecasedefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AIUsecaseDefinition {
@@ -2542,6 +2545,9 @@ pub(crate) static AGENT_BILLING_MODE_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for AgentBillingMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AGENT_BILLING_MODE_DESCRIPTOR;
 }
+/// The Metadata API type `AiAgentBundleAssignment`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aiagentbundleassignment.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiAgentBundleAssignment {
@@ -2635,7 +2641,7 @@ impl crate::component::MetadataType for AiAgentBundleAssignment {
 }
 /// The Metadata API type `AiAgentDefinition`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiagentdefinition.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aiagentdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiAgentDefinition {
@@ -3018,7 +3024,7 @@ impl crate::component::MetadataType for AiAgentDefinitionPlanner {
 }
 /// The Metadata API type `AiAgentDefinitionVersion`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiagentdefinitionversion.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aiagentdefinitionversion.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiAgentDefinitionVersion {
@@ -3559,7 +3565,7 @@ impl crate::descriptor::Described for AiAgentRecordAccessLevel {
 }
 /// The Metadata API type `AiAuthoringBundle`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiauthoringbundle.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aiauthoringbundle.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiAuthoringBundle {
@@ -3653,6 +3659,9 @@ impl crate::component::MetadataType for AiAuthoringBundle {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `AiBundle`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aibundle.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiBundle {
@@ -3720,6 +3729,9 @@ impl crate::component::MetadataType for AiBundle {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `AiBundleVersion`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aibundleversion.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiBundleVersion {
@@ -3959,7 +3971,7 @@ impl crate::descriptor::Described for AiEvaluationAgentTestCaseInput {
 }
 /// The Metadata API type `AiEvaluationDefinition`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aievaluationdefinition.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aievaluationdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiEvaluationDefinition {
@@ -4530,7 +4542,7 @@ impl crate::component::MetadataType for AiPlannerVoiceAvatarDef {
 }
 /// The Metadata API type `AiPlannerVoiceDef`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiplannervoicedef.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aiplannervoicedef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiPlannerVoiceDef {
@@ -4888,7 +4900,7 @@ impl crate::component::MetadataType for AiPlannerVoiceDef {
 }
 /// The Metadata API type `AiPluginUtteranceDef`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aipluginutterancedef.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aipluginutterancedef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiPluginUtteranceDef {
@@ -5830,6 +5842,9 @@ impl crate::descriptor::Described for AiTestCasePromptInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &AI_TEST_CASE_PROMPT_INPUT_DESCRIPTOR;
 }
+/// The Metadata API type `AiTestingDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aitestingdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AiTestingDefinition {
@@ -6963,7 +6978,7 @@ impl crate::descriptor::Described for GenAiAgentVariableType {
 }
 /// The Metadata API type `GenAiFunction`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_genaifunction.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-genaifunction.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GenAiFunction {
@@ -7488,7 +7503,7 @@ impl crate::descriptor::Described for GenAiPlannerAttrMapping {
 }
 /// The Metadata API type `GenAiPlannerBundle`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_genaiplannerbundle.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-genaiplannerbundle.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GenAiPlannerBundle {
@@ -8092,7 +8107,7 @@ impl crate::descriptor::Described for GenAiPlannerRuleExprDef {
 }
 /// The Metadata API type `GenAiPlugin`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_genaiplugin.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-genaiplugin.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GenAiPlugin {
@@ -8337,7 +8352,7 @@ impl crate::descriptor::Described for GenAiPluginFunctionDef {
 }
 /// The Metadata API type `GenAiPluginInstructionDef`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_genaiplugininstructiondef.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-genaiplugininstructiondef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GenAiPluginInstructionDef {
@@ -8416,7 +8431,7 @@ impl crate::descriptor::Described for GenAiPluginInstructionDef {
 }
 /// The Metadata API type `MLDataDefinition`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mldatadefinition.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mldatadefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MLDataDefinition {
@@ -9053,7 +9068,7 @@ impl crate::descriptor::Described for MLFilter {
 }
 /// The Metadata API type `MLPredictionDefinition`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mlpredictiondefinition.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mlpredictiondefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MLPredictionDefinition {
@@ -9692,6 +9707,9 @@ pub(crate) static MAPPED_FIELD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for MappedFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MAPPED_FIELD_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `McpServerDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mcpserverdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct McpServerDefinition {
@@ -11491,7 +11509,7 @@ impl crate::descriptor::Described for PredictionPlatform {
 }
 /// The Metadata API type `Prompt`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_prompt.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-prompt.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Prompt {

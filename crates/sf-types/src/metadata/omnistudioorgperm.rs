@@ -338,6 +338,9 @@ impl crate::descriptor::Described for OmniAssessmentTaskMetadata {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OMNI_ASSESSMENT_TASK_METADATA_DESCRIPTOR;
 }
+/// The Metadata API type `OmniDataTransform`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-omnidatatransform.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniDataTransform {
@@ -1742,6 +1745,9 @@ impl crate::descriptor::Described for OmniDataTransformItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OMNI_DATA_TRANSFORM_ITEM_DESCRIPTOR;
 }
+/// The Metadata API type `OmniIntegrationProcedure`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-omniintegrationprocedure.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniIntegrationProcedure {
@@ -2592,6 +2598,9 @@ pub(crate) static OMNI_PROCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for OmniProcessType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &OMNI_PROCESS_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `OmniScript`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-omniscript.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniScript {
@@ -3098,6 +3107,9 @@ impl crate::component::MetadataType for OmniScript {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `OmniUiCard`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-omniuicard.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniUiCard {

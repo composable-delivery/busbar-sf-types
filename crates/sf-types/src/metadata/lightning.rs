@@ -123,7 +123,7 @@ impl crate::descriptor::Described for Domain {
 }
 /// The Metadata API type `LightningBolt`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningbolt.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-lightningbolt.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningBolt {
@@ -500,6 +500,9 @@ pub(crate) static LIGHTNING_BOLT_ITEMS_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for LightningBoltItems {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LIGHTNING_BOLT_ITEMS_DESCRIPTOR;
 }
+/// The Metadata API type `LightningOutApp`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-lightningoutapp.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningOutApp {
@@ -690,7 +693,7 @@ impl crate::descriptor::Described for LightningOutAppRuntimeType {
 }
 /// The Metadata API type `LightningTypeBundle`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningtypebundle.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-lightningtypebundle.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningTypeBundle {

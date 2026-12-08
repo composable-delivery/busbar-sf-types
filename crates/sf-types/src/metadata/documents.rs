@@ -3,7 +3,7 @@
 //! Document Templates, Content Assets, OCR.
 /// The Metadata API type `ContentAsset`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_contentasset.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-contentasset.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContentAsset {
@@ -513,7 +513,7 @@ impl crate::descriptor::Described for ContentAssetVersions {
 }
 /// The Metadata API type `ContentTypeBundle`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_contenttypebundle.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-contenttypebundle.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContentTypeBundle {
@@ -659,6 +659,9 @@ impl crate::descriptor::Described for ContentTypeBundleResource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTENT_TYPE_BUNDLE_RESOURCE_DESCRIPTOR;
 }
+/// The Metadata API type `ContentWorkspace`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-contentworkspace.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContentWorkspace {
@@ -726,6 +729,9 @@ impl crate::component::MetadataType for ContentWorkspace {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ContentWorkspacePermission`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-contentworkspacepermission.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContentWorkspacePermission {
@@ -1339,7 +1345,7 @@ impl crate::descriptor::Described for DocProcDefinitionVerStatus {
 }
 /// The Metadata API type `Document`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_document.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-document.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Document {

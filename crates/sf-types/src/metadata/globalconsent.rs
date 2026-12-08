@@ -204,6 +204,9 @@ impl crate::descriptor::Described for GlblConsentMgmtConsentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &GLBL_CONSENT_MGMT_CONSENT_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `GlobalConsentDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-globalconsentdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GlobalConsentDefinition {
@@ -303,6 +306,9 @@ impl crate::component::MetadataType for GlobalConsentDefinition {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `GlobalConsentExtendedAttribute`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-globalconsentextendedattribute.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GlobalConsentExtendedAttribute {
@@ -403,6 +409,9 @@ impl crate::component::MetadataType for GlobalConsentExtendedAttribute {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `GlobalConsentManagementLayout`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-globalconsentmanagementlayout.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GlobalConsentManagementLayout {

@@ -76,6 +76,9 @@ impl crate::component::MetadataType for AnlytAgntFlbkSmntcModel {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `BotEmailDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-botemaildefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotEmailDefinition {

@@ -355,6 +355,9 @@ impl crate::descriptor::Described for FinancialAppTabType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FINANCIAL_APP_TAB_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `FinancialAppUiConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-financialappuiconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FinancialAppUiConfig {

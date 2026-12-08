@@ -67,6 +67,9 @@ impl crate::descriptor::Described for AgenticContextDecoratorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &AGENTIC_CONTEXT_DECORATOR_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `AgenticCtxtDecorDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-agenticctxtdecordefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AgenticCtxtDecorDefinition {
@@ -651,7 +654,7 @@ impl crate::descriptor::Described for ConfigType {
 }
 /// The Metadata API type `DocumentCategory`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_documentcategory.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-documentcategory.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DocumentCategory {
@@ -737,7 +740,7 @@ impl crate::component::MetadataType for DocumentCategory {
 }
 /// The Metadata API type `DocumentCategoryDocumentType`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_documentcategorydocumenttype.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-documentcategorydocumenttype.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DocumentCategoryDocumentType {
@@ -894,7 +897,7 @@ impl crate::descriptor::Described for DocumentGenerationMechanism {
 }
 /// The Metadata API type `DocumentGenerationSetting`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_documentgenerationsetting.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-documentgenerationsetting.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DocumentGenerationSetting {
@@ -1091,6 +1094,9 @@ impl crate::component::MetadataType for DocumentGenerationSetting {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `DocumentTemplate`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-documenttemplate.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DocumentTemplate {

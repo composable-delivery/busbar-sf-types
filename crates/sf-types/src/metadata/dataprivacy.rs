@@ -789,6 +789,9 @@ impl crate::descriptor::Described for ConsentPreferenceFormCmpnt {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR;
 }
+/// The Metadata API type `ConsentPreferenceFormDef`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-consentpreferenceformdef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentPreferenceFormDef {
@@ -1265,6 +1268,9 @@ impl crate::descriptor::Described for ConsentPreferenceFormVer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR;
 }
+/// The Metadata API type `ConsentTemplate`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-consenttemplate.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentTemplate {
@@ -1836,6 +1842,9 @@ pub(crate) static CONTACT_POINT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for ContactPointType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTACT_POINT_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `DsarPolicy`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-dsarpolicy.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DsarPolicy {
@@ -2113,6 +2122,9 @@ impl crate::descriptor::Described for PrefCenterFormEffectiveUnit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PREF_CENTER_FORM_EFFECTIVE_UNIT_DESCRIPTOR;
 }
+/// The Metadata API type `PrivacyOrgConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-privacyorgconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PrivacyOrgConfig {
@@ -2260,6 +2272,9 @@ impl crate::descriptor::Described for PrivacyOrgConfigType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PRIVACY_ORG_CONFIG_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `SensitiveDataRuleElmnt`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sensitivedataruleelmnt.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SensitiveDataRuleElmnt {
@@ -2357,6 +2372,9 @@ impl crate::component::MetadataType for SensitiveDataRuleElmnt {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `SensitiveDataRuleElmntGrp`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sensitivedataruleelmntgrp.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SensitiveDataRuleElmntGrp {

@@ -690,6 +690,9 @@ pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for RuleDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RULE_DEFINITION_DESCRIPTOR;
 }
+/// The Metadata API type `RuleLibraryDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-rulelibrarydefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RuleLibraryDefinition {

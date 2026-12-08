@@ -362,7 +362,7 @@ impl DeclarationSources {
     /// ```text
     /// /// The Metadata API type `ApexClass`.
     /// ///
-    /// /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_classes.htm).
+    /// /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-apexclass.html).
     /// ```
     ///
     /// A [`TypeKind::ToolingRecord`](super::TypeKind::ToolingRecord) or

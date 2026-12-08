@@ -56,7 +56,7 @@ impl<'a> Documentation<'a> {
 
     /// Returns the pages and the URL of the page of `t`, when `t` is a type of the Metadata
     /// API that has a page.
-    fn page(&self, t: &GenType) -> Option<(&'a DocumentationPages, String)> {
+    fn page(&self, t: &GenType) -> Option<(&'a DocumentationPages, &'a str)> {
         if matches!(t.kind, TypeKind::ToolingRecord | TypeKind::Index) {
             return None;
         }

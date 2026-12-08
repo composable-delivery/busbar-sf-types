@@ -127,6 +127,9 @@ impl crate::descriptor::Described for CollabAppObjTargetApplication {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &COLLAB_APP_OBJ_TARGET_APPLICATION_DESCRIPTOR;
 }
+/// The Metadata API type `SrvcMgmtCollabAppFldDef`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-srvcmgmtcollabappflddef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SrvcMgmtCollabAppFldDef {
@@ -222,6 +225,9 @@ impl crate::component::MetadataType for SrvcMgmtCollabAppFldDef {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `SrvcMgmtCollabAppObjDef`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-srvcmgmtcollabappobjdef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SrvcMgmtCollabAppObjDef {

@@ -10,19 +10,14 @@ use std::fs;
 use std::path::Path;
 use syn::{Attribute, Expr, Item, Lit, Meta};
 
-/// Pages for `types`, each named `<type>.htm`, of a guide titled `The Guide`.
+/// Pages for `types`, each at `https://example.test/<type>.html`.
 fn pages(types: &[&str]) -> DocumentationPages {
-    let entries: Vec<String> = types
+    let items: String = types
         .iter()
-        .map(|name| format!(r#"{{"text": "{name}", "a_attr": {{"href": "{name}.htm"}}}}"#))
+        .map(|name| format!("- [{name}](https://example.test/{name}.md)\n"))
         .collect();
-    let guide = format!(
-        r#"{{"deliverable": "guide", "doc_title": "The Guide",
-            "version": {{"release_version": "68.0", "version_url": "atlas.guide"}},
-            "toc": [{{"text": "Metadata Types", "children": [{}]}}]}}"#,
-        entries.join(",")
-    );
-    DocumentationPages::from_guide(&guide).expect("a guide")
+    DocumentationPages::from_index(&format!("## Metadata API Developer Guide\n\n{items}"))
+        .expect("an index")
 }
 
 /// The lines of the doc comment `attributes` hold, each without its leading space.
@@ -71,7 +66,7 @@ fn a_type_with_a_page_names_itself_and_links_to_the_page() {
         [
             "The Metadata API type `ApexTrigger`.",
             "",
-            "Salesforce documents it in the [The Guide](https://developer.salesforce.com/docs/atlas.guide/guide/ApexTrigger.htm).",
+            "Salesforce documents it in the [Metadata API Developer Guide](https://example.test/ApexTrigger.html).",
         ]
     );
 }
@@ -81,7 +76,7 @@ fn an_enum_with_a_page_links_to_it() {
     let generated = exemplar_with(&["ApexCodeUnitStatus"]);
     assert_eq!(
         doc_of(&generated, "ApexCodeUnitStatus").last().map(String::as_str),
-        Some("Salesforce documents it in the [The Guide](https://developer.salesforce.com/docs/atlas.guide/guide/ApexCodeUnitStatus.htm).")
+        Some("Salesforce documents it in the [Metadata API Developer Guide](https://example.test/ApexCodeUnitStatus.html).")
     );
 }
 
@@ -120,54 +115,53 @@ fn a_description_of_the_overlays_comes_before_the_link() {
         [
             "A trigger.",
             "",
-            "Salesforce documents it in the [The Guide](https://developer.salesforce.com/docs/atlas.guide/guide/ApexTrigger.htm).",
+            "Salesforce documents it in the [Metadata API Developer Guide](https://example.test/ApexTrigger.html).",
         ]
     );
 }
 
 /// The pages of the committed file that name no generated type of the Metadata API. A name
 /// that leaves this list is a type that is now generated; a name that joins it is a type
-/// Salesforce documents and the declarations lack, or a page that is about no one type.
+/// Salesforce documents and the declarations lack, such as a SOAP header, or a page that is
+/// about no one type.
 const PAGES_WITHOUT_A_TYPE: &[&str] = &[
+    "AIConvSummarizationConfig",
     "AccountInsightsSettings",
     "AffinityScoreDefinition",
+    "AiAgentScorerDefinition",
+    "AllOrNoneHeader",
     "ArticleType",
     "AssessmentQuestion",
     "AssessmentQuestionSet",
     "BaseSharingRule",
+    "CallOptions",
     "CriteriaBasedSharingRule",
+    "DebuggingHeader",
     "EmbeddedServiceFieldService",
-    "EventDelivery",
-    "EventSubscription",
-    "ExternalDataTransportFieldTemplate",
-    "ExternalDataTransportObjectTemplate",
     "ExternalServicesSettings",
     "FieldMappingConfig",
+    "FlexHierConfig",
     "FunctionReference",
     "FundraisingConfig",
     "GenAiPlanner",
     "GenAiPromptTemplate",
     "GenAiPromptTemplateActv",
     "GiftEntryGridTemplate",
-    "GlobalPicklist",
-    "GlobalPicklistValue",
-    "MapAndLocationSettings",
     "MarketingObject",
-    "NamedFilter",
     "OcrSampleDocument",
     "OcrTemplate",
     "OpportunityInsightsSettings",
-    "OrgPreferenceSettings",
     "OwnerSharingRule",
-    "RpaRobotPoolMetadata",
+    "SessionHeader",
     "Settings",
     "SocialProfileSettings",
     "StageAssignment",
     "StageDefinition",
+    "SurveyStyleSet",
     "SvcCatalogItemDef",
+    "UiWidgetBundle",
     "UserAccessPolicy",
     "UserProfileSearchScope",
-    "WarrantyLifeCycleMgmtSettings",
     "WorkSkillRouting",
 ];
 
@@ -192,5 +186,5 @@ fn the_committed_pages_name_the_committed_types_but_for_the_pinned_ones() {
         .filter(|name| !generated.contains(name))
         .collect();
     assert_eq!(without, PAGES_WITHOUT_A_TYPE);
-    assert_eq!(pages.len(), 590);
+    assert_eq!(pages.len(), 749);
 }

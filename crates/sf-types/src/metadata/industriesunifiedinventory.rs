@@ -170,6 +170,9 @@ impl crate::descriptor::Described for LifeSciConfigAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIFE_SCI_CONFIG_ASSIGNMENT_DESCRIPTOR;
 }
+/// The Metadata API type `LifeSciConfigCategory`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-lifesciconfigcategory.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LifeSciConfigCategory {

@@ -42,12 +42,12 @@ jobs:
         run: npm ci
 
       # The links from the generated types to Salesforce's documentation come from the
-      # guide's table of contents; no text of the guide is kept.
+      # index of pages Salesforce publishes; no text of the documentation is kept.
       - name: Refresh the documentation pages
         run: |
-          curl --fail --silent --show-error --output "$RUNNER_TEMP/api_meta.json" \
-            https://developer.salesforce.com/docs/get_document/atlas.en-us.api_meta.meta
-          cargo run -p sf-typegen --bin documentation_pages -- --guide "$RUNNER_TEMP/api_meta.json"
+          curl --fail --silent --show-error --output "$RUNNER_TEMP/documentation-index.txt" \
+            https://developer.salesforce.com/docs/llms-platform-obj-meta-tool.txt
+          cargo run -p sf-typegen --bin documentation_pages -- --index "$RUNNER_TEMP/documentation-index.txt"
 
       - name: Regenerate Rust types
         run: bash ./scripts/generate.sh

@@ -3,7 +3,7 @@
 //! Components that need the SALESACCOUNTMANAGEMENT scratch org feature.
 /// The Metadata API type `AgentforceAccountManagementSettings`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_agentforceaccountmanagementsettings.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-agentforceaccountmanagementsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AgentforceAccountManagementSettings {
@@ -63,6 +63,9 @@ impl crate::traits::SettingsType for AgentforceAccountManagementSettings {
     const SCRATCH_DEF_KEY: &'static str = "agentforceAccountManagementSettings";
     const MEMBER_NAME: &'static str = "AgentforceAccountManagement";
 }
+/// The Metadata API type `SalesDealAgentSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-salesdealagentsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SalesDealAgentSettings {

@@ -29,12 +29,12 @@ One of the most impactful contributions is enriching the `///` doc comments on s
 
 Overlay content in `sf-typegen/overlays.toml` appears in these doc comments: describe a type or field, add a usage example, or clarify a field's purpose. Write it in your own words. Salesforce's documentation is copyrighted, so its text is not copied into this repository.
 
-Each type that has a page in Salesforce's Metadata API Developer Guide links to it. The links come from `sf-typegen/schema/documentation-pages.json`, which holds the file name of each page and no text of the guide. To refresh it:
+Each type that has a page in Salesforce's Metadata API Developer Guide links to it. The links come from `sf-typegen/schema/documentation-pages.json`, which holds the URL of each page and no text of the guide. To refresh it:
 
 ```bash
-curl --fail --silent --show-error --output /tmp/api_meta.json \
-    https://developer.salesforce.com/docs/get_document/atlas.en-us.api_meta.meta
-cargo run -p sf-typegen --bin documentation_pages -- --guide /tmp/api_meta.json
+curl --fail --silent --show-error --output /tmp/documentation-index.txt \
+    https://developer.salesforce.com/docs/llms-platform-obj-meta-tool.txt
+cargo run -p sf-typegen --bin documentation_pages -- --index /tmp/documentation-index.txt
 ./scripts/generate.sh
 ```
 

@@ -380,7 +380,7 @@ impl crate::descriptor::Described for EmailServicesErrorAction {
 }
 /// The Metadata API type `EmailServicesFunction`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailservicesfunction.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-emailservicesfunction.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmailServicesFunction {
@@ -623,7 +623,7 @@ impl crate::component::MetadataType for EmailServicesFunction {
 }
 /// The Metadata API type `EmailTemplate`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailtemplate.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-emailtemplate.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmailTemplate {
@@ -1215,7 +1215,7 @@ impl crate::descriptor::Described for EmailTemplateUiType {
 }
 /// The Metadata API type `Letterhead`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_letterhead.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-letterhead.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Letterhead {
@@ -1637,6 +1637,9 @@ impl crate::descriptor::Described for LetterheadVerticalAlignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LETTERHEAD_VERTICAL_ALIGNMENT_DESCRIPTOR;
 }
+/// The Metadata API type `MailAppOwaWhitelist`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mailappowawhitelist.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MailAppOwaWhitelist {

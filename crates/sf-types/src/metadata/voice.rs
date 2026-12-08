@@ -185,6 +185,9 @@ pub(crate) static UPLOAD_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for UploadStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UPLOAD_STATUS_DESCRIPTOR;
 }
+/// The Metadata API type `VoceEngmtMediaLblObjAsgnt`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-voceengmtmedialblobjasgnt.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct VoceEngmtMediaLblObjAsgnt {
@@ -689,6 +692,9 @@ impl crate::component::MetadataType for VoiceEngmtMediaFileAsgnt {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `VoiceWorkflowDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-voiceworkflowdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct VoiceWorkflowDefinition {
@@ -757,6 +763,9 @@ impl crate::component::MetadataType for VoiceWorkflowDefinition {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `VoiceWorkflowVersion`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-voiceworkflowversion.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct VoiceWorkflowVersion {

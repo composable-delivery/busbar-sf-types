@@ -358,6 +358,9 @@ impl crate::descriptor::Described for CnfgComplianceRuleStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CNFG_COMPLIANCE_RULE_STATUS_DESCRIPTOR;
 }
+/// The Metadata API type `CnfgItemAttrDef`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitemattrdef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemAttrDef {
@@ -936,6 +939,9 @@ impl crate::component::MetadataType for CnfgItemAttrSetDef {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CnfgItemSourceDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitemsourcedefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemSourceDefinition {
@@ -1395,6 +1401,9 @@ impl crate::component::MetadataType for CnfgItemTypeDef {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CnfgItemTypeIdentFieldMap`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitemtypeidentfieldmap.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemTypeIdentFieldMap {
@@ -1490,6 +1499,9 @@ impl crate::component::MetadataType for CnfgItemTypeIdentFieldMap {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CnfgItemTypeIdentRule`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitemtypeidentrule.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemTypeIdentRule {
@@ -1669,6 +1681,9 @@ impl crate::component::MetadataType for CnfgItemTypeRelationDef {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CnfgItmAstSyncRule`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitmastsyncrule.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItmAstSyncRule {
@@ -1870,6 +1885,9 @@ impl crate::descriptor::Described for CnfgItmSyncObjectType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CNFG_ITM_SYNC_OBJECT_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `CnfgItmTypAttrSrcRcnRule`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitmtypattrsrcrcnrule.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItmTypAttrSrcRcnRule {
@@ -1968,6 +1986,9 @@ impl crate::component::MetadataType for CnfgItmTypAttrSrcRcnRule {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CnfgItmTypCmplCond`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitmtypcmplcond.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItmTypCmplCond {
@@ -2154,6 +2175,9 @@ impl crate::component::MetadataType for CnfgItmTypCmplCond {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CnfgItmTypCmplCrit`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitmtypcmplcrit.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItmTypCmplCrit {
@@ -2326,6 +2350,9 @@ impl crate::component::MetadataType for CnfgItmTypCmplCrit {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CnfgItmTypDefCmplCrit`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitmtypdefcmplcrit.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItmTypDefCmplCrit {
@@ -2518,6 +2545,9 @@ impl crate::component::MetadataType for CnfgItmTypSrcRcnRule {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CnfgMgmtAssetStsQual`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgmgmtassetstsqual.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgMgmtAssetStsQual {
@@ -2860,6 +2890,9 @@ impl crate::descriptor::Described for CnfgMgmtDataBndlType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CNFG_MGMT_DATA_BNDL_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `CnfgMgmtItemFieldMap`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgmgmtitemfieldmap.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgMgmtItemFieldMap {
@@ -2966,6 +2999,9 @@ impl crate::component::MetadataType for CnfgMgmtItemFieldMap {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CnfgMgmtItemValueMap`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgmgmtitemvaluemap.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgMgmtItemValueMap {
@@ -3061,6 +3097,9 @@ impl crate::component::MetadataType for CnfgMgmtItemValueMap {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `CnfgMgmtRcnRuleSugg`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgmgmtrcnrulesugg.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgMgmtRcnRuleSugg {

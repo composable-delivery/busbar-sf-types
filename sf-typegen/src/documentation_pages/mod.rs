@@ -6,12 +6,11 @@
 //!
 //! | Step | Item | Result |
 //! |---|---|---|
-//! | 1. download the guide | `curl`, as [`DocumentationPagesCommand`] shows | the guide's JSON, with its table of contents |
-//! | 2. read the table of contents and write the file | [`DocumentationPagesCommand`] | the JSON of [`DocumentationPages`] |
+//! | 1. download the index of pages | `curl`, as [`DocumentationPagesCommand`] shows | the Markdown index Salesforce publishes for its documentation |
+//! | 2. read the index and write the file | [`DocumentationPagesCommand`] | the JSON of [`DocumentationPages`] |
 //! | 3. generate | [`DeclarationSources::with_documentation_pages`](crate::declarations::DeclarationSources::with_documentation_pages) | a doc comment with the link on each type that has a page |
 //!
-//! The file holds the guide's title, the API version it describes and the file name of each
-//! page: no text of the documentation.
+//! The file holds the guide's title and the URL of each page: no text of the documentation.
 
 mod command;
 mod pages;

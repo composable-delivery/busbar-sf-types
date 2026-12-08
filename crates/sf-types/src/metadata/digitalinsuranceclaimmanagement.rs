@@ -195,7 +195,7 @@ impl crate::component::MetadataType for ClaimCoverageProdtProcDef {
 }
 /// The Metadata API type `InsPlcyLimitConsumptionRule`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_insplcyLimitconsumptionrule.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-insplcylimitconsumptionrule.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InsPlcyLimitConsumptionRule {

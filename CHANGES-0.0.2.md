@@ -431,7 +431,7 @@ An org writes an element that has no value as `<profile xsi:nil="true"/>`. In an
 
 ## New: a type links to its page of Salesforce's documentation
 
-The doc comment of each generated type that the Metadata API Developer Guide documents on a page of its own ends with a link to that page: 550 types. A type with no other description is introduced by one sentence that names it. The link is also in the description of the type's JSON Schema, which `schemars` takes from the doc comment. No text of the guide is in the crate.
+The doc comment of each generated type that the Metadata API Developer Guide documents on a page of its own ends with a link to that page: 711 types. A type with no other description is introduced by one sentence that names it. The link is also in the description of the type's JSON Schema, which `schemars` takes from the doc comment. No text of the guide is in the crate.
 
 ## Corrected: a legacy suffix is recognised, and never given to a new file
 

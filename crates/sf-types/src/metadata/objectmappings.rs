@@ -198,6 +198,9 @@ impl crate::descriptor::Described for ObjFldValMapUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OBJ_FLD_VAL_MAP_USAGE_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `ObjectFieldValueMapping`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-objectfieldvaluemapping.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ObjectFieldValueMapping {
@@ -295,7 +298,7 @@ impl crate::component::MetadataType for ObjectFieldValueMapping {
 }
 /// The Metadata API type `ObjectSourceTargetMap`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_objectsourcetargetmap.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-objectsourcetargetmap.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ObjectSourceTargetMap {

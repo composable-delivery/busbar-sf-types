@@ -68,6 +68,9 @@ pub(crate) static ASYNC_REQUEST_STATE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for AsyncRequestState {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ASYNC_REQUEST_STATE_DESCRIPTOR;
 }
+/// The Metadata API type `AsyncResult`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-asyncresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AsyncResult {
@@ -150,6 +153,9 @@ pub(crate) static ASYNC_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for AsyncResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ASYNC_RESULT_DESCRIPTOR;
 }
+/// The Metadata API type `CancelDeployResult`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-canceldeployresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CancelDeployResult {
@@ -478,6 +484,9 @@ pub(crate) static CODE_LOCATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for CodeLocation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CODE_LOCATION_DESCRIPTOR;
 }
+/// The Metadata API type `DeleteResult`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-deleteresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DeleteResult {
@@ -1019,6 +1028,9 @@ pub(crate) static DEPLOY_PROBLEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for DeployProblemType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEPLOY_PROBLEM_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `DeployResult`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-deployresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DeployResult {
@@ -1575,6 +1587,9 @@ impl crate::descriptor::Described for DescribeMetadataObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DESCRIBE_METADATA_OBJECT_DESCRIPTOR;
 }
+/// The Metadata API type `DescribeMetadataResult`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-describemeta-result.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DescribeMetadataResult {
@@ -1642,6 +1657,9 @@ impl crate::descriptor::Described for DescribeMetadataResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DESCRIBE_METADATA_RESULT_DESCRIPTOR;
 }
+/// The Metadata API type `DescribeValueTypeResult`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-describevaluetyperesult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DescribeValueTypeResult {
@@ -1735,6 +1753,9 @@ impl crate::descriptor::Described for DescribeValueTypeResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DESCRIBE_VALUE_TYPE_RESULT_DESCRIPTOR;
 }
+/// The Metadata API type `Error`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-error.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Error {
@@ -8186,6 +8207,9 @@ impl crate::descriptor::Described for FlowCoverageWarning {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_COVERAGE_WARNING_DESCRIPTOR;
 }
+/// The Metadata API type `ListMetadataQuery`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/utility-calls/meta-listmetadataquery.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ListMetadataQuery {
@@ -8639,6 +8663,9 @@ pub(crate) static PICKLIST_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for PicklistEntry {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PICKLIST_ENTRY_DESCRIPTOR;
 }
+/// The Metadata API type `ReadResult`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-readresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReadResult {
@@ -8714,6 +8741,9 @@ pub(crate) static RETRIEVE_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for RetrieveMessage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RETRIEVE_MESSAGE_DESCRIPTOR;
 }
+/// The Metadata API type `RetrieveRequest`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/file-based-calls/meta-retrieve-request.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RetrieveRequest {
@@ -8813,6 +8843,9 @@ pub(crate) static RETRIEVE_REQUEST_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for RetrieveRequest {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RETRIEVE_REQUEST_DESCRIPTOR;
 }
+/// The Metadata API type `RetrieveResult`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-retrieveresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RetrieveResult {
@@ -9427,6 +9460,9 @@ pub(crate) static RUN_TESTS_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for RunTestsResult {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RUN_TESTS_RESULT_DESCRIPTOR;
 }
+/// The Metadata API type `SaveResult`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-saveresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SaveResult {
@@ -12318,6 +12354,9 @@ pub(crate) static STATUS_CODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for StatusCode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STATUS_CODE_DESCRIPTOR;
 }
+/// The Metadata API type `UpsertResult`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-upsertresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UpsertResult {

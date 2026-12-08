@@ -3,7 +3,7 @@
 //! Marketing Cloud Connect, Campaigns, Audiences.
 /// The Metadata API type `CampaignInfluenceModel`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_campaigninfluencemodel.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-campaigninfluencemodel.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CampaignInfluenceModel {
@@ -125,6 +125,9 @@ impl crate::component::MetadataType for CampaignInfluenceModel {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `MarketSegment`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-marketsegment.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketSegment {
@@ -162,6 +165,9 @@ impl crate::component::MetadataType for MarketSegment {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `MarketSegmentActivation`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-marketsegmentactivation.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketSegmentActivation {
@@ -202,7 +208,7 @@ impl crate::component::MetadataType for MarketSegmentActivation {
 }
 /// The Metadata API type `MarketSegmentDefinition`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_marketsegmentdefinition.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-marketsegmentdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketSegmentDefinition {
@@ -407,6 +413,9 @@ pub(crate) static MARKET_SEGMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for MarketSegmentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MARKET_SEGMENT_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `MarketingHierarchyGroupDef`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-marketinghierarchygroupdef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketingHierarchyGroupDef {
@@ -502,6 +511,9 @@ impl crate::component::MetadataType for MarketingHierarchyGroupDef {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `MarketingHierarchyGroupNodeDef`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-marketinghierarchygroupnodedef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketingHierarchyGroupNodeDef {
@@ -603,6 +615,9 @@ impl crate::component::MetadataType for MarketingHierarchyGroupNodeDef {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `MarketingHierarchyNodeDef`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-marketinghierarchynodedef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketingHierarchyNodeDef {
@@ -708,7 +723,7 @@ impl crate::component::MetadataType for MarketingHierarchyNodeDef {
 }
 /// The Metadata API type `MktCalcInsightObjectDef`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mktcalcinsightobjectdef.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mktcalcinsightobjectdef.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktCalcInsightObjectDef {
@@ -1605,7 +1620,7 @@ impl crate::component::MetadataType for MktDataTranField {
 }
 /// The Metadata API type `MktDataTranObject`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mktdatatranobject.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mktdatatranobject.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktDataTranObject {

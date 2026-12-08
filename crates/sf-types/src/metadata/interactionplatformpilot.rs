@@ -287,6 +287,9 @@ impl crate::descriptor::Described for DMItemFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DM_ITEM_FILTER_OPERATOR_DESCRIPTOR;
 }
+/// The Metadata API type `DataMapperDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-datamapperdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataMapperDefinition {
@@ -1667,6 +1670,9 @@ pub(crate) static DATA_MAPPER_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for DataMapperType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DATA_MAPPER_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `FlexcardDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flexcarddefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlexcardDefinition {
@@ -2591,6 +2597,9 @@ impl crate::descriptor::Described for IntegrationProcdDefElmnt {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR;
 }
+/// The Metadata API type `IntegrationProcdDefinition`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-integrationprocddefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IntegrationProcdDefinition {

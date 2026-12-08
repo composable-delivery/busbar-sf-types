@@ -260,7 +260,7 @@ impl crate::descriptor::Described for AppComponentList {
 }
 /// The Metadata API type `AppFrameworkApp`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appframeworkapp.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-appframeworkapp.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppFrameworkApp {
@@ -514,7 +514,7 @@ impl crate::descriptor::Described for AppFrameworkInstalledAsset {
 }
 /// The Metadata API type `AppFrameworkTemplateBundle`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appframeworktemplatebundle.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-appframeworktemplatebundle.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppFrameworkTemplateBundle {
@@ -678,7 +678,7 @@ impl crate::component::MetadataType for AppFrameworkTemplateBundle {
 }
 /// The Metadata API type `AppMenu`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appmenu.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-appmenu.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppMenu {
@@ -1114,6 +1114,9 @@ impl crate::descriptor::Described for AppointmentEndpointName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &APPOINTMENT_ENDPOINT_NAME_DESCRIPTOR;
 }
+/// The Metadata API type `ApptBookingConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-apptbookingconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ApptBookingConfig {
@@ -1331,6 +1334,9 @@ impl crate::component::MetadataType for ApptBookingConfig {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ApptBookingUrlConfig`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-apptbookingurlconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ApptBookingUrlConfig {
@@ -1434,7 +1440,7 @@ impl crate::component::MetadataType for ApptBookingUrlConfig {
 }
 /// The Metadata API type `CustomApplication`.
 ///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customapplication.htm).
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customapplication.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomApplication {

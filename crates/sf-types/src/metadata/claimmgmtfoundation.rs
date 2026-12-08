@@ -60,6 +60,9 @@ impl crate::traits::SettingsType for ClaimMgmtFoundationEnabledSettings {
     const SCRATCH_DEF_KEY: &'static str = "claimMgmtFoundationEnabledSettings";
     const MEMBER_NAME: &'static str = "ClaimMgmtFoundationEnabled";
 }
+/// The Metadata API type `WarrantyLifecycleMgmtSettings`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-warrantylifecyclemgmtsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WarrantyLifecycleMgmtSettings {
