@@ -23,46 +23,9 @@ use criterion::{criterion_group, criterion_main, Criterion, Throughput};
 use quick_xml::events::Event;
 use quick_xml::Reader;
 
-#[path = "../tests/corpus_files/mod.rs"]
-mod corpus_files;
+mod parsing_documents;
 
-use corpus_files::{corpus_documents, CORPORA};
-
-/// The number of documents of each corpus that parse strictly, as pinned by the `corpus` test.
-const PARSING_DOCUMENTS: [(&str, usize); 3] = [("66.0", 5987), ("67.0", 5997), ("68.0", 6031)];
-
-/// A document that parses strictly: its root element name and text.
-struct Document {
-    type_name: String,
-    xml: String,
-}
-
-/// Loads the documents of the corpus `name` in `directory` that parse strictly, in path order.
-///
-/// # Panics
-///
-/// Panics when the number of documents that parse strictly is not the pinned number.
-fn load(name: &str, directory: &str) -> Vec<Document> {
-    let documents: Vec<Document> = corpus_documents(directory)
-        .into_iter()
-        .filter(|file| parse_component_strict(&file.root, &file.xml).is_ok())
-        .map(|file| Document {
-            type_name: file.root,
-            xml: file.xml,
-        })
-        .collect();
-    let pinned = PARSING_DOCUMENTS
-        .iter()
-        .find(|(corpus, _)| *corpus == name)
-        .map(|&(_, count)| count)
-        .unwrap_or_else(|| panic!("no pinned document count for the corpus {name}"));
-    assert_eq!(
-        documents.len(),
-        pinned,
-        "the documents of {name} that parse strictly are not the pinned number"
-    );
-    documents
-}
+use parsing_documents::{load, CORPORA};
 
 fn read_to_end(xml: &str) {
     let mut reader = Reader::from_str(xml);
@@ -87,7 +50,7 @@ fn corpus(criterion: &mut Criterion) {
         let components: Vec<Box<dyn DynComponent>> = documents
             .iter()
             .map(|document| {
-                parse_component(&document.type_name, &document.xml)
+                parse_component(&document.root, &document.xml)
                     .expect("a strictly parsed document parses")
             })
             .collect();
@@ -106,7 +69,7 @@ fn corpus(criterion: &mut Criterion) {
             bencher.iter(|| {
                 for document in &documents {
                     black_box(parse_component(
-                        black_box(&document.type_name),
+                        black_box(&document.root),
                         black_box(&document.xml),
                     ))
                     .ok();
@@ -117,7 +80,7 @@ fn corpus(criterion: &mut Criterion) {
             bencher.iter(|| {
                 for document in &documents {
                     black_box(parse_component_strict(
-                        black_box(&document.type_name),
+                        black_box(&document.root),
                         black_box(&document.xml),
                     ))
                     .ok();
