@@ -22,13 +22,23 @@
 //!   exponent of `xsd:double`, and the white space at the ends of each of these and of a date
 //!   or time. An enum's value is compared exactly.
 //! - An element that is absent and one that is empty differ.
-//! - `xsi:type`, `xsi:nil` and the attributes a type declares are part of the form; namespace
-//!   declarations, comments, processing instructions, the XML declaration and the white space
-//!   between elements are not.
+//! - `xsi:type`, `xsi:nil`, the attributes a type declares and the namespace of the root
+//!   element, which every element must be in, are part of the form; the prefixes the
+//!   namespaces are bound to, comments, processing instructions, the XML declaration and the
+//!   white space between elements are not.
 //!
 //! A document that does not hold together with its type has no canonical form: an element or
 //! attribute the type does not declare, a value not valid for its field, or any other
 //! [`ProblemKind`] is an [`Error`] that lists every problem, by path.
+//!
+//! # Comparing digests made apart
+//!
+//! The form is read from the facts of the type's descriptors, such as each list's
+//! [`ListSemantics`], and from the [`Options`]. A build of this crate that states a fact
+//! differently, or other options, gives the same document other digests. [`Digests::basis`]
+//! is the digest of those facts and options: [`Digests::compare`] returns
+//! [`Comparison::DifferentBasis`] for two documents read differently, and a store of digests
+//! made by several builds keeps the basis of each and compares only within one basis.
 //!
 //! The canonical form is versioned by [`VERSION`], which every [`Digest`] states. The text
 //! [`write()`] returns is for reading while debugging; its layout is not part of the version.
@@ -67,12 +77,14 @@
 //! [`ListSemantics`]: crate::descriptor::ListSemantics
 //! [`TypeDescriptor`]: crate::descriptor::TypeDescriptor
 
+mod basis;
 mod digest;
 mod error;
 mod options;
 mod scalar;
 mod walk;
 
+pub use basis::basis;
 pub use digest::{Comparison, Digest, Digests, ParseDigestError, UnclassifiedList};
 pub use error::{Error, Problem, ProblemKind};
 pub use options::{Normalizer, Options, OptionsError};
@@ -110,7 +122,7 @@ pub fn digest(
     options: &Options,
 ) -> Result<Digests, Error> {
     let (header, form, lists) = read(document, descriptor, options)?;
-    Ok(finish(&header, &form, lists))
+    Ok(finish(basis(descriptor, options), &header, &form, lists))
 }
 
 /// Returns the canonical text of `document` read as `descriptor`, with each unclassified list
@@ -179,6 +191,8 @@ pub fn digest_children(
         return Err(Error { problems });
     }
     let item_name = named(item)?;
+    let item_basis = basis(item, options);
+    let item_header = header(item_name, &outer.namespace, options);
     let children = Walk::children_named(root, field)
         .into_iter()
         .map(|child| {
@@ -187,7 +201,7 @@ pub fn digest_children(
             let form = walk.component(child, item, &at);
             match form {
                 Some(form) if walk.problems.is_empty() => {
-                    Ok(finish(&header(item_name, options), &form, walk.lists))
+                    Ok(finish(item_basis, &item_header, &form, walk.lists))
                 }
                 _ => Err(Error {
                     problems: walk.problems,
@@ -245,11 +259,13 @@ fn named(descriptor: &TypeDescriptor) -> Result<&'static str, Error> {
     })
 }
 
-/// The first lines of every canonical text: the version, the type, and the elements the
-/// options leave out.
-fn header(name: &str, options: &Options) -> String {
+/// The first lines of every canonical text: the version, the type, the namespace of the root
+/// element, and the elements the options leave out.
+fn header(name: &str, namespace: &str, options: &Options) -> String {
     let mut out = format!("canonical form v{VERSION}\ntype ");
     scalar::quote(&mut out, name);
+    out.push_str("\nnamespace ");
+    scalar::quote(&mut out, namespace);
     let mut left_out: Vec<String> = options
         .left_out
         .iter()
@@ -281,7 +297,9 @@ fn read(
     }
     let form = walk.root(document.root_element(), descriptor, &at);
     match form {
-        Some(form) if walk.problems.is_empty() => Ok((header(name, options), form, walk.lists)),
+        Some(form) if walk.problems.is_empty() => {
+            Ok((header(name, &walk.namespace, options), form, walk.lists))
+        }
         _ => Err(Error {
             problems: walk.problems,
         }),
@@ -298,7 +316,7 @@ fn hash_items(context: &str, items: &[&str]) -> [u8; 32] {
     *hasher.finalize().as_bytes()
 }
 
-fn finish(header: &str, form: &Form, lists: Lists) -> Digests {
+fn finish(basis: Digest, header: &str, form: &Form, lists: Lists) -> Digests {
     let whole = |context: &str, text: &str| {
         let mut hasher = blake3::Hasher::new_derive_key(context);
         hasher.update(header.as_bytes());
@@ -337,6 +355,7 @@ fn finish(header: &str, form: &Form, lists: Lists) -> Digests {
         })
         .collect();
     Digests {
+        basis,
         ordered: whole(CONTEXT_ORDERED, &form.ordered),
         order_free: whole(CONTEXT_ORDER_FREE, form.free()),
         unclassified,

@@ -94,7 +94,7 @@ pub(super) struct Walk<'o> {
     /// The namespace bindings in scope, outermost first.
     scopes: Vec<(String, String)>,
     /// The namespace every element must be in: the root element's.
-    namespace: String,
+    pub(super) namespace: String,
 }
 
 /// A position in the document: the path a [`Problem`] states, and the schema path an

@@ -18,6 +18,14 @@
 # `uniqueIdElement`. The committed_list_semantics test opens each source and checks the
 # three, and that `stage` is "beta" exactly for a file under `presets/`.
 #
+# `key_statement = "decomposed_child"` marks a child type that has no `uniqueIdElement` and
+# whose parent's `strategies.transformer` is "decomposed". The library writes each such child
+# as a file of its own, named by the child's `fullName`, or by its `name` when it has no
+# `fullName` (`extractUniqueElementValue` in `src/utils/decomposed.ts` of the commit `SOURCE`
+# names). `keys` is `["fullName"]` when the item type has that field and `["name"]`
+# otherwise, which the generator checks. The test checks the parent's transformer, that the
+# child has no `uniqueIdElement`, and that every such child has an entry.
+#
 # Tables: [[list]].
 
 [[list]]
@@ -307,3 +315,127 @@ keys = ["tab"]
 source = "sf-typegen/registry/source-deploy-retrieve/presets/decomposePermissionSetBeta.json"
 entry = "types.permissionset.children.types.tabsetting"
 stage = "beta"
+
+# The children of a parent whose `strategies.transformer` is "decomposed" that have no
+# `uniqueIdElement`: the library writes each as a file of its own named by its `fullName`, or
+# by its `name` when its type has no `fullName`.
+
+[[list]]
+type = "PermissionSet"
+field = "userPermissions"
+semantics = "set"
+keys = ["name"]
+key_statement = "decomposed_child"
+source = "sf-typegen/registry/source-deploy-retrieve/presets/decomposePermissionSetBeta.json"
+entry = "types.permissionset.children.types.userpermission"
+stage = "beta"
+
+[[list]]
+type = "Bot"
+field = "botVersions"
+semantics = "set"
+keys = ["fullName"]
+key_statement = "decomposed_child"
+source = "sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json"
+entry = "types.bot.children.types.botversion"
+stage = "released"
+
+[[list]]
+type = "CustomObject"
+field = "businessProcesses"
+semantics = "set"
+keys = ["fullName"]
+key_statement = "decomposed_child"
+source = "sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json"
+entry = "types.customobject.children.types.businessprocess"
+stage = "released"
+
+[[list]]
+type = "CustomObject"
+field = "compactLayouts"
+semantics = "set"
+keys = ["fullName"]
+key_statement = "decomposed_child"
+source = "sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json"
+entry = "types.customobject.children.types.compactlayout"
+stage = "released"
+
+[[list]]
+type = "CustomObject"
+field = "fields"
+semantics = "set"
+keys = ["fullName"]
+key_statement = "decomposed_child"
+source = "sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json"
+entry = "types.customobject.children.types.customfield"
+stage = "released"
+
+[[list]]
+type = "CustomObject"
+field = "fieldSets"
+semantics = "set"
+keys = ["fullName"]
+key_statement = "decomposed_child"
+source = "sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json"
+entry = "types.customobject.children.types.fieldset"
+stage = "released"
+
+[[list]]
+type = "CustomObject"
+field = "indexes"
+semantics = "set"
+keys = ["fullName"]
+key_statement = "decomposed_child"
+source = "sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json"
+entry = "types.customobject.children.types.index"
+stage = "released"
+
+[[list]]
+type = "CustomObject"
+field = "listViews"
+semantics = "set"
+keys = ["fullName"]
+key_statement = "decomposed_child"
+source = "sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json"
+entry = "types.customobject.children.types.listview"
+stage = "released"
+
+[[list]]
+type = "CustomObject"
+field = "recordTypes"
+semantics = "set"
+keys = ["fullName"]
+key_statement = "decomposed_child"
+source = "sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json"
+entry = "types.customobject.children.types.recordtype"
+stage = "released"
+
+[[list]]
+type = "CustomObject"
+field = "sharingReasons"
+semantics = "set"
+keys = ["fullName"]
+key_statement = "decomposed_child"
+source = "sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json"
+entry = "types.customobject.children.types.sharingreason"
+stage = "released"
+
+[[list]]
+type = "CustomObject"
+field = "validationRules"
+semantics = "set"
+keys = ["fullName"]
+key_statement = "decomposed_child"
+source = "sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json"
+entry = "types.customobject.children.types.validationrule"
+stage = "released"
+
+[[list]]
+type = "CustomObject"
+field = "webLinks"
+semantics = "set"
+keys = ["fullName"]
+key_statement = "decomposed_child"
+source = "sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json"
+entry = "types.customobject.children.types.weblink"
+stage = "released"

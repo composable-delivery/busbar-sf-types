@@ -1267,7 +1267,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PERMISSION_SET_USER_PERMISSION_DESCRIPTOR,
                 )),
-                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                list_semantics: Some(crate::descriptor::ListSemantics::Set { keys: &["name"] }),
             },
         ],
         declared_values: &[],

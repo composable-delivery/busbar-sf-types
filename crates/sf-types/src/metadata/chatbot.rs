@@ -179,7 +179,9 @@ pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BOT_VERSION_DESCRIPTOR,
                 )),
-                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                list_semantics: Some(crate::descriptor::ListSemantics::Set {
+                    keys: &["fullName"],
+                }),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context_variables",

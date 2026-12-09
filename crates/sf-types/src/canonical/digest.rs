@@ -105,7 +105,8 @@ impl<'de> Deserialize<'de> for Digest {
 
 /// The digests of one document read against its type.
 ///
-/// [`ordered`](Self::ordered) keeps the document order of every list whose order is not known
+/// [`basis`](Self::basis) is the digest of what the others were read from besides the
+/// document. [`ordered`](Self::ordered) keeps the document order of every list whose order is not known
 /// to be meaningless; [`order_free`](Self::order_free) leaves out the order of the
 /// [unclassified](crate::descriptor::ListSemantics::Unclassified) lists. The two differ only
 /// when the document has an unclassified list of more than one item, and
@@ -113,12 +114,25 @@ impl<'de> Deserialize<'de> for Digest {
 /// reads two documents' digests.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct Digests {
+    pub(super) basis: Digest,
     pub(super) ordered: Digest,
     pub(super) order_free: Digest,
     pub(super) unclassified: Vec<UnclassifiedList>,
 }
 
 impl Digests {
+    /// Returns the digest of what these digests depend on besides the document: the version
+    /// of the canonical form, the facts of the type's descriptors, and the options, as
+    /// [`basis`](super::basis()) gives it.
+    ///
+    /// Digests made by two builds of this crate, or with two sets of options, are compared
+    /// only when their bases are equal. A store of digests keeps the basis beside them, and
+    /// makes again the digests whose basis is not the one it now reads with.
+    #[must_use]
+    pub const fn basis(&self) -> Digest {
+        self.basis
+    }
+
     /// Returns the digest of the canonical form with each unclassified list in document order.
     #[must_use]
     pub const fn ordered(&self) -> Digest {
@@ -141,12 +155,16 @@ impl Digests {
 
     /// Compares two documents' digests.
     ///
-    /// The result is [`Comparison::Same`] when the ordered digests are equal,
-    /// [`Comparison::Different`] when the order-free digests differ, and
+    /// The result is [`Comparison::DifferentBasis`] when the [bases](Self::basis) differ,
+    /// whatever the other digests are. Otherwise it is [`Comparison::Same`] when the ordered
+    /// digests are equal, [`Comparison::Different`] when the order-free digests differ, and
     /// [`Comparison::SameUpToOrder`] otherwise: the documents hold the same items and differ
     /// only in the order of unclassified lists, which no source says is or is not meaningful.
     #[must_use]
     pub fn compare(&self, other: &Self) -> Comparison {
+        if self.basis != other.basis {
+            return Comparison::DifferentBasis;
+        }
         if self.ordered == other.ordered {
             return Comparison::Same;
         }
@@ -216,6 +234,10 @@ impl UnclassifiedList {
 #[serde(rename_all = "snake_case")]
 #[non_exhaustive]
 pub enum Comparison {
+    /// The digests were made from different facts of the types, with different options, or
+    /// as documents of different types, so they say nothing of whether the documents are the
+    /// same. Make both again with one build of the crate and one set of options.
+    DifferentBasis,
     /// The canonical forms are the same, order included.
     Same,
     /// The canonical forms differ in more than the order of unclassified lists.

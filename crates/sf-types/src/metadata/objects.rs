@@ -2249,7 +2249,9 @@ pub(crate) static CUSTOM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &BUSINESS_PROCESS_DESCRIPTOR,
                 )),
-                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                list_semantics: Some(crate::descriptor::ListSemantics::Set {
+                    keys: &["fullName"],
+                }),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "compact_layout_assignment",
@@ -2269,7 +2271,9 @@ pub(crate) static CUSTOM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &COMPACT_LAYOUT_DESCRIPTOR,
                 )),
-                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                list_semantics: Some(crate::descriptor::ListSemantics::Set {
+                    keys: &["fullName"],
+                }),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_help",
@@ -2529,7 +2533,9 @@ pub(crate) static CUSTOM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FIELD_SET_DESCRIPTOR,
                 )),
-                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                list_semantics: Some(crate::descriptor::ListSemantics::Set {
+                    keys: &["fullName"],
+                }),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -2539,7 +2545,9 @@ pub(crate) static CUSTOM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CUSTOM_FIELD_DESCRIPTOR,
                 )),
-                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                list_semantics: Some(crate::descriptor::ListSemantics::Set {
+                    keys: &["fullName"],
+                }),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gender",
@@ -2579,7 +2587,9 @@ pub(crate) static CUSTOM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INDEX_DESCRIPTOR,
                 )),
-                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                list_semantics: Some(crate::descriptor::ListSemantics::Set {
+                    keys: &["fullName"],
+                }),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2599,7 +2609,9 @@ pub(crate) static CUSTOM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &LIST_VIEW_DESCRIPTOR,
                 )),
-                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                list_semantics: Some(crate::descriptor::ListSemantics::Set {
+                    keys: &["fullName"],
+                }),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "marketing_object_indexes",
@@ -2699,7 +2711,9 @@ pub(crate) static CUSTOM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &RECORD_TYPE_DESCRIPTOR,
                 )),
-                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                list_semantics: Some(crate::descriptor::ListSemantics::Set {
+                    keys: &["fullName"],
+                }),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "search_layouts",
@@ -2729,7 +2743,9 @@ pub(crate) static CUSTOM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SHARING_REASON_DESCRIPTOR,
                 )),
-                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                list_semantics: Some(crate::descriptor::ListSemantics::Set {
+                    keys: &["fullName"],
+                }),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sharing_recalculations",
@@ -2759,7 +2775,9 @@ pub(crate) static CUSTOM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &VALIDATION_RULE_DESCRIPTOR,
                 )),
-                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                list_semantics: Some(crate::descriptor::ListSemantics::Set {
+                    keys: &["fullName"],
+                }),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility",
@@ -2779,7 +2797,9 @@ pub(crate) static CUSTOM_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &WEB_LINK_DESCRIPTOR,
                 )),
-                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                list_semantics: Some(crate::descriptor::ListSemantics::Set {
+                    keys: &["fullName"],
+                }),
             },
         ],
         declared_values: &[],

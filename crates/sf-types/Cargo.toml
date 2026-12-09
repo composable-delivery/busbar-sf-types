@@ -97,7 +97,7 @@ required-features = ["registry"]
 [[test]]
 name = "canonical"
 path = "tests/canonical/main.rs"
-required-features = ["canonical", "automation", "lwc", "registry"]
+required-features = ["canonical", "automation", "lwc", "objects", "registry"]
 
 [[test]]
 name = "canonical_corpus"

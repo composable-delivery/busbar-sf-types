@@ -14,6 +14,9 @@
 //! stage = "released"           # "released", or "beta" for a source that is a beta preset
 //! ```
 //!
+//! A set whose child type has no `uniqueIdElement` but is written as a file of its own adds
+//! `key_statement = "decomposed_child"`; [`KeyStatement`] says what that states.
+//!
 //! A list the file does not name is
 //! [`ListSemantics::Unclassified`](super::ListSemantics::Unclassified): the generator writes
 //! what a source states and nothing else.
@@ -47,6 +50,9 @@ pub struct ListEntry {
     /// empty for an ordered list.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub keys: Vec<String>,
+    /// For a set, how its source states the keys.
+    #[serde(default, skip_serializing_if = "KeyStatement::is_unique_id_element")]
+    pub key_statement: KeyStatement,
     /// The file that states it: a path relative to the repository.
     pub source: String,
     /// Where in [`source`](Self::source) it is stated, such as the dotted path of a registry
@@ -72,6 +78,31 @@ pub enum Stated {
     Set,
     /// An ordered list.
     Ordered,
+}
+
+/// How the source of a set entry states the keys of the set.
+#[derive(
+    Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Deserialize, Serialize,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum KeyStatement {
+    /// The child type has a `uniqueIdElement`, which is the key.
+    #[default]
+    UniqueIdElement,
+    /// The child type has no `uniqueIdElement` and its parent's `strategies.transformer` is
+    /// `decomposed`: source-deploy-retrieve writes each child as a file of its own, named by
+    /// the child's `fullName`, or by its `name` when it has no `fullName`
+    /// (`extractUniqueElementValue` in `src/utils/decomposed.ts`). The key is `fullName` when
+    /// the item type has that field and `name` otherwise, and the generator refuses any other.
+    DecomposedChild,
+}
+
+impl KeyStatement {
+    /// Returns whether the key is the child type's `uniqueIdElement`.
+    #[must_use]
+    pub const fn is_unique_id_element(&self) -> bool {
+        matches!(self, Self::UniqueIdElement)
+    }
 }
 
 /// Whether the source of an entry is released or a beta preset.
@@ -104,7 +135,7 @@ pub enum ListSemanticsReadError {
         /// The entry, as `Type.field`.
         entry: String,
     },
-    /// An ordered entry states keys.
+    /// An ordered entry states keys, or how keys are stated.
     #[error("{entry} is ordered and states keys")]
     OrderedWithKeys {
         /// The entry, as `Type.field`.
@@ -156,6 +187,15 @@ pub enum ListSemanticsError {
         /// The entry, as `Type.field`.
         entry: String,
     },
+    /// The keys of a [`KeyStatement::DecomposedChild`] entry are not the one field the library
+    /// names the child's file by.
+    #[error("{entry}: the key of a decomposed child of this item type is {key}")]
+    NotTheFileName {
+        /// The entry, as `Type.field`.
+        entry: String,
+        /// The field the library names the file by.
+        key: String,
+    },
     /// A key is not a field of the item type that holds one value.
     #[error("{entry}: the key {key} is not a field of one value of the item type")]
     NoKeyField {
@@ -189,7 +229,9 @@ impl ListSemanticsFile {
                         return Err(ListSemanticsReadError::SetKeys { entry: name });
                     }
                 }
-                Stated::Ordered if !entry.keys.is_empty() => {
+                Stated::Ordered
+                    if !entry.keys.is_empty() || !entry.key_statement.is_unique_id_element() =>
+                {
                     return Err(ListSemanticsReadError::OrderedWithKeys { entry: name });
                 }
                 Stated::Ordered => {}
@@ -212,7 +254,8 @@ pub(super) type Resolved = BTreeMap<(TypeId, String), ListSemantics>;
 ///
 /// Returns [`ListSemanticsError`] for the first entry whose type is not one generated struct,
 /// whose field is not a list of that struct, or, for a set, whose items are not a struct
-/// holding each key as a field of one value.
+/// holding each key as a field of one value, or whose key as a decomposed child is not the
+/// field the library names the child's file by.
 pub(super) fn resolve(
     model: &Model,
     file: Option<&ListSemanticsFile>,
@@ -256,12 +299,26 @@ pub(super) fn resolve(
                     Target::Type(item) if matches!(model.types[item].body, Body::Struct(_)) => item,
                     _ => return Err(ListSemanticsError::ItemNotAStruct { entry: name }),
                 };
+                let holds = |key: &str| {
+                    model.fields(item).iter().any(|candidate| {
+                        candidate.serde_name() == key && candidate.multiplicity == Multiplicity::One
+                    })
+                };
+                if entry.key_statement == KeyStatement::DecomposedChild {
+                    let default = if holds("fullName") {
+                        "fullName"
+                    } else {
+                        "name"
+                    };
+                    if entry.keys != [default] {
+                        return Err(ListSemanticsError::NotTheFileName {
+                            entry: name,
+                            key: default.to_owned(),
+                        });
+                    }
+                }
                 for key in &entry.keys {
-                    let holds = model.fields(item).iter().any(|candidate| {
-                        candidate.serde_name() == *key
-                            && candidate.multiplicity == Multiplicity::One
-                    });
-                    if !holds {
+                    if !holds(key) {
                         return Err(ListSemanticsError::NoKeyField {
                             entry: name,
                             key: key.clone(),

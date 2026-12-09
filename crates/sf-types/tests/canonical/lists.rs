@@ -1,7 +1,9 @@
 //! Lists are read by their semantics: a set by its keys, an unclassified list in both orders.
 
-use super::{against_workflow, edited, workflow, workflow_error, WORKFLOW};
-use busbar_sf_types::canonical::{Comparison, ProblemKind};
+use super::{against_workflow, digests_as, edited, workflow, workflow_error, WORKFLOW};
+use busbar_sf_types::canonical::{Comparison, Options, ProblemKind};
+use busbar_sf_types::descriptor::Described;
+use busbar_sf_types::metadata::objects::CustomObject;
 
 #[test]
 fn reordering_an_unclassified_list_is_the_same_up_to_its_order() {
@@ -91,6 +93,32 @@ fn two_items_of_a_set_with_the_same_key_are_a_problem() {
         .map(|problem| (problem.path(), problem.kind()))
         .collect();
     assert_eq!(found, [("Workflow/alerts", &ProblemKind::DuplicateKey)]);
+}
+
+/// The fields and validation rules of a custom object are written as files of their own in
+/// source format, so they are sets keyed by `fullName`.
+#[test]
+fn the_child_components_of_a_custom_object_may_be_in_any_order() {
+    let object = |children: &str| {
+        format!(
+            r#"<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Order</label>{children}
+</CustomObject>"#
+        )
+    };
+    let amount = "\n    <fields><fullName>Amount__c</fullName><type>Currency</type></fields>";
+    let status = "\n    <fields><fullName>Status__c</fullName><type>Text</type></fields>";
+    let rule = "\n    <validationRules><fullName>Positive</fullName><active>true</active>\
+        <errorConditionFormula>Amount__c &lt; 0</errorConditionFormula>\
+        <errorMessage>The amount is negative</errorMessage></validationRules>";
+    let read = |xml: &str| digests_as(xml, CustomObject::DESCRIPTOR, &Options::new());
+    let written = read(&object(&format!("{amount}{status}{rule}")));
+    let reordered = read(&object(&format!("{rule}{status}{amount}")));
+    assert_eq!(written.compare(&reordered), Comparison::Same);
+    assert!(written.unclassified().is_empty());
+
+    let without_status = read(&object(&format!("{amount}{rule}")));
+    assert_eq!(written.compare(&without_status), Comparison::Different);
 }
 
 #[test]

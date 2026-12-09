@@ -49,7 +49,8 @@ pub use generation::{
     REQUIREMENTS_FILE, REQUIREMENT_CATEGORIES_FILE,
 };
 pub use list_semantics::{
-    ListEntry, ListSemanticsError, ListSemanticsFile, ListSemanticsReadError, Stage, Stated,
+    KeyStatement, ListEntry, ListSemanticsError, ListSemanticsFile, ListSemanticsReadError, Stage,
+    Stated,
 };
 pub use manifest::{BEGIN as GENERATED_FEATURES_BEGIN, END as GENERATED_FEATURES_END};
 pub use model::{SCRATCH_ORG_SETTINGS_FEATURE, XSI_VALUE_FIELDS};

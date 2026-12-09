@@ -29,6 +29,7 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 - `descriptor::undeclared_elements`, `undeclared_values` and `nil_required_elements` check the text of a document against a type without deserializing it (no feature).
 - `dyn_component` parses, strictly parses and updates a document as the type a string names (`dyn-component`).
 - `registry` is the metadata type registry of Salesforce's source-deploy-retrieve library: directory, suffix, child types and strategies of each metadata type (`registry`).
+- `canonical` reads a document against its type in a canonical form and gives BLAKE3 digests that two copies of one component share however each is formatted (`canonical`).
 - The strict checks can be made as the API version a package states, 66.0 to 68.0 (`api-versions`).
 - `sobjects` holds typed records of ten standard objects, each with its field facts (`sobject-…`, one feature for each object).
 - `record_id::RecordId` and `record_id::KeyPrefix` are checked record IDs and key prefixes (no feature).
@@ -260,6 +261,7 @@ Every generated type implements `descriptor::Described`, whose `DESCRIPTOR` is a
 | `TypeDescriptor::registry_type_name()`, `settings_member()` | the registry type whose entry describes the type's document, and the member name of a settings type |
 | `TypeKind` | `MetadataComponent`, `Settings`, `MetadataBase`, `NestedValue`, `Enum`, `ToolingRecord`, `Index` |
 | `FieldDescriptor` | a field's Rust name, wire name, `Presence`, `Multiplicity` and `FieldTarget` |
+| `FieldDescriptor::list_semantics()` | for a list, its `ListSemantics`: `Set { keys }`, `Ordered`, or `Unclassified` where no source states which |
 | `descriptor::catalog()` | a `Catalog`: `types()`, `types_named(&str)`, `modules()`, `features()` of the enabled build |
 | `TypeDescriptor::new` and the `with_…` functions | a descriptor for a type outside the crate |
 
@@ -316,6 +318,27 @@ With `registry`, the module holds one `RegisteredType` for each type of `metadat
 | the child components inside a parent's document | `child_components` |
 
 A `RegisteredType` states `name()`, `directory_name()`, `suffix()`, `in_folder()`, `folder_type()`, `children()`, the strategies `adapter()`, `transformer()`, `decomposition()` and `recomposition()`, and `descriptor()`, the generated type of the same name. The module names the strategies; it does not resolve files or convert between formats.
+
+## New: `canonical`, the canonical form of a document and its digests
+
+With `canonical`, `canonical::digest(&Document, &TypeDescriptor, &Options)` reads a document against its type and returns `Digests`.
+
+| Item | Is |
+|---|---|
+| `Digests::ordered()` | the digest of the form with each unclassified list in document order |
+| `Digests::order_free()` | the digest of the form with the items of each unclassified list sorted |
+| `Digests::unclassified()` | each unclassified list of more than one item, by schema path |
+| `Digests::basis()`, `canonical::basis` | the digest of what the others depend on besides the document: the form's version, the facts of the type's descriptors, and the options |
+| `Digests::compare` | a `Comparison`: `Same`, `Different`, `SameUpToOrder` naming the lists whose order differs, or `DifferentBasis` |
+| `digest_children`, `child_element_names` | the digests of each child component a parent's document holds, and the elements that hold them |
+| `Options::leave_out`, `Options::substitute` | a form without an element, and a form with a field's text replaced by what a `Normalizer` returns |
+| `canonical::write` | the canonical text, for reading while debugging |
+
+Formatting, the order of differently named elements, namespace prefixes, CDATA sections and the lexical forms of one boolean or number do not change a digest. An element or value the type does not declare is an `Error` that lists every `Problem` by path.
+
+A list is a set, whose order does not count, only where a source states it: 44 lists, from the `uniqueIdElement` of a child type in the registry or its beta permission set preset, and from the child types the registry has written as files of their own. `sf-typegen/schema/list-semantics.toml` lists them with their sources.
+
+Digests made by two builds of the crate, or with two sets of options, are compared only where `Digests::basis()` is equal.
 
 ## New: `sobjects`, `record_id` and `values`
 
@@ -384,7 +407,7 @@ Retrieves of one org at API 66.0, 67.0 and 68.0 hold documents that the TypeScri
 | | 0.0.1 | 0.0.2 |
 |---|---|---|
 | Generated types | 2296 | 3214 |
-| Cargo features | 98 | 223 |
+| Cargo features | 98 | 224 |
 | Types implementing `MetadataType` | 1537 | 1001 |
 | Types no longer generated | 35 | |
 | Types added | | 953 |
@@ -402,7 +425,7 @@ Retrieves of one org at API 66.0, 67.0 and 68.0 hold documents that the TypeScri
 
 ## Features
 
-New (142): `accesspropagation`, `accountingsubledgergrowthedition`, `accountplans`, `actionableeventorchestration`, `admissionsconnectuser`, `advanceddecisiontable`, `agentforceforhealthcloudaddon`, `agentforceforpartnersonwhatsapp`, `api-versions`, `api_schema_types`, `assetconnectedservices`, `assetscheduling`, `associationengine`, `automotivedealeressentials`, `b2bcommerce`, `b2bloyaltymanagement`, `b2ccommercegmv`, `b2cloyaltymanagementplus`, `benefitmanagement`, `billingadvanced`, `brandkit`, `brokerage`, `businessrulesengine`, `byotexternaltelephonyplatformlicense`, `caseclassification`, `cganalytics`, `channelpartnerinventory`, `chatbot`, `chatteranswers`, `claimmgmtfoundation`, `clausemanagement`, `commercebuyermessaging`, `commercerlmsubscription`, `commonprm`, `commsb2cserviceconsole`, `commscloud`, `communities`, `configmanagement`, `consentbannersettings`, `consumergoods`, `contextservice`, `crmuser`, `customerservicecatalog`, `datamaskuser`, `dataprivacy`, `dealintelligence`, `delegateaccess`, `digitalassetmanagement`, `digitalinsuranceclaimmanagement`, `disclosureframework`, `dyn-component`, `eanduagentforce`, `eanducoretimesheetservice`, `easytrialheaderallowed`, `educationcloud`, `einsteinassistant`, `einsteincommanderpilotfeature`, `einsteindocreader`, `einsteinforfinancialservices`, `embeddedaiformfg`, `emergencymanagement`, `employeemanagement`, `enablement`, `enforceomatic`, `eventlogfile`, `fieldservicemobileextension`, `financialservices`, `financialservicesuser`, `fleetmanagement`, `fslmpsettingsdeployment`, `genaiassessmentquestions`, `genreplyrecommendations`, `globalconsent`, `globalpromotionsmgmtbasic`, `healthcloudstarter`, `highscaleorders`, `industriesepcmvpnext`, `industriesfieldservice`, `industriesmanufacturing`, `industriesunifiedinventory`, `insurancebrokerage`, `interactionplatformpilot`, `inventoryallocation`, `inventoryreplenishment`, `licensingsettings`, `liveagent`, `marketingappextaction`, `materialityassessment`, `mediaanalytics`, `mediacloud`, `metadata_api`, `mfgserviceconsole`, `multichannelnotificationsfeature`, `mutualauthentication`, `networksecurity`, `nftcloudentities`, `objectlinking`, `omnistudioorgperm`, `orchestration`, `origin`, `packagebundles`, `packageversions`, `pardotadvanced`, `platformcompute`, `ratemanagement`, `rebateandaccrualmgmtadvncd`, `recordlifecyclecompanion`, `referralmanagement`, `referralmarketing`, `registry`, `regulatorycontent`, `revsubscriptionmanagement`, `salesaccountmanagement`, `salesforcepricing`, `scratch-org-settings`, `securitycenter`, `servicemanagementcollaboration`, `serviceplanner`, `serviceworkforcemanagement`, `sfscoremigration`, `sobject-active-scratch-org`, `sobject-apex-class`, `sobject-apex-trigger`, `sobject-organization`, `sobject-package-install-request`, `sobject-permission-set`, `sobject-permission-set-assignment`, `sobject-scratch-org-info`, `sobject-subscriber-package-version`, `sobject-user`, `stockrotation`, `surveyadvancedfeatures`, `tagging`, `teamsintegrationfeature`, `tenantsecurity`, `territorymanagement`, `text-pattern`, `uiplugin`, `unifiedsummary`, `voice`, `webstoredefinitionenabled`, `workflowflowactionfeature`.
+New (143): `accesspropagation`, `accountingsubledgergrowthedition`, `accountplans`, `actionableeventorchestration`, `admissionsconnectuser`, `advanceddecisiontable`, `agentforceforhealthcloudaddon`, `agentforceforpartnersonwhatsapp`, `api-versions`, `api_schema_types`, `assetconnectedservices`, `assetscheduling`, `associationengine`, `automotivedealeressentials`, `b2bcommerce`, `b2bloyaltymanagement`, `b2ccommercegmv`, `b2cloyaltymanagementplus`, `benefitmanagement`, `billingadvanced`, `brandkit`, `brokerage`, `businessrulesengine`, `byotexternaltelephonyplatformlicense`, `canonical`, `caseclassification`, `cganalytics`, `channelpartnerinventory`, `chatbot`, `chatteranswers`, `claimmgmtfoundation`, `clausemanagement`, `commercebuyermessaging`, `commercerlmsubscription`, `commonprm`, `commsb2cserviceconsole`, `commscloud`, `communities`, `configmanagement`, `consentbannersettings`, `consumergoods`, `contextservice`, `crmuser`, `customerservicecatalog`, `datamaskuser`, `dataprivacy`, `dealintelligence`, `delegateaccess`, `digitalassetmanagement`, `digitalinsuranceclaimmanagement`, `disclosureframework`, `dyn-component`, `eanduagentforce`, `eanducoretimesheetservice`, `easytrialheaderallowed`, `educationcloud`, `einsteinassistant`, `einsteincommanderpilotfeature`, `einsteindocreader`, `einsteinforfinancialservices`, `embeddedaiformfg`, `emergencymanagement`, `employeemanagement`, `enablement`, `enforceomatic`, `eventlogfile`, `fieldservicemobileextension`, `financialservices`, `financialservicesuser`, `fleetmanagement`, `fslmpsettingsdeployment`, `genaiassessmentquestions`, `genreplyrecommendations`, `globalconsent`, `globalpromotionsmgmtbasic`, `healthcloudstarter`, `highscaleorders`, `industriesepcmvpnext`, `industriesfieldservice`, `industriesmanufacturing`, `industriesunifiedinventory`, `insurancebrokerage`, `interactionplatformpilot`, `inventoryallocation`, `inventoryreplenishment`, `licensingsettings`, `liveagent`, `marketingappextaction`, `materialityassessment`, `mediaanalytics`, `mediacloud`, `metadata_api`, `mfgserviceconsole`, `multichannelnotificationsfeature`, `mutualauthentication`, `networksecurity`, `nftcloudentities`, `objectlinking`, `omnistudioorgperm`, `orchestration`, `origin`, `packagebundles`, `packageversions`, `pardotadvanced`, `platformcompute`, `ratemanagement`, `rebateandaccrualmgmtadvncd`, `recordlifecyclecompanion`, `referralmanagement`, `referralmarketing`, `registry`, `regulatorycontent`, `revsubscriptionmanagement`, `salesaccountmanagement`, `salesforcepricing`, `scratch-org-settings`, `securitycenter`, `servicemanagementcollaboration`, `serviceplanner`, `serviceworkforcemanagement`, `sfscoremigration`, `sobject-active-scratch-org`, `sobject-apex-class`, `sobject-apex-trigger`, `sobject-organization`, `sobject-package-install-request`, `sobject-permission-set`, `sobject-permission-set-assignment`, `sobject-scratch-org-info`, `sobject-subscriber-package-version`, `sobject-user`, `stockrotation`, `surveyadvancedfeatures`, `tagging`, `teamsintegrationfeature`, `tenantsecurity`, `territorymanagement`, `text-pattern`, `uiplugin`, `unifiedsummary`, `voice`, `webstoredefinitionenabled`, `workflowflowactionfeature`.
 
 Removed (17): `codecoverage`, `components`, `conditions`, `copilot`, `decisions`, `discovery`, `explainability`, `lifesciences`, `loyalty`, `navigation`, `policies`, `relatedrecords`, `reputation`, `slack`, `standard`, `telemetry`, `workspace`.
 

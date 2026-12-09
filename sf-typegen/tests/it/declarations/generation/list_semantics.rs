@@ -159,6 +159,41 @@ fn a_set_of_items_that_are_not_structs_is_refused() {
     );
 }
 
+/// `ZzItem` has no `fullName`, so the file of a decomposed child of that type is named by its
+/// `name`.
+#[test]
+fn the_key_of_a_decomposed_child_is_the_field_its_file_is_named_by() {
+    let decomposed = |key: &str| {
+        entry(
+            "ZzParent",
+            "items",
+            "set",
+            &format!("keys = [\"{key}\"]\nkey_statement = \"decomposed_child\""),
+        )
+    };
+    let generated = generate_from(
+        sources([fixture_source("list_semantics")]).with_list_semantics(read(&decomposed("name"))),
+    );
+    let items = generated
+        .generation
+        .types
+        .iter()
+        .find(|t| t.salesforce_name.as_deref() == Some("ZzParent"))
+        .and_then(|t| t.fields.iter().find(|f| f.wire_name == "items"))
+        .expect("ZzParent.items is generated");
+    assert_eq!(
+        items.list_semantics,
+        Some(ListSemantics::Set {
+            keys: vec!["name".into()]
+        })
+    );
+    let other = refused(&decomposed("fullName"));
+    assert!(
+        matches!(other, ListSemanticsError::NotTheFileName { ref key, .. } if key == "name"),
+        "{other}"
+    );
+}
+
 #[test]
 fn a_key_that_is_not_a_field_of_one_value_of_the_item_is_refused() {
     let missing = refused(&entry("ZzParent", "items", "set", r#"keys = ["label"]"#));

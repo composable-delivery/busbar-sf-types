@@ -57,7 +57,9 @@ fn a_substituted_field_is_compared_by_its_normal_form() {
 fn the_tag_of_a_normaliser_is_part_of_the_form() {
     let first = digests_as(WORKFLOW, Workflow::DESCRIPTOR, &unspaced("unspaced-v1"));
     let second = digests_as(WORKFLOW, Workflow::DESCRIPTOR, &unspaced("unspaced-v2"));
-    assert_eq!(first.compare(&second), Comparison::Different);
+    assert_ne!(first.ordered(), second.ordered());
+    assert_ne!(first.order_free(), second.order_free());
+    assert_eq!(first.compare(&second), Comparison::DifferentBasis);
 }
 
 #[test]
@@ -105,7 +107,8 @@ fn a_left_out_element_does_not_count_and_the_form_says_it_was_left_out() {
     let empty = r#"<Workflow xmlns="http://soap.sforce.com/2006/04/metadata"/>"#;
     let left_out = digests_as(empty, Workflow::DESCRIPTOR, &options);
     let whole = digests_as(empty, Workflow::DESCRIPTOR, &Options::new());
-    assert_eq!(left_out.compare(&whole), Comparison::Different);
+    assert_ne!(left_out.ordered(), whole.ordered());
+    assert_eq!(left_out.compare(&whole), Comparison::DifferentBasis);
     assert_eq!(a.compare(&left_out), Comparison::Same);
 }
 

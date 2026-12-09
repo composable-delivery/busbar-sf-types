@@ -71,6 +71,15 @@ fn a_namespace_prefix_does_not_count() {
 }
 
 #[test]
+fn the_namespace_of_the_root_element_counts() {
+    let none = WORKFLOW.replace(r#" xmlns="http://soap.sforce.com/2006/04/metadata""#, "");
+    assert!(!none.contains("xmlns"));
+    assert_eq!(against_workflow(&none), Comparison::Different);
+    let other = WORKFLOW.replace("2006/04/metadata", "2006/04/other");
+    assert_eq!(against_workflow(&other), Comparison::Different);
+}
+
+#[test]
 fn a_cdata_section_and_references_are_the_text_they_stand_for() {
     let cdata = edited(
         "Tell the owner &amp; the team",

@@ -22,7 +22,9 @@ Most of `crates/sf-types/src` is generated. A generated file begins with the lin
 
 The declarations are incomplete and in places wrong. `sf-typegen/schema/omissions.toml` states each correction, with the file of the fixtures or the URL that is its evidence.
 
-The modules `traits`, `component`, `document`, `dyn_component`, `descriptor`, `registry`, `sobjects`, `values`, `record_id` and the value types are written by hand, as is the crate documentation in `crates/sf-types/src/lib.md`.
+The lists whose items are a set are stated in `sf-typegen/schema/list-semantics.toml`, each with the file of source-deploy-retrieve that states it.
+
+The modules `traits`, `component`, `document`, `dyn_component`, `descriptor`, `registry`, `canonical`, `sobjects`, `values`, `record_id` and the value types are written by hand, as is the crate documentation in `crates/sf-types/src/lib.md`.
 
 ## Regenerate
 
@@ -40,7 +42,7 @@ A generation from unchanged inputs changes no file, and CI fails when it would. 
 ```bash
 git submodule update --init
 cargo test --workspace
-cargo test -p busbar-sf-types --features full,dyn-component,registry,scratch-org-settings
+cargo test -p busbar-sf-types --features full,dyn-component,registry,scratch-org-settings,canonical
 ```
 
 The second test command parses every document of the fixtures. It compiles every category of types, which takes several minutes and several gigabytes of memory.
