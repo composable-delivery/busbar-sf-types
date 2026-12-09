@@ -20,6 +20,8 @@ pub const SUPPORTED_API_VERSIONS: descriptor::VersionRange = descriptor::Version
     descriptor::ApiVersion::new(66),
     descriptor::ApiVersion::new(68),
 );
+#[cfg(feature = "canonical")]
+pub mod canonical;
 #[cfg(feature = "common")]
 pub mod common;
 pub mod component;

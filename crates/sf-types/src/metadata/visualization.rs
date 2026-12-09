@@ -35,6 +35,7 @@ pub(crate) static ECLAIR_GEO_DATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content",
@@ -44,6 +45,7 @@ pub(crate) static ECLAIR_GEO_DATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "maps",
@@ -53,6 +55,7 @@ pub(crate) static ECLAIR_GEO_DATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ECLAIR_MAP_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -62,6 +65,7 @@ pub(crate) static ECLAIR_GEO_DATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -166,6 +170,7 @@ pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bounding_box_left",
@@ -175,6 +180,7 @@ pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bounding_box_right",
@@ -184,6 +190,7 @@ pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bounding_box_top",
@@ -193,6 +200,7 @@ pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "map_label",
@@ -202,6 +210,7 @@ pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "map_name",
@@ -211,6 +220,7 @@ pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "projection",
@@ -220,6 +230,7 @@ pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],

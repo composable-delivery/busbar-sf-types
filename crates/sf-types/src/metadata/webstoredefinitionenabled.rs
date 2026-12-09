@@ -152,6 +152,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "auto_faceting_enabled",
@@ -161,6 +162,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "cart_to_order_auto_custom_field_mapping",
@@ -170,6 +172,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "commerce_einstein_activities_tracked",
@@ -179,6 +182,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "commerce_einstein_deployed",
@@ -188,6 +192,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "country",
@@ -197,6 +202,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::COUNTRY_ISO_CODE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_currency",
@@ -206,6 +212,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_language",
@@ -215,6 +222,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_tax_locale_type",
@@ -224,6 +232,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::TAX_LOCALE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -233,6 +242,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "guest_browsing_enabled",
@@ -242,6 +252,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "guest_cart_time_to_live",
@@ -249,6 +260,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -258,6 +270,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order_life_cycle_type",
@@ -267,6 +280,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::ORDER_LIFE_CYCLE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pricing_strategy",
@@ -276,6 +290,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::PRICING_STRATEGY_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "product_grouping",
@@ -285,6 +300,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::PRODUCT_GROUPING_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "skip_additional_entitlement_check_for_search",
@@ -294,6 +310,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sku_detection_enabled",
@@ -303,6 +320,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "store_name",
@@ -312,6 +330,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supported_currencies",
@@ -321,6 +340,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supported_languages",
@@ -330,6 +350,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supported_ship_to_countries",
@@ -339,6 +360,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -348,6 +370,7 @@ pub(crate) static WEB_STORE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::WEB_STORE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
         ],
         declared_values: &[],

@@ -5355,6 +5355,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::DEPLOY_EXTENSION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deploy_problem_type",
@@ -5366,6 +5367,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::DEPLOY_PROBLEM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "manageable_state",
@@ -5377,6 +5379,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::MANAGEABLE_STATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "retrieve_status",
@@ -5388,6 +5391,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::RETRIEVE_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_process_type",
@@ -5399,6 +5403,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::FLOW_PROCESS_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deploy_status",
@@ -5410,6 +5415,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::DEPLOY_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_application_status",
@@ -5421,6 +5427,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_APPLICATION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_application_type",
@@ -5432,6 +5439,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_APPLICATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_scoring_mode",
@@ -5443,6 +5451,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_SCORING_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_scoring_model_def_version_mode",
@@ -5454,6 +5463,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_SCORING_MODEL_DEF_VERSION_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_scoring_model_version_status",
@@ -5465,6 +5475,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_SCORING_MODEL_VERSION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mapped_field_type",
@@ -5476,6 +5487,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::MAPPED_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "batch_input_source_type",
@@ -5487,6 +5499,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::BATCH_INPUT_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extractor_type",
@@ -5498,6 +5511,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::EXTRACTOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "feature_input_type",
@@ -5509,6 +5523,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::FEATURE_INPUT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prediction_platform",
@@ -5520,6 +5535,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PREDICTION_PLATFORM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "creator_type",
@@ -5531,6 +5547,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::CREATOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rcmd_source_type",
@@ -5542,6 +5559,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::RCMD_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_worksheet_template_category",
@@ -5553,6 +5571,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_WORKSHEET_TEMPLATE_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_worksheet_column_type",
@@ -5564,6 +5583,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_WORKSHEET_COLUMN_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_worksheet_template_source",
@@ -5575,6 +5595,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_WORKSHEET_TEMPLATE_SOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "update_mode",
@@ -5586,6 +5607,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::UPDATE_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "item_action_type",
@@ -5597,6 +5619,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::ITEM_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "item_category",
@@ -5608,6 +5631,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::ITEM_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_link_type",
@@ -5619,6 +5643,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::ACTION_LINK_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_link_http_method",
@@ -5630,6 +5655,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::ACTION_LINK_HTTP_METHOD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_link_user_visibility",
@@ -5641,6 +5667,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::ACTION_LINK_USER_VISIBILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_action_group_category",
@@ -5652,6 +5679,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::PLATFORM_ACTION_GROUP_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_link_executions_allowed",
@@ -5663,6 +5691,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::ACTION_LINK_EXECUTIONS_ALLOWED_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_plan_template_type",
@@ -5674,6 +5703,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::admissionsconnectuser::ACTION_PLAN_TEMPLATE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_flow_type",
@@ -5685,6 +5715,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_FLOW_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_connector_type",
@@ -5696,6 +5727,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_CONNECTOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_creation_type",
@@ -5707,6 +5739,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_CREATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_file_output_format",
@@ -5718,6 +5751,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_FILE_OUTPUT_FORMAT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_file_output_grouping",
@@ -5729,6 +5763,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_FILE_OUTPUT_GROUPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_periodic_full_refresh",
@@ -5740,6 +5775,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_PERIODIC_FULL_REFRESH_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_processing_type",
@@ -5751,6 +5787,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_PROCESSING_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_type",
@@ -5762,6 +5799,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_refresh_frequency",
@@ -5773,6 +5811,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_REFRESH_FREQUENCY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_refresh_mode",
@@ -5784,6 +5823,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_REFRESH_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_field_data_type",
@@ -5795,6 +5835,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_FIELD_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actionable_list_kpi_agg_type",
@@ -5806,6 +5847,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::consentbannersettings::ACTIONABLE_LIST_KPI_AGG_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actionable_list_kpi_st_type",
@@ -5817,6 +5859,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::consentbannersettings::ACTIONABLE_LIST_KPI_ST_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_identifier_hash_method",
@@ -5828,6 +5871,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_IDENTIFIER_HASH_METHOD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_identifier_type",
@@ -5839,6 +5883,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_IDENTIFIER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "o_auth_provider_type",
@@ -5850,6 +5895,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::O_AUTH_PROVIDER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agentic_context_decorator_type",
@@ -5861,6 +5907,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::benefitmanagement::AGENTIC_CONTEXT_DECORATOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agentic_ctxt_decor_definition_status",
@@ -5872,6 +5919,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::benefitmanagement::AGENTIC_CTXT_DECOR_DEFINITION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_agent_type",
@@ -5881,6 +5929,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "message_type",
@@ -5890,6 +5939,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::MESSAGE_TYPE_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_data_type",
@@ -5901,6 +5951,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_type",
@@ -5910,6 +5961,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::BOT_TYPE_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "attribute_type",
@@ -5921,6 +5973,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ATTRIBUTE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "attribute_mapping_type",
@@ -5932,6 +5985,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ATTRIBUTE_MAPPING_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "plugin_type",
@@ -5943,6 +5997,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PLUGIN_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "outbound_route_type",
@@ -5954,6 +6009,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::OUTBOUND_ROUTE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "surface_type",
@@ -5965,6 +6021,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::SURFACE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "planner_type",
@@ -5976,6 +6033,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PLANNER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_agent_variable_type",
@@ -5987,6 +6045,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::GEN_AI_AGENT_VARIABLE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_rule_expression_operator",
@@ -5996,6 +6055,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "expression_type",
@@ -6007,6 +6067,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::EXPRESSION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_agent_record_access_level",
@@ -6018,6 +6079,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_AGENT_RECORD_ACCESS_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agent_billing_mode",
@@ -6029,6 +6091,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AGENT_BILLING_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_invocable_target_type",
@@ -6040,6 +6103,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_INVOCABLE_TARGET_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_invocation_mapping_type",
@@ -6051,6 +6115,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_INVOCATION_MAPPING_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_variable_type",
@@ -6062,6 +6127,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_VARIABLE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_navigation_type",
@@ -6073,6 +6139,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_NAVIGATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_step_condition_operator_type",
@@ -6084,6 +6151,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_STEP_CONDITION_OPERATOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_variable_operand_source_type",
@@ -6095,6 +6163,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_VARIABLE_OPERAND_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_execution_type",
@@ -6106,6 +6175,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_MESSAGE_EXECUTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_quick_reply_type",
@@ -6117,6 +6187,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_QUICK_REPLY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_widget_type",
@@ -6128,6 +6199,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_WIDGET_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_variable_operation_type",
@@ -6139,6 +6211,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_VARIABLE_OPERATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_definition_logical_operator_type",
@@ -6150,6 +6223,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_DEFINITION_LOGICAL_OPERATOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sort_order",
@@ -6159,6 +6233,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::SORT_ORDER_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_mapping_type",
@@ -6170,6 +6245,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_MAPPING_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_system_message_param_type",
@@ -6181,6 +6257,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_SYSTEM_MESSAGE_PARAM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_system_message_type",
@@ -6192,6 +6269,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_SYSTEM_MESSAGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_step_type",
@@ -6201,6 +6279,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::BOT_STEP_TYPE_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_variable_collection_type",
@@ -6212,6 +6291,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_VARIABLE_COLLECTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_variable_visibility_type",
@@ -6223,6 +6303,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_VARIABLE_VISIBILITY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "language",
@@ -6232,6 +6313,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::LANGUAGE_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_status_code",
@@ -6243,6 +6325,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::BOT_STATUS_CODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_bot_tone_type",
@@ -6254,6 +6337,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::GEN_AI_BOT_TONE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_authoring_bundle_type",
@@ -6263,6 +6347,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "avatar_replica_key_type",
@@ -6274,6 +6359,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AVATAR_REPLICA_KEY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "response_format_invocable_action_type",
@@ -6285,6 +6371,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::RESPONSE_FORMAT_INVOCABLE_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_summary_type",
@@ -6296,6 +6383,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::REPORT_SUMMARY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_job_source_types",
@@ -6307,6 +6395,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::REPORT_JOB_SOURCE_TYPES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_agent_definition_mode",
@@ -6318,6 +6407,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_AGENT_DEFINITION_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_agent_definition_type",
@@ -6329,6 +6419,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_AGENT_DEFINITION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_dynamic_token_type",
@@ -6340,6 +6431,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_DYNAMIC_TOKEN_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_widget_type",
@@ -6351,6 +6443,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_WIDGET_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_action_type",
@@ -6362,6 +6455,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_action_event_type",
@@ -6373,6 +6467,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_ACTION_EVENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_workspace_asset_type",
@@ -6384,6 +6479,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_WORKSPACE_ASSET_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_workspace_asset_usage_type",
@@ -6395,6 +6491,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_WORKSPACE_ASSET_USAGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_workspace_asset_metadata_source_type",
@@ -6406,6 +6503,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_WORKSPACE_ASSET_METADATA_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_viz_creation_source",
@@ -6415,6 +6513,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "visualization_field_display_category_type",
@@ -6426,6 +6525,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::VISUALIZATION_FIELD_DISPLAY_CATEGORY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "visualization_field_function_type",
@@ -6437,6 +6537,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::VISUALIZATION_FIELD_FUNCTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "visualization_field_role_type",
@@ -6448,6 +6549,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::VISUALIZATION_FIELD_ROLE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "visualization_field_type",
@@ -6459,6 +6561,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::VISUALIZATION_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "policy_applicable_duration",
@@ -6470,6 +6573,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetscheduling::POLICY_APPLICABLE_DURATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assignment_policy_type",
@@ -6481,6 +6585,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetscheduling::ASSIGNMENT_POLICY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "utilization_factor",
@@ -6492,6 +6597,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetscheduling::UTILIZATION_FACTOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "process_submitter_type",
@@ -6503,6 +6609,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::PROCESS_SUBMITTER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_action_type",
@@ -6514,6 +6621,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::WORKFLOW_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "next_owner_type",
@@ -6525,6 +6633,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::NEXT_OWNER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "routing_type",
@@ -6536,6 +6645,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::ROUTING_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "filter_operation",
@@ -6547,6 +6657,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::FILTER_OPERATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "step_criteria_not_met_type",
@@ -6558,6 +6669,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::STEP_CRITERIA_NOT_MET_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "step_reject_behavior_type",
@@ -6569,6 +6681,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::STEP_REJECT_BEHAVIOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_editability_type",
@@ -6580,6 +6693,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::RECORD_EDITABILITY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "appointment_endpoint_name",
@@ -6591,6 +6705,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APPOINTMENT_ENDPOINT_NAME_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assign_to_lookup_value_type",
@@ -6602,6 +6717,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::ASSIGN_TO_LOOKUP_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "business_hours_source_type",
@@ -6613,6 +6729,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::BUSINESS_HOURS_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "escalation_start_time_type",
@@ -6624,6 +6741,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::ESCALATION_START_TIME_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "audience_criterion_operator",
@@ -6635,6 +6753,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::AUDIENCE_CRITERION_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "audience_criterion_type",
@@ -6646,6 +6765,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::AUDIENCE_CRITERION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "formula_filter_type",
@@ -6657,6 +6777,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::FORMULA_FILTER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "aura_bundle_type",
@@ -6668,6 +6789,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lwc::AURA_BUNDLE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mule_soft_control_plane",
@@ -6679,6 +6801,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::MULE_SOFT_CONTROL_PLANE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "auth_provider_type",
@@ -6690,6 +6813,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::AUTH_PROVIDER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "automation_pipeline_status",
@@ -6701,6 +6825,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::AUTOMATION_PIPELINE_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "automation_pipeline_trig_type",
@@ -6712,6 +6837,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::AUTOMATION_PIPELINE_TRIG_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_slot_class_data_type",
@@ -6723,6 +6849,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::ML_SLOT_CLASS_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_slot_class_extraction_type",
@@ -6734,6 +6861,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::ML_SLOT_CLASS_EXTRACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_source_type",
@@ -6745,6 +6873,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::BOT_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_system_dialog_type",
@@ -6756,6 +6885,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::CONVERSATION_SYSTEM_DIALOG_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_definition_nlp_provider_type",
@@ -6767,6 +6897,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::CONVERSATION_DEFINITION_NLP_PROVIDER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conv_def_block_version_status",
@@ -6778,6 +6909,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::CONV_DEF_BLOCK_VERSION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "briefcase_filter_operator",
@@ -6789,6 +6921,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::briefcase::BRIEFCASE_FILTER_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "filter_scope",
@@ -6798,6 +6931,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::FILTER_SCOPE_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "briefcase_rule_relationship_type",
@@ -6809,6 +6943,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::briefcase::BRIEFCASE_RULE_RELATIONSHIP_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecast_categories",
@@ -6820,6 +6955,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::FORECAST_CATEGORIES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "exp_feedback_coll_type",
@@ -6831,6 +6967,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::surveyadvancedfeatures::EXP_FEEDBACK_COLL_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "survey_question_type",
@@ -6842,6 +6979,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::surveyadvancedfeatures::SURVEY_QUESTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cms_source_connection_type",
@@ -6853,6 +6991,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::CMS_SOURCE_CONNECTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cms_connection_status",
@@ -6864,6 +7003,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::CMS_CONNECTION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cms_connection_source_type",
@@ -6875,6 +7015,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::CMS_CONNECTION_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "feed_item_display_format",
@@ -6886,6 +7027,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FEED_ITEM_DISPLAY_FORMAT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "feed_item_type",
@@ -6897,6 +7039,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::FEED_ITEM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_to_case_on_failure_action_type",
@@ -6908,6 +7051,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EMAIL_TO_CASE_ON_FAILURE_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_to_case_routing_address_type",
@@ -6919,6 +7063,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EMAIL_TO_CASE_ROUTING_ADDRESS_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "case_subject_particle_type",
@@ -6930,6 +7075,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::CASE_SUBJECT_PARTICLE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "api_instance_access_status",
@@ -6941,6 +7087,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::API_INSTANCE_ACCESS_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "api_instance_approval_type",
@@ -6952,6 +7099,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::API_INSTANCE_APPROVAL_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "api_instance_endpoint_type",
@@ -6963,6 +7111,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::API_INSTANCE_ENDPOINT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_service_registration_provider_type",
@@ -6974,6 +7123,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::EXTERNAL_SERVICE_REGISTRATION_PROVIDER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "api_type",
@@ -6985,6 +7135,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::API_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_for_no_record_found",
@@ -6996,6 +7147,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objectlinking::ACTION_FOR_NO_RECORD_FOUND_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_for_single_record_found",
@@ -7007,6 +7159,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objectlinking::ACTION_FOR_SINGLE_RECORD_FOUND_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "channel_type",
@@ -7018,6 +7171,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objectlinking::CHANNEL_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_to_link",
@@ -7029,6 +7183,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objectlinking::OBJECT_TO_LINK_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chatter_extension_type",
@@ -7040,6 +7195,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CHATTER_EXTENSION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_feature",
@@ -7051,6 +7207,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::EMBEDDED_SERVICE_FEATURE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_label_key",
@@ -7062,6 +7219,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::EMBEDDED_SERVICE_LABEL_KEY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mapping_operation",
@@ -7073,6 +7231,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::MAPPING_OPERATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "clean_rule_status",
@@ -7084,6 +7243,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::CLEAN_RULE_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ci_attribute_data_type",
@@ -7095,6 +7255,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CI_ATTRIBUTE_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_usage_status",
@@ -7106,6 +7267,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_USAGE_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identification_rule_attribute_purpose",
@@ -7117,6 +7279,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::IDENTIFICATION_RULE_ATTRIBUTE_PURPOSE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_compliance_cond_type",
@@ -7128,6 +7291,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_COMPLIANCE_COND_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_compliance_cond_operator",
@@ -7139,6 +7303,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_COMPLIANCE_COND_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_compliance_rule_logic",
@@ -7150,6 +7315,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_COMPLIANCE_RULE_LOGIC_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_compliance_rule_status",
@@ -7161,6 +7327,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_COMPLIANCE_RULE_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_mgmt_data_bndl_type",
@@ -7172,6 +7339,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_MGMT_DATA_BNDL_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_mgmt_data_bndl_non_base_type",
@@ -7183,6 +7351,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_MGMT_DATA_BNDL_NON_BASE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_itm_sync_object_type",
@@ -7194,6 +7363,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITM_SYNC_OBJECT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_itm_obj_source_of_truth_type",
@@ -7205,6 +7375,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITM_OBJ_SOURCE_OF_TRUTH_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "aggregator_name",
@@ -7216,6 +7387,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::AGGREGATOR_NAME_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cli_status",
@@ -7227,6 +7399,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::CLI_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "code_acquisition_type",
@@ -7238,6 +7411,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::CODE_ACQUISITION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "code_feature",
@@ -7249,6 +7423,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::CODE_FEATURE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "code_provider",
@@ -7260,6 +7435,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::CODE_PROVIDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "code_provisioning_status",
@@ -7271,6 +7447,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::CODE_PROVISIONING_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "code_status",
@@ -7282,6 +7459,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::CODE_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "code_sub_type",
@@ -7293,6 +7471,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::CODE_SUB_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "communication_channel_line_type",
@@ -7304,6 +7483,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::COMMUNICATION_CHANNEL_LINE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "regulatory_status",
@@ -7315,6 +7495,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::REGULATORY_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "source_country_code",
@@ -7326,6 +7507,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::SOURCE_COUNTRY_CODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_base_template",
@@ -7337,6 +7519,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::COMMUNITY_BASE_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_template_bundle_info_type",
@@ -7348,6 +7531,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::COMMUNITY_TEMPLATE_BUNDLE_INFO_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_template_category",
@@ -7359,6 +7543,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::COMMUNITY_TEMPLATE_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_theme_layout_type",
@@ -7370,6 +7555,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::COMMUNITY_THEME_LAYOUT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "access_method",
@@ -7379,6 +7565,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::ACCESS_METHOD_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "canvas_location_options",
@@ -7390,6 +7577,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CANVAS_LOCATION_OPTIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "canvas_options",
@@ -7401,6 +7589,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CANVAS_OPTIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "saml_initiation_method",
@@ -7412,6 +7601,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::SAML_INITIATION_METHOD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "device_platform_type",
@@ -7423,6 +7613,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::DEVICE_PLATFORM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "device_type",
@@ -7434,6 +7625,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::DEVICE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_oauth_access_scope",
@@ -7445,6 +7637,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CONNECTED_APP_OAUTH_ACCESS_SCOPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "saml_encryption_type",
@@ -7456,6 +7649,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::SAML_ENCRYPTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "saml_idp_slo_binding",
@@ -7467,6 +7661,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::SAML_IDP_SLO_BINDING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "saml_name_id_format_type",
@@ -7478,6 +7673,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::SAML_NAME_ID_FORMAT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "saml_signing_algo_type",
@@ -7489,6 +7685,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::SAML_SIGNING_ALGO_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "saml_subject_type",
@@ -7500,6 +7697,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::SAML_SUBJECT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "consent_template_filter_operator",
@@ -7511,6 +7709,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dataprivacy::CONSENT_TEMPLATE_FILTER_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "contact_point_entity_type",
@@ -7522,6 +7721,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dataprivacy::CONTACT_POINT_ENTITY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "consent_template_type",
@@ -7533,6 +7733,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dataprivacy::CONSENT_TEMPLATE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "constraint_opt_io_type",
@@ -7544,6 +7745,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::CONSTRAINT_OPT_IO_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "constraint_opt_solver_type",
@@ -7555,6 +7757,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::CONSTRAINT_OPT_SOLVER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ws_perm_type",
@@ -7566,6 +7769,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::WS_PERM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conv_intelligence_action_type",
@@ -7577,6 +7781,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONV_INTELLIGENCE_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conv_participant_role",
@@ -7588,6 +7793,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONV_PARTICIPANT_ROLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conv_intelligence_service",
@@ -7599,6 +7805,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONV_INTELLIGENCE_SERVICE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conv_intelligence_operator",
@@ -7610,6 +7817,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONV_INTELLIGENCE_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conv_intelligence_type",
@@ -7621,6 +7829,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONV_INTELLIGENCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_channel_connected_app_type",
@@ -7632,6 +7841,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforpartnersonwhatsapp::CUSTOM_CHANNEL_CONNECTED_APP_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "consent_owner",
@@ -7643,6 +7853,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforpartnersonwhatsapp::CONSENT_OWNER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "routing_owner",
@@ -7654,6 +7865,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforpartnersonwhatsapp::ROUTING_OWNER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_constant_type",
@@ -7665,6 +7877,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_CONSTANT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_constant_value_type",
@@ -7676,6 +7889,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_CONSTANT_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_value_type",
@@ -7687,6 +7901,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_content_category",
@@ -7698,6 +7913,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_CONTENT_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_handler_type",
@@ -7709,6 +7925,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_HANDLER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conv_msg_external_error_code",
@@ -7720,6 +7937,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONV_MSG_EXTERNAL_ERROR_CODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conv_msg_external_rejection_reason",
@@ -7731,6 +7949,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONV_MSG_EXTERNAL_REJECTION_REASON_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conv_msg_external_template_version_status",
@@ -7742,6 +7961,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONV_MSG_EXTERNAL_TEMPLATE_VERSION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conv_msg_external_template_version_type",
@@ -7753,6 +7973,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONV_MSG_EXTERNAL_TEMPLATE_VERSION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_format_type",
@@ -7764,6 +7985,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_FORMAT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_collection_type",
@@ -7775,6 +7997,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_COLLECTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_merge_field_type",
@@ -7786,6 +8009,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_MERGE_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_layout_value_type",
@@ -7797,6 +8021,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_LAYOUT_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_layout_variant",
@@ -7808,6 +8033,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_LAYOUT_VARIANT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_type",
@@ -7819,6 +8045,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_options_parameter_type",
@@ -7830,6 +8057,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_OPTIONS_PARAMETER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_parameter_type",
@@ -7841,6 +8069,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_PARAMETER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_definition_type",
@@ -7852,6 +8081,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_DEFINITION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "client_auth_mode",
@@ -7863,6 +8093,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforpartnersonwhatsapp::CLIENT_AUTH_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "server_auth_mode",
@@ -7874,6 +8105,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforpartnersonwhatsapp::SERVER_AUTH_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_vendor_type",
@@ -7885,6 +8117,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforpartnersonwhatsapp::CONVERSATION_VENDOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "course_waitlist_config_sort_order",
@@ -7896,6 +8129,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::educationcloud::COURSE_WAITLIST_CONFIG_SORT_ORDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "course_waitlist_config_type",
@@ -7907,6 +8141,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::educationcloud::COURSE_WAITLIST_CONFIG_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "csp_trusted_site_context",
@@ -7918,6 +8153,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CSP_TRUSTED_SITE_CONTEXT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "form_factor",
@@ -7927,6 +8163,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::FORM_FACTOR_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_override_type",
@@ -7938,6 +8175,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::ACTION_OVERRIDE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "nav_type",
@@ -7949,6 +8187,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::NAV_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_type",
@@ -7960,6 +8199,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::UI_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "feed_item_visibility",
@@ -7971,6 +8211,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::feed::FEED_ITEM_VISIBILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "delete_constraint",
@@ -7982,6 +8223,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::DELETE_CONSTRAINT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "element_type",
@@ -7993,6 +8235,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::ELEMENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "encryption_scheme",
@@ -8004,6 +8247,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::ENCRYPTION_SCHEME_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_manageability",
@@ -8015,6 +8259,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::FIELD_MANAGEABILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "treat_blanks_as",
@@ -8026,6 +8271,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::TREAT_BLANKS_AS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "encrypted_field_mask_char",
@@ -8037,6 +8283,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::ENCRYPTED_FIELD_MASK_CHAR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "encrypted_field_mask_type",
@@ -8048,6 +8295,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::ENCRYPTED_FIELD_MASK_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "definition_creation_type",
@@ -8059,6 +8307,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::DEFINITION_CREATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "usage_tag",
@@ -8068,6 +8317,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::USAGE_TAG_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "invalid_merge_action_type",
@@ -8079,6 +8329,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::INVALID_MERGE_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mapping_alert_type",
@@ -8090,6 +8341,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::MAPPING_ALERT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_model_field_usage_tag",
@@ -8101,6 +8353,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::MKT_DATA_MODEL_FIELD_USAGE_TAG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "summary_operations",
@@ -8112,6 +8365,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::SUMMARY_OPERATIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_type",
@@ -8123,6 +8377,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "notification_action_type",
@@ -8134,6 +8389,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::NOTIFICATION_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "channel",
@@ -8145,6 +8401,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::CHANNEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "template",
@@ -8156,6 +8413,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_settings_type",
@@ -8167,6 +8425,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::CUSTOM_SETTINGS_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deployment_status",
@@ -8178,6 +8437,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::DEPLOYMENT_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_event_type",
@@ -8189,6 +8449,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::PLATFORM_EVENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sharing_model",
@@ -8200,6 +8461,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::SHARING_MODEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gender",
@@ -8211,6 +8473,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::GENDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_event_publish_behavior",
@@ -8222,6 +8485,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::PLATFORM_EVENT_PUBLISH_BEHAVIOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "starts_with",
@@ -8233,6 +8497,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::STARTS_WITH_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "setup_object_visibility",
@@ -8244,6 +8509,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::SETUP_OBJECT_VISIBILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_link_availability",
@@ -8255,6 +8521,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::WEB_LINK_AVAILABILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_link_display_type",
@@ -8266,6 +8533,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::WEB_LINK_DISPLAY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "encoding",
@@ -8275,6 +8543,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::ENCODING_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_link_type",
@@ -8284,6 +8553,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::WEB_LINK_TYPE_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_link_window_type",
@@ -8295,6 +8565,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::WEB_LINK_WINDOW_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_link_position",
@@ -8306,6 +8577,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::WEB_LINK_POSITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "article",
@@ -8317,6 +8589,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::ARTICLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "case_type",
@@ -8328,6 +8601,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::CASE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "possessive",
@@ -8339,6 +8613,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::POSSESSIVE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "site_clickjack_protection_level",
@@ -8350,6 +8625,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::SITE_CLICKJACK_PROTECTION_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "site_redirect",
@@ -8361,6 +8637,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::SITE_REDIRECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "site_type",
@@ -8370,6 +8647,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::SITE_TYPE_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chart_background_direction",
@@ -8381,6 +8659,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::CHART_BACKGROUND_DIRECTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chart_theme",
@@ -8392,6 +8671,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::CHART_THEME_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chart_color_palettes",
@@ -8403,6 +8683,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::CHART_COLOR_PALETTES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_filter_operation",
@@ -8414,6 +8695,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_FILTER_OPERATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chart_range_type",
@@ -8425,6 +8707,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::CHART_RANGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chart_axis",
@@ -8436,6 +8719,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::CHART_AXIS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_component_type",
@@ -8447,6 +8731,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_COMPONENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "fit",
@@ -8456,6 +8741,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "horizontal_alignment",
@@ -8465,6 +8751,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "vertical_alignment",
@@ -8474,6 +8761,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_component_filter",
@@ -8485,6 +8773,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_COMPONENT_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chart_units",
@@ -8496,6 +8785,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::CHART_UNITS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_component_column_type",
@@ -8505,6 +8795,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chart_legend_position",
@@ -8516,6 +8807,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::CHART_LEGEND_POSITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_type",
@@ -8527,6 +8819,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_component_size",
@@ -8538,6 +8831,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_COMPONENT_SIZE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "calculated_insight_creation_type",
@@ -8549,6 +8843,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CALCULATED_INSIGHT_CREATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "calculated_insight_definition_type",
@@ -8560,6 +8855,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::CALCULATED_INSIGHT_DEFINITION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_capability",
@@ -8571,6 +8867,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CONNECTOR_CAPABILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_data_type",
@@ -8582,6 +8879,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CONNECTOR_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "translation_aspect",
@@ -8593,6 +8891,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::TRANSLATION_ASPECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_feature",
@@ -8604,6 +8903,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CONNECTOR_FEATURE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_release_level",
@@ -8615,6 +8915,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CONNECTOR_RELEASE_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "clean_response_cache_type",
@@ -8624,6 +8925,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dm_item_filter_data_type",
@@ -8635,6 +8937,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::DM_ITEM_FILTER_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dm_item_filter_operator",
@@ -8646,6 +8949,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::DM_ITEM_FILTER_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_mapper_input_type",
@@ -8657,6 +8961,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::DATA_MAPPER_INPUT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_mapper_output_type",
@@ -8668,6 +8973,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::DATA_MAPPER_OUTPUT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_mapper_type",
@@ -8679,6 +8985,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::DATA_MAPPER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_mask_locale",
@@ -8690,6 +8997,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datamaskuser::DATA_MASK_LOCALE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_mask_policy_type",
@@ -8701,6 +9009,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datamaskuser::DATA_MASK_POLICY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_mask_run_frequency",
@@ -8712,6 +9021,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datamaskuser::DATA_MASK_RUN_FREQUENCY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "acceleration_enabled",
@@ -8723,6 +9033,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::ACCELERATION_ENABLED_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_object_type",
@@ -8734,6 +9045,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_OBJECT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "storage_type",
@@ -8745,6 +9057,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::STORAGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_import_data_extract_methods",
@@ -8756,6 +9069,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_IMPORT_DATA_EXTRACT_METHODS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "full_refresh_interval_days",
@@ -8767,6 +9081,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::FULL_REFRESH_INTERVAL_DAYS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_import_refresh_frequency",
@@ -8778,6 +9093,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_IMPORT_REFRESH_FREQUENCY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_import_refresh_mode",
@@ -8789,6 +9105,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_IMPORT_REFRESH_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "stream_type",
@@ -8800,6 +9117,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::STREAM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "streaming_app_data_connector_type",
@@ -8811,6 +9129,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::STREAMING_APP_DATA_CONNECTOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_log_level",
@@ -8822,6 +9141,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::APEX_LOG_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "pipeline_inspection_metric",
@@ -8833,6 +9153,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mediaanalytics::PIPELINE_INSPECTION_METRIC_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "virtual_visit_comprehend_service_type",
@@ -8844,6 +9165,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteindocreader::VIRTUAL_VISIT_COMPREHEND_SERVICE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "virtual_visit_usage_type",
@@ -8855,6 +9177,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteindocreader::VIRTUAL_VISIT_USAGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "virtual_visit_visit_region",
@@ -8866,6 +9189,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteindocreader::VIRTUAL_VISIT_VISIT_REGION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mobile_security_mobile_platform",
@@ -8877,6 +9201,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mobilesecurity::MOBILE_SECURITY_MOBILE_PLATFORM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mobile_security_policy_rule_value_type",
@@ -8888,6 +9213,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mobilesecurity::MOBILE_SECURITY_POLICY_RULE_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mobile_security_policy_severity_level",
@@ -8899,6 +9225,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mobilesecurity::MOBILE_SECURITY_POLICY_SEVERITY_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mobile_security_policy_type",
@@ -8910,6 +9237,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mobilesecurity::MOBILE_SECURITY_POLICY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "learning_achievement_type",
@@ -8921,6 +9249,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::educationcloud::LEARNING_ACHIEVEMENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_alert_data_source_type",
@@ -8932,6 +9261,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::associationengine::RECORD_ALERT_DATA_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_plan_source_type",
@@ -8941,6 +9271,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extension_point_name",
@@ -8952,6 +9283,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::highscaleorders::EXTENSION_POINT_NAME_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "registry_provider_type",
@@ -8963,6 +9295,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::highscaleorders::REGISTRY_PROVIDER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_field_display_type",
@@ -8974,6 +9307,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::b2ccommercegmv::CUSTOM_FIELD_DISPLAY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "supported_channel",
@@ -8985,6 +9319,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commercebuyermessaging::SUPPORTED_CHANNEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mapping_behavior_type",
@@ -8996,6 +9331,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accountingsubledgergrowthedition::MAPPING_BEHAVIOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rrad_jct_obj_filter_logic",
@@ -9007,6 +9343,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accesspropagation::RRAD_JCT_OBJ_FILTER_LOGIC_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "related_record_access_def_share_to",
@@ -9018,6 +9355,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accesspropagation::RELATED_RECORD_ACCESS_DEF_SHARE_TO_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rrad_source_obj_filter_logic",
@@ -9029,6 +9367,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accesspropagation::RRAD_SOURCE_OBJ_FILTER_LOGIC_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "related_record_access_def_status",
@@ -9040,6 +9379,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accesspropagation::RELATED_RECORD_ACCESS_DEF_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rrad_target_obj_filter_logic",
@@ -9051,6 +9391,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accesspropagation::RRAD_TARGET_OBJ_FILTER_LOGIC_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rraf_object_type",
@@ -9062,6 +9403,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accesspropagation::RRAF_OBJECT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rraf_operator",
@@ -9073,6 +9415,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accesspropagation::RRAF_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_access_level",
@@ -9084,6 +9427,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accesspropagation::OBJECT_ACCESS_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mobile_security_cert_pin_type",
@@ -9095,6 +9439,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mobilesecurity::MOBILE_SECURITY_CERT_PIN_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actionable_list_source_type",
@@ -9106,6 +9451,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::consentbannersettings::ACTIONABLE_LIST_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actionable_list_type",
@@ -9117,6 +9463,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::consentbannersettings::ACTIONABLE_LIST_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dataset_column_data_type",
@@ -9128,6 +9475,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::consentbannersettings::DATASET_COLUMN_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "datatable_data_type",
@@ -9139,6 +9487,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::consentbannersettings::DATATABLE_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "provider_search_object_mapping",
@@ -9150,6 +9499,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genaiassessmentquestions::PROVIDER_SEARCH_OBJECT_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "source_system_field_role",
@@ -9161,6 +9511,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genaiassessmentquestions::SOURCE_SYSTEM_FIELD_ROLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "care_limit_type_metric_type",
@@ -9172,6 +9523,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genaiassessmentquestions::CARE_LIMIT_TYPE_METRIC_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assessment_configuration_option",
@@ -9183,6 +9535,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assessments::ASSESSMENT_CONFIGURATION_OPTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assessment_type",
@@ -9194,6 +9547,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assessments::ASSESSMENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "care_provider_affl_type",
@@ -9205,6 +9559,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genaiassessmentquestions::CARE_PROVIDER_AFFL_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "association_type",
@@ -9216,6 +9571,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::ASSOCIATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "association_event_type",
@@ -9227,6 +9583,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::ASSOCIATION_EVENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "association_status_type",
@@ -9238,6 +9595,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::ASSOCIATION_STATUS_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "delegate_access_data_set_usage_type",
@@ -9247,6 +9605,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "delegate_access_def_status",
@@ -9258,6 +9617,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::educationcloud::DELEGATE_ACCESS_DEF_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "delegate_accs_data_set_obj_access_level",
@@ -9269,6 +9629,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::educationcloud::DELEGATE_ACCS_DATA_SET_OBJ_ACCESS_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "delegate_accs_data_set_obj_field_type",
@@ -9280,6 +9641,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::educationcloud::DELEGATE_ACCS_DATA_SET_OBJ_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dgt_asset_mgmt_prvd_lght_cpnt_type",
@@ -9291,6 +9653,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::digitalassetmanagement::DGT_ASSET_MGMT_PRVD_LGHT_CPNT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "managed_content_space_module_status_enum",
@@ -9302,6 +9665,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::digitalexperience::MANAGED_CONTENT_SPACE_MODULE_STATUS_ENUM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_code_unit_status",
@@ -9313,6 +9677,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::APEX_CODE_UNIT_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_asset_format",
@@ -9324,6 +9689,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::CONTENT_ASSET_FORMAT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_asset_access",
@@ -9335,6 +9701,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::CONTENT_ASSET_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_algorithm_type",
@@ -9346,6 +9713,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_ALGORITHM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_model_field_type",
@@ -9357,6 +9725,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_MODEL_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_model_runtime_type",
@@ -9368,6 +9737,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_MODEL_RUNTIME_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_prediction_type",
@@ -9379,6 +9749,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_PREDICTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_model_source_type",
@@ -9390,6 +9761,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_MODEL_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_ai_model_status",
@@ -9401,6 +9773,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_AI_MODEL_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_ai_model_transformation_type",
@@ -9410,6 +9783,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_story_autopilot_status",
@@ -9419,6 +9793,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_story_outcome_goal",
@@ -9428,6 +9803,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_story_outcome_type",
@@ -9437,6 +9813,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_story_source_type",
@@ -9446,6 +9823,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_template_style",
@@ -9457,6 +9835,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::EMAIL_TEMPLATE_STYLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_template_type",
@@ -9468,6 +9847,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::EMAIL_TEMPLATE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_template_ui_type",
@@ -9479,6 +9859,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::EMAIL_TEMPLATE_UI_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "s_control_content_source",
@@ -9490,6 +9871,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::S_CONTROL_CONTENT_SOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "static_resource_cache_control",
@@ -9501,6 +9883,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::STATIC_RESOURCE_CACHE_CONTROL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_field_map_source_type",
@@ -9512,6 +9895,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_FIELD_MAP_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_filter_operator",
@@ -9523,6 +9907,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_FILTER_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_filter_field_type",
@@ -9534,6 +9919,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_FILTER_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_filter_value_type",
@@ -9545,6 +9931,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_FILTER_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_outcome_goal",
@@ -9556,6 +9943,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_OUTCOME_GOAL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_pushback_type",
@@ -9567,6 +9955,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_PUSHBACK_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "doc_proc_definition_ver_status",
@@ -9578,6 +9967,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::DOC_PROC_DEFINITION_VER_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "doc_proc_definition_type",
@@ -9589,6 +9979,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::DOC_PROC_DEFINITION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "doc_extract_req_step_type",
@@ -9600,6 +9991,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforhealthcloudaddon::DOC_EXTRACT_REQ_STEP_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "doc_extract_def_fldr_type",
@@ -9611,6 +10003,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforhealthcloudaddon::DOC_EXTRACT_DEF_FLDR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "document_extraction_def_status",
@@ -9622,6 +10015,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforhealthcloudaddon::DOCUMENT_EXTRACTION_DEF_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "document_extraction_def_type",
@@ -9633,6 +10027,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforhealthcloudaddon::DOCUMENT_EXTRACTION_DEF_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dupe_action_type",
@@ -9644,6 +10039,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::DUPE_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dupe_security_option_type",
@@ -9655,6 +10051,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::DUPE_SECURITY_OPTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_datasource_type",
@@ -9666,6 +10063,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_DATASOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_base_element_type",
@@ -9677,6 +10075,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_BASE_ELEMENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_action_type",
@@ -9688,6 +10087,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_action_open_in",
@@ -9699,6 +10099,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_ACTION_OPEN_IN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_event_type",
@@ -9710,6 +10111,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_EVENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_target_type",
@@ -9721,6 +10123,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_TARGET_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_selectable_mode",
@@ -9732,6 +10135,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_SELECTABLE_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_type",
@@ -9743,6 +10147,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_services_att_options",
@@ -9754,6 +10159,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::EMAIL_SERVICES_ATT_OPTIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_services_error_action",
@@ -9765,6 +10171,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::EMAIL_SERVICES_ERROR_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_auth_method",
@@ -9776,6 +10183,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_AUTH_METHOD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_client_version",
@@ -9787,6 +10195,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_CLIENT_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_deployment_feature",
@@ -9798,6 +10207,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_DEPLOYMENT_FEATURE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_deployment_type",
@@ -9809,6 +10219,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_DEPLOYMENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_component_bundle_type",
@@ -9820,6 +10231,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_COMPONENT_BUNDLE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_custom_component_type",
@@ -9831,6 +10243,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_CUSTOM_COMPONENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_resource_type",
@@ -9842,6 +10255,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::EMBEDDED_SERVICE_RESOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_flow_type",
@@ -9853,6 +10267,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_FLOW_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_form_display_context",
@@ -9864,6 +10279,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_FORM_DISPLAY_CONTEXT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_form_field_type",
@@ -9875,6 +10291,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_FORM_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_channel_parameter_type",
@@ -9886,6 +10303,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::MESSAGING_CHANNEL_PARAMETER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_form_type",
@@ -9897,6 +10315,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_FORM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_layout_type",
@@ -9908,6 +10327,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_LAYOUT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "esw_invitation_condition_resource",
@@ -9919,6 +10339,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::ESW_INVITATION_CONDITION_RESOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "esw_invitation_condition_operator",
@@ -9930,6 +10351,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::ESW_INVITATION_CONDITION_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_quick_action_type",
@@ -9941,6 +10363,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::EMBEDDED_SERVICE_QUICK_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_font_size",
@@ -9952,6 +10375,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::EMBEDDED_SERVICE_FONT_SIZE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_scenario",
@@ -9963,6 +10387,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::EMBEDDED_SERVICE_SCENARIO_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_channel_type",
@@ -9974,6 +10399,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EMBEDDED_SERVICE_CHANNEL_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "employee_use_case_method",
@@ -9985,6 +10411,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::invocable::EMPLOYEE_USE_CASE_METHOD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "employee_use_case_status",
@@ -9996,6 +10423,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::invocable::EMPLOYEE_USE_CASE_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "milestone_time_units",
@@ -10007,6 +10435,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::MILESTONE_TIME_UNITS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "event_relay_admin_state",
@@ -10018,6 +10447,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::EVENT_RELAY_ADMIN_STATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "event_relay_usage_type",
@@ -10029,6 +10459,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::EVENT_RELAY_USAGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "experience_container_type",
@@ -10040,6 +10471,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::EXPERIENCE_CONTAINER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_provider",
@@ -10051,6 +10483,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::BOT_PROVIDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "channel_mode",
@@ -10062,6 +10495,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CHANNEL_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_bot_type",
@@ -10073,6 +10507,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::EXTERNAL_BOT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ext_conv_participant_integ_def_status",
@@ -10084,6 +10519,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::EXT_CONV_PARTICIPANT_INTEG_DEF_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_provider_auth_flow",
@@ -10095,6 +10531,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::IDENTITY_PROVIDER_AUTH_FLOW_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_provider_auth_protocol",
@@ -10106,6 +10543,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::IDENTITY_PROVIDER_AUTH_PROTOCOL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_identity_provider_parm_type",
@@ -10117,6 +10555,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_IDENTITY_PROVIDER_PARM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_dist_state",
@@ -10128,6 +10567,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_DIST_STATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_managed_type",
@@ -10139,6 +10579,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_MANAGED_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "authentication_protocol",
@@ -10150,6 +10591,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::AUTHENTICATION_PROTOCOL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_credential_param_type",
@@ -10161,6 +10603,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::EXTERNAL_CREDENTIAL_PARAM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connection_status",
@@ -10172,6 +10615,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::DATA_CONNECTION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_type",
@@ -10183,6 +10627,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::DATA_CONNECTOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "availability_status",
@@ -10194,6 +10639,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::AVAILABILITY_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_data_src_desc_subtype",
@@ -10205,6 +10651,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTERNAL_DATA_SRC_DESC_SUBTYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_data_src_desc_type",
@@ -10216,6 +10663,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTERNAL_DATA_SRC_DESC_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_principal_type",
@@ -10227,6 +10675,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::EXTERNAL_PRINCIPAL_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_data_source_type",
@@ -10238,6 +10687,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::EXTERNAL_DATA_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_start_page",
@@ -10249,6 +10699,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_START_PAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "screen_lock_timeout",
@@ -10260,6 +10711,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::SCREEN_LOCK_TIMEOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "jwt_session_timeout_type",
@@ -10271,6 +10723,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::JWT_SESSION_TIMEOUT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permitted_users_policy_type",
@@ -10282,6 +10735,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::PERMITTED_USERS_POLICY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "policy_action",
@@ -10293,6 +10747,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::POLICY_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "refresh_token_policy_type",
@@ -10304,6 +10759,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::REFRESH_TOKEN_POLICY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "session_security_level",
@@ -10315,6 +10771,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::SESSION_SECURITY_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tls_client_auth_cert_param_type",
@@ -10326,6 +10783,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::TLS_CLIENT_AUTH_CERT_PARAM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apple_push_environment_type",
@@ -10337,6 +10795,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::APPLE_PUSH_ENVIRONMENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "push_service_type",
@@ -10348,6 +10807,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PUSH_SERVICE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_saml_encrypt_type",
@@ -10359,6 +10819,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_SAML_ENCRYPT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_name_id_format_type",
@@ -10370,6 +10831,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_NAME_ID_FORMAT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_saml_sign_algo_type",
@@ -10381,6 +10843,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_SAML_SIGN_ALGO_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_saml_binding_type",
@@ -10392,6 +10855,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_SAML_BINDING_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_saml_subject_type",
@@ -10403,6 +10867,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_SAML_SUBJECT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "classification_type",
@@ -10414,6 +10879,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fieldmappings::CLASSIFICATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enforcement_type",
@@ -10425,6 +10891,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::ENFORCEMENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "asc_automatic_mode",
@@ -10436,6 +10903,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::ASC_AUTOMATIC_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bg_geo_location_accuracy",
@@ -10447,6 +10915,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::BG_GEO_LOCATION_ACCURACY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "destination_type_for_metadata",
@@ -10458,6 +10927,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::DESTINATION_TYPE_FOR_METADATA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "geo_location_accuracy",
@@ -10469,6 +10939,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::GEO_LOCATION_ACCURACY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "time_interval_setup_for_metadata",
@@ -10480,6 +10951,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::TIME_INTERVAL_SETUP_FOR_METADATA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "appt_assistant_radius_unit",
@@ -10491,6 +10963,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::APPT_ASSISTANT_RADIUS_UNIT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mapping_type",
@@ -10500,6 +10973,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "work_order_duration_source",
@@ -10511,6 +10985,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::WORK_ORDER_DURATION_SOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_src_trgt_relationship_owner",
@@ -10522,6 +10997,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fieldmappings::FIELD_SRC_TRGT_RELATIONSHIP_OWNER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "relationship_cardinality",
@@ -10533,6 +11009,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fieldmappings::RELATIONSHIP_CARDINALITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "file_download_behavior",
@@ -10544,6 +11021,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FILE_DOWNLOAD_BEHAVIOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "file_type",
@@ -10555,6 +11033,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FILE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "financial_app_domain",
@@ -10566,6 +11045,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservices::FINANCIAL_APP_DOMAIN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "financial_app_platform_type",
@@ -10577,6 +11057,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservices::FINANCIAL_APP_PLATFORM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "financial_app_component_type",
@@ -10588,6 +11069,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservices::FINANCIAL_APP_COMPONENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "financial_app_tab_level",
@@ -10599,6 +11081,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservices::FINANCIAL_APP_TAB_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "financial_app_tab_type",
@@ -10610,6 +11093,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservices::FINANCIAL_APP_TAB_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexcard_type",
@@ -10621,6 +11105,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::FLEXCARD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexipage_event_source_type_enum",
@@ -10632,6 +11117,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FLEXIPAGE_EVENT_SOURCE_TYPE_ENUM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexipage_event_target_type_enum",
@@ -10643,6 +11129,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FLEXIPAGE_EVENT_TARGET_TYPE_ENUM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "region_flag_status",
@@ -10654,6 +11141,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::REGION_FLAG_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "component_instance_property_type_enum",
@@ -10665,6 +11153,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::COMPONENT_INSTANCE_PROPERTY_TYPE_ENUM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexi_page_region_mode",
@@ -10676,6 +11165,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FLEXI_PAGE_REGION_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexi_page_region_type",
@@ -10687,6 +11177,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FLEXI_PAGE_REGION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_action_list_context",
@@ -10698,6 +11189,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::PLATFORM_ACTION_LIST_CONTEXT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_action_type",
@@ -10709,6 +11201,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::PLATFORM_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexi_page_type",
@@ -10720,6 +11213,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FLEXI_PAGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_access_type",
@@ -10731,6 +11225,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ACCESS_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_complex_value_type",
@@ -10742,6 +11237,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_COMPLEX_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_data_type",
@@ -10753,6 +11249,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::FLOW_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_input_configurator_mode",
@@ -10764,6 +11261,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_INPUT_CONFIGURATOR_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "invocable_action_type",
@@ -10775,6 +11273,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::INVOCABLE_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_transform_value_action_type",
@@ -10786,6 +11285,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TRANSFORM_VALUE_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_assignment_operator",
@@ -10797,6 +11297,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ASSIGNMENT_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_attribute_type",
@@ -10808,6 +11309,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ATTRIBUTE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_comparison_operator",
@@ -10819,6 +11321,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_COMPARISON_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_value_mapping_type",
@@ -10830,6 +11333,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_VALUE_MAPPING_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_record_filter_operator",
@@ -10841,6 +11345,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_RECORD_FILTER_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage_step_assignee_type",
@@ -10852,6 +11357,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STAGE_STEP_ASSIGNEE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_scheduled_path_offset_unit",
@@ -10863,6 +11369,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCHEDULED_PATH_OFFSET_UNIT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_scheduled_path_type",
@@ -10874,6 +11381,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCHEDULED_PATH_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_scheduled_path_time_source",
@@ -10885,6 +11393,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCHEDULED_PATH_TIME_SOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_field_type",
@@ -10896,6 +11405,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_field_inputs_revisited",
@@ -10907,6 +11417,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_FIELD_INPUTS_REVISITED_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_region_container_type",
@@ -10918,6 +11429,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_REGION_CONTAINER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_element_subtype",
@@ -10929,6 +11441,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ELEMENT_SUBTYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_wait_interaction_type",
@@ -10940,6 +11453,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_WAIT_INTERACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_trigger_type",
@@ -10951,6 +11465,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::RECORD_TRIGGER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_collection_processor_type",
@@ -10962,6 +11477,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_COLLECTION_PROCESSOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_experiment_fallback_mode",
@@ -10973,6 +11489,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_EXPERIMENT_FALLBACK_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_experiment_type",
@@ -10982,6 +11499,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "iteration_order",
@@ -10993,6 +11511,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::ITERATION_ORDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_node_group_type",
@@ -11004,6 +11523,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_NODE_GROUP_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_entry_type",
@@ -11015,6 +11535,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ENTRY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_run_as_user",
@@ -11026,6 +11547,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_RUN_AS_USER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_reentry_mode",
@@ -11037,6 +11559,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_REENTRY_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_start_frequency",
@@ -11048,6 +11571,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_START_FREQUENCY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_trigger_type",
@@ -11059,6 +11583,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TRIGGER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_transaction_model",
@@ -11070,6 +11595,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TRANSACTION_MODEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_action_call_timeout_path",
@@ -11081,6 +11607,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ACTION_CALL_TIMEOUT_PATH_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_environment",
@@ -11092,6 +11619,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ENVIRONMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_run_in_mode",
@@ -11103,6 +11631,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_RUN_IN_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_version_status",
@@ -11114,6 +11643,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_VERSION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_test_data_source_type",
@@ -11125,6 +11655,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEST_DATA_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_test_parameter_type",
@@ -11136,6 +11667,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEST_PARAMETER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_test_type",
@@ -11147,6 +11679,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEST_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_value_map_default_strategy",
@@ -11158,6 +11691,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_VALUE_MAP_DEFAULT_STRATEGY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_value_map_data_type",
@@ -11169,6 +11703,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_VALUE_MAP_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "folder_access_types",
@@ -11180,6 +11715,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::FOLDER_ACCESS_TYPES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "folder_share_access_level",
@@ -11191,6 +11727,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::FOLDER_SHARE_ACCESS_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "folder_shared_to_type",
@@ -11202,6 +11739,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::FOLDER_SHARED_TO_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "public_folder_access",
@@ -11213,6 +11751,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::PUBLIC_FOLDER_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_date_type",
@@ -11224,6 +11763,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FORECASTING_DATE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "period_types",
@@ -11233,6 +11773,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::PERIOD_TYPES_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "planner_function_invocable_target_type",
@@ -11244,6 +11785,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PLANNER_FUNCTION_INVOCABLE_TARGET_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "planner_attr_mapping_type",
@@ -11255,6 +11797,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PLANNER_ATTR_MAPPING_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_op_feature",
@@ -11266,6 +11809,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::serviceplanner::GEN_OP_FEATURE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "health_ins_execution_type",
@@ -11277,6 +11821,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::industries::HEALTH_INS_EXECUTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "health_ins_data_sync_defn_status",
@@ -11288,6 +11833,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::industries::HEALTH_INS_DATA_SYNC_DEFN_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "health_ins_sync_mode",
@@ -11299,6 +11845,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::industries::HEALTH_INS_SYNC_MODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "page_component_type",
@@ -11310,6 +11857,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::homepage::PAGE_COMPONENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "page_component_width",
@@ -11321,6 +11869,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::homepage::PAGE_COMPONENT_WIDTH_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ip_address_feature",
@@ -11332,6 +11881,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::IP_ADDRESS_FEATURE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ip_address_usage_scope",
@@ -11343,6 +11893,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::IP_ADDRESS_USAGE_SCOPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integration_data_object_type",
@@ -11354,6 +11905,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteinforfinancialservices::INTEGRATION_DATA_OBJECT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integration_data_processor_type",
@@ -11365,6 +11917,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteinforfinancialservices::INTEGRATION_DATA_PROCESSOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integration_data_status",
@@ -11376,6 +11929,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteinforfinancialservices::INTEGRATION_DATA_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_verification_data_source_type",
@@ -11387,6 +11941,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::IDENTITY_VERIFICATION_DATA_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_verification_proc_fld_data_source_type",
@@ -11398,6 +11953,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::IDENTITY_VERIFICATION_PROC_FLD_DATA_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_verification_proc_fld_field_data_type",
@@ -11409,6 +11965,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::IDENTITY_VERIFICATION_PROC_FLD_FIELD_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_verification_proc_fld_field_type",
@@ -11420,6 +11977,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::IDENTITY_VERIFICATION_PROC_FLD_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_verification_search_type",
@@ -11431,6 +11989,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::IDENTITY_VERIFICATION_SEARCH_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_verification_search_layout_type",
@@ -11442,6 +12001,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::b2cloyaltymanagementplus::IDENTITY_VERIFICATION_SEARCH_LAYOUT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "idp_configuration_status",
@@ -11453,6 +12013,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::IDP_CONFIGURATION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cdp_entity_off_core_sync_status",
@@ -11464,6 +12025,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::CDP_ENTITY_OFF_CORE_SYNC_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "runtime_status",
@@ -11475,6 +12037,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::RUNTIME_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "i_frame_whitelist_context",
@@ -11486,6 +12049,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::I_FRAME_WHITELIST_CONTEXT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_connection_type",
@@ -11497,6 +12061,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::EXTERNAL_CONNECTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inbound_conn_property_name",
@@ -11508,6 +12073,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::INBOUND_CONN_PROPERTY_NAME_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_connection_status",
@@ -11519,6 +12085,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::EXTERNAL_CONNECTION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_source_type",
@@ -11530,6 +12097,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::associationengine::RECORD_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ins_policy_lifecycle_process",
@@ -11541,6 +12109,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::contextservice::INS_POLICY_LIFECYCLE_PROCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ins_rate_plan_cmsn_config_calc_type",
@@ -11552,6 +12121,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::insurancebrokerage::INS_RATE_PLAN_CMSN_CONFIG_CALC_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integ_procd_element_type",
@@ -11561,6 +12131,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integration_procedure_type",
@@ -11570,6 +12141,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "invocable_action_ext_attribute_data_type",
@@ -11581,6 +12153,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::invocable::INVOCABLE_ACTION_EXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "invocable_action_ext_target_type",
@@ -11592,6 +12165,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::invocable::INVOCABLE_ACTION_EXT_TARGET_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_case_editor",
@@ -11603,6 +12177,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_CASE_EDITOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_language_lookup_value_type",
@@ -11614,6 +12189,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_LANGUAGE_LOOKUP_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "feed_layout_filter_position",
@@ -11625,6 +12201,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::FEED_LAYOUT_FILTER_POSITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "feed_layout_filter_type",
@@ -11636,6 +12213,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::FEED_LAYOUT_FILTER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "feed_layout_component_type",
@@ -11647,6 +12225,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::FEED_LAYOUT_COMPONENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "layout_header",
@@ -11658,6 +12237,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::LAYOUT_HEADER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_behavior",
@@ -11667,6 +12247,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::UI_BEHAVIOR_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_chart_component_size",
@@ -11678,6 +12259,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::REPORT_CHART_COMPONENT_SIZE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "layout_section_style",
@@ -11689,6 +12271,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::LAYOUT_SECTION_STYLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "summary_layout_style",
@@ -11700,6 +12283,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::SUMMARY_LAYOUT_STYLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "visible_or_required",
@@ -11711,6 +12295,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::VISIBLE_OR_REQUIRED_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "letterhead_horizontal_alignment",
@@ -11722,6 +12307,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::LETTERHEAD_HORIZONTAL_ALIGNMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "letterhead_vertical_alignment",
@@ -11733,6 +12319,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::LETTERHEAD_VERTICAL_ALIGNMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_bolt_category",
@@ -11744,6 +12331,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lightning::LIGHTNING_BOLT_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_design_system_version",
@@ -11753,6 +12341,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_out_app_runtime_type",
@@ -11764,6 +12353,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lightning::LIGHTNING_OUT_APP_RUNTIME_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "supervisor_agent_status_filter",
@@ -11775,6 +12365,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::SUPERVISOR_AGENT_STATUS_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_chat_button_presentation",
@@ -11786,6 +12377,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::LIVE_CHAT_BUTTON_PRESENTATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_chat_button_invite_end_position",
@@ -11797,6 +12389,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::LIVE_CHAT_BUTTON_INVITE_END_POSITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_chat_button_invite_start_position",
@@ -11808,6 +12401,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::LIVE_CHAT_BUTTON_INVITE_START_POSITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_chat_button_routing_type",
@@ -11819,6 +12413,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::LIVE_CHAT_BUTTON_ROUTING_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_chat_button_type",
@@ -11830,6 +12425,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::LIVE_CHAT_BUTTON_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sensitive_data_action_type",
@@ -11841,6 +12437,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::SENSITIVE_DATA_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sensitive_data_rule_processing",
@@ -11852,6 +12449,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::SENSITIVE_DATA_RULE_PROCESSING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sensitive_data_rule_version",
@@ -11863,6 +12461,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::SENSITIVE_DATA_RULE_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_relation_type",
@@ -11874,6 +12473,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_RELATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_field_type",
@@ -11885,6 +12485,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_value_type",
@@ -11896,6 +12497,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_filter_unit",
@@ -11907,6 +12509,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_FILTER_UNIT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_filter_operation",
@@ -11918,6 +12521,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_FILTER_OPERATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_data_definition_type",
@@ -11929,6 +12533,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_DATA_DEFINITION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_prediction_definition_status",
@@ -11940,6 +12545,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_PREDICTION_DEFINITION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_prediction_type",
@@ -11951,6 +12557,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_PREDICTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_recommendation_definition_status",
@@ -11962,6 +12569,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_RECOMMENDATION_DEFINITION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mc_node_type",
@@ -11973,6 +12581,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::managedcontent::MC_NODE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "event_subscription_replay_preset",
@@ -11984,6 +12593,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::managedcontent::EVENT_SUBSCRIPTION_REPLAY_PRESET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "event_subscription_admin_state",
@@ -11995,6 +12605,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::managedcontent::EVENT_SUBSCRIPTION_ADMIN_STATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "market_segment_type",
@@ -12006,6 +12617,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MARKET_SEGMENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_hierarchy_group_usage_type",
@@ -12017,6 +12629,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MKT_HIERARCHY_GROUP_USAGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "blank_value_behavior",
@@ -12028,6 +12641,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::BLANK_VALUE_BEHAVIOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "matching_method",
@@ -12039,6 +12653,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::MATCHING_METHOD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "matching_rule_status",
@@ -12050,6 +12665,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::MATCHING_RULE_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "api_source",
@@ -12061,6 +12677,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::API_SOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "meeting_playbook_stage_text_type",
@@ -12072,6 +12689,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteinforfinancialservices::MEETING_PLAYBOOK_STAGE_TEXT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "meeting_playbook_stage_type",
@@ -12083,6 +12701,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteinforfinancialservices::MEETING_PLAYBOOK_STAGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "auto_response_content_type",
@@ -12094,6 +12713,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::AUTO_RESPONSE_CONTENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_auto_response_type",
@@ -12105,6 +12725,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_AUTO_RESPONSE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_channel_consent_type",
@@ -12116,6 +12737,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_CHANNEL_CONSENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_channel_usage_deployment_type",
@@ -12127,6 +12749,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_CHANNEL_USAGE_DEPLOYMENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_auth_mode_type",
@@ -12136,6 +12759,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_authorization_type",
@@ -12147,6 +12771,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_AUTHORIZATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_msg_queue_limit_type",
@@ -12156,6 +12781,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "end_user_idle_action",
@@ -12167,6 +12793,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::END_USER_IDLE_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_channel_type",
@@ -12178,6 +12805,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_CHANNEL_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_keyword_type",
@@ -12189,6 +12817,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_KEYWORD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_session_handler_type",
@@ -12200,6 +12829,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_SESSION_HANDLER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_channel_standard_parameter_type",
@@ -12211,6 +12841,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_CHANNEL_STANDARD_PARAMETER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "milestone_type_recurrence_type",
@@ -12222,6 +12853,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::MILESTONE_TYPE_RECURRENCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_connection_access_type",
@@ -12233,6 +12865,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MKT_DATA_CONNECTION_ACCESS_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_connection_method",
@@ -12244,6 +12877,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MKT_DATA_CONNECTION_METHOD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_connection_status",
@@ -12255,6 +12889,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MKT_DATA_CONNECTION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_model_deploy_status",
@@ -12266,6 +12901,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_MODEL_DEPLOY_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_model_endpoint_type",
@@ -12277,6 +12913,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_MODEL_ENDPOINT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_model_connector_type",
@@ -12288,6 +12925,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_MODEL_CONNECTOR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_inference_format",
@@ -12299,6 +12937,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_INFERENCE_FORMAT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "moderation_rule_action",
@@ -12310,6 +12949,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::MODERATION_RULE_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rate_limit_time_period",
@@ -12321,6 +12961,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::RATE_LIMIT_TIME_PERIOD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "moderation_rule_type",
@@ -12332,6 +12973,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::MODERATION_RULE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "org_domain_shard",
@@ -12343,6 +12985,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ORG_DOMAIN_SHARD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "edge_routing_option",
@@ -12354,6 +12997,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EDGE_ROUTING_OPTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "org_domain_redirect_option",
@@ -12365,6 +13009,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ORG_DOMAIN_REDIRECT_OPTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "org_domain_prod_suffix",
@@ -12376,6 +13021,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ORG_DOMAIN_PROD_SUFFIX_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "callout_status",
@@ -12387,6 +13033,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CALLOUT_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "named_credential_param_type",
@@ -12398,6 +13045,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::NAMED_CREDENTIAL_PARAM_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "named_credential_type",
@@ -12409,6 +13057,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::NAMED_CREDENTIAL_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "network_page_override_setting",
@@ -12420,6 +13069,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NETWORK_PAGE_OVERRIDE_SETTING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "audience_criteria_type",
@@ -12431,6 +13081,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::AUDIENCE_CRITERIA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "recommendation_channel",
@@ -12442,6 +13093,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::RECOMMENDATION_CHANNEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sites_archive_status",
@@ -12453,6 +13105,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::SITES_ARCHIVE_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "network_status",
@@ -12464,6 +13117,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NETWORK_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_type",
@@ -12475,6 +13129,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::platformevents::CONNECTED_APP_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_auto_login_option",
@@ -12486,6 +13141,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::OMNI_AUTO_LOGIN_OPTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_data_transform_input_type",
@@ -12497,6 +13153,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudioorgperm::OMNI_DATA_TRANSFORM_INPUT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "odt_item_filter_data_type",
@@ -12508,6 +13165,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudioorgperm::ODT_ITEM_FILTER_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_analytics_component_type",
@@ -12519,6 +13177,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::OMNI_ANALYTICS_COMPONENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_tracking_vendor",
@@ -12530,6 +13189,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::admissionsconnectuser::EXTERNAL_TRACKING_VENDOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_process_type",
@@ -12541,6 +13201,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudioorgperm::OMNI_PROCESS_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_supervisor_action_name",
@@ -12552,6 +13213,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_ACTION_NAME_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_supervisor_action_tab",
@@ -12563,6 +13225,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_ACTION_TAB_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_supervisor_tab_type",
@@ -12574,6 +13237,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_TAB_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_super_skill_visibility_type",
@@ -12585,6 +13249,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::OMNI_SUPER_SKILL_VISIBILITY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_tracking_group_type",
@@ -12596,6 +13261,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::admissionsconnectuser::OMNI_TRACKING_GROUP_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_ui_card_type",
@@ -12607,6 +13273,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudioorgperm::OMNI_UI_CARD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omniscript_element_type",
@@ -12618,6 +13285,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservicesuser::OMNISCRIPT_ELEMENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omniscript_usage_type",
@@ -12629,6 +13297,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservicesuser::OMNISCRIPT_USAGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "plan_usage_type",
@@ -12640,6 +13309,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::billingadvanced::PLAN_USAGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "outbound_conn_property_name",
@@ -12651,6 +13321,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::OUTBOUND_CONN_PROPERTY_NAME_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "api_access_level",
@@ -12662,6 +13333,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::packaging::packages::API_ACCESS_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "participant_role_access_level",
@@ -12673,6 +13345,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::PARTICIPANT_ROLE_ACCESS_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gateway_type",
@@ -12684,6 +13357,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commerce::GATEWAY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "idempotency_support_status",
@@ -12695,6 +13369,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commerce::IDEMPOTENCY_SUPPORT_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_tab_visibility",
@@ -12706,6 +13381,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_TAB_VISIBILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "psld_component_access",
@@ -12717,6 +13393,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PSLD_COMPONENT_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_cache_type",
@@ -12728,6 +13405,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::platformevents::PLATFORM_CACHE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_event_channel_type",
@@ -12739,6 +13417,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::PLATFORM_EVENT_CHANNEL_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_event_channel_event_type",
@@ -12750,6 +13429,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::PLATFORM_EVENT_CHANNEL_EVENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_events_migration_status",
@@ -12761,6 +13441,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::platformevents::PLATFORM_EVENTS_MIGRATION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "category",
@@ -12772,6 +13453,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::enforceomatic::CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "effect",
@@ -12783,6 +13465,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::enforceomatic::EFFECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "principal_authentication_level",
@@ -12794,6 +13477,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::enforceomatic::PRINCIPAL_AUTHENTICATION_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rule_principal_scope_type",
@@ -12805,6 +13489,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::enforceomatic::RULE_PRINCIPAL_SCOPE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rule_resource_scope_type",
@@ -12816,6 +13501,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::enforceomatic::RULE_RESOURCE_SCOPE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "resource_transform",
@@ -12827,6 +13513,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::enforceomatic::RESOURCE_TRANSFORM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rule_consumer",
@@ -12838,6 +13525,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::enforceomatic::RULE_CONSUMER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "portal_roles",
@@ -12849,6 +13537,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::portals::PORTAL_ROLES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "portal_type",
@@ -12860,6 +13549,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::portals::PORTAL_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "condition_logic",
@@ -12871,6 +13561,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::CONDITION_LOGIC_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "input_value_type",
@@ -12882,6 +13573,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::INPUT_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "type_of_action",
@@ -12893,6 +13585,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::TYPE_OF_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "accumulate_result_cond_input_type",
@@ -12904,6 +13597,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::ACCUMULATE_RESULT_COND_INPUT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "accumulate_result_operator",
@@ -12915,6 +13609,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::ACCUMULATE_RESULT_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "condition_aggregation_function",
@@ -12926,6 +13621,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::CONDITION_AGGREGATION_FUNCTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "target_entity_match_type",
@@ -12937,6 +13633,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::TARGET_ENTITY_MATCH_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "condition_filter_input_value_type",
@@ -12948,6 +13645,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::CONDITION_FILTER_INPUT_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "condition_filter_operator",
@@ -12959,6 +13657,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::CONDITION_FILTER_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "condition_type",
@@ -12970,6 +13669,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::CONDITION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "execution_stage_of_price_rule",
@@ -12979,6 +13679,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rule_status",
@@ -12990,6 +13691,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::RULE_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "privacy_org_config_type",
@@ -13001,6 +13703,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dataprivacy::PRIVACY_ORG_CONFIG_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "category_group_visibility",
@@ -13012,6 +13715,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::CATEGORY_GROUP_VISIBILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "login_flow_type",
@@ -13023,6 +13727,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::LOGIN_FLOW_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_login_flow_type",
@@ -13034,6 +13739,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::UI_LOGIN_FLOW_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tab_visibility",
@@ -13045,6 +13751,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::TAB_VISIBILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_display_position",
@@ -13056,6 +13763,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PROMPT_DISPLAY_POSITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_display_type",
@@ -13067,6 +13775,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PROMPT_DISPLAY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_element_relative_position",
@@ -13078,6 +13787,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PROMPT_ELEMENT_RELATIVE_POSITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_experience",
@@ -13089,6 +13799,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PROMPT_EXPERIENCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_image_location",
@@ -13100,6 +13811,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PROMPT_IMAGE_LOCATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_theme_color",
@@ -13111,6 +13823,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PROMPT_THEME_COLOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_theme_saturation",
@@ -13122,6 +13835,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PROMPT_THEME_SATURATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_user_access",
@@ -13133,6 +13847,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PROMPT_USER_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_user_profile_access",
@@ -13144,6 +13859,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PROMPT_USER_PROFILE_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sample_limit_disc_alert_type",
@@ -13155,6 +13871,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::industriesunifiedinventory::SAMPLE_LIMIT_DISC_ALERT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "public_key_certificate_set_type",
@@ -13166,6 +13883,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::folders::PUBLIC_KEY_CERTIFICATE_SET_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "capacity_type",
@@ -13177,6 +13895,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::batch::CAPACITY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "routing_model",
@@ -13188,6 +13907,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::batch::ROUTING_MODEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_subtype",
@@ -13199,6 +13919,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::ACTION_SUBTYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quick_action_modal_size",
@@ -13210,6 +13931,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::QUICK_ACTION_MODAL_SIZE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quick_action_label",
@@ -13221,6 +13943,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::QUICK_ACTION_LABEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quick_action_type",
@@ -13232,6 +13955,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::QUICK_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_reaction_type",
@@ -13243,6 +13967,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_REACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "recommendation_condition_operator",
@@ -13254,6 +13979,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::RECOMMENDATION_CONDITION_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "recommendation_condition_value_type",
@@ -13265,6 +13991,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::RECOMMENDATION_CONDITION_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "channel_source",
@@ -13276,6 +14003,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::recordactions::CHANNEL_SOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "pinned_action",
@@ -13287,6 +14015,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::recordactions::PINNED_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_action_type",
@@ -13298,6 +14027,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::recordactions::RECORD_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "component_name",
@@ -13309,6 +14039,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::recordactions::COMPONENT_NAME_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_aggregate_datatype",
@@ -13320,6 +14051,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_AGGREGATE_DATATYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_bucket_field_type",
@@ -13331,6 +14063,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_BUCKET_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_formula_null_treatment",
@@ -13342,6 +14075,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_FORMULA_NULL_TREATMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chart_type",
@@ -13353,6 +14087,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::CHART_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chart_position",
@@ -13364,6 +14099,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::CHART_POSITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_chart_size",
@@ -13375,6 +14111,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_CHART_SIZE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_filter_operator",
@@ -13386,6 +14123,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::OBJECT_FILTER_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "currency_iso_code",
@@ -13397,6 +14135,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CURRENCY_ISO_CODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_category_filter_operation",
@@ -13408,6 +14147,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DATA_CATEGORY_FILTER_OPERATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_format",
@@ -13419,6 +14159,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_FORMAT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_aggr_type",
@@ -13430,6 +14171,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_AGGR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "user_date_granularity",
@@ -13441,6 +14183,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::USER_DATE_GRANULARITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_sort_type",
@@ -13452,6 +14195,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_SORT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_hierarchy_scope_type",
@@ -13463,6 +14207,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_HIERARCHY_SCOPE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "user_date_interval",
@@ -13474,6 +14219,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::USER_DATE_INTERVAL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_type_category",
@@ -13485,6 +14231,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_TYPE_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "context_rule_status",
@@ -13496,6 +14243,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::businessrules::CONTEXT_RULE_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "execution_type",
@@ -13507,6 +14255,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::businessrules::EXECUTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "context_rule_usage_type",
@@ -13518,6 +14267,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::businessrules::CONTEXT_RULE_USAGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "saml_identity_location_type",
@@ -13529,6 +14279,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::SAML_IDENTITY_LOCATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "saml_identity_type",
@@ -13540,6 +14291,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::SAML_IDENTITY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "saml_type",
@@ -13551,6 +14303,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::SAML_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "saml_sp_slo_binding",
@@ -13562,6 +14315,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::SAML_SP_SLO_BINDING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduling_category",
@@ -13573,6 +14327,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::SCHEDULING_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "objective_parameter_key",
@@ -13584,6 +14339,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::OBJECTIVE_PARAMETER_KEY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduling_objective_type",
@@ -13595,6 +14351,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::SCHEDULING_OBJECTIVE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduling_parameter_key",
@@ -13606,6 +14363,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::SCHEDULING_PARAMETER_KEY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduling_rule_type",
@@ -13617,6 +14375,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::SCHEDULING_RULE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_criteria_configuration_configuration_type",
@@ -13628,6 +14387,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::search::SEARCH_CRITERIA_CONFIGURATION_CONFIGURATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_criteria_configuration_filter_type",
@@ -13639,6 +14399,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::search::SEARCH_CRITERIA_CONFIGURATION_FILTER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_criteria_configuration_result_display_format",
@@ -13650,6 +14411,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::search::SEARCH_CRITERIA_CONFIGURATION_RESULT_DISPLAY_FORMAT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "complexity",
@@ -13661,6 +14423,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::COMPLEXITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "expiration",
@@ -13672,6 +14435,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXPIRATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lockout_interval",
@@ -13683,6 +14447,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::LOCKOUT_INTERVAL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "max_login_attempts",
@@ -13694,6 +14459,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::MAX_LOGIN_ATTEMPTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "question_restriction",
@@ -13705,6 +14471,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::QUESTION_RESTRICTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "session_timeout",
@@ -13716,6 +14483,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SESSION_TIMEOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "untrusted_redirect_enum",
@@ -13727,6 +14495,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::UNTRUSTED_REDIRECT_ENUM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "vf_inline_script_injection",
@@ -13738,6 +14507,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::VF_INLINE_SCRIPT_INJECTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "security_signal_status",
@@ -13749,6 +14519,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::securitycenter::SECURITY_SIGNAL_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "application_source_type",
@@ -13760,6 +14531,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::APPLICATION_SOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_ai_setup_def_status",
@@ -13771,6 +14543,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecatalog::SERVICE_AI_SETUP_DEF_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_ai_setup_field_type",
@@ -13782,6 +14555,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecatalog::SERVICE_AI_SETUP_FIELD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "capacity_model",
@@ -13793,6 +14567,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecatalog::CAPACITY_MODEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "status_field_mapping_type",
@@ -13804,6 +14579,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecatalog::STATUS_FIELD_MAPPING_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "case_subject_option",
@@ -13815,6 +14591,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CASE_SUBJECT_OPTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "criterion_operator",
@@ -13826,6 +14603,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::customerservicecatalog::CRITERION_OPERATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "criteria_relationship_type",
@@ -13837,6 +14615,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::customerservicecatalog::CRITERIA_RELATIONSHIP_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "property_display_type",
@@ -13848,6 +14627,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::customerservicecatalog::PROPERTY_DISPLAY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "telemetry_actn_def_step_op_type",
@@ -13859,6 +14639,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetconnectedservices::TELEMETRY_ACTN_DEF_STEP_OP_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tel_actn_def_step_attr_data_type",
@@ -13870,6 +14651,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetconnectedservices::TEL_ACTN_DEF_STEP_ATTR_DATA_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "telemetry_actn_def_step_attr_type",
@@ -13881,6 +14663,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetconnectedservices::TELEMETRY_ACTN_DEF_STEP_ATTR_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "telemetry_definition_usage_type",
@@ -13890,6 +14673,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "byoc_country_code",
@@ -13901,6 +14685,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::BYOC_COUNTRY_CODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "trunk_type",
@@ -13912,6 +14697,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::TRUNK_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "playbook_def_version_status",
@@ -13923,6 +14709,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::tenantsecurity::PLAYBOOK_DEF_VERSION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "step_def_type",
@@ -13934,6 +14721,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::tenantsecurity::STEP_DEF_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "step_def_action_type",
@@ -13945,6 +14733,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::tenantsecurity::STEP_DEF_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "step_standard_action_type",
@@ -13956,6 +14745,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::tenantsecurity::STEP_STANDARD_ACTION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "time_sheet_frequency",
@@ -13967,6 +14757,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::TIME_SHEET_FREQUENCY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "days_of_week",
@@ -13978,6 +14769,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::DAYS_OF_WEEK_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "transaction_security_event_name",
@@ -13989,6 +14781,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::transactionsecurity::TRANSACTION_SECURITY_EVENT_NAME_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "monitored_events",
@@ -14000,6 +14793,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::transactionsecurity::MONITORED_EVENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "txn_security_policy_type",
@@ -14011,6 +14805,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::transactionsecurity::TXN_SECURITY_POLICY_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "byoc_trusted_aggregator",
@@ -14022,6 +14817,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::BYOC_TRUSTED_AGGREGATOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_relationship_type",
@@ -14033,6 +14829,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genaiassessmentquestions::OBJECT_RELATIONSHIP_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "format_type",
@@ -14044,6 +14841,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::FORMAT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "network_user_type",
@@ -14055,6 +14853,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NETWORK_USER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "upload_status",
@@ -14066,6 +14865,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::voice::UPLOAD_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assignment_type",
@@ -14077,6 +14877,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::voice::ASSIGNMENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "country_iso_code",
@@ -14088,6 +14889,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::COUNTRY_ISO_CODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tax_locale_type",
@@ -14099,6 +14901,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::TAX_LOCALE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "order_life_cycle_type",
@@ -14110,6 +14913,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::ORDER_LIFE_CYCLE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "pricing_strategy",
@@ -14121,6 +14925,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::PRICING_STRATEGY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_grouping",
@@ -14132,6 +14937,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::PRODUCT_GROUPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_store_type",
@@ -14143,6 +14949,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::WEB_STORE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "win_probability_scoring_status",
@@ -14154,6 +14961,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::forecasting::WIN_PROBABILITY_SCORING_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lookup_value_type",
@@ -14165,6 +14973,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::LOOKUP_VALUE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_update_operation",
@@ -14176,6 +14985,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::FIELD_UPDATE_OPERATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_workflow_action",
@@ -14187,6 +14997,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::KNOWLEDGE_WORKFLOW_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "notification_definition_type",
@@ -14198,6 +15009,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::NOTIFICATION_DEFINITION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "notification_trigger_object",
@@ -14209,6 +15021,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::NOTIFICATION_TRIGGER_OBJECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "notification_status",
@@ -14220,6 +15033,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::NOTIFICATION_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "notification_trigger_type",
@@ -14231,6 +15045,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::NOTIFICATION_TRIGGER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "notification_usage_type",
@@ -14242,6 +15057,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::NOTIFICATION_USAGE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "send_action",
@@ -14253,6 +15069,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::SEND_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_task_assigned_to_types",
@@ -14264,6 +15081,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::ACTION_TASK_ASSIGNED_TO_TYPES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_email_recipient_types",
@@ -14275,6 +15093,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::ACTION_EMAIL_RECIPIENT_TYPES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_email_sender_type",
@@ -14286,6 +15105,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::ACTION_EMAIL_SENDER_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_trigger_types",
@@ -14297,6 +15117,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_TRIGGER_TYPES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_time_units",
@@ -14308,6 +15129,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_TIME_UNITS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extended_error_code",
@@ -14319,6 +15141,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::EXTENDED_ERROR_CODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "test_level",
@@ -14330,6 +15153,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::deploy::TEST_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "async_request_state",
@@ -14341,6 +15165,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::ASYNC_REQUEST_STATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "log_category",
@@ -14352,6 +15177,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::LOG_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "log_category_level",
@@ -14363,6 +15189,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::LOG_CATEGORY_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "log_type",
@@ -14374,6 +15201,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::LOG_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "id",
@@ -14383,6 +15211,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "status_code",
@@ -14394,6 +15223,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::STATUS_CODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "all_or_none_header",
@@ -14403,6 +15233,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "call_options",
@@ -14412,6 +15243,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "debugging_header",
@@ -14421,6 +15253,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "debugging_info",
@@ -14430,6 +15263,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dpop_proof_header",
@@ -14439,6 +15273,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "session_header",
@@ -14448,6 +15283,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cancel_deploy",
@@ -14457,6 +15293,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cancel_deploy_response",
@@ -14466,6 +15303,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "check_deploy_status",
@@ -14475,6 +15313,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "check_deploy_status_response",
@@ -14484,6 +15323,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "check_retrieve_status",
@@ -14493,6 +15333,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "check_retrieve_status_response",
@@ -14502,6 +15343,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "create_metadata",
@@ -14511,6 +15353,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "create_metadata_response",
@@ -14520,6 +15363,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "delete_metadata",
@@ -14529,6 +15373,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "delete_metadata_response",
@@ -14538,6 +15383,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deploy",
@@ -14547,6 +15393,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deploy_response",
@@ -14556,6 +15403,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deploy_recent_validation",
@@ -14565,6 +15413,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deploy_recent_validation_response",
@@ -14574,6 +15423,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "describe_metadata",
@@ -14583,6 +15433,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "describe_metadata_response",
@@ -14592,6 +15443,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "describe_value_type",
@@ -14601,6 +15453,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "describe_value_type_response",
@@ -14610,6 +15463,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "list_metadata",
@@ -14619,6 +15473,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "list_metadata_response",
@@ -14628,6 +15483,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "read_metadata",
@@ -14637,6 +15493,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "read_metadata_response",
@@ -14646,6 +15503,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rename_metadata",
@@ -14655,6 +15513,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rename_metadata_response",
@@ -14664,6 +15523,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "retrieve",
@@ -14673,6 +15533,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "retrieve_response",
@@ -14682,6 +15543,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "update_metadata",
@@ -14691,6 +15553,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "update_metadata_response",
@@ -14700,6 +15563,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "upsert_metadata",
@@ -14709,6 +15573,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "upsert_metadata_response",
@@ -14718,6 +15583,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Scalar(
                 crate::descriptor::ScalarKind::String,
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cancel_deploy_result",
@@ -14729,6 +15595,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::CANCEL_DEPLOY_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deploy_result",
@@ -14740,6 +15607,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::DEPLOY_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deploy_extension_result",
@@ -14751,6 +15619,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::DEPLOY_EXTENSION_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deploy_details",
@@ -14762,6 +15631,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::DEPLOY_DETAILS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deploy_message",
@@ -14773,6 +15643,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::DEPLOY_MESSAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "retrieve_result",
@@ -14784,6 +15655,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::RETRIEVE_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "file_properties",
@@ -14795,6 +15667,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::FILE_PROPERTIES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "retrieve_message",
@@ -14806,6 +15679,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::RETRIEVE_MESSAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "run_tests_result",
@@ -14817,6 +15691,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::RUN_TESTS_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "code_coverage_result",
@@ -14828,6 +15703,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::CODE_COVERAGE_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "code_location",
@@ -14839,6 +15715,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::CODE_LOCATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "code_coverage_warning",
@@ -14850,6 +15727,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::CODE_COVERAGE_WARNING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "run_test_failure",
@@ -14861,6 +15739,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::RUN_TEST_FAILURE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_coverage_result",
@@ -14872,6 +15751,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::FLOW_COVERAGE_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_coverage_warning",
@@ -14883,6 +15763,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::FLOW_COVERAGE_WARNING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "run_test_success",
@@ -14894,6 +15775,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::RUN_TEST_SUCCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deploy_notification",
@@ -14905,6 +15787,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::DEPLOY_NOTIFICATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "metadata",
@@ -14914,6 +15797,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::METADATA_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_application",
@@ -14925,6 +15809,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_APPLICATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_application_config",
@@ -14936,6 +15821,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_APPLICATION_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_reply_recommendations_settings",
@@ -14947,6 +15833,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genreplyrecommendations::AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_scoring_model_def_version",
@@ -14958,6 +15845,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_SCORING_MODEL_DEF_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_scoring_step",
@@ -14969,6 +15857,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_SCORING_STEP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_scoring_model_definition",
@@ -14980,6 +15869,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_SCORING_MODEL_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_usecase_definition",
@@ -14991,6 +15881,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_USECASE_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_usecase_field_mapping",
@@ -15002,6 +15893,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_USECASE_FIELD_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_usecase_model",
@@ -15013,6 +15905,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_USECASE_MODEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_feature_extractor",
@@ -15024,6 +15917,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_FEATURE_EXTRACTOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_worksheet_template",
@@ -15035,6 +15929,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_WORKSHEET_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_worksheet_template_column",
@@ -15046,6 +15941,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_WORKSHEET_TEMPLATE_COLUMN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "account_intelligence_settings",
@@ -15057,6 +15953,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ACCOUNT_INTELLIGENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "account_plan_obj_meas_calc_def",
@@ -15068,6 +15965,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accountplans::ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "account_plan_obj_meas_calc_cond",
@@ -15079,6 +15977,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accountplans::ACCOUNT_PLAN_OBJ_MEAS_CALC_COND_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "account_relationship_share_rule",
@@ -15090,6 +15989,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commonprm::ACCOUNT_RELATIONSHIP_SHARE_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "account_settings",
@@ -15101,6 +16001,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ACCOUNT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_launcher_item_def",
@@ -15112,6 +16013,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::ACTION_LAUNCHER_ITEM_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_link_group_template",
@@ -15123,6 +16025,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::ACTION_LINK_GROUP_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_link_template",
@@ -15134,6 +16037,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::ACTION_LINK_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_plan_template",
@@ -15145,6 +16049,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::admissionsconnectuser::ACTION_PLAN_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_plan_template_item",
@@ -15156,6 +16061,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::admissionsconnectuser::ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_plan_template_item_value",
@@ -15167,6 +16073,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::admissionsconnectuser::ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_plan_template_item_dependency",
@@ -15178,6 +16085,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::admissionsconnectuser::ACTION_PLAN_TEMPLATE_ITEM_DEPENDENCY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actions_settings",
@@ -15189,6 +16097,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ACTIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform",
@@ -15200,6 +16109,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_actv_attr",
@@ -15211,6 +16121,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activation_platform_field",
@@ -15222,6 +16133,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTIVATION_PLATFORM_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activities_settings",
@@ -15233,6 +16145,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ACTIVITIES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actnbl_list_key_prfm_ind_def",
@@ -15244,6 +16157,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::consentbannersettings::ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actv_pfrm_data_connector_s_3",
@@ -15255,6 +16169,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTV_PFRM_DATA_CONNECTOR_S_3_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actv_platform_adnc_identifier",
@@ -15266,6 +16181,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actv_platform_field_value",
@@ -15277,6 +16193,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actv_platform_o_auth_connector",
@@ -15288,6 +16205,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::activation::ACTV_PLATFORM_O_AUTH_CONNECTOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "address_settings",
@@ -15299,6 +16217,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ADDRESS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "countries_and_states",
@@ -15310,6 +16229,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::COUNTRIES_AND_STATES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "country",
@@ -15321,6 +16241,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::COUNTRY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "state",
@@ -15332,6 +16253,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::STATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agentforce_platform_tracing_settings",
@@ -15343,6 +16265,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::AGENTFORCE_PLATFORM_TRACING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agentforce_prospecting_settings",
@@ -15354,6 +16277,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::AGENTFORCE_PROSPECTING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agentforce_session_tracing_settings",
@@ -15365,6 +16289,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::AGENTFORCE_SESSION_TRACING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agentic_ctxt_decor_definition",
@@ -15376,6 +16301,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::benefitmanagement::AGENTIC_CTXT_DECOR_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_4_m_settings",
@@ -15387,6 +16313,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::AI_4_M_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_agent_definition",
@@ -15398,6 +16325,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_AGENT_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_context_variable",
@@ -15409,6 +16337,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_CONTEXT_VARIABLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_context_variable_mapping",
@@ -15420,6 +16349,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_CONTEXT_VARIABLE_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_agent_definition_planner",
@@ -15431,6 +16361,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_planner_attr_mapping",
@@ -15442,6 +16373,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_planner_function_def",
@@ -15453,6 +16385,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_local_plugin",
@@ -15464,6 +16397,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::GEN_AI_LOCAL_PLUGIN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_plugin_utterance_def",
@@ -15475,6 +16409,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_PLUGIN_UTTERANCE_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_plugin_function_def",
@@ -15486,6 +16421,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::GEN_AI_PLUGIN_FUNCTION_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_plugin_instruction_def",
@@ -15497,6 +16433,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::GEN_AI_PLUGIN_INSTRUCTION_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_planner_surface_def",
@@ -15508,6 +16445,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_PLANNER_SURFACE_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_planner_surf_otbd_route_def",
@@ -15519,6 +16457,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_PLANNER_SURF_OTBD_ROUTE_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_planner_rule_expr_asgn",
@@ -15530,6 +16469,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::GEN_AI_PLANNER_RULE_EXPR_ASGN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_planner_rule_expr_def",
@@ -15541,6 +16481,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::GEN_AI_PLANNER_RULE_EXPR_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_planner_rule_expr_condition",
@@ -15552,6 +16493,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::GEN_AI_PLANNER_RULE_EXPR_CONDITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_agent_definition_version",
@@ -15563,6 +16505,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_AGENT_DEFINITION_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_agent_definition_field_level_record_access",
@@ -15574,6 +16517,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_AGENT_DEFINITION_FIELD_LEVEL_RECORD_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_dialog",
@@ -15583,6 +16527,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::BOT_DIALOG_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_step",
@@ -15592,6 +16537,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::BOT_STEP_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_invocation",
@@ -15603,6 +16549,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_INVOCATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_invocation_mapping",
@@ -15614,6 +16561,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_INVOCATION_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_message",
@@ -15623,6 +16571,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::BOT_MESSAGE_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_navigation",
@@ -15634,6 +16583,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_NAVIGATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_navigation_link",
@@ -15645,6 +16595,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_NAVIGATION_LINK_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_step_condition",
@@ -15656,6 +16607,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_STEP_CONDITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_variable_operation",
@@ -15667,6 +16619,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_VARIABLE_OPERATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_quick_reply_option",
@@ -15678,6 +16631,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_QUICK_REPLY_OPTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_variable_operand",
@@ -15689,6 +16643,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::BOT_VARIABLE_OPERAND_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_definition_rich_message",
@@ -15700,6 +16655,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_DEFINITION_RICH_MESSAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_record_lookup",
@@ -15711,6 +16667,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_RECORD_LOOKUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_record_lookup_condition",
@@ -15722,6 +16679,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_RECORD_LOOKUP_CONDITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_record_lookup_field",
@@ -15733,6 +16691,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_RECORD_LOOKUP_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_definition_step_goal_mapping",
@@ -15744,6 +16703,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_DEFINITION_STEP_GOAL_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_system_message",
@@ -15755,6 +16715,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_SYSTEM_MESSAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_system_message_mapping",
@@ -15766,6 +16727,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_SYSTEM_MESSAGE_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_variable",
@@ -15777,6 +16739,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::CONVERSATION_VARIABLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_authoring_bundle",
@@ -15788,6 +16751,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_AUTHORING_BUNDLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_planner_voice_avatar_def",
@@ -15799,6 +16763,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_PLANNER_VOICE_AVATAR_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_planner_voice_def",
@@ -15810,6 +16775,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_PLANNER_VOICE_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_response_format",
@@ -15821,6 +16787,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_RESPONSE_FORMAT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_response_format_istr",
@@ -15832,6 +16799,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_RESPONSE_FORMAT_ISTR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_surface",
@@ -15843,6 +16811,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_SURFACE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_surface_input",
@@ -15854,6 +16823,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_SURFACE_INPUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_surface_instruction",
@@ -15865,6 +16835,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_SURFACE_INSTRUCTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_surface_response_format",
@@ -15876,6 +16847,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::AI_SURFACE_RESPONSE_FORMAT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytic_snapshot",
@@ -15887,6 +16859,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTIC_SNAPSHOT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytic_snapshot_mapping",
@@ -15898,6 +16871,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTIC_SNAPSHOT_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_agent_definition",
@@ -15909,6 +16883,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_AGENT_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_dashboard",
@@ -15920,6 +16895,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_DASHBOARD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_dashboard_layout",
@@ -15931,6 +16907,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_dashboard_page",
@@ -15942,6 +16919,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_dash_page_widget",
@@ -15953,6 +16931,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_DASH_PAGE_WIDGET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_dashboard_widget",
@@ -15964,6 +16943,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_button_widget_def",
@@ -15975,6 +16955,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_BUTTON_WIDGET_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_container_widget_def",
@@ -15986,6 +16967,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_CONTAINER_WIDGET_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "anlyt_dshbrd_wdgt_dynamic_tkn",
@@ -15997,6 +16979,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANLYT_DSHBRD_WDGT_DYNAMIC_TKN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_filter_widget_def",
@@ -16008,6 +16991,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_FILTER_WIDGET_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_image_widget_def",
@@ -16019,6 +17003,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_IMAGE_WIDGET_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_metric_widget_def",
@@ -16030,6 +17015,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_METRIC_WIDGET_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_nav_widget_def",
@@ -16041,6 +17027,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_NAV_WIDGET_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_param_widget_def",
@@ -16052,6 +17039,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_PARAM_WIDGET_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_text_widget_def",
@@ -16063,6 +17051,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_TEXT_WIDGET_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_viz_widget_def",
@@ -16074,6 +17063,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_VIZ_WIDGET_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_asset_action",
@@ -16085,6 +17075,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_ASSET_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_workspace_asset",
@@ -16096,6 +17087,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_dataset_definition",
@@ -16107,6 +17099,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::ANALYTICS_DATASET_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_llm_override",
@@ -16118,6 +17111,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_LLM_OVERRIDE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_settings",
@@ -16129,6 +17123,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ANALYTICS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_visualization",
@@ -16140,6 +17135,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_VISUALIZATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_viz_field",
@@ -16151,6 +17147,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_VIZ_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_viz_view_def",
@@ -16162,6 +17159,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_VIZ_VIEW_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_workspace",
@@ -16173,6 +17171,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::ANALYTICS_WORKSPACE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "animation_rule",
@@ -16184,6 +17183,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::stages::ANIMATION_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "anlyt_agnt_flbk_smntc_model",
@@ -16195,6 +17195,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::bots::ANLYT_AGNT_FLBK_SMNTC_MODEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_email_notifications",
@@ -16206,6 +17207,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::APEX_EMAIL_NOTIFICATIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_email_notification",
@@ -16217,6 +17219,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::APEX_EMAIL_NOTIFICATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_limit_settings",
@@ -16228,6 +17231,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::APEX_LIMIT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_limit",
@@ -16239,6 +17243,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::APEX_LIMIT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_settings",
@@ -16250,6 +17255,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::APEX_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_test_suite",
@@ -16261,6 +17267,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::APEX_TEST_SUITE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "api_named_query",
@@ -16272,6 +17279,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::API_NAMED_QUERY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "api_named_query_parameter",
@@ -16283,6 +17291,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::API_NAMED_QUERY_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_experience_settings",
@@ -16294,6 +17303,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::APP_EXPERIENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_framework_app",
@@ -16305,6 +17315,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APP_FRAMEWORK_APP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_framework_installed_asset",
@@ -16316,6 +17327,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APP_FRAMEWORK_INSTALLED_ASSET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_framework_template_bundle",
@@ -16327,6 +17339,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APP_FRAMEWORK_TEMPLATE_BUNDLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_menu",
@@ -16338,6 +17351,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APP_MENU_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_menu_item",
@@ -16349,6 +17363,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APP_MENU_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "appointment_assignment_policy",
@@ -16360,6 +17375,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetscheduling::APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "appointment_booking_settings",
@@ -16371,6 +17387,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::APPOINTMENT_BOOKING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "appointment_scheduling_policy",
@@ -16382,6 +17399,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetscheduling::APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "approval_process",
@@ -16393,6 +17411,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::APPROVAL_PROCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "approval_submitter",
@@ -16404,6 +17423,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::APPROVAL_SUBMITTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "approval_page_field",
@@ -16415,6 +17435,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::APPROVAL_PAGE_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "approval_step",
@@ -16426,6 +17447,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::APPROVAL_STEP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "approval_action",
@@ -16437,6 +17459,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::APPROVAL_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_action_reference",
@@ -16448,6 +17471,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::WORKFLOW_ACTION_REFERENCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "approval_step_approver",
@@ -16459,6 +17483,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::APPROVAL_STEP_APPROVER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "approver",
@@ -16470,6 +17495,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::APPROVER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "approval_entry_criteria",
@@ -16481,6 +17507,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::APPROVAL_ENTRY_CRITERIA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "filter_item",
@@ -16490,6 +17517,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::FILTER_ITEM_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "duplicate_rule_filter_item",
@@ -16501,6 +17529,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::DUPLICATE_RULE_FILTER_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "approval_step_reject_behavior",
@@ -16512,6 +17541,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::APPROVAL_STEP_REJECT_BEHAVIOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "next_automated_approver",
@@ -16523,6 +17553,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::NEXT_AUTOMATED_APPROVER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "appt_booking_config",
@@ -16534,6 +17565,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APPT_BOOKING_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "appt_booking_url_config",
@@ -16545,6 +17577,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APPT_BOOKING_URL_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assignment_rule",
@@ -16556,6 +17589,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::ASSIGNMENT_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rule_entry",
@@ -16567,6 +17601,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::RULE_ENTRY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "escalation_action",
@@ -16578,6 +17613,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::ESCALATION_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assignment_rules",
@@ -16589,6 +17625,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::ASSIGNMENT_RULES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "audience",
@@ -16600,6 +17637,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::AUDIENCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "audience_criteria",
@@ -16611,6 +17649,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::AUDIENCE_CRITERIA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "audience_criterion",
@@ -16622,6 +17661,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::AUDIENCE_CRITERION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "audience_criteria_value",
@@ -16633,6 +17673,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::AUDIENCE_CRITERIA_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "aura_definition_bundle",
@@ -16644,6 +17685,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lwc::AURA_DEFINITION_BUNDLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "aura_definitions",
@@ -16655,6 +17697,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lwc::AURA_DEFINITIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "aura_definition",
@@ -16666,6 +17709,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lwc::AURA_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "package_version",
@@ -16677,6 +17721,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::packaging::packages::PACKAGE_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "auth_provider",
@@ -16688,6 +17733,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::AUTH_PROVIDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "auth_prov_param_fwd_allowlist",
@@ -16699,6 +17745,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::AUTH_PROV_PARAM_FWD_ALLOWLIST_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "auto_response_rule",
@@ -16710,6 +17757,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::AUTO_RESPONSE_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "auto_response_rules",
@@ -16721,6 +17769,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::AUTO_RESPONSE_RULES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "automated_contacts_settings",
@@ -16732,6 +17781,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::AUTOMATED_CONTACTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "automation_pipeline",
@@ -16743,6 +17793,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::AUTOMATION_PIPELINE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "automator_config_settings",
@@ -16754,6 +17805,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::AUTOMATOR_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "automator_config",
@@ -16765,6 +17817,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::AUTOMATOR_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "billing_settings",
@@ -16776,6 +17829,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::billingadvanced::BILLING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "blacklisted_consumer",
@@ -16787,6 +17841,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::BLACKLISTED_CONSUMER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "blockchain_settings",
@@ -16798,6 +17853,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::BLOCKCHAIN_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot",
@@ -16809,6 +17865,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::BOT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "local_ml_domain",
@@ -16820,6 +17877,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::LOCAL_ML_DOMAIN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_intent",
@@ -16831,6 +17889,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::ML_INTENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_intent_utterance",
@@ -16842,6 +17901,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::ML_INTENT_UTTERANCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_related_intent",
@@ -16853,6 +17913,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::ML_RELATED_INTENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_slot_class",
@@ -16864,6 +17925,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::ML_SLOT_CLASS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_slot_class_value",
@@ -16875,6 +17937,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::ML_SLOT_CLASS_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "synonym_group",
@@ -16884,6 +17947,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::SYNONYM_GROUP_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_version",
@@ -16895,6 +17959,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::BOT_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_dialog_group",
@@ -16906,6 +17971,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::BOT_DIALOG_GROUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_definition_planner",
@@ -16917,6 +17983,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::CONVERSATION_DEFINITION_PLANNER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_definition_goal",
@@ -16928,6 +17995,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::CONVERSATION_DEFINITION_GOAL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_system_dialog",
@@ -16939,6 +18007,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::CONVERSATION_SYSTEM_DIALOG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_definition_nlp_provider",
@@ -16950,6 +18019,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::CONVERSATION_DEFINITION_NLP_PROVIDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "welcome_recommendation",
@@ -16961,6 +18031,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::WELCOME_RECOMMENDATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_definition_channel_provider",
@@ -16972,6 +18043,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::CONVERSATION_DEFINITION_CHANNEL_PROVIDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "page_context_variable",
@@ -16983,6 +18055,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::PAGE_CONTEXT_VARIABLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_block",
@@ -16994,6 +18067,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::BOT_BLOCK_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_block_version",
@@ -17005,6 +18079,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::BOT_BLOCK_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_email_definition",
@@ -17016,6 +18091,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::bots::BOT_EMAIL_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_settings",
@@ -17027,6 +18103,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::BOT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_template",
@@ -17038,6 +18115,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::BOT_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "branding_set",
@@ -17049,6 +18127,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::BRANDING_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "branding_set_property",
@@ -17060,6 +18139,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::BRANDING_SET_PROPERTY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "briefcase_definition",
@@ -17071,6 +18151,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::briefcase::BRIEFCASE_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "briefcase_rule",
@@ -17082,6 +18163,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::briefcase::BRIEFCASE_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "briefcase_rule_filter",
@@ -17093,6 +18175,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::briefcase::BRIEFCASE_RULE_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "business_hours_entry",
@@ -17104,6 +18187,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::businessrules::BUSINESS_HOURS_ENTRY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "business_hours_settings",
@@ -17115,6 +18199,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::BUSINESS_HOURS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "holiday",
@@ -17126,6 +18211,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::HOLIDAY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "business_process",
@@ -17137,6 +18223,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::BUSINESS_PROCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "picklist_value",
@@ -17148,6 +18235,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::picklists::PICKLIST_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "business_process_group",
@@ -17159,6 +18247,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::surveyadvancedfeatures::BUSINESS_PROCESS_GROUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "business_process_definition",
@@ -17170,6 +18259,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::surveyadvancedfeatures::BUSINESS_PROCESS_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "business_process_feedback",
@@ -17181,6 +18271,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::surveyadvancedfeatures::BUSINESS_PROCESS_FEEDBACK_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "business_value_metrics_settings",
@@ -17192,6 +18283,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::BUSINESS_VALUE_METRICS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cms_connect_source",
@@ -17203,6 +18295,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::CMS_CONNECT_SOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cms_connect_asset",
@@ -17214,6 +18307,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::CMS_CONNECT_ASSET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cms_connect_language",
@@ -17225,6 +18319,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::CMS_CONNECT_LANGUAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cms_connect_personalization",
@@ -17236,6 +18331,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::CMS_CONNECT_PERSONALIZATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cms_connect_resource_type",
@@ -17247,6 +18343,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::CMS_CONNECT_RESOURCE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cms_connect_resource_definition",
@@ -17258,6 +18355,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::CMS_CONNECT_RESOURCE_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "call_center",
@@ -17269,6 +18367,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::CALL_CENTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "contact_center_channel",
@@ -17280,6 +18379,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::CONTACT_CENTER_CHANNEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "call_center_section",
@@ -17291,6 +18391,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::CALL_CENTER_SECTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "call_center_item",
@@ -17302,6 +18403,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::CALL_CENTER_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "vendor_call_center_status_map",
@@ -17313,6 +18415,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::VENDOR_CALL_CENTER_STATUS_MAP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "call_center_routing_map",
@@ -17324,6 +18427,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::byotexternaltelephonyplatformlicense::CALL_CENTER_ROUTING_MAP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "call_coaching_media_provider",
@@ -17335,6 +18439,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::CALL_COACHING_MEDIA_PROVIDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "call_ctr_agent_fav_trfr_dest",
@@ -17346,6 +18451,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::CALL_CTR_AGENT_FAV_TRFR_DEST_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "campaign_influence_model",
@@ -17357,6 +18463,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::CAMPAIGN_INFLUENCE_MODEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "campaign_settings",
@@ -17368,6 +18475,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CAMPAIGN_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "canvas_metadata",
@@ -17379,6 +18487,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::CANVAS_METADATA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "care_benefit_verify_settings",
@@ -17390,6 +18499,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genaiassessmentquestions::CARE_BENEFIT_VERIFY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "care_request_configuration",
@@ -17401,6 +18511,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::healthcloudstarter::CARE_REQUEST_CONFIGURATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "care_request_records",
@@ -17412,6 +18523,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::healthcloudstarter::CARE_REQUEST_RECORDS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "case_settings",
@@ -17423,6 +18535,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CASE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "feed_item_settings",
@@ -17434,6 +18547,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FEED_ITEM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_to_case_settings",
@@ -17445,6 +18559,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EMAIL_TO_CASE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_to_case_routing_address",
@@ -17456,6 +18571,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EMAIL_TO_CASE_ROUTING_ADDRESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_to_case_settings",
@@ -17467,6 +18583,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::WEB_TO_CASE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "case_subject_particle",
@@ -17478,6 +18595,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::CASE_SUBJECT_PARTICLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cataloged_api",
@@ -17489,6 +18607,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CATALOGED_API_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cataloged_api_instance",
@@ -17500,6 +18619,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CATALOGED_API_INSTANCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cataloged_api_artifact_version_info",
@@ -17511,6 +18631,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CATALOGED_API_ARTIFACT_VERSION_INFO_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cataloged_api_version",
@@ -17522,6 +18643,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CATALOGED_API_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "channel_layout",
@@ -17533,6 +18655,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::CHANNEL_LAYOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "channel_layout_item",
@@ -17544,6 +18667,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::CHANNEL_LAYOUT_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "channel_object_linking_rule",
@@ -17555,6 +18679,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objectlinking::CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "channel_rev_mgmt_settings",
@@ -17566,6 +18691,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::industriesmanufacturing::CHANNEL_REV_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chatter_answers_settings",
@@ -17577,6 +18703,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatteranswers::CHATTER_ANSWERS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chatter_emails_md_settings",
@@ -17588,6 +18715,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CHATTER_EMAILS_MD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chatter_extension",
@@ -17599,6 +18727,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CHATTER_EXTENSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chatter_settings",
@@ -17610,6 +18739,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CHATTER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "choice_list",
@@ -17621,6 +18751,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::CHOICE_LIST_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "choice_list_value",
@@ -17632,6 +18763,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::CHOICE_LIST_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_custom_label",
@@ -17643,6 +18775,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::EMBEDDED_SERVICE_CUSTOM_LABEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "clean_data_service",
@@ -17654,6 +18787,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::CLEAN_DATA_SERVICE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "clean_rule",
@@ -17665,6 +18799,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::CLEAN_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_mapping",
@@ -17676,6 +18811,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::FIELD_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_mapping_row",
@@ -17687,6 +18823,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::FIELD_MAPPING_ROW_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_mapping_field",
@@ -17698,6 +18835,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::FIELD_MAPPING_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cmsn_stmt_line_item_config",
@@ -17709,6 +18847,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::insurancebrokerage::CMSN_STMT_LINE_ITEM_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cmsn_stmt_line_item_typ_config",
@@ -17720,6 +18859,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::insurancebrokerage::CMSN_STMT_LINE_ITEM_TYP_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_item_attr_def",
@@ -17731,6 +18871,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITEM_ATTR_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_item_attr_pcklst_val_def",
@@ -17742,6 +18883,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITEM_ATTR_PCKLST_VAL_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_item_attr_picklist_def",
@@ -17753,6 +18895,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITEM_ATTR_PICKLIST_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_item_attr_set_attr",
@@ -17764,6 +18907,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITEM_ATTR_SET_ATTR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_item_attr_set_def",
@@ -17775,6 +18919,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITEM_ATTR_SET_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_item_source_definition",
@@ -17786,6 +18931,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITEM_SOURCE_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_item_type_attr_rel_def",
@@ -17797,6 +18943,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITEM_TYPE_ATTR_REL_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_item_type_def",
@@ -17808,6 +18955,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITEM_TYPE_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_item_type_ident_field_map",
@@ -17819,6 +18967,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITEM_TYPE_IDENT_FIELD_MAP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_item_type_ident_rule",
@@ -17830,6 +18979,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITEM_TYPE_IDENT_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_item_type_relation_def",
@@ -17841,6 +18991,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITEM_TYPE_RELATION_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_itm_typ_attr_src_rcn_rule",
@@ -17852,6 +19003,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITM_TYP_ATTR_SRC_RCN_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_itm_typ_cmpl_cond",
@@ -17863,6 +19015,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITM_TYP_CMPL_COND_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_itm_typ_cmpl_crit",
@@ -17874,6 +19027,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITM_TYP_CMPL_CRIT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_itm_typ_def_cmpl_crit",
@@ -17885,6 +19039,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITM_TYP_DEF_CMPL_CRIT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_itm_typ_src_rcn_rule",
@@ -17896,6 +19051,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_ITM_TYP_SRC_RCN_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_mgmt_data_bndl",
@@ -17907,6 +19063,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_MGMT_DATA_BNDL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_mgmt_item_field_map",
@@ -17918,6 +19075,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_MGMT_ITEM_FIELD_MAP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_mgmt_item_value_map",
@@ -17929,6 +19087,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_MGMT_ITEM_VALUE_MAP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_mgmt_rcn_rule_sugg",
@@ -17940,6 +19099,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_MGMT_RCN_RULE_SUGG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_mgmt_relation_type_def",
@@ -17951,6 +19111,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_MGMT_RELATION_TYPE_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cnfg_mgmt_svc_map_lyot",
@@ -17962,6 +19123,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::configmanagement::CNFG_MGMT_SVC_MAP_LYOT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "command_action",
@@ -17973,6 +19135,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteincommanderpilotfeature::COMMAND_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "command_action_intent",
@@ -17984,6 +19147,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteincommanderpilotfeature::COMMAND_ACTION_INTENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "command_action_response",
@@ -17995,6 +19159,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteincommanderpilotfeature::COMMAND_ACTION_RESPONSE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "command_action_param",
@@ -18006,6 +19171,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteincommanderpilotfeature::COMMAND_ACTION_PARAM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "commerce_settings",
@@ -18017,6 +19183,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::COMMERCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "commission_statement_config",
@@ -18028,6 +19195,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::insurancebrokerage::COMMISSION_STATEMENT_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "comms_service_console_settings",
@@ -18039,6 +19207,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commsb2cserviceconsole::COMMS_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "communication_channel_line",
@@ -18050,6 +19219,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::COMMUNICATION_CHANNEL_LINE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "communication_channel_type",
@@ -18061,6 +19231,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::referralmarketing::COMMUNICATION_CHANNEL_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "communities_settings",
@@ -18072,6 +19243,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::COMMUNITIES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community",
@@ -18083,6 +19255,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::COMMUNITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "reputation_levels",
@@ -18094,6 +19267,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::REPUTATION_LEVELS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chatter_answers_reputation_level",
@@ -18105,6 +19279,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::CHATTER_ANSWERS_REPUTATION_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "idea_reputation_level",
@@ -18116,6 +19291,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::IDEA_REPUTATION_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_template_definition",
@@ -18127,6 +19303,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::COMMUNITY_TEMPLATE_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_template_bundle_info",
@@ -18138,6 +19315,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::COMMUNITY_TEMPLATE_BUNDLE_INFO_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_theme_bundle_info",
@@ -18149,6 +19327,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::COMMUNITY_THEME_BUNDLE_INFO_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "navigation_link_set",
@@ -18160,6 +19339,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NAVIGATION_LINK_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "navigation_menu_item",
@@ -18171,6 +19351,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NAVIGATION_MENU_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "navigation_menu_item_branding",
@@ -18182,6 +19363,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NAVIGATION_MENU_ITEM_BRANDING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "navigation_sub_menu",
@@ -18193,6 +19375,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NAVIGATION_SUB_MENU_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_template_page_setting",
@@ -18204,6 +19387,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::COMMUNITY_TEMPLATE_PAGE_SETTING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_theme_definition",
@@ -18215,6 +19399,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::COMMUNITY_THEME_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_custom_theme_layout_type",
@@ -18226,6 +19411,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::COMMUNITY_CUSTOM_THEME_LAYOUT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_theme_route_override",
@@ -18237,6 +19423,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::COMMUNITY_THEME_ROUTE_OVERRIDE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_theme_setting",
@@ -18248,6 +19435,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::COMMUNITY_THEME_SETTING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "compact_layout",
@@ -18259,6 +19447,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::COMPACT_LAYOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "company_settings",
@@ -18270,6 +19459,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::COMPANY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "fiscal_year_settings",
@@ -18281,6 +19471,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FISCAL_YEAR_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app",
@@ -18292,6 +19483,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CONNECTED_APP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_attribute",
@@ -18303,6 +19495,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CONNECTED_APP_ATTRIBUTE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_canvas_config",
@@ -18314,6 +19507,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CONNECTED_APP_CANVAS_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_ip_range",
@@ -18325,6 +19519,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CONNECTED_APP_IP_RANGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_mobile_detail_config",
@@ -18336,6 +19531,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_oauth_config",
@@ -18347,6 +19543,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_oauth_asset_token",
@@ -18358,6 +19555,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CONNECTED_APP_OAUTH_ASSET_TOKEN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_oauth_id_token",
@@ -18369,6 +19567,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CONNECTED_APP_OAUTH_ID_TOKEN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_oauth_policy",
@@ -18380,6 +19579,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CONNECTED_APP_OAUTH_POLICY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_saml_config",
@@ -18391,6 +19591,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CONNECTED_APP_SAML_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_session_policy",
@@ -18402,6 +19603,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CONNECTED_APP_SESSION_POLICY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_settings",
@@ -18413,6 +19615,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CONNECTED_APP_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "consent_template",
@@ -18424,6 +19627,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dataprivacy::CONSENT_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "consent_template_filter_group",
@@ -18435,6 +19639,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dataprivacy::CONSENT_TEMPLATE_FILTER_GROUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "consent_template_basic_filter",
@@ -18446,6 +19651,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dataprivacy::CONSENT_TEMPLATE_BASIC_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "consent_template_contact_point_filter",
@@ -18457,6 +19663,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dataprivacy::CONSENT_TEMPLATE_CONTACT_POINT_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "consent_template_object_field_filter",
@@ -18468,6 +19675,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dataprivacy::CONSENT_TEMPLATE_OBJECT_FIELD_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "constraint_opt_def",
@@ -18479,6 +19687,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::CONSTRAINT_OPT_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "constraint_opt_def_ai_model",
@@ -18490,6 +19699,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::CONSTRAINT_OPT_DEF_AI_MODEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "constraint_opt_def_data_obj",
@@ -18501,6 +19711,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::CONSTRAINT_OPT_DEF_DATA_OBJ_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_settings",
@@ -18512,6 +19723,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CONTENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_type_bundle",
@@ -18523,6 +19735,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::CONTENT_TYPE_BUNDLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_type_bundle_resource",
@@ -18534,6 +19747,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::CONTENT_TYPE_BUNDLE_RESOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_workspace",
@@ -18545,6 +19759,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::CONTENT_WORKSPACE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_workspace_permission",
@@ -18556,6 +19771,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::CONTENT_WORKSPACE_PERMISSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "contract_settings",
@@ -18567,6 +19783,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CONTRACT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conv_intelligence_signal_rule",
@@ -18578,6 +19795,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conv_intelligence_signal_sub_rule",
@@ -18589,6 +19807,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONV_INTELLIGENCE_SIGNAL_SUB_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_channel_definition",
@@ -18600,6 +19819,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforpartnersonwhatsapp::CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_definition",
@@ -18611,6 +19831,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_constant",
@@ -18622,6 +19843,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_CONSTANT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_constant_composite_value",
@@ -18633,6 +19855,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_CONSTANT_COMPOSITE_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_constant_primitive_value",
@@ -18644,6 +19867,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_CONSTANT_PRIMITIVE_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_handler",
@@ -18655,6 +19879,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_HANDLER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_layout",
@@ -18666,6 +19891,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_LAYOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conv_msg_external_template_version",
@@ -18677,6 +19903,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_layout_item",
@@ -18688,6 +19915,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_LAYOUT_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_layout_composite_value",
@@ -18699,6 +19927,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_LAYOUT_COMPOSITE_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_layout_primitive_value",
@@ -18710,6 +19939,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_LAYOUT_PRIMITIVE_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_merge_field",
@@ -18721,6 +19951,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_MERGE_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_options_parameter",
@@ -18732,6 +19963,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_OPTIONS_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_parameter_composite_details",
@@ -18743,6 +19975,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_parameter_primitive_details",
@@ -18754,6 +19987,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_parameter",
@@ -18765,6 +19999,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::CONVERSATION_MESSAGE_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_vendor_info",
@@ -18776,6 +20011,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforpartnersonwhatsapp::CONVERSATION_VENDOR_INFO_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversational_intelligence_settings",
@@ -18787,6 +20023,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CONVERSATIONAL_INTELLIGENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cors_whitelist_origin",
@@ -18798,6 +20035,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::CORS_WHITELIST_ORIGIN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "course_waitlist_config",
@@ -18809,6 +20047,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::educationcloud::COURSE_WAITLIST_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "criteria_settings",
@@ -18820,6 +20059,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::CRITERIA_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "criteria_setting",
@@ -18831,6 +20071,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::CRITERIA_SETTING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "csp_trusted_site",
@@ -18842,6 +20083,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CSP_TRUSTED_SITE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "currency_settings",
@@ -18853,6 +20095,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CURRENCY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "currency",
@@ -18864,6 +20107,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CURRENCY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_address_field_settings",
@@ -18875,6 +20119,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CUSTOM_ADDRESS_FIELD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_application",
@@ -18886,6 +20131,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::CUSTOM_APPLICATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_action_override",
@@ -18897,6 +20143,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APP_ACTION_OVERRIDE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "action_override",
@@ -18908,6 +20155,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::ACTION_OVERRIDE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_brand",
@@ -18919,6 +20167,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APP_BRAND_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_cloud_console_config",
@@ -18930,6 +20179,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::SERVICE_CLOUD_CONSOLE_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_component_list",
@@ -18941,6 +20191,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APP_COMPONENT_LIST_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "keyboard_shortcuts",
@@ -18952,6 +20203,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::KEYBOARD_SHORTCUTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_shortcut",
@@ -18963,6 +20215,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::CUSTOM_SHORTCUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "default_shortcut",
@@ -18974,6 +20227,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::DEFAULT_SHORTCUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "list_placement",
@@ -18985,6 +20239,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::LIST_PLACEMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_agent_config",
@@ -18996,6 +20251,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::LIVE_AGENT_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "push_notification",
@@ -19007,6 +20263,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::PUSH_NOTIFICATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tab_limit_config",
@@ -19018,6 +20275,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::TAB_LIMIT_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_preferences",
@@ -19029,6 +20287,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APP_PREFERENCES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_profile_action_override",
@@ -19040,6 +20299,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APP_PROFILE_ACTION_OVERRIDE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_action_override",
@@ -19051,6 +20311,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::PROFILE_ACTION_OVERRIDE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_workspace_config",
@@ -19062,6 +20323,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::APP_WORKSPACE_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workspace_mapping",
@@ -19073,6 +20335,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::applications::WORKSPACE_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_application_component",
@@ -19084,6 +20347,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_APPLICATION_COMPONENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_feed_filter",
@@ -19095,6 +20359,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::feed::CUSTOM_FEED_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "feed_filter_criterion",
@@ -19106,6 +20371,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::feed::FEED_FILTER_CRITERION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_field",
@@ -19117,6 +20383,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::CUSTOM_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lookup_filter",
@@ -19128,6 +20395,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::LOOKUP_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_lake_field_attributes",
@@ -19139,6 +20407,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::MKT_DATA_LAKE_FIELD_ATTRIBUTES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_model_field_attributes",
@@ -19150,6 +20419,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::MKT_DATA_MODEL_FIELD_ATTRIBUTES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value_set",
@@ -19161,6 +20431,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::VALUE_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value_set_values_definition",
@@ -19172,6 +20443,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::VALUE_SET_VALUES_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_value",
@@ -19183,6 +20455,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::CUSTOM_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "standard_value",
@@ -19194,6 +20467,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::STANDARD_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value_settings",
@@ -19205,6 +20479,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::VALUE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_help_menu_section",
@@ -19216,6 +20491,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_HELP_MENU_SECTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_help_menu_item",
@@ -19227,6 +20503,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_HELP_MENU_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_index",
@@ -19238,6 +20515,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::CUSTOM_INDEX_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_label",
@@ -19249,6 +20527,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_LABEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_labels",
@@ -19260,6 +20539,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_LABELS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_metadata",
@@ -19271,6 +20551,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_METADATA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_metadata_value",
@@ -19282,6 +20563,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_METADATA_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_notification_type",
@@ -19293,6 +20575,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_NOTIFICATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_notification_action_group",
@@ -19304,6 +20587,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_NOTIFICATION_ACTION_GROUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_notification_action_definition",
@@ -19315,6 +20599,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_NOTIFICATION_ACTION_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_object",
@@ -19326,6 +20611,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::CUSTOM_OBJECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "article_type_channel_display",
@@ -19337,6 +20623,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::ARTICLE_TYPE_CHANNEL_DISPLAY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "article_type_template",
@@ -19348,6 +20635,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::ARTICLE_TYPE_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "metadata_enrichments",
@@ -19359,6 +20647,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::METADATA_ENRICHMENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "metadata_ai_descriptor",
@@ -19370,6 +20659,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::METADATA_AI_DESCRIPTOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_set",
@@ -19381,6 +20671,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::FIELD_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_set_item",
@@ -19392,6 +20683,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::FIELD_SET_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "history_retention_policy",
@@ -19403,6 +20695,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::HISTORY_RETENTION_POLICY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "index",
@@ -19414,6 +20707,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::INDEX_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "index_field",
@@ -19425,6 +20719,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::INDEX_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "list_view",
@@ -19436,6 +20731,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::LIST_VIEW_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "list_view_filter",
@@ -19447,6 +20743,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::LIST_VIEW_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "shared_to",
@@ -19456,6 +20753,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::SHARED_TO_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "marketing_object_index",
@@ -19467,6 +20765,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::MARKETING_OBJECT_INDEX_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "marketing_object_index_field",
@@ -19478,6 +20777,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::MARKETING_OBJECT_INDEX_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_lake_attributes",
@@ -19489,6 +20789,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::MKT_DATA_LAKE_ATTRIBUTES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_model_attributes",
@@ -19500,6 +20801,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::MKT_DATA_MODEL_ATTRIBUTES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_search_layouts",
@@ -19511,6 +20813,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::PROFILE_SEARCH_LAYOUTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_type",
@@ -19522,6 +20825,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::RECORD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_type_picklist_value",
@@ -19533,6 +20837,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::picklists::RECORD_TYPE_PICKLIST_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_layouts",
@@ -19544,6 +20849,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::SEARCH_LAYOUTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sharing_reason",
@@ -19555,6 +20861,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::SHARING_REASON_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sharing_recalculation",
@@ -19566,6 +20873,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::SHARING_RECALCULATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "validation_rule",
@@ -19577,6 +20885,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::VALIDATION_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_link",
@@ -19588,6 +20897,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::WEB_LINK_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_object_binding",
@@ -19599,6 +20909,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::CUSTOM_OBJECT_BINDING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_field_binding",
@@ -19610,6 +20921,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::CUSTOM_FIELD_BINDING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_object_translation",
@@ -19621,6 +20933,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::CUSTOM_OBJECT_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_name_case_value",
@@ -19632,6 +20945,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::OBJECT_NAME_CASE_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_set_translation",
@@ -19643,6 +20957,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::FIELD_SET_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_field_translation",
@@ -19654,6 +20969,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::CUSTOM_FIELD_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lookup_filter_translation",
@@ -19665,6 +20981,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::LOOKUP_FILTER_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "picklist_value_translation",
@@ -19676,6 +20993,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::PICKLIST_VALUE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "layout_translation",
@@ -19687,6 +21005,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::LAYOUT_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "layout_section_translation",
@@ -19698,6 +21017,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::LAYOUT_SECTION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quick_action_translation",
@@ -19709,6 +21029,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::QUICK_ACTION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_type_translation",
@@ -19720,6 +21041,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::RECORD_TYPE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sharing_reason_translation",
@@ -19731,6 +21053,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::SHARING_REASON_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "standard_field_translation",
@@ -19742,6 +21065,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::STANDARD_FIELD_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "validation_rule_translation",
@@ -19753,6 +21077,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::VALIDATION_RULE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_link_translation",
@@ -19764,6 +21089,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::WEB_LINK_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_task_translation",
@@ -19775,6 +21101,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::WORKFLOW_TASK_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_page_web_link",
@@ -19786,6 +21113,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_PAGE_WEB_LINK_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_permission",
@@ -19797,6 +21125,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_PERMISSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_permission_dependency_required",
@@ -19808,6 +21137,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_PERMISSION_DEPENDENCY_REQUIRED_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_preference_page_settings",
@@ -19819,6 +21149,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CUSTOM_PREFERENCE_PAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_site",
@@ -19830,6 +21161,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::CUSTOM_SITE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "site_web_address",
@@ -19841,6 +21173,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::SITE_WEB_ADDRESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "site_iframe_white_list_url",
@@ -19852,6 +21185,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::SITE_IFRAME_WHITE_LIST_URL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "site_redirect_mapping",
@@ -19863,6 +21197,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::SITE_REDIRECT_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_tab",
@@ -19874,6 +21209,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::custommetadata::CUSTOM_TAB_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "customer_data_platform_settings",
@@ -19885,6 +21221,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CUSTOMER_DATA_PLATFORM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "customizable_propensity_scoring_settings",
@@ -19896,6 +21233,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CUSTOMIZABLE_PROPENSITY_SCORING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard",
@@ -19907,6 +21245,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_filter",
@@ -19918,6 +21257,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_filter_option",
@@ -19929,6 +21269,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_FILTER_OPTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_grid_layout",
@@ -19940,6 +21281,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_GRID_LAYOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_grid_component",
@@ -19951,6 +21293,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_GRID_COMPONENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_component",
@@ -19962,6 +21305,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_COMPONENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chart_summary",
@@ -19973,6 +21317,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::CHART_SUMMARY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_component_content",
@@ -19984,6 +21329,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_COMPONENT_CONTENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_dynamic_value",
@@ -19995,6 +21341,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_DYNAMIC_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_filter_column",
@@ -20006,6 +21353,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_FILTER_COLUMN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_table_column",
@@ -20017,6 +21365,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_TABLE_COLUMN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_flex_table_component_properties",
@@ -20028,6 +21377,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_FLEX_TABLE_COMPONENT_PROPERTIES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_component_column",
@@ -20039,6 +21389,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_COMPONENT_COLUMN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_component_sort_info",
@@ -20050,6 +21401,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_COMPONENT_SORT_INFO_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_component_grouping_sort_properties",
@@ -20061,6 +21413,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_COMPONENT_GROUPING_SORT_PROPERTIES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_component_grouping_sort",
@@ -20072,6 +21425,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_COMPONENT_GROUPING_SORT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_component_section",
@@ -20083,6 +21437,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_COMPONENT_SECTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_calc_insight_template",
@@ -20094,6 +21449,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CALC_INSIGHT_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_category_group",
@@ -20105,6 +21461,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CATEGORY_GROUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_category",
@@ -20116,6 +21473,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_usage",
@@ -20127,6 +21485,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::OBJECT_USAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_clean_room_provider",
@@ -20138,6 +21497,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CLEAN_ROOM_PROVIDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connection_param_tmpl",
@@ -20149,6 +21509,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CONNECTION_PARAM_TMPL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector",
@@ -20160,6 +21521,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CONNECTOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_attribute",
@@ -20171,6 +21533,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CONNECTOR_ATTRIBUTE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_attribute_opt",
@@ -20182,6 +21545,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CONNECTOR_ATTRIBUTE_OPT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "localized_value",
@@ -20193,6 +21557,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::LOCALIZED_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_error",
@@ -20204,6 +21569,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CONNECTOR_ERROR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_ingest_api",
@@ -20215,6 +21581,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CONNECTOR_INGEST_API_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_s_3",
@@ -20226,6 +21593,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_CONNECTOR_S_3_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_dot_com_settings",
@@ -20237,6 +21605,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::DATA_DOT_COM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_kit_object_dependency",
@@ -20248,6 +21617,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_KIT_OBJECT_DEPENDENCY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_kit_object_template",
@@ -20259,6 +21629,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_KIT_OBJECT_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_mapper_definition",
@@ -20270,6 +21641,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::DATA_MAPPER_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_mapper_definition_item",
@@ -20281,6 +21653,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_mask_policy",
@@ -20292,6 +21665,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datamaskuser::DATA_MASK_POLICY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_mask_settings",
@@ -20303,6 +21677,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::DATA_MASK_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_object_build_org_template",
@@ -20314,6 +21689,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_OBJECT_BUILD_ORG_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_object_search_index_conf",
@@ -20325,6 +21701,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_OBJECT_SEARCH_INDEX_CONF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_package_kit_definition",
@@ -20336,6 +21713,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_PACKAGE_KIT_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_package_kit_object",
@@ -20347,6 +21725,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_PACKAGE_KIT_OBJECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_source",
@@ -20358,6 +21737,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_SOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_source_bundle_definition",
@@ -20369,6 +21749,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_SOURCE_BUNDLE_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_source_field",
@@ -20380,6 +21761,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_SOURCE_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_source_object",
@@ -20391,6 +21773,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_SOURCE_OBJECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_source_tenant",
@@ -20402,6 +21785,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_SOURCE_TENANT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_src_data_model_field_map",
@@ -20413,6 +21797,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_SRC_DATA_MODEL_FIELD_MAP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_stream_definition",
@@ -20424,6 +21809,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_STREAM_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_connection_src_param",
@@ -20435,6 +21821,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MKT_DATA_CONNECTION_SRC_PARAM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_stream_template",
@@ -20446,6 +21833,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_STREAM_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "debug_level",
@@ -20457,6 +21845,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::DEBUG_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_event_subscriber_config",
@@ -20468,6 +21857,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::platformevents::PLATFORM_EVENT_SUBSCRIBER_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "pipeline_insp_metric_config",
@@ -20479,6 +21869,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mediaanalytics::PIPELINE_INSP_METRIC_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "virtual_visit_config",
@@ -20490,6 +21881,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteindocreader::VIRTUAL_VISIT_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mobile_security_policy",
@@ -20501,6 +21893,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mobilesecurity::MOBILE_SECURITY_POLICY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "learning_achievement_config",
@@ -20512,6 +21905,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::educationcloud::LEARNING_ACHIEVEMENT_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_alert_data_source",
@@ -20523,6 +21917,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::associationengine::RECORD_ALERT_DATA_SOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "document_category",
@@ -20534,6 +21929,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::benefitmanagement::DOCUMENT_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rec_alrt_data_src_exp_set_def",
@@ -20545,6 +21941,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::associationengine::REC_ALRT_DATA_SRC_EXP_SET_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_op_plan_eligibility_config",
@@ -20556,6 +21953,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::serviceplanner::GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "employee_data_sync_profile",
@@ -20567,6 +21965,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::employeemanagement::EMPLOYEE_DATA_SYNC_PROFILE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "employee_data_sync_field",
@@ -20578,6 +21977,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::employeemanagement::EMPLOYEE_DATA_SYNC_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "registered_external_service",
@@ -20589,6 +21989,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::highscaleorders::REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_field_display",
@@ -20600,6 +22001,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::b2ccommercegmv::CUSTOM_FIELD_DISPLAY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_preview_message_tab_def",
@@ -20611,6 +22013,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commercebuyermessaging::UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "accounting_field_mapping",
@@ -20622,6 +22025,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accountingsubledgergrowthedition::ACCOUNTING_FIELD_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_mgmt_knwlg_artcl_config",
@@ -20633,6 +22037,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::emergencymanagement::SERVICE_MGMT_KNWLG_ARTCL_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_alert_template",
@@ -20644,6 +22049,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::associationengine::RECORD_ALERT_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "related_record_access_def",
@@ -20655,6 +22061,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accesspropagation::RELATED_RECORD_ACCESS_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "related_record_access_fltr",
@@ -20666,6 +22073,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accesspropagation::RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "related_record_access_map",
@@ -20677,6 +22085,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accesspropagation::RELATED_RECORD_ACCESS_MAP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mob_security_cert_pin_config",
@@ -20688,6 +22097,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mobilesecurity::MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actionable_list_definition",
@@ -20699,6 +22109,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::consentbannersettings::ACTIONABLE_LIST_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actionable_list_dataset_column",
@@ -20710,6 +22121,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::consentbannersettings::ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actionable_list_member_status",
@@ -20721,6 +22133,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::consentbannersettings::ACTIONABLE_LIST_MEMBER_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "care_provider_search_config",
@@ -20732,6 +22145,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genaiassessmentquestions::CARE_PROVIDER_SEARCH_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "care_system_field_mapping",
@@ -20743,6 +22157,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genaiassessmentquestions::CARE_SYSTEM_FIELD_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "care_limit_type",
@@ -20754,6 +22169,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genaiassessmentquestions::CARE_LIMIT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assessment_configuration",
@@ -20765,6 +22181,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assessments::ASSESSMENT_CONFIGURATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "care_provider_affl_role_config",
@@ -20776,6 +22193,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genaiassessmentquestions::CARE_PROVIDER_AFFL_ROLE_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "portal_delegable_permission_set",
@@ -20787,6 +22205,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commonprm::PORTAL_DELEGABLE_PERMISSION_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "related_record_assoc_criteria",
@@ -20798,6 +22217,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::RELATED_RECORD_ASSOC_CRITERIA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "document_category_document_type",
@@ -20809,6 +22229,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::benefitmanagement::DOCUMENT_CATEGORY_DOCUMENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "statistical_deal_insights_settings",
@@ -20820,6 +22241,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::STATISTICAL_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_configurator_settings",
@@ -20831,6 +22253,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commercerlmsubscription::PRODUCT_CONFIGURATOR_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_import_management_settings",
@@ -20842,6 +22265,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::DATA_IMPORT_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "unified_sales_intelligence_settings",
@@ -20853,6 +22277,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dealintelligence::UNIFIED_SALES_INTELLIGENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workforce_engagement_settings",
@@ -20864,6 +22289,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::serviceworkforcemanagement::WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_mgmt_knwlg_artcl_config_settings",
@@ -20875,6 +22301,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::emergencymanagement::SERVICE_MGMT_KNWLG_ARTCL_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "claim_mgmt_foundation_enabled_settings",
@@ -20886,6 +22313,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::claimmgmtfoundation::CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "paynow_starter_upgrade_enabled_settings",
@@ -20897,6 +22325,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::easytrialheaderallowed::PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_copilot_settings",
@@ -20908,6 +22337,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EINSTEIN_COPILOT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ms_teams_app_settings",
@@ -20919,6 +22349,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::MS_TEAMS_APP_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_cloud_notification_orchestrator_settings",
@@ -20930,6 +22361,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::multichannelnotificationsfeature::SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_constraints_settings",
@@ -20941,6 +22373,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commercerlmsubscription::INDUSTRIES_CONSTRAINTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_itsm_change_management_settings",
@@ -20952,6 +22385,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SERVICE_ITSM_CHANGE_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "media_ad_sales_settings",
@@ -20963,6 +22397,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mediacloud::MEDIA_AD_SALES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_pricing_settings",
@@ -20974,6 +22409,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::brokerage::INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "branch_management_settings",
@@ -20985,6 +22421,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::BRANCH_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_forms_settings",
@@ -20996,6 +22433,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::DYNAMIC_FORMS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "code_builder_settings",
@@ -21007,6 +22445,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CODE_BUILDER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_rep_assistant_settings",
@@ -21018,6 +22457,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SERVICE_REP_ASSISTANT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_context_settings",
@@ -21029,6 +22469,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::INDUSTRIES_CONTEXT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_ls_commercial_settings",
@@ -21040,6 +22481,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genaiassessmentquestions::INDUSTRIES_LS_COMMERCIAL_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "include_est_tax_in_quote_cpq_settings",
@@ -21051,6 +22493,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commercerlmsubscription::INCLUDE_EST_TAX_IN_QUOTE_CPQ_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_service_integration_settings",
@@ -21062,6 +22505,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::CONVERSATION_SERVICE_INTEGRATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_ai_settings",
@@ -21073,6 +22517,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforhealthcloudaddon::EINSTEIN_AI_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_gamification_settings",
@@ -21084,6 +22529,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::b2bloyaltymanagement::INDUSTRIES_GAMIFICATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_event_settings",
@@ -21095,6 +22541,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PLATFORM_EVENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "referral_management_settings",
@@ -21106,6 +22553,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::REFERRAL_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "association_engine_settings",
@@ -21117,6 +22565,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::ASSOCIATION_ENGINE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "security_hub_settings",
@@ -21128,6 +22577,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SECURITY_HUB_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_usage_settings",
@@ -21139,6 +22589,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::insurancebrokerage::INDUSTRIES_USAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "media_agent_settings",
@@ -21150,6 +22601,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mediacloud::MEDIA_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "org_settings",
@@ -21161,6 +22613,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ORG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agentforce_for_developers_settings",
@@ -21172,6 +22625,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::AGENTFORCE_FOR_DEVELOPERS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "include_est_tax_in_quote_settings",
@@ -21183,6 +22637,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::revsubscriptionmanagement::INCLUDE_EST_TAX_IN_QUOTE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sales_deal_agent_settings",
@@ -21194,6 +22649,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::salesaccountmanagement::SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "referral_marketing_settings",
@@ -21205,6 +22661,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::referralmarketing::REFERRAL_MARKETING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sequence_service_settings",
@@ -21216,6 +22673,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::billingadvanced::SEQUENCE_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "account_plan_settings",
@@ -21227,6 +22685,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accountplans::ACCOUNT_PLAN_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agent_platform_settings",
@@ -21238,6 +22697,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::AGENT_PLATFORM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "payments_management_enabled_settings",
@@ -21249,6 +22709,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PAYMENTS_MANAGEMENT_ENABLED_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "brand_kit_settings",
@@ -21260,6 +22721,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::brandkit::BRAND_KIT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agentforce_account_management_settings",
@@ -21271,6 +22733,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::salesaccountmanagement::AGENTFORCE_ACCOUNT_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_gpt_settings",
@@ -21282,6 +22745,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforhealthcloudaddon::EINSTEIN_GPT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_web_ide_settings",
@@ -21293,6 +22757,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PLATFORM_WEB_IDE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_ai_recommendations_settings",
@@ -21304,6 +22769,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SERVICE_AI_RECOMMENDATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "insurance_underwriter_settings",
@@ -21315,6 +22781,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INSURANCE_UNDERWRITER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_slack_settings",
@@ -21326,6 +22793,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PLATFORM_SLACK_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "missionforce_settings",
@@ -21337,6 +22805,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::MISSIONFORCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "revenue_management_settings",
@@ -21348,6 +22817,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commercerlmsubscription::REVENUE_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_generation_settings",
@@ -21359,6 +22829,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_GENERATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_fulfillment_orchestrator_settings",
@@ -21370,6 +22841,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commercerlmsubscription::DYNAMIC_FULFILLMENT_ORCHESTRATOR_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mail_merge_settings",
@@ -21381,6 +22853,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::MAIL_MERGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "accounting_settings",
@@ -21392,6 +22865,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::accountingsubledgergrowthedition::ACCOUNTING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "collections_dashboard_settings",
@@ -21403,6 +22877,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::revsubscriptionmanagement::COLLECTIONS_DASHBOARD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "setup_copilot_settings",
@@ -21414,6 +22889,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SETUP_COPILOT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inv_late_pymnt_risk_calc_settings",
@@ -21425,6 +22901,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::revsubscriptionmanagement::INV_LATE_PYMNT_RISK_CALC_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "thunderbird_voice_settings",
@@ -21436,6 +22913,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::THUNDERBIRD_VOICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_process_settings",
@@ -21447,6 +22925,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::b2cloyaltymanagementplus::SERVICE_PROCESS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mce_transformations_settings",
@@ -21458,6 +22937,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::MCE_TRANSFORMATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sales_cloud_surfaces_settings",
@@ -21469,6 +22949,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SALES_CLOUD_SURFACES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sce_global_model_opt_out_settings",
@@ -21480,6 +22961,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SCE_GLOBAL_MODEL_OPT_OUT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "admin_success_settings",
@@ -21491,6 +22973,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ADMIN_SUCCESS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sandbox_settings",
@@ -21502,6 +22985,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SANDBOX_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prm_core_settings",
@@ -21513,6 +22997,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PRM_CORE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dx_global_terms_settings",
@@ -21524,6 +23009,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::DX_GLOBAL_TERMS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rebate_and_accrual_mgmt_advncd_settings",
@@ -21535,6 +23021,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::rebateandaccrualmgmtadvncd::REBATE_AND_ACCRUAL_MGMT_ADVNCD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "interest_tagging_settings",
@@ -21546,6 +23033,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::INTEREST_TAGGING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dc_opportunity_scoring_settings",
@@ -21557,6 +23045,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::DC_OPPORTUNITY_SCORING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_rating_settings",
@@ -21568,6 +23057,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commercerlmsubscription::INDUSTRIES_RATING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "evf_settings",
@@ -21579,6 +23069,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EVF_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "security_agent_settings",
@@ -21590,6 +23081,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SECURITY_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "source_tracking_settings",
@@ -21601,6 +23093,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SOURCE_TRACKING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_bundle_settings",
@@ -21612,6 +23105,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::UI_BUNDLE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "spiff_settings",
@@ -21623,6 +23117,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SPIFF_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dev_hub_settings",
@@ -21634,6 +23129,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::DEV_HUB_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_loyalty_settings",
@@ -21645,6 +23141,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::b2bloyaltymanagement::INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_3_settings",
@@ -21656,6 +23153,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nftcloudentities::WEB_3_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_unified_promotions_settings",
@@ -21667,6 +23165,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::globalpromotionsmgmtbasic::INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_analytics_settings",
@@ -21678,6 +23177,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::APP_ANALYTICS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tmf_outbound_notification_settings",
@@ -21689,6 +23189,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commscloud::TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "maps_and_location_settings",
@@ -21700,6 +23201,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::MAPS_AND_LOCATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "large_quotesand_orders_for_rlm_settings",
@@ -21711,6 +23213,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commercerlmsubscription::LARGE_QUOTESAND_ORDERS_FOR_RLM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "online_sales_settings",
@@ -21722,6 +23225,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ONLINE_SALES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "delegate_access_data_set",
@@ -21733,6 +23237,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::educationcloud::DELEGATE_ACCESS_DATA_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "delegate_access_def",
@@ -21744,6 +23249,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::educationcloud::DELEGATE_ACCESS_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "delegate_accs_data_set_obj",
@@ -21755,6 +23261,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::educationcloud::DELEGATE_ACCS_DATA_SET_OBJ_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "delegate_group",
@@ -21766,6 +23273,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::delegateaccess::DELEGATE_GROUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deployment_settings",
@@ -21777,6 +23285,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::DEPLOYMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dgt_asset_mgmt_provider",
@@ -21788,6 +23297,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::digitalassetmanagement::DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dgt_asset_mgmt_prvd_lght_cpnt",
@@ -21799,6 +23309,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::digitalassetmanagement::DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dictionaries_settings",
@@ -21810,6 +23321,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::DICTIONARIES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dictionary",
@@ -21821,6 +23333,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::DICTIONARY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "digital_experience_bundle",
@@ -21832,6 +23345,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::digitalexperience::DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "digital_experience_folder_shares",
@@ -21843,6 +23357,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::digitalexperience::DIGITAL_EXPERIENCE_FOLDER_SHARES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "digital_experience_folder_share",
@@ -21854,6 +23369,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::digitalexperience::DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "shared_with",
@@ -21865,6 +23381,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::digitalexperience::SHARED_WITH_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "digital_experience_module_collection",
@@ -21876,6 +23393,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::digitalexperience::DIGITAL_EXPERIENCE_MODULE_COLLECTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "digital_experience_module",
@@ -21887,6 +23405,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::digitalexperience::DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "digital_experience",
@@ -21898,6 +23417,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::digitalexperience::DIGITAL_EXPERIENCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "metadata_with_content",
@@ -21909,6 +23429,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::METADATA_WITH_CONTENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_class",
@@ -21920,6 +23441,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::APEX_CLASS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_component",
@@ -21931,6 +23453,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::APEX_COMPONENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_page",
@@ -21942,6 +23465,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::APEX_PAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_trigger",
@@ -21953,6 +23477,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::APEX_TRIGGER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "certificate",
@@ -21964,6 +23489,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::CERTIFICATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_asset",
@@ -21975,6 +23501,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::CONTENT_ASSET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_asset_relationships",
@@ -21986,6 +23513,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::CONTENT_ASSET_RELATIONSHIPS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_asset_link",
@@ -21997,6 +23525,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::CONTENT_ASSET_LINK_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_asset_versions",
@@ -22008,6 +23537,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::CONTENT_ASSET_VERSIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_asset_version",
@@ -22019,6 +23549,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::CONTENT_ASSET_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_weave_resource",
@@ -22030,6 +23561,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::DATA_WEAVE_RESOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_ai_model",
@@ -22041,6 +23573,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_AI_MODEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_model_field",
@@ -22052,6 +23585,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_MODEL_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_model_transform",
@@ -22063,6 +23597,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_MODEL_TRANSFORM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_story",
@@ -22074,6 +23609,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_STORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_story_outcome",
@@ -22085,6 +23621,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_STORY_OUTCOME_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "document",
@@ -22096,6 +23633,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::DOCUMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "eclair_geo_data",
@@ -22107,6 +23645,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::visualization::ECLAIR_GEO_DATA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "eclair_map",
@@ -22118,6 +23657,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::visualization::ECLAIR_MAP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_template",
@@ -22129,6 +23669,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::EMAIL_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "attachment",
@@ -22140,6 +23681,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::ATTACHMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_service_mobile_extension",
@@ -22151,6 +23693,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fieldservicemobileextension::FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inbound_certificate",
@@ -22162,6 +23705,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mutualauthentication::INBOUND_CERTIFICATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "network_branding",
@@ -22173,6 +23717,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::NETWORK_BRANDING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "orchestration",
@@ -22184,6 +23729,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::orchestration::ORCHESTRATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scontrol",
@@ -22195,6 +23741,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::SCONTROL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "site_dot_com",
@@ -22206,6 +23753,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::SITE_DOT_COM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "static_resource",
@@ -22217,6 +23765,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::apex::STATIC_RESOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_plugin",
@@ -22228,6 +23777,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiplugin::UI_PLUGIN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "user_auth_certificate",
@@ -22239,6 +23789,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::useraccess::USER_AUTH_CERTIFICATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_dashboard",
@@ -22250,6 +23801,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_DASHBOARD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_component",
@@ -22261,6 +23813,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_COMPONENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_dataflow",
@@ -22272,6 +23825,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_DATAFLOW_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_lens",
@@ -22283,6 +23837,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_LENS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_recipe",
@@ -22294,6 +23849,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_RECIPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "digital_wallet_settings",
@@ -22305,6 +23861,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::DIGITAL_WALLET_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "disco_settings",
@@ -22316,6 +23873,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::DISCO_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_goal",
@@ -22327,6 +23885,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_GOAL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_deployed_model",
@@ -22338,6 +23897,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_field_map",
@@ -22349,6 +23909,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_FIELD_MAP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_filter",
@@ -22360,6 +23921,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_filter_value",
@@ -22371,6 +23933,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_FILTER_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_prescribable_field",
@@ -22382,6 +23945,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_PRESCRIBABLE_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_custom_prescribable_field_definition",
@@ -22393,6 +23957,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_CUSTOM_PRESCRIBABLE_FIELD_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_model_card",
@@ -22404,6 +23969,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_MODEL_CARD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_goal_outcome",
@@ -22415,6 +23981,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cganalytics::DISCOVERY_GOAL_OUTCOME_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_settings",
@@ -22426,6 +23993,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::DISCOVERY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "doc_proc_definition",
@@ -22437,6 +24005,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::DOC_PROC_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "doc_proc_definition_ver",
@@ -22448,6 +24017,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::DOC_PROC_DEFINITION_VER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "document_checklist_settings",
@@ -22459,6 +24029,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::DOCUMENT_CHECKLIST_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "document_extraction_def",
@@ -22470,6 +24041,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforhealthcloudaddon::DOCUMENT_EXTRACTION_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "document_extraction_def_ver",
@@ -22481,6 +24053,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforhealthcloudaddon::DOCUMENT_EXTRACTION_DEF_VER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "document_extraction_def_step",
@@ -22492,6 +24065,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforhealthcloudaddon::DOCUMENT_EXTRACTION_DEF_STEP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "document_extrct_def_proc_fldr",
@@ -22503,6 +24077,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforhealthcloudaddon::DOCUMENT_EXTRCT_DEF_PROC_FLDR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "document_type",
@@ -22514,6 +24089,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::DOCUMENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "drip_feed_config_settings",
@@ -22525,6 +24101,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::DRIP_FEED_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dsar_policy",
@@ -22536,6 +24113,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dataprivacy::DSAR_POLICY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "duplicate_rule",
@@ -22547,6 +24125,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::DUPLICATE_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "duplicate_rule_filter",
@@ -22558,6 +24137,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::DUPLICATE_RULE_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "duplicate_rule_match_rule",
@@ -22569,6 +24149,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::DUPLICATE_RULE_MATCH_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_mapping",
@@ -22580,6 +24161,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::OBJECT_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_mapping_field",
@@ -22591,6 +24173,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::OBJECT_MAPPING_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_gantt_settings",
@@ -22602,6 +24185,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::DYNAMIC_GANTT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_gantt",
@@ -22613,6 +24197,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::DYNAMIC_GANTT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_definition",
@@ -22624,6 +24209,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_version",
@@ -22635,6 +24221,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_data_source",
@@ -22646,6 +24233,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_DATA_SOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_element_def",
@@ -22657,6 +24245,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dyn_ui_card_elmnt_action_def",
@@ -22668,6 +24257,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dyn_ui_card_elmnt_actn_dtasrc",
@@ -22679,6 +24269,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYN_UI_CARD_ELMNT_ACTN_DTASRC_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_event_def",
@@ -22690,6 +24281,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dyn_ui_card_event_action_def",
@@ -22701,6 +24293,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dyn_ui_card_evnt_action_dtasrc",
@@ -22712,6 +24305,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYN_UI_CARD_EVNT_ACTION_DTASRC_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_target",
@@ -22723,6 +24317,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_TARGET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_ui_card_variable",
@@ -22734,6 +24329,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "eac_settings",
@@ -22745,6 +24341,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EAC_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "easy_freemium_settings",
@@ -22756,6 +24353,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EASY_FREEMIUM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "easy_suites_invoicing_settings",
@@ -22767,6 +24365,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EASY_SUITES_INVOICING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_agent_settings",
@@ -22778,6 +24377,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::caseclassification::EINSTEIN_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_assistant_settings",
@@ -22789,6 +24389,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteinassistant::EINSTEIN_ASSISTANT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_deal_insights_settings",
@@ -22800,6 +24401,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::EINSTEIN_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_document_capture_settings",
@@ -22811,6 +24413,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EINSTEIN_DOCUMENT_CAPTURE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_gpt_sales_emails_settings",
@@ -22822,6 +24425,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EINSTEIN_GPT_SALES_EMAILS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_administration_settings",
@@ -22833,6 +24437,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EMAIL_ADMINISTRATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_authorization_settings",
@@ -22844,6 +24449,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EMAIL_AUTHORIZATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_integration_settings",
@@ -22855,6 +24461,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EMAIL_INTEGRATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_services_function",
@@ -22866,6 +24473,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::EMAIL_SERVICES_FUNCTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_services_address",
@@ -22877,6 +24485,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::EMAIL_SERVICES_ADDRESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_template_settings",
@@ -22888,6 +24497,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EMAIL_TEMPLATE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_branding",
@@ -22899,6 +24509,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_BRANDING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_config",
@@ -22910,6 +24521,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_appointment_settings",
@@ -22921,6 +24533,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_APPOINTMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_custom_component",
@@ -22932,6 +24545,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_CUSTOM_COMPONENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_customization",
@@ -22943,6 +24557,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::EMBEDDED_SERVICE_CUSTOMIZATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_resource",
@@ -22954,6 +24569,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::EMBEDDED_SERVICE_RESOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_flow_config",
@@ -22965,6 +24581,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_FLOW_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_flow",
@@ -22976,6 +24593,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_FLOW_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_form",
@@ -22987,6 +24605,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_FORM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_form_field",
@@ -22998,6 +24617,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_layout",
@@ -23009,6 +24629,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_LAYOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_layout_rule",
@@ -23020,6 +24641,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_LAYOUT_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_messaging_channel",
@@ -23031,6 +24653,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embd_msg_channel_invitation_condition",
@@ -23042,6 +24665,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::EMBD_MSG_CHANNEL_INVITATION_CONDITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_live_agent",
@@ -23053,6 +24677,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_quick_action",
@@ -23064,6 +24689,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::EMBEDDED_SERVICE_QUICK_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_menu_settings",
@@ -23075,6 +24701,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EMBEDDED_SERVICE_MENU_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_service_menu_item",
@@ -23086,6 +24713,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EMBEDDED_SERVICE_MENU_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "emergency_settings",
@@ -23097,6 +24725,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::EMERGENCY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "emp_svc_invocable_action_def",
@@ -23108,6 +24737,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::invocable::EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "employee_field_access_settings",
@@ -23119,6 +24749,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EMPLOYEE_FIELD_ACCESS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "employee_user_settings",
@@ -23130,6 +24761,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EMPLOYEE_USER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "encryption_key_settings",
@@ -23141,6 +24773,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ENCRYPTION_KEY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "engmt_channel_type_config",
@@ -23152,6 +24785,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channels::ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enhanced_notes_settings",
@@ -23163,6 +24797,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ENHANCED_NOTES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enterprise_api_settings",
@@ -23174,6 +24809,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ENTERPRISE_API_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "entitlement_process",
@@ -23185,6 +24821,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::ENTITLEMENT_PROCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "entitlement_rule",
@@ -23196,6 +24833,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::ENTITLEMENT_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "entitlement_process_milestone_item",
@@ -23207,6 +24845,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "milestone_completion_criteria",
@@ -23218,6 +24857,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::MILESTONE_COMPLETION_CRITERIA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "milestone_pause_criteria",
@@ -23229,6 +24869,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::MILESTONE_PAUSE_CRITERIA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "entitlement_process_milestone_time_trigger",
@@ -23240,6 +24881,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::ENTITLEMENT_PROCESS_MILESTONE_TIME_TRIGGER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "entitlement_settings",
@@ -23251,6 +24893,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ENTITLEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "entitlement_template",
@@ -23262,6 +24905,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::ENTITLEMENT_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "escalation_rule",
@@ -23273,6 +24917,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::ESCALATION_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "escalation_rules",
@@ -23284,6 +24929,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::ESCALATION_RULES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "essentials_settings",
@@ -23295,6 +24941,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ESSENTIALS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "event_log_object_settings",
@@ -23306,6 +24953,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eventlogfile::EVENT_LOG_OBJECT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "event_log_object",
@@ -23317,6 +24965,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eventlogfile::EVENT_LOG_OBJECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "event_relay_config",
@@ -23328,6 +24977,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::EVENT_RELAY_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "event_settings",
@@ -23339,6 +24989,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EVENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "evidence_mgmt_settings",
@@ -23350,6 +25001,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EVIDENCE_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "experience_bundle",
@@ -23361,6 +25013,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::EXPERIENCE_BUNDLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "experience_resources",
@@ -23372,6 +25025,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::EXPERIENCE_RESOURCES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "experience_resource",
@@ -23383,6 +25037,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::EXPERIENCE_RESOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "experience_bundle_settings",
@@ -23394,6 +25049,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXPERIENCE_BUNDLE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "experience_container",
@@ -23405,6 +25061,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::EXPERIENCE_CONTAINER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "experience_property_type_bundle",
@@ -23416,6 +25073,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::EXPERIENCE_PROPERTY_TYPE_BUNDLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "experience_property_type_bundle_resource",
@@ -23427,6 +25085,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::experience::EXPERIENCE_PROPERTY_TYPE_BUNDLE_RESOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ext_conv_participant_integ_def",
@@ -23438,6 +25097,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_conversation_bot_def",
@@ -23449,6 +25109,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::EXTERNAL_CONVERSATION_BOT_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ext_data_tran_field_template",
@@ -23460,6 +25121,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::EXT_DATA_TRAN_FIELD_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ext_data_tran_object_template",
@@ -23471,6 +25133,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::EXT_DATA_TRAN_OBJECT_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_auth_identity_provider",
@@ -23482,6 +25145,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTERNAL_AUTH_IDENTITY_PROVIDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_auth_identity_provider_parameter",
@@ -23493,6 +25157,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTERNAL_AUTH_IDENTITY_PROVIDER_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_client_app_settings",
@@ -23504,6 +25169,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTERNAL_CLIENT_APP_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_client_application",
@@ -23515,6 +25181,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_credential",
@@ -23526,6 +25193,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::EXTERNAL_CREDENTIAL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_credential_parameter",
@@ -23537,6 +25205,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_data_connector",
@@ -23548,6 +25217,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTERNAL_DATA_CONNECTOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_data_tran_object",
@@ -23559,6 +25229,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTERNAL_DATA_TRAN_OBJECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_data_tran_field",
@@ -23570,6 +25241,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_data_source",
@@ -23581,6 +25253,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::EXTERNAL_DATA_SOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_http_header",
@@ -23592,6 +25265,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::CUSTOM_HTTP_HEADER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_data_src_descriptor",
@@ -23603,6 +25277,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_service_registration",
@@ -23614,6 +25289,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_service_operation",
@@ -23625,6 +25301,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::EXTERNAL_SERVICE_OPERATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_canvas_settings",
@@ -23636,6 +25313,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTL_CLNT_APP_CANVAS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_configurable_policies",
@@ -23647,6 +25325,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_global_oauth_settings",
@@ -23658,6 +25337,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTL_CLNT_APP_GLOBAL_OAUTH_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_app_id_token_config",
@@ -23669,6 +25349,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTERNAL_APP_ID_TOKEN_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_mobile_configurable_policies",
@@ -23680,6 +25361,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_MOBILE_CONFIGURABLE_POLICIES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_mobile_settings",
@@ -23691,6 +25373,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTL_CLNT_APP_MOBILE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_notification_settings",
@@ -23702,6 +25385,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTL_CLNT_APP_NOTIFICATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_notification_type",
@@ -23713,6 +25397,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTL_CLNT_APP_NOTIFICATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_oauth_configurable_policies",
@@ -23724,6 +25409,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_oauth_policies_attribute",
@@ -23735,6 +25421,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_OAUTH_POLICIES_ATTRIBUTE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_oauth_security_settings",
@@ -23746,6 +25433,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTL_CLNT_APP_OAUTH_SECURITY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_oauth_security_token_ip_range",
@@ -23757,6 +25445,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTL_CLNT_APP_OAUTH_SECURITY_TOKEN_IP_RANGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_oauth_settings",
@@ -23768,6 +25457,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTL_CLNT_APP_OAUTH_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_oauth_settings_attribute",
@@ -23779,6 +25469,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTL_CLNT_APP_OAUTH_SETTINGS_ATTRIBUTE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_oauth_ip_range",
@@ -23790,6 +25481,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTL_CLNT_APP_OAUTH_IP_RANGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_push_configurable_policies",
@@ -23801,6 +25493,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_PUSH_CONFIGURABLE_POLICIES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_push_settings",
@@ -23812,6 +25505,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTL_CLNT_APP_PUSH_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_android_push_config",
@@ -23823,6 +25517,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTL_CLNT_APP_ANDROID_PUSH_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_apple_push_config",
@@ -23834,6 +25529,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::EXTL_CLNT_APP_APPLE_PUSH_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_saml_configurable_policies",
@@ -23845,6 +25541,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extl_clnt_app_saml_configurable_policies_attribute",
@@ -23856,6 +25553,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::externalapps::EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_ATTRIBUTE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_restriction_rule",
@@ -23867,6 +25565,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fieldmappings::FIELD_RESTRICTION_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_service_mobile_config",
@@ -23878,6 +25577,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_service_settings",
@@ -23889,6 +25589,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FIELD_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_mapping_item",
@@ -23900,6 +25601,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::OBJECT_MAPPING_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_src_trgt_relationship",
@@ -23911,6 +25613,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fieldmappings::FIELD_SRC_TRGT_RELATIONSHIP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "file_upload_and_download_security_settings",
@@ -23922,6 +25625,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FILE_UPLOAD_AND_DOWNLOAD_SECURITY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "file_type_disposition_assignment_bean",
@@ -23933,6 +25637,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FILE_TYPE_DISPOSITION_ASSIGNMENT_BEAN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "files_connect_settings",
@@ -23944,6 +25649,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FILES_CONNECT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "financial_app_ui_config",
@@ -23955,6 +25661,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservices::FINANCIAL_APP_UI_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "financial_app_ui_tab_config",
@@ -23966,6 +25673,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservices::FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "financial_app_ui_tab_cpnt_config",
@@ -23977,6 +25685,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservices::FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "financial_evaluation_def",
@@ -23988,6 +25697,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservices::FINANCIAL_EVALUATION_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "financial_portfolio_ui_config",
@@ -23999,6 +25709,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteinforfinancialservices::FINANCIAL_PORTFOLIO_UI_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexcard_definition",
@@ -24010,6 +25721,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::FLEXCARD_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexcard_property_set_config",
@@ -24021,6 +25733,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integration_procedure_property_set_config",
@@ -24032,6 +25745,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_script_property_set_config",
@@ -24043,6 +25757,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::OMNI_SCRIPT_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexcard_state_property_set_config",
@@ -24054,6 +25769,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexi_page",
@@ -24065,6 +25781,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FLEXI_PAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexi_page_event",
@@ -24076,6 +25793,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FLEXI_PAGE_EVENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexi_page_event_source_property",
@@ -24087,6 +25805,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FLEXI_PAGE_EVENT_SOURCE_PROPERTY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexi_page_event_target",
@@ -24098,6 +25817,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexi_page_event_property_mapping",
@@ -24109,6 +25829,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FLEXI_PAGE_EVENT_PROPERTY_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexi_page_event_target_property",
@@ -24120,6 +25841,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FLEXI_PAGE_EVENT_TARGET_PROPERTY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexi_page_region",
@@ -24131,6 +25853,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FLEXI_PAGE_REGION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "item_instance",
@@ -24142,6 +25865,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::ITEM_INSTANCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "component_instance",
@@ -24153,6 +25877,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::COMPONENT_INSTANCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "component_instance_property",
@@ -24164,6 +25889,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "component_instance_property_list",
@@ -24175,6 +25901,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::COMPONENT_INSTANCE_PROPERTY_LIST_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "component_instance_property_list_item",
@@ -24186,6 +25913,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_formula_rule",
@@ -24197,6 +25925,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::UI_FORMULA_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_formula_criterion",
@@ -24208,6 +25937,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::UI_FORMULA_CRITERION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_instance",
@@ -24219,6 +25949,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FIELD_INSTANCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_instance_property",
@@ -24230,6 +25961,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FIELD_INSTANCE_PROPERTY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_action_list",
@@ -24241,6 +25973,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::PLATFORM_ACTION_LIST_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_action_list_item",
@@ -24252,6 +25985,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::PLATFORM_ACTION_LIST_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quick_action_list",
@@ -24263,6 +25997,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::QUICK_ACTION_LIST_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quick_action_list_item",
@@ -24274,6 +26009,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::QUICK_ACTION_LIST_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flexi_page_template_instance",
@@ -24285,6 +26021,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::FLEXI_PAGE_TEMPLATE_INSTANCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow",
@@ -24294,6 +26031,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::metadata::flows::FLOW_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_action_call",
@@ -24305,6 +26043,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ACTION_CALL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_node",
@@ -24316,6 +26055,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_NODE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_element",
@@ -24327,6 +26067,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ELEMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_base_element",
@@ -24338,6 +26079,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_BASE_ELEMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_metadata_value",
@@ -24349,6 +26091,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_METADATA_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_element_reference_or_value",
@@ -24360,6 +26103,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_inline_transform",
@@ -24371,6 +26115,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_INLINE_TRANSFORM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_transform_value",
@@ -24382,6 +26127,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TRANSFORM_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_transform_value_action",
@@ -24393,6 +26139,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_transform_value_action_input_parameter",
@@ -24404,6 +26151,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TRANSFORM_VALUE_ACTION_INPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_action_call_input_parameter",
@@ -24415,6 +26163,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ACTION_CALL_INPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_action_call_output_parameter",
@@ -24426,6 +26175,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ACTION_CALL_OUTPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_action_call_path",
@@ -24437,6 +26187,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ACTION_CALL_PATH_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_connector",
@@ -24448,6 +26199,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_CONNECTOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_apex_plugin_call_input_parameter",
@@ -24459,6 +26211,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_APEX_PLUGIN_CALL_INPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_apex_plugin_call_output_parameter",
@@ -24470,6 +26223,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_APEX_PLUGIN_CALL_OUTPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_assignment_item",
@@ -24481,6 +26235,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ASSIGNMENT_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_attribute",
@@ -24492,6 +26247,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ATTRIBUTE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_choice_user_input",
@@ -24503,6 +26259,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_CHOICE_USER_INPUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_input_validation_rule",
@@ -24514,6 +26271,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_INPUT_VALIDATION_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_collection_filter_condition",
@@ -24525,6 +26283,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_COLLECTION_FILTER_CONDITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_collection_filter_sort_option",
@@ -24536,6 +26295,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_COLLECTION_FILTER_SORT_OPTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_collection_map_item",
@@ -24547,6 +26307,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_COLLECTION_MAP_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_collection_sort_option",
@@ -24558,6 +26319,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_COLLECTION_SORT_OPTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_condition",
@@ -24569,6 +26331,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_CONDITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_custom_error_message",
@@ -24580,6 +26343,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_CUSTOM_ERROR_MESSAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_data_type_mapping",
@@ -24591,6 +26355,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_DATA_TYPE_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_exit_event_input_parameter",
@@ -24602,6 +26367,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_EXIT_EVENT_INPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_exit_event_output_parameter",
@@ -24613,6 +26379,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_EXIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_exp_engmt_signal",
@@ -24624,6 +26391,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_EXP_ENGMT_SIGNAL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_input_field_assignment",
@@ -24635,6 +26403,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_INPUT_FIELD_ASSIGNMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_object_trigger",
@@ -24646,6 +26415,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_OBJECT_TRIGGER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_output_field_assignment",
@@ -24657,6 +26427,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_OUTPUT_FIELD_ASSIGNMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_record_filter",
@@ -24668,6 +26439,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_RECORD_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_related_record_lookup",
@@ -24679,6 +26451,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_action_input_parameter",
@@ -24690,6 +26463,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_ACTION_INPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_field_input_parameter",
@@ -24701,6 +26475,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_FIELD_INPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_field_output_parameter",
@@ -24712,6 +26487,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_FIELD_OUTPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_rule",
@@ -24723,6 +26499,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_rule_action",
@@ -24734,6 +26511,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_RULE_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_style_setting",
@@ -24745,6 +26523,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_STYLE_SETTING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_trigger",
@@ -24756,6 +26535,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_TRIGGER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_trigger_handler",
@@ -24767,6 +26547,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_TRIGGER_HANDLER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage_step_assignee",
@@ -24778,6 +26559,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STAGE_STEP_ASSIGNEE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage_step_auto_approval_action_input_parameter",
@@ -24789,6 +26571,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_INPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage_step_auto_approval_action_output_parameter",
@@ -24800,6 +26583,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_OUTPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage_step_entry_action_input_parameter",
@@ -24811,6 +26595,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STAGE_STEP_ENTRY_ACTION_INPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage_step_entry_action_output_parameter",
@@ -24822,6 +26607,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STAGE_STEP_ENTRY_ACTION_OUTPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage_step_exit_action_input_parameter",
@@ -24833,6 +26619,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STAGE_STEP_EXIT_ACTION_INPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage_step_exit_action_output_parameter",
@@ -24844,6 +26631,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STAGE_STEP_EXIT_ACTION_OUTPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage_step_input_parameter",
@@ -24855,6 +26643,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STAGE_STEP_INPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage_step_output_config_param",
@@ -24866,6 +26655,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STAGE_STEP_OUTPUT_CONFIG_PARAM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage_step_output_parameter",
@@ -24877,6 +26667,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STAGE_STEP_OUTPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_start_input_parameter",
@@ -24888,6 +26679,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_START_INPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_subflow_input_assignment",
@@ -24899,6 +26691,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SUBFLOW_INPUT_ASSIGNMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_subflow_output_assignment",
@@ -24910,6 +26703,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SUBFLOW_OUTPUT_ASSIGNMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_visibility_rule",
@@ -24921,6 +26715,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_VISIBILITY_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_wait_event_input_parameter",
@@ -24932,6 +26727,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_WAIT_EVENT_INPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_wait_event_output_parameter",
@@ -24943,6 +26739,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_WAIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_capability",
@@ -24954,6 +26751,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_CAPABILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_capability_input",
@@ -24965,6 +26763,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_CAPABILITY_INPUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_choice",
@@ -24976,6 +26775,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_CHOICE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_icon",
@@ -24987,6 +26787,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ICON_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_collection_filter_criteria",
@@ -24998,6 +26799,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_constant",
@@ -25009,6 +26811,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_CONSTANT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_data_lookup",
@@ -25020,6 +26823,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_DATA_LOOKUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_dynamic_choice_set",
@@ -25031,6 +26835,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_exit_rule",
@@ -25042,6 +26847,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_EXIT_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_experiment_path",
@@ -25053,6 +26859,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_EXPERIMENT_PATH_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_formula",
@@ -25064,6 +26871,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_FORMULA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_rule",
@@ -25075,6 +26883,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_scheduled_path",
@@ -25086,6 +26895,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCHEDULED_PATH_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_action",
@@ -25097,6 +26907,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_field",
@@ -25108,6 +26919,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_field_style_properties",
@@ -25119,6 +26931,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_FIELD_STYLE_PROPERTIES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage",
@@ -25130,6 +26943,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage_step",
@@ -25141,6 +26955,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STAGE_STEP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_text_template",
@@ -25152,6 +26967,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEXT_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_variable",
@@ -25163,6 +26979,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_VARIABLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_wait_event",
@@ -25174,6 +26991,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_WAIT_EVENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_apex_plugin_call",
@@ -25185,6 +27003,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_APEX_PLUGIN_CALL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_assignment",
@@ -25196,6 +27015,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ASSIGNMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_collection_processor",
@@ -25207,6 +27027,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_COLLECTION_PROCESSOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_custom_error",
@@ -25218,6 +27039,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_CUSTOM_ERROR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_decision",
@@ -25229,6 +27051,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_DECISION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_end",
@@ -25240,6 +27063,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_END_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_experiment",
@@ -25251,6 +27075,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_EXPERIMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_loop",
@@ -25262,6 +27087,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_LOOP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_node_group",
@@ -25273,6 +27099,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_NODE_GROUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_orchestrated_stage",
@@ -25284,6 +27111,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_ORCHESTRATED_STAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_record_create",
@@ -25295,6 +27123,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_RECORD_CREATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_record_delete",
@@ -25306,6 +27135,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_RECORD_DELETE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_record_lookup",
@@ -25317,6 +27147,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_RECORD_LOOKUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_record_rollback",
@@ -25328,6 +27159,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_RECORD_ROLLBACK_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_record_update",
@@ -25339,6 +27171,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_RECORD_UPDATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen",
@@ -25350,6 +27183,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCREEN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_start",
@@ -25361,6 +27195,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_START_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_schedule",
@@ -25372,6 +27207,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SCHEDULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_step",
@@ -25383,6 +27219,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_STEP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_subflow",
@@ -25394,6 +27231,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SUBFLOW_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_send_to_flow",
@@ -25405,6 +27243,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_SEND_TO_FLOW_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_transform",
@@ -25416,6 +27255,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TRANSFORM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_wait",
@@ -25427,6 +27267,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_WAIT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_custom_property",
@@ -25438,6 +27279,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_CUSTOM_PROPERTY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_category",
@@ -25449,6 +27291,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_category_items",
@@ -25460,6 +27303,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_CATEGORY_ITEMS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_definition",
@@ -25471,6 +27315,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_settings",
@@ -25482,6 +27327,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FLOW_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_test",
@@ -25493,6 +27339,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEST_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_test_data_source",
@@ -25504,6 +27351,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEST_DATA_SOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_test_flow_version",
@@ -25515,6 +27363,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEST_FLOW_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_test_isol_obj_extl_key",
@@ -25526,6 +27375,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEST_ISOL_OBJ_EXTL_KEY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_test_ext_key_field",
@@ -25537,6 +27387,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEST_EXT_KEY_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_test_point",
@@ -25548,6 +27399,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEST_POINT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_test_assertion",
@@ -25559,6 +27411,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEST_ASSERTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_test_condition",
@@ -25570,6 +27423,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEST_CONDITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_test_reference_or_value",
@@ -25581,6 +27435,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_test_parameter",
@@ -25592,6 +27447,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_TEST_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_value_map",
@@ -25603,6 +27459,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_VALUE_MAP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_value_map_entry",
@@ -25614,6 +27471,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::FLOW_VALUE_MAP_ENTRY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "folder",
@@ -25625,6 +27483,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::folders::FOLDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "folder_share",
@@ -25634,6 +27493,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::common::FOLDER_SHARE_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_folder",
@@ -25645,6 +27505,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::DASHBOARD_FOLDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "document_folder",
@@ -25656,6 +27517,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::documents::DOCUMENT_FOLDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_folder",
@@ -25667,6 +27529,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::EMAIL_FOLDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_template_folder",
@@ -25678,6 +27541,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::EMAIL_TEMPLATE_FOLDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_folder",
@@ -25689,6 +27553,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_FOLDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_filter",
@@ -25700,6 +27565,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::forecasting::FORECASTING_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_filter_condition",
@@ -25711,6 +27577,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::forecasting::FORECASTING_FILTER_CONDITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_group",
@@ -25722,6 +27589,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::forecasting::FORECASTING_GROUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_group_item",
@@ -25733,6 +27601,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::forecasting::FORECASTING_GROUP_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_object_list_settings",
@@ -25744,6 +27613,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FORECASTING_OBJECT_LIST_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_type_object_list_settings",
@@ -25755,6 +27625,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FORECASTING_TYPE_OBJECT_LIST_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_object_list_label_mapping",
@@ -25766,6 +27637,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FORECASTING_OBJECT_LIST_LABEL_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_object_list_selected_settings",
@@ -25777,6 +27649,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FORECASTING_OBJECT_LIST_SELECTED_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_object_list_unselected_settings",
@@ -25788,6 +27661,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FORECASTING_OBJECT_LIST_UNSELECTED_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_settings",
@@ -25799,6 +27673,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FORECASTING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_category_mapping",
@@ -25810,6 +27685,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FORECASTING_CATEGORY_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "weighted_source_category",
@@ -25821,6 +27697,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::WEIGHTED_SOURCE_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_displayed_family_settings",
@@ -25832,6 +27709,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FORECASTING_DISPLAYED_FAMILY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_submission_settings",
@@ -25843,6 +27721,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FORECASTING_SUBMISSION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_type_settings",
@@ -25854,6 +27733,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FORECASTING_TYPE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "opportunity_list_fields_label_mapping",
@@ -25865,6 +27745,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::OPPORTUNITY_LIST_FIELDS_LABEL_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "opportunity_list_fields_selected_settings",
@@ -25876,6 +27757,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::OPPORTUNITY_LIST_FIELDS_SELECTED_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "opportunity_list_fields_unselected_settings",
@@ -25887,6 +27769,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::OPPORTUNITY_LIST_FIELDS_UNSELECTED_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "adjustments_settings",
@@ -25898,6 +27781,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ADJUSTMENTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecast_range_settings",
@@ -25909,6 +27793,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FORECAST_RANGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quotas_settings",
@@ -25920,6 +27805,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::QUOTAS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_source_definition",
@@ -25931,6 +27817,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::forecasting::FORECASTING_SOURCE_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_type",
@@ -25942,6 +27829,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::forecasting::FORECASTING_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_type_source",
@@ -25953,6 +27841,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::forecasting::FORECASTING_TYPE_SOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "formula_settings",
@@ -25964,6 +27853,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FORMULA_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "fulfillment_step_type",
@@ -25975,6 +27865,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::stages::FULFILLMENT_STEP_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "grc_intelligence_udd_settings",
@@ -25986,6 +27877,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::GRC_INTELLIGENCE_UDD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gateway_provider_payment_method_type",
@@ -25997,6 +27889,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commerce::GATEWAY_PROVIDER_PAYMENT_METHOD_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_function",
@@ -26008,6 +27901,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::GEN_AI_FUNCTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_planner_attr",
@@ -26019,6 +27913,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::GEN_AI_PLANNER_ATTR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_ai_plugin",
@@ -26030,6 +27925,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::GEN_AI_PLUGIN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_computing_summary_def",
@@ -26041,6 +27937,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::unifiedsummary::GEN_COMPUTING_SUMMARY_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "gen_op_agent_config",
@@ -26052,6 +27949,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::serviceplanner::GEN_OP_AGENT_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "general_config_settings",
@@ -26063,6 +27961,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::GENERAL_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "general_config",
@@ -26074,6 +27973,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::GENERAL_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "generative_campaigns_settings",
@@ -26085,6 +27985,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::GENERATIVE_CAMPAIGNS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "geocode_settings",
@@ -26096,6 +27997,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::GEOCODE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "global_value_set",
@@ -26107,6 +28009,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::GLOBAL_VALUE_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "global_value_set_translation",
@@ -26118,6 +28021,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::GLOBAL_VALUE_SET_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value_translation",
@@ -26129,6 +28033,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::VALUE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "google_apps_settings",
@@ -26140,6 +28045,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::GOOGLE_APPS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "group",
@@ -26151,6 +28057,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::folders::GROUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "health_ins_data_sync_defn",
@@ -26162,6 +28069,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::industries::HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "help_settings",
@@ -26173,6 +28081,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::HELP_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "heroku_app_link_settings",
@@ -26184,6 +28093,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::HEROKU_APP_LINK_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "high_velocity_sales_settings",
@@ -26195,6 +28105,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::crmuser::HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "home_page_component",
@@ -26206,6 +28117,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::homepage::HOME_PAGE_COMPONENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "home_page_layout",
@@ -26217,6 +28129,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::homepage::HOME_PAGE_LAYOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ip_address_range",
@@ -26228,6 +28141,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::IP_ADDRESS_RANGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ideas_settings",
@@ -26239,6 +28153,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::IDEAS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_provider_settings",
@@ -26250,6 +28165,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::IDENTITY_PROVIDER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_rsol_data_sync_def",
@@ -26261,6 +28177,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteinforfinancialservices::IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_verification_proc_def",
@@ -26272,6 +28189,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::b2cloyaltymanagementplus::IDENTITY_VERIFICATION_PROC_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_verification_proc_dtl",
@@ -26283,6 +28201,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::IDENTITY_VERIFICATION_PROC_DTL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_verification_proc_fld",
@@ -26294,6 +28213,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::IDENTITY_VERIFICATION_PROC_FLD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "idp_configuration",
@@ -26305,6 +28225,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::IDP_CONFIGURATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "iframe_white_list_url_settings",
@@ -26316,6 +28237,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::IFRAME_WHITE_LIST_URL_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "iframe_white_list_url",
@@ -26327,6 +28249,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::IFRAME_WHITE_LIST_URL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inbound_network_connection",
@@ -26338,6 +28261,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::INBOUND_NETWORK_CONNECTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inbound_network_conn_property",
@@ -26349,6 +28273,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::INBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "incident_mgmt_settings",
@@ -26360,6 +28285,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INCIDENT_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_automotive_settings",
@@ -26371,6 +28297,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automotivedealeressentials::INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_channel_partner_inventory_settings",
@@ -26382,6 +28309,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::channelpartnerinventory::INDUSTRIES_CHANNEL_PARTNER_INVENTORY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_communications_sales_settings",
@@ -26393,6 +28321,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INDUSTRIES_COMMUNICATIONS_SALES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_connected_service_settings",
@@ -26404,6 +28333,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetconnectedservices::INDUSTRIES_CONNECTED_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_einstein_feature_settings",
@@ -26415,6 +28345,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INDUSTRIES_EINSTEIN_FEATURE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_energy_utilities_multi_site_settings",
@@ -26426,6 +28357,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INDUSTRIES_ENERGY_UTILITIES_MULTI_SITE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_event_orch_settings",
@@ -26437,6 +28369,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::INDUSTRIES_EVENT_ORCH_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_field_service_settings",
@@ -26448,6 +28381,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::industriesfieldservice::INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_insurance_settings",
@@ -26459,6 +28393,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INDUSTRIES_INSURANCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_macz_pricing_settings",
@@ -26470,6 +28405,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INDUSTRIES_MACZ_PRICING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_manufacturing_settings",
@@ -26481,6 +28417,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fleetmanagement::INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_mfg_advn_order_settings",
@@ -26492,6 +28429,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INDUSTRIES_MFG_ADVN_ORDER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_mfg_sample_management_settings",
@@ -26503,6 +28441,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::INDUSTRIES_MFG_SAMPLE_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_repossession_settings",
@@ -26514,6 +28453,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INDUSTRIES_REPOSSESSION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_settings",
@@ -26525,6 +28465,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INDUSTRIES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_unified_inventory_settings",
@@ -26536,6 +28477,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INDUSTRIES_UNIFIED_INVENTORY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ins_billing_config",
@@ -26547,6 +28489,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::associationengine::INS_BILLING_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ins_plcy_coverage_spec_config",
@@ -26558,6 +28501,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::brokerage::INS_PLCY_COVERAGE_SPEC_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ins_plcy_line_of_bus_config",
@@ -26569,6 +28513,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::insurancebrokerage::INS_PLCY_LINE_OF_BUS_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ins_policy_lifecycle_config",
@@ -26580,6 +28525,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::contextservice::INS_POLICY_LIFECYCLE_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ins_policy_management_config",
@@ -26591,6 +28537,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::insurancebrokerage::INS_POLICY_MANAGEMENT_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ins_rate_plan_cmsn_config",
@@ -26602,6 +28549,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::insurancebrokerage::INS_RATE_PLAN_CMSN_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ins_rate_plan_type_config",
@@ -26613,6 +28561,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::insurancebrokerage::INS_RATE_PLAN_TYPE_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "installed_package",
@@ -26624,6 +28573,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::packaging::packages::INSTALLED_PACKAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "insurance_brokerage_settings",
@@ -26635,6 +28585,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INSURANCE_BROKERAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integ_artifact_def",
@@ -26646,6 +28597,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::easytrialheaderallowed::INTEG_ARTIFACT_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integration_procd_definition",
@@ -26657,6 +28609,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::INTEGRATION_PROCD_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integration_procd_def_elmnt",
@@ -26668,6 +28621,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integration_procedure_element_property_set_config",
@@ -26679,6 +28633,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::interactionplatformpilot::INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "internal_data_connector",
@@ -26690,6 +28645,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::INTERNAL_DATA_CONNECTOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inv_mgmt_for_unusable_qty_settings",
@@ -26701,6 +28657,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INV_MGMT_FOR_UNUSABLE_QTY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inventory_allocation_settings",
@@ -26712,6 +28669,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::inventoryallocation::INVENTORY_ALLOCATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inventory_replenishment_settings",
@@ -26723,6 +28681,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::inventoryreplenishment::INVENTORY_REPLENISHMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inventory_settings",
@@ -26734,6 +28693,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::b2bcommerce::INVENTORY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "invocable_action_extension",
@@ -26745,6 +28705,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::invocable::INVOCABLE_ACTION_EXTENSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "invocable_action_extension_target",
@@ -26756,6 +28717,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::invocable::INVOCABLE_ACTION_EXTENSION_TARGET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "invocable_action_extension_target_attribute",
@@ -26767,6 +28729,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::invocable::INVOCABLE_ACTION_EXTENSION_TARGET_ATTRIBUTE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "invocable_action_settings",
@@ -26778,6 +28741,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::INVOCABLE_ACTION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "io_t_settings",
@@ -26789,6 +28753,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::IO_T_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "keyword_list",
@@ -26800,6 +28765,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::KEYWORD_LIST_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "keyword",
@@ -26811,6 +28777,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::KEYWORD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_settings",
@@ -26822,6 +28789,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_answer_settings",
@@ -26833,6 +28801,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_ANSWER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_case_settings",
@@ -26844,6 +28813,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_CASE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_communities_settings",
@@ -26855,6 +28825,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_COMMUNITIES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_sites_settings",
@@ -26866,6 +28837,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_SITES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_language_settings",
@@ -26877,6 +28849,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_LANGUAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_language",
@@ -26888,6 +28861,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_LANGUAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_suggested_articles_settings",
@@ -26899,6 +28873,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_SUGGESTED_ARTICLES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_case_fields_settings",
@@ -26910,6 +28885,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_CASE_FIELDS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_case_field",
@@ -26921,6 +28897,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_CASE_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_work_order_fields_settings",
@@ -26932,6 +28909,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_WORK_ORDER_FIELDS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_work_order_field",
@@ -26943,6 +28921,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_WORK_ORDER_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_work_order_line_item_fields_settings",
@@ -26954,6 +28933,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_WORK_ORDER_LINE_ITEM_FIELDS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_work_order_line_item_field",
@@ -26965,6 +28945,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::KNOWLEDGE_WORK_ORDER_LINE_ITEM_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "labor_cost_optim_crew_mgmt_settings",
@@ -26976,6 +28957,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanducoretimesheetservice::LABOR_COST_OPTIM_CREW_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "labor_cost_optimization_settings",
@@ -26987,6 +28969,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanducoretimesheetservice::LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "language_settings",
@@ -26998,6 +28981,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::LANGUAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "layout",
@@ -27009,6 +28993,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::LAYOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_console_components",
@@ -27020,6 +29005,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::CUSTOM_CONSOLE_COMPONENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "primary_tab_components",
@@ -27031,6 +29017,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::PRIMARY_TAB_COMPONENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "container",
@@ -27042,6 +29029,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::CONTAINER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sidebar_component",
@@ -27053,6 +29041,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::SIDEBAR_COMPONENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "related_list",
@@ -27064,6 +29053,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::RELATED_LIST_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "subtab_components",
@@ -27075,6 +29065,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::SUBTAB_COMPONENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "feed_layout",
@@ -27086,6 +29077,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::FEED_LAYOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "feed_layout_filter",
@@ -27097,6 +29089,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::FEED_LAYOUT_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "feed_layout_component",
@@ -27108,6 +29101,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::FEED_LAYOUT_COMPONENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "layout_section",
@@ -27119,6 +29113,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::LAYOUT_SECTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "layout_column",
@@ -27130,6 +29125,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::LAYOUT_COLUMN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "layout_item",
@@ -27141,6 +29137,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::LAYOUT_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_cloud_component_layout_item",
@@ -27152,6 +29149,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_chart_component_layout_item",
@@ -27163,6 +29161,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mini_layout",
@@ -27174,6 +29173,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::MINI_LAYOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "related_list_item",
@@ -27185,6 +29185,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::RELATED_LIST_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "related_content",
@@ -27196,6 +29197,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::RELATED_CONTENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "related_content_item",
@@ -27207,6 +29209,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::RELATED_CONTENT_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "summary_layout",
@@ -27218,6 +29221,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::SUMMARY_LAYOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "summary_layout_item",
@@ -27229,6 +29233,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::layouts::SUMMARY_LAYOUT_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lead_config_settings",
@@ -27240,6 +29245,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::LEAD_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lead_convert_settings",
@@ -27251,6 +29257,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::LEAD_CONVERT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lead_score_settings",
@@ -27262,6 +29269,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::LEAD_SCORE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "letterhead",
@@ -27273,6 +29281,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::LETTERHEAD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "letterhead_line",
@@ -27284,6 +29293,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::LETTERHEAD_LINE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "letterhead_header_footer",
@@ -27295,6 +29305,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::LETTERHEAD_HEADER_FOOTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "license_definition",
@@ -27306,6 +29317,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::LICENSE_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "licensed_custom_permissions",
@@ -27317,6 +29329,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "licensing_settings",
@@ -27328,6 +29341,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::licensingsettings::LICENSING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_bolt",
@@ -27339,6 +29353,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lightning::LIGHTNING_BOLT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_bolt_features",
@@ -27350,6 +29365,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lightning::LIGHTNING_BOLT_FEATURES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_bolt_images",
@@ -27361,6 +29377,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lightning::LIGHTNING_BOLT_IMAGES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_bolt_items",
@@ -27372,6 +29389,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lightning::LIGHTNING_BOLT_ITEMS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_component_bundle",
@@ -27383,6 +29401,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lwc::LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "capabilities",
@@ -27394,6 +29413,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lwc::CAPABILITIES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lwc_resources",
@@ -27405,6 +29425,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lwc::LWC_RESOURCES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lwc_resource",
@@ -27416,6 +29437,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lwc::LWC_RESOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "targets",
@@ -27427,6 +29449,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lwc::TARGETS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_experience_settings",
@@ -27438,6 +29461,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::LIGHTNING_EXPERIENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_experience_theme",
@@ -27449,6 +29473,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lwc::LIGHTNING_EXPERIENCE_THEME_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_message_channel",
@@ -27460,6 +29485,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lwc::LIGHTNING_MESSAGE_CHANNEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_message_field",
@@ -27471,6 +29497,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lwc::LIGHTNING_MESSAGE_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_onboarding_config",
@@ -27482,6 +29509,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lwc::LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_out_app",
@@ -27493,6 +29521,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lightning::LIGHTNING_OUT_APP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "allowed_domains",
@@ -27504,6 +29533,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lightning::ALLOWED_DOMAINS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "domain",
@@ -27515,6 +29545,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lightning::DOMAIN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "components",
@@ -27526,6 +29557,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lightning::COMPONENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "component",
@@ -27537,6 +29569,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lightning::COMPONENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_type_bundle",
@@ -27548,6 +29581,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lightning::LIGHTNING_TYPE_BUNDLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_type_bundle_resource",
@@ -27559,6 +29593,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::lightning::LIGHTNING_TYPE_BUNDLE_RESOURCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_agent_settings",
@@ -27570,6 +29605,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::LIVE_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_chat_agent_config",
@@ -27581,6 +29617,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agent_config_assignments",
@@ -27592,6 +29629,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::AGENT_CONFIG_ASSIGNMENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agent_config_profile_assignments",
@@ -27603,6 +29641,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::AGENT_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agent_config_user_assignments",
@@ -27614,6 +29653,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::AGENT_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "supervisor_agent_config_skills",
@@ -27625,6 +29665,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::SUPERVISOR_AGENT_CONFIG_SKILLS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agent_config_buttons",
@@ -27636,6 +29677,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::AGENT_CONFIG_BUTTONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agent_config_skills",
@@ -27647,6 +29689,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::AGENT_CONFIG_SKILLS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_chat_button",
@@ -27658,6 +29701,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::LIVE_CHAT_BUTTON_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_chat_button_deployments",
@@ -27669,6 +29713,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::LIVE_CHAT_BUTTON_DEPLOYMENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_chat_button_skills",
@@ -27680,6 +29725,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::LIVE_CHAT_BUTTON_SKILLS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_chat_deployment",
@@ -27691,6 +29737,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::LIVE_CHAT_DEPLOYMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_chat_deployment_domain_whitelist",
@@ -27702,6 +29749,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::liveagent::LIVE_CHAT_DEPLOYMENT_DOMAIN_WHITELIST_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_chat_sensitive_data_rule",
@@ -27713,6 +29761,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_message_settings",
@@ -27724,6 +29773,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::agentforceforpartnersonwhatsapp::LIVE_MESSAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "logic_settings",
@@ -27735,6 +29785,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::LOGIC_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_data_definition",
@@ -27746,6 +29797,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_DATA_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_field",
@@ -27757,6 +29809,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_filter",
@@ -27768,6 +29821,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_prediction_definition",
@@ -27779,6 +29833,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_PREDICTION_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_recommendation_definition",
@@ -27790,6 +29845,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_RECOMMENDATION_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "macro_settings",
@@ -27801,6 +29857,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::MACRO_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "managed_content_type",
@@ -27812,6 +29869,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::managedcontent::MANAGED_CONTENT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "managed_content_node_type",
@@ -27823,6 +29881,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::managedcontent::MANAGED_CONTENT_NODE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "managed_event_subscription",
@@ -27834,6 +29893,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::managedcontent::MANAGED_EVENT_SUBSCRIPTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "managed_topic",
@@ -27845,6 +29905,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::managedcontent::MANAGED_TOPIC_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "managed_topics",
@@ -27856,6 +29917,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::MANAGED_TOPICS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "map_report_settings",
@@ -27867,6 +29929,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::MAP_REPORT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "market_segment_definition",
@@ -27878,6 +29941,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MARKET_SEGMENT_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "marketing_hierarchy_group_def",
@@ -27889,6 +29953,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MARKETING_HIERARCHY_GROUP_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "marketing_hierarchy_group_node_def",
@@ -27900,6 +29965,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MARKETING_HIERARCHY_GROUP_NODE_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_hier_grp_node_rule_def",
@@ -27911,6 +29977,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MKT_HIER_GRP_NODE_RULE_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "marketing_hierarchy_node_def",
@@ -27922,6 +29989,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MARKETING_HIERARCHY_NODE_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "matching_rule",
@@ -27933,6 +30001,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::MATCHING_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "matching_rule_item",
@@ -27944,6 +30013,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::MATCHING_RULE_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "matching_rules",
@@ -27955,6 +30025,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::MATCHING_RULES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mcp_server_definition",
@@ -27966,6 +30037,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::MCP_SERVER_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mcp_server_prompt_definition",
@@ -27977,6 +30049,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::MCP_SERVER_PROMPT_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mcp_server_resource_definition",
@@ -27988,6 +30061,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::MCP_SERVER_RESOURCE_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mcp_server_tool_definition",
@@ -27999,6 +30073,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mcp_server_tool_api_definition",
@@ -28010,6 +30085,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::MCP_SERVER_TOOL_API_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "meeting_playbook_definition",
@@ -28021,6 +30097,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteinforfinancialservices::MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "meeting_playbook_def_perm_set",
@@ -28032,6 +30109,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteinforfinancialservices::MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "meeting_playbook_def_stage",
@@ -28043,6 +30121,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteinforfinancialservices::MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mtg_plbk_def_stg_capability",
@@ -28054,6 +30133,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::einsteinforfinancialservices::MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "meetings_settings",
@@ -28065,6 +30145,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::MEETINGS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_channel",
@@ -28076,6 +30157,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_CHANNEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_auto_response",
@@ -28087,6 +30169,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_AUTO_RESPONSE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_channel_usage",
@@ -28098,6 +30181,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_CHANNEL_USAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_channel_custom_parameter",
@@ -28109,6 +30193,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_CHANNEL_CUSTOM_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_channel_action_parameter_mapping",
@@ -28120,6 +30205,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_CHANNEL_ACTION_PARAMETER_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "embedded_messaging_channel",
@@ -28131,6 +30217,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_authorization",
@@ -28142,6 +30229,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_AUTHORIZATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_keyword",
@@ -28153,6 +30241,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_KEYWORD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_channel_standard_parameter",
@@ -28164,6 +30253,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_CHANNEL_STANDARD_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_mobile_app_channel",
@@ -28175,6 +30265,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_mobile_app_channel_button",
@@ -28186,6 +30277,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_MOBILE_APP_CHANNEL_BUTTON_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_mobile_app_channel_button_set",
@@ -28197,6 +30289,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::messaging::MESSAGING_MOBILE_APP_CHANNEL_BUTTON_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mfg_service_console_settings",
@@ -28208,6 +30301,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mfgserviceconsole::MFG_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "milestone_type",
@@ -28219,6 +30313,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecloud::MILESTONE_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_calc_insight_object_def",
@@ -28230,6 +30325,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MKT_CALC_INSIGHT_OBJECT_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_connection",
@@ -28241,6 +30337,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MKT_DATA_CONNECTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_connection_cred",
@@ -28252,6 +30349,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MKT_DATA_CONNECTION_CRED_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_connection_param",
@@ -28263,6 +30361,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MKT_DATA_CONNECTION_PARAM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_tran_field",
@@ -28274,6 +30373,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MKT_DATA_TRAN_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_data_tran_object",
@@ -28285,6 +30385,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MKT_DATA_TRAN_OBJECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_datalake_src_key_qualifier",
@@ -28296,6 +30397,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::marketing::MKT_DATALAKE_SRC_KEY_QUALIFIER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_planning_ops_settings",
@@ -28307,6 +30409,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::MKT_PLANNING_OPS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_domain",
@@ -28318,6 +30421,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::chatbot::ML_DOMAIN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_model_connection",
@@ -28329,6 +30433,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_MODEL_CONNECTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_model_endpoint",
@@ -28340,6 +30445,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_MODEL_ENDPOINT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_model_output_endpoint",
@@ -28351,6 +30457,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_MODEL_OUTPUT_ENDPOINT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_model_output",
@@ -28362,6 +30469,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_MODEL_OUTPUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ml_model_schema",
@@ -28373,6 +30481,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::ML_MODEL_SCHEMA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mobile_app_newsflash_topic",
@@ -28384,6 +30493,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mobilesecurity::MOBILE_APP_NEWSFLASH_TOPIC_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mobile_application_detail",
@@ -28395,6 +30505,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mobilesecurity::MOBILE_APPLICATION_DETAIL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mobile_settings",
@@ -28406,6 +30517,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::MOBILE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_mobile_settings",
@@ -28417,6 +30529,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::DASHBOARD_MOBILE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "moderation_rule",
@@ -28428,6 +30541,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::MODERATION_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "moderated_entity_field",
@@ -28439,6 +30553,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::MODERATED_ENTITY_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "my_domain_discoverable_login",
@@ -28450,6 +30565,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::MY_DOMAIN_DISCOVERABLE_LOGIN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "my_domain_settings",
@@ -28461,6 +30577,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::MY_DOMAIN_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name_settings",
@@ -28472,6 +30589,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::NAME_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "named_credential",
@@ -28483,6 +30601,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::NAMED_CREDENTIAL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "named_credential_parameter",
@@ -28494,6 +30613,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "navigation_menu",
@@ -28505,6 +30625,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NAVIGATION_MENU_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "network",
@@ -28516,6 +30637,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NETWORK_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_roles",
@@ -28527,6 +30649,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::COMMUNITY_ROLES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "network_auth_api_settings",
@@ -28538,6 +30661,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NETWORK_AUTH_API_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "network_email_tmpl_allowlist",
@@ -28549,6 +30673,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NETWORK_EMAIL_TMPL_ALLOWLIST_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "network_member_group",
@@ -28560,6 +30685,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NETWORK_MEMBER_GROUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "network_page_override",
@@ -28571,6 +30697,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NETWORK_PAGE_OVERRIDE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "recommendation_audience",
@@ -28582,6 +30709,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::RECOMMENDATION_AUDIENCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "recommendation_audience_detail",
@@ -28593,6 +30721,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::RECOMMENDATION_AUDIENCE_DETAIL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "recommendation_definition",
@@ -28604,6 +30733,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::RECOMMENDATION_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "recommendation_definition_detail",
@@ -28615,6 +30745,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::RECOMMENDATION_DEFINITION_DETAIL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduled_recommendation",
@@ -28626,6 +30757,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::SCHEDULED_RECOMMENDATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduled_recommendation_detail",
@@ -28637,6 +30769,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::SCHEDULED_RECOMMENDATION_DETAIL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "reputation_level_definitions",
@@ -28648,6 +30781,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::REPUTATION_LEVEL_DEFINITIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "reputation_level",
@@ -28659,6 +30793,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::REPUTATION_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "reputation_branding",
@@ -28670,6 +30805,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::REPUTATION_BRANDING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "reputation_points_rules",
@@ -28681,6 +30817,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::REPUTATION_POINTS_RULES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "reputation_points_rule",
@@ -28692,6 +30829,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::REPUTATION_POINTS_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "network_tab_set",
@@ -28703,6 +30841,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::NETWORK_TAB_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "notification_type_config",
@@ -28714,6 +30853,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::platformevents::NOTIFICATION_TYPE_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "notification_type_settings",
@@ -28725,6 +30865,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::platformevents::NOTIFICATION_TYPE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_settings",
@@ -28736,6 +30877,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::platformevents::APP_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "notification_channels",
@@ -28747,6 +30889,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::platformevents::NOTIFICATION_CHANNELS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "notifications_settings",
@@ -28758,6 +30901,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::NOTIFICATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "oauth_custom_scope",
@@ -28769,6 +30913,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::OAUTH_CUSTOM_SCOPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "oauth_custom_scope_app",
@@ -28780,6 +30925,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::OAUTH_CUSTOM_SCOPE_APP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "oauth_oidc_settings",
@@ -28791,6 +30937,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::OAUTH_OIDC_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "oauth_token_exchange_handler",
@@ -28802,6 +30949,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::OAUTH_TOKEN_EXCHANGE_HANDLER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "oauth_token_exch_handler_app",
@@ -28813,6 +30961,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::OAUTH_TOKEN_EXCH_HANDLER_APP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_linking_settings",
@@ -28824,6 +30973,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::OBJECT_LINKING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_mapping_settings",
@@ -28835,6 +30985,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::OBJECT_MAPPING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_mapping_setting",
@@ -28846,6 +30997,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::OBJECT_MAPPING_SETTING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_source_target_map",
@@ -28857,6 +31009,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objectmappings::OBJECT_SOURCE_TARGET_MAP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_source_target_map",
@@ -28868,6 +31021,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objectmappings::FIELD_SOURCE_TARGET_MAP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_channel_pricing_settings",
@@ -28879,6 +31033,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::OMNI_CHANNEL_PRICING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_channel_settings",
@@ -28890,6 +31045,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::OMNI_CHANNEL_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_data_transform",
@@ -28901,6 +31057,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudioorgperm::OMNI_DATA_TRANSFORM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_data_transform_item",
@@ -28912,6 +31069,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudioorgperm::OMNI_DATA_TRANSFORM_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_ext_tracking_def",
@@ -28923,6 +31081,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::admissionsconnectuser::OMNI_EXT_TRACKING_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_ext_tracking_event_def",
@@ -28934,6 +31093,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_integration_procedure",
@@ -28945,6 +31105,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudioorgperm::OMNI_INTEGRATION_PROCEDURE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_process_element",
@@ -28956,6 +31117,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudioorgperm::OMNI_PROCESS_ELEMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_script",
@@ -28967,6 +31129,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudioorgperm::OMNI_SCRIPT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assessment_definition_metadata",
@@ -28978,6 +31141,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudioorgperm::ASSESSMENT_DEFINITION_METADATA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_assessment_task_metadata",
@@ -28989,6 +31153,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudioorgperm::OMNI_ASSESSMENT_TASK_METADATA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_studio_settings",
@@ -29000,6 +31165,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::OMNI_STUDIO_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_supervisor_config",
@@ -29011,6 +31177,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_spvsr_config_ai_agent",
@@ -29022,6 +31189,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::OMNI_SPVSR_CONFIG_AI_AGENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_supervisor_config_action",
@@ -29033,6 +31201,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_supervisor_config_group",
@@ -29044,6 +31213,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_GROUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_supervisor_config_profile",
@@ -29055,6 +31225,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_PROFILE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_supervisor_config_queue",
@@ -29066,6 +31237,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_QUEUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_supervisor_config_skill",
@@ -29077,6 +31249,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_SKILL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_supervisor_config_tab",
@@ -29088,6 +31261,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_TAB_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_supervisor_config_user",
@@ -29099,6 +31273,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::OMNI_SUPERVISOR_CONFIG_USER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_tracking_component_def",
@@ -29110,6 +31285,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudio::OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_tracking_group",
@@ -29121,6 +31297,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::admissionsconnectuser::OMNI_TRACKING_GROUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_ui_card",
@@ -29132,6 +31309,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnistudioorgperm::OMNI_UI_CARD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omniscript_definition",
@@ -29143,6 +31321,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservicesuser::OMNISCRIPT_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omniscript_definition_element",
@@ -29154,6 +31333,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservicesuser::OMNISCRIPT_DEFINITION_ELEMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_script_element_property_set_config",
@@ -29165,6 +31345,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::financialservicesuser::OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "opportunity_score_settings",
@@ -29176,6 +31357,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mediaanalytics::OPPORTUNITY_SCORE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "opportunity_settings",
@@ -29187,6 +31369,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::OPPORTUNITY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "find_similar_opp_filter",
@@ -29198,6 +31381,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::FIND_SIMILAR_OPP_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "optimization_settings",
@@ -29209,6 +31393,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::OPTIMIZATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "optimization_setting",
@@ -29220,6 +31405,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::OPTIMIZATION_SETTING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "orchestration_context",
@@ -29231,6 +31417,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::orchestration::ORCHESTRATION_CONTEXT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "orchestration_context_dataset",
@@ -29242,6 +31429,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::orchestration::ORCHESTRATION_CONTEXT_DATASET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "orchestration_context_event",
@@ -29253,6 +31441,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::orchestration::ORCHESTRATION_CONTEXT_EVENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "orchestration_plan_ctx_mapping",
@@ -29264,6 +31453,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::billingadvanced::ORCHESTRATION_PLAN_CTX_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "order_management_settings",
@@ -29275,6 +31465,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ORDER_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "order_settings",
@@ -29286,6 +31477,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::ORDER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "outbound_network_connection",
@@ -29297,6 +31489,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "outbound_network_conn_property",
@@ -29308,6 +31501,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::OUTBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "package",
@@ -29319,6 +31513,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::packaging::packages::PACKAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_object_permissions",
@@ -29330,6 +31525,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::PROFILE_OBJECT_PERMISSIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "package_type_members",
@@ -29341,6 +31537,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::packaging::packages::PACKAGE_TYPE_MEMBERS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "pardot_einstein_settings",
@@ -29352,6 +31549,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PARDOT_EINSTEIN_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "pardot_settings",
@@ -29363,6 +31561,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PARDOT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "participant_role",
@@ -29374,6 +31573,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::PARTICIPANT_ROLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "party_data_model_settings",
@@ -29385,6 +31585,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PARTY_DATA_MODEL_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "path_assistant",
@@ -29396,6 +31597,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::stages::PATH_ASSISTANT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "path_assistant_step",
@@ -29407,6 +31609,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::stages::PATH_ASSISTANT_STEP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "path_assistant_settings",
@@ -29418,6 +31621,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PATH_ASSISTANT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "payment_gateway_provider",
@@ -29429,6 +31633,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commerce::PAYMENT_GATEWAY_PROVIDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "payments_settings",
@@ -29440,6 +31645,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PAYMENTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "payments_sharing_settings",
@@ -29451,6 +31657,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::billingadvanced::PAYMENTS_SHARING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set",
@@ -29462,6 +31669,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_agent_access",
@@ -29473,6 +31681,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_AGENT_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_application_visibility",
@@ -29484,6 +31693,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_APPLICATION_VISIBILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_apex_class_access",
@@ -29495,6 +31705,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_APEX_CLASS_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_custom_metadata_type_access",
@@ -29506,6 +31717,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_custom_permissions",
@@ -29517,6 +31729,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_CUSTOM_PERMISSIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_custom_setting_access",
@@ -29528,6 +31741,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_CUSTOM_SETTING_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_email_routing_address_access",
@@ -29539,6 +31753,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_EMAIL_ROUTING_ADDRESS_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_external_credential_principal_access",
@@ -29550,6 +31765,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_EXTERNAL_CREDENTIAL_PRINCIPAL_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_external_data_source_access",
@@ -29561,6 +31777,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_field_permissions",
@@ -29572,6 +31789,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_FIELD_PERMISSIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_flow_access",
@@ -29583,6 +31801,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_FLOW_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_gen_computing_summary_def_access",
@@ -29594,6 +31813,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_object_permissions",
@@ -29605,6 +31825,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_apex_page_access",
@@ -29616,6 +31837,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_APEX_PAGE_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_record_type_visibility",
@@ -29627,6 +31849,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_RECORD_TYPE_VISIBILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_service_presence_status_access",
@@ -29638,6 +31861,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_tab_setting",
@@ -29649,6 +31873,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_TAB_SETTING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_user_permission",
@@ -29660,6 +31885,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_USER_PERMISSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "muting_permission_set",
@@ -29671,6 +31897,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::MUTING_PERMISSION_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_group",
@@ -29682,6 +31909,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_GROUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_license_definition",
@@ -29693,6 +31921,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_license_definition_custom_object",
@@ -29704,6 +31933,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permission_set_license_definition_custom_permission",
@@ -29715,6 +31945,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_PERMISSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "person_account_owner_power_user",
@@ -29726,6 +31957,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::commonprm::PERSON_ACCOUNT_OWNER_POWER_USER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "picklist_settings",
@@ -29737,6 +31969,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PICKLIST_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_cache_partition",
@@ -29748,6 +31981,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::platformevents::PLATFORM_CACHE_PARTITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_cache_partition_type",
@@ -29759,6 +31993,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::platformevents::PLATFORM_CACHE_PARTITION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_compute_app",
@@ -29770,6 +32005,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::platformcompute::PLATFORM_COMPUTE_APP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_encryption_settings",
@@ -29781,6 +32017,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PLATFORM_ENCRYPTION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_event_channel",
@@ -29792,6 +32029,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::PLATFORM_EVENT_CHANNEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_event_channel_member",
@@ -29803,6 +32041,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::PLATFORM_EVENT_CHANNEL_MEMBER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enriched_field",
@@ -29814,6 +32053,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::ENRICHED_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_event_migration",
@@ -29825,6 +32065,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::platformevents::PLATFORM_EVENT_MIGRATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "policy_rule_definition",
@@ -29836,6 +32077,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::enforceomatic::POLICY_RULE_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "policy_rule_definition_set",
@@ -29847,6 +32089,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::enforceomatic::POLICY_RULE_DEFINITION_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "portal",
@@ -29858,6 +32101,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::portals::PORTAL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "portals_settings",
@@ -29869,6 +32113,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PORTALS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "post_template",
@@ -29880,6 +32125,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::feed::POST_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prediction_builder_settings",
@@ -29891,6 +32137,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PREDICTION_BUILDER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "presence_decline_reason",
@@ -29902,6 +32149,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnichannel::PRESENCE_DECLINE_REASON_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "presence_user_config",
@@ -29913,6 +32161,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnichannel::PRESENCE_USER_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "presence_config_assignments",
@@ -29924,6 +32173,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnichannel::PRESENCE_CONFIG_ASSIGNMENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "presence_config_profile_assignments",
@@ -29935,6 +32185,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnichannel::PRESENCE_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "presence_config_user_assignments",
@@ -29946,6 +32197,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnichannel::PRESENCE_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "price_rule",
@@ -29957,6 +32209,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::PRICE_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "price_rule_action",
@@ -29968,6 +32221,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::PRICE_RULE_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "price_rule_action_item",
@@ -29979,6 +32233,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::PRICE_RULE_ACTION_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "price_rule_condition",
@@ -29990,6 +32245,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::PRICE_RULE_CONDITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "price_rule_condition_filter",
@@ -30001,6 +32257,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::PRICE_RULE_CONDITION_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "price_rule_execution_stage",
@@ -30012,6 +32269,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::cpq::PRICE_RULE_EXECUTION_STAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "privacy_agent_settings",
@@ -30023,6 +32281,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PRIVACY_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "privacy_org_config",
@@ -30034,6 +32293,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dataprivacy::PRIVACY_ORG_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "privacy_settings",
@@ -30045,6 +32305,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PRIVACY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "process_flow_migration",
@@ -30056,6 +32317,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::flows::PROCESS_FLOW_MIGRATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_attr_display_config",
@@ -30067,6 +32329,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::industriesepcmvpnext::PRODUCT_ATTR_DISPLAY_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_attribute_set",
@@ -30078,6 +32341,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::highscaleorders::PRODUCT_ATTRIBUTE_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_attribute_set_item",
@@ -30089,6 +32353,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::highscaleorders::PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_catalog_management_settings",
@@ -30100,6 +32365,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::b2bloyaltymanagement::PRODUCT_CATALOG_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_discovery_settings",
@@ -30111,6 +32377,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PRODUCT_DISCOVERY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_settings",
@@ -30122,6 +32389,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PRODUCT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_specification_rec_type",
@@ -30133,6 +32401,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::b2bloyaltymanagement::PRODUCT_SPECIFICATION_REC_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_specification_type",
@@ -30144,6 +32413,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::b2bloyaltymanagement::PRODUCT_SPECIFICATION_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile",
@@ -30155,6 +32425,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_agent_access",
@@ -30166,6 +32437,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_AGENT_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_application_visibility",
@@ -30177,6 +32449,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_APPLICATION_VISIBILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_category_group_visibility",
@@ -30188,6 +32461,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_CATEGORY_GROUP_VISIBILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_apex_class_access",
@@ -30199,6 +32473,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_APEX_CLASS_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_custom_metadata_type_access",
@@ -30210,6 +32485,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_custom_permissions",
@@ -30221,6 +32497,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_CUSTOM_PERMISSIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_custom_setting_access",
@@ -30232,6 +32509,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_CUSTOM_SETTING_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_external_data_source_access",
@@ -30243,6 +32521,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_field_level_security",
@@ -30254,6 +32533,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_flow_access",
@@ -30265,6 +32545,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_FLOW_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_gen_computing_summary_def_access",
@@ -30276,6 +32557,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_layout_assignment",
@@ -30287,6 +32569,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_LAYOUT_ASSIGNMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "login_flow",
@@ -30298,6 +32581,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::LOGIN_FLOW_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_login_hours",
@@ -30309,6 +32593,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_LOGIN_HOURS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_login_ip_range",
@@ -30320,6 +32605,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_LOGIN_IP_RANGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_apex_page_access",
@@ -30331,6 +32617,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_APEX_PAGE_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_record_type_visibility",
@@ -30342,6 +32629,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_RECORD_TYPE_VISIBILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_service_presence_status_access",
@@ -30353,6 +32641,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_tab_visibility",
@@ -30364,6 +32653,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_TAB_VISIBILITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_user_permission",
@@ -30375,6 +32665,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_USER_PERMISSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_password_policy",
@@ -30386,6 +32677,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_PASSWORD_POLICY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_session_setting",
@@ -30397,6 +32689,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::PROFILE_SESSION_SETTING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt",
@@ -30406,6 +32699,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
             target: crate::descriptor::FieldTarget::Type(
                 crate::descriptor::TypeRef::new(&crate::metadata::ai::PROMPT_DESCRIPTOR),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_version",
@@ -30417,6 +32711,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::ai::PROMPT_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "provider_sample_limit_template",
@@ -30428,6 +32723,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::industriesunifiedinventory::PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "public_key_certificate",
@@ -30439,6 +32735,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::folders::PUBLIC_KEY_CERTIFICATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "public_key_certificate_set",
@@ -30450,6 +32747,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::folders::PUBLIC_KEY_CERTIFICATE_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "public_key_certificate_set_key",
@@ -30461,6 +32759,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::folders::PUBLIC_KEY_CERTIFICATE_SET_KEY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "purchase_order_mgmt_settings",
@@ -30472,6 +32771,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PURCHASE_ORDER_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quality_management_settings",
@@ -30483,6 +32783,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::QUALITY_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "queue",
@@ -30494,6 +32795,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::batch::QUEUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "queue_members",
@@ -30505,6 +32807,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::batch::QUEUE_MEMBERS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "public_groups",
@@ -30516,6 +32819,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::batch::PUBLIC_GROUPS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "role_and_subordinates",
@@ -30527,6 +32831,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::batch::ROLE_AND_SUBORDINATES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "role_and_subordinates_internal",
@@ -30538,6 +32843,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::batch::ROLE_AND_SUBORDINATES_INTERNAL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "roles",
@@ -30549,6 +32855,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::batch::ROLES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "users",
@@ -30560,6 +32867,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::batch::USERS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "queue_sobject",
@@ -30571,6 +32879,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::batch::QUEUE_SOBJECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "queue_routing_config",
@@ -30582,6 +32891,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::batch::QUEUE_ROUTING_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "queue_routing_config_skill",
@@ -30593,6 +32903,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::batch::QUEUE_ROUTING_CONFIG_SKILL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quick_action",
@@ -30604,6 +32915,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::QUICK_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_override",
@@ -30615,6 +32927,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::FIELD_OVERRIDE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quick_action_layout",
@@ -30626,6 +32939,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::QUICK_ACTION_LAYOUT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quick_action_layout_column",
@@ -30637,6 +32951,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::QUICK_ACTION_LAYOUT_COLUMN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quick_action_layout_item",
@@ -30648,6 +32963,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::QUICK_ACTION_LAYOUT_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quick_action_send_email_options",
@@ -30659,6 +32975,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::quickactions::QUICK_ACTION_SEND_EMAIL_OPTIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quick_text_settings",
@@ -30670,6 +32987,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::QUICK_TEXT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quote_settings",
@@ -30681,6 +32999,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::QUOTE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "real_time_event_settings",
@@ -30692,6 +33011,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::REAL_TIME_EVENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "real_time_event",
@@ -30703,6 +33023,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::REAL_TIME_EVENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rec_lifecycl_compan_cpbl_def",
@@ -30714,6 +33035,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::recordlifecyclecompanion::REC_LIFECYCL_COMPAN_CPBL_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rec_lifecycl_compan_def",
@@ -30725,6 +33047,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::recordlifecyclecompanion::REC_LIFECYCL_COMPAN_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "recommendation_builder_settings",
@@ -30736,6 +33059,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::RECOMMENDATION_BUILDER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "recommendation_strategy",
@@ -30747,6 +33071,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::RECOMMENDATION_STRATEGY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_action",
@@ -30758,6 +33083,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_action_arg",
@@ -30769,6 +33095,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_ACTION_ARG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_filter",
@@ -30780,6 +33107,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_union_base",
@@ -30791,6 +33119,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_UNION_BASE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_base",
@@ -30802,6 +33131,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_BASE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_ai_load",
@@ -30813,6 +33143,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_AI_LOAD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_ai_sort",
@@ -30824,6 +33155,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_AI_SORT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_exclusive",
@@ -30835,6 +33167,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_EXCLUSIVE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_if",
@@ -30846,6 +33179,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_IF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "if_expression",
@@ -30857,6 +33191,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::IF_EXPRESSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_invocable_action",
@@ -30868,6 +33203,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_INVOCABLE_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_invocable_action_arg",
@@ -30879,6 +33215,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_INVOCABLE_ACTION_ARG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_map",
@@ -30890,6 +33227,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_MAP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "map_expression",
@@ -30901,6 +33239,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::MAP_EXPRESSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_recommendation_limit",
@@ -30912,6 +33251,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_RECOMMENDATION_LIMIT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_recommendation_load",
@@ -30923,6 +33263,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_RECOMMENDATION_LOAD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "recommendation_load_condition",
@@ -30934,6 +33275,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::RECOMMENDATION_LOAD_CONDITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "recommendation_condition_value",
@@ -30945,6 +33287,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::RECOMMENDATION_CONDITION_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_sort_field",
@@ -30956,6 +33299,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_SORT_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_sort",
@@ -30967,6 +33311,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_SORT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "strategy_node_union",
@@ -30978,6 +33323,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::nba::STRATEGY_NODE_UNION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_action_deployment",
@@ -30989,6 +33335,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::recordactions::RECORD_ACTION_DEPLOYMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_action_deployment_channel",
@@ -31000,6 +33347,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::recordactions::RECORD_ACTION_DEPLOYMENT_CHANNEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_action_default_item",
@@ -31011,6 +33359,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::recordactions::RECORD_ACTION_DEFAULT_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_action_deployment_context",
@@ -31022,6 +33371,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::recordactions::RECORD_ACTION_DEPLOYMENT_CONTEXT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_action_recommendation",
@@ -31033,6 +33383,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::recordactions::RECORD_ACTION_RECOMMENDATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_action_selectable_item",
@@ -31044,6 +33395,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::recordactions::RECORD_ACTION_SELECTABLE_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_alert_category",
@@ -31055,6 +33407,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::associationengine::RECORD_ALERT_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_page_settings",
@@ -31066,6 +33419,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::RECORD_PAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "redirect_whitelist_url",
@@ -31077,6 +33431,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::networksecurity::REDIRECT_WHITELIST_URL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "referenced_dashboard",
@@ -31088,6 +33443,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::REFERENCED_DASHBOARD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "referral_intake_configuration",
@@ -31099,6 +33455,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::referralmanagement::REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "referral_marketing_config",
@@ -31110,6 +33467,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::referralmarketing::REFERRAL_MARKETING_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "relationship_graph_definition",
@@ -31121,6 +33479,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::RELATIONSHIP_GRAPH_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "relationship_graph_def_version",
@@ -31132,6 +33491,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::RELATIONSHIP_GRAPH_DEF_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "release_mgmt_settings",
@@ -31143,6 +33503,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::RELEASE_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "remote_site_setting",
@@ -31154,6 +33515,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::integration::REMOTE_SITE_SETTING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "reply_email_config",
@@ -31165,6 +33527,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::email::REPLY_EMAIL_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report",
@@ -31176,6 +33539,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_aggregate_filter",
@@ -31187,6 +33551,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_AGGREGATE_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_aggregate",
@@ -31198,6 +33563,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_AGGREGATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_block_info",
@@ -31209,6 +33575,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_BLOCK_INFO_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_aggregate_reference",
@@ -31220,6 +33587,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_AGGREGATE_REFERENCE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_bucket_field",
@@ -31231,6 +33599,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_BUCKET_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_bucket_field_value",
@@ -31242,6 +33611,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_BUCKET_FIELD_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_bucket_field_source_value",
@@ -31253,6 +33623,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_BUCKET_FIELD_SOURCE_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_chart",
@@ -31264,6 +33635,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_CHART_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_color_range",
@@ -31275,6 +33647,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_COLOR_RANGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_column",
@@ -31286,6 +33659,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_COLUMN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_cross_filter",
@@ -31297,6 +33671,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_CROSS_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_filter_item",
@@ -31308,6 +33683,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_FILTER_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_custom_detail_formula",
@@ -31319,6 +33695,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_CUSTOM_DETAIL_FORMULA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_data_category_filter",
@@ -31330,6 +33707,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_DATA_CATEGORY_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_filter",
@@ -31341,6 +33719,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_formatting_rule",
@@ -31352,6 +33731,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_FORMATTING_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_formatting_rule_value",
@@ -31363,6 +33743,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_FORMATTING_RULE_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_grouping",
@@ -31374,6 +33755,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_GROUPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_hierarchy_scope_binding",
@@ -31385,6 +33767,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_HIERARCHY_SCOPE_BINDING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_historical_selector",
@@ -31396,6 +33779,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_HISTORICAL_SELECTOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_param",
@@ -31407,6 +33791,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_PARAM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_time_frame_filter",
@@ -31418,6 +33803,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_TIME_FRAME_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_type",
@@ -31429,6 +33815,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_relationship",
@@ -31440,6 +33827,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::OBJECT_RELATIONSHIP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_layout_section",
@@ -31451,6 +33839,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_LAYOUT_SECTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_type_column",
@@ -31462,6 +33851,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::reports::REPORT_TYPE_COLUMN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "restriction_rule",
@@ -31473,6 +33863,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::RESTRICTION_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "retail_execution_settings",
@@ -31484,6 +33875,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::RETAIL_EXECUTION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "risk_mgmt_settings",
@@ -31495,6 +33887,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::RISK_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "role_or_territory",
@@ -31506,6 +33899,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::ROLE_OR_TERRITORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "role",
@@ -31517,6 +33911,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::ROLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "territory",
@@ -31528,6 +33923,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::territorymanagement::TERRITORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rule_library_definition",
@@ -31539,6 +33935,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::businessrules::RULE_LIBRARY_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ruleset_definition",
@@ -31550,6 +33947,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::businessrules::RULESET_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rule_definition",
@@ -31561,6 +33959,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::businessrules::RULE_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sales_bots_settings",
@@ -31572,6 +33971,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SALES_BOTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sales_email_assistant_settings",
@@ -31583,6 +33983,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SALES_EMAIL_ASSISTANT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sales_work_queue_settings",
@@ -31594,6 +33995,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::crmuser::SALES_WORK_QUEUE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "saml_sso_config",
@@ -31605,6 +34007,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::identity::SAML_SSO_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduling_objective",
@@ -31616,6 +34019,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::SCHEDULING_OBJECTIVE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduling_objective_parameter",
@@ -31627,6 +34031,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::SCHEDULING_OBJECTIVE_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduling_recipe_settings",
@@ -31638,6 +34043,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::SCHEDULING_RECIPE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduling_recipe_setting",
@@ -31649,6 +34055,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::SCHEDULING_RECIPE_SETTING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduling_rule",
@@ -31660,6 +34067,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::SCHEDULING_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduling_rule_parameter",
@@ -31671,6 +34079,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::SCHEDULING_RULE_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "schema_settings",
@@ -31682,6 +34091,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SCHEMA_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scnd_teleph_prvd_otbd_dtl",
@@ -31693,6 +34103,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::SCND_TELEPH_PRVD_OTBD_DTL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scoped_access",
@@ -31704,6 +34115,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::useraccess::SCOPED_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scoped_access_rule",
@@ -31715,6 +34127,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::useraccess::SCOPED_ACCESS_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_criteria_configuration",
@@ -31726,6 +34139,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::search::SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_customization",
@@ -31737,6 +34151,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::search::SEARCH_CUSTOMIZATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_customization_object_override",
@@ -31748,6 +34163,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::search::SEARCH_CUSTOMIZATION_OBJECT_OVERRIDE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_customization_explicit_filter",
@@ -31759,6 +34175,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::search::SEARCH_CUSTOMIZATION_EXPLICIT_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_customization_field_override",
@@ -31770,6 +34187,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::search::SEARCH_CUSTOMIZATION_FIELD_OVERRIDE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_customization_rule",
@@ -31781,6 +34199,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::search::SEARCH_CUSTOMIZATION_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_customization_rule_value",
@@ -31792,6 +34211,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::search::SEARCH_CUSTOMIZATION_RULE_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_org_wide_object_config",
@@ -31803,6 +34223,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::search::SEARCH_ORG_WIDE_OBJECT_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_org_wide_field_config",
@@ -31814,6 +34235,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::search::SEARCH_ORG_WIDE_FIELD_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_settings",
@@ -31825,6 +34247,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SEARCH_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_settings_by_object",
@@ -31836,6 +34259,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SEARCH_SETTINGS_BY_OBJECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_search_setting",
@@ -31847,6 +34271,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::OBJECT_SEARCH_SETTING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "secondary_telephony_provider",
@@ -31858,6 +34283,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::SECONDARY_TELEPHONY_PROVIDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "security_custom_baseline",
@@ -31869,6 +34295,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::securitycenter::SECURITY_CUSTOM_BASELINE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "security_settings",
@@ -31880,6 +34307,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SECURITY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "network_access",
@@ -31891,6 +34319,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::NETWORK_ACCESS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ip_range",
@@ -31902,6 +34331,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::IP_RANGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "password_policies",
@@ -31913,6 +34343,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::PASSWORD_POLICIES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "session_settings",
@@ -31924,6 +34355,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SESSION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "single_sign_on_settings",
@@ -31935,6 +34367,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SINGLE_SIGN_ON_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "security_signal_workspace",
@@ -31946,6 +34379,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::securitycenter::SECURITY_SIGNAL_WORKSPACE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "security_signal_source_def",
@@ -31957,6 +34391,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::securitycenter::SECURITY_SIGNAL_SOURCE_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "self_svc_portal_topic",
@@ -31968,6 +34403,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::benefitmanagement::SELF_SVC_PORTAL_TOPIC_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "self_svc_portal_topic_item",
@@ -31979,6 +34415,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::benefitmanagement::SELF_SVC_PORTAL_TOPIC_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "self_svc_portal_topic_profile",
@@ -31990,6 +34427,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::benefitmanagement::SELF_SVC_PORTAL_TOPIC_PROFILE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sensitive_data_rule_elmnt",
@@ -32001,6 +34439,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dataprivacy::SENSITIVE_DATA_RULE_ELMNT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sensitive_data_rule_elmnt_grp",
@@ -32012,6 +34451,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::dataprivacy::SENSITIVE_DATA_RULE_ELMNT_GRP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_ai_setup_definition",
@@ -32023,6 +34463,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecatalog::SERVICE_AI_SETUP_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_ai_setup_field",
@@ -32034,6 +34475,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecatalog::SERVICE_AI_SETUP_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_catalog_settings",
@@ -32045,6 +34487,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SERVICE_CATALOG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_channel",
@@ -32056,6 +34499,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecatalog::SERVICE_CHANNEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_channel_field_priority",
@@ -32067,6 +34511,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecatalog::SERVICE_CHANNEL_FIELD_PRIORITY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_channel_status_field_mapping",
@@ -32078,6 +34523,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecatalog::SERVICE_CHANNEL_STATUS_FIELD_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_cloud_voice_settings",
@@ -32089,6 +34535,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SERVICE_CLOUD_VOICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_ham_settings",
@@ -32100,6 +34547,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SERVICE_HAM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_helios_settings",
@@ -32111,6 +34559,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SERVICE_HELIOS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_issue_management_settings",
@@ -32122,6 +34571,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SERVICE_ISSUE_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_itam_settings",
@@ -32133,6 +34583,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SERVICE_ITAM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_itom_settings",
@@ -32144,6 +34595,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SERVICE_ITOM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_itsm_intelligence_udd_settings",
@@ -32155,6 +34607,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SERVICE_ITSM_INTELLIGENCE_UDD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_legal_statuses_settings",
@@ -32166,6 +34619,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::SERVICE_LEGAL_STATUSES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_legal_status",
@@ -32177,6 +34631,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::SERVICE_LEGAL_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_presence_status",
@@ -32188,6 +34643,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecatalog::SERVICE_PRESENCE_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_channel_status",
@@ -32199,6 +34655,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::servicecatalog::SERVICE_CHANNEL_STATUS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_setup_assistant_settings",
@@ -32210,6 +34667,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SERVICE_SETUP_ASSISTANT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sharing_base_rule",
@@ -32221,6 +34679,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::SHARING_BASE_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "account_sharing_rule_settings",
@@ -32232,6 +34691,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sharing_criteria_rule",
@@ -32243,6 +34703,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::SHARING_CRITERIA_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sharing_guest_rule",
@@ -32254,6 +34715,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::SHARING_GUEST_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sharing_owner_rule",
@@ -32265,6 +34727,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::SHARING_OWNER_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sharing_territory_rule",
@@ -32276,6 +34739,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::SHARING_TERRITORY_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sharing_rules",
@@ -32287,6 +34751,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::SHARING_RULES_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sharing_set",
@@ -32298,6 +34763,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::SHARING_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "access_mapping",
@@ -32309,6 +34775,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::permissions::ACCESS_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sharing_settings",
@@ -32320,6 +34787,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SHARING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "site_settings",
@@ -32331,6 +34799,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SITE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "skill",
@@ -32342,6 +34811,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnichannel::SKILL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "skill_assignments",
@@ -32353,6 +34823,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnichannel::SKILL_ASSIGNMENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "skill_profile_assignments",
@@ -32364,6 +34835,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnichannel::SKILL_PROFILE_ASSIGNMENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "skill_user_assignments",
@@ -32375,6 +34847,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnichannel::SKILL_USER_ASSIGNMENTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "skill_type",
@@ -32386,6 +34859,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::omnichannel::SKILL_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "so_field_mapping_settings",
@@ -32397,6 +34871,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::SO_FIELD_MAPPING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "so_field_mapping",
@@ -32408,6 +34883,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::SO_FIELD_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "social_customer_service_settings",
@@ -32419,6 +34895,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SOCIAL_CUSTOMER_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "standard_value_set",
@@ -32430,6 +34907,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::STANDARD_VALUE_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "standard_value_set_translation",
@@ -32441,6 +34919,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::objects::STANDARD_VALUE_SET_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "static_dynamic_val_mapping",
@@ -32452,6 +34931,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::mappings::STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "stock_rotation_settings",
@@ -32463,6 +34943,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::stockrotation::STOCK_ROTATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "streaming_app_data_connector",
@@ -32474,6 +34955,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::datacloud::STREAMING_APP_DATA_CONNECTOR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "subscription_management_settings",
@@ -32485,6 +34967,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SUBSCRIPTION_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "survey_settings",
@@ -32496,6 +34979,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SURVEY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "svc_catalog_category",
@@ -32507,6 +34991,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::customerservicecatalog::SVC_CATALOG_CATEGORY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "svc_catalog_filter_criteria",
@@ -32518,6 +35003,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::customerservicecatalog::SVC_CATALOG_FILTER_CRITERIA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "svc_catalog_filter_condition",
@@ -32529,6 +35015,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::customerservicecatalog::SVC_CATALOG_FILTER_CONDITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "svc_catalog_fulfillment_flow",
@@ -32540,6 +35027,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::customerservicecatalog::SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "svc_catalog_fulfill_flow_item",
@@ -32551,6 +35039,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::customerservicecatalog::SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "synchronize_settings",
@@ -32562,6 +35051,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::SYNCHRONIZE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "synchronize_setting",
@@ -32573,6 +35063,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::SYNCHRONIZE_SETTING_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "synonym_dictionary",
@@ -32584,6 +35075,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::search::SYNONYM_DICTIONARY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "system_notification_settings",
@@ -32595,6 +35087,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::SYSTEM_NOTIFICATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tag",
@@ -32606,6 +35099,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::tagging::TAG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tag_option",
@@ -32617,6 +35111,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::tagging::TAG_OPTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tag_property",
@@ -32628,6 +35123,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::tagging::TAG_PROPERTY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tag_set",
@@ -32639,6 +35135,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::tagging::TAG_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "telemetry_action_def_step",
@@ -32650,6 +35147,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetconnectedservices::TELEMETRY_ACTION_DEF_STEP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "telemetry_action_definition",
@@ -32661,6 +35159,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetconnectedservices::TELEMETRY_ACTION_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "telemetry_actn_def_step_attr",
@@ -32672,6 +35171,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetconnectedservices::TELEMETRY_ACTN_DEF_STEP_ATTR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "telemetry_definition",
@@ -32683,6 +35183,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetconnectedservices::TELEMETRY_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "telemetry_definition_version",
@@ -32694,6 +35195,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::assetconnectedservices::TELEMETRY_DEFINITION_VERSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "telephony_provider",
@@ -32705,6 +35207,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::TELEPHONY_PROVIDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tenant_security_playbook_def",
@@ -32716,6 +35219,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::tenantsecurity::TENANT_SECURITY_PLAYBOOK_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tenant_security_playbook_def_step",
@@ -32727,6 +35231,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::tenantsecurity::TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tenant_security_playbook_def_ver",
@@ -32738,6 +35243,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::tenantsecurity::TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tenant_security_step_def",
@@ -32749,6 +35255,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::tenantsecurity::TENANT_SECURITY_STEP_DEF_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tenant_security_step_def_ver",
@@ -32760,6 +35267,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::tenantsecurity::TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "territory_2",
@@ -32771,6 +35279,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::TERRITORY_2_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_value",
@@ -32782,6 +35291,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::FIELD_VALUE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "territory_2_access_level",
@@ -32793,6 +35303,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::TERRITORY_2_ACCESS_LEVEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "territory_2_rule_association",
@@ -32804,6 +35315,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::TERRITORY_2_RULE_ASSOCIATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "territory_2_model",
@@ -32815,6 +35327,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::TERRITORY_2_MODEL_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "territory_2_rule",
@@ -32826,6 +35339,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::TERRITORY_2_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "territory_2_rule_item",
@@ -32837,6 +35351,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::TERRITORY_2_RULE_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "territory_2_settings",
@@ -32848,6 +35363,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::TERRITORY_2_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "territory_2_settings_opportunity_filter",
@@ -32859,6 +35375,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::TERRITORY_2_SETTINGS_OPPORTUNITY_FILTER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "territory_2_supported_object",
@@ -32870,6 +35387,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::TERRITORY_2_SUPPORTED_OBJECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "territory_2_type",
@@ -32881,6 +35399,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::TERRITORY_2_TYPE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "time_sheet_template",
@@ -32892,6 +35411,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::TIME_SHEET_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "time_sheet_template_assignment",
@@ -32903,6 +35423,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::scheduling::TIME_SHEET_TEMPLATE_ASSIGNMENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "timeline_object_definition",
@@ -32914,6 +35435,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::actionableeventorchestration::TIMELINE_OBJECT_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tmsht_labor_cost_optim_ai_settings",
@@ -32925,6 +35447,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::eanduagentforce::TMSHT_LABOR_COST_OPTIM_AI_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "topics_for_objects",
@@ -32936,6 +35459,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::managedcontent::TOPICS_FOR_OBJECTS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "trailhead_settings",
@@ -32947,6 +35471,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::TRAILHEAD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "transactable_marketplace_private_offer_settings",
@@ -32958,6 +35483,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::TRANSACTABLE_MARKETPLACE_PRIVATE_OFFER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "transaction_security_policy",
@@ -32969,6 +35495,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::transactionsecurity::TRANSACTION_SECURITY_POLICY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "transaction_security_action",
@@ -32980,6 +35507,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::transactionsecurity::TRANSACTION_SECURITY_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "transaction_security_notification",
@@ -32991,6 +35519,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::transactionsecurity::TRANSACTION_SECURITY_NOTIFICATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "translations",
@@ -33002,6 +35531,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::TRANSLATIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_coach_agent_scnr_def_translation",
@@ -33013,6 +35543,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::AI_COACH_AGENT_SCNR_DEF_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_block_translation",
@@ -33024,6 +35555,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::BOT_BLOCK_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_block_version_translation",
@@ -33035,6 +35567,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::BOT_BLOCK_VERSION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_dialog_translation",
@@ -33046,6 +35579,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::BOT_DIALOG_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_step_translation",
@@ -33057,6 +35591,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::BOT_STEP_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_message_translation",
@@ -33068,6 +35603,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::BOT_MESSAGE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_variable_operation_translation",
@@ -33079,6 +35615,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::BOT_VARIABLE_OPERATION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_quick_reply_option_translation",
@@ -33090,6 +35627,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::BOT_QUICK_REPLY_OPTION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_template_translation",
@@ -33101,6 +35639,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::BOT_TEMPLATE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_translation",
@@ -33112,6 +35651,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::BOT_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_version_translation",
@@ -33123,6 +35663,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::BOT_VERSION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "context_definition_translation",
@@ -33134,6 +35675,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::CONTEXT_DEFINITION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_definition_translation",
@@ -33145,6 +35687,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::CONVERSATION_MESSAGE_DEFINITION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_message_constant_value_translation",
@@ -33156,6 +35699,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::CONVERSATION_MESSAGE_CONSTANT_VALUE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_application_translation",
@@ -33167,6 +35711,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::CUSTOM_APPLICATION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_label_translation",
@@ -33178,6 +35723,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::CUSTOM_LABEL_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_page_web_link_translation",
@@ -33189,6 +35735,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::CUSTOM_PAGE_WEB_LINK_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_tab_translation",
@@ -33200,6 +35747,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::CUSTOM_TAB_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_component_translation",
@@ -33211,6 +35759,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::DASHBOARD_COMPONENT_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dashboard_translation",
@@ -33222,6 +35771,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::DASHBOARD_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_translation",
@@ -33233,6 +35783,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::DATA_CONNECTOR_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_attribute_translation",
@@ -33244,6 +35795,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::DATA_CONNECTOR_ATTRIBUTE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_attribute_opt_translation",
@@ -33255,6 +35807,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::DATA_CONNECTOR_ATTRIBUTE_OPT_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_connector_error_translation",
@@ -33266,6 +35819,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::DATA_CONNECTOR_ERROR_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "explainability_msg_template_field_translation",
@@ -33277,6 +35831,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::EXPLAINABILITY_MSG_TEMPLATE_FIELD_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_definition_translation",
@@ -33288,6 +35843,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_DEFINITION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_translation",
@@ -33299,6 +35855,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_choice_translation",
@@ -33310,6 +35867,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_CHOICE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_choice_user_input_translation",
@@ -33321,6 +35879,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_CHOICE_USER_INPUT_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_input_validation_rule_translation",
@@ -33332,6 +35891,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_INPUT_VALIDATION_RULE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_custom_error_message_translation",
@@ -33343,6 +35903,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_CUSTOM_ERROR_MESSAGE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_orchestration_stage_translation",
@@ -33354,6 +35915,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_ORCHESTRATION_STAGE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_orchestration_step_translation",
@@ -33365,6 +35927,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_ORCHESTRATION_STEP_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_translation",
@@ -33376,6 +35939,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_SCREEN_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_screen_field_translation",
@@ -33387,6 +35951,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_SCREEN_FIELD_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_input_parameter_translation",
@@ -33398,6 +35963,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_INPUT_PARAMETER_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_ferov_translation",
@@ -33409,6 +35975,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_FEROV_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_complex_literal_translation",
@@ -33420,6 +35987,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_COMPLEX_LITERAL_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_stage_translation",
@@ -33431,6 +35999,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_STAGE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_text_template_translation",
@@ -33442,6 +36011,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::FLOW_TEXT_TEMPLATE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_verification_field_translation",
@@ -33453,6 +36023,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::IDENTITY_VERIFICATION_FIELD_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "life_sci_config_category_translation",
@@ -33464,6 +36035,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::LIFE_SCI_CONFIG_CATEGORY_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "life_sci_config_record_translation",
@@ -33475,6 +36047,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::LIFE_SCI_CONFIG_RECORD_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "pipeline_insp_metric_config_translation",
@@ -33486,6 +36059,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::PIPELINE_INSP_METRIC_CONFIG_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_specification_type_translation",
@@ -33497,6 +36071,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::PRODUCT_SPECIFICATION_TYPE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_translation",
@@ -33508,6 +36083,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::PROMPT_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_version_translation",
@@ -33519,6 +36095,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::PROMPT_VERSION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "global_quick_action_translation",
@@ -33530,6 +36107,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::GLOBAL_QUICK_ACTION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_alert_category_translation",
@@ -33541,6 +36119,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::RECORD_ALERT_CATEGORY_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_alert_template_translation",
@@ -33552,6 +36131,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::RECORD_ALERT_TEMPLATE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_aggregate_translation",
@@ -33563,6 +36143,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::REPORT_AGGREGATE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_bucket_field_translation",
@@ -33574,6 +36155,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::REPORT_BUCKET_FIELD_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_chart_translation",
@@ -33585,6 +36167,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::REPORT_CHART_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_type_translation",
@@ -33596,6 +36179,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::REPORT_TYPE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_type_section_translation",
@@ -33607,6 +36191,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::REPORT_TYPE_SECTION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_type_column_translation",
@@ -33618,6 +36203,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::REPORT_TYPE_COLUMN_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "report_translation",
@@ -33629,6 +36215,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::REPORT_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scontrol_translation",
@@ -33640,6 +36227,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::SCONTROL_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_process_attribute_translation",
@@ -33651,6 +36239,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::SERVICE_PROCESS_ATTRIBUTE_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_process_item_group_translation",
@@ -33662,6 +36251,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::SERVICE_PROCESS_ITEM_GROUP_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "timeline_object_definition_translation",
@@ -33673,6 +36263,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::translations::TIMELINE_OBJECT_DEFINITION_TRANSLATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "trial_org_settings",
@@ -33684,6 +36275,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::TRIAL_ORG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "trigger_configurations_settings",
@@ -33695,6 +36287,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::TRIGGER_CONFIGURATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "trigger_configuration",
@@ -33706,6 +36299,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::fslmpsettingsdeployment::TRIGGER_CONFIGURATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "trusted_telephony_provider",
@@ -33717,6 +36311,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::callcenter::TRUSTED_TELEPHONY_PROVIDER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_bundle",
@@ -33728,6 +36323,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::UI_BUNDLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_object_relation_config",
@@ -33739,6 +36335,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genaiassessmentquestions::UI_OBJECT_RELATION_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_object_relation_field_config",
@@ -33750,6 +36347,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::genaiassessmentquestions::UI_OBJECT_RELATION_FIELD_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_format_specification_set",
@@ -33761,6 +36359,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::UI_FORMAT_SPECIFICATION_SET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_format_specification",
@@ -33772,6 +36371,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::uiconfig::UI_FORMAT_SPECIFICATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_widget_settings",
@@ -33783,6 +36383,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::UI_WIDGET_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "user_criteria",
@@ -33794,6 +36395,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::communities::USER_CRITERIA_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "user_engagement_settings",
@@ -33805,6 +36407,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::USER_ENGAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "user_interface_settings",
@@ -33816,6 +36419,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::USER_INTERFACE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "user_management_settings",
@@ -33827,6 +36431,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::USER_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "user_provisioning_config",
@@ -33838,6 +36443,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::useraccess::USER_PROVISIONING_CONFIG_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "voice_engagement_media_file",
@@ -33849,6 +36455,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::voice::VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "voice_engagement_media_usage",
@@ -33860,6 +36467,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::voice::VOICE_ENGAGEMENT_MEDIA_USAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "voice_engmt_media_file_asgnt",
@@ -33871,6 +36479,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::voice::VOICE_ENGMT_MEDIA_FILE_ASGNT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "voice_settings",
@@ -33882,6 +36491,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::VOICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "voice_workflow_definition",
@@ -33893,6 +36503,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::voice::VOICE_WORKFLOW_DEFINITION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "warranty_lifecycle_mgmt_settings",
@@ -33904,6 +36515,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::claimmgmtfoundation::WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_analytic_asset_collection",
@@ -33915,6 +36527,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_ANALYTIC_ASSET_COLLECTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_analytic_asset_collection_item",
@@ -33926,6 +36539,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_ANALYTIC_ASSET_COLLECTION_ITEM_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_application",
@@ -33937,6 +36551,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_APPLICATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_dataset",
@@ -33948,6 +36563,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_DATASET_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_template_bundle",
@@ -33959,6 +36575,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_TEMPLATE_BUNDLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_xmd",
@@ -33970,6 +36587,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_XMD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_xmd_date",
@@ -33981,6 +36599,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_XMD_DATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_xmd_dimension",
@@ -33992,6 +36611,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_XMD_DIMENSION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_xmd_formatting_property",
@@ -34003,6 +36623,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_XMD_FORMATTING_PROPERTY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_xmd_formatting_bin",
@@ -34014,6 +36635,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_XMD_FORMATTING_BIN_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_xmd_formatting_predicate",
@@ -34025,6 +36647,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_XMD_FORMATTING_PREDICATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_xmd_dimension_custom_action",
@@ -34036,6 +36659,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_xmd_dimension_member",
@@ -34047,6 +36671,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_XMD_DIMENSION_MEMBER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_xmd_record_display_lookup",
@@ -34058,6 +36683,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_XMD_RECORD_DISPLAY_LOOKUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_xmd_dimension_salesforce_action",
@@ -34069,6 +36695,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_XMD_DIMENSION_SALESFORCE_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_xmd_measure",
@@ -34080,6 +36707,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_XMD_MEASURE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wave_xmd_organization",
@@ -34091,6 +36719,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::analytics::WAVE_XMD_ORGANIZATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_store_bundle",
@@ -34102,6 +36731,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::webstoredefinitionenabled::WEB_STORE_BUNDLE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_store_template",
@@ -34113,6 +36743,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::b2ccommercegmv::WEB_STORE_TEMPLATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_to_x_settings",
@@ -34124,6 +36755,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::WEB_TO_X_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "win_probability_scoring_setup",
@@ -34135,6 +36767,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::forecasting::WIN_PROBABILITY_SCORING_SETUP_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "work_dot_com_settings",
@@ -34146,6 +36779,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::WORK_DOT_COM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow",
@@ -34157,6 +36791,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_alert",
@@ -34168,6 +36803,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_ALERT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_action",
@@ -34179,6 +36815,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::WORKFLOW_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_field_update",
@@ -34190,6 +36827,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_FIELD_UPDATE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_flow_action",
@@ -34201,6 +36839,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::workflowflowactionfeature::WORKFLOW_FLOW_ACTION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_flow_action_parameter",
@@ -34212,6 +36851,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::workflowflowactionfeature::WORKFLOW_FLOW_ACTION_PARAMETER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_flow_automation",
@@ -34223,6 +36863,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_FLOW_AUTOMATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_knowledge_publish",
@@ -34234,6 +36875,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_KNOWLEDGE_PUBLISH_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_notification",
@@ -34245,6 +36887,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_NOTIFICATION_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_outbound_message",
@@ -34256,6 +36899,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_OUTBOUND_MESSAGE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_send",
@@ -34267,6 +36911,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_SEND_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_task",
@@ -34278,6 +36923,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_TASK_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_email_recipient",
@@ -34289,6 +36935,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_EMAIL_RECIPIENT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_rule",
@@ -34300,6 +36947,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_RULE_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workflow_time_trigger",
@@ -34311,6 +36959,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::automation::WORKFLOW_TIME_TRIGGER_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workforce_scheduling_settings",
@@ -34322,6 +36971,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::settings::org_settings::WORKFORCE_SCHEDULING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "save_result",
@@ -34333,6 +36983,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::SAVE_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "error",
@@ -34344,6 +36995,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::ERROR_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "extended_error_details",
@@ -34355,6 +37007,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::EXTENDED_ERROR_DETAILS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "delete_result",
@@ -34366,6 +37019,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::DELETE_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deploy_options",
@@ -34377,6 +37031,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::deploy::DEPLOY_OPTIONS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "async_result",
@@ -34388,6 +37043,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::ASYNC_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "describe_metadata_result",
@@ -34399,6 +37055,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::DESCRIBE_METADATA_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "describe_metadata_object",
@@ -34410,6 +37067,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::DESCRIBE_METADATA_OBJECT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "describe_value_type_result",
@@ -34421,6 +37079,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::DESCRIBE_VALUE_TYPE_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value_type_field",
@@ -34432,6 +37091,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::VALUE_TYPE_FIELD_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "picklist_entry",
@@ -34443,6 +37103,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::PICKLIST_ENTRY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "list_metadata_query",
@@ -34454,6 +37115,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::LIST_METADATA_QUERY_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "read_result",
@@ -34465,6 +37127,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::READ_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "retrieve_request",
@@ -34476,6 +37139,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::RETRIEVE_REQUEST_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "upsert_result",
@@ -34487,6 +37151,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::UPSERT_RESULT_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "log_info",
@@ -34498,6 +37163,7 @@ pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::metadata::metadata_api::LOG_INFO_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
     ],
     declared_values: &[],

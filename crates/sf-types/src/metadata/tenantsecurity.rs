@@ -286,6 +286,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "finding_category",
@@ -295,6 +296,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -304,6 +306,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -364,6 +367,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -373,6 +377,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "playbook_def_version",
@@ -382,6 +387,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_def_version",
@@ -391,6 +397,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_ordinal",
@@ -400,6 +407,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -460,6 +468,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -469,6 +478,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "playbook_def",
@@ -478,6 +488,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -487,6 +498,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PLAYBOOK_DEF_VERSION_STATUS_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -496,6 +508,7 @@ pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -545,6 +558,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -554,6 +568,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -563,6 +578,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &STEP_DEF_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -656,6 +672,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -665,6 +682,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &STEP_DEF_ACTION_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -674,6 +692,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_text",
@@ -683,6 +702,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_api_name",
@@ -692,6 +712,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_input_parameters",
@@ -701,6 +722,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -710,6 +732,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "standard_action_type",
@@ -719,6 +742,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &STEP_STANDARD_ACTION_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -728,6 +752,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PLAYBOOK_DEF_VERSION_STATUS_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "step_def",
@@ -737,6 +762,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -746,6 +772,7 @@ pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],

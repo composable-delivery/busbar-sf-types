@@ -8,6 +8,9 @@ use serde::Serialize;
 /// The Rust type of a field is assembled from its facts: [`Presence::Optional`] wraps it in
 /// `Option`, [`Multiplicity::List`] in `Vec` and [`Multiplicity::Map`] in
 /// `BTreeMap<String, _>`, around the [`FieldTarget`]. `Option<Vec<T>>` is optional and a list.
+///
+/// A list also has [`ListSemantics`]: whether the order of its items, or a key of each, is
+/// known to say what the list holds.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldDescriptor {
@@ -16,13 +19,17 @@ pub struct FieldDescriptor {
     pub(crate) presence: Presence,
     pub(crate) multiplicity: Multiplicity,
     pub(crate) target: FieldTarget,
+    pub(crate) list_semantics: Option<ListSemantics>,
 }
 
 /// Builds a field descriptor in a `const` or `static`, as
 /// [`TypeDescriptor::new`](super::TypeDescriptor::new) shows.
 impl FieldDescriptor {
     /// Returns the descriptor of the field `rust_name`, written as `wire_name`, with its
-    /// presence, multiplicity and target. Every fact is given: a field has no other.
+    /// presence, multiplicity and target.
+    ///
+    /// A [`Multiplicity::List`] field starts as [`ListSemantics::Unclassified`];
+    /// [`with_list_semantics`](Self::with_list_semantics) states what is known of it.
     #[must_use]
     pub const fn new(
         rust_name: &'static str,
@@ -31,12 +38,54 @@ impl FieldDescriptor {
         multiplicity: Multiplicity,
         target: FieldTarget,
     ) -> Self {
+        let list_semantics = match multiplicity {
+            Multiplicity::List => Some(ListSemantics::Unclassified),
+            Multiplicity::One | Multiplicity::Map => None,
+        };
         Self {
             rust_name,
             wire_name,
             presence,
             multiplicity,
             target,
+            list_semantics,
+        }
+    }
+
+    /// Sets [`list_semantics`](Self::list_semantics).
+    ///
+    /// # Panics
+    ///
+    /// Panics when the field is not a [`Multiplicity::List`]. For a descriptor built in a
+    /// `const` or a `static`, that is a compile error.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use busbar_sf_types::descriptor::{
+    ///     FieldDescriptor, FieldTarget, ListSemantics, Multiplicity, Presence, ScalarKind,
+    /// };
+    ///
+    /// static STEPS: FieldDescriptor = FieldDescriptor::new(
+    ///     "steps",
+    ///     "steps",
+    ///     Presence::Required,
+    ///     Multiplicity::List,
+    ///     FieldTarget::Scalar(ScalarKind::String),
+    /// )
+    /// .with_list_semantics(ListSemantics::Ordered);
+    ///
+    /// assert_eq!(STEPS.list_semantics(), Some(ListSemantics::Ordered));
+    /// ```
+    #[must_use]
+    pub const fn with_list_semantics(self, semantics: ListSemantics) -> Self {
+        assert!(
+            matches!(self.multiplicity, Multiplicity::List),
+            "only a list has list semantics"
+        );
+        Self {
+            list_semantics: Some(semantics),
+            ..self
         }
     }
 }
@@ -93,6 +142,17 @@ impl FieldDescriptor {
         self.target
     }
 
+    /// Returns what is known of the order and identity of the items of a
+    /// [`Multiplicity::List`]; `None` for a field of another multiplicity.
+    ///
+    /// The generator writes what a source states, and nothing else: the semantics of each
+    /// list come from `sf-typegen/schema/list-semantics.toml`, each entry with its source, and
+    /// a list that file does not name is [`ListSemantics::Unclassified`].
+    #[must_use]
+    pub const fn list_semantics(&self) -> Option<ListSemantics> {
+        self.list_semantics
+    }
+
     /// Returns the descriptor of the generated type the field holds, or `None` when it holds a
     /// scalar or untyped JSON.
     #[must_use]
@@ -145,6 +205,45 @@ pub enum Multiplicity {
     /// A map keyed by string (`Record<string, T>` or `{ [key: string]: T }` in TypeScript,
     /// `BTreeMap<String, T>` in Rust).
     Map,
+}
+
+/// What is known of a list: whether the order of its items, or a key of each, says what the
+/// list holds.
+///
+/// Salesforce documents none of this for most lists. The generator gives a list the semantics
+/// a source states, such as the `uniqueIdElement` that the registry of source-deploy-retrieve
+/// gives a child type, and leaves every other list [`Unclassified`](Self::Unclassified), so
+/// that software comparing two documents knows where it does not know.
+///
+/// # Examples
+///
+/// ```
+/// # #[cfg(feature = "automation")] {
+/// use busbar_sf_types::descriptor::{Described, ListSemantics};
+/// use busbar_sf_types::metadata::automation::Workflow;
+///
+/// let alerts = Workflow::DESCRIPTOR.field("alerts").expect("Workflow has alerts");
+/// assert_eq!(
+///     alerts.list_semantics(),
+///     Some(ListSemantics::Set { keys: &["fullName"] })
+/// );
+/// # }
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+#[non_exhaustive]
+pub enum ListSemantics {
+    /// The items are a set identified by the values of the `keys` fields of each item: their
+    /// order says nothing, and two items with the same keys are one item written twice.
+    Set {
+        /// The wire names of the fields of the item type whose values identify an item.
+        keys: &'static [&'static str],
+    },
+    /// The order of the items is part of what the list holds.
+    Ordered,
+    /// No source states whether the order of the items says anything.
+    Unclassified,
 }
 
 /// What each value of a field is: another generated type, a scalar, or untyped JSON.

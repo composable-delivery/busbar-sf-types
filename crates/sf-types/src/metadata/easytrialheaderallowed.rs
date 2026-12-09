@@ -44,6 +44,7 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -53,6 +54,7 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_name",
@@ -62,6 +64,7 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_id",
@@ -71,6 +74,7 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon_name",
@@ -80,6 +84,7 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_global",
@@ -89,6 +94,7 @@ pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -135,6 +141,7 @@ pub(crate) static PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "paynow_starter_upgrade_enabled",
@@ -142,6 +149,7 @@ pub(crate) static PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
     ],
     declared_values: &[],

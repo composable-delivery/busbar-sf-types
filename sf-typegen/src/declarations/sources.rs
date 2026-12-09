@@ -1,6 +1,6 @@
 //! [`DeclarationSources`]: the set of packages one generation reads.
 
-use super::{DeclarationSource, GenerationError, PackageName};
+use super::{DeclarationSource, GenerationError, ListSemanticsFile, PackageName};
 use crate::api_versions::ApiVersionHistory;
 use crate::categorizer::{Categorizer, IgnoredFeatures};
 use crate::documentation_pages::DocumentationPages;
@@ -66,6 +66,7 @@ pub struct DeclarationSources {
     registry: Option<RegistryFile>,
     additions: Option<SchemaAdditions>,
     omissions: Option<Omissions>,
+    list_semantics: Option<ListSemanticsFile>,
     api_versions: Option<ApiVersionHistory>,
     documentation_pages: Option<DocumentationPages>,
     requirements: Option<TypeRequirements>,
@@ -99,6 +100,7 @@ impl DeclarationSources {
             registry: None,
             additions: None,
             omissions: None,
+            list_semantics: None,
             api_versions: None,
             documentation_pages: None,
             requirements: None,
@@ -312,6 +314,31 @@ impl DeclarationSources {
     #[must_use]
     pub fn omissions(&self) -> Option<&Omissions> {
         self.omissions.as_ref()
+    }
+
+    /// The same set, with the semantics a source states of some lists: which are sets
+    /// identified by a key, and which are ordered.
+    ///
+    /// Each [`FieldDescriptor`](super::FieldDescriptor) of a list has
+    /// [`list_semantics`](super::FieldDescriptor::list_semantics): what an entry of
+    /// `semantics` states of it, or [`ListSemantics::Unclassified`](super::ListSemantics::Unclassified)
+    /// when no entry names it. Without list semantics every list is unclassified.
+    ///
+    /// # Errors
+    ///
+    /// [`generate`](Self::generate) returns [`GenerationError::ListSemantics`] when an entry
+    /// names a type that is not one generated struct, a field that is not a list of it, or,
+    /// for a set, a key that is not a field of one value of the list's item type.
+    #[must_use]
+    pub fn with_list_semantics(mut self, semantics: ListSemanticsFile) -> Self {
+        self.list_semantics = Some(semantics);
+        self
+    }
+
+    /// Returns the list semantics, if the set has them.
+    #[must_use]
+    pub fn list_semantics(&self) -> Option<&ListSemanticsFile> {
+        self.list_semantics.as_ref()
     }
 
     /// The same set, with the Metadata API types, fields and enum values that an org shows

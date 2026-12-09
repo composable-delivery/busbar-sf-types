@@ -297,6 +297,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connected_app_oauth_link",
@@ -306,6 +307,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connected_app_type",
@@ -315,6 +317,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CUSTOM_CHANNEL_CONNECTED_APP_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "consent_owner",
@@ -324,6 +327,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONSENT_OWNER_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_vendor_info",
@@ -333,6 +337,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_event_payload_field",
@@ -342,6 +347,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_event_type_field",
@@ -351,6 +357,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_icon",
@@ -360,6 +367,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_platform_event",
@@ -369,6 +377,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "customer_connected_app_oauth_link",
@@ -378,6 +387,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -387,6 +397,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_conference_supported",
@@ -396,6 +407,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_inbound_acknw_option_exposed",
@@ -405,6 +417,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_progress_indicator_opt_exposed",
@@ -414,6 +427,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_routing_work_result_supported",
@@ -423,6 +437,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_typing_indicator_option_hidden",
@@ -432,6 +447,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -441,6 +457,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_participants_for_cnfr_override",
@@ -448,6 +465,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "routing_owner",
@@ -457,6 +475,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ROUTING_OWNER_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supports_custom_channel_parameters",
@@ -466,6 +485,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supports_double_opt_in_consent",
@@ -475,6 +495,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supports_explicit_consent",
@@ -484,6 +505,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supports_implicit_consent",
@@ -493,6 +515,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supports_iso_country_code",
@@ -502,6 +525,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supports_keywords",
@@ -511,6 +535,7 @@ pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -773,6 +798,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_sso_supported",
@@ -782,6 +808,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aws_account_key",
@@ -791,6 +818,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aws_root_email",
@@ -800,6 +828,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aws_tenant_version",
@@ -809,6 +838,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bridge_component",
@@ -818,6 +848,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "client_auth_mode",
@@ -827,6 +858,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CLIENT_AUTH_MODE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector_url",
@@ -836,6 +868,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_config",
@@ -845,6 +878,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_icon",
@@ -854,6 +888,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_login_url",
@@ -863,6 +898,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -872,6 +908,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "einstein_conversation_insights_supported",
@@ -881,6 +918,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "integration_class",
@@ -890,6 +928,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "integration_class_name",
@@ -899,6 +938,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "intelligence_supported",
@@ -908,6 +948,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_tax_compliant",
@@ -917,6 +958,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "key_provisioning_supported",
@@ -926,6 +968,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -935,6 +978,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "multi_vendor_config_supported",
@@ -944,6 +988,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "named_credential",
@@ -953,6 +998,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "named_credential_supported",
@@ -962,6 +1008,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "partner_contact_center_list_supported",
@@ -971,6 +1018,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "partner_phone_numbers_supported",
@@ -980,6 +1028,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "partner_transfer_destinations_supported",
@@ -989,6 +1038,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "phone_number_procurement_supported",
@@ -998,6 +1048,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queue_management_supported",
@@ -1007,6 +1058,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "server_auth_mode",
@@ -1016,6 +1068,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SERVER_AUTH_MODE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "telephony_settings_component",
@@ -1025,6 +1078,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unified_routing_supported",
@@ -1034,6 +1088,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "universal_call_recording_access_supported",
@@ -1043,6 +1098,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_syncing_supported",
@@ -1052,6 +1108,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "vendor_type",
@@ -1061,6 +1118,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CONVERSATION_VENDOR_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "voicemail_personalization_supported",
@@ -1070,6 +1128,7 @@ pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -1265,6 +1324,7 @@ pub(crate) static LIVE_MESSAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_check_ce_user_perm",
@@ -1274,6 +1334,7 @@ pub(crate) static LIVE_MESSAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_live_message",
@@ -1283,6 +1344,7 @@ pub(crate) static LIVE_MESSAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],

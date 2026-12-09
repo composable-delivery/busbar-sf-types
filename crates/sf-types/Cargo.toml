@@ -28,6 +28,7 @@ regex = { version = "1.13.2", optional = true, default-features = false, feature
 # values::Origin, behind `origin`.
 url = { version = "2.5.8", optional = true }
 http = { version = "1.5.0", optional = true }
+blake3 = { version = "1.8.9", default-features = false, features = ["std"], optional = true }
 
 [dev-dependencies]
 jsonschema = { version = "0.61.2", default-features = false }
@@ -47,6 +48,11 @@ name = "corpus_memory"
 harness = false
 required-features = ["full", "dyn-component"]
 
+[[bench]]
+name = "canonical"
+harness = false
+required-features = ["full", "dyn-component", "canonical"]
+
 [[bin]]
 name = "schema-gen"
 path = "src/bin/schema_gen.rs"
@@ -59,6 +65,10 @@ required-features = ["apex"]
 [[example]]
 name = "xml_demo"
 required-features = ["settings"]
+
+[[example]]
+name = "canonical_tree"
+required-features = ["canonical", "full", "registry"]
 
 [[test]]
 name = "moved_to_common"
@@ -83,6 +93,16 @@ required-features = ["settings"]
 [[test]]
 name = "registry"
 required-features = ["registry"]
+
+[[test]]
+name = "canonical"
+path = "tests/canonical/main.rs"
+required-features = ["canonical", "automation", "lwc", "registry"]
+
+[[test]]
+name = "canonical_corpus"
+path = "tests/canonical_corpus/main.rs"
+required-features = ["canonical", "full"]
 
 [[test]]
 name = "registry_full"
@@ -184,6 +204,10 @@ dyn-component = []
 # registry: the metadata type registry of Salesforce's source-deploy-retrieve library, a table
 # of every metadata type's directory, suffix, child types and file layout.
 registry = []
+
+# canonical: the canonical form of a metadata document read against its type, and the BLAKE3
+# digests of it that two copies of one component share whatever their formatting.
+canonical = ["dep:blake3"]
 
 # =============================================================================
 # Use case bundles - convenient feature combinations
@@ -455,6 +479,7 @@ features = [
     "full",
     "dyn-component",
     "registry",
+    "canonical",
     "text-pattern",
     "origin",
     "sobject-active-scratch-org",

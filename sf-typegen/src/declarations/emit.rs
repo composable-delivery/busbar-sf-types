@@ -4,6 +4,7 @@
 use super::documents::{string_field, Document};
 use super::features::Features;
 use super::features::{API_VERSIONS, COMMON};
+use super::list_semantics;
 use super::model::{
     scratch_def_key, Body, Field, GenType, Model, Target, TypeId, SCRATCH_DEF_MODULE,
     SCRATCH_ORG_SETTINGS,
@@ -12,7 +13,7 @@ use super::naming::screaming_snake_case;
 use super::overlays::Documentation;
 use super::placement::CROSS_CATEGORY;
 use super::versions::{Members, VersionTable};
-use super::{Multiplicity, Presence, ScalarKind, TypeKind};
+use super::{ListSemantics, Multiplicity, Presence, ScalarKind, TypeKind};
 use crate::api_versions::VersionRange;
 use proc_macro2::{Ident, Literal, Span, TokenStream};
 use quote::{format_ident, quote};
@@ -56,6 +57,7 @@ pub const CRATE_DOC: &str = "lib.md";
 /// directory `<name>/` under the crate's `src/`. Adding a hand-written module means adding
 /// its name here.
 pub const HAND_WRITTEN_MODULES: &[&str] = &[
+    "canonical",
     "component",
     "temporal_value",
     "declared_enum",
@@ -75,8 +77,11 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
 
 /// The names in [`HAND_WRITTEN_MODULES`] whose `pub mod` the generated `lib.rs` gates on a
 /// Cargo feature, each with the feature.
-const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] =
-    &[("dyn_component", "dyn-component"), ("registry", "registry")];
+const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] = &[
+    ("canonical", "canonical"),
+    ("dyn_component", "dyn-component"),
+    ("registry", "registry"),
+];
 
 /// The names in [`HAND_WRITTEN_MODULES`] that the generated `lib.rs` declares as `pub(crate)`
 /// because only the generated code of the crate names what they hold. It also gates each on
@@ -846,6 +851,18 @@ impl<'m> Emitter<'m> {
                 }
                 Target::Untyped(..) => quote! { Untyped },
             };
+            let list_semantics = match list_semantics::of_field(&self.model.list_semantics, id, f) {
+                None => quote! { None },
+                Some(ListSemantics::Unclassified) => {
+                    quote! { Some(crate::descriptor::ListSemantics::Unclassified) }
+                }
+                Some(ListSemantics::Ordered) => {
+                    quote! { Some(crate::descriptor::ListSemantics::Ordered) }
+                }
+                Some(ListSemantics::Set { keys }) => {
+                    quote! { Some(crate::descriptor::ListSemantics::Set { keys: &[#(#keys),*] }) }
+                }
+            };
             quote! {
                 crate::descriptor::FieldDescriptor {
                     rust_name: #rust,
@@ -853,6 +870,7 @@ impl<'m> Emitter<'m> {
                     presence: crate::descriptor::Presence::#presence,
                     multiplicity: crate::descriptor::Multiplicity::#multiplicity,
                     target: crate::descriptor::FieldTarget::#target,
+                    list_semantics: #list_semantics,
                 }
             }
         });

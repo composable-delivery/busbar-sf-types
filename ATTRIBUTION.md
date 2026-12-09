@@ -40,6 +40,8 @@ A generated type links to its page of the Metadata API Developer Guide. The link
 The table of metadata types in the `registry` module is generated from a file of Salesforce's source-deploy-retrieve library:
 
 - **File**: `metadataRegistry.json`, copied unchanged into `sf-typegen/registry/source-deploy-retrieve/` with the project's `LICENSE.txt` and a `SOURCE` file naming the commit
+- **File**: `presets/decomposePermissionSetBeta.json`, a beta preset of the library, copied unchanged from the same commit into `sf-typegen/registry/source-deploy-retrieve/presets/`; `sf-typegen/schema/list-semantics.toml` cites its unique-id elements
+- **File**: `presets/decomposePermissionSetBeta.json`, a beta preset of the library, copied unchanged from the same commit into `sf-typegen/registry/source-deploy-retrieve/presets/`; `sf-typegen/schema/list-semantics.toml` cites its unique-id elements
 - **Source Repository**: [forcedotcom/source-deploy-retrieve](https://github.com/forcedotcom/source-deploy-retrieve)
 - **Original License**: Apache-2.0
 - **Copyright**: Salesforce, Inc.

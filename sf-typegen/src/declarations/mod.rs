@@ -21,6 +21,7 @@ mod documents;
 mod emit;
 mod features;
 mod generation;
+mod list_semantics;
 mod manifest;
 mod model;
 pub(crate) mod naming;
@@ -39,13 +40,16 @@ mod versions;
 pub use additions::AdditionsError;
 pub use declared::{DeclaredField, DeclaredSchema, DeclaredStruct, DeclaredTarget};
 pub use descriptor::{
-    FieldDescriptor, FieldTarget, ModuleDescriptor, Multiplicity, ParseTypePathError, Presence,
-    ScalarKind, TypeDescriptor, TypeKind, TypePath,
+    FieldDescriptor, FieldTarget, ListSemantics, ModuleDescriptor, Multiplicity,
+    ParseTypePathError, Presence, ScalarKind, TypeDescriptor, TypeKind, TypePath,
 };
 pub use emit::{CRATE_DOC, CRATE_PRIVATE_HAND_WRITTEN_MODULES, HAND_WRITTEN_MODULES};
 pub use generation::{
     FormatterError, Generation, GenerationError, BASELINE_FILE, MAX_MERGED_FEATURE_NAME_LEN,
     REQUIREMENTS_FILE, REQUIREMENT_CATEGORIES_FILE,
+};
+pub use list_semantics::{
+    ListEntry, ListSemanticsError, ListSemanticsFile, ListSemanticsReadError, Stage, Stated,
 };
 pub use manifest::{BEGIN as GENERATED_FEATURES_BEGIN, END as GENERATED_FEATURES_END};
 pub use model::{SCRATCH_ORG_SETTINGS_FEATURE, XSI_VALUE_FIELDS};

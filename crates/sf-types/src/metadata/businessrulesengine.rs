@@ -37,6 +37,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -46,6 +47,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPS_SET_OBJECT_DATA_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mappings",
@@ -55,6 +57,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_api_name",
@@ -64,6 +67,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_type",
@@ -73,6 +77,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::EXPS_SET_PROCESS_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -129,6 +134,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::EXPS_SET_DATA_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decimal_scale",
@@ -136,6 +142,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR: crate::descripto
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_alias",
@@ -145,6 +152,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -154,6 +162,7 @@ pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],

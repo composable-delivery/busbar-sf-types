@@ -68,6 +68,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_input",
@@ -77,6 +78,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_output",
@@ -86,6 +88,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -95,6 +98,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -104,6 +108,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -113,6 +118,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "relative_endpoint_url",
@@ -122,6 +128,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "request_method",
@@ -131,6 +138,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMPLOYEE_USE_CASE_METHOD_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -140,6 +148,7 @@ pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EMPLOYEE_USE_CASE_STATUS_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -473,6 +482,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "targets",
@@ -482,6 +492,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INVOCABLE_ACTION_EXTENSION_TARGET_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
         ],
         declared_values: &[],
@@ -526,6 +537,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INVOCABLE_ACTION_EXTENSION_TARGET_ATTRIBUTE_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_name",
@@ -535,6 +547,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_type",
@@ -544,6 +557,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INVOCABLE_ACTION_EXT_TARGET_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -582,6 +596,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_ATTRIBUTE_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &INVOCABLE_ACTION_EXT_ATTRIBUTE_DATA_TYPE_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "key",
@@ -589,6 +604,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_ATTRIBUTE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -596,6 +612,7 @@ pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_ATTRIBUTE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],

@@ -87,6 +87,7 @@ pub(crate) static ATTRIBUTES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "url",
@@ -96,6 +97,7 @@ pub(crate) static ATTRIBUTES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -284,6 +286,7 @@ pub(crate) static INSTALLED_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activate_rss",
@@ -293,6 +296,7 @@ pub(crate) static INSTALLED_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password",
@@ -302,6 +306,7 @@ pub(crate) static INSTALLED_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "security_type",
@@ -311,6 +316,7 @@ pub(crate) static INSTALLED_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -320,6 +326,7 @@ pub(crate) static INSTALLED_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -379,6 +386,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bundle_name",
@@ -388,6 +396,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bundle_id",
@@ -397,6 +406,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bundle_version_id",
@@ -406,6 +416,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bundle_version_name",
@@ -415,6 +426,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "major_version",
@@ -424,6 +436,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minor_version",
@@ -433,6 +446,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -442,6 +456,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "installed_date",
@@ -451,6 +466,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_upgraded_date",
@@ -460,6 +476,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "components",
@@ -469,6 +486,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INSTALLED_PACKAGE_BUNDLE_VERSION_COMPONENT_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
         ],
         declared_values: &[],
@@ -511,6 +529,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_COMPONENT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "expected_package_version_number",
@@ -518,6 +537,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_COMPONENT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actual_package_name",
@@ -525,6 +545,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_COMPONENT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actual_package_version_number",
@@ -532,6 +553,7 @@ pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_COMPONENT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -588,6 +610,7 @@ pub(crate) static INSTALLED_PACKAGES_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subscriber_package_id",
@@ -597,6 +620,7 @@ pub(crate) static INSTALLED_PACKAGES_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subscriber_package_version_id",
@@ -606,6 +630,7 @@ pub(crate) static INSTALLED_PACKAGES_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "min_package_version_id",
@@ -615,6 +640,7 @@ pub(crate) static INSTALLED_PACKAGES_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subscriber_package",
@@ -624,6 +650,7 @@ pub(crate) static INSTALLED_PACKAGES_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUBSCRIBER_PACKAGE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subscriber_package_version",
@@ -633,6 +660,7 @@ pub(crate) static INSTALLED_PACKAGES_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -676,6 +704,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subscriber_package_id",
@@ -685,6 +714,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subscriber_package_version_id",
@@ -694,6 +724,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "min_package_version_id",
@@ -703,6 +734,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -793,6 +825,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "subscriber_package_id",
@@ -800,6 +833,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -807,6 +841,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "description",
@@ -814,6 +849,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "publisher_name",
@@ -821,6 +857,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "major_version",
@@ -828,6 +865,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "minor_version",
@@ -835,6 +873,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "patch_version",
@@ -842,6 +881,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "build_number",
@@ -849,6 +889,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "release_state",
@@ -856,6 +897,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_managed",
@@ -863,6 +905,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_deprecated",
@@ -870,6 +913,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_password_protected",
@@ -877,6 +921,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_beta",
@@ -884,6 +929,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "package_2_container_options",
@@ -891,6 +937,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_security_reviewed",
@@ -898,6 +945,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_org_dependent",
@@ -905,6 +953,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_exchange_package_name",
@@ -912,6 +961,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_exchange_description",
@@ -919,6 +969,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_exchange_publisher_name",
@@ -926,6 +977,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_exchange_logo_url",
@@ -933,6 +985,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "release_notes_url",
@@ -940,6 +993,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "post_install_url",
@@ -947,6 +1001,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "remote_site_settings",
@@ -954,6 +1009,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "csp_trusted_sites",
@@ -961,6 +1017,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profiles",
@@ -968,6 +1025,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dependencies",
@@ -975,6 +1033,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "install_validation_status",
@@ -982,6 +1041,7 @@ pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -1074,6 +1134,7 @@ pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "api_access_level",
@@ -1083,6 +1144,7 @@ pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &API_ACCESS_LEVEL_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1092,6 +1154,7 @@ pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "namespace_prefix",
@@ -1101,6 +1164,7 @@ pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_permissions",
@@ -1110,6 +1174,7 @@ pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::PROFILE_OBJECT_PERMISSIONS_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_type",
@@ -1119,6 +1184,7 @@ pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "post_install_class",
@@ -1128,6 +1194,7 @@ pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "setup_weblink",
@@ -1137,6 +1204,7 @@ pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "types",
@@ -1146,6 +1214,7 @@ pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_TYPE_MEMBERS_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "uninstall_class",
@@ -1155,6 +1224,7 @@ pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -1164,6 +1234,7 @@ pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -1213,6 +1284,7 @@ pub(crate) static PACKAGE_1_DISPLAY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "metadata_package_id",
@@ -1222,6 +1294,7 @@ pub(crate) static PACKAGE_1_DISPLAY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1231,6 +1304,7 @@ pub(crate) static PACKAGE_1_DISPLAY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -1240,6 +1314,7 @@ pub(crate) static PACKAGE_1_DISPLAY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "release_state",
@@ -1249,6 +1324,7 @@ pub(crate) static PACKAGE_1_DISPLAY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "build_number",
@@ -1258,6 +1334,7 @@ pub(crate) static PACKAGE_1_DISPLAY_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -1338,6 +1415,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_deleted",
@@ -1347,6 +1425,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_date",
@@ -1356,6 +1435,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_by_id",
@@ -1365,6 +1445,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_date",
@@ -1374,6 +1455,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_by_id",
@@ -1383,6 +1465,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "system_modstamp",
@@ -1392,6 +1475,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subscriber_package_id",
@@ -1401,6 +1485,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1410,6 +1495,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1419,6 +1505,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "namespace_prefix",
@@ -1428,6 +1515,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "container_options",
@@ -1437,6 +1525,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_deprecated",
@@ -1446,6 +1535,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_org_dependent",
@@ -1455,6 +1545,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "converted_from_package_id",
@@ -1464,6 +1555,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_error_username",
@@ -1473,6 +1565,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "app_analytics_enabled",
@@ -1482,6 +1575,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recommended_version_id",
@@ -1491,6 +1585,7 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -1627,6 +1722,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_deleted",
@@ -1636,6 +1732,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_date",
@@ -1645,6 +1742,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_by_id",
@@ -1654,6 +1752,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_date",
@@ -1663,6 +1762,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_by_id",
@@ -1672,6 +1772,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "system_modstamp",
@@ -1681,6 +1782,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_2_id",
@@ -1690,6 +1792,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subscriber_package_version_id",
@@ -1699,6 +1802,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tag",
@@ -1708,6 +1812,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "branch",
@@ -1717,6 +1822,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ancestor_id",
@@ -1726,6 +1832,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "validation_skipped",
@@ -1735,6 +1842,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "validated_async",
@@ -1744,6 +1852,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1753,6 +1862,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1762,6 +1872,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "major_version",
@@ -1771,6 +1882,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minor_version",
@@ -1780,6 +1892,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "patch_version",
@@ -1789,6 +1902,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "build_number",
@@ -1798,6 +1912,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_deprecated",
@@ -1807,6 +1922,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_password_protected",
@@ -1816,6 +1932,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "code_coverage",
@@ -1825,6 +1942,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_2_VERSION_CODE_COVERAGE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "code_coverage_percentages",
@@ -1834,6 +1952,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_2_VERSION_CODE_COVERAGE_PERCENTAGES_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_passed_code_coverage_check",
@@ -1843,6 +1962,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "install_key",
@@ -1852,6 +1972,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_released",
@@ -1861,6 +1982,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "converted_from_version_id",
@@ -1870,6 +1992,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "release_version",
@@ -1879,6 +2002,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "build_duration_in_seconds",
@@ -1888,6 +2012,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_metadata_removed",
@@ -1897,6 +2022,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -1906,6 +2032,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_to_end_build_duration_in_seconds",
@@ -1915,6 +2042,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "total_number_of_metadata_files",
@@ -1924,6 +2052,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "total_size_of_metadata_files",
@@ -1933,6 +2062,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_use_pkg_zip",
@@ -1942,6 +2072,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_vpi",
@@ -1951,6 +2082,7 @@ pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -1985,6 +2117,7 @@ pub(crate) static PACKAGE_2_VERSION_CODE_COVERAGE_DESCRIPTOR: crate::descriptor:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -2015,6 +2148,7 @@ pub(crate) static PACKAGE_2_VERSION_CODE_COVERAGE_PERCENTAGES_DESCRIPTOR:
         presence: crate::descriptor::Presence::Required,
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Untyped,
+        list_semantics: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -2086,6 +2220,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_deleted",
@@ -2095,6 +2230,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_date",
@@ -2104,6 +2240,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_by_id",
@@ -2113,6 +2250,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_date",
@@ -2122,6 +2260,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_by_id",
@@ -2131,6 +2270,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "system_modstamp",
@@ -2140,6 +2280,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_2_id",
@@ -2149,6 +2290,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_2_version_id",
@@ -2158,6 +2300,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tag",
@@ -2167,6 +2310,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "branch",
@@ -2176,6 +2320,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -2183,6 +2328,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "instance",
@@ -2192,6 +2338,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_password_protected",
@@ -2201,6 +2348,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "install_key",
@@ -2210,6 +2358,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "calculate_code_coverage",
@@ -2219,6 +2368,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "skip_validation",
@@ -2228,6 +2378,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_conversion_request",
@@ -2237,6 +2388,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_info",
@@ -2246,6 +2398,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -2255,6 +2408,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -2307,6 +2461,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_deleted",
@@ -2314,6 +2469,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_date",
@@ -2321,6 +2477,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_by_id",
@@ -2328,6 +2485,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "last_modified_date",
@@ -2335,6 +2493,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "last_modified_by_id",
@@ -2342,6 +2501,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "system_modstamp",
@@ -2349,6 +2509,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "parent_request_id",
@@ -2356,6 +2517,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "message",
@@ -2363,6 +2525,7 @@ pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -2401,6 +2564,7 @@ pub(crate) static PACKAGE_ANCESTRY_NODE_DATA_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "children",
@@ -2410,6 +2574,7 @@ pub(crate) static PACKAGE_ANCESTRY_NODE_DATA_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_ANCESTRY_NODE_DATA_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
         ],
         declared_values: &[],
@@ -2452,6 +2617,7 @@ pub(crate) static PACKAGE_ANCESTRY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "project",
@@ -2459,6 +2625,7 @@ pub(crate) static PACKAGE_ANCESTRY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connection",
@@ -2466,6 +2633,7 @@ pub(crate) static PACKAGE_ANCESTRY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -2532,6 +2700,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "version_name",
@@ -2539,6 +2708,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "major_version",
@@ -2546,6 +2716,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "minor_version",
@@ -2553,6 +2724,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bundle_version_components",
@@ -2560,6 +2732,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ancestor",
@@ -2567,6 +2740,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "id",
@@ -2574,6 +2748,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "package_bundle_version_id",
@@ -2581,6 +2756,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "request_status",
@@ -2588,6 +2764,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_date",
@@ -2595,6 +2772,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_by_id",
@@ -2602,6 +2780,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "error",
@@ -2609,6 +2788,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "validation_error",
@@ -2616,6 +2796,7 @@ pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -2666,6 +2847,7 @@ pub(crate) static PACKAGE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2675,6 +2857,7 @@ pub(crate) static PACKAGE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "no_namespace",
@@ -2684,6 +2867,7 @@ pub(crate) static PACKAGE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "org_dependent",
@@ -2693,6 +2877,7 @@ pub(crate) static PACKAGE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_type",
@@ -2702,6 +2887,7 @@ pub(crate) static PACKAGE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "error_notification_username",
@@ -2711,6 +2897,7 @@ pub(crate) static PACKAGE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "path",
@@ -2720,6 +2907,7 @@ pub(crate) static PACKAGE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -2880,6 +3068,7 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name_conflict_resolution",
@@ -2889,6 +3078,7 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_INSTALL_CREATE_REQUEST_NAME_CONFLICT_RESOLUTION_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "security_type",
@@ -2898,6 +3088,7 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_INSTALL_CREATE_REQUEST_SECURITY_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_install_source",
@@ -2907,6 +3098,7 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password",
@@ -2916,6 +3108,7 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_rss",
@@ -2925,6 +3118,7 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "upgrade_type",
@@ -2934,6 +3128,7 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_INSTALL_CREATE_REQUEST_UPGRADE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_compile_type",
@@ -2943,6 +3138,7 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_INSTALL_CREATE_REQUEST_APEX_COMPILE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "skip_handlers",
@@ -2952,6 +3148,7 @@ pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -3274,6 +3471,7 @@ pub(crate) static PACKAGE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "publish_timeout",
@@ -3281,6 +3479,7 @@ pub(crate) static PACKAGE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "polling_frequency",
@@ -3288,6 +3487,7 @@ pub(crate) static PACKAGE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "polling_timeout",
@@ -3295,6 +3495,7 @@ pub(crate) static PACKAGE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -3732,6 +3933,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ATTRIBUTES_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id",
@@ -3741,6 +3943,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_deleted",
@@ -3750,6 +3953,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_date",
@@ -3759,6 +3963,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_by_id",
@@ -3768,6 +3973,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_date",
@@ -3777,6 +3983,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_by_id",
@@ -3786,6 +3993,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "system_modstamp",
@@ -3795,6 +4003,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subscriber_package_version_key",
@@ -3804,6 +4013,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name_conflict_resolution",
@@ -3813,6 +4023,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_INSTALL_REQUEST_NAME_CONFLICT_RESOLUTION_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "security_type",
@@ -3822,6 +4033,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_INSTALL_REQUEST_SECURITY_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_install_source",
@@ -3831,6 +4043,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile_mappings",
@@ -3838,6 +4051,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password",
@@ -3845,6 +4059,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_rss",
@@ -3854,6 +4069,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "upgrade_type",
@@ -3861,6 +4077,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_compile_type",
@@ -3868,6 +4085,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "skip_handlers",
@@ -3875,6 +4093,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -3884,6 +4103,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_INSTALL_REQUEST_STATUS_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "errors",
@@ -3891,6 +4111,7 @@ pub(crate) static PACKAGE_INSTALL_REQUEST_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -4127,6 +4348,7 @@ pub(crate) static PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "project",
@@ -4134,6 +4356,7 @@ pub(crate) static PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_alias_or_id",
@@ -4143,6 +4366,7 @@ pub(crate) static PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -4177,6 +4401,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_ABORT_QUERY_OPTIONS_DESCRIPTOR:
         presence: crate::descriptor::Presence::Required,
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        list_semantics: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -4211,6 +4436,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_JOB_COUNT_BY_STATUS_RESULT_DESCRIPTOR:
         presence: crate::descriptor::Presence::Required,
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+        list_semantics: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -4267,6 +4493,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_QUERY_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduled_last_days",
@@ -4274,6 +4501,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_QUERY_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "status",
@@ -4283,6 +4511,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_QUERY_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &PACKAGE_PUSH_REQUEST_LIST_QUERY_OPTIONS_STATUS_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_migration",
@@ -4290,6 +4519,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_QUERY_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -4428,6 +4658,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_version_id",
@@ -4437,6 +4668,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_version",
@@ -4446,6 +4678,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_PUSH_REQUEST_LIST_RESULT_PACKAGE_VERSION_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -4455,6 +4688,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduled_start_time",
@@ -4464,6 +4698,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_time",
@@ -4473,6 +4708,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_time",
@@ -4482,6 +4718,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "orgs_scheduled",
@@ -4491,6 +4728,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "orgs_upgrade_succeeded",
@@ -4500,6 +4738,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "orgs_upgrade_failed",
@@ -4509,6 +4748,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -4549,6 +4789,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "major_version",
@@ -4556,6 +4797,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "minor_version",
@@ -4563,6 +4805,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -4605,6 +4848,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_JOB_FAILURES_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "error_details",
@@ -4612,6 +4856,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_JOB_FAILURES_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "error_title",
@@ -4619,6 +4864,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_JOB_FAILURES_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "error_severity",
@@ -4626,6 +4872,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_JOB_FAILURES_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "error_type",
@@ -4633,6 +4880,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_JOB_FAILURES_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "package_push_job_id",
@@ -4640,6 +4888,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_JOB_FAILURES_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -4675,6 +4924,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_QUERY_OPTIONS_DESCRIPTOR:
         presence: crate::descriptor::Presence::Required,
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        list_semantics: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -4735,6 +4985,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id",
@@ -4744,6 +4995,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_version_id",
@@ -4753,6 +5005,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -4762,6 +5015,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduled_start_time",
@@ -4771,6 +5025,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_time",
@@ -4780,6 +5035,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_time",
@@ -4789,6 +5045,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "duration_seconds",
@@ -4798,6 +5055,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -4844,6 +5102,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_METADATA_PACKAGE_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "metadata_package_id",
@@ -4851,6 +5110,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -4858,6 +5118,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "major_version",
@@ -4865,6 +5126,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "minor_version",
@@ -4872,6 +5134,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -4906,6 +5169,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_METADATA_PA
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "namespace_prefix",
@@ -4913,6 +5177,7 @@ pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_METADATA_PA
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -4953,6 +5218,7 @@ pub(crate) static PACKAGE_PUSH_SCHEDULE_QUERY_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduled_start_time",
@@ -4960,6 +5226,7 @@ pub(crate) static PACKAGE_PUSH_SCHEDULE_QUERY_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "org_list",
@@ -4967,6 +5234,7 @@ pub(crate) static PACKAGE_PUSH_SCHEDULE_QUERY_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -5013,6 +5281,7 @@ pub(crate) static PACKAGE_PUSH_SCHEDULE_RESULT_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduled_start_time",
@@ -5022,6 +5291,7 @@ pub(crate) static PACKAGE_PUSH_SCHEDULE_RESULT_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -5031,6 +5301,7 @@ pub(crate) static PACKAGE_PUSH_SCHEDULE_RESULT_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -5132,6 +5403,7 @@ pub(crate) static PACKAGE_TYPE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -5141,6 +5413,7 @@ pub(crate) static PACKAGE_TYPE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -5205,6 +5478,7 @@ pub(crate) static PACKAGE_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -5214,6 +5488,7 @@ pub(crate) static PACKAGE_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5223,6 +5498,7 @@ pub(crate) static PACKAGE_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_error_username",
@@ -5232,6 +5508,7 @@ pub(crate) static PACKAGE_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "app_analytics_enabled",
@@ -5241,6 +5518,7 @@ pub(crate) static PACKAGE_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recommended_version_id",
@@ -5250,6 +5528,7 @@ pub(crate) static PACKAGE_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -5324,6 +5603,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_deleted",
@@ -5333,6 +5613,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_date",
@@ -5342,6 +5623,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_by_id",
@@ -5351,6 +5633,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_date",
@@ -5360,6 +5643,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_by_id",
@@ -5369,6 +5653,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "system_modstamp",
@@ -5378,6 +5663,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "metadata_package_id",
@@ -5387,6 +5673,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "metadata_package_version_id",
@@ -5396,6 +5683,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_release_version",
@@ -5405,6 +5693,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_name",
@@ -5414,6 +5703,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5423,6 +5713,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "major_version",
@@ -5432,6 +5723,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minor_version",
@@ -5441,6 +5733,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "release_notes_url",
@@ -5450,6 +5743,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "post_install_url",
@@ -5459,6 +5753,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password",
@@ -5468,6 +5763,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -5477,6 +5773,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "errors",
@@ -5484,6 +5781,7 @@ pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDesc
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -5526,6 +5824,7 @@ pub(crate) static PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minor_number",
@@ -5533,6 +5832,7 @@ pub(crate) static PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "namespace",
@@ -5542,6 +5842,7 @@ pub(crate) static PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_id",
@@ -5551,6 +5852,7 @@ pub(crate) static PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -5605,6 +5907,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_EVENT_DATA_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_updated",
@@ -5614,6 +5917,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_EVENT_DATA_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_version_create_request_result",
@@ -5623,6 +5927,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_EVENT_DATA_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "message",
@@ -5632,6 +5937,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_EVENT_DATA_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_remaining",
@@ -5639,6 +5945,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_EVENT_DATA_DESCRIPTOR: crate::descripto
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -5754,6 +6061,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "status",
@@ -5761,6 +6069,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "package_2_id",
@@ -5768,6 +6077,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "package_2_name",
@@ -5775,6 +6085,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "package_2_version_id",
@@ -5782,6 +6093,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "subscriber_package_version_id",
@@ -5789,6 +6101,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tag",
@@ -5796,6 +6109,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "branch",
@@ -5803,6 +6117,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "error",
@@ -5810,6 +6125,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_date",
@@ -5817,6 +6133,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "has_metadata_removed",
@@ -5824,6 +6141,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "has_passed_code_coverage_check",
@@ -5831,6 +6149,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "code_coverage",
@@ -5838,6 +6157,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "version_number",
@@ -5845,6 +6165,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_by",
@@ -5852,6 +6173,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "converted_from_version_id",
@@ -5859,6 +6181,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "total_number_of_metadata_files",
@@ -5866,6 +6189,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "total_size_of_metadata_files",
@@ -5873,6 +6197,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "remaining_wait_time",
@@ -5880,6 +6205,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -5961,6 +6287,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_info",
@@ -5970,6 +6297,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tag",
@@ -5979,6 +6307,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "branch",
@@ -5988,6 +6317,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "install_key",
@@ -5997,6 +6327,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "instance",
@@ -6006,6 +6337,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_org",
@@ -6015,6 +6347,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -6024,6 +6357,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "calculate_code_coverage",
@@ -6033,6 +6367,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "skip_validation",
@@ -6042,6 +6377,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "async_validation",
@@ -6051,6 +6387,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_dev_use_pkg_zip_requested",
@@ -6060,6 +6397,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "calc_transitive_dependencies",
@@ -6069,6 +6407,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -6104,6 +6443,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
         presence: crate::descriptor::Presence::Required,
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        list_semantics: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -6163,6 +6503,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "preserve",
@@ -6170,6 +6511,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "definitionfile",
@@ -6177,6 +6519,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "codecoverage",
@@ -6184,6 +6527,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "branch",
@@ -6191,6 +6535,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "skipancestorcheck",
@@ -6198,6 +6543,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -6255,6 +6601,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_QUERY_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "status",
@@ -6264,6 +6611,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_QUERY_OPTIONS_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &PACKAGE_VERSION_CREATE_REQUEST_QUERY_OPTIONS_STATUS_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "id",
@@ -6271,6 +6619,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_QUERY_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "show_conversions_only",
@@ -6278,6 +6627,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_QUERY_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -6460,6 +6810,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "status",
@@ -6467,6 +6818,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "package_2_id",
@@ -6474,6 +6826,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "package_2_name",
@@ -6481,6 +6834,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "package_2_version_id",
@@ -6488,6 +6842,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "subscriber_package_version_id",
@@ -6495,6 +6850,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tag",
@@ -6502,6 +6858,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "branch",
@@ -6509,6 +6866,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "error",
@@ -6516,6 +6874,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Untyped,
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_date",
@@ -6523,6 +6882,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "has_metadata_removed",
@@ -6530,6 +6890,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "has_passed_code_coverage_check",
@@ -6537,6 +6898,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "code_coverage",
@@ -6544,6 +6906,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "version_number",
@@ -6551,6 +6914,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_by",
@@ -6558,6 +6922,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "converted_from_version_id",
@@ -6565,6 +6930,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "total_number_of_metadata_files",
@@ -6572,6 +6938,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "total_size_of_metadata_files",
@@ -6579,6 +6946,7 @@ pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -6635,6 +7003,7 @@ pub(crate) static PACKAGE_VERSION_DEPENDENCY_OPTIONS_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "project",
@@ -6642,6 +7011,7 @@ pub(crate) static PACKAGE_VERSION_DEPENDENCY_OPTIONS_DESCRIPTOR: crate::descript
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connection",
@@ -6649,6 +7019,7 @@ pub(crate) static PACKAGE_VERSION_DEPENDENCY_OPTIONS_DESCRIPTOR: crate::descript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "verbose",
@@ -6658,6 +7029,7 @@ pub(crate) static PACKAGE_VERSION_DEPENDENCY_OPTIONS_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "edge_direction",
@@ -6667,6 +7039,7 @@ pub(crate) static PACKAGE_VERSION_DEPENDENCY_OPTIONS_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_VERSION_DEPENDENCY_OPTIONS_EDGE_DIRECTION_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -6816,6 +7189,7 @@ pub(crate) static PACKAGE_VERSION_LIST_OPTIONS_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "modified_last_days",
@@ -6825,6 +7199,7 @@ pub(crate) static PACKAGE_VERSION_LIST_OPTIONS_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_last_days",
@@ -6834,6 +7209,7 @@ pub(crate) static PACKAGE_VERSION_LIST_OPTIONS_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "packages",
@@ -6843,6 +7219,7 @@ pub(crate) static PACKAGE_VERSION_LIST_OPTIONS_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "verbose",
@@ -6852,6 +7229,7 @@ pub(crate) static PACKAGE_VERSION_LIST_OPTIONS_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "concise",
@@ -6861,6 +7239,7 @@ pub(crate) static PACKAGE_VERSION_LIST_OPTIONS_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_released",
@@ -6870,6 +7249,7 @@ pub(crate) static PACKAGE_VERSION_LIST_OPTIONS_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_conversions_only",
@@ -6879,6 +7259,7 @@ pub(crate) static PACKAGE_VERSION_LIST_OPTIONS_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "branch",
@@ -6888,6 +7269,7 @@ pub(crate) static PACKAGE_VERSION_LIST_OPTIONS_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -7017,6 +7399,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_2_id",
@@ -7026,6 +7409,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subscriber_package_version_id",
@@ -7035,6 +7419,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -7044,6 +7429,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_2",
@@ -7053,6 +7439,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_VERSION_LIST_RESULT_PACKAGE_2_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -7062,6 +7449,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tag",
@@ -7071,6 +7459,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "branch",
@@ -7080,6 +7469,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "major_version",
@@ -7089,6 +7479,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minor_version",
@@ -7098,6 +7489,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "patch_version",
@@ -7107,6 +7499,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "build_number",
@@ -7116,6 +7509,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_released",
@@ -7125,6 +7519,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_date",
@@ -7134,6 +7529,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_modified_date",
@@ -7143,6 +7539,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_password_protected",
@@ -7152,6 +7549,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ancestor_id",
@@ -7161,6 +7559,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "validation_skipped",
@@ -7170,6 +7569,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "validated_async",
@@ -7179,6 +7579,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "created_by_id",
@@ -7188,6 +7589,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "code_coverage",
@@ -7197,6 +7599,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_VERSION_LIST_RESULT_CODE_COVERAGE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_passed_code_coverage_check",
@@ -7206,6 +7609,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "converted_from_version_id",
@@ -7215,6 +7619,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "release_version",
@@ -7224,6 +7629,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "build_duration_in_seconds",
@@ -7233,6 +7639,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_metadata_removed",
@@ -7242,6 +7649,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -7251,6 +7659,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_vpi",
@@ -7260,6 +7669,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -7295,6 +7705,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_CODE_COVERAGE_DESCRIPTOR:
         presence: crate::descriptor::Presence::Required,
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+        list_semantics: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -7335,6 +7746,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_PACKAGE_2_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "namespace_prefix",
@@ -7342,6 +7754,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_PACKAGE_2_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_org_dependent",
@@ -7349,6 +7762,7 @@ pub(crate) static PACKAGE_VERSION_LIST_RESULT_PACKAGE_2_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -7387,6 +7801,7 @@ pub(crate) static PACKAGE_VERSION_METADATA_DOWNLOAD_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "destination_folder",
@@ -7394,6 +7809,7 @@ pub(crate) static PACKAGE_VERSION_METADATA_DOWNLOAD_OPTIONS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -7434,6 +7850,7 @@ pub(crate) static PACKAGE_VERSION_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id_or_alias",
@@ -7443,6 +7860,7 @@ pub(crate) static PACKAGE_VERSION_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "project",
@@ -7450,6 +7868,7 @@ pub(crate) static PACKAGE_VERSION_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -7502,6 +7921,7 @@ pub(crate) static PACKAGE_VERSION_UNINSTALL_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_deleted",
@@ -7509,6 +7929,7 @@ pub(crate) static PACKAGE_VERSION_UNINSTALL_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_date",
@@ -7516,6 +7937,7 @@ pub(crate) static PACKAGE_VERSION_UNINSTALL_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_by_id",
@@ -7523,6 +7945,7 @@ pub(crate) static PACKAGE_VERSION_UNINSTALL_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "last_modified_date",
@@ -7530,6 +7953,7 @@ pub(crate) static PACKAGE_VERSION_UNINSTALL_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "last_modified_by_id",
@@ -7537,6 +7961,7 @@ pub(crate) static PACKAGE_VERSION_UNINSTALL_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "system_modstamp",
@@ -7544,6 +7969,7 @@ pub(crate) static PACKAGE_VERSION_UNINSTALL_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "subscriber_package_version_id",
@@ -7551,6 +7977,7 @@ pub(crate) static PACKAGE_VERSION_UNINSTALL_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "status",
@@ -7558,6 +7985,7 @@ pub(crate) static PACKAGE_VERSION_UNINSTALL_REQUEST_ERROR_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -7616,6 +8044,7 @@ pub(crate) static PACKAGE_VERSION_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_name",
@@ -7625,6 +8054,7 @@ pub(crate) static PACKAGE_VERSION_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_description",
@@ -7634,6 +8064,7 @@ pub(crate) static PACKAGE_VERSION_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "branch",
@@ -7643,6 +8074,7 @@ pub(crate) static PACKAGE_VERSION_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tag",
@@ -7652,6 +8084,7 @@ pub(crate) static PACKAGE_VERSION_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -7700,6 +8133,7 @@ pub(crate) static PKG_BUNDLE_VERSION_CREATE_REQ_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_name",
@@ -7709,6 +8143,7 @@ pub(crate) static PKG_BUNDLE_VERSION_CREATE_REQ_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "major_version",
@@ -7718,6 +8153,7 @@ pub(crate) static PKG_BUNDLE_VERSION_CREATE_REQ_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minor_version",
@@ -7727,6 +8163,7 @@ pub(crate) static PKG_BUNDLE_VERSION_CREATE_REQ_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bundle_version_components",
@@ -7736,6 +8173,7 @@ pub(crate) static PKG_BUNDLE_VERSION_CREATE_REQ_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ancestor",
@@ -7745,6 +8183,7 @@ pub(crate) static PKG_BUNDLE_VERSION_CREATE_REQ_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -7787,6 +8226,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -7796,6 +8236,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "namespace_prefix",
@@ -7805,6 +8246,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -7814,6 +8256,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_package_valid",
@@ -7823,6 +8266,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -7857,6 +8301,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_CSP_TRUSTED_SITE_DESCRIPTOR:
         presence: crate::descriptor::Presence::Required,
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        list_semantics: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -7893,6 +8338,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_CSP_TRUSTED_SITES_DESCRIPTOR:
         target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
             &SUBSCRIBER_PACKAGE_CSP_TRUSTED_SITE_DESCRIPTOR,
         )),
+        list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -7929,6 +8375,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DEPENDENCIES_DESCRIPTOR: crate::descriptor:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &SUBSCRIBER_PACKAGE_DEPENDENCIES_IDS_DESCRIPTOR,
             )),
+            list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -7963,6 +8410,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DEPENDENCIES_IDS_DESCRIPTOR:
         presence: crate::descriptor::Presence::Required,
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+        list_semantics: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -8004,6 +8452,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESTINATION_PROFILE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "display_name",
@@ -8011,6 +8460,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESTINATION_PROFILE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -8018,6 +8468,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESTINATION_PROFILE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "no_access",
@@ -8025,6 +8476,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESTINATION_PROFILE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "profile_id",
@@ -8032,6 +8484,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESTINATION_PROFILE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "r#type",
@@ -8039,6 +8492,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_DESTINATION_PROFILE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -8074,6 +8528,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_INSTALL_ERROR_DESCRIPTOR: crate::descriptor
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -8110,6 +8565,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_INSTALL_ERRORS_DESCRIPTOR: crate::descripto
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &SUBSCRIBER_PACKAGE_INSTALL_ERROR_DESCRIPTOR,
             )),
+            list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -8149,6 +8605,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_PROFILE_MAPPING_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target",
@@ -8158,6 +8615,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_PROFILE_MAPPING_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -8195,6 +8653,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_PROFILE_MAPPINGS_DESCRIPTOR:
         target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
             &SUBSCRIBER_PACKAGE_PROFILE_MAPPING_DESCRIPTOR,
         )),
+        list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -8234,6 +8693,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_PROFILES_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUBSCRIBER_PACKAGE_DESTINATION_PROFILE_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_profiles",
@@ -8243,6 +8703,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_PROFILES_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUBSCRIBER_PACKAGE_SOURCE_PROFILE_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
         ],
         declared_values: &[],
@@ -8281,6 +8742,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_REMOTE_SITE_SETTING_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "url",
@@ -8288,6 +8750,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_REMOTE_SITE_SETTING_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -8325,6 +8788,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_REMOTE_SITE_SETTINGS_DESCRIPTOR:
         target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
             &SUBSCRIBER_PACKAGE_REMOTE_SITE_SETTING_DESCRIPTOR,
         )),
+        list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -8360,6 +8824,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_SOURCE_PROFILE_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -8369,6 +8834,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_SOURCE_PROFILE_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -8799,6 +9265,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subscriber_package_id",
@@ -8808,6 +9275,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -8817,6 +9285,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -8826,6 +9295,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "publisher_name",
@@ -8835,6 +9305,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "major_version",
@@ -8844,6 +9315,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minor_version",
@@ -8853,6 +9325,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "patch_version",
@@ -8862,6 +9335,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "build_number",
@@ -8871,6 +9345,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Number,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "release_state",
@@ -8880,6 +9355,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_managed",
@@ -8889,6 +9365,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_deprecated",
@@ -8898,6 +9375,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_password_protected",
@@ -8907,6 +9385,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_beta",
@@ -8916,6 +9395,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "package_2_container_options",
@@ -8925,6 +9405,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_security_reviewed",
@@ -8934,6 +9415,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_org_dependent",
@@ -8943,6 +9425,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "app_exchange_package_name",
@@ -8952,6 +9435,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "app_exchange_description",
@@ -8961,6 +9445,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "app_exchange_publisher_name",
@@ -8970,6 +9455,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "app_exchange_logo_url",
@@ -8979,6 +9465,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "release_notes_url",
@@ -8988,6 +9475,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "post_install_url",
@@ -8997,6 +9485,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "remote_site_settings",
@@ -9006,6 +9495,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUBSCRIBER_PACKAGE_REMOTE_SITE_SETTINGS_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "csp_trusted_sites",
@@ -9015,6 +9505,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUBSCRIBER_PACKAGE_CSP_TRUSTED_SITES_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profiles",
@@ -9024,6 +9515,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUBSCRIBER_PACKAGE_PROFILES_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dependencies",
@@ -9033,6 +9525,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SUBSCRIBER_PACKAGE_DEPENDENCIES_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "install_validation_status",
@@ -9042,6 +9535,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INSTALL_VALIDATION_STATUS_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -9082,6 +9576,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_OPTIONS_DESCRIPTOR: crate::descript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "alias_or_id",
@@ -9091,6 +9586,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_OPTIONS_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password",
@@ -9098,6 +9594,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_OPTIONS_DESCRIPTOR: crate::descript
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -9150,6 +9647,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_deleted",
@@ -9157,6 +9655,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_date",
@@ -9164,6 +9663,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "created_by_id",
@@ -9171,6 +9671,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "last_modified_date",
@@ -9178,6 +9679,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "last_modified_by_id",
@@ -9185,6 +9687,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "system_modstamp",
@@ -9192,6 +9695,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Number),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "subscriber_package_version_id",
@@ -9199,6 +9703,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "status",
@@ -9208,6 +9713,7 @@ pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_STATUS_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
