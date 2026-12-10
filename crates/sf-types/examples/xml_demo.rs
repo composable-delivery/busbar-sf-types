@@ -3,14 +3,15 @@
 //! This example shows how to use the XmlSerializable trait to convert
 //! Salesforce metadata types to/from XML format with proper namespace.
 
-use busbar_sf_types::settings::org_settings::AccountPlanSettings;
 use busbar_sf_types::traits::XmlSerializable;
+use busbar_sf_types::AccountPlanSettings;
 
 fn main() {
     println!("=== XML Serialization Demo ===\n");
 
     // Create a settings object
     let settings = AccountPlanSettings {
+        full_name: None,
         enable_account_plan: Some(true),
     };
 

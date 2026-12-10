@@ -1,10 +1,26 @@
 //! JSON Schema generator for Salesforce metadata types using schemars.
+//!
+//! The manifest builds it only with the `schemars` feature; built without it, as a copy of
+//! the sources with no `[[bin]]` table is, it states that and exits with a failure.
 
-use busbar_sf_types::schema_registry::{all_schema_types, schema_for_type};
+#[cfg(feature = "schemars")]
+use busbar_sf_types::descriptor::catalog;
+#[cfg(feature = "schemars")]
+use busbar_sf_types::schema_registry::schema_for_type;
+#[cfg(feature = "schemars")]
 use std::env;
+#[cfg(feature = "schemars")]
 use std::fs;
+#[cfg(feature = "schemars")]
 use std::path::PathBuf;
 
+#[cfg(not(feature = "schemars"))]
+fn main() -> std::process::ExitCode {
+    eprintln!("schema-gen: build it with the `schemars` feature");
+    std::process::ExitCode::FAILURE
+}
+
+#[cfg(feature = "schemars")]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().collect();
     let output_dir = if args.len() > 1 {
@@ -18,7 +34,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let mut generated = Vec::new();
 
-    for type_name in all_schema_types() {
+    for type_name in catalog().types().iter().map(|t| t.rust_name()) {
         if let Some(json) = schema_for_type(type_name) {
             let path = output_dir.join(format!("{}.json", type_name));
             fs::write(&path, serde_json::to_string_pretty(&json)?)?;

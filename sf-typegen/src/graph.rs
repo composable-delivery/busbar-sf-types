@@ -7,7 +7,7 @@ use petgraph::graph::{DiGraph, NodeIndex};
 use petgraph::visit::EdgeRef;
 use petgraph::Direction;
 use serde::{Deserialize, Serialize};
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 
 /// Type of relationship between types
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -88,7 +88,6 @@ impl TypeGraph {
         let to_idx = self.add_node(to);
 
         // Avoid duplicate edges of the same type between the same nodes
-        use petgraph::visit::EdgeRef;
         if self
             .graph
             .edges_connecting(from_idx, to_idx)
@@ -264,13 +263,13 @@ impl GraphExport {
         output.push_str("  rankdir=LR;\n");
         output.push_str("  node [shape=box];\n\n");
 
-        // Group nodes by category
-        let mut categories_map: HashMap<&str, Vec<&str>> = HashMap::new();
+        // Group nodes by category, both in name order so the output is the same on every run
+        let mut categories_map: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
         for (node, category) in &self.categories {
             categories_map
                 .entry(category.as_str())
                 .or_default()
-                .push(node.as_str());
+                .insert(node.as_str());
         }
 
         // Output nodes grouped by category in subgraphs

@@ -10,295 +10,216 @@ description = "Auto-generated Salesforce metadata types with modular feature fla
 readme = "README.md"
 keywords = ["salesforce", "metadata", "types", "codegen"]
 categories = ["development-tools", "encoding"]
+exclude = ["tests/fixtures/**"]
 
 [dependencies]
 serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
 schemars = { version = "1.2", optional = true, features = ["derive"] }
-quick-xml = { version = "0.39", features = ["serialize"] }
+# Decimal, the type of a field the schema gives as xsd:double; serde-str reads it from text.
+rust_decimal = { version = "1.43.0", default-features = false, features = ["serde-str"] }
+quick-xml = { version = "0.42.0", features = ["serialize", "overlapped-lists"] }
+jiff = { version = "1.0.1", features = ["serde"] }
+# record_id::ParseRecordIdError and ParseKeyPrefixError
+thiserror.workspace = true
+secrecy = { version = "0.10.3", optional = true, features = ["serde"] }
+# values::TextPattern, behind `text-pattern`: the one grammar of a pattern and a FromStr.
+regex = { version = "1.13.2", optional = true, default-features = false, features = ["std", "unicode-gencat"] }
+# values::Origin, behind `origin`.
+url = { version = "2.5.8", optional = true }
+http = { version = "1.5.0", optional = true }
+blake3 = { version = "1.8.9", default-features = false, features = ["std"], optional = true }
+
+[dev-dependencies]
+jsonschema = { version = "0.61.2", default-features = false }
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+static_assertions = "1.1.0"
+# tests/deserializer_depth.rs reads the crate's own sources as parsed items, never as text
+syn = { version = "3.0.10", features = ["full", "visit"] }
+criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
+
+[[bench]]
+name = "corpus"
+harness = false
+required-features = ["full", "dyn-component"]
+
+[[bench]]
+name = "corpus_memory"
+harness = false
+required-features = ["full", "dyn-component"]
+
+[[bench]]
+name = "canonical"
+harness = false
+required-features = ["full", "dyn-component", "canonical"]
 
 [[bin]]
 name = "schema-gen"
 path = "src/bin/schema_gen.rs"
 required-features = ["schemars"]
 
+[[example]]
+name = "test_empty_vec"
+required-features = ["apex"]
+
+[[example]]
+name = "xml_demo"
+required-features = ["settings"]
+
+[[example]]
+name = "canonical_tree"
+required-features = ["canonical", "full", "registry"]
+
+[[test]]
+name = "moved_to_common"
+required-features = ["common"]
+
+[[test]]
+name = "fidelity"
+required-features = ["reports"]
+
+[[test]]
+name = "xml_complex_test"
+required-features = ["settings"]
+
+[[test]]
+name = "xml_metadata_test"
+required-features = ["apex"]
+
+[[test]]
+name = "xml_test"
+required-features = ["settings"]
+
+[[test]]
+name = "registry"
+required-features = ["registry"]
+
+[[test]]
+name = "canonical"
+path = "tests/canonical/main.rs"
+required-features = ["canonical", "automation", "lwc", "objects", "registry"]
+
+[[test]]
+name = "canonical_corpus"
+path = "tests/canonical_corpus/main.rs"
+required-features = ["canonical", "full"]
+
+[[test]]
+name = "text_kinds"
+path = "tests/text_kinds/main.rs"
+required-features = ["full"]
+
+[[test]]
+name = "registry_full"
+required-features = ["full", "registry"]
+
+[[test]]
+name = "settings_types"
+required-features = ["full", "dyn-component", "registry"]
+
+[[test]]
+name = "undeclared_elements"
+required-features = ["full"]
+
+[[test]]
+name = "undeclared_values"
+required-features = ["full"]
+
+[[test]]
+name = "nil_required"
+required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "api_versions"
+required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "dyn_component"
+required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "document_update"
+required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "empty_elements"
+required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "enum_lists"
+required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "xsi_values"
+required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "omitted_types"
+required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "required_enums"
+required-features = ["apex", "deploy", "scratch-org-settings"]
+
+[[test]]
+name = "hostile_readers"
+required-features = ["apex", "dyn-component"]
+
+[[test]]
+name = "numeric_values"
+required-features = ["full"]
+
+[[test]]
+name = "separated_lists"
+required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "corpus"
+path = "tests/corpus/main.rs"
+required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+required-features = ["objects", "permissions", "flows", "apex"]
+
+# Hand-written features come first. The generator rewrites only the lines between the two
+# markers at the end of this table, and refuses a hand-written feature that enables a feature
+# the table does not define.
 [features]
 default = ["common"]
-schemars = ["dep:schemars"]
-
-# =============================================================================
-# Core types (always light)
-# =============================================================================
-# Common enums used across multiple metadata types
-common = []
-
-# =============================================================================
-# By domain - fine-grained feature flags
-# =============================================================================
-
-# Org settings types (~227 types) for org context capture and scratch org definitions
-settings = ["common"]
-
-# Custom objects, fields, and related schema types
-objects = ["common"]
-
-# Page layouts and UI configuration
-layouts = ["common"]
-
-# Permission sets, profiles, and sharing rules
-permissions = ["common"]
-
-# Flow definitions and process automation
-flows = ["common"]
-
-# Apex classes, triggers, and components
-apex = ["common"]
-
-# Lightning Web Components and Aura bundles
-lwc = ["common"]
-
-# Workflow rules, approval processes, and automation
-automation = ["common"]
-
-# Experience Cloud, communities, and networks
-experience = ["common"]
-
-# Reports, dashboards
-reports = ["common"]
-
-# 1GP and 2GP package types
-packaging = ["common"]
-
-# Email templates and configuration
-email = ["common"]
-
-# Einstein Bots and conversational AI
-bots = ["common"]
-
-# Connected apps, external services, and integrations
-integration = ["common"]
-
-# =============================================================================
-# New categories (Phase 1 Expansion)
-# =============================================================================
-
-# Wave Analytics, CRM Analytics, Tableau CRM
-analytics = ["common"]
-
-# OmniStudio, FlexiPages, OmniScripts, DataRaptors
-omnistudio = ["common"]
-
-# AI, Machine Learning, Einstein, Prompt Templates
-ai = ["common"]
-
-# Decision Tables, Expression Sets, Business Rules
-decisions = ["common"]
-
-# Data Cloud, CDP, Data Sources, Data Connections
-datacloud = ["common"]
-
-# Service Cloud, Cases, Knowledge, Entitlements, Embedded Service
-servicecloud = ["common"]
-
-# Service Catalog items and configurations
-servicecatalog = ["common"]
-
-# Messaging, Chat, Conversations, Chatter
-messaging = ["common"]
-
-# Loyalty Cloud, Programs, Benefits, Vouchers
-loyalty = ["common"]
-
-# Identity, SAML, OAuth, Authentication, SSO
-identity = ["common"]
-
-# Scheduling, Field Service, Appointments, Territories
-scheduling = ["common"]
-
-# Batch Jobs, Async Processing, Queues
-batch = ["common"]
-
-# Quick Actions, Global Actions, Action Links
-quickactions = ["common"]
-
-# Custom Metadata, Custom Labels, Custom Tabs
-custommetadata = ["common"]
-
-# Record Actions, Record Aggregations, Record Alerts
-recordactions = ["common"]
-
-# External Client Apps, Mobile Apps, Canvas Apps
-externalapps = ["common"]
-
-# Einstein Discovery, Predictive Analytics
-discovery = ["common"]
-
-# Marketing Cloud Connect, Campaigns, Audiences
-marketing = ["common"]
-
-# Search customization and configuration
-search = ["common"]
-
-# Platform Events, Event Subscriptions, Notifications
-platformevents = ["common"]
-
-# User Access Policies, User Provisioning, User Criteria
-useraccess = ["common"]
-
-# Context Definitions, Activation Platform, Enablement
-activation = ["common"]
-
-# Industry Cloud types (Health, Insurance, Manufacturing, Automotive)
-industries = ["common"]
-
-# Commerce Cloud, Web Stores, Products, Pricing
-commerce = ["common"]
-
-# Field Mappings, Field Restrictions, Field Configurations
-fieldmappings = ["common"]
-
-# =============================================================================
-# Phase 2 Categories
-# =============================================================================
-
-# Einstein Copilot, Agentforce, Assistant definitions
-copilot = ["common"]
-
-# Sales Forecasting, Advanced Account Forecasting
-forecasting = ["common"]
-
-# Next Best Action, Recommendations, Strategy Builder
-nba = ["common"]
-
-# Omni-Channel routing, Presence, Skills
-omnichannel = ["common"]
-
-# Mobile Security Policies, Mobile Applications
-mobilesecurity = ["common"]
-
-# Document Templates, Content Assets, OCR
-documents = ["common"]
-
-# Sales Stages, Path Assistant, Stage Definitions
-stages = ["common"]
-
-# Configure-Price-Quote, Pricing Rules, Price Sheets
-cpq = ["common"]
-
-# Applications, App Menus, App Branding
-applications = ["common"]
-
-# Call Center, CTI, Telephony Integration
-callcenter = ["common"]
-
-# Business Processes, Business Knowledge Models, Rule Definitions
-businessrules = ["common"]
-
-# Assessments, Surveys, Question Sets
-assessments = ["common"]
-
-# Einstein Analytics Visualizations, Charts
-visualization = ["common"]
-
-# Telemetry Definitions, Usage Tracking
-telemetry = ["common"]
-
-# Navigation Menus, Navigation Links
-navigation = ["common"]
-
-# Transaction Security Policies, Event Monitoring
-transactionsecurity = ["common"]
-
-# Invocable Actions, Action Extensions
-invocable = ["common"]
-
-# Channel Definitions, Channel Layouts
-channels = ["common"]
-
-# Folders, Folder Sharing, Public Access
-folders = ["common"]
-
-# Community Reputation, Points, Levels
-reputation = ["common"]
-
-# Digital Experience Configuration
-digitalexperience = ["common"]
-
-# Field Service Briefcase, Offline Data
-briefcase = ["common"]
-
-# Life Sciences Cloud, Clinical, Healthcare
-lifesciences = ["common"]
-
-# Translations, Localization
-translations = ["common"]
-
-# Managed Content, Managed Topics, CMS
-managedcontent = ["common"]
-
-# Object Mappings, Object Relationships
-objectmappings = ["common"]
-
-# Component Instances, Component Configuration
-components = ["common"]
-
-# Feed Items, Feed Layouts, Chatter Feed
-feed = ["common"]
-
-# Apex Code Coverage, Test Results
-codecoverage = ["common"]
-
-# Slack Integration, Slack Record Layouts
-slack = ["common"]
-
-# AI Explainability, Message Templates
-explainability = ["common"]
-
-# Portal Configuration, Portal Roles
-portals = ["common"]
-
-# Picklist Values, Picklist Translations
-picklists = ["common"]
-
-# Related Records, Related Content
-relatedrecords = ["common"]
-
-# Home Page Components, Home Page Layouts
-homepage = ["common"]
-
-# UI Configuration, UI Formulas, UI Formats
-uiconfig = ["common"]
-
-# Condition Types, Condition Filters
-conditions = ["common"]
-
-# Security Policies, Policy Rules, Policy Definitions
-policies = ["common"]
-
-# Feature Parameters, Feature Configuration
-features = ["common"]
-
-# General Mapping Types, Mapping Operations
-mappings = ["common"]
-
-# Deploy Options, Deploy Details, Deploy Problems
-deploy = ["common"]
-
-# Lightning Bolt, Lightning Framework Types
-lightning = ["common"]
-
-# Workspace Mappings, Console Configuration
-workspace = ["common"]
-
-# Standard Permission Sets, Standard Fields
-standard = ["common"]
+schemars = ["dep:schemars", "schemars/rust_decimal1"]
+
+# values: the checked Salesforce values that a pattern states (Username, OrgName)
+text-pattern = ["dep:regex"]
+# values::Origin, an org's or login server's HTTPS origin
+origin = ["text-pattern", "dep:url", "dep:http"]
+
+# dyn_component: parse a document into the component type named by a string. It instantiates a
+# deserializer for every enabled component type, so it is opt-in and not part of `full`.
+dyn-component = []
+
+# api-versions: the API versions in which an org is known to declare a type, a field or an enum
+# value (descriptor::{ApiVersion, VersionRange, MemberVersions}, the TypeDescriptor accessors
+# and SUPPORTED_API_VERSIONS), and the checks of a document as the API version its package
+# states (descriptor::{undeclared_elements_at, undeclared_values_at} and, with dyn-component,
+# dyn_component::parse_component_strict_at). It adds items and changes none. The generator
+# defines it among the generated features below, where `full` enables it.
+
+# registry: the metadata type registry of Salesforce's source-deploy-retrieve library, a table
+# of every metadata type's directory, suffix, child types and file layout.
+registry = []
+
+# canonical: the canonical form of a metadata document read against its type, and the BLAKE3
+# digests of it that two copies of one component share whatever their formatting.
+canonical = ["dep:blake3"]
 
 # =============================================================================
 # Use case bundles - convenient feature combinations
 # =============================================================================
 
 # Org settings for context capture (minimal footprint)
-org-shape = ["settings"]
+org-shape = ["scratch-org-settings"]
 
 # Deploy operations (objects, layouts, permissions, apex, flows, automation)
 deployments = [
@@ -332,10 +253,10 @@ service-operations = [
 ]
 
 # AI/ML development
-ai-dev = ["ai", "bots", "discovery"]
+ai-dev = ["ai", "bots", "cganalytics"]
 
 # Industry Cloud development
-industry-dev = ["industries", "servicecloud", "commerce", "lifesciences"]
+industry-dev = ["industries", "servicecloud", "commerce", "industriesunifiedinventory"]
 
 # Sales operations
 sales-operations = ["forecasting", "cpq", "stages", "nba"]
@@ -343,96 +264,238 @@ sales-operations = ["forecasting", "cpq", "stages", "nba"]
 # Content management
 content-management = ["documents", "managedcontent", "feed"]
 
-# =============================================================================
-# Full access
-# =============================================================================
-# All types - use sparingly, prefer specific features
-full = [
-    "settings",
-    "objects",
-    "layouts",
-    "permissions",
-    "flows",
-    "apex",
-    "lwc",
-    "automation",
-    "experience",
-    "reports",
-    "packaging",
-    "email",
-    "bots",
-    "integration",
-    "analytics",
-    "omnistudio",
-    "ai",
-    "decisions",
-    "datacloud",
-    "servicecloud",
-    "servicecatalog",
-    "messaging",
-    "loyalty",
-    "identity",
-    "scheduling",
-    "batch",
-    "quickactions",
-    "custommetadata",
-    "recordactions",
-    "externalapps",
-    "discovery",
-    "marketing",
-    "search",
-    "platformevents",
-    "useraccess",
-    "activation",
-    "industries",
-    "commerce",
-    "fieldmappings",
-    "copilot",
-    "forecasting",
-    "nba",
-    "omnichannel",
-    "mobilesecurity",
-    "documents",
-    "stages",
-    "cpq",
-    "applications",
-    "callcenter",
-    "businessrules",
-    "assessments",
-    "visualization",
-    "telemetry",
-    "navigation",
-    "transactionsecurity",
-    "invocable",
-    "channels",
-    "folders",
-    "reputation",
-    "digitalexperience",
-    "briefcase",
-    "lifesciences",
-    "translations",
-    "managedcontent",
-    "objectmappings",
-    "components",
-    "feed",
-    "codecoverage",
-    "slack",
-    "explainability",
-    "portals",
-    "picklists",
-    "relatedrecords",
-    "homepage",
-    "uiconfig",
-    "conditions",
-    "policies",
-    "features",
-    "mappings",
-    "deploy",
-    "lightning",
-    "workspace",
-    "standard",
-]
+# Typed records of sObjects, written by the sobject_records command
+sobject-active-scratch-org = []
+sobject-organization = []
+sobject-permission-set = []
+sobject-permission-set-assignment = []
+sobject-scratch-org-info = ["dep:secrecy", "origin", "text-pattern"]
+sobject-user = ["text-pattern"]
+sobject-package-install-request = ["packaging"]
+sobject-subscriber-package-version = ["packaging"]
+sobject-apex-class = []
+sobject-apex-trigger = []
 
+# >>> features generated by sf-typegen: rewritten on every run, keep hand-written features outside these markers
+accesspropagation = ["common"]
+accountingsubledgergrowthedition = ["common"]
+accountplans = ["common"]
+actionableeventorchestration = ["common"]
+activation = ["common"]
+admissionsconnectuser = ["common", "omnistudio"]
+advanceddecisiontable = ["b2bloyaltymanagement", "common"]
+agentforceforhealthcloudaddon = ["common"]
+agentforceforpartnersonwhatsapp = ["common"]
+ai = ["common"]
+analytics = ["common"]
+apex = ["common", "packaging"]
+api-versions = []
+api_schema_types = ["accesspropagation", "accountingsubledgergrowthedition", "accountplans", "actionableeventorchestration", "activation", "admissionsconnectuser", "agentforceforhealthcloudaddon", "agentforceforpartnersonwhatsapp", "ai", "analytics", "apex", "applications", "assessments", "assetconnectedservices", "assetscheduling", "associationengine", "automation", "automotivedealeressentials", "b2bcommerce", "b2bloyaltymanagement", "b2ccommercegmv", "b2cloyaltymanagementplus", "batch", "benefitmanagement", "billingadvanced", "bots", "brandkit", "briefcase", "brokerage", "businessrules", "byotexternaltelephonyplatformlicense", "callcenter", "caseclassification", "cganalytics", "channelpartnerinventory", "channels", "chatbot", "chatteranswers", "claimmgmtfoundation", "commerce", "commercebuyermessaging", "commercerlmsubscription", "common", "commonprm", "commsb2cserviceconsole", "commscloud", "communities", "configmanagement", "consentbannersettings", "contextservice", "cpq", "crmuser", "customerservicecatalog", "custommetadata", "datacloud", "datamaskuser", "dataprivacy", "dealintelligence", "delegateaccess", "deploy", "digitalassetmanagement", "digitalexperience", "documents", "eanduagentforce", "eanducoretimesheetservice", "easytrialheaderallowed", "educationcloud", "einsteinassistant", "einsteincommanderpilotfeature", "einsteindocreader", "einsteinforfinancialservices", "email", "emergencymanagement", "employeemanagement", "enforceomatic", "eventlogfile", "experience", "externalapps", "feed", "fieldmappings", "fieldservicemobileextension", "financialservices", "financialservicesuser", "fleetmanagement", "flows", "folders", "forecasting", "fslmpsettingsdeployment", "genaiassessmentquestions", "genreplyrecommendations", "globalpromotionsmgmtbasic", "healthcloudstarter", "highscaleorders", "homepage", "identity", "industries", "industriesepcmvpnext", "industriesfieldservice", "industriesmanufacturing", "industriesunifiedinventory", "insurancebrokerage", "integration", "interactionplatformpilot", "inventoryallocation", "inventoryreplenishment", "invocable", "layouts", "licensingsettings", "lightning", "liveagent", "lwc", "managedcontent", "mappings", "marketing", "mediaanalytics", "mediacloud", "messaging", "metadata_api", "mfgserviceconsole", "mobilesecurity", "multichannelnotificationsfeature", "mutualauthentication", "nba", "networksecurity", "nftcloudentities", "objectlinking", "objectmappings", "objects", "omnichannel", "omnistudio", "omnistudioorgperm", "orchestration", "packaging", "permissions", "picklists", "platformcompute", "platformevents", "portals", "quickactions", "rebateandaccrualmgmtadvncd", "recordactions", "recordlifecyclecompanion", "referralmanagement", "referralmarketing", "reports", "revsubscriptionmanagement", "salesaccountmanagement", "scheduling", "search", "securitycenter", "servicecatalog", "servicecloud", "serviceplanner", "serviceworkforcemanagement", "settings", "stages", "stockrotation", "surveyadvancedfeatures", "tagging", "tenantsecurity", "territorymanagement", "transactionsecurity", "translations", "uiconfig", "uiplugin", "unifiedsummary", "useraccess", "visualization", "voice", "webstoredefinitionenabled", "workflowflowactionfeature"]
+applications = ["common"]
+assessments = ["common"]
+assetconnectedservices = ["common"]
+assetscheduling = ["common"]
+associationengine = ["common"]
+automation = ["common", "workflowflowactionfeature"]
+automotivedealeressentials = ["common"]
+b2bcommerce = ["common"]
+b2bloyaltymanagement = ["common"]
+b2ccommercegmv = ["common"]
+b2cloyaltymanagementplus = ["common", "identity"]
+batch = ["common"]
+benefitmanagement = ["common"]
+billingadvanced = ["common"]
+bots = ["common"]
+brandkit = ["common"]
+briefcase = ["common"]
+brokerage = ["common"]
+businessrules = ["common"]
+businessrulesengine = ["common"]
+byotexternaltelephonyplatformlicense = ["common"]
+callcenter = ["common"]
+caseclassification = ["common"]
+cganalytics = ["common"]
+channelpartnerinventory = ["common"]
+channels = ["common"]
+chatbot = ["common"]
+chatteranswers = ["common"]
+claimmgmtfoundation = ["common"]
+clausemanagement = ["common"]
+commerce = ["common"]
+commercebuyermessaging = ["common"]
+commercerlmsubscription = ["common"]
+common = []
+commonprm = ["common"]
+commsb2cserviceconsole = ["common"]
+commscloud = ["common"]
+communities = ["common", "managedcontent"]
+configmanagement = ["common"]
+consentbannersettings = ["common"]
+consumergoods = ["common"]
+contextservice = ["common"]
+cpq = ["common"]
+crmuser = ["common"]
+customerservicecatalog = ["common"]
+custommetadata = ["common"]
+datacloud = ["common", "marketing"]
+datamaskuser = ["common"]
+dataprivacy = ["common"]
+dealintelligence = ["common"]
+delegateaccess = ["common"]
+deploy = ["common"]
+digitalassetmanagement = ["common"]
+digitalexperience = ["common"]
+digitalinsuranceclaimmanagement = ["common"]
+disclosureframework = ["common"]
+documents = ["common", "folders"]
+eanduagentforce = ["common"]
+eanducoretimesheetservice = ["common"]
+easytrialheaderallowed = ["common"]
+educationcloud = ["common"]
+einsteinassistant = ["common"]
+einsteincommanderpilotfeature = ["common"]
+einsteindocreader = ["common"]
+einsteinforfinancialservices = ["common"]
+email = ["common", "folders", "packaging"]
+embeddedaiformfg = ["common"]
+emergencymanagement = ["common"]
+employeemanagement = ["common"]
+enablement = ["common"]
+enforceomatic = ["common"]
+eventlogfile = ["common"]
+experience = ["common"]
+externalapps = ["common"]
+features = ["common"]
+feed = ["common"]
+fieldmappings = ["common"]
+fieldservicemobileextension = ["common"]
+financialservices = ["common"]
+financialservicesuser = ["common"]
+fleetmanagement = ["common"]
+flows = ["common"]
+folders = ["common"]
+forecasting = ["common"]
+fslmpsettingsdeployment = ["common"]
+full = ["accesspropagation", "accountingsubledgergrowthedition", "accountplans", "actionableeventorchestration", "activation", "admissionsconnectuser", "advanceddecisiontable", "agentforceforhealthcloudaddon", "agentforceforpartnersonwhatsapp", "ai", "analytics", "apex", "api-versions", "api_schema_types", "applications", "assessments", "assetconnectedservices", "assetscheduling", "associationengine", "automation", "automotivedealeressentials", "b2bcommerce", "b2bloyaltymanagement", "b2ccommercegmv", "b2cloyaltymanagementplus", "batch", "benefitmanagement", "billingadvanced", "bots", "brandkit", "briefcase", "brokerage", "businessrules", "businessrulesengine", "byotexternaltelephonyplatformlicense", "callcenter", "caseclassification", "cganalytics", "channelpartnerinventory", "channels", "chatbot", "chatteranswers", "claimmgmtfoundation", "clausemanagement", "commerce", "commercebuyermessaging", "commercerlmsubscription", "common", "commonprm", "commsb2cserviceconsole", "commscloud", "communities", "configmanagement", "consentbannersettings", "consumergoods", "contextservice", "cpq", "crmuser", "customerservicecatalog", "custommetadata", "datacloud", "datamaskuser", "dataprivacy", "dealintelligence", "delegateaccess", "deploy", "digitalassetmanagement", "digitalexperience", "digitalinsuranceclaimmanagement", "disclosureframework", "documents", "eanduagentforce", "eanducoretimesheetservice", "easytrialheaderallowed", "educationcloud", "einsteinassistant", "einsteincommanderpilotfeature", "einsteindocreader", "einsteinforfinancialservices", "email", "embeddedaiformfg", "emergencymanagement", "employeemanagement", "enablement", "enforceomatic", "eventlogfile", "experience", "externalapps", "features", "feed", "fieldmappings", "fieldservicemobileextension", "financialservices", "financialservicesuser", "fleetmanagement", "flows", "folders", "forecasting", "fslmpsettingsdeployment", "genaiassessmentquestions", "genreplyrecommendations", "globalconsent", "globalpromotionsmgmtbasic", "healthcloudstarter", "highscaleorders", "homepage", "identity", "industries", "industriesepcmvpnext", "industriesfieldservice", "industriesmanufacturing", "industriesunifiedinventory", "insurancebrokerage", "integration", "interactionplatformpilot", "inventoryallocation", "inventoryreplenishment", "invocable", "layouts", "licensingsettings", "lightning", "liveagent", "lwc", "managedcontent", "mappings", "marketing", "marketingappextaction", "materialityassessment", "mediaanalytics", "mediacloud", "messaging", "metadata_api", "mfgserviceconsole", "mobilesecurity", "multichannelnotificationsfeature", "mutualauthentication", "nba", "networksecurity", "nftcloudentities", "objectlinking", "objectmappings", "objects", "omnichannel", "omnistudio", "omnistudioorgperm", "orchestration", "packagebundles", "packageversions", "packaging", "pardotadvanced", "permissions", "picklists", "platformcompute", "platformevents", "portals", "quickactions", "ratemanagement", "rebateandaccrualmgmtadvncd", "recordactions", "recordlifecyclecompanion", "referralmanagement", "referralmarketing", "regulatorycontent", "reports", "revsubscriptionmanagement", "salesaccountmanagement", "salesforcepricing", "scheduling", "scratch-org-settings", "search", "securitycenter", "servicecatalog", "servicecloud", "servicemanagementcollaboration", "serviceplanner", "serviceworkforcemanagement", "settings", "sfscoremigration", "stages", "stockrotation", "surveyadvancedfeatures", "tagging", "teamsintegrationfeature", "tenantsecurity", "territorymanagement", "transactionsecurity", "translations", "uiconfig", "uiplugin", "unifiedsummary", "useraccess", "visualization", "voice", "webstoredefinitionenabled", "workflowflowactionfeature"]
+genaiassessmentquestions = ["common"]
+genreplyrecommendations = ["common"]
+globalconsent = ["common"]
+globalpromotionsmgmtbasic = ["common"]
+healthcloudstarter = ["common"]
+highscaleorders = ["common"]
+homepage = ["common"]
+identity = ["common"]
+industries = ["common"]
+industriesepcmvpnext = ["common"]
+industriesfieldservice = ["common"]
+industriesmanufacturing = ["common"]
+industriesunifiedinventory = ["common"]
+insurancebrokerage = ["common"]
+integration = ["common", "externalapps"]
+interactionplatformpilot = ["common"]
+inventoryallocation = ["common"]
+inventoryreplenishment = ["common"]
+invocable = ["common"]
+layouts = ["common"]
+licensingsettings = ["common"]
+lightning = ["common"]
+liveagent = ["common"]
+lwc = ["common", "packaging"]
+managedcontent = ["common"]
+mappings = ["common"]
+marketing = ["common"]
+marketingappextaction = ["common", "pardotadvanced"]
+materialityassessment = ["common"]
+mediaanalytics = ["common"]
+mediacloud = ["common"]
+messaging = ["common"]
+metadata_api = ["common", "packaging"]
+mfgserviceconsole = ["common"]
+mobilesecurity = ["common"]
+multichannelnotificationsfeature = ["common"]
+mutualauthentication = ["common"]
+nba = ["common"]
+networksecurity = ["common"]
+nftcloudentities = ["common"]
+objectlinking = ["common"]
+objectmappings = ["common"]
+objects = ["common", "picklists"]
+omnichannel = ["common"]
+omnistudio = ["common"]
+omnistudioorgperm = ["common"]
+orchestration = ["common"]
+packagebundles = ["common"]
+packageversions = ["common"]
+packaging = ["common", "dep:secrecy"]
+pardotadvanced = ["common"]
+permissions = ["common"]
+picklists = ["common"]
+platformcompute = ["common"]
+platformevents = ["common"]
+portals = ["common"]
+quickactions = ["common"]
+ratemanagement = ["common"]
+rebateandaccrualmgmtadvncd = ["common"]
+recordactions = ["common"]
+recordlifecyclecompanion = ["common"]
+referralmanagement = ["common"]
+referralmarketing = ["common"]
+regulatorycontent = ["common"]
+reports = ["common", "folders"]
+revsubscriptionmanagement = ["common"]
+salesaccountmanagement = ["common"]
+salesforcepricing = ["advanceddecisiontable", "common"]
+scheduling = ["common"]
+scratch-org-settings = ["accountingsubledgergrowthedition", "accountplans", "actionableeventorchestration", "agentforceforhealthcloudaddon", "agentforceforpartnersonwhatsapp", "assetconnectedservices", "associationengine", "automotivedealeressentials", "b2bcommerce", "b2bloyaltymanagement", "b2cloyaltymanagementplus", "billingadvanced", "brandkit", "brokerage", "caseclassification", "channelpartnerinventory", "chatbot", "chatteranswers", "claimmgmtfoundation", "commercerlmsubscription", "common", "commsb2cserviceconsole", "commscloud", "crmuser", "dealintelligence", "eanduagentforce", "eanducoretimesheetservice", "easytrialheaderallowed", "einsteinassistant", "emergencymanagement", "eventlogfile", "fleetmanagement", "fslmpsettingsdeployment", "genaiassessmentquestions", "genreplyrecommendations", "globalpromotionsmgmtbasic", "industriesfieldservice", "industriesmanufacturing", "insurancebrokerage", "inventoryallocation", "inventoryreplenishment", "licensingsettings", "mediaanalytics", "mediacloud", "mfgserviceconsole", "multichannelnotificationsfeature", "nftcloudentities", "rebateandaccrualmgmtadvncd", "referralmarketing", "revsubscriptionmanagement", "salesaccountmanagement", "serviceworkforcemanagement", "settings", "stockrotation"]
+search = ["common", "objects"]
+securitycenter = ["common"]
+servicecatalog = ["common"]
+servicecloud = ["common"]
+servicemanagementcollaboration = ["common"]
+serviceplanner = ["common"]
+serviceworkforcemanagement = ["common"]
+settings = ["businessrules", "common"]
+sfscoremigration = ["common"]
+stages = ["common"]
+stockrotation = ["common"]
+surveyadvancedfeatures = ["common"]
+tagging = ["common"]
+teamsintegrationfeature = ["common"]
+tenantsecurity = ["common"]
+territorymanagement = ["common"]
+transactionsecurity = ["common"]
+translations = ["common"]
+uiconfig = ["common"]
+uiplugin = ["common"]
+unifiedsummary = ["common"]
+useraccess = ["common"]
+visualization = ["common"]
+voice = ["common"]
+webstoredefinitionenabled = ["common"]
+workflowflowactionfeature = ["common"]
+# <<< features generated by sf-typegen
+
+# docs.rs gives a build 6.4 GB of memory. Documenting every feature needs about 10 GB, nearly
+# all of it for `schemars`, which derives a JSON Schema for every generated type; without it
+# the build needs about 4 GB. So the documentation is built with every feature but `schemars`,
+# and the crate documentation says what that feature adds.
 [package.metadata.docs.rs]
-all-features = true
+features = [
+    "full",
+    "dyn-component",
+    "registry",
+    "canonical",
+    "text-pattern",
+    "origin",
+    "sobject-active-scratch-org",
+    "sobject-apex-class",
+    "sobject-apex-trigger",
+    "sobject-organization",
+    "sobject-package-install-request",
+    "sobject-permission-set",
+    "sobject-permission-set-assignment",
+    "sobject-scratch-org-info",
+    "sobject-subscriber-package-version",
+    "sobject-user",
+]
 rustdoc-args = ["--cfg", "docsrs"]

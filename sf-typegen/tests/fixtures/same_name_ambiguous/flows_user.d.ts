@@ -1,0 +1,3 @@
+type FlowUser = {
+    shared: FlowShared;
+};

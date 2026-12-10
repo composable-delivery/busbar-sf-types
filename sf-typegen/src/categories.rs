@@ -73,6 +73,42 @@ fn pattern_matches(pattern: &str, name: &str) -> bool {
     pattern == name
 }
 
+/// The Salesforce names of the input types that are indexes.
+///
+/// An index is a declaration with one member for each of many other types, each member typed
+/// by the type of the same name, that no Salesforce API sends or receives: a lookup table for
+/// TypeScript code, not data. `@salesforce/types` declares one, `ApiSchemaTypes`, with one
+/// member for every type it declares. The generator still generates an index, in a module and
+/// feature of its own, but no type's placement depends on it; see "Placement" on
+/// [`DeclarationSources::generate`](crate::declarations::DeclarationSources::generate).
+/// Being an index is a stated fact about an input type, so it is listed here, never inferred
+/// from a declaration's shape.
+pub const INDEX_TYPES: &[&str] = &["ApiSchemaTypes"];
+
+/// The Salesforce names of the abstract metadata bases: the types whose bases reach
+/// `Metadata` but that are not metadata components.
+///
+/// An abstract base is a type Salesforce declares only so that other types can extend it;
+/// nothing of that type alone is deployed or retrieved. `Metadata` and `MetadataWithContent`
+/// are abstract bases by definition. A maintainer adds a name here when the type does not
+/// appear as a type of its own in Salesforce's list of metadata types (the Metadata API's
+/// `describeMetadata` result, or the Metadata Types page of the Metadata API Developer Guide):
+/// `RoleOrTerritory` is not there, while `Role` and `Territory`, which extend it, are.
+///
+/// Being an abstract base is a stated fact, never inferred from a declaration: a type that
+/// another type extends is not abstract for that reason (`MutingPermissionSet` extends
+/// `PermissionSet`, a component). Every other type whose bases reach `Metadata` is a
+/// [component](crate::declarations::TypeKind::MetadataComponent), because a component that
+/// loses the generated crate's `MetadataType` implementation is the worse error.
+pub const ABSTRACT_METADATA_BASES: &[&str] = &[
+    "CustomValue",
+    "Metadata",
+    "MetadataWithContent",
+    "RoleOrTerritory",
+    "SharingBaseRule",
+    "WorkflowAction",
+];
+
 /// All defined type categories
 pub const CATEGORIES: &[TypeCategory] = &[
     // ==================== SETTINGS ====================
@@ -80,9 +116,45 @@ pub const CATEGORIES: &[TypeCategory] = &[
         name: "settings",
         feature: "settings",
         module_path: "settings/org_settings.rs",
-        description: "Org settings types (~227 types) for org context and scratch org definitions",
+        description: "Org settings types that an org with no added feature supports, for org context and scratch org definitions",
         patterns: &["*Settings"],
         explicit_types: &[],
+    },
+    // ==================== METADATA API CALLS ====================
+    // The requests and results of Metadata API calls that no component uses. Before `batch`
+    // and `deploy`, whose `Async*` and `Deploy*` patterns would otherwise take `AsyncResult`
+    // and `DeployResult`. `DeployOptions` stays in `deploy`.
+    TypeCategory {
+        name: "metadata_api",
+        feature: "metadata_api",
+        module_path: "metadata/metadata_api.rs",
+        description: "Metadata API requests and results: DeployResult, AsyncResult, ReadResult",
+        patterns: &[],
+        explicit_types: &[
+            "AsyncResult",
+            "CancelDeployResult",
+            "DeleteResult",
+            "DeployResult",
+            "DescribeMetadataResult",
+            "DescribeValueTypeResult",
+            "ListMetadataQuery",
+            "LogInfo",
+            "ReadResult",
+            "RetrieveRequest",
+            "RetrieveResult",
+            "SaveResult",
+            "UpsertResult",
+        ],
+    },
+    // ==================== COMMON STRUCTS ====================
+    // Before every other pattern, so the bases every metadata type reaches are never taken by one.
+    TypeCategory {
+        name: "common_structs",
+        feature: "common",
+        module_path: "common/structs.rs",
+        description: "The bases every metadata component extends",
+        patterns: &[],
+        explicit_types: &["Metadata", "MetadataWithContent"],
     },
     // ==================== CORE METADATA ====================
     TypeCategory {
@@ -92,6 +164,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Custom objects, fields, and related schema types",
         patterns: &["CustomObject*", "CustomField*", "Index*", "ActionOverride*"],
         explicit_types: &[
+            "CustomIndex",
             "CustomObject",
             "CustomField",
             "ValidationRule",
@@ -150,9 +223,12 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "MutingPermissionSet*",
         ],
         explicit_types: &[
+            "LicenseDefinition",
+            "AccountRelationshipShareRule",
+            "RestrictionRule",
+            "Role",
             "PermissionSet",
             "PermissionSetGroup",
-            "PermissionSetLicense",
             "Profile",
             "ProfileActionOverride",
             "ProfileApplicationVisibility",
@@ -240,6 +316,9 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Apex classes, triggers, and components",
         patterns: &["Apex*"],
         explicit_types: &[
+            "DebugLevel",
+            "LogType",
+            "Scontrol",
             "ApexClass",
             "ApexComponent",
             "ApexPage",
@@ -270,6 +349,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Workflow rules, approval processes, and automation",
         patterns: &["Workflow*", "Approval*"],
         explicit_types: &[
+            "AutomationPipeline",
+            "CleanDataService",
             "WorkflowRule",
             "WorkflowAction",
             "WorkflowAlert",
@@ -306,6 +387,10 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Experience Cloud, communities, and networks",
         patterns: &["Experience*", "Community*", "Network*", "Site*"],
         explicit_types: &[
+            "BrandingSet",
+            "KeywordList",
+            "ModerationRule",
+            "SelfSvcPortalTopic",
             "ExperienceBundle",
             "ExperienceContainer",
             "ExperiencePropertyTypeBundle",
@@ -425,11 +510,9 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "LayoutSectionStyle",
             "Possessive",
             "ReportAggregateDatatype",
-            "ReportBucketDateGranularity",
             "ReportChartSize",
             "ReportFormat",
             "ReportSortType",
-            "SearchItemActionType",
             "SetupObjectVisibility",
             "SortOrder",
             "SummaryLayoutStyle",
@@ -451,6 +534,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Email templates and configuration",
         patterns: &["Email*", "Letterhead*"],
         explicit_types: &[
+            "MailAppOwaWhitelist",
+            "ReplyEmailConfig",
             "EmailTemplate",
             "EmailServicesAddress",
             "EmailServicesFunction",
@@ -459,10 +544,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "Letterhead",
             "LetterheadLine",
             "LetterheadHeaderFooter",
-            "EnhancedLetterhead",
-            "EnhancedLetterheadHeader",
-            "EnhancedLetterheadFooter",
-            "OrgWideEmailAddress",
         ],
     },
     // ==================== BOTS / EINSTEIN ====================
@@ -473,24 +554,22 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Einstein Bots and conversational AI",
         patterns: &["Bot*"],
         explicit_types: &[
+            "AnlytAgntFlbkSmntcModel",
             "Bot",
             "BotVersion",
             "BotBlock",
             "BotBlockVersion",
             "BotDialog",
             "BotDialogGroup",
-            "BotIntent",
             "BotInvocation",
             "BotMessage",
             "BotNavigation",
             "BotNavigationLink",
             "BotQuickReplyOption",
-            "BotSlot",
             "BotStep",
             "BotStepCondition",
             "BotTemplate",
             "BotVariableOperation",
-            "EinsteinAgent",
         ],
     },
     // ==================== INTEGRATION ====================
@@ -501,6 +580,12 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Connected apps, external services, and integrations",
         patterns: &["ConnectedApp*", "ExternalService*", "NamedCredential*"],
         explicit_types: &[
+            "ApiNamedQuery",
+            "CatalogedApi",
+            "CatalogedApiArtifactVersionInfo",
+            "CatalogedApiVersion",
+            "IntegArtifactDef",
+            "RegisteredExternalService",
             "ConnectedApp",
             "ConnectedAppOauthConfig",
             "ConnectedAppOauthPolicy",
@@ -512,7 +597,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "PlatformEventChannel",
             "PlatformEventChannelMember",
             "EventRelayConfig",
-            "EventType",
             "RemoteSiteSetting",
             "CspTrustedSite",
         ],
@@ -534,6 +618,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "Dataflow*",
         ],
         explicit_types: &[
+            "ReferencedDashboard",
+            "ActionableListDefinition",
             "WaveApplication",
             "WaveDataset",
             "WaveTemplateBundle",
@@ -551,7 +637,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "WaveXmdRecordDisplayLookup",
             "WaveAnalyticAssetCollection",
             "WaveAnalyticAssetCollectionItem",
-            "WaveTemplateExternalDataMetadata",
             "AnalyticSnapshot",
             "AnalyticSnapshotMapping",
         ],
@@ -564,10 +649,11 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "OmniStudio, FlexiPages, OmniScripts, and DataRaptors",
         patterns: &["Omni*", "Flexi*", "IntegrationProcedure*", "DataRaptor*"],
         explicit_types: &[
+            "FlexcardDefinition",
+            "IntegrationProcdDefinition",
             "OmniScript",
             "OmniDataTransform",
             "OmniDataTransformItem",
-            "OmniProcess",
             "OmniProcessType",
             "OmniSupervisorConfig",
             "OmniSupervisorConfigSkill",
@@ -590,11 +676,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "FlexiPageType",
             "FlexiPageRegionType",
             "FlexiPageRegionMode",
-            "FlexipageDataSourceModeEnum",
-            "FlexipageDataSourceTypeEnum",
             "FlexipageEventSourceTypeEnum",
             "FlexipageEventTargetTypeEnum",
-            "FlexipageSchemaPropType",
         ],
     },
     // AI / ML / Einstein
@@ -612,29 +695,29 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "Einstein*",
         ],
         explicit_types: &[
-            "MlAIModelType",
-            "MlGenerativeModelCapability",
-            "MlGenerativeModelType",
-            "MlModelSourceType",
+            "AIGeneratedDescriptionEnrichment",
+            "ConstraintOptDef",
+            "AIApplication",
+            "AIApplicationConfig",
+            "AIScoringModelDefVersion",
+            "AIScoringModelDefinition",
+            "AIUsecaseDefinition",
+            "AIWorksheetTemplate",
+            "GenComputingSummaryDef",
+            "MLDataDefinition",
+            "MLPredictionDefinition",
+            "MLRecommendationDefinition",
+            "McpServerDefinition",
             "MlSlotClassExtractionType",
             "MlModelConnectorType",
             "MlSlotClassDataType",
             "MlInferenceFormat",
-            "MlModelPredictionType",
-            "MlModelType",
-            "MlAIModelAlgorithmType",
-            "MlModelCapability",
             "MlModelEndpointType",
-            "MlParameterType",
-            "MlRuntimeType",
-            "MlParameterSubtype",
             "MlModelDeployStatus",
             "MlModelOutput",
             "MlIntentUtterance",
             "MlModelOutputEndpoint",
             "MlSlotClassValue",
-            "MlParameterOverride",
-            "MlModelInput",
             "Prompt",
             "PromptDisplayPosition",
             "PromptElementRelativePosition",
@@ -652,7 +735,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "AiEvalCopilotTestCaseConv",
             "AiEvaluationAgentTestCaseInput",
             "AiEvaluationDefinition",
-            "EinsteinAgent",
             "EinsteinGptSettings",
         ],
     },
@@ -721,12 +803,17 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Data Cloud, CDP, Data Sources, Data Connections",
         patterns: &["Data*", "Cdp*", "Dataspace*"],
         explicit_types: &[
-            "DataPipelineType",
+            "CalculatedInsight",
+            "D360",
+            "ExtDataTranFieldTemplate",
+            "ExtDataTranObjectTemplate",
+            "IdpConfiguration",
+            "InternalDataConnector",
+            "StreamingAppDataConnector",
             "DataConnectorCapability",
             "DatasetColumnDataType",
             "DataCategoryFilterOperation",
             "DataImportDataExtractMethods",
-            "DataModelType",
             "DataConnectorType",
             "DataConnectorFeature",
             "DataConnectionStatus",
@@ -737,28 +824,21 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "DataConnectorReleaseLevel",
             "DataImportRefreshFrequency",
             "DataImportRefreshMode",
-            "DataPlatformDataSet",
             "DataSourceField",
-            "DatasetImportRequest",
             "DataConnectorAttributeOpt",
             "DataSourceBundleDefinition",
             "DataConnectorS3",
-            "DataPlatform",
             "DataSourceObject",
             "DataPackageKitDefinition",
             "DataSource",
             "DataConnectionParamTmpl",
             "DataConnectorTranslation",
             "DataKitObjectTemplate",
-            "DataModelTaxonomy",
-            "DataObjectCategory",
-            "DataspaceScope",
             "DataCleanRoomProvider",
             "DataKitObjectDependency",
             "DataObjectSearchIndexConf",
             "DataObjectBuildOrgTemplate",
             "DataCategory",
-            "DataspaceScopeSchemaAccess",
             "DataSrcDataModelFieldMap",
         ],
     },
@@ -777,6 +857,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "LiveChat*",
         ],
         explicit_types: &[
+            "ChoiceList",
+            "MilestoneType",
             "EmbeddedServiceResourceType",
             "EmbeddedServiceDeploymentFeature",
             "EmbeddedServiceCustomComponentType",
@@ -790,8 +872,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "EmbeddedServiceFeature",
             "EmbeddedServiceClientVersion",
             "EmbeddedServiceAuthMethod",
-            "EmbeddedServiceAuthModeType",
-            "EmbeddedMsgQueueLimitType",
             "EmbeddedServiceDeploymentType",
             "EmbeddedServiceQuickActionType",
             "EmbeddedServiceFormFieldType",
@@ -826,16 +906,15 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Service Catalog items and configurations",
         patterns: &["Svc*", "Service*"],
         explicit_types: &[
+            "GenOpAgentConfig",
+            "GenOpPlanEligibilityConfig",
             "SvcCatalogItemAttrDataType",
             "SvcCatalogItemUsageType",
             "SvcCtlgItemDpndProcType",
             "SvcCatalogItemDependencyType",
-            "SvcCatalogItemAttrType",
             "SvcCtlgItemAttrAttributeType",
             "SvcCatalogFilterCondition",
-            "SvcCatalogItemAttrDetail",
             "ServiceAISetupFieldType",
-            "ServicePlanSourceType",
             "ServiceAISetupDefStatus",
             "ServiceProcessItemGroup",
         ],
@@ -848,6 +927,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Messaging, Chat, Conversations, Chatter",
         patterns: &["Messaging*", "Conv*", "Chat*", "Chatter*"],
         explicit_types: &[
+            "ExtConvParticipantIntegDef",
             "ConvIntelligenceActionType",
             "ConvMsgExternalTemplateVersionType",
             "MessagingChannelParameterType",
@@ -862,7 +942,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "ConvIntelligenceType",
             "MessagingChannelStandardParameterType",
             "ConvMsgExternalRejectionReason",
-            "MessagingChannelTargetLookupValueType",
             "MessagingSessionHandlerType",
             "ChatterExtensionType",
             "ConvMsgExternalTemplateVersionStatus",
@@ -873,11 +952,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "MessagingChannelStandardParameter",
             "MessagingChannelActionParameterMapping",
             "MessagingAutoResponse",
-            "ConvReasonReportDefinition",
-            "MessagingChannelParameterValueMapping",
             "ConvIntelligenceSignalSubRule",
             "ChatterExtension",
-            "ConvReasonReportSegmentDef",
             "MessagingChannel",
             "MessagingKeyword",
             "MessagingAuthorization",
@@ -885,7 +961,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "ConvIntelligenceSignalRule",
             "MessagingChannelUsage",
             "ChatterAnswersReputationLevel",
-            "ConversationDefinition",
             "ConversationMessageDefinition",
         ],
     },
@@ -932,6 +1007,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Identity, SAML, OAuth, Authentication, SSO",
         patterns: &["Identity*", "Saml*", "Sso*", "Auth*", "Login*", "Oauth*"],
         explicit_types: &[
+            "Certificate",
+            "MyDomainDiscoverableLogin",
             "SamlSigningAlgoType",
             "IdentityProviderAuthProtocol",
             "SamlSubjectType",
@@ -948,7 +1025,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "AuthenticationProtocol",
             "IdentityVerificationSearchType",
             "IdentityProviderAuthFlow",
-            "AuthType",
             "AuthoringMode",
             "SamlSpSLOBinding",
             "SamlIdpSLOBinding",
@@ -983,9 +1059,9 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "FieldService*",
         ],
         explicit_types: &[
+            "TimeSheetTemplate",
             "SchedulingObjectiveType",
             "SchedulingRuleType",
-            "ShiftSegmentTypeCategory",
             "SchedulingMode",
             "SchedulingParameterKey",
             "SchedulingCategory",
@@ -1003,7 +1079,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "Territory2",
             "SchedulingObjective",
             "SchedulingObjectiveParameter",
-            "ShiftSegmentType",
         ],
     },
     // Batch Processing
@@ -1036,7 +1111,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "BatchCalcJobFrcstSeasonality",
             "BatchCalcJobOrderType",
             "BatchCalcJobWritebackType",
-            "AsyncResult",
             "BatchCalcJobTransformAddedField",
             "QueueMembers",
             "QueueRoutingConfig",
@@ -1070,13 +1144,11 @@ pub const CATEGORIES: &[TypeCategory] = &[
         ],
         explicit_types: &[
             "QuickActionType",
-            "QuickActionParameterType",
             "QuickActionLabel",
             "QuickActionSendEmailOptions",
             "QuickActionLayoutItem",
             "QuickAction",
             "QuickActionLayout",
-            "QuickActionParameters",
             "QuickActionTranslation",
             "QuickActionLayoutColumn",
             "QuickActionParametersTranslation",
@@ -1092,8 +1164,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "ActionPlanTemplateItemDependency",
             "ActionPlanTemplateItem",
             "ActionLauncherItemDef",
-            "GlobalPicklistValue",
-            "GlobalPicklist",
             "GlobalQuickActionTranslation",
         ],
     },
@@ -1115,12 +1185,10 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "CustomChannelConnectedAppType",
             "CustomLabel",
             "CustomNotificationActionGroup",
-            "CustomDataType",
             "CustomHelpMenuSection",
             "CustomConsoleComponents",
             "CustomPermission",
             "CustomMetadata",
-            "CustomDataTypeComponent",
             "CustomApplicationComponent",
             "CustomTab",
             "CustomLabelTranslation",
@@ -1140,11 +1208,11 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Record Actions, Record Aggregations, Record Alerts",
         patterns: &["Record*"],
         explicit_types: &[
+            "RecAlrtDataSrcExpSetDef",
             "RecordActionType",
             "RecordAggregationDefinitionStatus",
             "RecordTriggerType",
             "RecordEditabilityType",
-            "RecordAggregationObjectFilterOperator",
             "RecordAlertDataSourceType",
             "RecordAggregationJoinConditionType",
             "RecordAggregationDefinitionAggregationType",
@@ -1155,7 +1223,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "RecordActionSelectableItem",
             "RecordTypeTranslation",
             "RecordTypePicklistValue",
-            "RecordAggregationObjectFilter",
             "RecordAggregationObject",
             "RecordAggregationJoinCondition",
             "RecordAlertDataSource",
@@ -1171,6 +1238,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "External Client Apps, Mobile Apps, Canvas Apps",
         patterns: &["Extl*", "External*"],
         explicit_types: &[
+            "CanvasMetadata",
             "ExtlClntAppDistState",
             "ExtlClntAppStartPage",
             "ExtlClntAppSamlSubjectType",
@@ -1190,10 +1258,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "ExtlClntAppConfigurablePolicies",
             "ExtlClntAppMobileConfigurablePolicies",
             "ExtlClntAppOauthIpRange",
-            "ExtlClntAppSampleConfigurablePolicies",
             "ExtlClntAppSamlConfigurablePolicies",
             "ExtlClntAppAndroidPushConfig",
-            "ExtlClntAppCanvasStngs",
         ],
     },
     // Discovery / Einstein Discovery
@@ -1208,19 +1274,14 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "DiscoveryFilterFieldType",
             "DiscoveryFilterValueType",
             "DiscoveryModelFieldType",
-            "DiscoveryStorySourceType",
             "DiscoveryPredictionType",
             "DiscoveryAlgorithmType",
-            "DiscoveryAIModelTransformationType",
-            "DiscoveryStoryOutcomeType",
             "DiscoveryFilterOperator",
             "DiscoveryOutcomeGoal",
             "DiscoveryAIModelStatus",
-            "DiscoveryStoryAutopilotStatus",
             "DiscoveryModelRuntimeType",
             "DiscoveryModelSourceType",
             "DiscoveryPushbackType",
-            "DiscoveryStoryOutcomeGoal",
             "DiscoveryModelField",
             "DiscoveryGoalOutcome",
             "DiscoveryFilterValue",
@@ -1244,7 +1305,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
         patterns: &["Mkt*", "Market*", "Campaign*", "Audience*"],
         explicit_types: &[
             "MktDataModelFieldUsageTag",
-            "MarketAudienceStatus",
             "MktDataConnectionStatus",
             "MktDataConnectionMethod",
             "MarketSegmentType",
@@ -1263,10 +1323,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "MarketingAppExtActivity",
             "MktDataModelAttributes",
             "MktDataConnectionParam",
-            "MarketAudienceDefinition",
             "MktDataConnectionCred",
-            "MarketAudienceField",
-            "CampaignTemplateDefinition",
             "MktCalcInsightObjectDef",
         ],
     },
@@ -1278,6 +1335,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Search customization and configuration",
         patterns: &["Search*"],
         explicit_types: &[
+            "SynonymDictionary",
             "SearchCriteriaConfigurationResultDisplayFormat",
             "SearchCriteriaConfigurationFilterType",
             "SearchCriteriaConfigurationConfigurationType",
@@ -1307,7 +1365,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
         explicit_types: &[
             "PlatformEventChannelEventType",
             "PlatformEventType",
-            "PlatformSchemaContentType",
             "PlatformEventChannelType",
             "PlatformActionType",
             "PlatformActionGroupCategory",
@@ -1318,16 +1375,12 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "PlatformActionListContext",
             "PlatformEventPublishBehavior",
             "NotificationActionType",
-            "EventDeliveryType",
             "NtfcnChannelCont",
-            "PlatformLicenseDefinition",
             "EventLogObject",
             "NotificationTypeConfig",
             "PlatformCachePartitionType",
             "NtfcnChannelActionDef",
             "PlatformEventSubscriberConfig",
-            "EventSubscription",
-            "EventParameterMap",
             "NtfcnDefinition",
             "NtfcnCondition",
             "NotificationChannels",
@@ -1345,21 +1398,12 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "User Access Policies, User Provisioning, User Criteria",
         patterns: &["User*"],
         explicit_types: &[
-            "UserAccessPolicyFilterOperation",
-            "UserAccessPolicyTriggerType",
+            "ScopedAccess",
             "UserDateInterval",
             "UserDateGranularity",
-            "UserAccessPolicyActionType",
-            "UserAccessPolicyFilterTargetType",
-            "UserAccessPolicyActionTargetType",
-            "UserAccessPolicyStatus",
-            "UserAccessPolicyAction",
             "UserProvisioningConfig",
-            "UserAccessPolicy",
-            "UserLicenseDefinition",
             "Users",
             "UserCriteria",
-            "UserAccessPolicyFilter",
         ],
     },
     // Context / Activation Platform
@@ -1370,6 +1414,10 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Context Definitions, Activation Platform, Enablement",
         patterns: &["Context*", "Activation*", "Enablement*"],
         explicit_types: &[
+            "ActvPfrmDataConnectorS3",
+            "ActvPlatformAdncIdentifier",
+            "ActvPlatformFieldValue",
+            "ActvPlatformOAuthConnector",
             "ActivationFlowType",
             "ContextAttributeFieldType",
             "ActivationPlatformFieldDataType",
@@ -1383,13 +1431,11 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "ActivationPlatformProcessingType",
             "ActivationPlatformType",
             "EnablementFilterOperator",
-            "ContextUseCaseType",
             "ActivationPlatformCreationType",
             "ContextMappingConfigUsageType",
             "ContextAttributeDataType",
             "ActivationPlatformRefreshMode",
             "ActivationPlatformConnectorType",
-            "ContextMappingType",
             "ContextMappingIntentType",
             "ActivationPlatformPeriodicFullRefresh",
             "EnablementAggregationType",
@@ -1399,7 +1445,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "EnablementProgramTaskExternalContent",
             "ContextTag",
             "ActivationPlatformActvAttr",
-            "ContextUseCaseMapping",
             "ContextDefinition",
             "ActivationPlatform",
         ],
@@ -1422,6 +1467,10 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "Automotive*",
         ],
         explicit_types: &[
+            "CmsnStmtLineItemConfig",
+            "CmsnStmtLineItemTypConfig",
+            "CommissionStatementConfig",
+            "VirtualVisitConfig",
             "MfgProgramTransformationType",
             "VehicleAssetType",
             "CareLimitTypeMetricType",
@@ -1456,6 +1505,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "Promotion*",
         ],
         explicit_types: &[
+            "GatewayProviderPaymentMethodType",
             "ProductGrouping",
             "WebStoreType",
             "ProductFamilyUsageType",
@@ -1479,21 +1529,18 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Field Mappings, Field Restrictions, Field Configurations",
         patterns: &["FieldMapping*", "FieldRestriction*", "FieldSource*"],
         explicit_types: &[
-            "FieldMappingClient",
+            "AccountingFieldMapping",
             "FieldSrcTrgtRelationshipOwner",
-            "FieldMappingConfigProcessType",
             "FieldOverride",
             "FieldMappingField",
             "FieldSrcTrgtRelationship",
             "FieldSetItem",
             "FieldMappingRow",
-            "FieldMappingConfig",
             "FieldMapping",
             "FieldSourceTargetMap",
             "FieldSetTranslation",
             "FieldValue",
             "FieldInstance",
-            "FieldMappingConfigItem",
             "FieldInstanceProperty",
             "FieldRestrictionRule",
             "ResourceTransform",
@@ -1510,17 +1557,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Einstein Copilot, Agentforce, Assistant definitions",
         patterns: &["Assistant*"],
         explicit_types: &[
-            "AssistantDefinition",
-            "AssistantDefinitionStatus",
-            "AssistantDefinitionProfile",
-            "AssistantContextItem",
-            "AssistantSkillType",
-            "AssistantSkillSobjectActionType",
-            "AssistantSkillSobjectAction",
-            "AssistantSkillSobjectParam",
-            "AssistantSkillQuickAction",
-            "AssistantSkillIntent",
-            "AssistantVersionAction",
         ],
     },
     // Sales Forecasting
@@ -1531,6 +1567,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Sales Forecasting, Advanced Account Forecasting",
         patterns: &["Forecasting*", "AdvAcct*", "AdvAcc*", "AdvAccount*", "Adv*"],
         explicit_types: &[
+            "WinProbabilityScoringSetup",
+            "PipelineInspMetricConfig",
             "ForecastingDateType",
             "ForecastingCategoryMapping",
             "AdvAcctFcstFormulaType",
@@ -1541,7 +1579,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "AdvAcctFrcstDisplayGroupType",
             "AdvAcctFcstAggregationType",
             "AdvAccountForecastPeriod",
-            "AdvancedObjectMapping",
             "AdvAccountForecastFormula",
             "AdvAcctFrcstDisplayGroup",
             "AdvAcctForecastDimSource",
@@ -1592,8 +1629,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "SkillProfileAssignments",
             "Skill",
             "SkillAssignments",
-            "WorkSkillRouting",
-            "WorkSkillRoutingAttribute",
         ],
     },
     // Mobile Security
@@ -1604,6 +1639,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Mobile Security Policies, Mobile Applications",
         patterns: &["Mobile*", "MobileSecurity*"],
         explicit_types: &[
+            "MobSecurityCertPinConfig",
             "MobileSecurityPolicyRuleValueType",
             "MobileSecurityPolicySeverityLevel",
             "MobileSecurityPolicyType",
@@ -1622,6 +1658,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Document Templates, Content Assets, OCR",
         patterns: &["Document*", "Content*", "Ocr*"],
         explicit_types: &[
+            "DocProcDefinition",
             "DocumentTemplateStatus",
             "DocumentGenerationMechanism",
             "DocumentTemplateUsageType",
@@ -1637,11 +1674,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "ContentTypeBundle",
             "ContentAssetRelationships",
             "ContentAssetVersion",
-            "OcrMappingType",
-            "OcrApplicationType",
-            "OcrSampleDocumentPage",
-            "OcrSampleDocumentPageItem",
-            "OcrSampleDocument",
         ],
     },
     // Stages and Paths
@@ -1652,21 +1684,11 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Sales Stages, Path Assistant, Stage Definitions",
         patterns: &["Stage*", "Path*", "Stg*"],
         explicit_types: &[
-            "StageConditionOperator",
-            "StageCriteriaType",
-            "StageCriteriaExecType",
-            "StageUserPermission",
-            "StageAssignment",
-            "StageTransition",
-            "StageCriteria",
-            "StageDefinition",
-            "StageCondition",
-            "StageValue",
+            "AnimationRule",
+            "FulfillmentStepType",
+            "MeetingPlaybookDefinition",
             "PathAssistant",
             "PathAssistantStep",
-            "StgAssignmentRuleCriteria",
-            "StgFulfillmentStepDefGrp",
-            "StgFulfillmentStepDpndDef",
         ],
     },
     // CPQ / Pricing
@@ -1677,14 +1699,12 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Configure-Price-Quote, Pricing Rules, Price Sheets",
         patterns: &["Price*", "Pricing*"],
         explicit_types: &[
-            "PriceSheetColumnType",
             "PricingStrategy",
             "PricingElementType",
             "PriceRuleCondition",
             "PriceRuleConditionFilter",
             "PriceRuleAction",
             "PriceRule",
-            "PriceSheetDefinition",
             "PricingRecipe",
             "PricingProcedureOutputMap",
         ],
@@ -1697,6 +1717,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Applications, App Menus, App Branding",
         patterns: &["App*", "Application*"],
         explicit_types: &[
+            "CustomApplication",
             "ApplePushEnvironmentType",
             "ApplicationSourceType",
             "ApplicationUsageType",
@@ -1710,7 +1731,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "AppComponentList",
             "ApplicationSubtypeDefinition",
             "AppMenu",
-            "Application",
         ],
     },
     // Call Center / CTI
@@ -1721,6 +1741,10 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Call Center, CTI, Telephony Integration",
         patterns: &["Call*", "CallCenter*"],
         explicit_types: &[
+            "ScndTelephPrvdOtbdDtl",
+            "SecondaryTelephonyProvider",
+            "TelephonyProvider",
+            "TrustedTelephonyProvider",
             "CalloutStatus",
             "CallCenter",
             "CallCenterRoutingMap",
@@ -1739,21 +1763,14 @@ pub const CATEGORIES: &[TypeCategory] = &[
         explicit_types: &[
             "BusinessKnowledgeModel",
             "BusinessHoursSourceType",
-            "BusinessVertical",
             "BusinessHoursEntry",
             "BusinessProcessDefinition",
             "BusinessProcessTypeDefinition",
             "BusinessProcessGroup",
-            "RuleEngine",
             "RulePrincipalScopeType",
             "RuleStatus",
             "RuleResourceScopeType",
-            "RuleContextPath",
-            "RuleDefinitionOperator",
-            "RuleDefinitionClause",
             "RuleConsumer",
-            "RulePrincipalPath",
-            "RuleResourcePath",
             "RuleLibraryDefinition",
             "RuleDefinition",
         ],
@@ -1768,9 +1785,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         explicit_types: &[
             "AssessmentConfigurationOption",
             "AssessmentType",
-            "AssessmentQuestionSet",
             "AssessmentDefinitionMetadata",
-            "AssessmentQuestionVersion",
             "AssessmentConfiguration",
         ],
     },
@@ -1782,13 +1797,11 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Einstein Analytics Visualizations, Charts",
         patterns: &["Visualization*"],
         explicit_types: &[
+            "EclairGeoData",
             "VisualizationFieldType",
             "VisualizationFieldDisplayCategoryType",
             "VisualizationFieldFunctionType",
             "VisualizationFieldRoleType",
-            "VisualizationResourceType",
-            "VisualizationPlugin",
-            "VisualizationType",
         ],
     },
     // Telemetry
@@ -1799,7 +1812,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Telemetry Definitions, Usage Tracking",
         patterns: &["Telemetry*"],
         explicit_types: &[
-            "TelemetryDefinitionUsageType",
             "TelemetryActnDefStepOpType",
             "TelemetryActnDefStepAttrType",
             "TelemetryActnDefStepAttr",
@@ -1825,7 +1837,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
         patterns: &["Transaction*"],
         explicit_types: &[
             "TransactionSecurityEventName",
-            "TransactionProcessingType",
             "TransactionSecurityNotification",
             "TransactionSecurityAction",
             "TransactionSecurityPolicy",
@@ -1839,6 +1850,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Invocable Actions, Action Extensions",
         patterns: &["Invocable*"],
         explicit_types: &[
+            "EmpSvcInvocableActionDef",
             "InvocableActionType",
             "InvocableActionExtAttributeDataType",
             "InvocableActionExtTargetType",
@@ -1855,6 +1867,10 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Channel Definitions, Channel Layouts",
         patterns: &["Channel*"],
         explicit_types: &[
+            "CommBlockOutTime",
+            "EngmtChannelTypeConfig",
+            "CommunicationChannelLine",
+            "CommunicationChannelType",
             "ChannelSource",
             "Channel",
             "ChannelType",
@@ -1870,6 +1886,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Folders, Folder Sharing, Public Access",
         patterns: &["Folder*", "Public*"],
         explicit_types: &[
+            "Group",
             "PublicKeyCertificateSetType",
             "PublicFolderAccess",
             "FolderShareAccessLevel",
@@ -1919,7 +1936,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Field Service Briefcase, Offline Data",
         patterns: &["Briefcase*"],
         explicit_types: &[
-            "BriefcaseType",
             "BriefcaseRuleRelationshipType",
             "BriefcaseFilterOperator",
             "BriefcaseRuleFilter",
@@ -1965,10 +1981,11 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Managed Content, Managed Topics, CMS",
         patterns: &["Managed*"],
         explicit_types: &[
+            "CMSConnectSource",
+            "TopicsForObjects",
             "ManagedContentSpaceModuleStatusEnum",
             "ManagedContentNodeType",
             "ManagedTopics",
-            "ManagedContentTypeBundle",
             "ManagedEventSubscription",
         ],
     },
@@ -2001,7 +2018,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Component Instances, Component Configuration",
         patterns: &["Component*"],
         explicit_types: &[
-            "ComponentInstanceType",
             "ComponentName",
             "ComponentInstance",
             "ComponentInstancePropertyListItem",
@@ -2015,6 +2031,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Feed Items, Feed Layouts, Chatter Feed",
         patterns: &["Feed*"],
         explicit_types: &[
+            "PostTemplate",
+            "CustomFeedFilter",
             "FeedItemType",
             "FeedLayoutComponentType",
             "FeedItemDisplayFormat",
@@ -2048,7 +2066,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         module_path: "metadata/slack.rs",
         description: "Slack Integration, Slack Record Layouts",
         patterns: &["Slack*"],
-        explicit_types: &["SlackRecordLayoutViewMode", "SlackRecordLayout"],
+        explicit_types: &[],
     },
     // Explainability
     TypeCategory {
@@ -2073,6 +2091,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Portal Configuration, Portal Roles",
         patterns: &["Portal*"],
         explicit_types: &[
+            "PersonAccountOwnerPowerUser",
             "PortalType",
             "PortalRoles",
             "PortalDelegablePermissionSet",
@@ -2086,7 +2105,7 @@ pub const CATEGORIES: &[TypeCategory] = &[
         module_path: "metadata/picklists.rs",
         description: "Picklist Values, Picklist Translations",
         patterns: &["Picklist*"],
-        explicit_types: &["Picklist", "PicklistValueTranslation", "PicklistValue"],
+        explicit_types: &["PicklistValueTranslation", "PicklistValue"],
     },
     // Related Records
     TypeCategory {
@@ -2122,6 +2141,9 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "UI Configuration, UI Formulas, UI Formats",
         patterns: &["Ui*"],
         explicit_types: &[
+            "DynamicUiCardDefinition",
+            "UIBundle",
+            "UIObjectRelationConfig",
             "UiType",
             "UiLoginFlowType",
             "UiFormatSpecificationSet",
@@ -2155,9 +2177,6 @@ pub const CATEGORIES: &[TypeCategory] = &[
             "PolicyAction",
             "PolicyApplicableDuration",
             "PolicyRuleDefinitionSet",
-            "PolicyRuleResourceDomain",
-            "PolicyRuleDefinitionCondition",
-            "PolicyRuleDefinitionClauseConjunction",
         ],
     },
     // Features
@@ -2183,8 +2202,8 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "General Mapping Types, Mapping Operations",
         patterns: &["Mapping*"],
         explicit_types: &[
+            "StaticDynamicValMapping",
             "MappingAlertType",
-            "MappingType",
             "MappingBehaviorType",
             "MappingOperation",
             "MappingUsageType",
@@ -2207,8 +2226,9 @@ pub const CATEGORIES: &[TypeCategory] = &[
         description: "Lightning Bolt, Lightning Framework Types",
         patterns: &["LightningBolt*", "LightningMessage*", "LightningDesign*"],
         explicit_types: &[
+            "LightningOutApp",
+            "LightningTypeBundle",
             "LightningBoltCategory",
-            "LightningDesignSystemVersion",
             "LightningMessageField",
             "LightningBoltImages",
         ],
@@ -2229,9 +2249,315 @@ pub const CATEGORIES: &[TypeCategory] = &[
         module_path: "metadata/standard.rs",
         description: "Standard Permission Sets, Standard Fields",
         patterns: &["Standard*"],
-        explicit_types: &["StandardPermissionSet", "StandardFieldTranslation"],
+        explicit_types: &["StandardFieldTranslation"],
+    },
+    TypeCategory {
+        name: "config_management",
+        feature: "configmanagement",
+        module_path: "metadata/configmanagement.rs",
+        description:
+            "Configuration items: item types, attributes, identification and compliance rules",
+        patterns: &["Cnfg*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "network_security",
+        feature: "networksecurity",
+        module_path: "metadata/networksecurity.rs",
+        description:
+            "Network access: IP ranges, CORS and redirect allow-lists, network connections",
+        patterns: &["*NetworkConnection"],
+        explicit_types: &[
+            "BlacklistedConsumer",
+            "CorsWhitelistOrigin",
+            "IPAddressRange",
+            "InboundCertificate",
+            "RedirectWhitelistUrl",
+        ],
+    },
+    TypeCategory {
+        name: "tenant_security",
+        feature: "tenantsecurity",
+        module_path: "metadata/tenantsecurity.rs",
+        description: "Tenant security playbooks and steps, with their versions",
+        patterns: &["TenantSecurity*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "data_privacy",
+        feature: "dataprivacy",
+        module_path: "metadata/dataprivacy.rs",
+        description: "Privacy configuration, consent templates, sensitive-data rules",
+        patterns: &["Privacy*", "SensitiveData*"],
+        explicit_types: &["ConsentTemplate", "ConsentPreferenceFormDef", "DsarPolicy"],
+    },
+    TypeCategory {
+        name: "delegate_access",
+        feature: "delegateaccess",
+        module_path: "metadata/delegateaccess.rs",
+        description: "Delegated access definitions, data sets and delegate groups",
+        patterns: &["DelegateAccess*"],
+        explicit_types: &["DelegateAccsDataSetObj", "DelegateGroup"],
+    },
+    TypeCategory {
+        name: "voice",
+        feature: "voice",
+        module_path: "metadata/voice.rs",
+        description: "Voice engagement media files, their usage and assignment, voice workflows",
+        patterns: &["Voice*"],
+        explicit_types: &["VoceEngmtMediaLblObjAsgnt"],
+    },
+    TypeCategory {
+        name: "financial_services",
+        feature: "financialservices",
+        module_path: "metadata/financialservices.rs",
+        description: "Financial app, evaluation and portfolio configuration",
+        patterns: &["Financial*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "orchestration",
+        feature: "orchestration",
+        module_path: "metadata/orchestration.rs",
+        description: "Orchestrations, their contexts and plan-context mappings",
+        patterns: &["Orchestration*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "global_consent",
+        feature: "globalconsent",
+        module_path: "metadata/globalconsent.rs",
+        description: "Global consent definitions, purposes, statuses, extended attributes and management layouts",
+        patterns: &["GlobalConsent*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "regulatory_content",
+        feature: "regulatorycontent",
+        module_path: "metadata/regulatorycontent.rs",
+        description: "Regulatory content actions, processes, policies, roles and statuses",
+        patterns: &["RegltCntnt*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "digital_asset_management",
+        feature: "digitalassetmanagement",
+        module_path: "metadata/digitalassetmanagement.rs",
+        description: "Digital asset management providers and their Lightning components",
+        patterns: &["DgtAssetMgmt*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "service_management_collaboration",
+        feature: "servicemanagementcollaboration",
+        module_path: "metadata/servicemanagementcollaboration.rs",
+        description: "Service management collaboration app objects and their fields",
+        patterns: &["SrvcMgmtCollab*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "record_lifecycle_companion",
+        feature: "recordlifecyclecompanion",
+        module_path: "metadata/recordlifecyclecompanion.rs",
+        description: "Record lifecycle companion definitions and their capabilities",
+        patterns: &["RecLifecyclCompan*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "referral_management",
+        feature: "referralmanagement",
+        module_path: "metadata/referralmanagement.rs",
+        description: "Referral intake and receiver configurations",
+        patterns: &[],
+        explicit_types: &["ReferralIntakeConfiguration", "ReferralReceiverConfiguration"],
+    },
+    TypeCategory {
+        name: "tagging",
+        feature: "tagging",
+        module_path: "metadata/tagging.rs",
+        description: "Tags and tag sets",
+        patterns: &[],
+        explicit_types: &["Tag", "TagSet"],
+    },
+    TypeCategory {
+        name: "platform_compute",
+        feature: "platformcompute",
+        module_path: "metadata/platformcompute.rs",
+        description: "Compute apps that run on the platform",
+        patterns: &[],
+        explicit_types: &["ComputeApp", "PlatformComputeApp"],
+    },
+    TypeCategory {
+        name: "security_center",
+        feature: "securitycenter",
+        module_path: "metadata/securitycenter.rs",
+        description: "Security Center custom baselines and signal workspaces",
+        patterns: &[],
+        explicit_types: &["SecurityCustomBaseline", "SecuritySignalWorkspace"],
+    },
+    TypeCategory {
+        name: "package_bundles",
+        feature: "packagebundles",
+        module_path: "packaging/bundles.rs",
+        description: "Package bundles, their versions, and the requests that create, install and uninstall them",
+        patterns: &["Bundle*", "PkgBundle*"],
+        explicit_types: &[],
+    },
+    TypeCategory {
+        name: "package_versions",
+        feature: "packageversions",
+        module_path: "packaging/versions.rs",
+        description: "Metadata packages and their versions, package ancestry and dependency graphs",
+        patterns: &[
+            "MetadataPackage*",
+            "IPackageVersion*",
+            "Ancestor*",
+            "Ancestry*",
+            "DependencyGraph*",
+        ],
+        explicit_types: &["MDFolderForArtifactOptions"],
     },
 ];
+
+/// An sObject whose records `busbar-sf-types` ships, and why.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ListedSObject {
+    /// The object's API name, such as `ScratchOrgInfo`; the crate does not compile unless it
+    /// is a valid [`SObjectName`](crate::sobjects::SObjectName), and
+    /// [`SObjectName::from_static`](crate::sobjects::SObjectName::from_static) turns it into
+    /// one.
+    pub api_name: &'static str,
+    /// The API whose describe states it, and where its records live.
+    pub api: crate::sobjects::SObjectApi,
+    /// The Cargo feature that compiles it in: `sobject-` and the API name in kebab case.
+    pub feature: &'static str,
+    /// What the object is in Salesforce and why a typed record of it is generally useful,
+    /// which is why it is listed.
+    pub reason: &'static str,
+    /// The declared type that is this same Salesforce object, as its path in
+    /// `busbar-sf-types` and the feature that compiles it, such as
+    /// `("packaging::packages::PackageInstallRequest", "packaging")`; `None` for most.
+    ///
+    /// When set, the object has one Rust type, the declared one: the declarations
+    /// generator writes its struct from the committed describe, the record items go behind
+    /// `feature`, which turns on the declared feature, and every difference between the
+    /// two inputs is a [`ToolingConflict`](crate::sobjects::ToolingConflict). A metadata type
+    /// that only shares the name, such as `PermissionSet`, is never set here: it is a
+    /// component, not a record.
+    pub declared_type: Option<(&'static str, &'static str)>,
+}
+
+/// The sObjects `busbar-sf-types` ships records and descriptors for, ordered by API, then
+/// API name.
+///
+/// The rule for adding an entry: the object is a standard part of the Salesforce platform,
+/// and the entry's `reason` states what the object is and why a typed record of it is
+/// generally useful. An object is not added for being common alone: what describe returns
+/// depends on the org's edition and enabled features, so one org's describe is not a fact of
+/// the platform, and an org's own schema is its own to keep. Any other object's records are
+/// generated into the user's own crate by the `sobject_records` command
+/// ([`SObjectCommand`](crate::sobjects::SObjectCommand)). The committed generator input is
+/// the filtered describe of exactly these objects.
+///
+/// # Examples
+///
+/// ```
+/// use sf_typegen::categories::SOBJECTS;
+///
+/// let scratch = SOBJECTS.iter().find(|listed| listed.api_name == "ScratchOrgInfo");
+/// assert_eq!(scratch.map(|listed| listed.feature), Some("sobject-scratch-org-info"));
+/// ```
+pub const SOBJECTS: &[ListedSObject] = &[
+    ListedSObject {
+        api_name: "ActiveScratchOrg",
+        api: crate::sobjects::SObjectApi::Rest,
+        feature: "sobject-active-scratch-org",
+        declared_type: None,
+        reason: "the Dev Hub record of a live scratch org; deleting it deletes the scratch org",
+    },
+    ListedSObject {
+        api_name: "Organization",
+        api: crate::sobjects::SObjectApi::Rest,
+        feature: "sobject-organization",
+        declared_type: None,
+        reason: "the org's own facts: its ID, edition, instance and whether it is a sandbox or \
+                 a scratch org",
+    },
+    ListedSObject {
+        api_name: "PermissionSet",
+        api: crate::sobjects::SObjectApi::Rest,
+        feature: "sobject-permission-set",
+        declared_type: None,
+        reason: "a named bundle of permissions that can be assigned to users; its ID is what an \
+                 assignment refers to",
+    },
+    ListedSObject {
+        api_name: "PermissionSetAssignment",
+        api: crate::sobjects::SObjectApi::Rest,
+        feature: "sobject-permission-set-assignment",
+        declared_type: None,
+        reason: "the record that grants a permission set to a user; deleting it revokes the \
+                 grant",
+    },
+    ListedSObject {
+        api_name: "ScratchOrgInfo",
+        api: crate::sobjects::SObjectApi::Rest,
+        feature: "sobject-scratch-org-info",
+        declared_type: None,
+        reason: "the record a Dev Hub creates a scratch org from, and that reports the \
+                 creation's status",
+    },
+    ListedSObject {
+        api_name: "User",
+        api: crate::sobjects::SObjectApi::Rest,
+        feature: "sobject-user",
+        declared_type: None,
+        reason: "a person or integration that can log in to the org: its ID, user name and \
+                 profile",
+    },
+    ListedSObject {
+        api_name: "ApexClass",
+        api: crate::sobjects::SObjectApi::Tooling,
+        feature: "sobject-apex-class",
+        declared_type: None,
+        reason: "an Apex class in the org: its ID, name, body, API version and status",
+    },
+    ListedSObject {
+        api_name: "ApexTrigger",
+        api: crate::sobjects::SObjectApi::Tooling,
+        feature: "sobject-apex-trigger",
+        declared_type: None,
+        reason: "an Apex trigger in the org: its ID, name, body, object and status",
+    },
+    ListedSObject {
+        api_name: "PackageInstallRequest",
+        api: crate::sobjects::SObjectApi::Tooling,
+        feature: "sobject-package-install-request",
+        declared_type: Some(("packaging::packages::PackageInstallRequest", "packaging")),
+        reason: "the request that installs a package version into an org, and reports the \
+                 install's status",
+    },
+    ListedSObject {
+        api_name: "SubscriberPackageVersion",
+        api: crate::sobjects::SObjectApi::Tooling,
+        feature: "sobject-subscriber-package-version",
+        declared_type: Some(("packaging::packages::SubscriberPackageVersion", "packaging")),
+        reason: "a package version as seen from a subscriber org: its ID, key protection and \
+                 dependencies",
+    },
+];
+
+// Every listed name is a valid `SObjectName`, checked when the crate compiles.
+const _: () = {
+    let mut at = 0;
+    while at < SOBJECTS.len() {
+        assert!(
+            crate::sobjects::SObjectName::check(SOBJECTS[at].api_name).is_ok(),
+            "a SOBJECTS entry is not an sObject API name"
+        );
+        at += 1;
+    }
+};
 
 /// A type that has been categorized
 #[derive(Debug, Clone)]
@@ -2273,6 +2599,26 @@ pub fn group_by_category<'a>(
     }
 
     groups
+}
+
+/// The entries of `explicit_types` in `categories` that name none of `declared`, each as
+/// `category: Type`, in ascending order.
+pub fn unmatched_explicit_types(
+    categories: &[TypeCategory],
+    declared: &std::collections::BTreeSet<&str>,
+) -> Vec<String> {
+    let mut entries: Vec<String> = categories
+        .iter()
+        .flat_map(|category| {
+            category
+                .explicit_types
+                .iter()
+                .filter(|name| !declared.contains(**name))
+                .map(|name| format!("{}: {name}", category.name))
+        })
+        .collect();
+    entries.sort();
+    entries
 }
 
 /// Get all unique feature names

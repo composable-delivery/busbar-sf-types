@@ -1,0 +1,490 @@
+# Types, elements, enumerations and enumeration values that real metadata documents hold and
+# that neither the TypeScript declarations nor wsdl-additions.json declare.
+#
+# Maintained by hand. The generator merges the entries after the additions and refuses an entry
+# that the declarations or the additions already declare, so an entry is removed when a source
+# starts to declare what it names. Every entry has an `evidence` that says where the thing was
+# observed: "retrieve", or the https URL of a file in a public repository at a commit.
+#
+# "retrieve" says that a document of the retrieve under crates/sf-types/tests/fixtures, a
+# checkout of sf-metadata-fixtures, holds what the entry declares. It names no document, so
+# this file names no component of any org. The committed_omissions test searches every
+# document of the retrieve and fails, naming the entry, when none has an element of the
+# entry's type (the root element of that name, or an element the types declare with that
+# type) that holds the element, attribute or value the entry declares.
+#
+# A URL is a source note that this repository does not check. It is the evidence only of an
+# entry that no document of the retrieve holds: the test fails when one does.
+#
+# A [[correction]] with `optional = true` whose `type` and `list` are the type and the list
+# shape the source declares only makes a required element optional. The generator compares the
+# declared type as it resolves it, not as text. What proves it is a document that holds no
+# value of the element: an element of the `on` type that lacks the element or holds it only as
+# `xsi:nil="true"`.
+#
+# A [[correction]] of a type that no metadata document holds, such as the argument of an API
+# call, states a `reference` in place of `evidence`: the URL of documentation or of client
+# library source that shows the element as the entry declares it. No test reads that page. The
+# test requires that such an entry has no `evidence`, only makes its element optional, and
+# names an https URL.
+#
+# A [[settings_member]] names a type the registry lists as a type of its own that an org deploys
+# as a member of `Settings`. What proves it is a file of the directory `settings`, named for
+# the member, whose root element is the type: the test checks the three.
+#
+# Tables: [[type]] with [[type.element]] and [[type.attribute]], [[element]], [[attribute]],
+# [[correction]], [[enum]], [[enum_value]], [[settings_member]].
+
+[[type]]
+name = "FeatureParameterBoolean"
+base = "Metadata"
+evidence = "retrieve"
+
+[[type.element]]
+name = "dataflowDirection"
+type = "FeatureParameterDataflowDirection"
+optional = true
+list = false
+
+[[type.element]]
+name = "masterLabel"
+type = "string"
+optional = true
+list = false
+
+[[type.element]]
+name = "value"
+type = "boolean"
+optional = true
+list = false
+
+[[type]]
+name = "FeatureParameterDate"
+base = "Metadata"
+evidence = "retrieve"
+
+[[type.element]]
+name = "dataflowDirection"
+type = "FeatureParameterDataflowDirection"
+optional = true
+list = false
+
+[[type.element]]
+name = "masterLabel"
+type = "string"
+optional = true
+list = false
+
+[[type.element]]
+name = "value"
+type = "date"
+optional = true
+list = false
+
+[[type]]
+name = "FeatureParameterInteger"
+base = "Metadata"
+evidence = "retrieve"
+
+[[type.element]]
+name = "dataflowDirection"
+type = "FeatureParameterDataflowDirection"
+optional = true
+list = false
+
+[[type.element]]
+name = "masterLabel"
+type = "string"
+optional = true
+list = false
+
+[[type.element]]
+name = "value"
+type = "int"
+optional = true
+list = false
+
+[[type]]
+name = "TargetConfigs"
+evidence = "retrieve"
+
+[[type.element]]
+name = "targetConfig"
+type = "TargetConfig"
+optional = false
+list = true
+
+[[type]]
+name = "TargetConfig"
+evidence = "retrieve"
+
+[[type.attribute]]
+name = "targets"
+type = "string"
+optional = false
+
+[[type.element]]
+name = "actionType"
+type = "string"
+optional = true
+list = false
+
+[[type.element]]
+name = "objects"
+type = "TargetConfigObjects"
+optional = true
+list = false
+
+[[type.element]]
+name = "property"
+type = "TargetConfigProperty"
+optional = true
+list = true
+
+[[type]]
+name = "TargetConfigObjects"
+evidence = "retrieve"
+
+[[type.element]]
+name = "object"
+type = "string"
+optional = false
+list = true
+
+[[type]]
+name = "TargetConfigProperty"
+evidence = "retrieve"
+
+[[type.attribute]]
+name = "datasource"
+type = "string"
+optional = true
+
+[[type.attribute]]
+name = "default"
+type = "string"
+optional = true
+
+[[type.attribute]]
+name = "description"
+type = "string"
+optional = true
+
+[[type.attribute]]
+name = "label"
+type = "string"
+optional = false
+
+[[type.attribute]]
+name = "min"
+type = "string"
+optional = true
+
+[[type.attribute]]
+name = "name"
+type = "string"
+optional = false
+
+[[type.attribute]]
+name = "type"
+type = "string"
+optional = false
+
+[[type]]
+name = "QuickActionParametersTranslation"
+evidence = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/test/snapshot/sampleProjects/customTranslationProject/originalMdapi/objectTranslations/customObject__c-es.objectTranslation"
+
+[[type.element]]
+name = "name"
+type = "string"
+optional = false
+list = false
+
+[[type.element]]
+name = "value"
+type = "XsiValue"
+optional = true
+list = false
+
+[[enum]]
+name = "FeatureParameterDataflowDirection"
+values = ["LmoToSubscriber", "SubscriberToLmo"]
+evidence = "retrieve"
+
+[[element]]
+on = "QuickActionTranslation"
+name = "quickActionParametersTranslation"
+type = "QuickActionParametersTranslation"
+optional = true
+list = true
+evidence = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/test/snapshot/sampleProjects/customTranslationProject/originalMdapi/objectTranslations/customObject__c-es.objectTranslation"
+
+[[element]]
+on = "FlexiPageRegion"
+name = "componentInstances"
+type = "ComponentInstance"
+optional = true
+list = true
+evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/trial/flexipages/NPSP_Campaign_Record_Page.flexipage"
+
+[[element]]
+on = "CustomSite"
+name = "allowGuestPaymentsApi"
+type = "boolean"
+optional = true
+list = false
+evidence = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/test/snapshot/sampleProjects/digitalExperienceBundle/originalMdapi/sites/Capricorn_Coffee_B.site"
+
+[[element]]
+on = "AiAgentDefinitionVersion"
+name = "masterLabel"
+type = "string"
+optional = true
+list = false
+evidence = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/test/snapshot/sampleProjects/aiAgentDefinitionVersion/originalMdapi/aiAgentDefinitionVersions/ASA1%231/ASA1%231.aiAgentDefinitionVersion-meta.xml"
+
+[[element]]
+on = "AiAgentDefinitionVersion"
+name = "relatedAiAgentDefinition"
+type = "string"
+optional = true
+list = false
+evidence = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/test/snapshot/sampleProjects/aiAgentDefinitionVersion/originalMdapi/aiAgentDefinitionVersions/ASA1%231/ASA1%231.aiAgentDefinitionVersion-meta.xml"
+
+[[element]]
+on = "AiAgentDefinitionVersion"
+name = "versionNumber"
+type = "int"
+optional = true
+list = false
+evidence = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/test/snapshot/sampleProjects/aiAgentDefinitionVersion/originalMdapi/aiAgentDefinitionVersions/ASA1%231/ASA1%231.aiAgentDefinitionVersion-meta.xml"
+
+[[element]]
+on = "CustomField"
+name = "displayLocationInDecimal"
+type = "boolean"
+optional = true
+list = false
+evidence = "retrieve"
+
+[[element]]
+on = "ProfileFieldLevelSecurity"
+name = "hidden"
+type = "boolean"
+optional = true
+list = false
+evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/qa/profiles/sysadmin_test.profile"
+
+[[element]]
+on = "SessionSettings"
+name = "enableXssProtection"
+type = "boolean"
+optional = true
+list = false
+evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/trial_tso/settings/Security.settings"
+
+[[element]]
+on = "AnalyticsSettings"
+name = "enableDmoCreation"
+type = "boolean"
+optional = true
+list = false
+evidence = "retrieve"
+
+[[element]]
+on = "AnalyticsSettings"
+name = "enableSdmCreation"
+type = "boolean"
+optional = true
+list = false
+evidence = "retrieve"
+
+[[element]]
+on = "CaseSettings"
+name = "enableSwarmContributionAnalysis"
+type = "boolean"
+optional = true
+list = false
+evidence = "retrieve"
+
+[[element]]
+on = "CaseSettings"
+name = "enableSwarmSummarization"
+type = "boolean"
+optional = true
+list = false
+evidence = "retrieve"
+
+[[element]]
+on = "IndustriesLoyaltySettings"
+name = "enableMbrEngagementAttributeRetainProgress"
+type = "boolean"
+optional = true
+list = false
+evidence = "retrieve"
+
+[[element]]
+on = "ServiceCloudNotificationOrchestratorSettings"
+name = "enablePortalNotifications"
+type = "boolean"
+optional = true
+list = false
+evidence = "retrieve"
+
+[[element]]
+on = "ServiceItsmIntelligenceUddSettings"
+name = "enableProActnSearchConfig"
+type = "boolean"
+optional = true
+list = false
+evidence = "retrieve"
+
+# An org writes the name of a bundle as the attribute `fqn` of the root element.
+[[attribute]]
+on = "LightningComponentBundle"
+name = "fqn"
+type = "string"
+optional = true
+evidence = "retrieve"
+
+# The TypeScript declarations give `targetConfigs` as a string; documents hold elements.
+[[correction]]
+on = "LightningComponentBundle"
+name = "targetConfigs"
+declared = "string"
+type = "TargetConfigs"
+optional = true
+list = false
+evidence = "retrieve"
+
+# The TypeScript declarations give `blockId` as a string; a report writes `<blockId xsi:nil="true"/>`
+# for a block that has no id, which a string does not keep.
+[[correction]]
+on = "ReportBlockInfo"
+name = "blockId"
+declared = "string"
+type = "XsiValue"
+optional = false
+list = false
+evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/reports/reports/NPSP_Fundraising_Reports/GAU_Allocations_Payments.report"
+
+# The TypeScript declarations give `status` as required; an Apex class is written without it.
+[[correction]]
+on = "ApexClass"
+name = "status"
+declared = "ApexCodeUnitStatus"
+type = "ApexCodeUnitStatus"
+optional = true
+list = false
+evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/force-app/infrastructure/apex-mocks/main/classes/fflib_IDGenerator.cls-meta.xml"
+
+# The TypeScript declarations give `nba` as required; an org at API 68.0 writes a debug level
+# without it.
+[[correction]]
+on = "DebugLevel"
+name = "nba"
+declared = "ApexLogLevel"
+type = "ApexLogLevel"
+optional = true
+list = false
+evidence = "retrieve"
+
+# The TypeScript declarations give `activateRSS` as required; an org writes it without a value,
+# as `<activateRSS xsi:nil="true"/>`.
+[[correction]]
+on = "InstalledPackage"
+name = "activateRSS"
+declared = "boolean"
+type = "boolean"
+optional = true
+list = false
+evidence = "retrieve"
+
+# The TypeScript declarations give `errorMessage` as required; the translation of a lookup
+# filter is written without it.
+[[correction]]
+on = "LookupFilterTranslation"
+name = "errorMessage"
+declared = "string"
+type = "string"
+optional = true
+list = false
+evidence = "retrieve"
+
+# The TypeScript declarations give each of these as required; an org writes it without a value,
+# as `xsi:nil="true"`. A validate-only deploy treats that element as it treats no element, and
+# refuses or misreads the empty element a required string would be written as.
+[[correction]]
+on = "EmployeeUserSettings"
+name = "emailEncoding"
+declared = "string"
+type = "string"
+optional = true
+list = false
+evidence = "retrieve"
+
+[[correction]]
+on = "EmployeeUserSettings"
+name = "profile"
+declared = "string"
+type = "string"
+optional = true
+list = false
+evidence = "retrieve"
+
+[[correction]]
+on = "IdentityProviderSettings"
+name = "certificateName"
+declared = "string"
+type = "string"
+optional = true
+list = false
+evidence = "retrieve"
+
+[[correction]]
+on = "ProfilePasswordPolicy"
+name = "profile"
+declared = "string"
+type = "string"
+optional = true
+list = false
+evidence = "retrieve"
+
+[[correction]]
+on = "ProfileSessionSetting"
+name = "profile"
+declared = "string"
+type = "string"
+optional = true
+list = false
+evidence = "retrieve"
+
+# The TypeScript declarations give `testLevel` as required. `DeployOptions` is the argument of
+# the Metadata API call `deploy()`, which no document holds. A deployment requested without the
+# element runs the service's default tests, and the default deploy options of Salesforce's
+# source-deploy-retrieve library, which the reference names, have no `testLevel`.
+[[correction]]
+on = "DeployOptions"
+name = "testLevel"
+declared = "TestLevel"
+type = "TestLevel"
+optional = true
+list = false
+reference = "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/src/client/metadataApiDeploy.ts#L106-L114"
+
+# Documents write the value in lower case.
+[[enum_value]]
+enum = "ActionOverrideType"
+value = "lightningcomponent"
+evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/rd2_post_config/objects/npe03__Recurring_Donation__c.object"
+
+[[enum_value]]
+enum = "MCNodeType"
+value = "MEDIA"
+evidence = "retrieve"
+
+# The registry lists `IndustriesManufacturingSettings` with a directory of its own. An org lists
+# the component as the member `IndustriesManufacturing` of `Settings`, and returns it there.
+[[settings_member]]
+type = "IndustriesManufacturingSettings"
+evidence = "retrieve"

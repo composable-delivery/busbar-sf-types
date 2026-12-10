@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "sources": [],
+  "types": {
+    "ZzGadget": {
+      "base": "Metadata",
+      "elements": [
+        { "name": "size", "type": "int", "optional": false, "list": false },
+        { "name": "parts", "type": "ZzPart", "optional": true, "list": true },
+        { "name": "mode", "type": "ZzMode", "optional": true, "list": false },
+        { "name": "ghost", "type": "ZzGhost", "optional": true, "list": false },
+        { "name": "kind", "type": "ZzKind", "optional": true, "list": false },
+        { "name": "any", "type": "anyType", "optional": true, "list": false }
+      ]
+    },
+    "ZzPart": {
+      "elements": [
+        { "name": "note", "type": "string", "optional": true, "list": false }
+      ]
+    },
+    "ZzAddedNumbers": {
+      "elements": [
+        { "name": "intRequired", "type": "int", "optional": false, "list": false },
+        { "name": "intOptional", "type": "int", "optional": true, "list": false },
+        { "name": "intList", "type": "int", "optional": true, "list": true },
+        { "name": "longRequired", "type": "long", "optional": false, "list": false },
+        { "name": "longOptional", "type": "long", "optional": true, "list": false },
+        { "name": "longList", "type": "long", "optional": true, "list": true },
+        { "name": "doubleRequired", "type": "double", "optional": false, "list": false },
+        { "name": "doubleOptional", "type": "double", "optional": true, "list": false },
+        { "name": "doubleList", "type": "double", "optional": true, "list": true }
+      ]
+    },
+    "ZzToolSettings": {
+      "base": "Metadata",
+      "elements": []
+    }
+  },
+  "elements": {
+    "ZzWidget": [
+      { "name": "tags", "type": "string", "optional": true, "list": true },
+      { "name": "weight", "type": "double", "optional": false, "list": false },
+      { "name": "owner", "type": "ZzPart", "optional": false, "list": false },
+      { "name": "note", "type": "string", "optional": true, "list": false }
+    ]
+  },
+  "enums": {
+    "ZzKind": ["A", "B"],
+    "ZzMode": ["Fast", "Slow"]
+  },
+  "enum_values": {
+    "ZzStatus": ["Pending"]
+  },
+  "numbers": {
+    "ZzNumbers": {
+      "intRequired": "int",
+      "intOptional": "int",
+      "intList": "int",
+      "longRequired": "long",
+      "longOptional": "long",
+      "longList": "long",
+      "doubleRequired": "double",
+      "doubleOptional": "double",
+      "doubleList": "double"
+    }
+  },
+  "lists": {
+    "ZzNumbers": ["listed", "listedOptional", "untypedList"]
+  },
+  "undeclared": ["ZzGhost"]
+}

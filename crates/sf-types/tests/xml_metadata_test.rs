@@ -3,12 +3,13 @@
 //! This test file verifies that XML serialization works correctly
 //! with non-settings metadata types and collections.
 
-use busbar_sf_types::metadata::apex::ApexTestSuite;
 use busbar_sf_types::traits::XmlSerializable;
+use busbar_sf_types::ApexTestSuite;
 
 #[test]
 fn test_metadata_type_with_vec_serialization() {
     let test_suite = ApexTestSuite {
+        full_name: None,
         test_class_name: vec![
             "TestClass1".to_string(),
             "TestClass2".to_string(),
@@ -50,6 +51,7 @@ fn test_metadata_type_with_vec_deserialization() {
 #[test]
 fn test_metadata_type_with_vec_roundtrip() {
     let original = ApexTestSuite {
+        full_name: None,
         test_class_name: vec!["MyTestClass".to_string(), "AnotherTestClass".to_string()],
     };
 
@@ -62,6 +64,7 @@ fn test_metadata_type_with_vec_roundtrip() {
 #[test]
 fn test_metadata_type_with_empty_vec() {
     let test_suite = ApexTestSuite {
+        full_name: None,
         test_class_name: vec![],
     };
 

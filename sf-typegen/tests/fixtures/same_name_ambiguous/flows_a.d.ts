@@ -1,0 +1,3 @@
+type FlowShared = {
+    fromA: string;
+};
