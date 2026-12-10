@@ -11,12 +11,12 @@
 
 use sf_typegen::categorizer::Categorizer;
 use sf_typegen::declarations::{
-    DeclarationSource, DeclarationSources, FieldTarget, Generation, GenerationError,
-    ListSemanticsFile, OutputCrate, PackageName, TypeDescriptor, TypeKind, BASELINE_FILE,
-    REQUIREMENTS_FILE, REQUIREMENT_CATEGORIES_FILE,
+    DeclarationSource, DeclarationSources, FieldTarget, Generation, GenerationError, OutputCrate,
+    PackageName, TypeDescriptor, TypeKind, BASELINE_FILE, REQUIREMENTS_FILE,
+    REQUIREMENT_CATEGORIES_FILE,
 };
 use sf_typegen::documentation_pages::DocumentationPages;
-use sf_typegen::registry::read_registry;
+use sf_typegen::registry::{read_registry, RegistryFile, RegistryPreset};
 use sf_typegen::schema_additions::{Omissions, SchemaAdditions};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -202,11 +202,15 @@ pub fn committed_sources() -> DeclarationSources {
         .unwrap_or_else(|e| panic!("the committed registry is read: {e}"));
     let pages = DocumentationPages::from_json(&text("sf-typegen/schema/documentation-pages.json"))
         .expect("the committed documentation pages");
-    let list_semantics =
-        ListSemanticsFile::from_toml(&text("sf-typegen/schema/list-semantics.toml"))
-            .expect("the committed list semantics");
+    let preset: RegistryFile = serde_json::from_str(&text(
+        "sf-typegen/registry/source-deploy-retrieve/presets/decomposePermissionSetBeta.json",
+    ))
+    .expect("the committed registry preset");
     sources([listed, packaging, own])
-        .with_list_semantics(list_semantics)
+        .with_registry_preset(RegistryPreset::new(
+            "decomposePermissionSetBeta.json",
+            preset,
+        ))
         .with_documentation_pages(pages)
         .with_registry(registry.file)
         .with_additions(additions)

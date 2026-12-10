@@ -150,8 +150,7 @@ impl TextKind {
     }
 }
 
-/// What is known of a list: whether the order of its items, or a key of each, says what the
-/// list holds.
+/// What is known of a list: whether a key of its items identifies each, or no source states it.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ListSemantics {
@@ -160,9 +159,7 @@ pub enum ListSemantics {
         /// The wire names of the fields of the item type whose values identify an item.
         keys: Vec<String>,
     },
-    /// The order of the items is part of what the list holds.
-    Ordered,
-    /// No source states whether the order of the items says anything.
+    /// No source states that the items are a set.
     Unclassified,
 }
 

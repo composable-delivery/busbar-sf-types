@@ -22,7 +22,7 @@ Most of `crates/sf-types/src` is generated. A generated file begins with the lin
 
 The declarations are incomplete and in places wrong. `sf-typegen/schema/omissions.toml` states each correction. A test proves each by finding a document of the retrieved fixtures that holds it; an entry no such document holds cites a URL instead. The file names no component of an org.
 
-The lists whose items are a set are stated in `sf-typegen/schema/list-semantics.toml`, each with the file of source-deploy-retrieve that states it.
+The generator reads which lists are sets from the child types of `sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json` and of the presets in its `presets/` directory: a child's `uniqueIdElement` is the key, and a child without a `uniqueIdElement` whose parent's transformer is `decomposed` is keyed by `fullName` or `name`.
 
 The string fields whose text is the name of an object, the path of a field or a formula are stated in `sf-typegen/schema/text-kinds.toml`, each with the type whose page of the Metadata API Developer Guide states it.
 

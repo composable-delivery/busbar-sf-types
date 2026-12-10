@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use super::{MetadataRegistry, RegistryError};
+use super::{MetadataRegistry, RegistryError, RegistryPreset};
 
 const USAGE: &str = "usage: metadata_registry [--source <dir>] [--out <file>]";
 
@@ -107,6 +107,47 @@ pub fn read_registry(source_dir: &Path) -> Result<MetadataRegistry, RegistryComm
     })
 }
 
+/// Reads every `*.json` file of the directory `presets` of `source_dir` as a registry file,
+/// sorted by file name. A file of another extension is ignored.
+///
+/// # Errors
+///
+/// Returns [`RegistryCommandError::Io`] for a directory or a file that cannot be read and
+/// [`RegistryCommandError::NotARegistryFile`] for a `.json` file that is not a registry file.
+/// A `presets` directory that does not exist gives no presets.
+pub fn read_registry_presets(
+    source_dir: &Path,
+) -> Result<Vec<RegistryPreset>, RegistryCommandError> {
+    let directory = source_dir.join("presets");
+    if !directory.is_dir() {
+        return Ok(Vec::new());
+    }
+    let io = |source| RegistryCommandError::Io {
+        path: directory.clone(),
+        source,
+    };
+    let mut names = Vec::new();
+    for entry in std::fs::read_dir(&directory).map_err(io)? {
+        let name = entry.map_err(io)?.file_name();
+        if Path::new(&name)
+            .extension()
+            .is_some_and(|extension| extension == "json")
+        {
+            names.push(name);
+        }
+    }
+    names.sort();
+    names
+        .into_iter()
+        .map(|name| {
+            let path = directory.join(&name);
+            let file = serde_json::from_str(&read(&path)?)
+                .map_err(|source| RegistryCommandError::NotARegistryFile { path, source })?;
+            Ok(RegistryPreset::new(name.to_string_lossy(), file))
+        })
+        .collect()
+}
+
 fn usage(what: &str) -> RegistryCommandError {
     RegistryCommandError::Usage {
         message: format!("{what}\n\n{USAGE}"),
@@ -139,6 +180,15 @@ pub enum RegistryCommandError {
         #[source]
         source: RegistryError,
     },
+    /// A preset file is not a registry file.
+    #[error("{}: not a registry file: {source}", path.display())]
+    NotARegistryFile {
+        /// The file.
+        path: PathBuf,
+        /// Why.
+        #[source]
+        source: serde_json::Error,
+    },
     /// A file cannot be read or written.
     #[error("{}: {source}", path.display())]
     Io {
@@ -168,5 +218,55 @@ mod tests {
     fn unknown_option_and_missing_value_are_refused() {
         assert!(RegistryCommand::parse(["--nope"]).is_err());
         assert!(RegistryCommand::parse(["--out"]).is_err());
+    }
+
+    /// A registry file of one top-level type named `name`.
+    fn registry_named(name: &str) -> String {
+        format!(
+            r#"{{
+  "types": {{"{id}": {{"id": "{id}", "name": "{name}", "directoryName": "{id}s"}}}},
+  "suffixes": {{}}, "strictDirectoryNames": {{}}, "childTypes": {{}}
+}}"#,
+            id = name.to_lowercase()
+        )
+    }
+
+    fn write(directory: &Path, file: &str, text: &str) {
+        std::fs::create_dir_all(directory).unwrap();
+        std::fs::write(directory.join(file), text).unwrap();
+    }
+
+    #[test]
+    fn presets_are_every_json_file_sorted_by_name_and_other_files_are_ignored() {
+        let source = tempfile::tempdir().unwrap();
+        let presets = source.path().join("presets");
+        write(&presets, "b.json", &registry_named("Second"));
+        write(&presets, "a.json", &registry_named("First"));
+        write(&presets, "SOURCE", "not json\n");
+        let found = read_registry_presets(source.path()).unwrap();
+        let names: Vec<&str> = found.iter().map(RegistryPreset::name).collect();
+        assert_eq!(names, ["a.json", "b.json"]);
+        assert!(found[0].file().types.contains_key("first"));
+        assert!(found[1].file().types.contains_key("second"));
+    }
+
+    #[test]
+    fn a_missing_presets_directory_gives_no_presets() {
+        let source = tempfile::tempdir().unwrap();
+        assert!(read_registry_presets(source.path()).unwrap().is_empty());
+    }
+
+    #[test]
+    fn a_json_file_that_is_not_a_registry_file_is_an_error_naming_the_path() {
+        let source = tempfile::tempdir().unwrap();
+        let presets = source.path().join("presets");
+        write(&presets, "a.json", &registry_named("First"));
+        write(&presets, "broken.json", r#"{"types": 1}"#);
+        let error = read_registry_presets(source.path()).unwrap_err();
+        let RegistryCommandError::NotARegistryFile { path, .. } = &error else {
+            panic!("expected a file that is not a registry file, got {error}");
+        };
+        assert_eq!(path, &presets.join("broken.json"));
+        assert!(error.to_string().contains("broken.json"), "{error}");
     }
 }

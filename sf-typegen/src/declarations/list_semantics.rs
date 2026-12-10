@@ -1,336 +1,330 @@
-//! The list semantics given to a generation: the lists whose items a source states are a set
-//! identified by a key, or ordered, each entry with that source.
+//! The list semantics of a generation: the lists whose items the registry files state are a
+//! set identified by a key.
 //!
-//! The file is TOML, read by [`ListSemanticsFile::from_toml`], one `[[list]]` table per list:
+//! The statements are read from the typed [`RegistryFile`]s the generation holds: the registry
+//! and the presets. [`stated_sets`] walks every type of a file, recursively through
+//! `children.types`. For each child type of a parent:
 //!
-//! ```toml
-//! [[list]]
-//! type = "Workflow"            # the Salesforce name of the struct that holds the list
-//! field = "alerts"             # the wire name of the list field
-//! semantics = "set"            # "set" or "ordered"
-//! keys = ["fullName"]          # for a set: the fields of the item type that identify an item
-//! source = "sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json"
-//! entry = "types.workflow.children.types.workflowalert"
-//! stage = "released"           # "released", or "beta" for a source that is a beta preset
-//! ```
+//! - the struct that holds the list is the parent's `name`, and the list field is the child's
+//!   `xmlElementName`, or its `directoryName` when it has none;
+//! - a child with a `uniqueIdElement` is a set keyed by it;
+//! - otherwise, when the parent's `strategies.transformer` is `decomposed`, the child is a set
+//!   keyed by the field source-deploy-retrieve names each child's file by: `fullName`, or
+//!   `name` when the item type has no `fullName`
+//!   (`extractUniqueElementValue` in `src/utils/decomposed.ts`);
+//! - otherwise the child states nothing.
 //!
-//! A set whose child type has no `uniqueIdElement` but is written as a file of its own adds
-//! `key_statement = "decomposed_child"`; [`KeyStatement`] says what that states.
-//!
-//! A list the file does not name is
+//! A list no file states is
 //! [`ListSemantics::Unclassified`](super::ListSemantics::Unclassified): the generator writes
 //! what a source states and nothing else.
 
 use super::model::{Body, Model, Target, TypeId};
 use super::{ListSemantics, Multiplicity};
-use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, BTreeSet};
+use crate::registry::raw::{RegistryFile, RegistryPreset, RegistryType, Transformer};
+use std::collections::BTreeMap;
+use std::fmt;
 
-/// The list semantics file: one [`ListEntry`] for each list a source states the semantics of.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
-pub struct ListSemanticsFile {
-    /// The entries, in the order of the file.
-    #[serde(default, rename = "list")]
-    pub lists: Vec<ListEntry>,
-}
-
-/// One list and what a source states of it.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
-pub struct ListEntry {
-    /// The Salesforce name of the struct that holds the list, such as `Workflow`.
-    #[serde(rename = "type")]
-    pub type_name: String,
-    /// The wire name of the list field, such as `alerts`.
-    pub field: String,
-    /// What the source states of the list.
-    pub semantics: Stated,
-    /// For a set, the wire names of the fields of the item type whose values identify an item;
-    /// empty for an ordered list.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub keys: Vec<String>,
-    /// For a set, how its source states the keys.
-    #[serde(default, skip_serializing_if = "KeyStatement::is_unique_id_element")]
-    pub key_statement: KeyStatement,
-    /// The file that states it: a path relative to the repository.
-    pub source: String,
-    /// Where in [`source`](Self::source) it is stated, such as the dotted path of a registry
-    /// type, `types.workflow.children.types.workflowalert`.
-    pub entry: String,
-    /// Whether the source is released or a beta preset.
-    pub stage: Stage,
-}
-
-impl ListEntry {
-    /// Names the entry in a message: `Workflow.alerts`.
-    #[must_use]
-    pub fn name(&self) -> String {
-        format!("{}.{}", self.type_name, self.field)
-    }
-}
-
-/// What a source states of a list.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Deserialize, Serialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Stated {
-    /// A set identified by the entry's `keys`.
-    Set,
-    /// An ordered list.
-    Ordered,
-}
-
-/// How the source of a set entry states the keys of the set.
-#[derive(
-    Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Deserialize, Serialize,
-)]
-#[serde(rename_all = "snake_case")]
-pub enum KeyStatement {
-    /// The child type has a `uniqueIdElement`, which is the key.
-    #[default]
-    UniqueIdElement,
-    /// The child type has no `uniqueIdElement` and its parent's `strategies.transformer` is
-    /// `decomposed`: source-deploy-retrieve writes each child as a file of its own, named by
-    /// the child's `fullName`, or by its `name` when it has no `fullName`
-    /// (`extractUniqueElementValue` in `src/utils/decomposed.ts`). The key is `fullName` when
-    /// the item type has that field and `name` otherwise, and the generator refuses any other.
-    DecomposedChild,
-}
-
-impl KeyStatement {
-    /// Returns whether the key is the child type's `uniqueIdElement`.
-    #[must_use]
-    pub const fn is_unique_id_element(&self) -> bool {
-        matches!(self, Self::UniqueIdElement)
-    }
-}
-
-/// Whether the source of an entry is released or a beta preset.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Deserialize, Serialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Stage {
-    /// The source is the registry as the library uses it by default.
-    Released,
-    /// The source is a preset the library offers as a beta, such as
-    /// `presets/decomposePermissionSetBeta.json`.
-    Beta,
-}
-
-/// The error of reading a list semantics file whose entries do not hold together.
-#[derive(Debug, thiserror::Error)]
+/// How a registry file states the key of a set.
+#[derive(Debug, Clone, PartialEq, Eq)]
 #[non_exhaustive]
-pub enum ListSemanticsReadError {
-    /// The text is not TOML of the file's shape.
-    #[error("the list semantics file is not of its shape")]
-    Toml(#[from] toml_edit::de::Error),
-    /// An entry has an empty `source` or `entry`.
-    #[error("{entry} cites no source")]
-    NoSource {
-        /// The entry, as `Type.field`.
-        entry: String,
-    },
-    /// A set entry states no key, or states one key twice.
-    #[error("{entry} is a set without one or more distinct keys")]
-    SetKeys {
-        /// The entry, as `Type.field`.
-        entry: String,
-    },
-    /// An ordered entry states keys, or how keys are stated.
-    #[error("{entry} is ordered and states keys")]
-    OrderedWithKeys {
-        /// The entry, as `Type.field`.
-        entry: String,
-    },
-    /// Two entries name one list.
-    #[error("{entry} is named twice")]
-    Duplicate {
-        /// The entry, as `Type.field`.
-        entry: String,
-    },
+pub enum StatedKey {
+    /// The child type has a `uniqueIdElement`, which is the key.
+    UniqueIdElement(String),
+    /// The child type has no `uniqueIdElement` and its parent's `strategies.transformer` is
+    /// `decomposed`: the key is the field each child's file is named by, which is `fullName`
+    /// when the item type has that field and `name` otherwise. The generator checks the item
+    /// type to choose.
+    DecomposedFileName,
 }
 
-/// The error of applying a list semantics file to the declarations.
+/// The registry file a statement is read from.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum StatedBy {
+    /// The registry of the generation.
+    Registry,
+    /// The preset of this name.
+    Preset(String),
+}
+
+impl fmt::Display for StatedBy {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Registry => f.write_str("the registry"),
+            Self::Preset(name) => write!(f, "the preset {name}"),
+        }
+    }
+}
+
+/// A list a registry file states is a set: one child type of one parent.
+///
+/// Its [`Display`](fmt::Display) names the list and the registry child that states it, so that a
+/// failure after a registry update is locatable: ``Workflow.alerts (child `workflowalert` of
+/// `Workflow` in the registry)``.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StatedSet {
+    stated_by: StatedBy,
+    owner: String,
+    child: String,
+    field: String,
+    key: StatedKey,
+}
+
+impl StatedSet {
+    /// The file that states the set.
+    #[must_use]
+    pub fn stated_by(&self) -> &StatedBy {
+        &self.stated_by
+    }
+
+    /// The `name` of the parent type, which is the Salesforce name of the struct that holds the
+    /// list.
+    #[must_use]
+    pub fn owner(&self) -> &str {
+        &self.owner
+    }
+
+    /// The `id` of the child type.
+    #[must_use]
+    pub fn child(&self) -> &str {
+        &self.child
+    }
+
+    /// The wire name of the list field: the child's `xmlElementName`, or its `directoryName`.
+    #[must_use]
+    pub fn field(&self) -> &str {
+        &self.field
+    }
+
+    /// How the file states the key.
+    #[must_use]
+    pub fn key(&self) -> &StatedKey {
+        &self.key
+    }
+}
+
+impl fmt::Display for StatedSet {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            f,
+            "{}.{} (child `{}` of `{}` in {})",
+            self.owner, self.field, self.child, self.owner, self.stated_by
+        )
+    }
+}
+
+/// Every set `file` states, ordered by type id and, within a parent, by child id, with
+/// `stated_by` as the file of each [`StatedSet`].
+#[must_use]
+pub fn stated_sets(stated_by: &StatedBy, file: &RegistryFile) -> Vec<StatedSet> {
+    fn walk(stated_by: &StatedBy, parent: &RegistryType, out: &mut Vec<StatedSet>) {
+        let Some(children) = &parent.children else {
+            return;
+        };
+        let decomposed = parent
+            .strategies
+            .as_ref()
+            .and_then(|strategies| strategies.transformer)
+            == Some(Transformer::Decomposed);
+        for child in children.types.values() {
+            let key = match (&child.unique_id_element, decomposed) {
+                (Some(element), _) => Some(StatedKey::UniqueIdElement(element.clone())),
+                (None, true) => Some(StatedKey::DecomposedFileName),
+                (None, false) => None,
+            };
+            if let Some(key) = key {
+                out.push(StatedSet {
+                    stated_by: stated_by.clone(),
+                    owner: parent.name.clone(),
+                    child: child.id.clone(),
+                    field: child
+                        .xml_element_name
+                        .clone()
+                        .unwrap_or_else(|| child.directory_name.clone()),
+                    key,
+                });
+            }
+            walk(stated_by, child, out);
+        }
+    }
+    let mut out = Vec::new();
+    for top in file.types.values() {
+        walk(stated_by, top, &mut out);
+    }
+    out
+}
+
+/// The error of applying the registry files' statements to the declarations.
+///
+/// Each `statement` names the list and the registry child that states it.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 #[non_exhaustive]
 pub enum ListSemanticsError {
-    /// No generated struct has the entry's type name.
-    #[error("{entry}: no generated struct is named {type_name}")]
+    /// No generated struct has the parent's name.
+    #[error("{statement}: no generated struct is named {type_name}")]
     NoType {
-        /// The entry, as `Type.field`.
-        entry: String,
+        /// The statement.
+        statement: Box<StatedSet>,
         /// The name.
         type_name: String,
     },
-    /// Several generated structs have the entry's type name.
-    #[error("{entry}: several generated structs are named {type_name}")]
+    /// Several generated structs have the parent's name.
+    #[error("{statement}: several generated structs are named {type_name}")]
     SeveralTypes {
-        /// The entry, as `Type.field`.
-        entry: String,
+        /// The statement.
+        statement: Box<StatedSet>,
         /// The name.
         type_name: String,
     },
-    /// The struct has no field of the entry's wire name.
-    #[error("{entry}: the struct has no field of that name")]
+    /// The struct has no field of the child's element name.
+    #[error("{statement}: the struct has no field of that name")]
     NoField {
-        /// The entry, as `Type.field`.
-        entry: String,
+        /// The statement.
+        statement: Box<StatedSet>,
     },
     /// The field is not a list.
-    #[error("{entry}: the field is not a list")]
+    #[error("{statement}: the field is not a list")]
     NotAList {
-        /// The entry, as `Type.field`.
-        entry: String,
+        /// The statement.
+        statement: Box<StatedSet>,
     },
     /// A set's items are not a generated struct, so they have no fields to be keyed by.
-    #[error("{entry}: the items of the set are not a generated struct")]
+    #[error("{statement}: the items of the set are not a generated struct")]
     ItemNotAStruct {
-        /// The entry, as `Type.field`.
-        entry: String,
-    },
-    /// The keys of a [`KeyStatement::DecomposedChild`] entry are not the one field the library
-    /// names the child's file by.
-    #[error("{entry}: the key of a decomposed child of this item type is {key}")]
-    NotTheFileName {
-        /// The entry, as `Type.field`.
-        entry: String,
-        /// The field the library names the file by.
-        key: String,
+        /// The statement.
+        statement: Box<StatedSet>,
     },
     /// A key is not a field of the item type that holds one value.
-    #[error("{entry}: the key {key} is not a field of one value of the item type")]
+    #[error("{statement}: the key {key} is not a field of one value of the item type")]
     NoKeyField {
-        /// The entry, as `Type.field`.
-        entry: String,
+        /// The statement.
+        statement: Box<StatedSet>,
         /// The key.
         key: String,
     },
+    /// Two statements give one list different keys.
+    #[error("{first} states the key {first_key}, but {second} states the key {second_key}")]
+    ConflictingKeys {
+        /// The first statement.
+        first: Box<StatedSet>,
+        /// The key the first statement gives.
+        first_key: String,
+        /// The second statement.
+        second: Box<StatedSet>,
+        /// The key the second statement gives.
+        second_key: String,
+    },
 }
 
-impl ListSemanticsFile {
-    /// Reads the file's text.
-    ///
-    /// # Errors
-    ///
-    /// Returns [`ListSemanticsReadError`] when the text is not of the file's shape, an entry
-    /// cites no source, a set states no key or one key twice, an ordered list states keys, or
-    /// two entries name one list.
-    pub fn from_toml(text: &str) -> Result<Self, ListSemanticsReadError> {
-        let file: Self = toml_edit::de::from_str(text)?;
-        let mut named = BTreeSet::new();
-        for entry in &file.lists {
-            let name = entry.name();
-            if entry.source.trim().is_empty() || entry.entry.trim().is_empty() {
-                return Err(ListSemanticsReadError::NoSource { entry: name });
-            }
-            match entry.semantics {
-                Stated::Set => {
-                    let distinct: BTreeSet<&String> = entry.keys.iter().collect();
-                    if entry.keys.is_empty() || distinct.len() != entry.keys.len() {
-                        return Err(ListSemanticsReadError::SetKeys { entry: name });
-                    }
-                }
-                Stated::Ordered
-                    if !entry.keys.is_empty() || !entry.key_statement.is_unique_id_element() =>
-                {
-                    return Err(ListSemanticsReadError::OrderedWithKeys { entry: name });
-                }
-                Stated::Ordered => {}
-            }
-            if !named.insert((entry.type_name.clone(), entry.field.clone())) {
-                return Err(ListSemanticsReadError::Duplicate { entry: name });
-            }
-        }
-        Ok(file)
-    }
-}
-
-/// The semantics of each list field `file` names, by the struct and the field's wire name as
-/// serde writes it.
+/// The semantics of each list field a registry file states, by the struct and the field's wire
+/// name as serde writes it.
 pub(super) type Resolved = BTreeMap<(TypeId, String), ListSemantics>;
 
-/// Finds the field each entry of `file` names in `model` and checks it.
+/// Finds the list each statement of `registry` and `presets` names in `model` and checks it.
+///
+/// Two statements of one list agree when they give the same key. The registry is read before
+/// the presets, each ordered by type id and, within a parent, by child id.
 ///
 /// # Errors
 ///
-/// Returns [`ListSemanticsError`] for the first entry whose type is not one generated struct,
-/// whose field is not a list of that struct, or, for a set, whose items are not a struct
-/// holding each key as a field of one value, or whose key as a decomposed child is not the
-/// field the library names the child's file by.
+/// Returns [`ListSemanticsError`] for the first statement whose parent is not one generated
+/// struct, whose child's element is not a list field of it, whose items are not a struct
+/// holding the key as a field of one value, or which gives a list another key than an earlier
+/// statement did.
 pub(super) fn resolve(
     model: &Model,
-    file: Option<&ListSemanticsFile>,
+    registry: Option<&RegistryFile>,
+    presets: &[RegistryPreset],
 ) -> Result<Resolved, ListSemanticsError> {
+    let mut stated = registry
+        .map(|file| stated_sets(&StatedBy::Registry, file))
+        .unwrap_or_default();
+    for preset in presets {
+        stated.extend(stated_sets(
+            &StatedBy::Preset(preset.name().to_owned()),
+            preset.file(),
+        ));
+    }
     let mut resolved = Resolved::new();
-    for entry in file.map(|file| file.lists.as_slice()).unwrap_or_default() {
-        let name = entry.name();
+    let mut first_statements: BTreeMap<(TypeId, String), (&StatedSet, &str)> = BTreeMap::new();
+    for set in &stated {
+        let statement = || Box::new(set.clone());
         let mut structs = model.types.iter().enumerate().filter(|(_, t)| {
-            matches!(t.body, Body::Struct(_))
-                && t.salesforce_name.as_deref() == Some(entry.type_name.as_str())
+            matches!(t.body, Body::Struct(_)) && t.salesforce_name.as_deref() == Some(set.owner())
         });
         let owner = match (structs.next(), structs.next()) {
             (Some((id, _)), None) => id,
             (None, _) => {
                 return Err(ListSemanticsError::NoType {
-                    entry: name,
-                    type_name: entry.type_name.clone(),
+                    statement: statement(),
+                    type_name: set.owner().to_owned(),
                 })
             }
             (Some(_), Some(_)) => {
                 return Err(ListSemanticsError::SeveralTypes {
-                    entry: name,
-                    type_name: entry.type_name.clone(),
+                    statement: statement(),
+                    type_name: set.owner().to_owned(),
                 })
             }
         };
         let field = model
             .fields(owner)
             .iter()
-            .find(|field| field.serde_name() == entry.field)
+            .find(|field| field.serde_name() == set.field())
             .ok_or_else(|| ListSemanticsError::NoField {
-                entry: name.clone(),
+                statement: statement(),
             })?;
         if field.multiplicity != Multiplicity::List {
-            return Err(ListSemanticsError::NotAList { entry: name });
+            return Err(ListSemanticsError::NotAList {
+                statement: statement(),
+            });
         }
-        let semantics = match entry.semantics {
-            Stated::Ordered => ListSemantics::Ordered,
-            Stated::Set => {
-                let item = match field.target {
-                    Target::Type(item) if matches!(model.types[item].body, Body::Struct(_)) => item,
-                    _ => return Err(ListSemanticsError::ItemNotAStruct { entry: name }),
-                };
-                let holds = |key: &str| {
-                    model.fields(item).iter().any(|candidate| {
-                        candidate.serde_name() == key && candidate.multiplicity == Multiplicity::One
-                    })
-                };
-                if entry.key_statement == KeyStatement::DecomposedChild {
-                    let default = if holds("fullName") {
-                        "fullName"
-                    } else {
-                        "name"
-                    };
-                    if entry.keys != [default] {
-                        return Err(ListSemanticsError::NotTheFileName {
-                            entry: name,
-                            key: default.to_owned(),
-                        });
-                    }
-                }
-                for key in &entry.keys {
-                    if !holds(key) {
-                        return Err(ListSemanticsError::NoKeyField {
-                            entry: name,
-                            key: key.clone(),
-                        });
-                    }
-                }
-                ListSemantics::Set {
-                    keys: entry.keys.clone(),
-                }
+        let item = match field.target {
+            Target::Type(item) if matches!(model.types[item].body, Body::Struct(_)) => item,
+            _ => {
+                return Err(ListSemanticsError::ItemNotAStruct {
+                    statement: statement(),
+                })
             }
         };
-        resolved.insert((owner, entry.field.clone()), semantics);
+        let holds = |key: &str| {
+            model.fields(item).iter().any(|candidate| {
+                candidate.serde_name() == key && candidate.multiplicity == Multiplicity::One
+            })
+        };
+        let key = match set.key() {
+            StatedKey::UniqueIdElement(element) => element.as_str(),
+            StatedKey::DecomposedFileName if holds("fullName") => "fullName",
+            StatedKey::DecomposedFileName => "name",
+        };
+        if !holds(key) {
+            return Err(ListSemanticsError::NoKeyField {
+                statement: statement(),
+                key: key.to_owned(),
+            });
+        }
+        let list = (owner, set.field().to_owned());
+        match first_statements.get(&list) {
+            // Two statements that give one list the same key agree.
+            Some((_, earlier)) if *earlier == key => {}
+            Some((first, earlier)) => {
+                return Err(ListSemanticsError::ConflictingKeys {
+                    first: Box::new((*first).clone()),
+                    first_key: (*earlier).to_owned(),
+                    second: statement(),
+                    second_key: key.to_owned(),
+                })
+            }
+            None => {
+                first_statements.insert(list.clone(), (set, key));
+            }
+        }
+        resolved.insert(
+            list,
+            ListSemantics::Set {
+                keys: vec![key.to_owned()],
+            },
+        );
     }
     Ok(resolved)
 }

@@ -342,7 +342,7 @@ With `canonical`, `canonical::digest(&Document, &TypeDescriptor, &Options)` read
 
 Formatting, the order of differently named elements, namespace prefixes, CDATA sections and the lexical forms of one boolean or number do not change a digest. An element or value the type does not declare is an `Error` that lists every `Problem` by path.
 
-A list is a set, whose order does not count, only where a source states it: 44 lists, from the `uniqueIdElement` of a child type in the registry or its beta permission set preset, and from the child types the registry has written as files of their own. `sf-typegen/schema/list-semantics.toml` lists them with their sources.
+A list is a set, whose order does not count, only where a source states it: 44 lists, from the `uniqueIdElement` of a child type in the registry or its beta permission set preset, and from the child types the registry has written as files of their own. The generator reads them from those two files.
 
 Digests made by two builds of the crate, or with two sets of options, are compared only where `Digests::basis()` is equal.
 
