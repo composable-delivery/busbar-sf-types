@@ -11,6 +11,11 @@ use busbar_sf_types::dyn_component::{
 };
 use busbar_sf_types::traits::XmlError;
 use busbar_sf_types::{API_VERSION, SUPPORTED_API_VERSIONS};
+use std::fs;
+
+mod fixture_files;
+
+use fixture_files::fixture_path;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 
@@ -310,10 +315,14 @@ fn an_ordinary_flow_is_accepted_at_every_supported_version() {
     let operator = named("FlowComparisonOperator");
     assert_eq!(operator.versions(), None);
     assert_eq!(operator.value_versions("EqualTo"), None);
+    let xml = fs::read_to_string(fixture_path(
+        "retrieved/68.0/flows/sfdc_default_ReportExport_Protection_Flow.flow",
+    ))
+    .expect("the fixture is readable");
     for version in SUPPORTED {
-        assert_eq!(elements(flow, version, FLOW), [], "{version}");
-        assert_eq!(values(flow, version, FLOW), [], "{version}");
-        parse_component_strict_at("Flow", version, FLOW)
+        assert_eq!(elements(flow, version, &xml), [], "{version}");
+        assert_eq!(values(flow, version, &xml), [], "{version}");
+        parse_component_strict_at("Flow", version, &xml)
             .unwrap_or_else(|error| panic!("{version}: {error}"));
     }
 }

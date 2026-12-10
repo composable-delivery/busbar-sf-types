@@ -1,6 +1,6 @@
 //! Changes of what a document holds change its digests.
 
-use super::{against_workflow, edited};
+use super::{against_retrieved_workflow, against_workflow, edited, edited_retrieved};
 use busbar_sf_types::canonical::Comparison;
 
 fn assert_different(from: &str, to: &str) {
@@ -11,32 +11,43 @@ fn assert_different(from: &str, to: &str) {
     );
 }
 
+/// Asserts that the retrieved workflow with `from` replaced by `to` differs from it.
+fn assert_retrieved_different(from: &str, to: &str) {
+    assert_eq!(
+        against_retrieved_workflow(&edited_retrieved(from, to)),
+        Comparison::Different,
+        "{from:?} -> {to:?}"
+    );
+}
+
 #[test]
 fn text_is_compared_exactly() {
-    assert_different("Tell the team<", "Tell the Team<");
-    assert_different("Tell the team<", "Tell the team <");
-    assert_different("Tell the team<", " Tell the team<");
-    assert_different("Tell the team<", "Tell the\nteam<");
+    let text = "Opportunity Email Acknowledgment<";
+    assert_retrieved_different(text, "Opportunity Email acknowledgment<");
+    assert_retrieved_different(text, "Opportunity Email Acknowledgment <");
+    assert_retrieved_different(text, " Opportunity Email Acknowledgment<");
+    assert_retrieved_different(text, "Opportunity Email\nAcknowledgment<");
 }
 
 #[test]
 fn values_of_other_kinds_are_compared_by_value() {
-    assert_different(
+    assert_retrieved_different(
         "<protected>false</protected>",
         "<protected>true</protected>",
     );
-    assert_different("<triggerType>onCreateOnly<", "<triggerType>onAllChanges<");
-    assert_different("<value>100</value>", "<value>100.0</value>");
+    assert_retrieved_different(
+        "<triggerType>onCreateOrTriggeringUpdate<",
+        "<triggerType>onAllChanges<",
+    );
+    assert_retrieved_different("<value>0</value>", "<value>0.0</value>");
 }
 
 #[test]
 fn an_absent_element_differs_from_an_empty_one() {
-    assert_different(
-        "<template>Templates/Team_Notice</template>",
-        "<template>Templates/Team_Notice</template><senderAddress/>",
-    );
-    assert_different("<formula>Amount__c + Tax__c</formula>", "");
-    assert_different("<formula>Amount__c + Tax__c</formula>", "<formula/>");
+    let template = "<template>NPSP_Email_Templates/NPSP_Opportunity_Acknowledgment</template>";
+    assert_retrieved_different(template, &format!("{template}<senderAddress/>"));
+    assert_retrieved_different("<formula>Today()</formula>", "");
+    assert_retrieved_different("<formula>Today()</formula>", "<formula/>");
 }
 
 #[test]
@@ -51,21 +62,21 @@ fn an_item_added_or_removed_is_a_change() {
 #[test]
 fn xsi_attributes_are_part_of_the_form() {
     let xsi = r#"<Workflow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">"#;
-    let declared = edited(
+    let declared = edited_retrieved(
         r#"<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">"#,
         xsi,
     );
-    assert_eq!(against_workflow(&declared), Comparison::Same);
+    assert_eq!(against_retrieved_workflow(&declared), Comparison::Same);
     let nil = declared.replacen(
-        "<formula>Amount__c + Tax__c</formula>",
+        "<formula>Today()</formula>",
         r#"<formula xsi:nil="true"/>"#,
         1,
     );
-    assert_eq!(against_workflow(&nil), Comparison::Different);
+    assert_eq!(against_retrieved_workflow(&nil), Comparison::Different);
     let not_nil = declared.replacen(
-        "<formula>Amount__c + Tax__c</formula>",
-        r#"<formula xsi:nil="false">Amount__c + Tax__c</formula>"#,
+        "<formula>Today()</formula>",
+        r#"<formula xsi:nil="false">Today()</formula>"#,
         1,
     );
-    assert_eq!(against_workflow(&not_nil), Comparison::Same);
+    assert_eq!(against_retrieved_workflow(&not_nil), Comparison::Same);
 }

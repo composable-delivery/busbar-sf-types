@@ -15,6 +15,11 @@ use busbar_sf_types::metadata::objects::{CustomObject, CustomObjectTranslation, 
 use busbar_sf_types::metadata::reports::Report;
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
 use std::error::Error;
+use std::fs;
+
+mod fixture_files;
+
+use fixture_files::fixture_path;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 const XSI: &str = "http://www.w3.org/2001/XMLSchema-instance";
@@ -89,10 +94,11 @@ fn assert_names_undeclared<T: DeclaredEnum>(message: &str, text: &str) {
 
 #[test]
 fn a_declared_value_is_not_reported() {
-    assert_eq!(
-        found(ApexClass::DESCRIPTOR, &apex_class("Active")),
-        Vec::new()
-    );
+    let xml = fs::read_to_string(fixture_path(
+        "retrieved/68.0/classes/ACCT_AccountMerge_TDTM.cls-meta.xml",
+    ))
+    .expect("the fixture is readable");
+    assert_eq!(found(ApexClass::DESCRIPTOR, &xml), Vec::new());
 }
 
 #[test]

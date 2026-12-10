@@ -7,6 +7,11 @@ use busbar_sf_types::descriptor::{
 use busbar_sf_types::metadata::apex::ApexClass;
 use busbar_sf_types::metadata::objects::CustomObject;
 use busbar_sf_types::traits::XmlError;
+use std::fs;
+
+mod fixture_files;
+
+use fixture_files::fixture_path;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 
@@ -20,13 +25,10 @@ fn paths(descriptor: &'static TypeDescriptor, xml: &str) -> Vec<String> {
 
 #[test]
 fn a_valid_apex_class_has_no_undeclared_element() {
-    let xml = format!(
-        r#"<?xml version="1.0" encoding="UTF-8"?>
-<ApexClass xmlns="{NAMESPACE}">
-    <apiVersion>66.0</apiVersion>
-    <status>Active</status>
-</ApexClass>"#
-    );
+    let xml = fs::read_to_string(fixture_path(
+        "retrieved/68.0/classes/ACCT_AccountMerge_TDTM.cls-meta.xml",
+    ))
+    .expect("the fixture is readable");
     assert_eq!(paths(ApexClass::DESCRIPTOR, &xml), Vec::<String>::new());
 }
 

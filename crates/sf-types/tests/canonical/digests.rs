@@ -1,13 +1,13 @@
 //! The text of a digest and the serialised digests.
 
-use super::{edited, workflow, WORKFLOW};
+use super::{edited_retrieved, retrieved_workflow, workflow, WORKFLOW};
 use busbar_sf_types::canonical::{self, Comparison, Digest, Digests, Options, VERSION};
 use busbar_sf_types::descriptor::Described;
 use busbar_sf_types::metadata::automation::{Workflow, WorkflowAlert};
 
 #[test]
 fn a_digest_reads_back_from_its_text() {
-    let digests = workflow(WORKFLOW);
+    let digests = workflow(&retrieved_workflow());
     let text = digests.ordered().to_string();
     assert!(text.starts_with(&format!("sf-canonical-v{VERSION}:blake3:")));
     assert_eq!(text.len(), "sf-canonical-v1:blake3:".len() + 64);
@@ -55,12 +55,15 @@ fn the_digests_of_a_document_are_those_of_version_1() {
 #[test]
 fn the_basis_is_of_the_type_and_the_options_and_not_of_the_document() {
     let plain = Options::new();
-    let digests = workflow(WORKFLOW);
+    let digests = workflow(&retrieved_workflow());
     assert_eq!(
         digests.basis(),
         canonical::basis(Workflow::DESCRIPTOR, &plain)
     );
-    let other = workflow(&edited("Tell the team<", "Something else<"));
+    let other = workflow(&edited_retrieved(
+        "Opportunity Email Acknowledgment<",
+        "Something else<",
+    ));
     assert_eq!(other.basis(), digests.basis());
     assert_eq!(digests.compare(&other), Comparison::Different);
 
@@ -78,7 +81,7 @@ fn the_basis_is_of_the_type_and_the_options_and_not_of_the_document() {
 
 #[test]
 fn digests_of_another_basis_are_not_compared() {
-    let digests = workflow(WORKFLOW);
+    let digests = workflow(&retrieved_workflow());
     let mut json = serde_json::to_value(&digests).expect("digests serialise");
     json["basis"] = canonical::basis(WorkflowAlert::DESCRIPTOR, &Options::new())
         .to_string()

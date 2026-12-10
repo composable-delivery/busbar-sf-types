@@ -13,6 +13,11 @@ use busbar_sf_types::settings::org_settings::{
 use busbar_sf_types::settings::scratch_def::ScratchOrgSettings;
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
 use std::error::Error;
+use std::fs;
+
+mod fixture_files;
+
+use fixture_files::fixture_path;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 
@@ -84,10 +89,10 @@ fn an_enum_element_that_documents_omit_reads_as_none_and_is_written_without_the_
 
 #[test]
 fn an_enum_element_that_documents_omit_is_read_and_written_when_present() {
-    let xml = document(
-        "ApexClass",
-        "<apiVersion>53.0</apiVersion><status>Active</status>",
-    );
+    let xml = fs::read_to_string(fixture_path(
+        "retrieved/68.0/classes/ACCT_AccountMerge_TDTM.cls-meta.xml",
+    ))
+    .expect("the fixture is readable");
     let class = ApexClass::from_metadata_xml(&xml).expect("a valid document");
     assert_eq!(class.status, Some(ApexCodeUnitStatus::Active));
     let written = class.to_metadata_xml().expect("a writable class");
