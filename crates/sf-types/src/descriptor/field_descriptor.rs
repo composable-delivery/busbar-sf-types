@@ -188,8 +188,8 @@ impl FieldDescriptor {
     /// [`Multiplicity::List`]; `None` for a field of another multiplicity.
     ///
     /// The generator writes what a source states, and nothing else: the semantics of each
-    /// list come from `sf-typegen/schema/list-semantics.toml`, each entry with its source, and
-    /// a list that file does not name is [`ListSemantics::Unclassified`].
+    /// list come from the child types of the source-deploy-retrieve registry and of its
+    /// presets, and a list they do not state is [`ListSemantics::Unclassified`].
     #[must_use]
     pub const fn list_semantics(&self) -> Option<ListSemantics> {
         self.list_semantics

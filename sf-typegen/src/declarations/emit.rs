@@ -869,9 +869,6 @@ impl<'m> Emitter<'m> {
                 Some(ListSemantics::Unclassified) => {
                     quote! { Some(crate::descriptor::ListSemantics::Unclassified) }
                 }
-                Some(ListSemantics::Ordered) => {
-                    quote! { Some(crate::descriptor::ListSemantics::Ordered) }
-                }
                 Some(ListSemantics::Set { keys }) => {
                     quote! { Some(crate::descriptor::ListSemantics::Set { keys: &[#(#keys),*] }) }
                 }

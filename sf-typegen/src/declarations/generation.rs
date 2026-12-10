@@ -718,7 +718,8 @@ impl DeclarationSources {
         let overlays = overlays::read(self.overlays())?;
         let program = Program::read(self)?;
         let (mut model, cycle_exclusions) = self.build_model(&program)?;
-        model.list_semantics = list_semantics::resolve(&model, self.list_semantics())?;
+        model.list_semantics =
+            list_semantics::resolve(&model, self.registry(), self.registry_presets())?;
         if self.checks_categories() {
             tables::check_categories(&model)?;
         }
@@ -885,7 +886,8 @@ impl DeclarationSources {
     ) -> Result<(Vec<TypeDescriptor>, Vec<DeclaredRecord>), GenerationError> {
         let program = Program::read(self)?;
         let (mut model, _) = self.build_model(&program)?;
-        model.list_semantics = list_semantics::resolve(&model, self.list_semantics())?;
+        model.list_semantics =
+            list_semantics::resolve(&model, self.registry(), self.registry_presets())?;
         let features = Features::of(&model)?;
         let records = declared_records(&model, describes)
             .into_iter()
@@ -1112,8 +1114,8 @@ pub enum GenerationError {
     /// The omissions do not apply to the declarations and the additions.
     #[error(transparent)]
     Omissions(#[from] OmissionsError),
-    /// An entry of the list semantics names no list of the declarations, or a key that is not
-    /// a field of the list's item type.
+    /// A child type of the registry or of a preset states a set that the declarations do not
+    /// hold, or two statements give one list different keys.
     #[error(transparent)]
     ListSemantics(#[from] list_semantics::ListSemanticsError),
     /// An entry of the text kinds names no string field of the declarations, or a page of a

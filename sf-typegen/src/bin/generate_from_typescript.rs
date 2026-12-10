@@ -11,16 +11,16 @@
 //!   --overlays <file>        documentation overlays (default sf-typegen/overlays.toml)
 //!   --documentation-pages <file>  the documentation page of each metadata type (default sf-typegen/schema/documentation-pages.json)
 //!   --registry <dir>         the source-deploy-retrieve registry, whose child types make
-//!                            document types (default sf-typegen/registry/source-deploy-retrieve)
+//!                            document types and state which lists are sets identified by a
+//!                            key; every `*.json` file of its `presets` directory, in the order
+//!                            of the file names, states sets too (default
+//!                            sf-typegen/registry/source-deploy-retrieve)
 //!   --additions <file>       the types, elements and enumeration values that the declarations
 //!                            lack, merged into them (default sf-typegen/schema/wsdl-additions.json;
 //!                            used when the file exists)
 //!   --omissions <file>       the hand-maintained types, elements and enumeration values that
 //!                            no source declares, merged after the additions (default
 //!                            sf-typegen/schema/omissions.toml; used when the file exists)
-//!   --list-semantics <file>  the lists a source states are sets identified by a key, or
-//!                            ordered, each with its source (default
-//!                            sf-typegen/schema/list-semantics.toml; used when the file exists)
 //!   --text-kinds <file>      the string fields a reference page states are the name of an
 //!                            object, the path of a field or a formula (default
 //!                            sf-typegen/schema/text-kinds.toml; used when the file exists)
@@ -59,13 +59,13 @@ use serde::Deserialize;
 use sf_typegen::api_versions::ApiVersionHistory;
 use sf_typegen::categorizer::Categorizer;
 use sf_typegen::declarations::{
-    DeclarationSource, DeclarationSources, FieldTarget, FormatterError, Generation,
-    ListSemanticsFile, OutputCrate, PackageName, TextKindsFile, TypeKind, BASELINE_FILE,
-    REQUIREMENTS_FILE, REQUIREMENT_CATEGORIES_FILE,
+    DeclarationSource, DeclarationSources, FieldTarget, FormatterError, Generation, OutputCrate,
+    PackageName, TextKindsFile, TypeKind, BASELINE_FILE, REQUIREMENTS_FILE,
+    REQUIREMENT_CATEGORIES_FILE,
 };
 use sf_typegen::documentation_pages::DocumentationPages;
 use sf_typegen::graph::{RelationshipType, TypeGraph};
-use sf_typegen::registry::read_registry;
+use sf_typegen::registry::{read_registry, read_registry_presets};
 use sf_typegen::schema_additions::{Omissions, SchemaAdditions};
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::Write;
@@ -82,7 +82,6 @@ struct Options {
     registry: PathBuf,
     additions: PathBuf,
     omissions: PathBuf,
-    list_semantics: PathBuf,
     text_kinds: PathBuf,
     api_versions: PathBuf,
     requirements: PathBuf,
@@ -105,7 +104,6 @@ impl Options {
             registry: PathBuf::from("sf-typegen/registry/source-deploy-retrieve"),
             additions: PathBuf::from("sf-typegen/schema/wsdl-additions.json"),
             omissions: PathBuf::from("sf-typegen/schema/omissions.toml"),
-            list_semantics: PathBuf::from("sf-typegen/schema/list-semantics.toml"),
             text_kinds: PathBuf::from("sf-typegen/schema/text-kinds.toml"),
             api_versions: PathBuf::from("sf-typegen/schema/api-versions.json"),
             requirements: PathBuf::from(REQUIREMENTS_FILE),
@@ -138,7 +136,6 @@ impl Options {
                 "--registry" => options.registry = value,
                 "--additions" => options.additions = value,
                 "--omissions" => options.omissions = value,
-                "--list-semantics" => options.list_semantics = value,
                 "--text-kinds" => options.text_kinds = value,
                 "--api-versions" => options.api_versions = value,
                 "--requirements" => options.requirements = value,
@@ -195,6 +192,9 @@ fn main() -> Result<()> {
     }
     if options.registry.is_dir() {
         sources = sources.with_registry(read_registry(&options.registry)?.file);
+        for preset in read_registry_presets(&options.registry)? {
+            sources = sources.with_registry_preset(preset);
+        }
     }
     if options.additions.is_file() {
         let text = std::fs::read_to_string(&options.additions)
@@ -209,13 +209,6 @@ fn main() -> Result<()> {
         let omissions = Omissions::from_toml(&text)
             .with_context(|| format!("parsing {}", options.omissions.display()))?;
         sources = sources.with_omissions(omissions);
-    }
-    if options.list_semantics.is_file() {
-        let text = std::fs::read_to_string(&options.list_semantics)
-            .with_context(|| format!("reading {}", options.list_semantics.display()))?;
-        let semantics = ListSemanticsFile::from_toml(&text)
-            .with_context(|| format!("parsing {}", options.list_semantics.display()))?;
-        sources = sources.with_list_semantics(semantics);
     }
     if options.text_kinds.is_file() {
         let text = std::fs::read_to_string(&options.text_kinds)
