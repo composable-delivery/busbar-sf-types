@@ -4393,7 +4393,7 @@ pub struct ApiSchemaTypes {
     pub outbound_network_conn_property: crate::metadata::networksecurity::OutboundNetworkConnProperty,
     #[serde(rename = "Package", default)]
     pub package: crate::packaging::packages::Package,
-    #[serde(rename = "ProfileObjectPermissions", default)]
+    #[serde(rename = "ProfileObjectPermissions")]
     pub profile_object_permissions: crate::common::ProfileObjectPermissions,
     #[serde(rename = "PackageTypeMembers", default)]
     pub package_type_members: crate::packaging::packages::PackageTypeMembers,
@@ -4437,13 +4437,13 @@ pub struct ApiSchemaTypes {
     pub permission_set_external_credential_principal_access: crate::metadata::permissions::PermissionSetExternalCredentialPrincipalAccess,
     #[serde(rename = "PermissionSetExternalDataSourceAccess", default)]
     pub permission_set_external_data_source_access: crate::metadata::permissions::PermissionSetExternalDataSourceAccess,
-    #[serde(rename = "PermissionSetFieldPermissions", default)]
+    #[serde(rename = "PermissionSetFieldPermissions")]
     pub permission_set_field_permissions: crate::metadata::permissions::PermissionSetFieldPermissions,
     #[serde(rename = "PermissionSetFlowAccess", default)]
     pub permission_set_flow_access: crate::metadata::permissions::PermissionSetFlowAccess,
     #[serde(rename = "PermissionSetGenComputingSummaryDefAccess", default)]
     pub permission_set_gen_computing_summary_def_access: crate::metadata::permissions::PermissionSetGenComputingSummaryDefAccess,
-    #[serde(rename = "PermissionSetObjectPermissions", default)]
+    #[serde(rename = "PermissionSetObjectPermissions")]
     pub permission_set_object_permissions: crate::metadata::permissions::PermissionSetObjectPermissions,
     #[serde(rename = "PermissionSetApexPageAccess", default)]
     pub permission_set_apex_page_access: crate::metadata::permissions::PermissionSetApexPageAccess,
@@ -4561,7 +4561,7 @@ pub struct ApiSchemaTypes {
     pub profile_custom_setting_access: crate::metadata::permissions::ProfileCustomSettingAccess,
     #[serde(rename = "ProfileExternalDataSourceAccess", default)]
     pub profile_external_data_source_access: crate::metadata::permissions::ProfileExternalDataSourceAccess,
-    #[serde(rename = "ProfileFieldLevelSecurity", default)]
+    #[serde(rename = "ProfileFieldLevelSecurity")]
     pub profile_field_level_security: crate::metadata::permissions::ProfileFieldLevelSecurity,
     #[serde(rename = "ProfileFlowAccess", default)]
     pub profile_flow_access: crate::metadata::permissions::ProfileFlowAccess,
@@ -4775,7 +4775,7 @@ pub struct ApiSchemaTypes {
     pub report_param: crate::metadata::reports::ReportParam,
     #[serde(rename = "ReportTimeFrameFilter", default)]
     pub report_time_frame_filter: crate::metadata::reports::ReportTimeFrameFilter,
-    #[serde(rename = "ReportType", default)]
+    #[serde(rename = "ReportType")]
     pub report_type: crate::metadata::reports::ReportType,
     #[serde(rename = "ObjectRelationship", default)]
     pub object_relationship: crate::metadata::reports::ObjectRelationship,

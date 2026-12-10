@@ -4,8 +4,9 @@
 # Maintained by hand. The generator writes each field an entry names as the type of the `text`
 # module that has the kind's name, in place of `String`, and writes the kind into the field's
 # descriptor (`FieldDescriptor::text_kind`). A string field no entry names stays a `String`
-# without a kind: nothing here is inferred, and an entry is added only when the page of `page`
-# states it. The generator refuses an entry whose type is not one generated struct, whose
+# without a kind: an entry is added only when the page of `page` states what the text names.
+# The one thing not always taken from the page is the form of a field path, described under
+# `kind` below. The generator refuses an entry whose type is not one generated struct, whose
 # field is not a string or a list of strings of it, or whose `page` is a type without a link
 # in sf-typegen/schema/documentation-pages.json.
 #
@@ -21,9 +22,12 @@
 #   retrieved corpora has that form.
 # - "formula": a formula.
 #
-# The text_kinds test of the types crate reads every value of each entry's field in the
-# retrieved corpora and checks its form: an object name is an API name, and a field path is
-# two API names joined by one `.`.
+# The types of "object_name" and "field_path" refuse a text of another form: an object name is
+# an API name, and a field path is two API names joined by one `.`. A document whose element
+# holds another text is then not read, a struct that requires such a field derives no
+# `Default`, and a document without the element of a required one is refused. The text_kinds
+# test of the types crate parses every value of each entry's field in the retrieved corpora as
+# its type.
 #
 # Tables: [[field]].
 

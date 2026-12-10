@@ -111,7 +111,9 @@ pub struct FieldDescriptor {
 /// What the text of a string field is: the kind an entry of the text kinds file states.
 ///
 /// The generator writes a field of a kind as the type of the generated crate's `text` module
-/// that has the kind's name, which holds the text as a document writes it.
+/// that has the kind's name, which holds the text as a document writes it. The types of
+/// [`ObjectName`](Self::ObjectName) and [`FieldPath`](Self::FieldPath) refuse a text that does
+/// not have their form and have no `Default`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum TextKind {
@@ -133,6 +135,17 @@ impl TextKind {
             Self::ObjectName => "ObjectName",
             Self::FieldPath => "FieldPath",
             Self::Formula => "Formula",
+        }
+    }
+
+    /// Whether the kind's type has a `Default`: only `Formula`, which accepts every text, the
+    /// empty one among them. A struct with a required field of another kind derives no
+    /// `Default`, and a document without the field's element is refused.
+    #[must_use]
+    pub const fn has_default(self) -> bool {
+        match self {
+            Self::ObjectName | Self::FieldPath => false,
+            Self::Formula => true,
         }
     }
 }

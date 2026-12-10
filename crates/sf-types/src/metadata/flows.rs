@@ -8898,7 +8898,12 @@ pub struct FlowRecordCreate {
         skip_serializing_if = "Option::is_none"
     )]
     pub input_reference: Option<String>,
-    #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "object",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub object: Option<crate::text::ObjectName>,
     #[serde(
         rename = "operationMultMatchingRecords",
@@ -9266,7 +9271,12 @@ pub struct FlowRecordDelete {
         skip_serializing_if = "Option::is_none"
     )]
     pub input_reference: Option<String>,
-    #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "object",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub object: Option<crate::text::ObjectName>,
 }
 /// The descriptor of [`FlowRecordDelete`].
@@ -9687,7 +9697,12 @@ pub struct FlowRecordLookup {
     pub get_first_record_only: Option<bool>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<FlowElementReferenceOrValue>,
-    #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "object",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub object: Option<crate::text::ObjectName>,
     #[serde(rename = "outputAssignments", default)]
     pub output_assignments: Vec<FlowOutputFieldAssignment>,
@@ -10185,7 +10200,12 @@ pub struct FlowRecordUpdate {
         skip_serializing_if = "Option::is_none"
     )]
     pub input_reference: Option<String>,
-    #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "object",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub object: Option<crate::text::ObjectName>,
 }
 /// The descriptor of [`FlowRecordUpdate`].

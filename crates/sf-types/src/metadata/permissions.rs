@@ -1826,12 +1826,12 @@ impl crate::descriptor::Described for PermissionSetExternalDataSourceAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PERMISSION_SET_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PermissionSetFieldPermissions {
     #[serde(rename = "editable", default)]
     pub editable: bool,
-    #[serde(rename = "field", default)]
+    #[serde(rename = "field")]
     pub field: crate::text::FieldPath,
     #[serde(
         rename = "readable",
@@ -2405,7 +2405,7 @@ impl crate::descriptor::Described for PermissionSetLicenseDefinitionCustomPermis
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_PERMISSION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PermissionSetObjectPermissions {
     #[serde(rename = "allowCreate", default)]
@@ -2418,7 +2418,7 @@ pub struct PermissionSetObjectPermissions {
     pub allow_read: bool,
     #[serde(rename = "modifyAllRecords", default)]
     pub modify_all_records: bool,
-    #[serde(rename = "object", default)]
+    #[serde(rename = "object")]
     pub object: crate::text::ObjectName,
     #[serde(
         rename = "viewAllFields",
@@ -3683,12 +3683,12 @@ impl crate::descriptor::Described for ProfileExternalDataSourceAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PROFILE_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProfileFieldLevelSecurity {
     #[serde(rename = "editable", default)]
     pub editable: bool,
-    #[serde(rename = "field", default)]
+    #[serde(rename = "field")]
     pub field: crate::text::FieldPath,
     #[serde(
         rename = "readable",

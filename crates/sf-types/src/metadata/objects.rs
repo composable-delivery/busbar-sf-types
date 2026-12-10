@@ -810,6 +810,7 @@ pub struct CustomField {
     #[serde(
         rename = "referenceTo",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub reference_to: Option<crate::text::ObjectName>,
@@ -883,6 +884,7 @@ pub struct CustomField {
     #[serde(
         rename = "summarizedField",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub summarized_field: Option<crate::text::FieldPath>,
@@ -891,6 +893,7 @@ pub struct CustomField {
     #[serde(
         rename = "summaryForeignKey",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub summary_foreign_key: Option<crate::text::FieldPath>,

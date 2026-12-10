@@ -11,8 +11,9 @@
 //! page = "CustomField"         # the type whose reference page states it
 //! ```
 //!
-//! A string field the file does not name has no kind and stays a `String`: the generator
-//! writes what a page states and nothing else.
+//! A string field the file does not name has no kind and stays a `String`. The page of an
+//! entry states what the text names; the header of the committed file says what the form of a
+//! field path rests on where the page does not give it.
 
 use super::model::{Body, Model, Target, TypeId};
 use super::{Multiplicity, ScalarKind, TextKind};
@@ -24,9 +25,10 @@ use std::collections::{BTreeMap, BTreeSet};
 #[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct TextKindsFile {
-    /// The entries, in the order of the file.
+    /// The entries, in the order of the file. Private, so that every value was checked by
+    /// [`from_toml`](Self::from_toml).
     #[serde(default, rename = "field")]
-    pub fields: Vec<TextKindEntry>,
+    fields: Vec<TextKindEntry>,
 }
 
 /// One string field and the kind a reference page states of its text.
@@ -53,7 +55,8 @@ impl TextKindEntry {
     }
 }
 
-/// The error of reading a text kinds file whose entries do not hold together.
+/// The error of reading a text kinds file that is not of its shape, or that has an entry
+/// without a page or two entries for one field.
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
 pub enum TextKindsReadError {
@@ -141,6 +144,12 @@ impl TextKindsFile {
         }
         Ok(file)
     }
+
+    /// Returns the entries, in the order of the file.
+    #[must_use]
+    pub fn fields(&self) -> &[TextKindEntry] {
+        &self.fields
+    }
 }
 
 /// The kind of each field `file` names, by the struct and the field's wire name as serde
@@ -148,6 +157,8 @@ impl TextKindsFile {
 type Resolved = BTreeMap<(TypeId, String), TextKind>;
 
 /// Finds the field each entry of `file` names in `model`, checks it, and gives it its kind.
+/// A struct with a required field of a kind whose type has no `Default`
+/// ([`TextKind::has_default`]) then derives none, and so does each struct that requires it.
 ///
 /// `pages` holds the types that have a reference page; `None` when the generation was given no
 /// documentation pages, and then no entry's page is checked.
@@ -212,5 +223,6 @@ pub(super) fn apply(
             field.text_kind = resolved.get(&(id, field.serde_name())).copied();
         }
     }
+    model.mark_defaults();
     Ok(())
 }

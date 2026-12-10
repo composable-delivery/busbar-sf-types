@@ -1,17 +1,21 @@
 //! Text of a known kind: the types that stand in place of `String` in a field whose text the
-//! reference page of its type states is the name of an object, the path of a field or a
+//! reference page of its type states is the name of an object, the name of a field or a
 //! formula.
 //!
-//! | Type | The text is | Example |
-//! |---|---|---|
-//! | [`ObjectName`] | the API name of an object | `Invoice__c` |
-//! | [`FieldPath`] | an object, a `.`, and a field of it | `Account.Industry` |
-//! | [`Formula`] | one formula | `Amount > 1000` |
+//! The page states what the text names. Where it does not also state the form of a field's
+//! name, the form `Object.Field` of a [`FieldPath`] rests on the documents of the retrieves
+//! this crate is tested against, every one of which has it.
 //!
-//! Each type holds the text exactly as a document writes it, reads and writes as a string, and
-//! refuses no text: a retrieved document is read whatever it holds. The type says what the
-//! platform takes the text to be. It does not check that the object or field exists, or that a
-//! formula compiles.
+//! | Type | The text is | Example | Accepts |
+//! |---|---|---|---|
+//! | [`ObjectName`] | the API name of an object | `Invoice__c` | an API name ([`API_NAME_PATTERN`]) |
+//! | [`FieldPath`] | an object, a `.`, and a field of it | `Account.Industry` | two API names joined by one `.` ([`FIELD_PATH_PATTERN`]) |
+//! | [`Formula`] | one formula | `Amount > 1000` | every text |
+//!
+//! An [`ObjectName`] and a [`FieldPath`] are made by parsing, and a text that does not have
+//! the form is refused, in a document as in code: a document whose element holds one is not
+//! read. An optional field of either reads an empty element as absent. No type checks that an org has the object or the field, or that a formula compiles.
+//! Each holds the text exactly as given and reads and writes as a string.
 //!
 //! The descriptor of a field of one of these types has the matching
 //! [`TextKind`](crate::descriptor::TextKind) as its
@@ -22,26 +26,23 @@
 //! ```
 //! use busbar_sf_types::text::{FieldPath, ObjectName};
 //!
-//! let object = ObjectName::from("Invoice__c");
+//! let object: ObjectName = "Invoice__c".parse()?;
 //! assert_eq!(object.as_str(), "Invoice__c");
 //!
-//! let path = FieldPath::from("Account.Industry");
-//! assert_eq!(path.object(), Some("Account"));
-//! assert_eq!(path.field(), Some("Industry"));
+//! let path: FieldPath = "Account.Industry".parse()?;
+//! assert_eq!(path.object(), "Account");
+//! assert_eq!(path.field(), "Industry");
+//!
+//! assert!("Account Industry".parse::<FieldPath>().is_err());
+//! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 
-/// Implements, for a type that is one `String` named `text`, the conversions and comparisons
-/// every type of this module has.
+/// Implements, for a type that holds its text in a `String` named `text`, the reads,
+/// conversions to text and comparisons every type of this module has.
 macro_rules! text_type {
     ($name:ident) => {
         impl $name {
-            /// Returns the value that holds `text`, unchanged.
-            #[must_use]
-            pub fn new(text: impl Into<String>) -> Self {
-                Self { text: text.into() }
-            }
-
-            /// Returns the text, as the document wrote it.
+            /// Returns the text, as given.
             #[must_use]
             pub fn as_str(&self) -> &str {
                 &self.text
@@ -55,6 +56,7 @@ macro_rules! text_type {
         }
 
         impl std::fmt::Display for $name {
+            /// Writes the text as given.
             fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
                 f.write_str(&self.text)
             }
@@ -63,20 +65,6 @@ macro_rules! text_type {
         impl AsRef<str> for $name {
             fn as_ref(&self) -> &str {
                 &self.text
-            }
-        }
-
-        impl From<String> for $name {
-            fn from(text: String) -> Self {
-                Self { text }
-            }
-        }
-
-        impl From<&str> for $name {
-            fn from(text: &str) -> Self {
-                Self {
-                    text: text.to_owned(),
-                }
             }
         }
 
@@ -99,11 +87,14 @@ macro_rules! text_type {
         }
     };
 }
+use text_type;
 
+mod api_name;
 mod field_path;
 mod formula;
 mod object_name;
 
-pub use field_path::FieldPath;
+pub use api_name::{ApiNameError, API_NAME_PATTERN};
+pub use field_path::{FieldPath, ParseFieldPathError, FIELD_PATH_PATTERN};
 pub use formula::Formula;
-pub use object_name::ObjectName;
+pub use object_name::{ObjectName, ParseObjectNameError};

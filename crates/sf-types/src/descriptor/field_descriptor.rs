@@ -302,8 +302,10 @@ pub enum ListSemantics {
 /// What the text of a string field is, as the reference page of its type states it.
 ///
 /// A field of a kind has the Rust type of [`text`](crate::text) that the kind names. The type
-/// holds the text exactly as a document writes it and refuses none: the kind says what the
-/// platform takes the text to be, not that a given document's text is well formed.
+/// holds the text exactly as a document writes it. The types of an object name and of a field
+/// path refuse a text that does not have their form; the type of a formula accepts every
+/// text. The page states what the text names; [`text`](crate::text) says what the form of a
+/// field path rests on.
 ///
 /// The set grows with the kinds the generator's text kinds file states, so the enum is
 /// non-exhaustive and a `match` on it outside this crate needs a wildcard arm.

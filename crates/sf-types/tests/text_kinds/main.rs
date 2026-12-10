@@ -1,11 +1,10 @@
 //! Reads every value of each field that has a
 //! [`TextKind`](busbar_sf_types::descriptor::TextKind) in the retrieves of one org at three API
-//! versions, and checks that the value has the form the kind states.
+//! versions, and parses each as the type of its kind.
 //!
-//! - An [`ObjectName`](busbar_sf_types::text::ObjectName) is an API name. It need not name an
-//!   object the corpus holds: a permission set of the retrieves names a custom object that
-//!   they do not hold.
-//! - A [`FieldPath`](busbar_sf_types::text::FieldPath) is two API names joined by one `.`.
+//! - An [`ObjectName`] is an API name. It need not name an object the corpus holds: a
+//!   permission set of the retrieves names a custom object that they do not hold.
+//! - A [`FieldPath`] is two API names joined by one `.`.
 //! - A [`Formula`](busbar_sf_types::text::Formula) is any text: the corpus says only that the
 //!   field is read.
 //!
@@ -16,6 +15,7 @@
 mod corpus_files;
 
 use busbar_sf_types::descriptor::{catalog, FieldTarget, TextKind, TypeDescriptor};
+use busbar_sf_types::text::{FieldPath, ObjectName};
 use corpus_files::{corpus_documents, CorpusDocument, CORPORA};
 use quick_xml::events::Event;
 use quick_xml::Reader;
@@ -123,17 +123,8 @@ fn values(document: &CorpusDocument, descriptor: &'static TypeDescriptor) -> Vec
     }
 }
 
-/// Returns whether `text` is an API name: an ASCII letter, then ASCII letters, digits and `_`.
-fn is_api_name(text: &str) -> bool {
-    let mut characters = text.chars();
-    characters
-        .next()
-        .is_some_and(|first| first.is_ascii_alphabetic())
-        && characters.all(|character| character.is_ascii_alphanumeric() || character == '_')
-}
-
 #[test]
-fn every_value_of_a_field_with_a_kind_has_the_form_of_the_kind() {
+fn every_value_of_a_field_with_a_kind_parses_as_the_type_of_the_kind() {
     let mut found = Vec::new();
     let mut wrong = Vec::new();
     let mut by_field: BTreeMap<(String, TextKind), usize> = BTreeMap::new();
@@ -148,28 +139,31 @@ fn every_value_of_a_field_with_a_kind_has_the_form_of_the_kind() {
                 *by_field
                     .entry((value.field.clone(), value.kind))
                     .or_default() += 1;
-                let well_formed = match value.kind {
+                let refusal = match value.kind {
                     TextKind::ObjectName => {
                         object_names += 1;
-                        is_api_name(&value.text)
+                        value
+                            .text
+                            .parse::<ObjectName>()
+                            .err()
+                            .map(|error| error.to_string())
                     }
                     TextKind::FieldPath => {
                         field_paths += 1;
-                        value.text.split_once('.').is_some_and(|(object, field)| {
-                            is_api_name(object) && is_api_name(field)
-                        })
+                        value
+                            .text
+                            .parse::<FieldPath>()
+                            .err()
+                            .map(|error| error.to_string())
                     }
                     TextKind::Formula => {
                         formulas += 1;
-                        true
+                        None
                     }
                     other => panic!("the test does not know the kind {other:?}"),
                 };
-                if !well_formed {
-                    wrong.push(format!(
-                        "{}: {} {:?} is not a {:?}",
-                        document.path, value.field, value.text, value.kind
-                    ));
+                if let Some(refusal) = refusal {
+                    wrong.push(format!("{}: {}: {refusal}", document.path, value.field));
                 }
             }
         }

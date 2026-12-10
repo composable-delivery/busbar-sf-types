@@ -1177,6 +1177,7 @@ pub struct QuickAction {
     #[serde(
         rename = "targetObject",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub target_object: Option<crate::text::ObjectName>,

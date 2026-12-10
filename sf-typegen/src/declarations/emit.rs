@@ -13,7 +13,7 @@ use super::naming::screaming_snake_case;
 use super::overlays::Documentation;
 use super::placement::CROSS_CATEGORY;
 use super::versions::{Members, VersionTable};
-use super::{ListSemantics, Multiplicity, Presence, ScalarKind, TypeKind};
+use super::{ListSemantics, Multiplicity, Presence, ScalarKind, TextKind, TypeKind};
 use crate::api_versions::VersionRange;
 use proc_macro2::{Ident, Literal, Span, TokenStream};
 use quote::{format_ident, quote};
@@ -649,8 +649,9 @@ impl<'m> Emitter<'m> {
     }
 
     /// Whether an empty element of the optional `field` is its absent value: the field holds
-    /// one generated enum, number or boolean, which the XML deserializer refuses an empty
-    /// element for. A string takes the empty element as the empty string.
+    /// one generated enum, number, boolean, or string of a text kind whose type refuses the
+    /// empty text ([`TextKind::has_default`]), which the XML deserializer refuses an empty
+    /// element for. Any other string takes the empty element as the empty string.
     fn empty_is_absent(&self, field: &Field) -> bool {
         if field.multiplicity != Multiplicity::One || field.boxed {
             return false;
@@ -664,9 +665,10 @@ impl<'m> Emitter<'m> {
                 | ScalarKind::Decimal,
             ) => true,
             Target::Type(_) => self.is_generated_enum(field),
-            Target::Scalar(
-                ScalarKind::String | ScalarKind::TemporalValue | ScalarKind::XsiValue,
-            )
+            Target::Scalar(ScalarKind::String) => {
+                field.text_kind.is_some_and(|kind| !kind.has_default())
+            }
+            Target::Scalar(ScalarKind::TemporalValue | ScalarKind::XsiValue)
             | Target::Untyped(..) => false,
         }
     }
@@ -718,7 +720,8 @@ impl<'m> Emitter<'m> {
     ///
     /// One generated enum does not: its `Default` is its first declared value, which a document
     /// that omits the element does not state, so the document is refused for the missing field.
-    /// A type without a `Default` is refused the same way.
+    /// A type without a `Default` is refused the same way, the type of a text kind among them
+    /// ([`TextKind::has_default`](super::TextKind::has_default)).
     ///
     /// Only the field's own type is examined. A required field whose type is a struct with a
     /// `Default` reads as that `Default` when absent, even when the struct has a required enum
@@ -730,6 +733,9 @@ impl<'m> Emitter<'m> {
     fn absent_reads_as_default(&self, field: &Field) -> bool {
         match (&field.multiplicity, &field.target) {
             (Multiplicity::List | Multiplicity::Map, _) | (_, Target::Untyped(..)) => true,
+            (_, Target::Scalar(ScalarKind::String)) => {
+                field.text_kind.is_none_or(TextKind::has_default)
+            }
             (_, Target::Scalar(kind)) => *kind != ScalarKind::TemporalValue,
             (_, Target::Type(id)) => {
                 self.model.types[*id].default && !self.is_generated_enum(field)

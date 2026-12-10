@@ -22698,7 +22698,7 @@ impl crate::descriptor::Described for ProfileActionOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PROFILE_ACTION_OVERRIDE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProfileObjectPermissions {
     #[serde(
@@ -22736,7 +22736,7 @@ pub struct ProfileObjectPermissions {
         skip_serializing_if = "Option::is_none"
     )]
     pub modify_all_records: Option<bool>,
-    #[serde(rename = "object", default)]
+    #[serde(rename = "object")]
     pub object: crate::text::ObjectName,
     #[serde(
         rename = "viewAllFields",
