@@ -1,33 +1,40 @@
 //! Changes of the text that leave the content as it was do not change the digests.
 
-use super::{against_workflow, digests_as, edited, WORKFLOW};
+use super::{
+    against_retrieved_workflow, against_workflow, digests_as, edited, edited_retrieved,
+    retrieved_workflow, WORKFLOW,
+};
 use busbar_sf_types::canonical::{Comparison, Options};
 use busbar_sf_types::descriptor::Described;
 use busbar_sf_types::metadata::lwc::LightningComponentBundle;
 
 #[test]
 fn the_same_text_is_the_same() {
-    assert_eq!(against_workflow(WORKFLOW), Comparison::Same);
+    assert_eq!(
+        against_retrieved_workflow(&retrieved_workflow()),
+        Comparison::Same
+    );
 }
 
 #[test]
 fn white_space_between_elements_comments_and_the_declaration_do_not_count() {
-    let compact: String = WORKFLOW
+    let retrieved = retrieved_workflow();
+    let compact: String = retrieved
         .lines()
         .map(str::trim)
         .collect::<Vec<_>>()
         .join("")
         .replace(r#"<?xml version="1.0" encoding="UTF-8"?>"#, "");
-    assert_eq!(against_workflow(&compact), Comparison::Same);
+    assert_eq!(against_retrieved_workflow(&compact), Comparison::Same);
 
-    let commented = edited("<alerts>", "<!-- an alert --><?tool hint?><alerts>");
-    assert_eq!(against_workflow(&commented), Comparison::Same);
+    let commented = edited_retrieved("<alerts>", "<!-- an alert --><?tool hint?><alerts>");
+    assert_eq!(against_retrieved_workflow(&commented), Comparison::Same);
 }
 
 #[test]
 fn ends_of_lines_are_read_as_line_feeds() {
     assert_eq!(
-        against_workflow(&WORKFLOW.replace('\n', "\r\n")),
+        against_retrieved_workflow(&retrieved_workflow().replace('\n', "\r\n")),
         Comparison::Same
     );
 }
@@ -53,7 +60,7 @@ fn the_items_of_a_list_with_other_elements_between_them_are_one_list() {
 #[test]
 fn a_namespace_prefix_does_not_count() {
     let mut prefixed = String::new();
-    let mut rest = WORKFLOW.replace("<Workflow xmlns=", "<Workflow xmlns:md=");
+    let mut rest = retrieved_workflow().replace("<Workflow xmlns=", "<Workflow xmlns:md=");
     while let Some(at) = rest.find('<') {
         prefixed.push_str(&rest[..=at]);
         rest = rest[at + 1..].to_owned();
@@ -67,16 +74,17 @@ fn a_namespace_prefix_does_not_count() {
     }
     prefixed.push_str(&rest);
     assert!(prefixed.contains("<md:criteriaItems>"));
-    assert_eq!(against_workflow(&prefixed), Comparison::Same);
+    assert_eq!(against_retrieved_workflow(&prefixed), Comparison::Same);
 }
 
 #[test]
 fn the_namespace_of_the_root_element_counts() {
-    let none = WORKFLOW.replace(r#" xmlns="http://soap.sforce.com/2006/04/metadata""#, "");
+    let retrieved = retrieved_workflow();
+    let none = retrieved.replace(r#" xmlns="http://soap.sforce.com/2006/04/metadata""#, "");
     assert!(!none.contains("xmlns"));
-    assert_eq!(against_workflow(&none), Comparison::Different);
-    let other = WORKFLOW.replace("2006/04/metadata", "2006/04/other");
-    assert_eq!(against_workflow(&other), Comparison::Different);
+    assert_eq!(against_retrieved_workflow(&none), Comparison::Different);
+    let other = retrieved.replace("2006/04/metadata", "2006/04/other");
+    assert_eq!(against_retrieved_workflow(&other), Comparison::Different);
 }
 
 #[test]

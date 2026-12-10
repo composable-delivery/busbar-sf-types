@@ -1,7 +1,7 @@
 //! A child held in its parent's document has the digests of the same child written as a
 //! document of its own.
 
-use super::{digests_as, parse, WORKFLOW};
+use super::{digests_as, parse, retrieved_workflow, WORKFLOW};
 use busbar_sf_types::canonical::{self, Comparison, Options, ProblemKind};
 use busbar_sf_types::descriptor::Described;
 use busbar_sf_types::metadata::automation::{Workflow, WorkflowAlert};
@@ -60,16 +60,17 @@ fn a_child_with_a_problem_does_not_hide_the_others() {
 
 #[test]
 fn a_field_that_holds_no_components_is_refused() {
+    let retrieved = retrieved_workflow();
     let rules = canonical::digest_children(
-        &parse(WORKFLOW),
+        &parse(&retrieved),
         Workflow::DESCRIPTOR,
         "rules",
         &Options::new(),
     )
     .expect("rules hold components");
-    assert_eq!(rules.len(), 1);
+    assert_eq!(rules.len(), 2);
     let rule = canonical::digest_children(
-        &parse(WORKFLOW),
+        &parse(&retrieved),
         Workflow::DESCRIPTOR,
         "nothing",
         &Options::new(),

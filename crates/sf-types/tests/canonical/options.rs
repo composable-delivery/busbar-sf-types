@@ -1,6 +1,6 @@
 //! Leaving elements out and substituting the text of a field.
 
-use super::{digests_as, edited, parse, WORKFLOW};
+use super::{digests_as, edited, edited_retrieved, parse, retrieved_workflow, WORKFLOW};
 use busbar_sf_types::canonical::{
     self, child_element_names, Comparison, Normalizer, Options, OptionsError, ProblemKind,
 };
@@ -41,22 +41,27 @@ fn unspaced(tag: &'static str) -> Options {
 
 #[test]
 fn a_substituted_field_is_compared_by_its_normal_form() {
-    let respaced = edited("Amount__c + Tax__c", "Amount__c+Tax__c");
+    let retrieved = retrieved_workflow();
+    let respaced = edited_retrieved(
+        "Acknowledgment_Status__c) = $Label",
+        "Acknowledgment_Status__c)=$Label",
+    );
     let plain = Options::new();
-    let a = digests_as(WORKFLOW, Workflow::DESCRIPTOR, &plain);
+    let a = digests_as(&retrieved, Workflow::DESCRIPTOR, &plain);
     let b = digests_as(&respaced, Workflow::DESCRIPTOR, &plain);
     assert_eq!(a.compare(&b), Comparison::Different);
 
     let options = unspaced("unspaced-v1");
-    let a = digests_as(WORKFLOW, Workflow::DESCRIPTOR, &options);
+    let a = digests_as(&retrieved, Workflow::DESCRIPTOR, &options);
     let b = digests_as(&respaced, Workflow::DESCRIPTOR, &options);
     assert_eq!(a.compare(&b), Comparison::Same);
 }
 
 #[test]
 fn the_tag_of_a_normaliser_is_part_of_the_form() {
-    let first = digests_as(WORKFLOW, Workflow::DESCRIPTOR, &unspaced("unspaced-v1"));
-    let second = digests_as(WORKFLOW, Workflow::DESCRIPTOR, &unspaced("unspaced-v2"));
+    let retrieved = retrieved_workflow();
+    let first = digests_as(&retrieved, Workflow::DESCRIPTOR, &unspaced("unspaced-v1"));
+    let second = digests_as(&retrieved, Workflow::DESCRIPTOR, &unspaced("unspaced-v2"));
     assert_ne!(first.ordered(), second.ordered());
     assert_ne!(first.order_free(), second.order_free());
     assert_eq!(first.compare(&second), Comparison::DifferentBasis);
@@ -67,9 +72,13 @@ fn a_normaliser_that_refuses_the_text_is_a_problem() {
     let options = Options::new()
         .substitute(WorkflowRule::DESCRIPTOR, "formula", Refusing)
         .expect("formula holds text");
-    let error = canonical::digest(&parse(WORKFLOW), Workflow::DESCRIPTOR, &options)
-        .expect_err("the normaliser refuses");
-    assert_eq!(error.problems()[0].path(), "Workflow/rules[0]/formula");
+    let error = canonical::digest(
+        &parse(&retrieved_workflow()),
+        Workflow::DESCRIPTOR,
+        &options,
+    )
+    .expect_err("the normaliser refuses");
+    assert_eq!(error.problems()[0].path(), "Workflow/rules[1]/formula");
     assert_eq!(
         error.problems()[0].kind(),
         &ProblemKind::NormalizerRefused {
