@@ -43,6 +43,7 @@ pub(crate) static WORKFLOW_FLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -53,6 +54,7 @@ pub(crate) static WORKFLOW_FLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow",
@@ -63,6 +65,7 @@ pub(crate) static WORKFLOW_FLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_inputs",
@@ -73,6 +76,7 @@ pub(crate) static WORKFLOW_FLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescri
                     &WORKFLOW_FLOW_ACTION_PARAMETER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -83,6 +87,7 @@ pub(crate) static WORKFLOW_FLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -93,6 +98,7 @@ pub(crate) static WORKFLOW_FLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "protected",
@@ -103,6 +109,7 @@ pub(crate) static WORKFLOW_FLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -145,6 +152,7 @@ pub(crate) static WORKFLOW_FLOW_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -155,6 +163,7 @@ pub(crate) static WORKFLOW_FLOW_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

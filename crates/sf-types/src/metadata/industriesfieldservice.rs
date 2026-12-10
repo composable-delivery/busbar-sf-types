@@ -41,6 +41,7 @@ pub(crate) static INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_automotive_service_campaign_management",
@@ -51,6 +52,7 @@ pub(crate) static INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_industries_field_service",
@@ -61,6 +63,7 @@ pub(crate) static INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

@@ -31,6 +31,7 @@ pub(crate) static BLDG_ENRGY_INTENSITY_CNFG_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "building_energy_intensity_type",
@@ -41,6 +42,7 @@ pub(crate) static BLDG_ENRGY_INTENSITY_CNFG_DESCRIPTOR: crate::descriptor::TypeD
                     &BUILDING_ENERGY_INTENSITY_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type",
@@ -51,6 +53,7 @@ pub(crate) static BLDG_ENRGY_INTENSITY_CNFG_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -197,6 +200,7 @@ pub(crate) static FUEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -207,6 +211,7 @@ pub(crate) static FUEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -217,6 +222,7 @@ pub(crate) static FUEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -227,6 +233,7 @@ pub(crate) static FUEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_stationary_asset_fuel",
@@ -237,6 +244,7 @@ pub(crate) static FUEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_vehicle_asset_fuel",
@@ -247,6 +255,7 @@ pub(crate) static FUEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -257,6 +266,7 @@ pub(crate) static FUEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -319,6 +329,7 @@ pub(crate) static FUEL_TYPE_SUSTN_UOM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fuel_type",
@@ -329,6 +340,7 @@ pub(crate) static FUEL_TYPE_SUSTN_UOM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -339,6 +351,7 @@ pub(crate) static FUEL_TYPE_SUSTN_UOM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -349,6 +362,7 @@ pub(crate) static FUEL_TYPE_SUSTN_UOM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unit_of_measure",
@@ -359,6 +373,7 @@ pub(crate) static FUEL_TYPE_SUSTN_UOM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -467,6 +482,7 @@ pub(crate) static STNRY_ASSET_ENV_SRC_CNFG_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type",
@@ -477,6 +493,7 @@ pub(crate) static STNRY_ASSET_ENV_SRC_CNFG_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "stationary_asset_type",
@@ -487,6 +504,7 @@ pub(crate) static STNRY_ASSET_ENV_SRC_CNFG_DESCRIPTOR: crate::descriptor::TypeDe
                     &STATIONARY_ASSET_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -578,6 +596,7 @@ pub(crate) static SUSTAINABILITY_UOM_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -588,6 +607,7 @@ pub(crate) static SUSTAINABILITY_UOM_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_product_uom",
@@ -598,6 +618,7 @@ pub(crate) static SUSTAINABILITY_UOM_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -608,6 +629,7 @@ pub(crate) static SUSTAINABILITY_UOM_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_stationary_asset_uom",
@@ -618,6 +640,7 @@ pub(crate) static SUSTAINABILITY_UOM_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_vehicle_asset_uom",
@@ -628,6 +651,7 @@ pub(crate) static SUSTAINABILITY_UOM_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_waste_uom",
@@ -638,6 +662,7 @@ pub(crate) static SUSTAINABILITY_UOM_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -648,6 +673,7 @@ pub(crate) static SUSTAINABILITY_UOM_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unit_type",
@@ -658,6 +684,7 @@ pub(crate) static SUSTAINABILITY_UOM_DESCRIPTOR: crate::descriptor::TypeDescript
                     &UNIT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -733,6 +760,7 @@ pub(crate) static SUSTN_UOM_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversion_factor",
@@ -743,6 +771,7 @@ pub(crate) static SUSTN_UOM_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fuel_type",
@@ -753,6 +782,7 @@ pub(crate) static SUSTN_UOM_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -763,6 +793,7 @@ pub(crate) static SUSTN_UOM_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -773,6 +804,7 @@ pub(crate) static SUSTN_UOM_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_uom",
@@ -783,6 +815,7 @@ pub(crate) static SUSTN_UOM_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_uom",
@@ -793,6 +826,7 @@ pub(crate) static SUSTN_UOM_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "uoms_key",
@@ -803,6 +837,7 @@ pub(crate) static SUSTN_UOM_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -916,6 +951,7 @@ pub(crate) static VEHICLE_ASSET_EMSSN_SRC_CNFG_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type",
@@ -926,6 +962,7 @@ pub(crate) static VEHICLE_ASSET_EMSSN_SRC_CNFG_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "vehicle_asset_type",
@@ -936,6 +973,7 @@ pub(crate) static VEHICLE_ASSET_EMSSN_SRC_CNFG_DESCRIPTOR: crate::descriptor::Ty
                     &VEHICLE_ASSET_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

@@ -405,6 +405,7 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "app_domain",
@@ -415,6 +416,7 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     &FINANCIAL_APP_DOMAIN_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -425,6 +427,7 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -435,6 +438,7 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -445,6 +449,7 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform_type",
@@ -455,6 +460,7 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     &FINANCIAL_APP_PLATFORM_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tabs",
@@ -465,6 +471,7 @@ pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     &FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -523,6 +530,7 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     &FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_label",
@@ -533,6 +541,7 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_order",
@@ -541,6 +550,7 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_level",
@@ -551,6 +561,7 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     &FINANCIAL_APP_TAB_LEVEL_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_type",
@@ -561,6 +572,7 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     &FINANCIAL_APP_TAB_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -616,6 +628,7 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_type",
@@ -626,6 +639,7 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor
                     &FINANCIAL_APP_COMPONENT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_order",
@@ -634,6 +648,7 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_visible",
@@ -644,6 +659,7 @@ pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -698,6 +714,7 @@ pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_properties",
@@ -708,6 +725,7 @@ pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_type",
@@ -718,6 +736,7 @@ pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descripto
                     &FINANCIAL_APP_COMPONENT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_default",
@@ -728,6 +747,7 @@ pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -738,6 +758,7 @@ pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -791,6 +812,7 @@ pub(crate) static FINANCIAL_EVALUATION_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -801,6 +823,7 @@ pub(crate) static FINANCIAL_EVALUATION_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -811,6 +834,7 @@ pub(crate) static FINANCIAL_EVALUATION_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "root_object",
@@ -821,6 +845,7 @@ pub(crate) static FINANCIAL_EVALUATION_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

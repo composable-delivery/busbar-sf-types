@@ -55,6 +55,7 @@ pub(crate) static CAMPAIGN_INFLUENCE_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -65,6 +66,7 @@ pub(crate) static CAMPAIGN_INFLUENCE_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_default_model",
@@ -75,6 +77,7 @@ pub(crate) static CAMPAIGN_INFLUENCE_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_model_locked",
@@ -85,6 +88,7 @@ pub(crate) static CAMPAIGN_INFLUENCE_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "model_description",
@@ -95,6 +99,7 @@ pub(crate) static CAMPAIGN_INFLUENCE_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -105,6 +110,7 @@ pub(crate) static CAMPAIGN_INFLUENCE_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_preference",
@@ -115,6 +121,7 @@ pub(crate) static CAMPAIGN_INFLUENCE_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -158,6 +165,7 @@ pub(crate) static MARKET_SEGMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -199,6 +207,7 @@ pub(crate) static MARKET_SEGMENT_ACTIVATION_DESCRIPTOR: crate::descriptor::TypeD
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -268,6 +277,7 @@ pub(crate) static MARKET_SEGMENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "additional_metadata",
@@ -278,6 +288,7 @@ pub(crate) static MARKET_SEGMENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exclude_criteria",
@@ -288,6 +299,7 @@ pub(crate) static MARKET_SEGMENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "include_criteria",
@@ -298,6 +310,7 @@ pub(crate) static MARKET_SEGMENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -308,6 +321,7 @@ pub(crate) static MARKET_SEGMENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "segment_on",
@@ -318,6 +332,7 @@ pub(crate) static MARKET_SEGMENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "segment_type",
@@ -328,6 +343,7 @@ pub(crate) static MARKET_SEGMENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &MARKET_SEGMENT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -475,6 +491,7 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_DEF_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -485,6 +502,7 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_DEF_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -495,6 +513,7 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_DEF_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -505,6 +524,7 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_DEF_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_type",
@@ -515,6 +535,7 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_DEF_DESCRIPTOR: crate::descriptor::T
                     &MKT_HIERARCHY_GROUP_USAGE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -575,6 +596,7 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_NODE_DEF_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -585,6 +607,7 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_NODE_DEF_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -595,6 +618,7 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_NODE_DEF_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "marketing_hier_group_def",
@@ -605,6 +629,7 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_NODE_DEF_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "marketing_hier_node_def",
@@ -615,6 +640,7 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_NODE_DEF_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_rules",
@@ -625,6 +651,7 @@ pub(crate) static MARKETING_HIERARCHY_GROUP_NODE_DEF_DESCRIPTOR: crate::descript
                     &MKT_HIER_GRP_NODE_RULE_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -689,6 +716,7 @@ pub(crate) static MARKETING_HIERARCHY_NODE_DEF_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -699,6 +727,7 @@ pub(crate) static MARKETING_HIERARCHY_NODE_DEF_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -709,6 +738,7 @@ pub(crate) static MARKETING_HIERARCHY_NODE_DEF_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -719,6 +749,7 @@ pub(crate) static MARKETING_HIERARCHY_NODE_DEF_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -727,6 +758,7 @@ pub(crate) static MARKETING_HIERARCHY_NODE_DEF_DESCRIPTOR: crate::descriptor::Ty
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "associated_object_type",
@@ -737,6 +769,7 @@ pub(crate) static MARKETING_HIERARCHY_NODE_DEF_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -805,6 +838,7 @@ pub(crate) static MKT_CALC_INSIGHT_OBJECT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "builder_expression",
@@ -815,6 +849,7 @@ pub(crate) static MKT_CALC_INSIGHT_OBJECT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "creation_type",
@@ -825,6 +860,7 @@ pub(crate) static MKT_CALC_INSIGHT_OBJECT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     &crate::common::CALCULATED_INSIGHT_CREATION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -835,6 +871,7 @@ pub(crate) static MKT_CALC_INSIGHT_OBJECT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression",
@@ -845,6 +882,7 @@ pub(crate) static MKT_CALC_INSIGHT_OBJECT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -855,6 +893,7 @@ pub(crate) static MKT_CALC_INSIGHT_OBJECT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -940,6 +979,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_type",
@@ -950,6 +990,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &MKT_DATA_CONNECTION_ACCESS_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "base_connection",
@@ -960,6 +1001,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connection_method",
@@ -970,6 +1012,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &MKT_DATA_CONNECTION_METHOD_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connection_status",
@@ -980,6 +1023,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &MKT_DATA_CONNECTION_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector_name",
@@ -990,6 +1034,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "credentials",
@@ -1000,6 +1045,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &MKT_DATA_CONNECTION_CRED_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_record_identifier",
@@ -1010,6 +1056,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_activity_enabled",
@@ -1020,6 +1067,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_sentos_enabled",
@@ -1030,6 +1078,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1040,6 +1089,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -1050,6 +1100,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &MKT_DATA_CONNECTION_PARAM_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_auto_create_policies",
@@ -1060,6 +1111,7 @@ pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1172,6 +1224,7 @@ pub(crate) static MKT_DATA_CONNECTION_CRED_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "credential_name",
@@ -1182,6 +1235,7 @@ pub(crate) static MKT_DATA_CONNECTION_CRED_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1192,6 +1246,7 @@ pub(crate) static MKT_DATA_CONNECTION_CRED_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1301,6 +1356,7 @@ pub(crate) static MKT_DATA_CONNECTION_PARAM_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "param_name",
@@ -1311,6 +1367,7 @@ pub(crate) static MKT_DATA_CONNECTION_PARAM_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1321,6 +1378,7 @@ pub(crate) static MKT_DATA_CONNECTION_PARAM_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1368,6 +1426,7 @@ pub(crate) static MKT_DATA_CONNECTION_SRC_PARAM_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "param_name",
@@ -1378,6 +1437,7 @@ pub(crate) static MKT_DATA_CONNECTION_SRC_PARAM_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1388,6 +1448,7 @@ pub(crate) static MKT_DATA_CONNECTION_SRC_PARAM_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1575,6 +1636,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "creation_type",
@@ -1585,6 +1647,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &crate::common::DEFINITION_CREATION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "datatype",
@@ -1595,6 +1658,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_format",
@@ -1605,6 +1669,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_name",
@@ -1615,6 +1680,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_data_required",
@@ -1625,6 +1691,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "length",
@@ -1633,6 +1700,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1643,6 +1711,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "precision",
@@ -1651,6 +1720,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_index_order",
@@ -1659,6 +1729,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scale",
@@ -1667,6 +1738,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -1675,6 +1747,7 @@ pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1734,6 +1807,7 @@ pub(crate) static MKT_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connector",
@@ -1744,6 +1818,7 @@ pub(crate) static MKT_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "creation_type",
@@ -1754,6 +1829,7 @@ pub(crate) static MKT_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::common::DEFINITION_CREATION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_source",
@@ -1764,6 +1840,7 @@ pub(crate) static MKT_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_source_object",
@@ -1774,6 +1851,7 @@ pub(crate) static MKT_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1784,6 +1862,7 @@ pub(crate) static MKT_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mkt_data_tran_fields",
@@ -1794,6 +1873,7 @@ pub(crate) static MKT_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescri
                     &MKT_DATA_TRAN_FIELD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_category",
@@ -1804,6 +1884,7 @@ pub(crate) static MKT_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1854,6 +1935,7 @@ pub(crate) static MKT_DATALAKE_SRC_KEY_QUALIFIER_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1864,6 +1946,7 @@ pub(crate) static MKT_DATALAKE_SRC_KEY_QUALIFIER_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1874,6 +1957,7 @@ pub(crate) static MKT_DATALAKE_SRC_KEY_QUALIFIER_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1934,6 +2018,7 @@ pub(crate) static MKT_HIER_GRP_NODE_RULE_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -1944,6 +2029,7 @@ pub(crate) static MKT_HIER_GRP_NODE_RULE_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_hier_group_node",
@@ -1954,6 +2040,7 @@ pub(crate) static MKT_HIER_GRP_NODE_RULE_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "validation_error_message",
@@ -1964,6 +2051,7 @@ pub(crate) static MKT_HIER_GRP_NODE_RULE_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

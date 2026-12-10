@@ -10,7 +10,8 @@ use serde::Serialize;
 /// `BTreeMap<String, _>`, around the [`FieldTarget`]. `Option<Vec<T>>` is optional and a list.
 ///
 /// A list also has [`ListSemantics`]: whether the order of its items, or a key of each, is
-/// known to say what the list holds.
+/// known to say what the list holds. A string field may have a [`TextKind`]: what its text
+/// is, and the type of [`text`](crate::text) that stands in place of `String`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldDescriptor {
@@ -20,6 +21,7 @@ pub struct FieldDescriptor {
     pub(crate) multiplicity: Multiplicity,
     pub(crate) target: FieldTarget,
     pub(crate) list_semantics: Option<ListSemantics>,
+    pub(crate) text_kind: Option<TextKind>,
 }
 
 /// Builds a field descriptor in a `const` or `static`, as
@@ -49,6 +51,7 @@ impl FieldDescriptor {
             multiplicity,
             target,
             list_semantics,
+            text_kind: None,
         }
     }
 
@@ -85,6 +88,45 @@ impl FieldDescriptor {
         );
         Self {
             list_semantics: Some(semantics),
+            ..self
+        }
+    }
+
+    /// Sets [`text_kind`](Self::text_kind).
+    ///
+    /// # Panics
+    ///
+    /// Panics when the field does not hold [`ScalarKind::String`], or is a
+    /// [`Multiplicity::Map`]. For a descriptor built in a `const` or a `static`, that is a
+    /// compile error.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use busbar_sf_types::descriptor::{
+    ///     FieldDescriptor, FieldTarget, Multiplicity, Presence, ScalarKind, TextKind,
+    /// };
+    ///
+    /// static OBJECT: FieldDescriptor = FieldDescriptor::new(
+    ///     "object",
+    ///     "object",
+    ///     Presence::Required,
+    ///     Multiplicity::One,
+    ///     FieldTarget::Scalar(ScalarKind::String),
+    /// )
+    /// .with_text_kind(TextKind::ObjectName);
+    ///
+    /// assert_eq!(OBJECT.text_kind(), Some(TextKind::ObjectName));
+    /// ```
+    #[must_use]
+    pub const fn with_text_kind(self, kind: TextKind) -> Self {
+        assert!(
+            matches!(self.target, FieldTarget::Scalar(ScalarKind::String))
+                && !matches!(self.multiplicity, Multiplicity::Map),
+            "only a string or a list of strings has a text kind"
+        );
+        Self {
+            text_kind: Some(kind),
             ..self
         }
     }
@@ -151,6 +193,17 @@ impl FieldDescriptor {
     #[must_use]
     pub const fn list_semantics(&self) -> Option<ListSemantics> {
         self.list_semantics
+    }
+
+    /// Returns what the text of the field is, when a reference page states it: the name of an
+    /// object, the path of a field or a formula.
+    ///
+    /// `None` for a field that does not hold [`ScalarKind::String`], and for a string field no
+    /// entry of the generator's text kinds names. The Rust type of a field with a kind is the
+    /// type of [`text`](crate::text) the kind names.
+    #[must_use]
+    pub const fn text_kind(&self) -> Option<TextKind> {
+        self.text_kind
     }
 
     /// Returns the descriptor of the generated type the field holds, or `None` when it holds a
@@ -246,6 +299,46 @@ pub enum ListSemantics {
     Unclassified,
 }
 
+/// What the text of a string field is, as the reference page of its type states it.
+///
+/// A field of a kind has the Rust type of [`text`](crate::text) that the kind names. The type
+/// holds the text exactly as a document writes it. The types of an object name and of a field
+/// path refuse a text that does not have their form; the type of a formula accepts every
+/// text. The page states what the text names; [`text`](crate::text) says what the form of a
+/// field path rests on.
+///
+/// The set grows with the kinds the generator's text kinds file states, so the enum is
+/// non-exhaustive and a `match` on it outside this crate needs a wildcard arm.
+///
+/// # Examples
+///
+/// ```
+/// # #[cfg(feature = "objects")] {
+/// use busbar_sf_types::descriptor::{Described, TextKind};
+/// use busbar_sf_types::metadata::objects::CustomField;
+///
+/// let formula = CustomField::DESCRIPTOR.field("formula").expect("CustomField has formula");
+/// assert_eq!(formula.text_kind(), Some(TextKind::Formula));
+/// let label = CustomField::DESCRIPTOR.field("label").expect("CustomField has label");
+/// assert_eq!(label.text_kind(), None);
+/// # }
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+#[non_exhaustive]
+pub enum TextKind {
+    /// The API name of an object, such as `Account` or `Invoice__c` (Rust
+    /// [`ObjectName`](crate::text::ObjectName)).
+    ObjectName,
+    /// The API name of an object, a `.`, and the API name of a field of it, such as
+    /// `Account.Industry` (Rust [`FieldPath`](crate::text::FieldPath)).
+    FieldPath,
+    /// One formula of the platform's formula language (Rust
+    /// [`Formula`](crate::text::Formula)).
+    Formula,
+}
+
 /// What each value of a field is: another generated type, a scalar, or untyped JSON.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -271,7 +364,8 @@ pub enum FieldTarget {
 #[serde(rename_all = "snake_case")]
 #[non_exhaustive]
 pub enum ScalarKind {
-    /// Text (`string`, Rust `String`).
+    /// Text (`string`, Rust `String`, or the type of the field's
+    /// [`text_kind`](FieldDescriptor::text_kind) when it has one).
     String,
     /// A boolean (`boolean`, Rust `bool`).
     Boolean,

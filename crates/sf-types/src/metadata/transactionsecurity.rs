@@ -116,6 +116,7 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_session",
@@ -126,6 +127,7 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "freeze_user",
@@ -136,6 +138,7 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "notifications",
@@ -146,6 +149,7 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                     &TRANSACTION_SECURITY_NOTIFICATION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "two_factor_authentication",
@@ -156,6 +160,7 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "use_step_up",
@@ -166,6 +171,7 @@ pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -327,6 +333,7 @@ pub(crate) static TRANSACTION_SECURITY_NOTIFICATION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "send_email",
@@ -337,6 +344,7 @@ pub(crate) static TRANSACTION_SECURITY_NOTIFICATION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user",
@@ -347,6 +355,7 @@ pub(crate) static TRANSACTION_SECURITY_NOTIFICATION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -458,6 +467,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action",
@@ -468,6 +478,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     &TRANSACTION_SECURITY_ACTION_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -478,6 +489,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_class",
@@ -488,6 +500,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "block_message",
@@ -498,6 +511,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_email_content",
@@ -508,6 +522,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -518,6 +533,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -528,6 +544,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_name",
@@ -538,6 +555,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     &TRANSACTION_SECURITY_EVENT_NAME_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_type",
@@ -548,6 +566,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     &MONITORED_EVENTS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_user",
@@ -558,6 +577,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow",
@@ -568,6 +588,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -578,6 +599,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resource_name",
@@ -588,6 +610,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -598,6 +621,7 @@ pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::Typ
                     &TXN_SECURITY_POLICY_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

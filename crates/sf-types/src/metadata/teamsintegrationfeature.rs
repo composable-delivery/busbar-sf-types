@@ -202,6 +202,7 @@ pub(crate) static SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "collab_application",
@@ -212,6 +213,7 @@ pub(crate) static SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR: crate::descriptor::T
                     &SRVC_MGMT_COLLAB_APP_CHANNEL_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -222,6 +224,7 @@ pub(crate) static SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -232,6 +235,7 @@ pub(crate) static SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -242,6 +246,7 @@ pub(crate) static SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ref_obj_rec_page_layout",
@@ -252,6 +257,7 @@ pub(crate) static SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ref_obj_record_type",
@@ -262,6 +268,7 @@ pub(crate) static SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reference_object",
@@ -272,6 +279,7 @@ pub(crate) static SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR: crate::descriptor::T
                     &SRVC_MGMT_COLLAB_APP_REF_OBJ_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_application",
@@ -282,6 +290,7 @@ pub(crate) static SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

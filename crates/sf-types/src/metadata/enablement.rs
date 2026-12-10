@@ -219,6 +219,7 @@ pub(crate) static ENABLEMENT_MEASURE_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -229,6 +230,7 @@ pub(crate) static ENABLEMENT_MEASURE_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -239,6 +241,7 @@ pub(crate) static ENABLEMENT_MEASURE_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -249,6 +252,7 @@ pub(crate) static ENABLEMENT_MEASURE_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_measure_object",
@@ -259,6 +263,7 @@ pub(crate) static ENABLEMENT_MEASURE_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     &ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -269,6 +274,7 @@ pub(crate) static ENABLEMENT_MEASURE_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     &ENBL_PROGRAM_MEASURE_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -314,6 +320,7 @@ pub(crate) static ENABLEMENT_MEASURE_FILTER_DEFINITION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_value",
@@ -322,6 +329,7 @@ pub(crate) static ENABLEMENT_MEASURE_FILTER_DEFINITION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "operator",
@@ -332,6 +340,7 @@ pub(crate) static ENABLEMENT_MEASURE_FILTER_DEFINITION_DESCRIPTOR:
                 &ENABLEMENT_FILTER_OPERATOR_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sequence_number",
@@ -340,6 +349,7 @@ pub(crate) static ENABLEMENT_MEASURE_FILTER_DEFINITION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -383,6 +393,7 @@ pub(crate) static ENABLEMENT_MEASURE_RELATED_OBJECT_DEFINITION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "filters",
@@ -393,6 +404,7 @@ pub(crate) static ENABLEMENT_MEASURE_RELATED_OBJECT_DEFINITION_DESCRIPTOR:
                 &ENABLEMENT_MEASURE_FILTER_DEFINITION_DESCRIPTOR,
             )),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "id_field_api_name",
@@ -401,6 +413,7 @@ pub(crate) static ENABLEMENT_MEASURE_RELATED_OBJECT_DEFINITION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_api_name",
@@ -409,6 +422,7 @@ pub(crate) static ENABLEMENT_MEASURE_RELATED_OBJECT_DEFINITION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -470,6 +484,7 @@ pub(crate) static ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "aggregate_function",
@@ -480,6 +495,7 @@ pub(crate) static ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR:
                 &ENABLEMENT_AGGREGATION_TYPE_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "date_field_api_name",
@@ -488,6 +504,7 @@ pub(crate) static ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "display_field_api_name",
@@ -496,6 +513,7 @@ pub(crate) static ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "filter_logic",
@@ -504,6 +522,7 @@ pub(crate) static ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "filters",
@@ -514,6 +533,7 @@ pub(crate) static ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR:
                 &ENABLEMENT_MEASURE_FILTER_DEFINITION_DESCRIPTOR,
             )),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_api_name",
@@ -522,6 +542,7 @@ pub(crate) static ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "related_measure_objects",
@@ -532,6 +553,7 @@ pub(crate) static ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR:
                 &ENABLEMENT_MEASURE_RELATED_OBJECT_DEFINITION_DESCRIPTOR,
             )),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "user_field_api_name",
@@ -540,6 +562,7 @@ pub(crate) static ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -603,6 +626,7 @@ pub(crate) static ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -613,6 +637,7 @@ pub(crate) static ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -623,6 +648,7 @@ pub(crate) static ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_allow_self_enrollment",
@@ -633,6 +659,7 @@ pub(crate) static ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -643,6 +670,7 @@ pub(crate) static ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -653,6 +681,7 @@ pub(crate) static ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "network",
@@ -663,6 +692,7 @@ pub(crate) static ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sections",
@@ -673,6 +703,7 @@ pub(crate) static ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     &ENABLEMENT_PROGRAM_SECTION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tasks",
@@ -683,6 +714,7 @@ pub(crate) static ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     &ENABLEMENT_PROGRAM_TASK_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -693,6 +725,7 @@ pub(crate) static ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -740,6 +773,7 @@ pub(crate) static ENABLEMENT_PROGRAM_SECTION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -750,6 +784,7 @@ pub(crate) static ENABLEMENT_PROGRAM_SECTION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -758,6 +793,7 @@ pub(crate) static ENABLEMENT_PROGRAM_SECTION_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tasks",
@@ -768,6 +804,7 @@ pub(crate) static ENABLEMENT_PROGRAM_SECTION_DESCRIPTOR: crate::descriptor::Type
                     &ENABLEMENT_PROGRAM_TASK_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -825,6 +862,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "day",
@@ -833,6 +871,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -843,6 +882,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -853,6 +893,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exercise",
@@ -863,6 +904,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                     &ENABLEMENT_PROGRAM_TASK_EXERCISE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "milestone",
@@ -873,6 +915,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                     &ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -883,6 +926,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -891,6 +935,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "task_category",
@@ -901,6 +946,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                     &PROGRAM_TASK_DEF_CATEGORY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "task_sub_category",
@@ -911,6 +957,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -950,6 +997,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_CMS_CONTENT_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_key",
@@ -958,6 +1006,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_CMS_CONTENT_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -990,6 +1039,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_CUSTOM_CONTENT_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         list_semantics: None,
+        text_kind: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -1046,6 +1096,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_EXERCISE_DESCRIPTOR: crate::descriptor
                     &ENABLEMENT_PROGRAM_TASK_CMS_CONTENT_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_content",
@@ -1056,6 +1107,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_EXERCISE_DESCRIPTOR: crate::descriptor
                     &ENABLEMENT_PROGRAM_TASK_CUSTOM_CONTENT_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_content",
@@ -1066,6 +1118,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_EXERCISE_DESCRIPTOR: crate::descriptor
                     &ENABLEMENT_PROGRAM_TASK_EXTERNAL_CONTENT_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feedback_content",
@@ -1076,6 +1129,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_EXERCISE_DESCRIPTOR: crate::descriptor
                     &ENABLEMENT_PROGRAM_TASK_FEEDBACK_CONTENT_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1111,6 +1165,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_EXTERNAL_CONTENT_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "provider_type",
@@ -1121,6 +1176,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_EXTERNAL_CONTENT_DESCRIPTOR:
                 &PROGRAM_EXT_CONTENT_DEF_PROVIDER_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1173,6 +1229,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_FEEDBACK_CONTENT_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prompt_template",
@@ -1181,6 +1238,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_FEEDBACK_CONTENT_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "survey_developer_name",
@@ -1189,6 +1247,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_FEEDBACK_CONTENT_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "r#type",
@@ -1197,6 +1256,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_FEEDBACK_CONTENT_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1273,6 +1333,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR: crate::descripto
                     &ENBL_COMPOSITE_MILESTONE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_milestone_an_outcome",
@@ -1283,6 +1344,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "milestone_measures",
@@ -1293,6 +1355,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR: crate::descripto
                     &ENABLEMENT_PROGRAM_TASK_MILESTONE_MEASURE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "milestone_target",
@@ -1303,6 +1366,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minimum_sample_size",
@@ -1311,6 +1375,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR: crate::descripto
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_day",
@@ -1319,6 +1384,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR: crate::descripto
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1359,6 +1425,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_MEASURE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sequence_number",
@@ -1367,6 +1434,7 @@ pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_MEASURE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1543,6 +1611,7 @@ pub(crate) static ENBL_PROGRAM_TASK_SUB_CATEGORY_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1553,6 +1622,7 @@ pub(crate) static ENBL_PROGRAM_TASK_SUB_CATEGORY_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon",
@@ -1563,6 +1633,7 @@ pub(crate) static ENBL_PROGRAM_TASK_SUB_CATEGORY_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "learning_item_type",
@@ -1573,6 +1644,7 @@ pub(crate) static ENBL_PROGRAM_TASK_SUB_CATEGORY_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1583,6 +1655,7 @@ pub(crate) static ENBL_PROGRAM_TASK_SUB_CATEGORY_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1653,6 +1726,7 @@ pub(crate) static LEARNING_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_evaluation_handler",
@@ -1663,6 +1737,7 @@ pub(crate) static LEARNING_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_serializer_deserializer",
@@ -1673,6 +1748,7 @@ pub(crate) static LEARNING_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_field",
@@ -1683,6 +1759,7 @@ pub(crate) static LEARNING_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_object",
@@ -1693,6 +1770,7 @@ pub(crate) static LEARNING_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1703,6 +1781,7 @@ pub(crate) static LEARNING_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon",
@@ -1713,6 +1792,7 @@ pub(crate) static LEARNING_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lightning_component_definition",
@@ -1723,6 +1803,7 @@ pub(crate) static LEARNING_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1733,6 +1814,7 @@ pub(crate) static LEARNING_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

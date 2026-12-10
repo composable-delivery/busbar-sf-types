@@ -243,6 +243,7 @@ pub(crate) static CHATTER_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "composition_component",
@@ -253,6 +254,7 @@ pub(crate) static CHATTER_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -263,6 +265,7 @@ pub(crate) static CHATTER_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "extension_name",
@@ -273,6 +276,7 @@ pub(crate) static CHATTER_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "header_text",
@@ -283,6 +287,7 @@ pub(crate) static CHATTER_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hover_text",
@@ -293,6 +298,7 @@ pub(crate) static CHATTER_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon",
@@ -303,6 +309,7 @@ pub(crate) static CHATTER_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -313,6 +320,7 @@ pub(crate) static CHATTER_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -323,6 +331,7 @@ pub(crate) static CHATTER_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "render_component",
@@ -333,6 +342,7 @@ pub(crate) static CHATTER_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -343,6 +353,7 @@ pub(crate) static CHATTER_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &CHATTER_EXTENSION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -705,6 +716,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_type",
@@ -715,6 +727,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                     &CONV_INTELLIGENCE_ACTION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_value",
@@ -725,6 +738,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -735,6 +749,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "channel_address_identifier",
@@ -745,6 +760,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "channel_type",
@@ -755,6 +771,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria",
@@ -765,6 +782,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -775,6 +793,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "participant_role",
@@ -785,6 +804,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                     &CONV_PARTICIPANT_ROLE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_name",
@@ -795,6 +815,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service",
@@ -805,6 +826,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                     &CONV_INTELLIGENCE_SERVICE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subrule",
@@ -815,6 +837,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_RULE_DESCRIPTOR: crate::descriptor::T
                     &CONV_INTELLIGENCE_SIGNAL_SUB_RULE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -862,6 +885,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_SUB_RULE_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -872,6 +896,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_SUB_RULE_DESCRIPTOR: crate::descripto
                     &CONV_INTELLIGENCE_OPERATOR_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order",
@@ -880,6 +905,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_SUB_RULE_DESCRIPTOR: crate::descripto
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -890,6 +916,7 @@ pub(crate) static CONV_INTELLIGENCE_SIGNAL_SUB_RULE_DESCRIPTOR: crate::descripto
                     &CONV_INTELLIGENCE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1232,6 +1259,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_name",
@@ -1242,6 +1270,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "error_code",
@@ -1252,6 +1281,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                     &CONV_MSG_EXTERNAL_ERROR_CODE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "error_message",
@@ -1262,6 +1292,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_config_json",
@@ -1272,6 +1303,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "header_asset_handle",
@@ -1282,6 +1314,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -1292,6 +1325,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layout_json",
@@ -1302,6 +1336,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rejection_reason",
@@ -1312,6 +1347,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                     &CONV_MSG_EXTERNAL_REJECTION_REASON_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -1322,6 +1358,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                     &CONV_MSG_EXTERNAL_TEMPLATE_VERSION_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_name",
@@ -1332,6 +1369,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_version_identifier",
@@ -1342,6 +1380,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1352,6 +1391,7 @@ pub(crate) static CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR: crate::descript
                     &CONV_MSG_EXTERNAL_TEMPLATE_VERSION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1701,6 +1741,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_DESCRIPTOR: crate::descriptor::T
                     &CONVERSATION_MESSAGE_CONSTANT_COMPOSITE_VALUE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "constant_type",
@@ -1711,6 +1752,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_DESCRIPTOR: crate::descriptor::T
                     &CONVERSATION_MESSAGE_CONSTANT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1721,6 +1763,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1731,6 +1774,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primitive_values",
@@ -1741,6 +1785,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_DESCRIPTOR: crate::descriptor::T
                     &CONVERSATION_MESSAGE_CONSTANT_PRIMITIVE_VALUE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_type",
@@ -1751,6 +1796,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_DESCRIPTOR: crate::descriptor::T
                     &CONVERSATION_MESSAGE_VALUE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1788,6 +1834,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_COMPOSITE_VALUE_DESCRIPTOR:
                 &CONVERSATION_MESSAGE_CONSTANT_DESCRIPTOR,
             )),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identifier",
@@ -1796,6 +1843,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_COMPOSITE_VALUE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1839,6 +1887,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_PRIMITIVE_VALUE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "text_value",
@@ -1847,6 +1896,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_PRIMITIVE_VALUE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "r#type",
@@ -1857,6 +1907,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_PRIMITIVE_VALUE_DESCRIPTOR:
                 &CONVERSATION_MESSAGE_CONSTANT_VALUE_TYPE_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "url_value",
@@ -1865,6 +1916,7 @@ pub(crate) static CONVERSATION_MESSAGE_CONSTANT_PRIMITIVE_VALUE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -2165,6 +2217,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "constants",
@@ -2175,6 +2228,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR: crate::descriptor:
                     &CONVERSATION_MESSAGE_CONSTANT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content_category",
@@ -2185,6 +2239,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR: crate::descriptor:
                     &CONVERSATION_MESSAGE_CONTENT_CATEGORY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2195,6 +2250,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2205,6 +2261,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -2215,6 +2272,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "message_handlers",
@@ -2225,6 +2283,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR: crate::descriptor:
                     &CONVERSATION_MESSAGE_HANDLER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "message_layouts",
@@ -2235,6 +2294,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR: crate::descriptor:
                     &CONVERSATION_MESSAGE_LAYOUT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "options_parameter",
@@ -2245,6 +2305,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR: crate::descriptor:
                     &CONVERSATION_MESSAGE_OPTIONS_PARAMETER_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -2255,6 +2316,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR: crate::descriptor:
                     &CONVERSATION_MESSAGE_PARAMETER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2265,6 +2327,7 @@ pub(crate) static CONVERSATION_MESSAGE_DEFINITION_DESCRIPTOR: crate::descriptor:
                     &CONVERSATION_MESSAGE_DEFINITION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2548,6 +2611,7 @@ pub(crate) static CONVERSATION_MESSAGE_HANDLER_DESCRIPTOR: crate::descriptor::Ty
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "handler_name",
@@ -2558,6 +2622,7 @@ pub(crate) static CONVERSATION_MESSAGE_HANDLER_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "handler_type",
@@ -2568,6 +2633,7 @@ pub(crate) static CONVERSATION_MESSAGE_HANDLER_DESCRIPTOR: crate::descriptor::Ty
                     &CONVERSATION_MESSAGE_HANDLER_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2702,6 +2768,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_DESCRIPTOR: crate::descriptor::Typ
                     &CONV_MSG_EXTERNAL_TEMPLATE_VERSION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_type",
@@ -2712,6 +2779,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_DESCRIPTOR: crate::descriptor::Typ
                     &CONVERSATION_MESSAGE_FORMAT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layout_items",
@@ -2722,6 +2790,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_DESCRIPTOR: crate::descriptor::Typ
                     &CONVERSATION_MESSAGE_LAYOUT_ITEM_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layout_variant",
@@ -2732,6 +2801,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_DESCRIPTOR: crate::descriptor::Typ
                     &CONVERSATION_MESSAGE_LAYOUT_VARIANT_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "message_type",
@@ -2742,6 +2812,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_DESCRIPTOR: crate::descriptor::Typ
                     &CONVERSATION_MESSAGE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2783,6 +2854,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_COMPOSITE_VALUE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "layout_items",
@@ -2793,6 +2865,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_COMPOSITE_VALUE_DESCRIPTOR:
                 &CONVERSATION_MESSAGE_LAYOUT_ITEM_DESCRIPTOR,
             )),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value_source_reference",
@@ -2801,6 +2874,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_COMPOSITE_VALUE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -2842,6 +2916,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor
                     &CONVERSATION_MESSAGE_COLLECTION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "composite_values",
@@ -2852,6 +2927,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor
                     &CONVERSATION_MESSAGE_LAYOUT_COMPOSITE_VALUE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2862,6 +2938,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primitive_values",
@@ -2872,6 +2949,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor
                     &CONVERSATION_MESSAGE_LAYOUT_PRIMITIVE_VALUE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2945,6 +3023,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_PRIMITIVE_VALUE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_name",
@@ -2953,6 +3032,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_PRIMITIVE_VALUE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "formula_template",
@@ -2961,6 +3041,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_PRIMITIVE_VALUE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "literal_value",
@@ -2969,6 +3050,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_PRIMITIVE_VALUE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "long_literal_value",
@@ -2977,6 +3059,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_PRIMITIVE_VALUE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "merge_fields",
@@ -2987,6 +3070,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_PRIMITIVE_VALUE_DESCRIPTOR:
                 &CONVERSATION_MESSAGE_MERGE_FIELD_DESCRIPTOR,
             )),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "r#type",
@@ -2997,6 +3081,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_PRIMITIVE_VALUE_DESCRIPTOR:
                 &CONVERSATION_MESSAGE_LAYOUT_VALUE_TYPE_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value_formula",
@@ -3005,6 +3090,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_PRIMITIVE_VALUE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value_source_reference",
@@ -3013,6 +3099,7 @@ pub(crate) static CONVERSATION_MESSAGE_LAYOUT_PRIMITIVE_VALUE_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -3234,6 +3321,7 @@ pub(crate) static CONVERSATION_MESSAGE_MERGE_FIELD_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "merge_field_type",
@@ -3244,6 +3332,7 @@ pub(crate) static CONVERSATION_MESSAGE_MERGE_FIELD_DESCRIPTOR: crate::descriptor
                     &CONVERSATION_MESSAGE_MERGE_FIELD_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3254,6 +3343,7 @@ pub(crate) static CONVERSATION_MESSAGE_MERGE_FIELD_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_source_reference",
@@ -3264,6 +3354,7 @@ pub(crate) static CONVERSATION_MESSAGE_MERGE_FIELD_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3371,6 +3462,7 @@ pub(crate) static CONVERSATION_MESSAGE_OPTIONS_PARAMETER_DESCRIPTOR:
                 &CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "options_parameter_type",
@@ -3381,6 +3473,7 @@ pub(crate) static CONVERSATION_MESSAGE_OPTIONS_PARAMETER_DESCRIPTOR:
                 &CONVERSATION_MESSAGE_OPTIONS_PARAMETER_TYPE_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "primitive_type_details",
@@ -3391,6 +3484,7 @@ pub(crate) static CONVERSATION_MESSAGE_OPTIONS_PARAMETER_DESCRIPTOR:
                 &CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -3512,6 +3606,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_DESCRIPTOR: crate::descriptor::
                     &CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_type",
@@ -3522,6 +3617,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_DESCRIPTOR: crate::descriptor::
                     &CONVERSATION_MESSAGE_PARAMETER_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primitive_type_details",
@@ -3532,6 +3628,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_DESCRIPTOR: crate::descriptor::
                     &CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3594,6 +3691,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR:
                 &CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR,
             )),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_list",
@@ -3602,6 +3700,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_required",
@@ -3610,6 +3709,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -3618,6 +3718,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "max_list_items",
@@ -3626,6 +3727,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -3634,6 +3736,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "primitive_child_items",
@@ -3644,6 +3747,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR:
                 &CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR,
             )),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -3713,6 +3817,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_required",
@@ -3721,6 +3826,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -3729,6 +3835,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "max_list_items",
@@ -3737,6 +3844,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -3745,6 +3853,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sobject_type",
@@ -3753,6 +3862,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value_type",
@@ -3763,6 +3873,7 @@ pub(crate) static CONVERSATION_MESSAGE_PARAMETER_PRIMITIVE_DETAILS_DESCRIPTOR:
                 &CONVERSATION_MESSAGE_VALUE_TYPE_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -4079,6 +4190,7 @@ pub(crate) static CONVERT_PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "definitionfile",
@@ -4089,6 +4201,7 @@ pub(crate) static CONVERT_PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "installation_key_bypass",
@@ -4099,6 +4212,7 @@ pub(crate) static CONVERT_PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "wait",
@@ -4107,6 +4221,7 @@ pub(crate) static CONVERT_PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "build_instance",
@@ -4117,6 +4232,7 @@ pub(crate) static CONVERT_PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "frequency",
@@ -4125,6 +4241,7 @@ pub(crate) static CONVERT_PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "seed_metadata",
@@ -4135,6 +4252,7 @@ pub(crate) static CONVERT_PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "patchversion",
@@ -4145,6 +4263,7 @@ pub(crate) static CONVERT_PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "codecoverage",
@@ -4155,6 +4274,7 @@ pub(crate) static CONVERT_PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4307,6 +4427,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "anonymous_user_jwt_expiration_time",
@@ -4315,6 +4436,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "auth_mode",
@@ -4325,6 +4447,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "chat_abandonment_timeout",
@@ -4333,6 +4456,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connected_app",
@@ -4343,6 +4467,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_abandoned_chats_enabled",
@@ -4353,6 +4478,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_agent_avl_check_enabled",
@@ -4363,6 +4489,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_attachment_upload_enabled",
@@ -4373,6 +4500,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_estimated_wait_time_enabled",
@@ -4383,6 +4511,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_fallback_message_enabled",
@@ -4393,6 +4522,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_file_attachment_ext_unrestricted",
@@ -4403,6 +4533,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_file_transfer_rep_initiated",
@@ -4413,6 +4544,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_save_transcript_enabled",
@@ -4423,6 +4555,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_file_size",
@@ -4431,6 +4564,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "messaging_authorizations",
@@ -4441,6 +4575,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     &MESSAGING_AUTHORIZATION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "offline_form_flow",
@@ -4451,6 +4586,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queue_limit_type",
@@ -4461,6 +4597,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queue_threshold",
@@ -4469,6 +4606,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "verified_user_jwt_expiration_time",
@@ -4477,6 +4615,7 @@ pub(crate) static EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4645,6 +4784,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_key",
@@ -4655,6 +4795,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot_provider",
@@ -4665,6 +4806,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     &BOT_PROVIDER_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "channel_mode",
@@ -4675,6 +4817,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     &CHANNEL_MODE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "client_identifier",
@@ -4685,6 +4828,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connected_app_oauth_link",
@@ -4695,6 +4839,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conversation_vendor_info",
@@ -4705,6 +4850,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_event_payload_field",
@@ -4715,6 +4861,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_event_type_field",
@@ -4725,6 +4872,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_platform_event",
@@ -4735,6 +4883,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -4745,6 +4894,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_conversation_bot_defs",
@@ -4755,6 +4905,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     &EXTERNAL_CONVERSATION_BOT_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -4765,6 +4916,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "project_identifier",
@@ -4775,6 +4927,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -4785,6 +4938,7 @@ pub(crate) static EXT_CONV_PARTICIPANT_INTEG_DEF_DESCRIPTOR: crate::descriptor::
                     &EXT_CONV_PARTICIPANT_INTEG_DEF_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4972,6 +5126,7 @@ pub(crate) static EXTERNAL_CONVERSATION_BOT_DEF_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_name",
@@ -4982,6 +5137,7 @@ pub(crate) static EXTERNAL_CONVERSATION_BOT_DEF_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_id",
@@ -4992,6 +5148,7 @@ pub(crate) static EXTERNAL_CONVERSATION_BOT_DEF_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -5002,6 +5159,7 @@ pub(crate) static EXTERNAL_CONVERSATION_BOT_DEF_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -5012,6 +5170,7 @@ pub(crate) static EXTERNAL_CONVERSATION_BOT_DEF_DESCRIPTOR: crate::descriptor::T
                     &EXTERNAL_BOT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5068,6 +5227,7 @@ pub(crate) static MESSAGING_AUTHORIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "auth_provider_name",
@@ -5078,6 +5238,7 @@ pub(crate) static MESSAGING_AUTHORIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "authorization_type",
@@ -5088,6 +5249,7 @@ pub(crate) static MESSAGING_AUTHORIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     &MESSAGING_AUTHORIZATION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -5098,6 +5260,7 @@ pub(crate) static MESSAGING_AUTHORIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "public_key_certificate_set_name",
@@ -5108,6 +5271,7 @@ pub(crate) static MESSAGING_AUTHORIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5225,6 +5389,7 @@ pub(crate) static MESSAGING_AUTO_RESPONSE_DESCRIPTOR: crate::descriptor::TypeDes
                     &AUTO_RESPONSE_CONTENT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -5235,6 +5400,7 @@ pub(crate) static MESSAGING_AUTO_RESPONSE_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "message_definition_name",
@@ -5245,6 +5411,7 @@ pub(crate) static MESSAGING_AUTO_RESPONSE_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "response",
@@ -5255,6 +5422,7 @@ pub(crate) static MESSAGING_AUTO_RESPONSE_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "response_timeout_in_mins",
@@ -5263,6 +5431,7 @@ pub(crate) static MESSAGING_AUTO_RESPONSE_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -5273,6 +5442,7 @@ pub(crate) static MESSAGING_AUTO_RESPONSE_DESCRIPTOR: crate::descriptor::TypeDes
                     &MESSAGING_AUTO_RESPONSE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5576,6 +5746,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "automated_responses",
@@ -5586,6 +5757,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &MESSAGING_AUTO_RESPONSE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "channel_usages",
@@ -5596,6 +5768,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &MESSAGING_CHANNEL_USAGE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "country_code",
@@ -5606,6 +5779,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_parameters",
@@ -5616,6 +5790,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &MESSAGING_CHANNEL_CUSTOM_PARAMETER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5626,6 +5801,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embedded_config",
@@ -5636,6 +5812,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &EMBEDDED_MESSAGING_CHANNEL_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_inactive_session_time_out",
@@ -5644,6 +5821,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_user_idle_action",
@@ -5654,6 +5832,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &END_USER_IDLE_ACTION_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_user_idle_time_out",
@@ -5662,6 +5841,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_account_id",
@@ -5672,6 +5852,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_agent_message_reset_inactivity_enabled",
@@ -5682,6 +5863,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_end_user_data_captured",
@@ -5692,6 +5874,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_estimated_wait_time_enabled",
@@ -5702,6 +5885,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_feedback_enabled",
@@ -5712,6 +5896,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_queue_position_enabled",
@@ -5722,6 +5907,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_synchronous_chat_enabled",
@@ -5732,6 +5918,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_voice_mode_enabled",
@@ -5742,6 +5929,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_voice_recording_enabled",
@@ -5752,6 +5940,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -5762,6 +5951,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "messaging_channel_type",
@@ -5772,6 +5962,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &MESSAGING_CHANNEL_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "messaging_keywords",
@@ -5782,6 +5973,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &MESSAGING_KEYWORD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform_key",
@@ -5792,6 +5984,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queue_routing_config",
@@ -5802,6 +5995,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_handler_asa",
@@ -5812,6 +6006,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_handler_flow",
@@ -5822,6 +6017,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_handler_queue",
@@ -5832,6 +6028,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_handler_type",
@@ -5842,6 +6039,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &MESSAGING_SESSION_HANDLER_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_handler_user",
@@ -5852,6 +6050,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "standard_parameters",
@@ -5862,6 +6061,7 @@ pub(crate) static MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &MESSAGING_CHANNEL_STANDARD_PARAMETER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5899,6 +6099,7 @@ pub(crate) static MESSAGING_CHANNEL_ACTION_PARAMETER_MAPPING_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         list_semantics: None,
+        text_kind: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -6014,6 +6215,7 @@ pub(crate) static MESSAGING_CHANNEL_CUSTOM_PARAMETER_DESCRIPTOR: crate::descript
                     &MESSAGING_CHANNEL_ACTION_PARAMETER_MAPPING_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_parameter_name",
@@ -6024,6 +6226,7 @@ pub(crate) static MESSAGING_CHANNEL_CUSTOM_PARAMETER_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -6034,6 +6237,7 @@ pub(crate) static MESSAGING_CHANNEL_CUSTOM_PARAMETER_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_length",
@@ -6042,6 +6246,7 @@ pub(crate) static MESSAGING_CHANNEL_CUSTOM_PARAMETER_DESCRIPTOR: crate::descript
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -6052,6 +6257,7 @@ pub(crate) static MESSAGING_CHANNEL_CUSTOM_PARAMETER_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_data_type",
@@ -6062,6 +6268,7 @@ pub(crate) static MESSAGING_CHANNEL_CUSTOM_PARAMETER_DESCRIPTOR: crate::descript
                     &crate::common::FLOW_DATA_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -6099,6 +6306,7 @@ pub(crate) static MESSAGING_CHANNEL_STANDARD_PARAMETER_DESCRIPTOR:
                 &MESSAGING_CHANNEL_ACTION_PARAMETER_MAPPING_DESCRIPTOR,
             )),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "parameter_type",
@@ -6109,6 +6317,7 @@ pub(crate) static MESSAGING_CHANNEL_STANDARD_PARAMETER_DESCRIPTOR:
                 &MESSAGING_CHANNEL_STANDARD_PARAMETER_TYPE_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -6341,6 +6550,7 @@ pub(crate) static MESSAGING_CHANNEL_USAGE_DESCRIPTOR: crate::descriptor::TypeDes
                     &MESSAGING_CHANNEL_CONSENT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "deployment_type",
@@ -6351,6 +6561,7 @@ pub(crate) static MESSAGING_CHANNEL_USAGE_DESCRIPTOR: crate::descriptor::TypeDes
                     &MESSAGING_CHANNEL_USAGE_DEPLOYMENT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -6464,6 +6675,7 @@ pub(crate) static MESSAGING_KEYWORD_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "keyword_type",
@@ -6474,6 +6686,7 @@ pub(crate) static MESSAGING_KEYWORD_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &MESSAGING_KEYWORD_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "language",
@@ -6484,6 +6697,7 @@ pub(crate) static MESSAGING_KEYWORD_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -6625,6 +6839,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_token",
@@ -6635,6 +6850,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_identifier",
@@ -6645,6 +6861,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_name",
@@ -6655,6 +6872,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_properties",
@@ -6665,6 +6883,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -6675,6 +6894,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "in_app_message_display_properties",
@@ -6685,6 +6905,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_newsflash_active",
@@ -6695,6 +6916,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_push_secrets_provisioned",
@@ -6705,6 +6927,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_soft_deleted",
@@ -6715,6 +6938,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -6725,6 +6949,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "messaging_channel",
@@ -6735,6 +6960,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -6788,6 +7014,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "button_label",
@@ -6796,6 +7023,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "device",
@@ -6804,6 +7032,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -6812,6 +7041,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_mobile_app_channel_button_set",
@@ -6820,6 +7050,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -6879,6 +7110,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_SET_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "button_set_label",
@@ -6887,6 +7119,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_SET_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "description",
@@ -6895,6 +7128,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_SET_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -6903,6 +7137,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_SET_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "messaging_mobile_app_channel",
@@ -6911,6 +7146,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_SET_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "r#type",
@@ -6919,6 +7155,7 @@ pub(crate) static MESSAGING_MOBILE_APP_CHANNEL_BUTTON_SET_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],

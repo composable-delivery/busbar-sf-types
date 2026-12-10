@@ -119,6 +119,9 @@ pub(super) struct Field {
     /// Whether the field is an `XsiValue` named by [`XSI_VALUE_FIELDS`], whose documents
     /// Salesforce always writes with the `xsi` and `xsd` namespaces declared.
     pub xsi_always: bool,
+    /// What the text of a string field is, when the text kinds given to the generation name
+    /// it; `None` until [`text_kinds::apply`](super::text_kinds::apply) gives it.
+    pub text_kind: Option<super::TextKind>,
 }
 
 impl Field {
@@ -201,6 +204,13 @@ impl Model {
             _ => documents.get(&id)?.name.as_str(),
         };
         self.registered.contains(name).then_some(name)
+    }
+
+    /// Marks again the structs that can derive `Default`, after the fields are given their
+    /// text kinds: a struct with a required field of a kind whose type has no `Default`
+    /// derives none, and so does each struct that requires it.
+    pub(super) fn mark_defaults(&mut self) {
+        mark_defaults(&mut self.types);
     }
 
     /// The struct fields of `id`, empty for an enum.
@@ -609,6 +619,7 @@ impl<'p> Builder<'p> {
                 target,
                 boxed: false,
                 xsi_always,
+                text_kind: None,
             });
         }
         Ok(fields)
@@ -1041,6 +1052,7 @@ impl<'p> Builder<'p> {
                     target: Target::Type(id),
                     boxed: false,
                     xsi_always: false,
+                    text_kind: None,
                 }
             })
             .collect();
@@ -1114,31 +1126,45 @@ impl<'p> Builder<'p> {
         }
     }
 
-    /// Marks the structs that can derive `Default`: every required field's type has one.
     fn mark_defaults(&mut self) {
-        loop {
-            let mut changed = false;
-            for id in 0..self.types.len() {
-                if !self.types[id].default {
-                    continue;
-                }
-                let lacks = self.fields_of(id).iter().any(|f| {
-                    f.presence == Presence::Required
-                        && f.multiplicity == Multiplicity::One
-                        && match f.target {
-                            Target::Scalar(ScalarKind::TemporalValue) => true,
-                            Target::Type(t) => !self.types[t].default,
-                            _ => false,
+        mark_defaults(&mut self.types);
+    }
+}
+
+/// Marks the structs of `types` that can derive `Default`: every required field's type has
+/// one.
+///
+/// A struct once marked as without a `Default` stays so, so the marks of an earlier call hold
+/// when this runs again after the fields are given their text kinds.
+fn mark_defaults(types: &mut [GenType]) {
+    loop {
+        let mut changed = false;
+        for id in 0..types.len() {
+            if !types[id].default {
+                continue;
+            }
+            let Body::Struct(fields) = &types[id].body else {
+                continue;
+            };
+            let lacks = fields.iter().any(|f| {
+                f.presence == Presence::Required
+                    && f.multiplicity == Multiplicity::One
+                    && match f.target {
+                        Target::Scalar(ScalarKind::TemporalValue) => true,
+                        Target::Scalar(ScalarKind::String) => {
+                            f.text_kind.is_some_and(|kind| !kind.has_default())
                         }
-                });
-                if lacks {
-                    self.types[id].default = false;
-                    changed = true;
-                }
+                        Target::Type(t) => !types[t].default,
+                        _ => false,
+                    }
+            });
+            if lacks {
+                types[id].default = false;
+                changed = true;
             }
-            if !changed {
-                return;
-            }
+        }
+        if !changed {
+            return;
         }
     }
 }

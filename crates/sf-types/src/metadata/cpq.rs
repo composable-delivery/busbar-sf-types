@@ -620,6 +620,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_logic",
@@ -630,6 +631,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &CONDITION_LOGIC_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -640,6 +642,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "effective_date",
@@ -650,6 +653,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::TemporalValue,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expiration_date",
@@ -660,6 +664,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::TemporalValue,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -670,6 +675,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "price_rule_actions",
@@ -680,6 +686,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PRICE_RULE_ACTION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "price_rule_conditions",
@@ -690,6 +697,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PRICE_RULE_CONDITION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "price_rule_execution_stages",
@@ -700,6 +708,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PRICE_RULE_EXECUTION_STAGE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -708,6 +717,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -718,6 +728,7 @@ pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &RULE_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -774,6 +785,7 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "price_rule_action_items",
@@ -784,6 +796,7 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &PRICE_RULE_ACTION_ITEM_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -792,6 +805,7 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object",
@@ -802,6 +816,7 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -812,6 +827,7 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &TYPE_OF_ACTION_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -852,6 +868,7 @@ pub(crate) static PRICE_RULE_ACTION_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_value",
@@ -862,6 +879,7 @@ pub(crate) static PRICE_RULE_ACTION_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_value_type",
@@ -872,6 +890,7 @@ pub(crate) static PRICE_RULE_ACTION_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                     &INPUT_VALUE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -880,6 +899,7 @@ pub(crate) static PRICE_RULE_ACTION_ITEM_DESCRIPTOR: crate::descriptor::TypeDesc
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -962,6 +982,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "accumulate_result_cond_input_type",
@@ -972,6 +993,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                     &ACCUMULATE_RESULT_COND_INPUT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "accumulate_result_operator",
@@ -982,6 +1004,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                     &ACCUMULATE_RESULT_OPERATOR_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregated_condition_variable",
@@ -992,6 +1015,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregation_type",
@@ -1002,6 +1026,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                     &CONDITION_AGGREGATION_FUNCTION_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_variable",
@@ -1012,6 +1037,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "match_type",
@@ -1022,6 +1048,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                     &TARGET_ENTITY_MATCH_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "price_rule_condition_filters",
@@ -1032,6 +1059,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                     &PRICE_RULE_CONDITION_FILTER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scope",
@@ -1042,6 +1070,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                     &CONDITION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -1050,6 +1079,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object",
@@ -1060,6 +1090,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1113,6 +1144,7 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_value",
@@ -1123,6 +1155,7 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_value_type",
@@ -1133,6 +1166,7 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                     &CONDITION_FILTER_INPUT_VALUE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -1143,6 +1177,7 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                     &CONDITION_FILTER_OPERATOR_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -1151,6 +1186,7 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "variable",
@@ -1161,6 +1197,7 @@ pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1193,6 +1230,7 @@ pub(crate) static PRICE_RULE_EXECUTION_STAGE_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,

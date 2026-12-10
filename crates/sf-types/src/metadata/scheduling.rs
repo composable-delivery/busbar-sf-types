@@ -549,6 +549,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_automatic_mode",
@@ -559,6 +560,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     &ASC_AUTOMATIC_MODE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_cancellation_timer_in_sec",
@@ -567,6 +569,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_completed_status",
@@ -577,6 +580,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_on_site_status",
@@ -587,6 +591,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_radius_in_meters",
@@ -595,6 +600,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_time_limitation_in_min",
@@ -603,6 +609,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asc_travel_status",
@@ -613,6 +620,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bg_geo_location_accuracy",
@@ -623,6 +631,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     &BG_GEO_LOCATION_ACCURACY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bg_geo_location_min_update_freq_mins",
@@ -631,6 +640,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "brand_inverted_color",
@@ -641,6 +651,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_inverted_color",
@@ -651,6 +662,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_primary_color",
@@ -661,6 +673,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_quaternary_color",
@@ -671,6 +684,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_quinary_color",
@@ -681,6 +695,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_secondary_color",
@@ -691,6 +706,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contrast_tertiary_color",
@@ -701,6 +717,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "days_after_current_service_date",
@@ -709,6 +726,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "days_before_current_service_date",
@@ -717,6 +735,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_list_view_developer_name",
@@ -727,6 +746,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "destination_type",
@@ -737,6 +757,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     &DESTINATION_TYPE_FOR_METADATA_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feedback_primary_color",
@@ -747,6 +768,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feedback_secondary_color",
@@ -757,6 +779,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feedback_selected_color",
@@ -767,6 +790,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feedback_tertiary_color",
@@ -777,6 +801,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "future_days_in_date_picker",
@@ -785,6 +810,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "geo_location_accuracy",
@@ -795,6 +821,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     &GEO_LOCATION_ACCURACY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "geo_location_min_update_freq_mins",
@@ -803,6 +830,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_asc_time_limit_enabled",
@@ -813,6 +841,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_assignment_notification",
@@ -823,6 +852,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_dispatch_notification",
@@ -833,6 +863,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_feed_disabled",
@@ -843,6 +874,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_feed_priming_disabled",
@@ -853,6 +885,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_limited_loc_tracking_enabled",
@@ -863,6 +896,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_optimized_image_upload_enabled",
@@ -873,6 +907,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -883,6 +918,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_schedule_view_resource_absences",
@@ -893,6 +929,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_send_location_history",
@@ -903,6 +940,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_show_edit_full_record",
@@ -913,6 +951,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_time_sheet_enabled",
@@ -923,6 +962,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_time_zone_enabled",
@@ -933,6 +973,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_use_salesforce_mobile_actions",
@@ -943,6 +984,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_virtual_measurement",
@@ -953,6 +995,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -963,6 +1006,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_number_of_service_appointments",
@@ -971,6 +1015,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "metadata_cache_time_days",
@@ -979,6 +1024,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "navbar_background_color",
@@ -989,6 +1035,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "navbar_inverted_color",
@@ -999,6 +1046,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "optimize_image_size_in_mb",
@@ -1009,6 +1057,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "past_days_in_date_picker",
@@ -1017,6 +1066,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_brand_color",
@@ -1027,6 +1077,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_status_change_flow_name",
@@ -1037,6 +1088,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_data_cache_time_mins",
@@ -1045,6 +1097,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "secondary_brand_color",
@@ -1055,6 +1108,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_interval_setup_mins",
@@ -1065,6 +1119,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     &TIME_INTERVAL_SETUP_FOR_METADATA_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "update_schedule_time_mins",
@@ -1073,6 +1128,7 @@ pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1116,6 +1172,7 @@ pub(crate) static FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1124,6 +1181,7 @@ pub(crate) static FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1398,6 +1456,7 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1408,6 +1467,7 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -1418,6 +1478,7 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1428,6 +1489,7 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_category",
@@ -1438,6 +1500,7 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                     &SCHEDULING_CATEGORY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_objective_parameters",
@@ -1448,6 +1511,7 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                     &SCHEDULING_OBJECTIVE_PARAMETER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_objective_type",
@@ -1458,6 +1522,7 @@ pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescri
                     &SCHEDULING_OBJECTIVE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1500,6 +1565,7 @@ pub(crate) static SCHEDULING_OBJECTIVE_PARAMETER_DESCRIPTOR: crate::descriptor::
                     &OBJECTIVE_PARAMETER_KEY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1510,6 +1576,7 @@ pub(crate) static SCHEDULING_OBJECTIVE_PARAMETER_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1848,6 +1915,7 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "daily_optimization",
@@ -1858,6 +1926,7 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1868,6 +1937,7 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -1878,6 +1948,7 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1888,6 +1959,7 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_category",
@@ -1898,6 +1970,7 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &SCHEDULING_CATEGORY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_policy_objectives",
@@ -1908,6 +1981,7 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_policy_rules",
@@ -1918,6 +1992,7 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &SCHEDULING_POLICY_RULE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1966,6 +2041,7 @@ pub(crate) static SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_scope",
@@ -1976,6 +2052,7 @@ pub(crate) static SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "weight",
@@ -1984,6 +2061,7 @@ pub(crate) static SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2032,6 +2110,7 @@ pub(crate) static SCHEDULING_POLICY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_rule",
@@ -2042,6 +2121,7 @@ pub(crate) static SCHEDULING_POLICY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_scope",
@@ -2052,6 +2132,7 @@ pub(crate) static SCHEDULING_POLICY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2113,6 +2194,7 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2123,6 +2205,7 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -2133,6 +2216,7 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -2143,6 +2227,7 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_category",
@@ -2153,6 +2238,7 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                     &SCHEDULING_CATEGORY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_rule_parameters",
@@ -2163,6 +2249,7 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                     &SCHEDULING_RULE_PARAMETER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduling_rule_type",
@@ -2173,6 +2260,7 @@ pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                     &SCHEDULING_RULE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2215,6 +2303,7 @@ pub(crate) static SCHEDULING_RULE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeD
                     &SCHEDULING_PARAMETER_KEY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -2225,6 +2314,7 @@ pub(crate) static SCHEDULING_RULE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2407,6 +2497,7 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_access_level",
@@ -2417,6 +2508,7 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "case_access_level",
@@ -2427,6 +2519,7 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contact_access_level",
@@ -2437,6 +2530,7 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_fields",
@@ -2447,6 +2541,7 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &FIELD_VALUE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2457,6 +2552,7 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2467,6 +2563,7 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_access_levels",
@@ -2477,6 +2574,7 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &TERRITORY_2_ACCESS_LEVEL_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "opportunity_access_level",
@@ -2487,6 +2585,7 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_territory",
@@ -2497,6 +2596,7 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_associations",
@@ -2507,6 +2607,7 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &TERRITORY_2_RULE_ASSOCIATION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "territory_2_type",
@@ -2517,6 +2618,7 @@ pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2559,6 +2661,7 @@ pub(crate) static TERRITORY_2_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_type",
@@ -2569,6 +2672,7 @@ pub(crate) static TERRITORY_2_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2631,6 +2735,7 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_fields",
@@ -2641,6 +2746,7 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &FIELD_VALUE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2651,6 +2757,7 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2661,6 +2768,7 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_visibility",
@@ -2671,6 +2779,7 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_record_access",
@@ -2681,6 +2790,7 @@ pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2740,6 +2850,7 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -2750,6 +2861,7 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "boolean_filter",
@@ -2760,6 +2872,7 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2770,6 +2883,7 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_type",
@@ -2780,6 +2894,7 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_items",
@@ -2790,6 +2905,7 @@ pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &TERRITORY_2_RULE_ITEM_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2832,6 +2948,7 @@ pub(crate) static TERRITORY_2_RULE_ASSOCIATION_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_name",
@@ -2842,6 +2959,7 @@ pub(crate) static TERRITORY_2_RULE_ASSOCIATION_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2881,6 +2999,7 @@ pub(crate) static TERRITORY_2_RULE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operation",
@@ -2891,6 +3010,7 @@ pub(crate) static TERRITORY_2_RULE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescr
                     &crate::common::FILTER_OPERATION_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -2901,6 +3021,7 @@ pub(crate) static TERRITORY_2_RULE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2951,6 +3072,7 @@ pub(crate) static TERRITORY_2_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2961,6 +3083,7 @@ pub(crate) static TERRITORY_2_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2971,6 +3094,7 @@ pub(crate) static TERRITORY_2_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "priority",
@@ -2979,6 +3103,7 @@ pub(crate) static TERRITORY_2_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3198,6 +3323,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -3208,6 +3334,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3218,6 +3345,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "frequency",
@@ -3228,6 +3356,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &TIME_SHEET_FREQUENCY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -3238,6 +3367,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_date",
@@ -3248,6 +3378,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::TemporalValue,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "time_sheet_template_assignments",
@@ -3258,6 +3389,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &TIME_SHEET_TEMPLATE_ASSIGNMENT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "work_week_end_day",
@@ -3268,6 +3400,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &DAYS_OF_WEEK_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "work_week_start_day",
@@ -3278,6 +3411,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &DAYS_OF_WEEK_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_duplicate_prevention_enabled",
@@ -3288,6 +3422,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3329,6 +3464,7 @@ pub(crate) static TIME_SHEET_TEMPLATE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,

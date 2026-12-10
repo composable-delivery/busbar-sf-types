@@ -29,6 +29,7 @@ pub(crate) static ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::TypeDe
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula",
@@ -39,6 +40,7 @@ pub(crate) static ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula_type",
@@ -49,6 +51,7 @@ pub(crate) static ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::TypeDe
                     &FORMULA_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "starting_period",
@@ -57,6 +60,7 @@ pub(crate) static ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::TypeDe
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -187,6 +191,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_filter_id",
@@ -197,6 +202,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_forecast_formulas",
@@ -207,6 +213,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     &ACCOUNT_FORECAST_FORMULA_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "acct_prdct_prd_frcst_vol_cnt",
@@ -215,6 +222,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "calculation_frequency",
@@ -225,6 +233,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     &CALCULATION_FREQUENCY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_duration",
@@ -233,6 +242,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "displayed_forecast_metrics",
@@ -243,6 +253,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "displayed_revenue_metrics",
@@ -253,6 +264,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "editable_at_start_of_period",
@@ -263,6 +275,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "edits_allowed_for",
@@ -271,6 +284,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_frequency",
@@ -281,6 +295,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     &FORECAST_FREQUENCY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_mapping",
@@ -291,6 +306,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     &crate::common::OBJECT_MAPPING_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "opportunity_item_schedule_enabled",
@@ -301,6 +317,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "opportunity_probability_enabled",
@@ -311,6 +328,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_notif_email_address",
@@ -321,6 +339,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "product_filter_id",
@@ -331,6 +350,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recalculate_all_frcst_cnt",
@@ -339,6 +359,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "regenerate_forecast_cnt",
@@ -347,6 +368,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sales_agreement_filter_id",
@@ -357,6 +379,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "secondary_notif_email_address",
@@ -367,6 +390,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "starting_period",
@@ -375,6 +399,7 @@ pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -435,6 +460,7 @@ pub(crate) static ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "acct_mgr_periodic_target_dstr_cnt",
@@ -443,6 +469,7 @@ pub(crate) static ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "period_type",
@@ -453,6 +480,7 @@ pub(crate) static ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                     &crate::common::PERIOD_TYPES_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pricebook_id",
@@ -463,6 +491,7 @@ pub(crate) static ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "team_member_hierarchy_type",
@@ -473,6 +502,7 @@ pub(crate) static ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                     &TEAM_MEMBER_HIERARCHY_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -580,6 +610,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::Ty
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula_expression",
@@ -590,6 +621,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula_type",
@@ -600,6 +632,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::Ty
                     &ADV_ACCT_FCST_FORMULA_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_period",
@@ -608,6 +641,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::Ty
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -645,6 +679,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_PERIOD_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -653,6 +688,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_PERIOD_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -663,6 +699,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_PERIOD_DESCRIPTOR: crate::descriptor::Typ
                     &crate::common::PERIOD_TYPES_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -821,6 +858,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_field_name",
@@ -831,6 +869,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "calculation_frequency",
@@ -841,6 +880,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     &ADV_ACCT_FCST_CALC_FREQUENCY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -851,6 +891,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dimensions",
@@ -861,6 +902,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     &ADV_ACCT_FORECAST_DIMENSION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_groups",
@@ -871,6 +913,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     &crate::common::ADV_ACCT_FRCST_DISPLAY_GROUP_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_adj_periods",
@@ -881,6 +924,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     &ADV_ACCT_FORECAST_ADJ_PERIOD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_fact_object_name",
@@ -891,6 +935,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_formulas",
@@ -901,6 +946,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     &ADV_ACCOUNT_FORECAST_FORMULA_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_period_group_name",
@@ -911,6 +957,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_quantity_field_name",
@@ -921,6 +968,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_revenue_field_name",
@@ -931,6 +979,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_set_field_name",
@@ -941,6 +990,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_set_name",
@@ -951,6 +1001,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_status_field_name",
@@ -961,6 +1012,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "generation_dpe_def_name",
@@ -971,6 +1023,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "measure_definitions",
@@ -981,6 +1034,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     &crate::common::ADV_ACCT_FORECAST_MEASURE_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "period_field_name",
@@ -991,6 +1045,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "recalculate_dpe_def_name",
@@ -1001,6 +1056,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "regeneration_dpe_def_name",
@@ -1011,6 +1067,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rollover_dpe_def_name",
@@ -1021,6 +1078,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rollover_frequency",
@@ -1031,6 +1089,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     &ADV_ACCT_FCST_CALC_FREQUENCY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -1041,6 +1100,7 @@ pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDe
                     &ADV_ACC_FORECAST_SET_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1220,6 +1280,7 @@ pub(crate) static ADV_ACCT_FORECAST_ADJ_PERIOD_DESCRIPTOR: crate::descriptor::Ty
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "frequency",
@@ -1230,6 +1291,7 @@ pub(crate) static ADV_ACCT_FORECAST_ADJ_PERIOD_DESCRIPTOR: crate::descriptor::Ty
                     &crate::common::PERIOD_TYPES_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile_name",
@@ -1240,6 +1302,7 @@ pub(crate) static ADV_ACCT_FORECAST_ADJ_PERIOD_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_day",
@@ -1248,6 +1311,7 @@ pub(crate) static ADV_ACCT_FORECAST_ADJ_PERIOD_DESCRIPTOR: crate::descriptor::Ty
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1289,6 +1353,7 @@ pub(crate) static ADV_ACCT_FORECAST_DIM_SOURCE_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "adv_acct_forecast_dim_src_name",
@@ -1299,6 +1364,7 @@ pub(crate) static ADV_ACCT_FORECAST_DIM_SOURCE_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object_name",
@@ -1309,6 +1375,7 @@ pub(crate) static ADV_ACCT_FORECAST_DIM_SOURCE_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1360,6 +1427,7 @@ pub(crate) static ADV_ACCT_FORECAST_DIMENSION_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dimension_field_name",
@@ -1370,6 +1438,7 @@ pub(crate) static ADV_ACCT_FORECAST_DIMENSION_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dimension_source_name",
@@ -1380,6 +1449,7 @@ pub(crate) static ADV_ACCT_FORECAST_DIMENSION_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hierarchy_sequence_number",
@@ -1388,6 +1458,7 @@ pub(crate) static ADV_ACCT_FORECAST_DIMENSION_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1437,6 +1508,7 @@ pub(crate) static ADV_ACCT_FORECAST_PERIOD_GROUP_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_period_group_name",
@@ -1447,6 +1519,7 @@ pub(crate) static ADV_ACCT_FORECAST_PERIOD_GROUP_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_periods",
@@ -1457,6 +1530,7 @@ pub(crate) static ADV_ACCT_FORECAST_PERIOD_GROUP_DESCRIPTOR: crate::descriptor::
                     &ADV_ACCOUNT_FORECAST_PERIOD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_period",
@@ -1465,6 +1539,7 @@ pub(crate) static ADV_ACCT_FORECAST_PERIOD_GROUP_DESCRIPTOR: crate::descriptor::
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -1475,6 +1550,7 @@ pub(crate) static ADV_ACCT_FORECAST_PERIOD_GROUP_DESCRIPTOR: crate::descriptor::
                     &FORECAST_PERIOD_GROUP_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1860,6 +1936,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1870,6 +1947,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "program_template_items",
@@ -1880,6 +1958,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     &MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "program_template_name",
@@ -1890,6 +1969,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -1900,6 +1980,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     &MFG_PROGRAM_TEMPLATE_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1974,6 +2055,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context_definition",
@@ -1984,6 +2066,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1994,6 +2077,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_context_mapping_name",
@@ -2004,6 +2088,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_context_mapping_name",
@@ -2014,6 +2099,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_item_name",
@@ -2024,6 +2110,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transformation_display_order",
@@ -2032,6 +2119,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transformation_type",
@@ -2042,6 +2130,7 @@ pub(crate) static MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                     &MFG_PROGRAM_TRANSFORMATION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2344,6 +2433,7 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "child_object_mapping",
@@ -2354,6 +2444,7 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                     &crate::common::OBJECT_MAPPING_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "child_object_mapping_id",
@@ -2364,6 +2455,7 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_obj_records_grp_field_name",
@@ -2374,6 +2466,7 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mapping_type",
@@ -2384,6 +2477,7 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                     &OBJ_HIERARCHY_MAPPING_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -2394,6 +2488,7 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_pnt_relationship_field_name",
@@ -2404,6 +2499,7 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_object_mapping",
@@ -2414,6 +2510,7 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                     &crate::common::OBJECT_MAPPING_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_object_mapping_id",
@@ -2424,6 +2521,7 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_record",
@@ -2434,6 +2532,7 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_relationship_field_name",
@@ -2444,6 +2543,7 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_reference_rela_field_name",
@@ -2454,6 +2554,7 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_type",
@@ -2464,6 +2565,7 @@ pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::T
                     &MAPPING_USAGE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

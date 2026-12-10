@@ -56,6 +56,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -66,6 +67,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_column",
@@ -76,6 +78,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mappings",
@@ -86,6 +89,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &ANALYTIC_SNAPSHOT_MAPPING_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -96,6 +100,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "running_user",
@@ -106,6 +111,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_report",
@@ -116,6 +122,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object",
@@ -126,6 +133,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -177,6 +185,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_MAPPING_DESCRIPTOR: crate::descriptor::TypeD
                     &crate::common::REPORT_SUMMARY_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field",
@@ -187,6 +196,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_MAPPING_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_type",
@@ -197,6 +207,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_MAPPING_DESCRIPTOR: crate::descriptor::TypeD
                     &REPORT_JOB_SOURCE_TYPES_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_field",
@@ -207,6 +218,7 @@ pub(crate) static ANALYTIC_SNAPSHOT_MAPPING_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -412,6 +424,7 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bot",
@@ -422,6 +435,7 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_discovery_agent",
@@ -432,6 +446,7 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -442,6 +457,7 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "llm_override",
@@ -452,6 +468,7 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mode",
@@ -462,6 +479,7 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_AGENT_DEFINITION_MODE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -472,6 +490,7 @@ pub(crate) static ANALYTICS_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_AGENT_DEFINITION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -664,6 +683,7 @@ pub(crate) static ANALYTICS_ASSET_ACTION_DESCRIPTOR: crate::descriptor::TypeDesc
                     &ANALYTICS_ACTION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "analytics_asset_version",
@@ -674,6 +694,7 @@ pub(crate) static ANALYTICS_ASSET_ACTION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "event_type",
@@ -684,6 +705,7 @@ pub(crate) static ANALYTICS_ASSET_ACTION_DESCRIPTOR: crate::descriptor::TypeDesc
                     &ANALYTICS_ACTION_EVENT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -694,6 +716,7 @@ pub(crate) static ANALYTICS_ASSET_ACTION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -704,6 +727,7 @@ pub(crate) static ANALYTICS_ASSET_ACTION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -740,6 +764,7 @@ pub(crate) static ANALYTICS_BUTTON_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -784,6 +809,7 @@ pub(crate) static ANALYTICS_CONTAINER_WIDGET_DEF_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -794,6 +820,7 @@ pub(crate) static ANALYTICS_CONTAINER_WIDGET_DEF_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -837,6 +864,7 @@ pub(crate) static ANALYTICS_DASH_PAGE_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "colspan",
@@ -847,6 +875,7 @@ pub(crate) static ANALYTICS_DASH_PAGE_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "column",
@@ -857,6 +886,7 @@ pub(crate) static ANALYTICS_DASH_PAGE_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "row",
@@ -867,6 +897,7 @@ pub(crate) static ANALYTICS_DASH_PAGE_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rowspan",
@@ -877,6 +908,7 @@ pub(crate) static ANALYTICS_DASH_PAGE_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -992,6 +1024,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "analytics_workspace",
@@ -1002,6 +1035,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "background_source",
@@ -1012,6 +1046,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_config",
@@ -1022,6 +1057,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1032,6 +1068,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_draft_modified_date",
@@ -1042,6 +1079,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::TemporalValue,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_published_date",
@@ -1052,6 +1090,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::TemporalValue,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layouts",
@@ -1062,6 +1101,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1072,6 +1112,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "style",
@@ -1082,6 +1123,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_asset_source_name",
@@ -1092,6 +1134,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_source",
@@ -1102,6 +1145,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -1112,6 +1156,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "widgets",
@@ -1122,6 +1167,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "workspace_asset_relationships",
@@ -1132,6 +1178,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1142,6 +1189,7 @@ pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ANALYTICS_DASHBOARD_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1226,6 +1274,7 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "analytics_dashboard_version",
@@ -1236,6 +1285,7 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "column_count",
@@ -1246,6 +1296,7 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1256,6 +1307,7 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layout_name",
@@ -1266,6 +1318,7 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_width",
@@ -1276,6 +1329,7 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pages",
@@ -1286,6 +1340,7 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "row_height",
@@ -1296,6 +1351,7 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "style",
@@ -1306,6 +1362,7 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -1316,6 +1373,7 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "min_width",
@@ -1326,6 +1384,7 @@ pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1370,6 +1429,7 @@ pub(crate) static ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR: crate::descriptor::TypeDe
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1380,6 +1440,7 @@ pub(crate) static ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page_name",
@@ -1390,6 +1451,7 @@ pub(crate) static ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page_widgets",
@@ -1400,6 +1462,7 @@ pub(crate) static ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR: crate::descriptor::TypeDe
                     &ANALYTICS_DASH_PAGE_WIDGET_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1535,6 +1598,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "analytics_dashboard_version",
@@ -1545,6 +1609,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "button_widget_defs",
@@ -1555,6 +1620,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_BUTTON_WIDGET_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "container_widget_defs",
@@ -1565,6 +1631,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_CONTAINER_WIDGET_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_tokens",
@@ -1575,6 +1642,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     &ANLYT_DSHBRD_WDGT_DYNAMIC_TKN_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_widget_defs",
@@ -1585,6 +1653,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_FILTER_WIDGET_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "image_widget_defs",
@@ -1595,6 +1664,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_IMAGE_WIDGET_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1605,6 +1675,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "metric_widget_defs",
@@ -1615,6 +1686,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_METRIC_WIDGET_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "navigation_widget_defs",
@@ -1625,6 +1697,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_NAV_WIDGET_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameter_widget_defs",
@@ -1635,6 +1708,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_PARAM_WIDGET_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "text_widget_defs",
@@ -1645,6 +1719,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_TEXT_WIDGET_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1655,6 +1730,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_WIDGET_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "viz_widget_defs",
@@ -1665,6 +1741,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_VIZ_WIDGET_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "widget_actions",
@@ -1675,6 +1752,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     &ANALYTICS_ASSET_ACTION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "widget_name",
@@ -1685,6 +1763,7 @@ pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1801,6 +1880,7 @@ pub(crate) static ANALYTICS_FILTER_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -1811,6 +1891,7 @@ pub(crate) static ANALYTICS_FILTER_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -1821,6 +1902,7 @@ pub(crate) static ANALYTICS_FILTER_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1862,6 +1944,7 @@ pub(crate) static ANALYTICS_IMAGE_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -1872,6 +1955,7 @@ pub(crate) static ANALYTICS_IMAGE_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1917,6 +2001,7 @@ pub(crate) static ANALYTICS_LLM_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1927,6 +2012,7 @@ pub(crate) static ANALYTICS_LLM_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -1937,6 +2023,7 @@ pub(crate) static ANALYTICS_LLM_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2010,6 +2097,7 @@ pub(crate) static ANALYTICS_METRIC_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "semantic_model",
@@ -2020,6 +2108,7 @@ pub(crate) static ANALYTICS_METRIC_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -2030,6 +2119,7 @@ pub(crate) static ANALYTICS_METRIC_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_deprecated",
@@ -2040,6 +2130,7 @@ pub(crate) static ANALYTICS_METRIC_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -2050,6 +2141,7 @@ pub(crate) static ANALYTICS_METRIC_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2086,6 +2178,7 @@ pub(crate) static ANALYTICS_NAV_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDe
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -2132,6 +2225,7 @@ pub(crate) static ANALYTICS_PARAM_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -2142,6 +2236,7 @@ pub(crate) static ANALYTICS_PARAM_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -2152,6 +2247,7 @@ pub(crate) static ANALYTICS_PARAM_WIDGET_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2188,6 +2284,7 @@ pub(crate) static ANALYTICS_TEXT_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeD
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -2293,6 +2390,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "actions",
@@ -2303,6 +2401,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     &ANALYTICS_ASSET_ACTION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "analytics_workspace",
@@ -2313,6 +2412,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "creation_source",
@@ -2323,6 +2423,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_source",
@@ -2333,6 +2434,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2343,6 +2445,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -2353,6 +2456,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     &ANALYTICS_VIZ_FIELD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_draft_modified_date",
@@ -2363,6 +2467,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::TemporalValue,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_published_date",
@@ -2373,6 +2478,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::TemporalValue,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -2383,6 +2489,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_asset_source_name",
@@ -2393,6 +2500,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_source",
@@ -2403,6 +2511,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -2413,6 +2522,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "views",
@@ -2423,6 +2533,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     &ANALYTICS_VIZ_VIEW_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visual_specification",
@@ -2433,6 +2544,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "workspace_asset_relationships",
@@ -2443,6 +2555,7 @@ pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDes
                     &ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2573,6 +2686,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "analytics_viz_version",
@@ -2583,6 +2697,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "compute_using",
@@ -2593,6 +2708,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_category",
@@ -2603,6 +2719,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &VISUALIZATION_FIELD_DISPLAY_CATEGORY_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_key",
@@ -2613,6 +2730,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_name",
@@ -2623,6 +2741,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "function",
@@ -2633,6 +2752,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &VISUALIZATION_FIELD_FUNCTION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hierarchy_level",
@@ -2641,6 +2761,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hierarchy_name",
@@ -2651,6 +2772,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2661,6 +2783,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "latitude_or_y",
@@ -2671,6 +2794,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "longitude_or_x",
@@ -2681,6 +2805,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_name",
@@ -2691,6 +2816,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "position_name",
@@ -2701,6 +2827,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_table_calc",
@@ -2711,6 +2838,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "role",
@@ -2721,6 +2849,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &VISUALIZATION_FIELD_ROLE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2731,6 +2860,7 @@ pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &VISUALIZATION_FIELD_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2795,6 +2925,7 @@ pub(crate) static ANALYTICS_VIZ_VIEW_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "full_name",
@@ -2805,6 +2936,7 @@ pub(crate) static ANALYTICS_VIZ_VIEW_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_original",
@@ -2815,6 +2947,7 @@ pub(crate) static ANALYTICS_VIZ_VIEW_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -2825,6 +2958,7 @@ pub(crate) static ANALYTICS_VIZ_VIEW_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -2835,6 +2969,7 @@ pub(crate) static ANALYTICS_VIZ_VIEW_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "view_specification",
@@ -2845,6 +2980,7 @@ pub(crate) static ANALYTICS_VIZ_VIEW_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2896,6 +3032,7 @@ pub(crate) static ANALYTICS_VIZ_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "analytics_viz_version",
@@ -2906,6 +3043,7 @@ pub(crate) static ANALYTICS_VIZ_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -2916,6 +3054,7 @@ pub(crate) static ANALYTICS_VIZ_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3067,6 +3206,7 @@ pub(crate) static ANALYTICS_WORKSPACE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3077,6 +3217,7 @@ pub(crate) static ANALYTICS_WORKSPACE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -3087,6 +3228,7 @@ pub(crate) static ANALYTICS_WORKSPACE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "workspace_asset_relationships",
@@ -3097,6 +3239,7 @@ pub(crate) static ANALYTICS_WORKSPACE_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3150,6 +3293,7 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asset_type",
@@ -3160,6 +3304,7 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR: crate::descriptor::TypeD
                     &ANALYTICS_WORKSPACE_ASSET_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asset_usage_type",
@@ -3170,6 +3315,7 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR: crate::descriptor::TypeD
                     &ANALYTICS_WORKSPACE_ASSET_USAGE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "metadata_source_type",
@@ -3180,6 +3326,7 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR: crate::descriptor::TypeD
                     &ANALYTICS_WORKSPACE_ASSET_METADATA_SOURCE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "workspace",
@@ -3190,6 +3337,7 @@ pub(crate) static ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3467,6 +3615,7 @@ pub(crate) static ANLYT_DSHBRD_WDGT_DYNAMIC_TKN_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3477,6 +3626,7 @@ pub(crate) static ANLYT_DSHBRD_WDGT_DYNAMIC_TKN_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -3487,6 +3637,7 @@ pub(crate) static ANLYT_DSHBRD_WDGT_DYNAMIC_TKN_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "token_name",
@@ -3497,6 +3648,7 @@ pub(crate) static ANLYT_DSHBRD_WDGT_DYNAMIC_TKN_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "token_spec",
@@ -3507,6 +3659,7 @@ pub(crate) static ANLYT_DSHBRD_WDGT_DYNAMIC_TKN_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -3517,6 +3670,7 @@ pub(crate) static ANLYT_DSHBRD_WDGT_DYNAMIC_TKN_DESCRIPTOR: crate::descriptor::T
                     &ANALYTICS_DYNAMIC_TOKEN_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3577,6 +3731,7 @@ pub(crate) static REFERENCED_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application",
@@ -3587,6 +3742,7 @@ pub(crate) static REFERENCED_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3597,6 +3753,7 @@ pub(crate) static REFERENCED_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "embed_url",
@@ -3607,6 +3764,7 @@ pub(crate) static REFERENCED_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -3617,6 +3775,7 @@ pub(crate) static REFERENCED_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_asset_source_name",
@@ -3627,6 +3786,7 @@ pub(crate) static REFERENCED_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility",
@@ -3637,6 +3797,7 @@ pub(crate) static REFERENCED_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4180,6 +4341,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "collection_type",
@@ -4190,6 +4352,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "color",
@@ -4200,6 +4363,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4210,6 +4374,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "folder",
@@ -4220,6 +4385,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "items",
@@ -4230,6 +4396,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_DESCRIPTOR: crate::descriptor::
                     &WAVE_ANALYTIC_ASSET_COLLECTION_ITEM_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -4240,6 +4407,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -4250,6 +4418,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shares",
@@ -4260,6 +4429,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_DESCRIPTOR: crate::descriptor::
                     &crate::common::FOLDER_SHARE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4308,6 +4478,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_ITEM_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "asset_type",
@@ -4316,6 +4487,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_ITEM_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sort_order",
@@ -4324,6 +4496,7 @@ pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_ITEM_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -4390,6 +4563,7 @@ pub(crate) static WAVE_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asset_icon",
@@ -4400,6 +4574,7 @@ pub(crate) static WAVE_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4410,6 +4585,7 @@ pub(crate) static WAVE_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "folder",
@@ -4420,6 +4596,7 @@ pub(crate) static WAVE_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -4430,6 +4607,7 @@ pub(crate) static WAVE_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shares",
@@ -4440,6 +4618,7 @@ pub(crate) static WAVE_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::FOLDER_SHARE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_origin",
@@ -4450,6 +4629,7 @@ pub(crate) static WAVE_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_version",
@@ -4460,6 +4640,7 @@ pub(crate) static WAVE_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4528,6 +4709,7 @@ pub(crate) static WAVE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content",
@@ -4538,6 +4720,7 @@ pub(crate) static WAVE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application",
@@ -4548,6 +4731,7 @@ pub(crate) static WAVE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_version",
@@ -4556,6 +4740,7 @@ pub(crate) static WAVE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4566,6 +4751,7 @@ pub(crate) static WAVE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -4576,6 +4762,7 @@ pub(crate) static WAVE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_asset_source_name",
@@ -4586,6 +4773,7 @@ pub(crate) static WAVE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4661,6 +4849,7 @@ pub(crate) static WAVE_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content",
@@ -4671,6 +4860,7 @@ pub(crate) static WAVE_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application",
@@ -4681,6 +4871,7 @@ pub(crate) static WAVE_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_version",
@@ -4689,6 +4880,7 @@ pub(crate) static WAVE_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4699,6 +4891,7 @@ pub(crate) static WAVE_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -4709,6 +4902,7 @@ pub(crate) static WAVE_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_asset_source_name",
@@ -4719,6 +4913,7 @@ pub(crate) static WAVE_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4791,6 +4986,7 @@ pub(crate) static WAVE_DATAFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content",
@@ -4801,6 +4997,7 @@ pub(crate) static WAVE_DATAFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application",
@@ -4811,6 +5008,7 @@ pub(crate) static WAVE_DATAFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dataflow_type",
@@ -4821,6 +5019,7 @@ pub(crate) static WAVE_DATAFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4831,6 +5030,7 @@ pub(crate) static WAVE_DATAFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -4841,6 +5041,7 @@ pub(crate) static WAVE_DATAFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4909,6 +5110,7 @@ pub(crate) static WAVE_DATASET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application",
@@ -4919,6 +5121,7 @@ pub(crate) static WAVE_DATASET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4929,6 +5132,7 @@ pub(crate) static WAVE_DATASET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -4939,6 +5143,7 @@ pub(crate) static WAVE_DATASET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_asset_source_name",
@@ -4949,6 +5154,7 @@ pub(crate) static WAVE_DATASET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -4959,6 +5165,7 @@ pub(crate) static WAVE_DATASET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5033,6 +5240,7 @@ pub(crate) static WAVE_LENS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content",
@@ -5043,6 +5251,7 @@ pub(crate) static WAVE_LENS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application",
@@ -5053,6 +5262,7 @@ pub(crate) static WAVE_LENS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "datasets",
@@ -5063,6 +5273,7 @@ pub(crate) static WAVE_LENS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_version",
@@ -5071,6 +5282,7 @@ pub(crate) static WAVE_LENS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5081,6 +5293,7 @@ pub(crate) static WAVE_LENS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -5091,6 +5304,7 @@ pub(crate) static WAVE_LENS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_asset_source_name",
@@ -5101,6 +5315,7 @@ pub(crate) static WAVE_LENS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visualization_type",
@@ -5111,6 +5326,7 @@ pub(crate) static WAVE_LENS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5193,6 +5409,7 @@ pub(crate) static WAVE_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content",
@@ -5203,6 +5420,7 @@ pub(crate) static WAVE_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application",
@@ -5213,6 +5431,7 @@ pub(crate) static WAVE_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dataflow",
@@ -5223,6 +5442,7 @@ pub(crate) static WAVE_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format",
@@ -5233,6 +5453,7 @@ pub(crate) static WAVE_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -5243,6 +5464,7 @@ pub(crate) static WAVE_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "security_predicate",
@@ -5253,6 +5475,7 @@ pub(crate) static WAVE_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_dataset_alias",
@@ -5263,6 +5486,7 @@ pub(crate) static WAVE_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_asset_source_name",
@@ -5273,6 +5497,7 @@ pub(crate) static WAVE_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5349,6 +5574,7 @@ pub(crate) static WAVE_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asset_icon",
@@ -5359,6 +5585,7 @@ pub(crate) static WAVE_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "asset_version",
@@ -5369,6 +5596,7 @@ pub(crate) static WAVE_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5379,6 +5607,7 @@ pub(crate) static WAVE_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5389,6 +5618,7 @@ pub(crate) static WAVE_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template_type",
@@ -5399,6 +5629,7 @@ pub(crate) static WAVE_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5482,6 +5713,7 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application",
@@ -5492,6 +5724,7 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dataset",
@@ -5502,6 +5735,7 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dataset_connector",
@@ -5512,6 +5746,7 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dataset_fully_qualified_name",
@@ -5522,6 +5757,7 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dates",
@@ -5532,6 +5768,7 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &WAVE_XMD_DATE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dimensions",
@@ -5542,6 +5779,7 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &WAVE_XMD_DIMENSION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "measures",
@@ -5552,6 +5790,7 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &WAVE_XMD_MEASURE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "organizations",
@@ -5562,6 +5801,7 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &WAVE_XMD_ORGANIZATION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "origin",
@@ -5572,6 +5812,7 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -5582,6 +5823,7 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "wave_visualization",
@@ -5592,6 +5834,7 @@ pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5759,6 +6002,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "compact",
@@ -5769,6 +6013,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_day",
@@ -5779,6 +6024,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_epoch_day",
@@ -5789,6 +6035,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_epoch_second",
@@ -5799,6 +6046,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_fiscal_month",
@@ -5809,6 +6057,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_fiscal_quarter",
@@ -5819,6 +6068,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_fiscal_week",
@@ -5829,6 +6079,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_fiscal_year",
@@ -5839,6 +6090,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_full_year",
@@ -5849,6 +6101,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_hour",
@@ -5859,6 +6112,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_minute",
@@ -5869,6 +6123,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_month",
@@ -5879,6 +6134,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_quarter",
@@ -5889,6 +6145,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_second",
@@ -5899,6 +6156,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_week",
@@ -5909,6 +6167,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_year",
@@ -5919,6 +6178,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5929,6 +6189,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "first_day_of_week",
@@ -5937,6 +6198,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fiscal_month_offset",
@@ -5945,6 +6207,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_year_end_fiscal_year",
@@ -5955,6 +6218,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5965,6 +6229,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_in_explorer",
@@ -5975,6 +6240,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_index",
@@ -5983,6 +6249,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -5993,6 +6260,7 @@ pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -6141,6 +6409,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     &WAVE_XMD_FORMATTING_PROPERTY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_actions",
@@ -6151,6 +6420,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     &WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_actions_enabled",
@@ -6161,6 +6431,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_format",
@@ -6171,6 +6442,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_action",
@@ -6181,6 +6453,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -6191,6 +6464,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -6201,6 +6475,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fully_qualified_name",
@@ -6211,6 +6486,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "image_template",
@@ -6221,6 +6497,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_derived",
@@ -6231,6 +6508,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_multi_value",
@@ -6241,6 +6519,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -6251,6 +6530,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "link_template",
@@ -6261,6 +6541,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "link_template_enabled",
@@ -6271,6 +6552,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "link_tooltip",
@@ -6281,6 +6563,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "members",
@@ -6291,6 +6574,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     &WAVE_XMD_DIMENSION_MEMBER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "origin",
@@ -6301,6 +6585,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_display_fields",
@@ -6311,6 +6596,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     &WAVE_XMD_RECORD_DISPLAY_LOOKUP_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_id_field",
@@ -6321,6 +6607,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_organization_id_field",
@@ -6331,6 +6618,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "salesforce_actions",
@@ -6341,6 +6629,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     &WAVE_XMD_DIMENSION_SALESFORCE_ACTION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "salesforce_actions_enabled",
@@ -6351,6 +6640,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_details_default_field_index",
@@ -6359,6 +6649,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_in_explorer",
@@ -6369,6 +6660,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_index",
@@ -6377,6 +6669,7 @@ pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescript
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -6425,6 +6718,7 @@ pub(crate) static WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -6435,6 +6729,7 @@ pub(crate) static WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon",
@@ -6445,6 +6740,7 @@ pub(crate) static WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "method",
@@ -6455,6 +6751,7 @@ pub(crate) static WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_index",
@@ -6463,6 +6760,7 @@ pub(crate) static WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR: crate::descriptor
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target",
@@ -6473,6 +6771,7 @@ pub(crate) static WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tooltip",
@@ -6483,6 +6782,7 @@ pub(crate) static WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "url",
@@ -6493,6 +6793,7 @@ pub(crate) static WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -6534,6 +6835,7 @@ pub(crate) static WAVE_XMD_DIMENSION_MEMBER_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -6544,6 +6846,7 @@ pub(crate) static WAVE_XMD_DIMENSION_MEMBER_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "member",
@@ -6554,6 +6857,7 @@ pub(crate) static WAVE_XMD_DIMENSION_MEMBER_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_index",
@@ -6562,6 +6866,7 @@ pub(crate) static WAVE_XMD_DIMENSION_MEMBER_DESCRIPTOR: crate::descriptor::TypeD
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -6599,6 +6904,7 @@ pub(crate) static WAVE_XMD_DIMENSION_SALESFORCE_ACTION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "salesforce_action_name",
@@ -6607,6 +6913,7 @@ pub(crate) static WAVE_XMD_DIMENSION_SALESFORCE_ACTION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sort_index",
@@ -6615,6 +6922,7 @@ pub(crate) static WAVE_XMD_DIMENSION_SALESFORCE_ACTION_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -6656,6 +6964,7 @@ pub(crate) static WAVE_XMD_FORMATTING_BIN_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_value",
@@ -6666,6 +6975,7 @@ pub(crate) static WAVE_XMD_FORMATTING_BIN_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -6676,6 +6986,7 @@ pub(crate) static WAVE_XMD_FORMATTING_BIN_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_index",
@@ -6684,6 +6995,7 @@ pub(crate) static WAVE_XMD_FORMATTING_BIN_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -6725,6 +7037,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PREDICATE_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -6735,6 +7048,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PREDICATE_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_index",
@@ -6743,6 +7057,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PREDICATE_DESCRIPTOR: crate::descriptor::T
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -6753,6 +7068,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PREDICATE_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -6798,6 +7114,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PROPERTY_DESCRIPTOR: crate::descriptor::Ty
                     &WAVE_XMD_FORMATTING_BIN_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formatting_predicates",
@@ -6808,6 +7125,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PROPERTY_DESCRIPTOR: crate::descriptor::Ty
                     &WAVE_XMD_FORMATTING_PREDICATE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property",
@@ -6818,6 +7136,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PROPERTY_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reference_field",
@@ -6828,6 +7147,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PROPERTY_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_index",
@@ -6836,6 +7156,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PROPERTY_DESCRIPTOR: crate::descriptor::Ty
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -6846,6 +7167,7 @@ pub(crate) static WAVE_XMD_FORMATTING_PROPERTY_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -7002,6 +7324,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &WAVE_XMD_FORMATTING_PROPERTY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "currencies",
@@ -7012,6 +7335,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &WAVE_XMD_MEASURE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "currency_code",
@@ -7022,6 +7346,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_format",
@@ -7032,6 +7357,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -7042,6 +7368,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -7052,6 +7379,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_custom_format",
@@ -7062,6 +7390,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_decimal_digits",
@@ -7070,6 +7399,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_decimal_separator",
@@ -7080,6 +7410,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_is_negative_parens",
@@ -7090,6 +7421,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_prefix",
@@ -7100,6 +7432,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_suffix",
@@ -7110,6 +7443,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_thousands_separator",
@@ -7120,6 +7454,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_unit",
@@ -7130,6 +7465,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format_unit_multiplier",
@@ -7140,6 +7476,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fully_qualified_name",
@@ -7150,6 +7487,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_derived",
@@ -7160,6 +7498,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_multi_currency",
@@ -7170,6 +7509,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -7180,6 +7520,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "origin",
@@ -7190,6 +7531,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_details_default_field_index",
@@ -7198,6 +7540,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "show_in_explorer",
@@ -7208,6 +7551,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_index",
@@ -7216,6 +7560,7 @@ pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -7256,6 +7601,7 @@ pub(crate) static WAVE_XMD_ORGANIZATION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -7266,6 +7612,7 @@ pub(crate) static WAVE_XMD_ORGANIZATION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "organization_identifier",
@@ -7276,6 +7623,7 @@ pub(crate) static WAVE_XMD_ORGANIZATION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_index",
@@ -7284,6 +7632,7 @@ pub(crate) static WAVE_XMD_ORGANIZATION_DESCRIPTOR: crate::descriptor::TypeDescr
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -7321,6 +7670,7 @@ pub(crate) static WAVE_XMD_RECORD_DISPLAY_LOOKUP_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_index",
@@ -7329,6 +7679,7 @@ pub(crate) static WAVE_XMD_RECORD_DISPLAY_LOOKUP_DESCRIPTOR: crate::descriptor::
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

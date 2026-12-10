@@ -61,6 +61,7 @@ pub(crate) static REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context_definition",
@@ -71,6 +72,7 @@ pub(crate) static REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -81,6 +83,7 @@ pub(crate) static REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -91,6 +94,7 @@ pub(crate) static REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_configuration_data_synced",
@@ -101,6 +105,7 @@ pub(crate) static REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -111,6 +116,7 @@ pub(crate) static REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -121,6 +127,7 @@ pub(crate) static REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omniscript_definition",
@@ -131,6 +138,7 @@ pub(crate) static REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -188,6 +196,7 @@ pub(crate) static REFERRAL_RECEIVER_CONFIGURATION_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -198,6 +207,7 @@ pub(crate) static REFERRAL_RECEIVER_CONFIGURATION_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -208,6 +218,7 @@ pub(crate) static REFERRAL_RECEIVER_CONFIGURATION_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -218,6 +229,7 @@ pub(crate) static REFERRAL_RECEIVER_CONFIGURATION_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -228,6 +240,7 @@ pub(crate) static REFERRAL_RECEIVER_CONFIGURATION_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omniscript_definition",
@@ -238,6 +251,7 @@ pub(crate) static REFERRAL_RECEIVER_CONFIGURATION_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

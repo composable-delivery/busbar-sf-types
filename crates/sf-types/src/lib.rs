@@ -228,6 +228,7 @@ pub mod schema_registry;
 pub mod settings;
 pub mod sobjects;
 pub mod temporal_value;
+pub mod text;
 pub mod traits;
 pub mod values;
 #[cfg(feature = "api-versions")]

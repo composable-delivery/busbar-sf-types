@@ -105,6 +105,11 @@ path = "tests/canonical_corpus/main.rs"
 required-features = ["canonical", "full"]
 
 [[test]]
+name = "text_kinds"
+path = "tests/text_kinds/main.rs"
+required-features = ["full"]
+
+[[test]]
 name = "registry_full"
 required-features = ["full", "registry"]
 

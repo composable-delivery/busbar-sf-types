@@ -86,6 +86,7 @@ pub(crate) static PUBLIC_GROUPS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -162,6 +163,7 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -172,6 +174,7 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_include_bosses",
@@ -182,6 +185,7 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_send_email_to_members",
@@ -192,6 +196,7 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "email",
@@ -202,6 +207,7 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -212,6 +218,7 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queue_members",
@@ -222,6 +229,7 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &QUEUE_MEMBERS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queue_routing_config",
@@ -232,6 +240,7 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queue_sobject",
@@ -242,6 +251,7 @@ pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &QUEUE_SOBJECT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -302,6 +312,7 @@ pub(crate) static QUEUE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PUBLIC_GROUPS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "role_and_subordinates",
@@ -312,6 +323,7 @@ pub(crate) static QUEUE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &ROLE_AND_SUBORDINATES_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "role_and_subordinates_internal",
@@ -322,6 +334,7 @@ pub(crate) static QUEUE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &ROLE_AND_SUBORDINATES_INTERNAL_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "roles",
@@ -332,6 +345,7 @@ pub(crate) static QUEUE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &ROLES_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "users",
@@ -342,6 +356,7 @@ pub(crate) static QUEUE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &USERS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -485,6 +500,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capacity_percentage",
@@ -495,6 +511,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capacity_type",
@@ -505,6 +522,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                     &CAPACITY_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "capacity_weight",
@@ -515,6 +533,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "drop_additional_skills_timeout",
@@ -523,6 +542,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_attribute_based",
@@ -533,6 +553,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -543,6 +564,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "paused_capacity_percentage",
@@ -553,6 +575,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "paused_capacity_weight",
@@ -563,6 +586,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "push_timeout",
@@ -571,6 +595,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "queue_overflow_assignee",
@@ -581,6 +606,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "routing_model",
@@ -591,6 +617,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                     &ROUTING_MODEL_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "routing_priority",
@@ -599,6 +626,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "skills",
@@ -609,6 +637,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                     &QUEUE_ROUTING_CONFIG_SKILL_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_overflow_assignee",
@@ -619,6 +648,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -656,6 +686,7 @@ pub(crate) static QUEUE_ROUTING_CONFIG_SKILL_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -687,6 +718,7 @@ pub(crate) static QUEUE_SOBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -717,6 +749,7 @@ pub(crate) static ROLE_AND_SUBORDINATES_DESCRIPTOR: crate::descriptor::TypeDescr
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -748,6 +781,7 @@ pub(crate) static ROLE_AND_SUBORDINATES_INTERNAL_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -779,6 +813,7 @@ pub(crate) static ROLES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -874,6 +909,7 @@ pub(crate) static USERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             multiplicity: crate::descriptor::Multiplicity::List,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,

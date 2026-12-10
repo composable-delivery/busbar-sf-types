@@ -34,6 +34,7 @@ pub(crate) static MEDIA_AD_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_media_ad_sales",
@@ -44,6 +45,7 @@ pub(crate) static MEDIA_AD_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -106,6 +108,7 @@ pub(crate) static MEDIA_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_media_ad_opp_summary_enabled",
@@ -116,6 +119,7 @@ pub(crate) static MEDIA_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_media_proposal_agent_enabled",
@@ -126,6 +130,7 @@ pub(crate) static MEDIA_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

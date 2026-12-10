@@ -1,6 +1,6 @@
 //! [`DeclarationSources`]: the set of packages one generation reads.
 
-use super::{DeclarationSource, GenerationError, ListSemanticsFile, PackageName};
+use super::{DeclarationSource, GenerationError, ListSemanticsFile, PackageName, TextKindsFile};
 use crate::api_versions::ApiVersionHistory;
 use crate::categorizer::{Categorizer, IgnoredFeatures};
 use crate::documentation_pages::DocumentationPages;
@@ -67,6 +67,7 @@ pub struct DeclarationSources {
     additions: Option<SchemaAdditions>,
     omissions: Option<Omissions>,
     list_semantics: Option<ListSemanticsFile>,
+    text_kinds: Option<TextKindsFile>,
     api_versions: Option<ApiVersionHistory>,
     documentation_pages: Option<DocumentationPages>,
     requirements: Option<TypeRequirements>,
@@ -101,6 +102,7 @@ impl DeclarationSources {
             additions: None,
             omissions: None,
             list_semantics: None,
+            text_kinds: None,
             api_versions: None,
             documentation_pages: None,
             requirements: None,
@@ -339,6 +341,32 @@ impl DeclarationSources {
     #[must_use]
     pub fn list_semantics(&self) -> Option<&ListSemanticsFile> {
         self.list_semantics.as_ref()
+    }
+
+    /// The same set, with the kind a reference page states of the text of some string fields:
+    /// the name of an object, the path of a field or a formula.
+    ///
+    /// The generator writes each field `kinds` names as the type of the generated crate's
+    /// `text` module that has the kind's name, in place of `String`, and its
+    /// [`FieldDescriptor`](super::FieldDescriptor) has the kind as
+    /// [`text_kind`](super::FieldDescriptor::text_kind). Without text kinds every string field
+    /// is a `String` without a kind.
+    ///
+    /// # Errors
+    ///
+    /// [`generate`](Self::generate) returns [`GenerationError::TextKinds`] when an entry names
+    /// a type that is not one generated struct, a field that is not a string or a list of
+    /// strings of it, or, when the set has documentation pages, a page of a type that has none.
+    #[must_use]
+    pub fn with_text_kinds(mut self, kinds: TextKindsFile) -> Self {
+        self.text_kinds = Some(kinds);
+        self
+    }
+
+    /// Returns the text kinds, if the set has them.
+    #[must_use]
+    pub fn text_kinds(&self) -> Option<&TextKindsFile> {
+        self.text_kinds.as_ref()
     }
 
     /// The same set, with the Metadata API types, fields and enum values that an org shows

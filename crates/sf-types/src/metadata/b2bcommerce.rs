@@ -44,6 +44,7 @@ pub(crate) static INVENTORY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_ocib_2_c_integration",
@@ -54,6 +55,7 @@ pub(crate) static INVENTORY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_omni_channel_inventory",
@@ -64,6 +66,7 @@ pub(crate) static INVENTORY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

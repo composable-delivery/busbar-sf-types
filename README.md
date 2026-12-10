@@ -24,7 +24,9 @@ The declarations are incomplete and in places wrong. `sf-typegen/schema/omission
 
 The lists whose items are a set are stated in `sf-typegen/schema/list-semantics.toml`, each with the file of source-deploy-retrieve that states it.
 
-The modules `traits`, `component`, `document`, `dyn_component`, `descriptor`, `registry`, `canonical`, `sobjects`, `values`, `record_id` and the value types are written by hand, as is the crate documentation in `crates/sf-types/src/lib.md`.
+The string fields whose text is the name of an object, the path of a field or a formula are stated in `sf-typegen/schema/text-kinds.toml`, each with the type whose page of the Metadata API Developer Guide states it.
+
+The modules `traits`, `component`, `document`, `dyn_component`, `descriptor`, `registry`, `canonical`, `sobjects`, `values`, `text`, `record_id` and the value types are written by hand, as is the crate documentation in `crates/sf-types/src/lib.md`.
 
 ## Regenerate
 

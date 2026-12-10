@@ -243,6 +243,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action",
@@ -253,6 +254,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_scope",
@@ -263,6 +265,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "category",
@@ -273,6 +276,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     &CATEGORY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "effect",
@@ -283,6 +287,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     &EFFECT_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -293,6 +298,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_rule_definition_set_name",
@@ -303,6 +309,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_rule_principal_domains",
@@ -311,6 +318,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_rule_resource_domains",
@@ -319,6 +327,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "principal_authentication_level",
@@ -329,6 +338,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     &PRINCIPAL_AUTHENTICATION_LEVEL_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "principal_domain",
@@ -339,6 +349,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "principal_scope_type",
@@ -349,6 +360,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     &RULE_PRINCIPAL_SCOPE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resource_expression",
@@ -357,6 +369,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resource_scope_type",
@@ -367,6 +380,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     &RULE_RESOURCE_SCOPE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resource_transform",
@@ -377,6 +391,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     &RESOURCE_TRANSFORM_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rule_consumer",
@@ -387,6 +402,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     &RULE_CONSUMER_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transform_precedence",
@@ -397,6 +413,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::Number,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unless_policy_rule_definition_clause_conjunction",
@@ -405,6 +422,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "when_policy_rule_definition_clause_conjunction",
@@ -413,6 +431,7 @@ pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -485,6 +504,7 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "builder_compatible",
@@ -495,6 +515,7 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "builder_validated",
@@ -505,6 +526,7 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -515,6 +537,7 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -525,6 +548,7 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "replicated",
@@ -535,6 +559,7 @@ pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

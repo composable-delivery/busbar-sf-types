@@ -72,6 +72,7 @@ pub(crate) static WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_historical_adherence",
@@ -82,6 +83,7 @@ pub(crate) static WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_individual_adherence",
@@ -92,6 +94,7 @@ pub(crate) static WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_intraday_management",
@@ -102,6 +105,7 @@ pub(crate) static WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_real_time_adherence",
@@ -112,6 +116,7 @@ pub(crate) static WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_workforce_engagement",
@@ -122,6 +127,7 @@ pub(crate) static WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_workforce_engagement_configuration",
@@ -132,6 +138,7 @@ pub(crate) static WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

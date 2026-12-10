@@ -47,6 +47,7 @@ pub(crate) static ACTION_LAUNCHER_ITEM_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "identifier",
@@ -57,6 +58,7 @@ pub(crate) static ACTION_LAUNCHER_ITEM_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "item_action_type",
@@ -67,6 +69,7 @@ pub(crate) static ACTION_LAUNCHER_ITEM_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     &ITEM_ACTION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "item_category",
@@ -77,6 +80,7 @@ pub(crate) static ACTION_LAUNCHER_ITEM_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     &ITEM_CATEGORY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "item_language",
@@ -87,6 +91,7 @@ pub(crate) static ACTION_LAUNCHER_ITEM_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -97,6 +102,7 @@ pub(crate) static ACTION_LAUNCHER_ITEM_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sub_type",
@@ -107,6 +113,7 @@ pub(crate) static ACTION_LAUNCHER_ITEM_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -117,6 +124,7 @@ pub(crate) static ACTION_LAUNCHER_ITEM_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -127,6 +135,7 @@ pub(crate) static ACTION_LAUNCHER_ITEM_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -256,6 +265,7 @@ pub(crate) static ACTION_LINK_GROUP_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_link_templates",
@@ -266,6 +276,7 @@ pub(crate) static ACTION_LINK_GROUP_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                     &ACTION_LINK_TEMPLATE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "category",
@@ -276,6 +287,7 @@ pub(crate) static ACTION_LINK_GROUP_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                     &PLATFORM_ACTION_GROUP_CATEGORY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "executions_allowed",
@@ -286,6 +298,7 @@ pub(crate) static ACTION_LINK_GROUP_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                     &ACTION_LINK_EXECUTIONS_ALLOWED_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hours_until_expiration",
@@ -294,6 +307,7 @@ pub(crate) static ACTION_LINK_GROUP_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_published",
@@ -304,6 +318,7 @@ pub(crate) static ACTION_LINK_GROUP_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -314,6 +329,7 @@ pub(crate) static ACTION_LINK_GROUP_TEMPLATE_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -462,6 +478,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "headers",
@@ -472,6 +489,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_confirmation_required",
@@ -482,6 +500,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_group_default",
@@ -492,6 +511,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -502,6 +522,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label_key",
@@ -512,6 +533,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "link_type",
@@ -522,6 +544,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     &ACTION_LINK_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "method",
@@ -532,6 +555,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     &ACTION_LINK_HTTP_METHOD_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "position",
@@ -540,6 +564,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "request_body",
@@ -550,6 +575,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_alias",
@@ -560,6 +586,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_visibility",
@@ -570,6 +597,7 @@ pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                     &ACTION_LINK_USER_VISIBILITY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -827,6 +855,7 @@ pub(crate) static FIELD_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula",
@@ -837,6 +866,7 @@ pub(crate) static FIELD_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "literal_value",
@@ -847,6 +877,7 @@ pub(crate) static FIELD_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1146,9 +1177,10 @@ pub struct QuickAction {
     #[serde(
         rename = "targetObject",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
-    pub target_object: Option<String>,
+    pub target_object: Option<crate::text::ObjectName>,
     #[serde(
         rename = "targetParentField",
         default,
@@ -1192,6 +1224,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_subtype",
@@ -1202,6 +1235,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &ACTION_SUBTYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "canvas",
@@ -1212,6 +1246,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1222,6 +1257,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_overrides",
@@ -1232,6 +1268,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &FIELD_OVERRIDE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flexi_page",
@@ -1242,6 +1279,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_definition",
@@ -1252,6 +1290,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "height",
@@ -1260,6 +1299,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon",
@@ -1270,6 +1310,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -1280,6 +1321,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1290,6 +1332,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lightning_component",
@@ -1300,6 +1343,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lightning_web_component",
@@ -1310,6 +1354,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "modal_size",
@@ -1320,6 +1365,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &QUICK_ACTION_MODAL_SIZE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "options_create_feed_item",
@@ -1330,6 +1376,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page",
@@ -1340,6 +1387,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_action_layout",
@@ -1350,6 +1398,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &QUICK_ACTION_LAYOUT_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_action_send_email_options",
@@ -1360,6 +1409,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &QUICK_ACTION_SEND_EMAIL_OPTIONS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "standard_label",
@@ -1370,6 +1420,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &QUICK_ACTION_LABEL_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "success_message",
@@ -1380,6 +1431,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object",
@@ -1390,6 +1442,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: Some(crate::descriptor::TextKind::ObjectName),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_parent_field",
@@ -1400,6 +1453,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_record_type",
@@ -1410,6 +1464,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1420,6 +1475,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &QUICK_ACTION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "width",
@@ -1428,6 +1484,7 @@ pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1706,6 +1763,7 @@ pub(crate) static QUICK_ACTION_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &crate::common::LAYOUT_SECTION_STYLE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_action_layout_columns",
@@ -1716,6 +1774,7 @@ pub(crate) static QUICK_ACTION_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &QUICK_ACTION_LAYOUT_COLUMN_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1749,6 +1808,7 @@ pub(crate) static QUICK_ACTION_LAYOUT_COLUMN_DESCRIPTOR: crate::descriptor::Type
                 &QUICK_ACTION_LAYOUT_ITEM_DESCRIPTOR,
             )),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -1797,6 +1857,7 @@ pub(crate) static QUICK_ACTION_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -1807,6 +1868,7 @@ pub(crate) static QUICK_ACTION_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ui_behavior",
@@ -1817,6 +1879,7 @@ pub(crate) static QUICK_ACTION_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDe
                     &crate::common::UI_BEHAVIOR_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1923,6 +1986,7 @@ pub(crate) static QUICK_ACTION_SEND_EMAIL_OPTIONS_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ignore_default_email_template_subject",
@@ -1933,6 +1997,7 @@ pub(crate) static QUICK_ACTION_SEND_EMAIL_OPTIONS_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

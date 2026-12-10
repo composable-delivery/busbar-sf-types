@@ -31,6 +31,7 @@ pub(crate) static ACCESS_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -41,6 +42,7 @@ pub(crate) static ACCESS_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_field",
@@ -51,6 +53,7 @@ pub(crate) static ACCESS_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_field",
@@ -61,6 +64,7 @@ pub(crate) static ACCESS_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -99,6 +103,7 @@ pub(crate) static ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contact_access_level",
@@ -109,6 +114,7 @@ pub(crate) static ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "opportunity_access_level",
@@ -119,6 +125,7 @@ pub(crate) static ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -249,6 +256,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregation_group",
@@ -259,6 +267,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -269,6 +278,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_published",
@@ -279,6 +289,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -289,6 +300,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "licensed_custom_permissions",
@@ -299,6 +311,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                     &LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "licensing_authority",
@@ -309,6 +322,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "licensing_authority_provider",
@@ -319,6 +333,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "min_platform_version",
@@ -327,6 +342,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "origin",
@@ -337,6 +353,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "revision",
@@ -345,6 +362,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "trial_license_duration",
@@ -353,6 +371,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "trial_license_quantity",
@@ -361,6 +380,7 @@ pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescript
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -403,6 +423,7 @@ pub(crate) static LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "license_definition",
@@ -413,6 +434,7 @@ pub(crate) static LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -473,6 +495,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_type",
@@ -483,6 +506,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &LOGIN_FLOW_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "friendly_name",
@@ -493,6 +517,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ui_login_flow_type",
@@ -503,6 +528,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &UI_LOGIN_FLOW_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "use_lightning_runtime",
@@ -513,6 +539,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "vf_flow_page",
@@ -523,6 +550,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "vf_flow_page_title",
@@ -533,6 +561,7 @@ pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -687,6 +716,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_accesses",
@@ -697,6 +727,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_AGENT_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_visibilities",
@@ -707,6 +738,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_APPLICATION_VISIBILITY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "class_accesses",
@@ -717,6 +749,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_APEX_CLASS_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_metadata_type_accesses",
@@ -727,6 +760,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_permissions",
@@ -737,6 +771,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_CUSTOM_PERMISSIONS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_setting_accesses",
@@ -747,6 +782,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_CUSTOM_SETTING_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -757,6 +793,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "email_routing_address_accesses",
@@ -767,6 +804,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_EMAIL_ROUTING_ADDRESS_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enrichments",
@@ -777,6 +815,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &crate::common::METADATA_ENRICHMENTS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_credential_principal_accesses",
@@ -787,6 +826,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_EXTERNAL_CREDENTIAL_PRINCIPAL_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_data_source_accesses",
@@ -797,6 +837,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_permissions",
@@ -807,6 +848,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_FIELD_PERMISSIONS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_accesses",
@@ -817,6 +859,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_FLOW_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_computing_summary_def_accesses",
@@ -827,6 +870,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_activation_required",
@@ -837,6 +881,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -847,6 +892,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "license",
@@ -857,6 +903,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_permissions",
@@ -867,6 +914,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page_accesses",
@@ -877,6 +925,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_APEX_PAGE_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type_visibilities",
@@ -887,6 +936,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_RECORD_TYPE_VISIBILITY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_presence_status_accesses",
@@ -897,6 +947,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_settings",
@@ -907,6 +958,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_TAB_SETTING_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_permissions",
@@ -917,6 +969,7 @@ pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PERMISSION_SET_USER_PERMISSION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1026,6 +1079,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_accesses",
@@ -1036,6 +1090,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PERMISSION_SET_AGENT_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_visibilities",
@@ -1048,6 +1103,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 list_semantics: Some(crate::descriptor::ListSemantics::Set {
                     keys: &["application"],
                 }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "class_accesses",
@@ -1060,6 +1116,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 list_semantics: Some(crate::descriptor::ListSemantics::Set {
                     keys: &["apexClass"],
                 }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_metadata_type_accesses",
@@ -1070,6 +1127,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PERMISSION_SET_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Set { keys: &["name"] }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_permissions",
@@ -1080,6 +1138,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PERMISSION_SET_CUSTOM_PERMISSIONS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Set { keys: &["name"] }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_setting_accesses",
@@ -1090,6 +1149,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PERMISSION_SET_CUSTOM_SETTING_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Set { keys: &["name"] }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1100,6 +1160,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "email_routing_address_accesses",
@@ -1110,6 +1171,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PERMISSION_SET_EMAIL_ROUTING_ADDRESS_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enrichments",
@@ -1120,6 +1182,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &crate::common::METADATA_ENRICHMENTS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_credential_principal_accesses",
@@ -1132,6 +1195,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 list_semantics: Some(crate::descriptor::ListSemantics::Set {
                     keys: &["externalCredentialPrincipal"],
                 }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_data_source_accesses",
@@ -1144,6 +1208,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 list_semantics: Some(crate::descriptor::ListSemantics::Set {
                     keys: &["externalDataSource"],
                 }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_permissions",
@@ -1154,6 +1219,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PERMISSION_SET_FIELD_PERMISSIONS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Set { keys: &["field"] }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_accesses",
@@ -1164,6 +1230,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PERMISSION_SET_FLOW_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Set { keys: &["flow"] }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_computing_summary_def_accesses",
@@ -1174,6 +1241,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PERMISSION_SET_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_activation_required",
@@ -1184,6 +1252,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1194,6 +1263,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "license",
@@ -1204,6 +1274,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_permissions",
@@ -1214,6 +1285,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Set { keys: &["object"] }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page_accesses",
@@ -1226,6 +1298,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 list_semantics: Some(crate::descriptor::ListSemantics::Set {
                     keys: &["apexPage"],
                 }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type_visibilities",
@@ -1238,6 +1311,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 list_semantics: Some(crate::descriptor::ListSemantics::Set {
                     keys: &["recordType"],
                 }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_presence_status_accesses",
@@ -1248,6 +1322,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PERMISSION_SET_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_settings",
@@ -1258,6 +1333,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PERMISSION_SET_TAB_SETTING_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Set { keys: &["tab"] }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_permissions",
@@ -1268,6 +1344,7 @@ pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PERMISSION_SET_USER_PERMISSION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Set { keys: &["name"] }),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1310,6 +1387,7 @@ pub(crate) static PERMISSION_SET_AGENT_ACCESS_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -1320,6 +1398,7 @@ pub(crate) static PERMISSION_SET_AGENT_ACCESS_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1357,6 +1436,7 @@ pub(crate) static PERMISSION_SET_APEX_CLASS_ACCESS_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -1367,6 +1447,7 @@ pub(crate) static PERMISSION_SET_APEX_CLASS_ACCESS_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1404,6 +1485,7 @@ pub(crate) static PERMISSION_SET_APEX_PAGE_ACCESS_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -1414,6 +1496,7 @@ pub(crate) static PERMISSION_SET_APEX_PAGE_ACCESS_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1449,6 +1532,7 @@ pub(crate) static PERMISSION_SET_APPLICATION_VISIBILITY_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "visible",
@@ -1457,6 +1541,7 @@ pub(crate) static PERMISSION_SET_APPLICATION_VISIBILITY_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1492,6 +1577,7 @@ pub(crate) static PERMISSION_SET_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -1500,6 +1586,7 @@ pub(crate) static PERMISSION_SET_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1537,6 +1624,7 @@ pub(crate) static PERMISSION_SET_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1547,6 +1635,7 @@ pub(crate) static PERMISSION_SET_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1582,6 +1671,7 @@ pub(crate) static PERMISSION_SET_CUSTOM_SETTING_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -1590,6 +1680,7 @@ pub(crate) static PERMISSION_SET_CUSTOM_SETTING_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1625,6 +1716,7 @@ pub(crate) static PERMISSION_SET_EMAIL_ROUTING_ADDRESS_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -1633,6 +1725,7 @@ pub(crate) static PERMISSION_SET_EMAIL_ROUTING_ADDRESS_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1668,6 +1761,7 @@ pub(crate) static PERMISSION_SET_EXTERNAL_CREDENTIAL_PRINCIPAL_ACCESS_DESCRIPTOR
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_credential_principal",
@@ -1676,6 +1770,7 @@ pub(crate) static PERMISSION_SET_EXTERNAL_CREDENTIAL_PRINCIPAL_ACCESS_DESCRIPTOR
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1711,6 +1806,7 @@ pub(crate) static PERMISSION_SET_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_data_source",
@@ -1719,6 +1815,7 @@ pub(crate) static PERMISSION_SET_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1729,13 +1826,13 @@ impl crate::descriptor::Described for PermissionSetExternalDataSourceAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PERMISSION_SET_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PermissionSetFieldPermissions {
     #[serde(rename = "editable", default)]
     pub editable: bool,
-    #[serde(rename = "field", default)]
-    pub field: String,
+    #[serde(rename = "field")]
+    pub field: crate::text::FieldPath,
     #[serde(
         rename = "readable",
         default,
@@ -1763,6 +1860,7 @@ pub(crate) static PERMISSION_SET_FIELD_PERMISSIONS_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -1773,6 +1871,7 @@ pub(crate) static PERMISSION_SET_FIELD_PERMISSIONS_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: Some(crate::descriptor::TextKind::FieldPath),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "readable",
@@ -1783,6 +1882,7 @@ pub(crate) static PERMISSION_SET_FIELD_PERMISSIONS_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1820,6 +1920,7 @@ pub(crate) static PERMISSION_SET_FLOW_ACCESS_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow",
@@ -1830,6 +1931,7 @@ pub(crate) static PERMISSION_SET_FLOW_ACCESS_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1865,6 +1967,7 @@ pub(crate) static PERMISSION_SET_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enabled",
@@ -1873,6 +1976,7 @@ pub(crate) static PERMISSION_SET_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1940,6 +2044,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1950,6 +2055,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enrichments",
@@ -1960,6 +2066,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::common::METADATA_ENRICHMENTS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_activation_required",
@@ -1970,6 +2077,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1980,6 +2088,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "muting_permission_sets",
@@ -1990,6 +2099,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "permission_sets",
@@ -2000,6 +2110,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -2010,6 +2121,7 @@ pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2073,6 +2185,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_access",
@@ -2083,6 +2196,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                     &PSLD_COMPONENT_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_objects",
@@ -2093,6 +2207,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                     &PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_permissions",
@@ -2103,6 +2218,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                     &PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_PERMISSION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_trial_length_in_days",
@@ -2111,6 +2227,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_trial_license_count",
@@ -2119,6 +2236,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2129,6 +2247,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_license_restrictions",
@@ -2139,6 +2258,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2206,6 +2326,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "allow_delete",
@@ -2214,6 +2335,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "allow_read",
@@ -2222,6 +2344,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "allow_update",
@@ -2230,6 +2353,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -2238,6 +2362,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -2270,6 +2395,7 @@ pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_PERMISSION_DESCRIPTOR
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         list_semantics: None,
+        text_kind: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -2279,7 +2405,7 @@ impl crate::descriptor::Described for PermissionSetLicenseDefinitionCustomPermis
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_PERMISSION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PermissionSetObjectPermissions {
     #[serde(rename = "allowCreate", default)]
@@ -2292,8 +2418,8 @@ pub struct PermissionSetObjectPermissions {
     pub allow_read: bool,
     #[serde(rename = "modifyAllRecords", default)]
     pub modify_all_records: bool,
-    #[serde(rename = "object", default)]
-    pub object: String,
+    #[serde(rename = "object")]
+    pub object: crate::text::ObjectName,
     #[serde(
         rename = "viewAllFields",
         default,
@@ -2323,6 +2449,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allow_delete",
@@ -2333,6 +2460,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allow_edit",
@@ -2343,6 +2471,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allow_read",
@@ -2353,6 +2482,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "modify_all_records",
@@ -2363,6 +2493,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object",
@@ -2373,6 +2504,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: Some(crate::descriptor::TextKind::ObjectName),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "view_all_fields",
@@ -2383,6 +2515,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "view_all_records",
@@ -2393,6 +2526,7 @@ pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2428,6 +2562,7 @@ pub(crate) static PERMISSION_SET_RECORD_TYPE_VISIBILITY_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "visible",
@@ -2436,6 +2571,7 @@ pub(crate) static PERMISSION_SET_RECORD_TYPE_VISIBILITY_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -2471,6 +2607,7 @@ pub(crate) static PERMISSION_SET_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_presence_status",
@@ -2479,6 +2616,7 @@ pub(crate) static PERMISSION_SET_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -2516,6 +2654,7 @@ pub(crate) static PERMISSION_SET_TAB_SETTING_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility",
@@ -2526,6 +2665,7 @@ pub(crate) static PERMISSION_SET_TAB_SETTING_DESCRIPTOR: crate::descriptor::Type
                     &PERMISSION_SET_TAB_VISIBILITY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2629,6 +2769,7 @@ pub(crate) static PERMISSION_SET_USER_PERMISSION_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2639,6 +2780,7 @@ pub(crate) static PERMISSION_SET_USER_PERMISSION_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2746,6 +2888,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_accesses",
@@ -2756,6 +2899,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_AGENT_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_visibilities",
@@ -2766,6 +2910,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_APPLICATION_VISIBILITY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "category_group_visibilities",
@@ -2776,6 +2921,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_CATEGORY_GROUP_VISIBILITY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "class_accesses",
@@ -2786,6 +2932,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_APEX_CLASS_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom",
@@ -2796,6 +2943,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_metadata_type_accesses",
@@ -2806,6 +2954,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_permissions",
@@ -2816,6 +2965,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_CUSTOM_PERMISSIONS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_setting_accesses",
@@ -2826,6 +2976,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_CUSTOM_SETTING_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2836,6 +2987,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_data_source_accesses",
@@ -2846,6 +2998,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_permissions",
@@ -2856,6 +3009,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_accesses",
@@ -2866,6 +3020,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_FLOW_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_computing_summary_def_accesses",
@@ -2876,6 +3031,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layout_assignments",
@@ -2886,6 +3042,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_LAYOUT_ASSIGNMENT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "login_flows",
@@ -2896,6 +3053,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &LOGIN_FLOW_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "login_hours",
@@ -2906,6 +3064,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_LOGIN_HOURS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "login_ip_ranges",
@@ -2916,6 +3075,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_LOGIN_IP_RANGE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_permissions",
@@ -2926,6 +3086,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &crate::common::PROFILE_OBJECT_PERMISSIONS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "page_accesses",
@@ -2936,6 +3097,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_APEX_PAGE_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile_action_overrides",
@@ -2946,6 +3108,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &crate::common::PROFILE_ACTION_OVERRIDE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type_visibilities",
@@ -2956,6 +3119,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_RECORD_TYPE_VISIBILITY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_presence_status_accesses",
@@ -2966,6 +3130,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_visibilities",
@@ -2976,6 +3141,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_TAB_VISIBILITY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_license",
@@ -2986,6 +3152,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_permissions",
@@ -2996,6 +3163,7 @@ pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &PROFILE_USER_PERMISSION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3038,6 +3206,7 @@ pub(crate) static PROFILE_AGENT_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -3048,6 +3217,7 @@ pub(crate) static PROFILE_AGENT_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3084,6 +3254,7 @@ pub(crate) static PROFILE_APEX_CLASS_ACCESS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -3094,6 +3265,7 @@ pub(crate) static PROFILE_APEX_CLASS_ACCESS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3131,6 +3303,7 @@ pub(crate) static PROFILE_APEX_PAGE_ACCESS_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -3141,6 +3314,7 @@ pub(crate) static PROFILE_APEX_PAGE_ACCESS_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3176,6 +3350,7 @@ pub(crate) static PROFILE_API_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescrip
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Untyped,
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "include_user_licenses",
@@ -3186,6 +3361,7 @@ pub(crate) static PROFILE_API_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3224,6 +3400,7 @@ pub(crate) static PROFILE_APPLICATION_VISIBILITY_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default",
@@ -3234,6 +3411,7 @@ pub(crate) static PROFILE_APPLICATION_VISIBILITY_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visible",
@@ -3244,6 +3422,7 @@ pub(crate) static PROFILE_APPLICATION_VISIBILITY_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3283,6 +3462,7 @@ pub(crate) static PROFILE_CATEGORY_GROUP_VISIBILITY_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_category_group",
@@ -3293,6 +3473,7 @@ pub(crate) static PROFILE_CATEGORY_GROUP_VISIBILITY_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility",
@@ -3303,6 +3484,7 @@ pub(crate) static PROFILE_CATEGORY_GROUP_VISIBILITY_DESCRIPTOR: crate::descripto
                     &CATEGORY_GROUP_VISIBILITY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3338,6 +3520,7 @@ pub(crate) static PROFILE_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -3346,6 +3529,7 @@ pub(crate) static PROFILE_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -3383,6 +3567,7 @@ pub(crate) static PROFILE_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3393,6 +3578,7 @@ pub(crate) static PROFILE_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3430,6 +3616,7 @@ pub(crate) static PROFILE_CUSTOM_SETTING_ACCESS_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3440,6 +3627,7 @@ pub(crate) static PROFILE_CUSTOM_SETTING_ACCESS_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3475,6 +3663,7 @@ pub(crate) static PROFILE_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_data_source",
@@ -3483,6 +3672,7 @@ pub(crate) static PROFILE_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -3493,13 +3683,13 @@ impl crate::descriptor::Described for ProfileExternalDataSourceAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PROFILE_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProfileFieldLevelSecurity {
     #[serde(rename = "editable", default)]
     pub editable: bool,
-    #[serde(rename = "field", default)]
-    pub field: String,
+    #[serde(rename = "field")]
+    pub field: crate::text::FieldPath,
     #[serde(
         rename = "readable",
         default,
@@ -3534,6 +3724,7 @@ pub(crate) static PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -3544,6 +3735,7 @@ pub(crate) static PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: Some(crate::descriptor::TextKind::FieldPath),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "readable",
@@ -3554,6 +3746,7 @@ pub(crate) static PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hidden",
@@ -3564,6 +3757,7 @@ pub(crate) static PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3601,6 +3795,7 @@ pub(crate) static PROFILE_FLOW_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow",
@@ -3611,6 +3806,7 @@ pub(crate) static PROFILE_FLOW_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3645,6 +3841,7 @@ pub(crate) static PROFILE_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enabled",
@@ -3653,6 +3850,7 @@ pub(crate) static PROFILE_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -3694,6 +3892,7 @@ pub(crate) static PROFILE_LAYOUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type",
@@ -3704,6 +3903,7 @@ pub(crate) static PROFILE_LAYOUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3809,6 +4009,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "friday_start",
@@ -3819,6 +4020,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "monday_end",
@@ -3829,6 +4031,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "monday_start",
@@ -3839,6 +4042,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saturday_end",
@@ -3849,6 +4053,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saturday_start",
@@ -3859,6 +4064,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sunday_end",
@@ -3869,6 +4075,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sunday_start",
@@ -3879,6 +4086,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "thursday_end",
@@ -3889,6 +4097,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "thursday_start",
@@ -3899,6 +4108,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tuesday_end",
@@ -3909,6 +4119,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tuesday_start",
@@ -3919,6 +4130,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "wednesday_end",
@@ -3929,6 +4141,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "wednesday_start",
@@ -3939,6 +4152,7 @@ pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3981,6 +4195,7 @@ pub(crate) static PROFILE_LOGIN_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_address",
@@ -3991,6 +4206,7 @@ pub(crate) static PROFILE_LOGIN_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_address",
@@ -4001,6 +4217,7 @@ pub(crate) static PROFILE_LOGIN_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4085,6 +4302,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forgot_password_redirect",
@@ -4095,6 +4313,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_disabled",
@@ -4105,6 +4324,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lockout_interval",
@@ -4113,6 +4333,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_login_attempts",
@@ -4121,6 +4342,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minimum_password_length",
@@ -4129,6 +4351,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "minimum_password_lifetime",
@@ -4139,6 +4362,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "obscure",
@@ -4149,6 +4373,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password_complexity",
@@ -4157,6 +4382,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password_expiration",
@@ -4165,6 +4391,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password_history",
@@ -4173,6 +4400,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "password_question",
@@ -4181,6 +4409,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile",
@@ -4191,6 +4420,7 @@ pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4243,6 +4473,7 @@ pub(crate) static PROFILE_RECORD_TYPE_VISIBILITY_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "person_account_default",
@@ -4253,6 +4484,7 @@ pub(crate) static PROFILE_RECORD_TYPE_VISIBILITY_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type",
@@ -4263,6 +4495,7 @@ pub(crate) static PROFILE_RECORD_TYPE_VISIBILITY_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visible",
@@ -4273,6 +4506,7 @@ pub(crate) static PROFILE_RECORD_TYPE_VISIBILITY_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4308,6 +4542,7 @@ pub(crate) static PROFILE_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_presence_status",
@@ -4316,6 +4551,7 @@ pub(crate) static PROFILE_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -4375,6 +4611,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_community_user_identity_verif",
@@ -4385,6 +4622,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "force_logout",
@@ -4395,6 +4633,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profile",
@@ -4405,6 +4644,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "required_session_level",
@@ -4415,6 +4655,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                     &crate::common::SESSION_SECURITY_LEVEL_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_persistence",
@@ -4425,6 +4666,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_timeout",
@@ -4433,6 +4675,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "session_timeout_warning",
@@ -4443,6 +4686,7 @@ pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4486,6 +4730,7 @@ pub(crate) static PROFILE_TAB_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility",
@@ -4496,6 +4741,7 @@ pub(crate) static PROFILE_TAB_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDesc
                     &TAB_VISIBILITY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4533,6 +4779,7 @@ pub(crate) static PROFILE_USER_PERMISSION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4543,6 +4790,7 @@ pub(crate) static PROFILE_USER_PERMISSION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4675,6 +4923,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -4685,6 +4934,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dataspace_scope",
@@ -4695,6 +4945,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4705,6 +4956,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enforcement_type",
@@ -4715,6 +4967,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &crate::common::ENFORCEMENT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -4725,6 +4978,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_filter",
@@ -4735,6 +4989,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_entity",
@@ -4745,6 +5000,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "user_criteria",
@@ -4755,6 +5011,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -4763,6 +5020,7 @@ pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4847,6 +5105,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "case_access_level",
@@ -4857,6 +5116,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contact_access_level",
@@ -4867,6 +5127,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4877,6 +5138,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "may_forecast_manager_share",
@@ -4887,6 +5149,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4897,6 +5160,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "opportunity_access_level",
@@ -4907,6 +5171,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_role",
@@ -4917,6 +5182,7 @@ pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4980,6 +5246,7 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_level",
@@ -4990,6 +5257,7 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_settings",
@@ -5000,6 +5268,7 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5010,6 +5279,7 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5020,6 +5290,7 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_to",
@@ -5030,6 +5301,7 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5094,6 +5366,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_level",
@@ -5104,6 +5377,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_settings",
@@ -5114,6 +5388,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                     &ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5124,6 +5399,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5134,6 +5410,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_to",
@@ -5144,6 +5421,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "boolean_filter",
@@ -5154,6 +5432,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria_items",
@@ -5164,6 +5443,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                     &crate::common::FILTER_ITEM_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "include_records_owned_by_all",
@@ -5174,6 +5454,7 @@ pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5245,6 +5526,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_level",
@@ -5255,6 +5537,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_settings",
@@ -5265,6 +5548,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     &ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5275,6 +5559,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5285,6 +5570,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_to",
@@ -5295,6 +5581,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "boolean_filter",
@@ -5305,6 +5592,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria_items",
@@ -5315,6 +5603,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     &crate::common::FILTER_ITEM_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "include_hvu_owned_records",
@@ -5325,6 +5614,7 @@ pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5387,6 +5677,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_level",
@@ -5397,6 +5688,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_settings",
@@ -5407,6 +5699,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     &ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5417,6 +5710,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5427,6 +5721,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_to",
@@ -5437,6 +5732,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_from",
@@ -5447,6 +5743,7 @@ pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescript
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5500,6 +5797,7 @@ pub(crate) static SHARING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sharing_criteria_rules",
@@ -5512,6 +5810,7 @@ pub(crate) static SHARING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 list_semantics: Some(crate::descriptor::ListSemantics::Set {
                     keys: &["fullName"],
                 }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sharing_guest_rules",
@@ -5524,6 +5823,7 @@ pub(crate) static SHARING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 list_semantics: Some(crate::descriptor::ListSemantics::Set {
                     keys: &["fullName"],
                 }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sharing_owner_rules",
@@ -5536,6 +5836,7 @@ pub(crate) static SHARING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 list_semantics: Some(crate::descriptor::ListSemantics::Set {
                     keys: &["fullName"],
                 }),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sharing_territory_rules",
@@ -5548,6 +5849,7 @@ pub(crate) static SHARING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 list_semantics: Some(crate::descriptor::ListSemantics::Set {
                     keys: &["fullName"],
                 }),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5611,6 +5913,7 @@ pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_mappings",
@@ -5621,6 +5924,7 @@ pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &ACCESS_MAPPING_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5631,6 +5935,7 @@ pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enrichments",
@@ -5641,6 +5946,7 @@ pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &crate::common::METADATA_ENRICHMENTS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -5651,6 +5957,7 @@ pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "profiles",
@@ -5661,6 +5968,7 @@ pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5723,6 +6031,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_level",
@@ -5733,6 +6042,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "account_settings",
@@ -5743,6 +6053,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                     &ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5753,6 +6064,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5763,6 +6075,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_to",
@@ -5773,6 +6086,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_from",
@@ -5783,6 +6097,7 @@ pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDesc
                     &crate::common::SHARED_TO_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

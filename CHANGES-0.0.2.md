@@ -20,7 +20,7 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 - **Settings types.** 47 types that implemented `SettingsType` in 0.0.1 do not, and `ScratchOrgSettings` has no field for 13 of them. An implementation of `SettingsType` outside the crate must state `MEMBER_NAME`. See [settings](#breaking-settings-types).
 - **Packaging records.** `PackageInstallRequest` and `SubscriberPackageVersion` have every field as an `Option` of a typed value, and `PackageInstallRequest` cannot be serialized. See [packaging](#breaking-packageinstallrequest-and-subscriberpackageversion).
 - **Decimal numbers in JSON.** A `Decimal` field is written to JSON as a string (`"apiVersion": "53.0"`) and is read from a string; 0.0.1 wrote and read a JSON number.
-- **Smaller removals.** `schema_registry::all_schema_types` is removed, and 7 structs do not implement `Default`. See [smaller changes](#breaking-smaller-changes).
+- **Smaller removals.** `schema_registry::all_schema_types` is removed, and 12 structs do not implement `Default`. See [smaller changes](#breaking-smaller-changes).
 
 ## New
 
@@ -34,6 +34,7 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 - `sobjects` holds typed records of ten standard objects, each with its field facts (`sobject-…`, one feature for each object).
 - `record_id::RecordId` and `record_id::KeyPrefix` are checked record IDs and key prefixes (no feature).
 - `values` holds checked values: `DurationDays` and `Features` (no feature), `Username`, `OrgName` and `TextPattern` (`text-pattern`), `Origin` (`origin`).
+- `text` holds the types of a string field whose text is the name of an object, the path of a field or a formula: `ObjectName`, `FieldPath` and `Formula` (no feature).
 - `temporal_value::TemporalValue`, `xsi_value::XsiValue` and `declared_enum::DeclaredEnum` are the types of a date field, of an element that states its `xsi:type`, and the trait of every generated enum.
 - `component::WithContent` gives the `content` of a component whose body is a file, such as `ApexClass`.
 - 953 types are added, and the doc comment of 711 types links to the type's page of the Metadata API Developer Guide.
@@ -67,6 +68,7 @@ A type's module is chosen by which components use it. Import a type from the cra
 | a number the schema does not type, such as those of the packaging records | `f64` | `f64` |
 | a field declared as a JavaScript `Date` | `serde_json::Value` | `temporal_value::TemporalValue` |
 | `CustomMetadataValue::value` | `Option<serde_json::Value>` | `Option<xsi_value::XsiValue>` |
+| a string its reference page states is the name of an object, the path of a field or a formula | `String` | `text::ObjectName`, `text::FieldPath` or `text::Formula`: `CustomField::reference_to` is `Option<ObjectName>` |
 | the fields of the types a struct extends | absent, except `full_name` on 14 types | fields of the struct: `full_name: Option<String>` on every component, `content` on a component with content |
 
 A `Decimal` keeps the scale a document wrote: `53.0` is written back as `53.0` and `53` as `53`. Make one with `"66.0".parse()`. In JSON it is a string, and a JSON number is not read; its JSON Schema is a string with a pattern.
@@ -74,6 +76,8 @@ A `Decimal` keeps the scale a document wrote: `53.0` is written back as `53.0` a
 A `TemporalValue` is a calendar date, a timestamp or a time of day, because the declarations write all three as `Date`. `date()`, `timestamp()` and `time()` return the `jiff` value when the field holds that kind, and the value is written back as the text it was read from. Make one with `parse()` or `From` a `jiff::civil::Date`, `jiff::Timestamp` or `jiff::civil::Time`.
 
 An `XsiValue` holds the `xsi:type`, `xsi:nil` and text of an element; `as_str()`, `as_bool()`, `as_i32()`, `as_f64()`, `as_date()` and `as_timestamp()` read it. `QuickActionParametersTranslation::value` and `ReportBlockInfo::block_id` hold one too. A component that holds one declares the `xsi` and `xsd` namespaces on its root element when the written document uses them (`MetadataType::XSI_NAMESPACES`); 0.0.1 never declared them.
+
+An `ObjectName` is an API name: an ASCII letter, then ASCII letters, digits and `_`. A `FieldPath` is two API names joined by one `.`, and `object()` and `field()` return the two. Make either with `parse()` or `TryFrom<String>`; a text of another form is refused with a `ParseObjectNameError` or a `ParseFieldPathError` that holds the text, and a document whose element holds one is not read. Neither has a `Default`. A `Formula` accepts every text and is made with `From` a `&str` or a `String`. Read any of the three with `as_str()` and compare it with a `&str`. In JSON and in XML each is the string it was. 17 fields have one of these types, listed in `sf-typegen/schema/text-kinds.toml`: the object of a lookup field, of an object permission, of a quick action, of a report type and of the four record elements of a flow; the field of a field permission and the two fields of a roll-up summary; and the formula of a field, a validation rule, a workflow rule and a workflow field update.
 
 64 fields are still `serde_json::Value`: 52 in `packaging`, where the declarations give no type, and 12 in seven category modules.
 
@@ -98,6 +102,7 @@ In both versions a field the declarations give as optional is an `Option`, and a
 |---|---|---|
 | one generated enum | the enum's first declared value | refused: ``missing field `status` `` |
 | a string, boolean, number, struct or list | the type's `Default` | the type's `Default` |
+| a string that is now a `text::ObjectName` or a `text::FieldPath` | the empty string | refused |
 | a date | `serde_json::Value::Null` | refused |
 
 An `ApexTrigger` document without `<status>` read as `Inactive` in 0.0.1 and is refused in 0.0.2. The enums still derive `Default`, and a required struct that is absent still reads as its `Default`, which holds the first declared value of each required enum in it.
@@ -114,7 +119,7 @@ A required field whose element documents omit is declared optional from the docu
 | `IdentityProviderSettings::certificate_name` | `String` | `Option<String>` |
 | `ProfilePasswordPolicy::profile`, `ProfileSessionSetting::profile` | `String` | `Option<String>` |
 
-Seven structs that derived `Default` in 0.0.1 do not in 0.0.2, six of them because they hold a required date: `RuleDefinition`, `DeployMessage`, `DeployResult`, `FileProperties`, `InboundCertificate`, `TimeSheetTemplate` and `ApiSchemaTypes`.
+Twelve structs that derived `Default` in 0.0.1 do not in 0.0.2. Six hold a required date: `RuleDefinition`, `DeployMessage`, `DeployResult`, `FileProperties`, `InboundCertificate` and `TimeSheetTemplate`. Five hold a required object name or field path, which has no `Default`: `ProfileObjectPermissions`, `ProfileFieldLevelSecurity`, `PermissionSetObjectPermissions`, `PermissionSetFieldPermissions` and `ReportType`. The twelfth is `ApiSchemaTypes`.
 
 ## Breaking: traits and errors
 
@@ -233,7 +238,7 @@ A `sobjects::Picklist` holds a listed value of its enum or the text an org retur
 |---|---|---|
 | `schema_registry::all_schema_types()` | the names `schema_for_type` accepts | removed; `descriptor::catalog().types()` lists the enabled types |
 | `schema_registry::schema_for_type` | by type name | by Rust name, or `module::Name` for a name two modules share |
-| Struct derives | `Debug, Clone, Serialize, Deserialize, Default` | the same and `PartialEq`, except the seven structs without `Default` named under [required fields](#breaking-required-and-optional-fields) |
+| Struct derives | `Debug, Clone, Serialize, Deserialize, Default` | the same and `PartialEq`, except the twelve structs without `Default` named under [required fields](#breaking-required-and-optional-fields) |
 | docs.rs | built with every feature | built with every feature but `schemars`, whose derives take the build past the memory docs.rs allows |
 
 ## New: `document`, a metadata document as written
@@ -262,6 +267,7 @@ Every generated type implements `descriptor::Described`, whose `DESCRIPTOR` is a
 | `TypeKind` | `MetadataComponent`, `Settings`, `MetadataBase`, `NestedValue`, `Enum`, `ToolingRecord`, `Index` |
 | `FieldDescriptor` | a field's Rust name, wire name, `Presence`, `Multiplicity` and `FieldTarget` |
 | `FieldDescriptor::list_semantics()` | for a list, its `ListSemantics`: `Set { keys }`, `Ordered`, or `Unclassified` where no source states which |
+| `FieldDescriptor::text_kind()` | for a string field its reference page states the kind of, its `TextKind`: `ObjectName`, `FieldPath` or `Formula` |
 | `descriptor::catalog()` | a `Catalog`: `types()`, `types_named(&str)`, `modules()`, `features()` of the enabled build |
 | `TypeDescriptor::new` and the `with_…` functions | a descriptor for a type outside the crate |
 

@@ -74,6 +74,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "batch_size",
@@ -82,6 +83,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "change_detection_field",
@@ -92,6 +94,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_process_reference",
@@ -102,6 +105,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_process_type",
@@ -112,6 +116,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                     &HEALTH_INS_EXECUTION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -122,6 +127,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_retry_attempts",
@@ -130,6 +136,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "retry_delay_seconds",
@@ -138,6 +145,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object_api_name",
@@ -148,6 +156,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -158,6 +167,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                     &HEALTH_INS_DATA_SYNC_DEFN_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sync_mode",
@@ -168,6 +178,7 @@ pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeD
                     &HEALTH_INS_SYNC_MODE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

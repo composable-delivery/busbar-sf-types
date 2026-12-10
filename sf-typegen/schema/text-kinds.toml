@@ -1,0 +1,134 @@
+# The string fields whose text a reference page states is the name of an object, the path of a
+# field, or a formula.
+#
+# Maintained by hand. The generator writes each field an entry names as the type of the `text`
+# module that has the kind's name, in place of `String`, and writes the kind into the field's
+# descriptor (`FieldDescriptor::text_kind`). A string field no entry names stays a `String`
+# without a kind: an entry is added only when the page of `page` states what the text names.
+# The one thing not always taken from the page is the form of a field path, described under
+# `kind` below. The generator refuses an entry whose type is not one generated struct, whose
+# field is not a string or a list of strings of it, or whose `page` is a type without a link
+# in sf-typegen/schema/documentation-pages.json.
+#
+# `type` is the Salesforce name of the struct that holds the field and `field` its wire name.
+# `page` is the Metadata API type whose reference page describes the field; the page of a
+# component type also describes the types its fields hold.
+#
+# `kind` is what the page states the text is:
+#
+# - "object_name": the name of an object.
+# - "field_path": the name of a field, written with its object as `Object.Field`. Where the
+#   page says only that the text names a field, the entry is here because every value of the
+#   retrieved corpora has that form.
+# - "formula": a formula.
+#
+# The types of "object_name" and "field_path" refuse a text of another form: an object name is
+# an API name, and a field path is two API names joined by one `.`. A document whose element
+# holds another text is then not read, a struct that requires such a field derives no
+# `Default`, and a document without the element of a required one is refused. The text_kinds
+# test of the types crate parses every value of each entry's field in the retrieved corpora as
+# its type.
+#
+# Tables: [[field]].
+
+[[field]]
+type = "CustomField"
+field = "formula"
+kind = "formula"
+page = "CustomField"
+
+[[field]]
+type = "CustomField"
+field = "referenceTo"
+kind = "object_name"
+page = "CustomField"
+
+[[field]]
+type = "CustomField"
+field = "summarizedField"
+kind = "field_path"
+page = "CustomField"
+
+[[field]]
+type = "CustomField"
+field = "summaryForeignKey"
+kind = "field_path"
+page = "CustomField"
+
+[[field]]
+type = "FlowRecordCreate"
+field = "object"
+kind = "object_name"
+page = "Flow"
+
+[[field]]
+type = "FlowRecordDelete"
+field = "object"
+kind = "object_name"
+page = "Flow"
+
+[[field]]
+type = "FlowRecordLookup"
+field = "object"
+kind = "object_name"
+page = "Flow"
+
+[[field]]
+type = "FlowRecordUpdate"
+field = "object"
+kind = "object_name"
+page = "Flow"
+
+[[field]]
+type = "PermissionSetFieldPermissions"
+field = "field"
+kind = "field_path"
+page = "PermissionSet"
+
+[[field]]
+type = "PermissionSetObjectPermissions"
+field = "object"
+kind = "object_name"
+page = "PermissionSet"
+
+[[field]]
+type = "ProfileFieldLevelSecurity"
+field = "field"
+kind = "field_path"
+page = "Profile"
+
+[[field]]
+type = "ProfileObjectPermissions"
+field = "object"
+kind = "object_name"
+page = "Profile"
+
+[[field]]
+type = "QuickAction"
+field = "targetObject"
+kind = "object_name"
+page = "QuickAction"
+
+[[field]]
+type = "ReportType"
+field = "baseObject"
+kind = "object_name"
+page = "ReportType"
+
+[[field]]
+type = "ValidationRule"
+field = "errorConditionFormula"
+kind = "formula"
+page = "ValidationRule"
+
+[[field]]
+type = "WorkflowFieldUpdate"
+field = "formula"
+kind = "formula"
+page = "Workflow"
+
+[[field]]
+type = "WorkflowRule"
+field = "formula"
+kind = "formula"
+page = "Workflow"

@@ -35,6 +35,7 @@ pub(crate) static PRODUCT_ATTR_DISPLAY_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -45,6 +46,7 @@ pub(crate) static PRODUCT_ATTR_DISPLAY_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_type",
@@ -55,6 +57,7 @@ pub(crate) static PRODUCT_ATTR_DISPLAY_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -65,6 +68,7 @@ pub(crate) static PRODUCT_ATTR_DISPLAY_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -75,6 +79,7 @@ pub(crate) static PRODUCT_ATTR_DISPLAY_CONFIG_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

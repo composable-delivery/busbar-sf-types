@@ -22,6 +22,7 @@ pub(crate) static OMNI_SPVSR_CONFIG_AI_AGENT_DESCRIPTOR: crate::descriptor::Type
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -325,6 +326,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_timeline_hidden",
@@ -335,6 +337,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -345,6 +348,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_spvsr_config_ai_agent",
@@ -355,6 +359,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                     &OMNI_SPVSR_CONFIG_AI_AGENT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_supervisor_config_action",
@@ -365,6 +370,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                     &OMNI_SUPERVISOR_CONFIG_ACTION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_supervisor_config_group",
@@ -375,6 +381,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                     &OMNI_SUPERVISOR_CONFIG_GROUP_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_supervisor_config_profile",
@@ -385,6 +392,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                     &OMNI_SUPERVISOR_CONFIG_PROFILE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_supervisor_config_queue",
@@ -395,6 +403,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                     &OMNI_SUPERVISOR_CONFIG_QUEUE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_supervisor_config_skill",
@@ -405,6 +414,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                     &OMNI_SUPERVISOR_CONFIG_SKILL_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_supervisor_config_tab",
@@ -415,6 +425,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                     &OMNI_SUPERVISOR_CONFIG_TAB_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_supervisor_config_user",
@@ -425,6 +436,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                     &OMNI_SUPERVISOR_CONFIG_USER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "skill_visibility",
@@ -435,6 +447,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDesc
                     &OMNI_SUPER_SKILL_VISIBILITY_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -486,6 +499,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_ACTION_DESCRIPTOR: crate::descriptor::T
                     &OMNI_SUPERVISOR_ACTION_NAME_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_tab",
@@ -496,6 +510,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_ACTION_DESCRIPTOR: crate::descriptor::T
                     &OMNI_SUPERVISOR_ACTION_TAB_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_action_flow",
@@ -506,6 +521,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_ACTION_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_order",
@@ -514,6 +530,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_ACTION_DESCRIPTOR: crate::descriptor::T
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -546,6 +563,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_GROUP_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -577,6 +595,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_PROFILE_DESCRIPTOR: crate::descriptor::
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -608,6 +627,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_QUEUE_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -639,6 +659,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_SKILL_DESCRIPTOR: crate::descriptor::Ty
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -675,6 +696,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_TAB_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flexi_page",
@@ -685,6 +707,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_TAB_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_type",
@@ -695,6 +718,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_TAB_DESCRIPTOR: crate::descriptor::Type
                     &OMNI_SUPERVISOR_TAB_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -727,6 +751,7 @@ pub(crate) static OMNI_SUPERVISOR_CONFIG_USER_DESCRIPTOR: crate::descriptor::Typ
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -867,6 +892,7 @@ pub(crate) static TMSHT_LABOR_COST_OPTIM_AI_SETTINGS_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_timesheets_ai",
@@ -877,6 +903,7 @@ pub(crate) static TMSHT_LABOR_COST_OPTIM_AI_SETTINGS_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

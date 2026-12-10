@@ -34,6 +34,7 @@ mod resolution;
 mod source;
 mod sources;
 mod tables;
+mod text_kinds;
 mod typescript;
 mod versions;
 
@@ -41,7 +42,7 @@ pub use additions::AdditionsError;
 pub use declared::{DeclaredField, DeclaredSchema, DeclaredStruct, DeclaredTarget};
 pub use descriptor::{
     FieldDescriptor, FieldTarget, ListSemantics, ModuleDescriptor, Multiplicity,
-    ParseTypePathError, Presence, ScalarKind, TypeDescriptor, TypeKind, TypePath,
+    ParseTypePathError, Presence, ScalarKind, TextKind, TypeDescriptor, TypeKind, TypePath,
 };
 pub use emit::{CRATE_DOC, CRATE_PRIVATE_HAND_WRITTEN_MODULES, HAND_WRITTEN_MODULES};
 pub use generation::{
@@ -62,4 +63,5 @@ pub use report::{
 };
 pub use source::{DeclarationSource, PackageName, PackageNameError, SourceFiles};
 pub use sources::{DeclarationSources, DuplicatePackageError};
+pub use text_kinds::{TextKindEntry, TextKindsError, TextKindsFile, TextKindsReadError};
 pub use versions::SupportedVersionsError;
