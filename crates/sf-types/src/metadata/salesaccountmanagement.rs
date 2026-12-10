@@ -34,6 +34,7 @@ pub(crate) static AGENTFORCE_ACCOUNT_MANAGEMENT_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_account_management",
@@ -41,6 +42,7 @@ pub(crate) static AGENTFORCE_ACCOUNT_MANAGEMENT_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -126,6 +128,7 @@ pub(crate) static SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_ai_gen_action_item_role_hierarchy",
@@ -135,6 +138,7 @@ pub(crate) static SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_deal_agent",
@@ -144,6 +148,7 @@ pub(crate) static SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_deal_agent_auto_approve_all_tasks",
@@ -153,6 +158,7 @@ pub(crate) static SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_pipeline_management_wizard_eligible",
@@ -162,6 +168,7 @@ pub(crate) static SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_ai_gen_field_update_use_owner_locale",
@@ -171,6 +178,7 @@ pub(crate) static SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],

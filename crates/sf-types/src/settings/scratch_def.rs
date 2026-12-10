@@ -2175,6 +2175,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::genreplyrecommendations::AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "account_intelligence_settings",
@@ -2186,6 +2187,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ACCOUNT_INTELLIGENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "account_plan_settings",
@@ -2197,6 +2199,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::accountplans::ACCOUNT_PLAN_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "account_settings",
@@ -2208,6 +2211,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ACCOUNT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "accounting_settings",
@@ -2219,6 +2223,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::accountingsubledgergrowthedition::ACCOUNTING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "actions_settings",
@@ -2230,6 +2235,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ACTIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "activities_settings",
@@ -2241,6 +2247,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ACTIVITIES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "address_settings",
@@ -2252,6 +2259,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ADDRESS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "admin_success_settings",
@@ -2263,6 +2271,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ADMIN_SUCCESS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agent_platform_settings",
@@ -2274,6 +2283,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::AGENT_PLATFORM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agentforce_account_management_settings",
@@ -2285,6 +2295,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::salesaccountmanagement::AGENTFORCE_ACCOUNT_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agentforce_for_developers_settings",
@@ -2296,6 +2307,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::AGENTFORCE_FOR_DEVELOPERS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agentforce_platform_tracing_settings",
@@ -2307,6 +2319,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::AGENTFORCE_PLATFORM_TRACING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agentforce_prospecting_settings",
@@ -2318,6 +2331,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::AGENTFORCE_PROSPECTING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "agentforce_session_tracing_settings",
@@ -2329,6 +2343,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::AGENTFORCE_SESSION_TRACING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ai_4_m_settings",
@@ -2340,6 +2355,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::AI_4_M_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "analytics_settings",
@@ -2351,6 +2367,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ANALYTICS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_limit_settings",
@@ -2362,6 +2379,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::APEX_LIMIT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_settings",
@@ -2373,6 +2391,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::APEX_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_analytics_settings",
@@ -2384,6 +2403,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::APP_ANALYTICS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_experience_settings",
@@ -2395,6 +2415,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::APP_EXPERIENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "app_studio_settings",
@@ -2406,6 +2427,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::APP_STUDIO_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "appointment_booking_settings",
@@ -2417,6 +2439,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::APPOINTMENT_BOOKING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "association_engine_settings",
@@ -2428,6 +2451,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::actionableeventorchestration::ASSOCIATION_ENGINE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "automated_contacts_settings",
@@ -2439,6 +2463,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::AUTOMATED_CONTACTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "automator_config_settings",
@@ -2450,6 +2475,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::AUTOMATOR_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "billing_settings",
@@ -2461,6 +2487,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::billingadvanced::BILLING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "blockchain_settings",
@@ -2472,6 +2499,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::BLOCKCHAIN_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bot_settings",
@@ -2483,6 +2511,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::BOT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "branch_management_settings",
@@ -2494,6 +2523,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::actionableeventorchestration::BRANCH_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "brand_kit_settings",
@@ -2505,6 +2535,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::brandkit::BRAND_KIT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "business_hours_settings",
@@ -2516,6 +2547,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::BUSINESS_HOURS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "business_value_metrics_settings",
@@ -2527,6 +2559,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::BUSINESS_VALUE_METRICS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "campaign_settings",
@@ -2538,6 +2571,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CAMPAIGN_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "case_settings",
@@ -2549,6 +2583,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CASE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "channel_rev_mgmt_settings",
@@ -2560,6 +2595,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::industriesmanufacturing::CHANNEL_REV_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chatter_answers_settings",
@@ -2571,6 +2607,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::chatteranswers::CHATTER_ANSWERS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chatter_emails_md_settings",
@@ -2582,6 +2619,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CHATTER_EMAILS_MD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chatter_settings",
@@ -2593,6 +2631,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CHATTER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "claim_financial_settings",
@@ -2604,6 +2643,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::associationengine::CLAIM_FINANCIAL_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "claim_mgmt_foundation_enabled_settings",
@@ -2615,6 +2655,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::claimmgmtfoundation::CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "code_builder_settings",
@@ -2626,6 +2667,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CODE_BUILDER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "collections_dashboard_settings",
@@ -2637,6 +2679,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::revsubscriptionmanagement::COLLECTIONS_DASHBOARD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "commerce_settings",
@@ -2648,6 +2691,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::COMMERCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "comms_service_console_settings",
@@ -2659,6 +2703,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::commsb2cserviceconsole::COMMS_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "communities_settings",
@@ -2670,6 +2715,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::COMMUNITIES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "company_settings",
@@ -2681,6 +2727,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::COMPANY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "connected_app_settings",
@@ -2692,6 +2739,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CONNECTED_APP_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_settings",
@@ -2703,6 +2751,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CONTENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "contract_settings",
@@ -2714,6 +2763,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CONTRACT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversation_service_integration_settings",
@@ -2725,6 +2775,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CONVERSATION_SERVICE_INTEGRATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "conversational_intelligence_settings",
@@ -2736,6 +2787,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CONVERSATIONAL_INTELLIGENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "criteria_settings",
@@ -2747,6 +2799,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::CRITERIA_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "currency_settings",
@@ -2758,6 +2811,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CURRENCY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_address_field_settings",
@@ -2769,6 +2823,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CUSTOM_ADDRESS_FIELD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_preference_page_settings",
@@ -2780,6 +2835,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CUSTOM_PREFERENCE_PAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "customer_data_platform_settings",
@@ -2791,6 +2847,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CUSTOMER_DATA_PLATFORM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "customer_intelligence_settings",
@@ -2802,6 +2859,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CUSTOMER_INTELLIGENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "customizable_propensity_scoring_settings",
@@ -2813,6 +2871,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::CUSTOMIZABLE_PROPENSITY_SCORING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dc_opportunity_scoring_settings",
@@ -2824,6 +2883,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::DC_OPPORTUNITY_SCORING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_dot_com_settings",
@@ -2835,6 +2895,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::DATA_DOT_COM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_import_management_settings",
@@ -2846,6 +2907,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::DATA_IMPORT_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_mask_settings",
@@ -2857,6 +2919,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::DATA_MASK_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "deployment_settings",
@@ -2868,6 +2931,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::DEPLOYMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dev_hub_settings",
@@ -2879,6 +2943,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::DEV_HUB_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dictionaries_settings",
@@ -2890,6 +2955,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::DICTIONARIES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "digital_wallet_settings",
@@ -2901,6 +2967,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::DIGITAL_WALLET_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "disco_settings",
@@ -2912,6 +2979,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::DISCO_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "discovery_settings",
@@ -2923,6 +2991,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::DISCOVERY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "document_checklist_settings",
@@ -2934,6 +3003,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::DOCUMENT_CHECKLIST_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "drip_feed_config_settings",
@@ -2945,6 +3015,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::DRIP_FEED_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dx_global_terms_settings",
@@ -2956,6 +3027,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::DX_GLOBAL_TERMS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_forms_settings",
@@ -2967,6 +3039,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::DYNAMIC_FORMS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_fulfillment_orchestrator_settings",
@@ -2978,6 +3051,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::commercerlmsubscription::DYNAMIC_FULFILLMENT_ORCHESTRATOR_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_gantt_settings",
@@ -2989,6 +3063,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::DYNAMIC_GANTT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "eac_settings",
@@ -3000,6 +3075,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EAC_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "easy_freemium_settings",
@@ -3011,6 +3087,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EASY_FREEMIUM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "easy_suites_invoicing_settings",
@@ -3022,6 +3099,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EASY_SUITES_INVOICING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_ai_settings",
@@ -3033,6 +3111,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::agentforceforhealthcloudaddon::EINSTEIN_AI_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_agent_settings",
@@ -3044,6 +3123,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::caseclassification::EINSTEIN_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_assistant_settings",
@@ -3055,6 +3135,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::einsteinassistant::EINSTEIN_ASSISTANT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_copilot_settings",
@@ -3066,6 +3147,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EINSTEIN_COPILOT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_deal_insights_settings",
@@ -3077,6 +3159,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::chatbot::EINSTEIN_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_document_capture_settings",
@@ -3088,6 +3171,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EINSTEIN_DOCUMENT_CAPTURE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_gpt_sales_emails_settings",
@@ -3099,6 +3183,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EINSTEIN_GPT_SALES_EMAILS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "einstein_gpt_settings",
@@ -3110,6 +3195,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::agentforceforhealthcloudaddon::EINSTEIN_GPT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_administration_settings",
@@ -3121,6 +3207,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EMAIL_ADMINISTRATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_authorization_settings",
@@ -3132,6 +3219,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EMAIL_AUTHORIZATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_integration_settings",
@@ -3143,6 +3231,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EMAIL_INTEGRATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_template_settings",
@@ -3154,6 +3243,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EMAIL_TEMPLATE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "emergency_settings",
@@ -3165,6 +3255,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::EMERGENCY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "employee_field_access_settings",
@@ -3176,6 +3267,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EMPLOYEE_FIELD_ACCESS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "employee_user_settings",
@@ -3187,6 +3279,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EMPLOYEE_USER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "encryption_key_settings",
@@ -3198,6 +3291,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ENCRYPTION_KEY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enhanced_notes_settings",
@@ -3209,6 +3303,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ENHANCED_NOTES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enhanced_service_wfm_settings",
@@ -3220,6 +3315,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ENHANCED_SERVICE_WFM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enterprise_api_settings",
@@ -3231,6 +3327,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ENTERPRISE_API_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "entitlement_settings",
@@ -3242,6 +3339,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ENTITLEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "essentials_settings",
@@ -3253,6 +3351,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ESSENTIALS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "event_log_object_settings",
@@ -3264,6 +3363,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::eventlogfile::EVENT_LOG_OBJECT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "event_settings",
@@ -3275,6 +3375,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EVENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "evf_settings",
@@ -3286,6 +3387,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EVF_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "evidence_mgmt_settings",
@@ -3297,6 +3399,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EVIDENCE_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "experience_bundle_settings",
@@ -3308,6 +3411,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EXPERIENCE_BUNDLE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_client_app_settings",
@@ -3319,6 +3423,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::EXTERNAL_CLIENT_APP_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "field_service_settings",
@@ -3330,6 +3435,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::FIELD_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "file_upload_and_download_security_settings",
@@ -3341,6 +3447,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::FILE_UPLOAD_AND_DOWNLOAD_SECURITY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "files_connect_settings",
@@ -3352,6 +3459,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::FILES_CONNECT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "flow_settings",
@@ -3363,6 +3471,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::FLOW_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_object_list_settings",
@@ -3374,6 +3483,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::FORECASTING_OBJECT_LIST_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "forecasting_settings",
@@ -3385,6 +3495,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::FORECASTING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "formula_settings",
@@ -3396,6 +3507,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::FORMULA_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "grc_intelligence_udd_settings",
@@ -3407,6 +3519,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::GRC_INTELLIGENCE_UDD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "general_config_settings",
@@ -3418,6 +3531,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::GENERAL_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "generative_campaigns_settings",
@@ -3429,6 +3543,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::GENERATIVE_CAMPAIGNS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "geocode_settings",
@@ -3440,6 +3555,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::GEOCODE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "google_apps_settings",
@@ -3451,6 +3567,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::GOOGLE_APPS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "help_settings",
@@ -3462,6 +3579,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::HELP_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "heroku_app_link_settings",
@@ -3473,6 +3591,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::HEROKU_APP_LINK_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "high_velocity_sales_settings",
@@ -3484,6 +3603,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::crmuser::HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ideas_settings",
@@ -3495,6 +3615,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::IDEAS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "identity_provider_settings",
@@ -3506,6 +3627,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::IDENTITY_PROVIDER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "incident_mgmt_settings",
@@ -3517,6 +3639,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INCIDENT_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "include_est_tax_in_quote_cpq_settings",
@@ -3528,6 +3651,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::commercerlmsubscription::INCLUDE_EST_TAX_IN_QUOTE_CPQ_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "include_est_tax_in_quote_settings",
@@ -3539,6 +3663,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::revsubscriptionmanagement::INCLUDE_EST_TAX_IN_QUOTE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_automotive_settings",
@@ -3550,6 +3675,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::automotivedealeressentials::INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_channel_partner_inventory_settings",
@@ -3561,6 +3687,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::channelpartnerinventory::INDUSTRIES_CHANNEL_PARTNER_INVENTORY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_communications_sales_settings",
@@ -3572,6 +3699,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INDUSTRIES_COMMUNICATIONS_SALES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_connected_service_settings",
@@ -3583,6 +3711,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::assetconnectedservices::INDUSTRIES_CONNECTED_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_constraints_settings",
@@ -3594,6 +3723,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::commercerlmsubscription::INDUSTRIES_CONSTRAINTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_context_settings",
@@ -3605,6 +3735,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::actionableeventorchestration::INDUSTRIES_CONTEXT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_einstein_feature_settings",
@@ -3616,6 +3747,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INDUSTRIES_EINSTEIN_FEATURE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_energy_utilities_multi_site_settings",
@@ -3627,6 +3759,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INDUSTRIES_ENERGY_UTILITIES_MULTI_SITE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_event_orch_settings",
@@ -3638,6 +3771,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::actionableeventorchestration::INDUSTRIES_EVENT_ORCH_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_field_service_settings",
@@ -3649,6 +3783,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::industriesfieldservice::INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_gamification_settings",
@@ -3660,6 +3795,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::b2bloyaltymanagement::INDUSTRIES_GAMIFICATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_insurance_settings",
@@ -3671,6 +3807,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INDUSTRIES_INSURANCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_loyalty_settings",
@@ -3682,6 +3819,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::b2bloyaltymanagement::INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_ls_commercial_settings",
@@ -3693,6 +3831,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::genaiassessmentquestions::INDUSTRIES_LS_COMMERCIAL_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_macz_pricing_settings",
@@ -3704,6 +3843,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INDUSTRIES_MACZ_PRICING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_manufacturing_settings",
@@ -3715,6 +3855,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fleetmanagement::INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_mfg_advn_order_settings",
@@ -3726,6 +3867,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INDUSTRIES_MFG_ADVN_ORDER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_mfg_sample_management_settings",
@@ -3737,6 +3879,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::actionableeventorchestration::INDUSTRIES_MFG_SAMPLE_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_pricing_settings",
@@ -3748,6 +3891,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::brokerage::INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_rating_settings",
@@ -3759,6 +3903,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::commercerlmsubscription::INDUSTRIES_RATING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_repossession_settings",
@@ -3770,6 +3915,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INDUSTRIES_REPOSSESSION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_settings",
@@ -3781,6 +3927,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INDUSTRIES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_unified_inventory_settings",
@@ -3792,6 +3939,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INDUSTRIES_UNIFIED_INVENTORY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_unified_promotions_settings",
@@ -3803,6 +3951,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::globalpromotionsmgmtbasic::INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "industries_usage_settings",
@@ -3814,6 +3963,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::insurancebrokerage::INDUSTRIES_USAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "insurance_brokerage_settings",
@@ -3825,6 +3975,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INSURANCE_BROKERAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "insurance_underwriter_settings",
@@ -3836,6 +3987,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INSURANCE_UNDERWRITER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "interest_tagging_settings",
@@ -3847,6 +3999,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::actionableeventorchestration::INTEREST_TAGGING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inv_late_pymnt_risk_calc_settings",
@@ -3858,6 +4011,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::revsubscriptionmanagement::INV_LATE_PYMNT_RISK_CALC_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inv_mgmt_for_unusable_qty_settings",
@@ -3869,6 +4023,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INV_MGMT_FOR_UNUSABLE_QTY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inventory_allocation_settings",
@@ -3880,6 +4035,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::inventoryallocation::INVENTORY_ALLOCATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inventory_replenishment_settings",
@@ -3891,6 +4047,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::inventoryreplenishment::INVENTORY_REPLENISHMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "inventory_settings",
@@ -3902,6 +4059,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::b2bcommerce::INVENTORY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "invocable_action_settings",
@@ -3913,6 +4071,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::INVOCABLE_ACTION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "io_t_settings",
@@ -3924,6 +4083,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::IO_T_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_generation_settings",
@@ -3935,6 +4095,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::KNOWLEDGE_GENERATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "knowledge_settings",
@@ -3946,6 +4107,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::KNOWLEDGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "labor_cost_optim_crew_mgmt_settings",
@@ -3957,6 +4119,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::eanducoretimesheetservice::LABOR_COST_OPTIM_CREW_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "labor_cost_optimization_settings",
@@ -3968,6 +4131,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::eanducoretimesheetservice::LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "language_settings",
@@ -3979,6 +4143,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::LANGUAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "large_quotesand_orders_for_rlm_settings",
@@ -3990,6 +4155,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::commercerlmsubscription::LARGE_QUOTESAND_ORDERS_FOR_RLM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lead_config_settings",
@@ -4001,6 +4167,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::LEAD_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lead_score_settings",
@@ -4012,6 +4179,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::LEAD_SCORE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "licensing_settings",
@@ -4023,6 +4191,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::licensingsettings::LICENSING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "lightning_experience_settings",
@@ -4034,6 +4203,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::LIGHTNING_EXPERIENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_agent_settings",
@@ -4045,6 +4215,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::LIVE_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "live_message_settings",
@@ -4056,6 +4227,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::agentforceforpartnersonwhatsapp::LIVE_MESSAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "logic_settings",
@@ -4067,6 +4239,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::LOGIC_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mce_transformations_settings",
@@ -4078,6 +4251,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::MCE_TRANSFORMATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "macro_settings",
@@ -4089,6 +4263,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::MACRO_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mail_merge_settings",
@@ -4100,6 +4275,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::MAIL_MERGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "map_report_settings",
@@ -4111,6 +4287,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::MAP_REPORT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "maps_and_location_settings",
@@ -4122,6 +4299,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::MAPS_AND_LOCATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "media_ad_sales_settings",
@@ -4133,6 +4311,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::mediacloud::MEDIA_AD_SALES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "media_agent_settings",
@@ -4144,6 +4323,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::mediacloud::MEDIA_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "meetings_settings",
@@ -4155,6 +4335,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::MEETINGS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mfg_service_console_settings",
@@ -4166,6 +4347,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::mfgserviceconsole::MFG_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "missionforce_logistics_settings",
@@ -4177,6 +4359,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::MISSIONFORCE_LOGISTICS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "missionforce_settings",
@@ -4188,6 +4371,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::MISSIONFORCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mkt_planning_ops_settings",
@@ -4199,6 +4383,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::MKT_PLANNING_OPS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mobile_settings",
@@ -4210,6 +4395,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::MOBILE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ms_teams_app_settings",
@@ -4221,6 +4407,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::MS_TEAMS_APP_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "my_domain_settings",
@@ -4232,6 +4419,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::MY_DOMAIN_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name_settings",
@@ -4243,6 +4431,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::NAME_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "notifications_settings",
@@ -4254,6 +4443,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::NOTIFICATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "oauth_oidc_settings",
@@ -4265,6 +4455,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::OAUTH_OIDC_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_linking_settings",
@@ -4276,6 +4467,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::OBJECT_LINKING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_mapping_settings",
@@ -4287,6 +4479,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::OBJECT_MAPPING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_channel_pricing_settings",
@@ -4298,6 +4491,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::OMNI_CHANNEL_PRICING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_channel_settings",
@@ -4309,6 +4503,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::OMNI_CHANNEL_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_studio_settings",
@@ -4320,6 +4515,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::OMNI_STUDIO_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "online_sales_settings",
@@ -4331,6 +4527,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ONLINE_SALES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "opportunity_score_settings",
@@ -4342,6 +4539,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::mediaanalytics::OPPORTUNITY_SCORE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "opportunity_settings",
@@ -4353,6 +4551,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::OPPORTUNITY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "optimization_settings",
@@ -4364,6 +4563,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::OPTIMIZATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "order_management_settings",
@@ -4375,6 +4575,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ORDER_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "order_settings",
@@ -4386,6 +4587,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ORDER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "org_settings",
@@ -4397,6 +4599,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::ORG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "pardot_einstein_settings",
@@ -4408,6 +4611,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PARDOT_EINSTEIN_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "pardot_settings",
@@ -4419,6 +4623,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PARDOT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "party_data_model_settings",
@@ -4430,6 +4635,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PARTY_DATA_MODEL_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "path_assistant_settings",
@@ -4441,6 +4647,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PATH_ASSISTANT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "payments_management_enabled_settings",
@@ -4452,6 +4659,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PAYMENTS_MANAGEMENT_ENABLED_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "payments_settings",
@@ -4463,6 +4671,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PAYMENTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "payments_sharing_settings",
@@ -4474,6 +4683,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::billingadvanced::PAYMENTS_SHARING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "paynow_starter_upgrade_enabled_settings",
@@ -4485,6 +4695,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::easytrialheaderallowed::PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "picklist_settings",
@@ -4496,6 +4707,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PICKLIST_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_encryption_settings",
@@ -4507,6 +4719,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PLATFORM_ENCRYPTION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_event_settings",
@@ -4518,6 +4731,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PLATFORM_EVENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_slack_settings",
@@ -4529,6 +4743,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PLATFORM_SLACK_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "platform_web_ide_settings",
@@ -4540,6 +4755,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PLATFORM_WEB_IDE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "portals_settings",
@@ -4551,6 +4767,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PORTALS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prediction_builder_settings",
@@ -4562,6 +4779,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PREDICTION_BUILDER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "privacy_agent_settings",
@@ -4573,6 +4791,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PRIVACY_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "privacy_settings",
@@ -4584,6 +4803,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PRIVACY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "prm_core_settings",
@@ -4595,6 +4815,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PRM_CORE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_catalog_management_settings",
@@ -4606,6 +4827,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::b2bloyaltymanagement::PRODUCT_CATALOG_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_configurator_settings",
@@ -4617,6 +4839,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::commercerlmsubscription::PRODUCT_CONFIGURATOR_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_discovery_settings",
@@ -4628,6 +4851,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PRODUCT_DISCOVERY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "product_settings",
@@ -4639,6 +4863,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PRODUCT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "purchase_order_mgmt_settings",
@@ -4650,6 +4875,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::PURCHASE_ORDER_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quality_management_settings",
@@ -4661,6 +4887,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::QUALITY_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quick_text_settings",
@@ -4672,6 +4899,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::QUICK_TEXT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "quote_settings",
@@ -4683,6 +4911,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::QUOTE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "real_time_event_settings",
@@ -4694,6 +4923,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::REAL_TIME_EVENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rebate_and_accrual_mgmt_advncd_settings",
@@ -4705,6 +4935,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::rebateandaccrualmgmtadvncd::REBATE_AND_ACCRUAL_MGMT_ADVNCD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "recommendation_builder_settings",
@@ -4716,6 +4947,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::RECOMMENDATION_BUILDER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_companion_settings",
@@ -4727,6 +4959,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::RECORD_COMPANION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "record_page_settings",
@@ -4738,6 +4971,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::RECORD_PAGE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "referral_management_settings",
@@ -4749,6 +4983,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::REFERRAL_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "referral_marketing_settings",
@@ -4760,6 +4995,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::referralmarketing::REFERRAL_MARKETING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "release_mgmt_settings",
@@ -4771,6 +5007,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::RELEASE_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "retail_execution_settings",
@@ -4782,6 +5019,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::RETAIL_EXECUTION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "revenue_management_settings",
@@ -4793,6 +5031,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::commercerlmsubscription::REVENUE_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "risk_mgmt_settings",
@@ -4804,6 +5043,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::RISK_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sales_bots_settings",
@@ -4815,6 +5055,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SALES_BOTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sales_cloud_surfaces_settings",
@@ -4826,6 +5067,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SALES_CLOUD_SURFACES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sales_deal_agent_settings",
@@ -4837,6 +5079,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::salesaccountmanagement::SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sales_email_assistant_settings",
@@ -4848,6 +5091,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SALES_EMAIL_ASSISTANT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sales_work_queue_settings",
@@ -4859,6 +5103,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::crmuser::SALES_WORK_QUEUE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sandbox_settings",
@@ -4870,6 +5115,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SANDBOX_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sce_global_model_opt_out_settings",
@@ -4881,6 +5127,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SCE_GLOBAL_MODEL_OPT_OUT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "scheduling_recipe_settings",
@@ -4892,6 +5139,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::SCHEDULING_RECIPE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "schema_settings",
@@ -4903,6 +5151,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SCHEMA_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "search_settings",
@@ -4914,6 +5163,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SEARCH_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "security_agent_settings",
@@ -4925,6 +5175,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SECURITY_AGENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "security_hub_settings",
@@ -4936,6 +5187,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SECURITY_HUB_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "security_settings",
@@ -4947,6 +5199,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SECURITY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "self_service_settings",
@@ -4958,6 +5211,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SELF_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sequence_service_settings",
@@ -4969,6 +5223,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::billingadvanced::SEQUENCE_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_ai_recommendations_settings",
@@ -4980,6 +5235,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SERVICE_AI_RECOMMENDATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_catalog_settings",
@@ -4991,6 +5247,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SERVICE_CATALOG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_cloud_notification_orchestrator_settings",
@@ -5002,6 +5259,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::multichannelnotificationsfeature::SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_cloud_voice_settings",
@@ -5013,6 +5271,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SERVICE_CLOUD_VOICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_ham_settings",
@@ -5024,6 +5283,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SERVICE_HAM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_helios_settings",
@@ -5035,6 +5295,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SERVICE_HELIOS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_issue_management_settings",
@@ -5046,6 +5307,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SERVICE_ISSUE_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_itam_settings",
@@ -5057,6 +5319,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SERVICE_ITAM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_itom_settings",
@@ -5068,6 +5331,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SERVICE_ITOM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_itsm_change_management_settings",
@@ -5079,6 +5343,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SERVICE_ITSM_CHANGE_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_itsm_intelligence_udd_settings",
@@ -5090,6 +5355,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SERVICE_ITSM_INTELLIGENCE_UDD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_legal_statuses_settings",
@@ -5101,6 +5367,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::SERVICE_LEGAL_STATUSES_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_mgmt_knwlg_artcl_config_settings",
@@ -5112,6 +5379,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::emergencymanagement::SERVICE_MGMT_KNWLG_ARTCL_CONFIG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_process_settings",
@@ -5123,6 +5391,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::b2cloyaltymanagementplus::SERVICE_PROCESS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_rep_assistant_settings",
@@ -5134,6 +5403,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SERVICE_REP_ASSISTANT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "service_setup_assistant_settings",
@@ -5145,6 +5415,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SERVICE_SETUP_ASSISTANT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "setup_copilot_settings",
@@ -5156,6 +5427,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SETUP_COPILOT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sharing_settings",
@@ -5167,6 +5439,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SHARING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "site_settings",
@@ -5178,6 +5451,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SITE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "so_field_mapping_settings",
@@ -5189,6 +5463,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::SO_FIELD_MAPPING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "social_customer_service_settings",
@@ -5200,6 +5475,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SOCIAL_CUSTOMER_SERVICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "source_tracking_settings",
@@ -5211,6 +5487,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SOURCE_TRACKING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "spiff_settings",
@@ -5222,6 +5499,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SPIFF_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "statistical_deal_insights_settings",
@@ -5233,6 +5511,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::STATISTICAL_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "stock_rotation_settings",
@@ -5244,6 +5523,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::stockrotation::STOCK_ROTATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "subscription_management_settings",
@@ -5255,6 +5535,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SUBSCRIPTION_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "survey_settings",
@@ -5266,6 +5547,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SURVEY_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "synchronize_settings",
@@ -5277,6 +5559,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::SYNCHRONIZE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "system_notification_settings",
@@ -5288,6 +5571,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::SYSTEM_NOTIFICATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "territory_2_settings",
@@ -5299,6 +5583,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::TERRITORY_2_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "thunderbird_voice_settings",
@@ -5310,6 +5595,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::THUNDERBIRD_VOICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tmf_outbound_notification_settings",
@@ -5321,6 +5607,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::commscloud::TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tmsht_labor_cost_optim_ai_settings",
@@ -5332,6 +5619,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::eanduagentforce::TMSHT_LABOR_COST_OPTIM_AI_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "trailhead_settings",
@@ -5343,6 +5631,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::TRAILHEAD_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "transactable_marketplace_private_offer_settings",
@@ -5354,6 +5643,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::TRANSACTABLE_MARKETPLACE_PRIVATE_OFFER_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "trial_org_settings",
@@ -5365,6 +5655,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::TRIAL_ORG_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "trigger_configurations_settings",
@@ -5376,6 +5667,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::fslmpsettingsdeployment::TRIGGER_CONFIGURATIONS_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_bundle_settings",
@@ -5387,6 +5679,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::UI_BUNDLE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ui_widget_settings",
@@ -5398,6 +5691,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::UI_WIDGET_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "unified_sales_intelligence_settings",
@@ -5409,6 +5703,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::dealintelligence::UNIFIED_SALES_INTELLIGENCE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "user_engagement_settings",
@@ -5420,6 +5715,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::USER_ENGAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "user_interface_settings",
@@ -5431,6 +5727,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::USER_INTERFACE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "user_management_settings",
@@ -5442,6 +5739,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::USER_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "voice_settings",
@@ -5453,6 +5751,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::VOICE_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "warranty_lifecycle_mgmt_settings",
@@ -5464,6 +5763,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::claimmgmtfoundation::WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_3_settings",
@@ -5475,6 +5775,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::nftcloudentities::WEB_3_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "web_to_x_settings",
@@ -5486,6 +5787,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::WEB_TO_X_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "work_dot_com_settings",
@@ -5497,6 +5799,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::WORK_DOT_COM_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workforce_engagement_settings",
@@ -5508,6 +5811,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::metadata::serviceworkforcemanagement::WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workforce_management_settings",
@@ -5519,6 +5823,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::WORKFORCE_MANAGEMENT_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "workforce_scheduling_settings",
@@ -5530,6 +5835,7 @@ pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescri
                     &crate::settings::org_settings::WORKFORCE_SCHEDULING_SETTINGS_DESCRIPTOR,
                 ),
             ),
+            list_semantics: None,
         },
     ],
     declared_values: &[],

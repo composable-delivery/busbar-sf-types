@@ -31,6 +31,7 @@ pub(crate) static UNIFIED_SALES_INTELLIGENCE_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_deal_intelligence",
@@ -38,6 +39,7 @@ pub(crate) static UNIFIED_SALES_INTELLIGENCE_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
     ],
     declared_values: &[],

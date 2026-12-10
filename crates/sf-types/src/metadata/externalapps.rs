@@ -115,6 +115,7 @@ pub(crate) static CANVAS_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_method",
@@ -124,6 +125,7 @@ pub(crate) static CANVAS_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "canvas_options",
@@ -133,6 +135,7 @@ pub(crate) static CANVAS_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "canvas_url",
@@ -142,6 +145,7 @@ pub(crate) static CANVAS_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lifecycle_class",
@@ -151,6 +155,7 @@ pub(crate) static CANVAS_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "location_options",
@@ -160,6 +165,7 @@ pub(crate) static CANVAS_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "saml_initiation_method",
@@ -169,6 +175,7 @@ pub(crate) static CANVAS_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -241,6 +248,7 @@ pub(crate) static EXTERNAL_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_source_type",
@@ -250,6 +258,7 @@ pub(crate) static EXTERNAL_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::APPLICATION_SOURCE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_model_key",
@@ -259,6 +268,7 @@ pub(crate) static EXTERNAL_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_model_status",
@@ -268,6 +278,7 @@ pub(crate) static EXTERNAL_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_MODEL_STATUS_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -277,6 +288,7 @@ pub(crate) static EXTERNAL_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "threshold",
@@ -286,6 +298,7 @@ pub(crate) static EXTERNAL_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "training_job_name",
@@ -295,6 +308,7 @@ pub(crate) static EXTERNAL_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -353,6 +367,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "authentication_flow",
@@ -362,6 +377,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &IDENTITY_PROVIDER_AUTH_FLOW_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "authentication_protocol",
@@ -371,6 +387,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &IDENTITY_PROVIDER_AUTH_PROTOCOL_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -380,6 +397,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_auth_identity_provider_parameters",
@@ -389,6 +407,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_AUTH_IDENTITY_PROVIDER_PARAMETER_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -398,6 +417,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -457,6 +477,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "parameter_name",
@@ -464,6 +485,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "parameter_type",
@@ -473,6 +495,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_PARAMETER_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &EXTL_IDENTITY_PROVIDER_PARM_TYPE_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "parameter_value",
@@ -480,6 +503,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sequence_number",
@@ -487,6 +511,7 @@ pub(crate) static EXTERNAL_AUTH_IDENTITY_PROVIDER_PARAMETER_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -579,6 +604,7 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contact_email",
@@ -588,6 +614,7 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contact_phone",
@@ -597,6 +624,7 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -606,6 +634,7 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "distribution_state",
@@ -615,6 +644,7 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTL_CLNT_APP_DIST_STATE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon_url",
@@ -624,6 +654,7 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "info_url",
@@ -633,6 +664,7 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -642,6 +674,7 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -651,6 +684,7 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "logo_url",
@@ -660,6 +694,7 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "managed_type",
@@ -669,6 +704,7 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTL_CLNT_APP_MANAGED_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "org_scoped_external_app",
@@ -678,6 +714,7 @@ pub(crate) static EXTERNAL_CLIENT_APPLICATION_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -735,6 +772,7 @@ pub(crate) static EXTERNAL_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_connection_status",
@@ -744,6 +782,7 @@ pub(crate) static EXTERNAL_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::DATA_CONNECTION_STATUS_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_connector_configuration",
@@ -753,6 +792,7 @@ pub(crate) static EXTERNAL_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_connector_type",
@@ -762,6 +802,7 @@ pub(crate) static EXTERNAL_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::DATA_CONNECTOR_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_platform",
@@ -771,6 +812,7 @@ pub(crate) static EXTERNAL_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_data_tran_objects",
@@ -780,6 +822,7 @@ pub(crate) static EXTERNAL_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_DATA_TRAN_OBJECT_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -789,6 +832,7 @@ pub(crate) static EXTERNAL_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -977,6 +1021,7 @@ pub(crate) static EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_object",
@@ -986,6 +1031,7 @@ pub(crate) static EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "descriptor",
@@ -995,6 +1041,7 @@ pub(crate) static EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "descriptor_version",
@@ -1004,6 +1051,7 @@ pub(crate) static EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1013,6 +1061,7 @@ pub(crate) static EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_data_source",
@@ -1022,6 +1071,7 @@ pub(crate) static EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subtype",
@@ -1031,6 +1081,7 @@ pub(crate) static EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_DATA_SRC_DESC_SUBTYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "system_version",
@@ -1038,6 +1089,7 @@ pub(crate) static EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR: crate::descriptor::Ty
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1047,6 +1099,7 @@ pub(crate) static EXTERNAL_DATA_SRC_DESCRIPTOR_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_DATA_SRC_DESC_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -1173,6 +1226,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "creation_type",
@@ -1182,6 +1236,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::DEFINITION_CREATION_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "datatype",
@@ -1191,6 +1246,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_format",
@@ -1200,6 +1256,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ext_data_tran_field_template",
@@ -1209,6 +1266,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_name",
@@ -1218,6 +1276,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_currency_iso_code",
@@ -1227,6 +1286,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_data_required",
@@ -1236,6 +1296,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "length",
@@ -1243,6 +1304,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1252,6 +1314,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mkt_data_tran_field",
@@ -1261,6 +1324,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "precision",
@@ -1268,6 +1332,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_index_order",
@@ -1275,6 +1340,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scale",
@@ -1282,6 +1348,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -1289,6 +1356,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDe
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -1356,6 +1424,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "availability_status",
@@ -1365,6 +1434,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &AVAILABILITY_STATUS_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "creation_type",
@@ -1374,6 +1444,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::DEFINITION_CREATION_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ext_data_tran_object_template",
@@ -1383,6 +1454,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_data_tran_fields",
@@ -1392,6 +1464,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_DATA_TRAN_FIELD_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1401,6 +1474,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mkt_data_tran_object",
@@ -1410,6 +1484,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_category",
@@ -1419,6 +1494,7 @@ pub(crate) static EXTERNAL_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -1591,6 +1667,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_client_application",
@@ -1598,6 +1675,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_attest_plugin_enabled",
@@ -1605,6 +1683,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_canvas_plugin_enabled",
@@ -1612,6 +1691,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_enabled",
@@ -1619,6 +1699,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_mobile_plugin_enabled",
@@ -1626,6 +1707,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_notification_plugin_enabled",
@@ -1633,6 +1715,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_oauth_plugin_enabled",
@@ -1640,6 +1723,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_push_plugin_enabled",
@@ -1647,6 +1731,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_saml_plugin_enabled",
@@ -1654,6 +1739,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -1661,6 +1747,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "start_page",
@@ -1670,6 +1757,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &EXTL_CLNT_APP_START_PAGE_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "start_url",
@@ -1677,6 +1765,7 @@ pub(crate) static EXTL_CLNT_APP_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -1856,6 +1945,7 @@ pub(crate) static EXTL_CLNT_APP_MOBILE_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_client_application",
@@ -1863,6 +1953,7 @@ pub(crate) static EXTL_CLNT_APP_MOBILE_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -1870,6 +1961,7 @@ pub(crate) static EXTL_CLNT_APP_MOBILE_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "screen_lock_timeout",
@@ -1879,6 +1971,7 @@ pub(crate) static EXTL_CLNT_APP_MOBILE_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &SCREEN_LOCK_TIMEOUT_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -2145,6 +2238,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "apex_handler",
@@ -2152,6 +2246,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "client_credentials_flow_user",
@@ -2159,6 +2254,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "comma_separated_custom_scopes",
@@ -2166,6 +2262,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "comma_separated_permission_set",
@@ -2173,6 +2270,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "comma_separated_profile",
@@ -2180,6 +2278,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_attributes",
@@ -2189,6 +2288,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &EXTL_CLNT_APP_OAUTH_POLICIES_ATTRIBUTE_DESCRIPTOR,
             )),
+            list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "execute_handler_as",
@@ -2196,6 +2296,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_client_application",
@@ -2203,6 +2304,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "guest_jwt_session_timeout_type",
@@ -2212,6 +2314,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &JWT_SESSION_TIMEOUT_TYPE_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "guest_jwt_timeout",
@@ -2219,6 +2322,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ip_relaxation_policy_type",
@@ -2226,6 +2330,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_client_credentials_flow_enabled",
@@ -2233,6 +2338,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_guest_code_cred_flow_enabled",
@@ -2240,6 +2346,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_token_exchange_flow_enabled",
@@ -2247,6 +2354,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -2254,6 +2362,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "named_user_jwt_session_timeout_type",
@@ -2263,6 +2372,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &JWT_SESSION_TIMEOUT_TYPE_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "named_user_jwt_timeout",
@@ -2270,6 +2380,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "permitted_users_policy_type",
@@ -2279,6 +2390,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &PERMITTED_USERS_POLICY_TYPE_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "policy_action",
@@ -2288,6 +2400,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &POLICY_ACTION_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "refresh_token_policy_type",
@@ -2297,6 +2410,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &REFRESH_TOKEN_POLICY_TYPE_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "refresh_token_validity_period",
@@ -2304,6 +2418,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "refresh_token_validity_unit",
@@ -2311,6 +2426,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "required_session_level",
@@ -2320,6 +2436,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &crate::common::SESSION_SECURITY_LEVEL_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "session_timeout_in_minutes",
@@ -2327,6 +2444,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "single_logout_url",
@@ -2334,6 +2452,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "start_url",
@@ -2341,6 +2460,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -2381,6 +2501,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_POLICIES_ATTRIBUTE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "key",
@@ -2388,6 +2509,7 @@ pub(crate) static EXTL_CLNT_APP_OAUTH_POLICIES_ATTRIBUTE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -2431,6 +2553,7 @@ pub(crate) static EXTL_CLNT_APP_PUSH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_client_application",
@@ -2438,6 +2561,7 @@ pub(crate) static EXTL_CLNT_APP_PUSH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_full_content",
@@ -2445,6 +2569,7 @@ pub(crate) static EXTL_CLNT_APP_PUSH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -2452,6 +2577,7 @@ pub(crate) static EXTL_CLNT_APP_PUSH_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -2641,6 +2767,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "acs_url",
@@ -2648,6 +2775,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "certificate",
@@ -2655,6 +2783,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "comma_separated_permission_set",
@@ -2662,6 +2791,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "comma_separated_profile",
@@ -2669,6 +2799,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "custom_attributes",
@@ -2678,6 +2809,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_ATTRIBUTE_DESCRIPTOR,
             )),
+            list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "encryption_certificate",
@@ -2685,6 +2817,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "encryption_type",
@@ -2694,6 +2827,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &EXTL_CLNT_APP_SAML_ENCRYPT_TYPE_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "entity_url",
@@ -2701,6 +2835,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "external_client_application",
@@ -2708,6 +2843,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "issuer",
@@ -2715,6 +2851,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -2722,6 +2859,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name_id_format",
@@ -2731,6 +2869,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &EXTL_CLNT_APP_NAME_ID_FORMAT_TYPE_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "signing_algorithm_type",
@@ -2740,6 +2879,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &EXTL_CLNT_APP_SAML_SIGN_ALGO_TYPE_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "single_logout_binding_type",
@@ -2749,6 +2889,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &EXTL_CLNT_APP_SAML_BINDING_TYPE_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "single_logout_url",
@@ -2756,6 +2897,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "subject_custom_attribute",
@@ -2763,6 +2905,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "subject_type",
@@ -2772,6 +2915,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &EXTL_CLNT_APP_SAML_SUBJECT_TYPE_DESCRIPTOR,
             )),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -2812,6 +2956,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_ATTRIBUTE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "key",
@@ -2819,6 +2964,7 @@ pub(crate) static EXTL_CLNT_APP_SAML_CONFIGURABLE_POLICIES_ATTRIBUTE_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],

@@ -102,6 +102,7 @@ assert_eq!(registry::parent_of(field).map(|parent| parent.name()), Some("CustomO
 | `full` | every category, the settings, `packaging` and `api-versions` |
 | `dyn-component` | parsing, checking and updating a document as the type a string names |
 | `registry` | the metadata type registry |
+| `canonical` | the canonical form of a document read against its type, and its BLAKE3 digests |
 | `api-versions` | the API versions in which a type, field or enum value is known to exist, and checks of a document as an earlier API version |
 | `schemars` | `schemars::JsonSchema` on every generated type |
 | `text-pattern`, `origin` | checked values, such as a user name or an org's HTTPS origin |

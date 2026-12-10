@@ -48,6 +48,7 @@ pub(crate) static STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attribute",
@@ -57,6 +58,7 @@ pub(crate) static STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_value",
@@ -66,6 +68,7 @@ pub(crate) static STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_value_object",
@@ -75,6 +78,7 @@ pub(crate) static STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_value_object_field",
@@ -84,6 +88,7 @@ pub(crate) static STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -93,6 +98,7 @@ pub(crate) static STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "static_value",
@@ -102,6 +108,7 @@ pub(crate) static STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "static_value_object",
@@ -111,6 +118,7 @@ pub(crate) static STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "static_value_object_field",
@@ -120,6 +128,7 @@ pub(crate) static STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unique_constraint_formula",
@@ -129,6 +138,7 @@ pub(crate) static STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],

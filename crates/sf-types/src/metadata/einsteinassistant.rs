@@ -47,6 +47,7 @@ pub(crate) static EINSTEIN_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_einstein_assistant_data_extraction_enabled",
@@ -56,6 +57,7 @@ pub(crate) static EINSTEIN_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_einstein_assistant_enabled",
@@ -65,6 +67,7 @@ pub(crate) static EINSTEIN_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_einstein_enable_voice_logging",
@@ -74,6 +77,7 @@ pub(crate) static EINSTEIN_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],

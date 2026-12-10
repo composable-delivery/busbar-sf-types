@@ -34,6 +34,7 @@ pub(crate) static ANALYTICS_DATASET_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dataset_category",
@@ -43,6 +44,7 @@ pub(crate) static ANALYTICS_DATASET_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dataset_name",
@@ -52,6 +54,7 @@ pub(crate) static ANALYTICS_DATASET_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -61,6 +64,7 @@ pub(crate) static ANALYTICS_DATASET_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_category",
@@ -70,6 +74,7 @@ pub(crate) static ANALYTICS_DATASET_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -161,6 +166,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content",
@@ -170,6 +176,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "algorithm_type",
@@ -179,6 +186,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_ALGORITHM_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "classification_threshold",
@@ -188,6 +196,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -197,6 +206,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -206,6 +216,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "model_fields",
@@ -215,6 +226,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_MODEL_FIELD_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "model_runtime_type",
@@ -224,6 +236,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_MODEL_RUNTIME_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "predicted_field",
@@ -233,6 +246,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prediction_type",
@@ -242,6 +256,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_PREDICTION_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_type",
@@ -251,6 +266,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_MODEL_SOURCE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -260,6 +276,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_AI_MODEL_STATUS_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "training_metrics",
@@ -269,6 +286,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transformations",
@@ -278,6 +296,7 @@ pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_MODEL_TRANSFORM_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
         ],
         declared_values: &[],
@@ -457,6 +476,7 @@ pub(crate) static DISCOVERY_CUSTOM_PRESCRIBABLE_FIELD_DEFINITION_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &DISCOVERY_FILTER_DESCRIPTOR,
             )),
+            list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "template",
@@ -464,6 +484,7 @@ pub(crate) static DISCOVERY_CUSTOM_PRESCRIBABLE_FIELD_DEFINITION_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -524,6 +545,7 @@ pub(crate) static DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ai_model",
@@ -533,6 +555,7 @@ pub(crate) static DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "classification_threshold",
@@ -542,6 +565,7 @@ pub(crate) static DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_mappings",
@@ -551,6 +575,7 @@ pub(crate) static DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_FIELD_MAP_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filters",
@@ -560,6 +585,7 @@ pub(crate) static DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_FILTER_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -569,6 +595,7 @@ pub(crate) static DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -578,6 +605,7 @@ pub(crate) static DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prescribable_fields",
@@ -587,6 +615,7 @@ pub(crate) static DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_PRESCRIBABLE_FIELD_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
         ],
         declared_values: &[],
@@ -639,6 +668,7 @@ pub(crate) static DISCOVERY_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "model_field",
@@ -648,6 +678,7 @@ pub(crate) static DISCOVERY_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sobject_field_join_key",
@@ -657,6 +688,7 @@ pub(crate) static DISCOVERY_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source",
@@ -666,6 +698,7 @@ pub(crate) static DISCOVERY_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_join_key",
@@ -675,6 +708,7 @@ pub(crate) static DISCOVERY_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_type",
@@ -684,6 +718,7 @@ pub(crate) static DISCOVERY_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_FIELD_MAP_SOURCE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -791,6 +826,7 @@ pub(crate) static DISCOVERY_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -800,6 +836,7 @@ pub(crate) static DISCOVERY_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_FILTER_OPERATOR_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -809,6 +846,7 @@ pub(crate) static DISCOVERY_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_FILTER_FIELD_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "values",
@@ -818,6 +856,7 @@ pub(crate) static DISCOVERY_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_FILTER_VALUE_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
         ],
         declared_values: &[],
@@ -1041,6 +1080,7 @@ pub(crate) static DISCOVERY_FILTER_VALUE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_FILTER_VALUE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1050,6 +1090,7 @@ pub(crate) static DISCOVERY_FILTER_VALUE_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -1184,6 +1225,7 @@ pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -1193,6 +1235,7 @@ pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "deployed_models",
@@ -1202,6 +1245,7 @@ pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1211,6 +1255,7 @@ pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "model_cards",
@@ -1220,6 +1265,7 @@ pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_MODEL_CARD_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outcome",
@@ -1229,6 +1275,7 @@ pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_GOAL_OUTCOME_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prediction_type",
@@ -1238,6 +1285,7 @@ pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_PREDICTION_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pushback_field",
@@ -1247,6 +1295,7 @@ pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "pushback_type",
@@ -1256,6 +1305,7 @@ pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_PUSHBACK_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subscribed_entity",
@@ -1265,6 +1315,7 @@ pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "terminal_state_filters",
@@ -1274,6 +1325,7 @@ pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_FILTER_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
         ],
         declared_values: &[],
@@ -1323,6 +1375,7 @@ pub(crate) static DISCOVERY_GOAL_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_label",
@@ -1332,6 +1385,7 @@ pub(crate) static DISCOVERY_GOAL_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "goal",
@@ -1341,6 +1395,7 @@ pub(crate) static DISCOVERY_GOAL_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_OUTCOME_GOAL_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mapped_field",
@@ -1350,6 +1405,7 @@ pub(crate) static DISCOVERY_GOAL_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -1398,6 +1454,7 @@ pub(crate) static DISCOVERY_MODEL_CARD_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contact_name",
@@ -1407,6 +1464,7 @@ pub(crate) static DISCOVERY_MODEL_CARD_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1416,6 +1474,7 @@ pub(crate) static DISCOVERY_MODEL_CARD_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sections",
@@ -1425,6 +1484,7 @@ pub(crate) static DISCOVERY_MODEL_CARD_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -1478,6 +1538,7 @@ pub(crate) static DISCOVERY_MODEL_FIELD_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_sensitive",
@@ -1487,6 +1548,7 @@ pub(crate) static DISCOVERY_MODEL_FIELD_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1496,6 +1558,7 @@ pub(crate) static DISCOVERY_MODEL_FIELD_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1505,6 +1568,7 @@ pub(crate) static DISCOVERY_MODEL_FIELD_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1514,6 +1578,7 @@ pub(crate) static DISCOVERY_MODEL_FIELD_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_MODEL_FIELD_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "values",
@@ -1523,6 +1588,7 @@ pub(crate) static DISCOVERY_MODEL_FIELD_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
         ],
         declared_values: &[],
@@ -1753,6 +1819,7 @@ pub(crate) static DISCOVERY_MODEL_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_names",
@@ -1762,6 +1829,7 @@ pub(crate) static DISCOVERY_MODEL_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_field_names",
@@ -1771,6 +1839,7 @@ pub(crate) static DISCOVERY_MODEL_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1780,6 +1849,7 @@ pub(crate) static DISCOVERY_MODEL_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -1954,6 +2024,7 @@ pub(crate) static DISCOVERY_PRESCRIBABLE_FIELD_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_CUSTOM_PRESCRIBABLE_FIELD_DEFINITION_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1963,6 +2034,7 @@ pub(crate) static DISCOVERY_PRESCRIBABLE_FIELD_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -2098,6 +2170,7 @@ pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content",
@@ -2107,6 +2180,7 @@ pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application",
@@ -2116,6 +2190,7 @@ pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "autopilot",
@@ -2125,6 +2200,7 @@ pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "classification_threshold",
@@ -2134,6 +2210,7 @@ pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2143,6 +2220,7 @@ pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outcome",
@@ -2152,6 +2230,7 @@ pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DISCOVERY_STORY_OUTCOME_DESCRIPTOR,
                 )),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_container",
@@ -2161,6 +2240,7 @@ pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_type",
@@ -2170,6 +2250,7 @@ pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "validation_container",
@@ -2179,6 +2260,7 @@ pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -2241,6 +2323,7 @@ pub(crate) static DISCOVERY_STORY_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field",
@@ -2250,6 +2333,7 @@ pub(crate) static DISCOVERY_STORY_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "goal",
@@ -2259,6 +2343,7 @@ pub(crate) static DISCOVERY_STORY_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2268,6 +2353,7 @@ pub(crate) static DISCOVERY_STORY_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "success_value",
@@ -2277,6 +2363,7 @@ pub(crate) static DISCOVERY_STORY_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2286,6 +2373,7 @@ pub(crate) static DISCOVERY_STORY_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],

@@ -28,6 +28,7 @@ use std::collections::{BTreeMap, BTreeSet};
 /// The Cargo features that no requirement category may have, because the generator or the
 /// crate's manifest gives them another meaning.
 const RESERVED_FEATURES: &[&str] = &[
+    "canonical",
     "common",
     "cross_category",
     "default",

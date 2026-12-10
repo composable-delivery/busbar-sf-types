@@ -62,6 +62,9 @@ pub(super) struct Model {
     pub categorizer: Categorizer,
     /// The name of every type of the registry, top-level or child; empty without a registry.
     pub registered: BTreeSet<String>,
+    /// The semantics of each list field that the list semantics given to the generation name;
+    /// empty until [`list_semantics::resolve`](super::list_semantics::resolve) fills it.
+    pub list_semantics: super::list_semantics::Resolved,
 }
 
 /// One generated struct or enum.
@@ -471,6 +474,7 @@ impl<'p> Builder<'p> {
             types: self.types,
             categorizer: self.categorizer,
             registered: self.registered,
+            list_semantics: super::list_semantics::Resolved::new(),
         })
     }
 

@@ -188,6 +188,7 @@ mod tests {
             types,
             categorizer: Categorizer::default(),
             registered: std::collections::BTreeSet::new(),
+            list_semantics: std::collections::BTreeMap::new(),
         })
     }
 

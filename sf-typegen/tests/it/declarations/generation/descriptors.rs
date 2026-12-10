@@ -4,8 +4,8 @@
 
 use crate::generated::{generate, Generated, Shape};
 use sf_typegen::declarations::{
-    FieldDescriptor, FieldTarget, Generation, Multiplicity, Presence, ScalarKind, TypeDescriptor,
-    TypeKind, TypePath,
+    FieldDescriptor, FieldTarget, Generation, ListSemantics, Multiplicity, Presence, ScalarKind,
+    TypeDescriptor, TypeKind, TypePath,
 };
 use std::collections::BTreeSet;
 
@@ -38,6 +38,7 @@ fn field(
         presence,
         multiplicity,
         target,
+        list_semantics: (multiplicity == Multiplicity::List).then_some(ListSemantics::Unclassified),
     }
 }
 

@@ -31,6 +31,7 @@ pub(crate) static CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_warranty_claim_mgmt",
@@ -38,6 +39,7 @@ pub(crate) static CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
     ],
     declared_values: &[],
@@ -95,6 +97,7 @@ pub(crate) static WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_warranty_lc_mgmt",
@@ -104,6 +107,7 @@ pub(crate) static WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],

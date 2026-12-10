@@ -66,6 +66,7 @@ pub(crate) static INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_glbl_prmt_constraint_model",
@@ -73,6 +74,7 @@ pub(crate) static INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_global_promotions_evaluation",
@@ -80,6 +82,7 @@ pub(crate) static INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_global_promotions_for_revenue_cloud",
@@ -87,6 +90,7 @@ pub(crate) static INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_global_promotions_product_catalog_management",
@@ -94,6 +98,7 @@ pub(crate) static INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_personalized_promotions_rule_config",
@@ -101,6 +106,7 @@ pub(crate) static INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "enable_unified_promotions",
@@ -108,6 +114,7 @@ pub(crate) static INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
         },
     ],
     declared_values: &[],

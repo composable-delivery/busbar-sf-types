@@ -141,6 +141,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_abp_log",
@@ -150,6 +151,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_debug_price_logs",
@@ -159,6 +161,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_derived_pricing_log",
@@ -168,6 +171,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_high_availability",
@@ -177,6 +181,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_highest_price_compliance",
@@ -186,6 +191,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_large_quote_log",
@@ -195,6 +201,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_large_transaction_pricing",
@@ -204,6 +211,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_lowest_price_compliance",
@@ -213,6 +221,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_price_guidance_access",
@@ -222,6 +231,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_pricing_proc_parallelization",
@@ -231,6 +241,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_pricing_waterfall",
@@ -240,6 +251,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_pricing_waterfall_persistence",
@@ -249,6 +261,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_promotion_log",
@@ -258,6 +271,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_propagation_log",
@@ -267,6 +281,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_salesforce_pricing",
@@ -276,6 +291,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_standard_quote_log",
@@ -285,6 +301,7 @@ pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -338,6 +355,7 @@ pub(crate) static INS_PLCY_COVERAGE_SPEC_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "coverage_specification",
@@ -347,6 +365,7 @@ pub(crate) static INS_PLCY_COVERAGE_SPEC_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_network_tier_applicable",
@@ -356,6 +375,7 @@ pub(crate) static INS_PLCY_COVERAGE_SPEC_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -365,6 +385,7 @@ pub(crate) static INS_PLCY_COVERAGE_SPEC_CONFIG_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],

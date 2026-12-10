@@ -51,6 +51,7 @@ pub(crate) static CARE_REQUEST_CONFIGURATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "care_request_record_type",
@@ -60,6 +61,7 @@ pub(crate) static CARE_REQUEST_CONFIGURATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "care_request_records",
@@ -69,6 +71,7 @@ pub(crate) static CARE_REQUEST_CONFIGURATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &CARE_REQUEST_RECORDS_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "care_request_type",
@@ -78,6 +81,7 @@ pub(crate) static CARE_REQUEST_CONFIGURATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -87,6 +91,7 @@ pub(crate) static CARE_REQUEST_CONFIGURATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_default_record_type",
@@ -96,6 +101,7 @@ pub(crate) static CARE_REQUEST_CONFIGURATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -105,6 +111,7 @@ pub(crate) static CARE_REQUEST_CONFIGURATION_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
             },
         ],
         declared_values: &[],
@@ -142,6 +149,7 @@ pub(crate) static CARE_REQUEST_RECORDS_DESCRIPTOR: crate::descriptor::TypeDescri
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
         }],
         declared_values: &[],
         registry_type_name: None,

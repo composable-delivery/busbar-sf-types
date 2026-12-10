@@ -99,6 +99,26 @@ pub struct FieldDescriptor {
     pub multiplicity: Multiplicity,
     /// What each value of the field is.
     pub target: FieldTarget,
+    /// What is known of the order and identity of the items of a [`Multiplicity::List`]:
+    /// [`ListSemantics::Unclassified`] unless the list semantics given to the generation name
+    /// the field. `None` for a field of another multiplicity.
+    pub list_semantics: Option<ListSemantics>,
+}
+
+/// What is known of a list: whether the order of its items, or a key of each, says what the
+/// list holds.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ListSemantics {
+    /// The items are a set identified by the values of the `keys` fields of each item.
+    Set {
+        /// The wire names of the fields of the item type whose values identify an item.
+        keys: Vec<String>,
+    },
+    /// The order of the items is part of what the list holds.
+    Ordered,
+    /// No source states whether the order of the items says anything.
+    Unclassified,
 }
 
 /// Whether a field may be absent.

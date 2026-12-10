@@ -14,6 +14,7 @@ pub(crate) mod generated_crate;
 mod hand_written;
 mod intersections;
 mod kinds;
+mod list_semantics;
 mod manifest;
 mod names;
 mod omissions;

@@ -5,13 +5,15 @@
 //! TypeScript fixtures under `tests/fixtures/<case>/`; `sobjects` runs the filter and the
 //! generation of records on synthetic describes, and on the real ones when they are present;
 //! `committed_crate` and `committed_sobjects` measure the committed generated crate;
-//! `committed_omissions` reads the committed omissions file;
+//! `committed_omissions` reads the committed omissions file; `committed_list_semantics` reads
+//! the committed list semantics and the files each entry cites;
 //! `generated` is the harness they share; `schema_additions` compares small WSDL fixtures with
 //! a small declarations fixture; `type_requirements` reads small coverage-report pages and the
 //! committed requirements file.
 
 mod baseline_types;
 mod committed_crate;
+mod committed_list_semantics;
 mod committed_omissions;
 mod committed_sobjects;
 mod declarations;

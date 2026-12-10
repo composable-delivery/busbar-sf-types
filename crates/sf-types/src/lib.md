@@ -58,7 +58,9 @@ assert_eq!(document.to_xml(), xml.replace("66.0", "67.0"));
 When the type of a document is known only as text, such as the name of the directory a file
 was found in, the `dyn-component` feature parses it by name; `dyn_component` is the module.
 The `registry` feature gives the directory, file suffix and child types of each metadata
-type; `registry` is the module.
+type; `registry` is the module. The `canonical` feature reads a document against its type in
+a canonical form and gives the BLAKE3 digests that two copies of one component share however
+each is formatted; `canonical` is the module.
 
 # Modules
 
@@ -74,6 +76,7 @@ type; `registry` is the module.
 | `dyn_component` | Parsing, checking and updating a document as the type a string names | `dyn-component` |
 | [`descriptor`] | The name, kind, module, feature and fields of each generated type as static data, the [`catalog`](descriptor::catalog) of all of them, and the checks of a document against a type | always; the API versions of a type, field or enum value with `api-versions` |
 | `registry` | The metadata types of Salesforce's source-deploy-retrieve registry: names, directories, suffixes, child types | `registry` |
+| `canonical` | The canonical form of a document read against its type, its BLAKE3 digests, and the comparison of two documents by them | `canonical` |
 | [`sobjects`] | Typed records of standard objects, and the facts of each field | the vocabulary always; each object with its `sobject-…` feature |
 | [`values`] | Checked values, such as a user name or an org's origin | some always, the rest with `text-pattern` or `origin` |
 | [`record_id`] | Record IDs and key prefixes | always |
@@ -101,9 +104,10 @@ busbar-sf-types = { version = "0.0.2", features = ["apex", "objects", "dyn-compo
 | one for each category, such as `apex`, `objects`, `flows`, `permissions` | The module of that category under [`metadata`], and the features of the categories its types refer to. [`catalog().features()`](descriptor::Catalog::features) lists them all, and each [`TypeDescriptor`](descriptor::TypeDescriptor) names its own |
 | `settings`, `scratch-org-settings` | The org settings types an org with no added feature supports; every settings type and the typed `settings` object of a scratch org definition |
 | `packaging` | The Tooling API records and requests of packaging |
-| `full` | Every category, `settings`, `scratch-org-settings`, `packaging` and `api-versions`. It does not enable `dyn-component`, `registry`, `schemars`, `text-pattern`, `origin` or any `sobject-…` feature |
+| `full` | Every category, `settings`, `scratch-org-settings`, `packaging` and `api-versions`. It does not enable `dyn-component`, `registry`, `canonical`, `schemars`, `text-pattern`, `origin` or any `sobject-…` feature |
 | `dyn-component` | `dyn_component`. It instantiates a deserializer for every enabled document type, which is why `full` leaves it out |
 | `registry` | `registry` |
+| `canonical` | `canonical`, and the `blake3` crate it hashes with |
 | `api-versions` | The API versions in which an org is known to declare a type, a field or an enum value, the constant `SUPPORTED_API_VERSIONS`, and the checks of a document as the API version its package states |
 | `schemars` | [`schemars::JsonSchema`](https://docs.rs/schemars) on every generated type, and `schema_registry`, whose `schema_for_type` returns the schema of the enabled type a string names. The documentation on docs.rs is built without this feature, because deriving a schema for every type takes the build past the memory docs.rs allows |
 | `text-pattern`, `origin` | The checked values of [`values`] that need the `regex`, `url` and `http` crates |
@@ -118,7 +122,9 @@ categories a program uses.
 Every type generated from the declarations implements
 [`Described`](descriptor::Described), whose descriptor states the type's Salesforce name, its
 kind, its module and feature, and each field's wire name, type and whether it is required.
-[`catalog`](descriptor::catalog) lists the descriptors of the enabled types. A type that the
+[`catalog`](descriptor::catalog) lists the descriptors of the enabled types. Each list field
+also states its [`ListSemantics`](descriptor::ListSemantics): a set identified by a key, an
+ordered list, or unclassified where no source states which. A type that the
 Metadata API Developer Guide documents on a page of its own links to that page from its
 documentation here.
 

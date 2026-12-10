@@ -75,7 +75,9 @@ mod versions;
 pub use catalog::{catalog, Catalog};
 pub use described::Described;
 pub use feature_descriptor::FeatureDescriptor;
-pub use field_descriptor::{FieldDescriptor, FieldTarget, Multiplicity, Presence, ScalarKind};
+pub use field_descriptor::{
+    FieldDescriptor, FieldTarget, ListSemantics, Multiplicity, Presence, ScalarKind,
+};
 pub use module_descriptor::ModuleDescriptor;
 pub use type_descriptor::{TypeDescriptor, TypeKind};
 pub use type_ref::TypeRef;

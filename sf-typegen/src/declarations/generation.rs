@@ -4,6 +4,7 @@ use super::declared_records::declared_records;
 use super::documents::{self, Documents};
 use super::emit;
 use super::features::{self, Features};
+use super::list_semantics;
 use super::manifest;
 use super::model::{Model, Target, TypeId};
 use super::overlays::{self, Documentation};
@@ -247,6 +248,7 @@ fn describe(
                     presence: f.presence,
                     multiplicity: f.multiplicity,
                     target,
+                    list_semantics: list_semantics::of_field(&model.list_semantics, id, f),
                 }
             })
             .collect();
@@ -713,7 +715,8 @@ impl DeclarationSources {
     {
         let overlays = overlays::read(self.overlays())?;
         let program = Program::read(self)?;
-        let (model, cycle_exclusions) = self.build_model(&program)?;
+        let (mut model, cycle_exclusions) = self.build_model(&program)?;
+        model.list_semantics = list_semantics::resolve(&model, self.list_semantics())?;
         if self.checks_categories() {
             tables::check_categories(&model)?;
         }
@@ -878,7 +881,8 @@ impl DeclarationSources {
         describes: &[(SObjectApi, &DescribeSObject)],
     ) -> Result<(Vec<TypeDescriptor>, Vec<DeclaredRecord>), GenerationError> {
         let program = Program::read(self)?;
-        let (model, _) = self.build_model(&program)?;
+        let (mut model, _) = self.build_model(&program)?;
+        model.list_semantics = list_semantics::resolve(&model, self.list_semantics())?;
         let features = Features::of(&model)?;
         let records = declared_records(&model, describes)
             .into_iter()
@@ -1105,6 +1109,10 @@ pub enum GenerationError {
     /// The omissions do not apply to the declarations and the additions.
     #[error(transparent)]
     Omissions(#[from] OmissionsError),
+    /// An entry of the list semantics names no list of the declarations, or a key that is not
+    /// a field of the list's item type.
+    #[error(transparent)]
+    ListSemantics(#[from] list_semantics::ListSemanticsError),
     /// The API version history does not apply to the generation.
     #[error(transparent)]
     ApiVersions(#[from] SupportedVersionsError),
