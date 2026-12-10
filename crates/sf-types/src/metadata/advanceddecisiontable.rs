@@ -56,6 +56,7 @@ pub(crate) static BATCH_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria",
@@ -66,6 +67,7 @@ pub(crate) static BATCH_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_source_type",
@@ -76,6 +78,7 @@ pub(crate) static BATCH_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &DATA_SOURCE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filters",
@@ -86,6 +89,7 @@ pub(crate) static BATCH_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order_fields",
@@ -96,6 +100,7 @@ pub(crate) static BATCH_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &BATCH_DATA_SOURCE_ORDER_FIELD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_sobjects",
@@ -106,6 +111,7 @@ pub(crate) static BATCH_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object",
@@ -116,6 +122,7 @@ pub(crate) static BATCH_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object_field",
@@ -126,6 +133,7 @@ pub(crate) static BATCH_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -164,6 +172,7 @@ pub(crate) static BATCH_DATA_SOURCE_ORDER_FIELD_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_name",
@@ -174,6 +183,7 @@ pub(crate) static BATCH_DATA_SOURCE_ORDER_FIELD_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_path",
@@ -184,6 +194,7 @@ pub(crate) static BATCH_DATA_SOURCE_ORDER_FIELD_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -241,6 +252,7 @@ pub(crate) static BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_value",
@@ -251,6 +263,7 @@ pub(crate) static BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_value_type",
@@ -261,6 +274,7 @@ pub(crate) static BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_name",
@@ -271,6 +285,7 @@ pub(crate) static BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_path",
@@ -281,6 +296,7 @@ pub(crate) static BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_value",
@@ -291,6 +307,7 @@ pub(crate) static BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -301,6 +318,7 @@ pub(crate) static BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_no",
@@ -309,6 +327,7 @@ pub(crate) static BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -389,6 +408,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "batch_size",
@@ -397,6 +417,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_source",
@@ -407,6 +428,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                     &BATCH_DATA_SOURCE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -417,6 +439,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_process_api_name",
@@ -427,6 +450,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_api_name",
@@ -437,6 +461,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow_input_variable",
@@ -447,6 +472,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -457,6 +483,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_group",
@@ -467,6 +494,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "retry_count",
@@ -475,6 +503,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "retry_interval",
@@ -483,6 +512,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -493,6 +523,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -503,6 +534,7 @@ pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1193,6 +1225,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1203,6 +1236,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_key",
@@ -1213,6 +1247,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1223,6 +1258,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_type",
@@ -1233,6 +1269,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     &crate::common::EXPS_SET_PROCESS_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sub_group_key",
@@ -1243,6 +1280,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1253,6 +1291,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     &DECISION_MATRIX_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "versions",
@@ -1263,6 +1302,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_DESCRIPTOR: crate::descriptor::Type
                     &DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1343,6 +1383,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "columns",
@@ -1353,6 +1394,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descript
                     &DECISION_MATRIX_DEFINITION_VERSION_COLUMN_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decision_matrix_definition",
@@ -1363,6 +1405,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_date",
@@ -1373,6 +1416,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_key_value",
@@ -1383,6 +1427,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1393,6 +1438,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rank",
@@ -1401,6 +1447,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descript
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_date",
@@ -1411,6 +1458,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -1421,6 +1469,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descript
                     &DECISION_MATRIX_DEF_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sub_group_key_value",
@@ -1431,6 +1480,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -1439,6 +1489,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descript
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1500,6 +1551,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_COLUMN_DESCRIPTOR:
                 &DECISION_MATRIX_COLUMN_TYPE_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_type",
@@ -1510,6 +1562,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_COLUMN_DESCRIPTOR:
                 &DECISION_MATRIX_DATA_TYPE_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "display_sequence",
@@ -1518,6 +1571,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_COLUMN_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_wildcard_column",
@@ -1526,6 +1580,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_COLUMN_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -1534,6 +1589,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_COLUMN_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "range_value",
@@ -1542,6 +1598,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_COLUMN_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "wildcard_value",
@@ -1550,6 +1607,7 @@ pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_COLUMN_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1835,6 +1893,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "additional_attribute",
@@ -1845,6 +1904,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "collect_operator",
@@ -1855,6 +1915,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DECISION_TABLE_COLLECT_OPERATOR_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_criteria",
@@ -1865,6 +1926,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "condition_type",
@@ -1875,6 +1937,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DECISION_TABLE_CONDITION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_source_type",
@@ -1885,6 +1948,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DECISION_TABLE_DATA_SOURCE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_space_name",
@@ -1895,6 +1959,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decision_table_file_import_versions",
@@ -1905,6 +1970,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decision_table_parameters",
@@ -1915,6 +1981,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DECISION_TABLE_PARAMETER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decision_table_source_criterias",
@@ -1925,6 +1992,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DECISION_TABLE_SOURCE_CRITERIA_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1935,6 +2003,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_consider_null_value",
@@ -1945,6 +2014,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "download_status",
@@ -1955,6 +2025,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DECISION_TABLE_DOWNLOAD_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dt_row_level_override_type",
@@ -1965,6 +2036,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DT_ROW_LEVEL_OVERRIDE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_type",
@@ -1975,6 +2047,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DECISION_TABLE_EXECUTION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_result_by",
@@ -1985,6 +2058,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DECISION_TABLE_HIT_POLICY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_incremental_sync_failed",
@@ -1995,6 +2069,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_best_fit_enabled",
@@ -2005,6 +2080,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_incremental_sync_enabled",
@@ -2015,6 +2091,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_versioned",
@@ -2025,6 +2102,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_incremental_sync_date",
@@ -2035,6 +2113,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_sync_date",
@@ -2045,6 +2124,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "refresh_failure_reason",
@@ -2055,6 +2135,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "refresh_status",
@@ -2065,6 +2146,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DECISION_TABLE_REFRESH_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "setup_name",
@@ -2075,6 +2157,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_condition_logic",
@@ -2085,6 +2168,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object",
@@ -2095,6 +2179,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -2105,6 +2190,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DECISION_TABLE_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2115,6 +2201,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DECISION_TABLE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "upload_status",
@@ -2125,6 +2212,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &DECISION_TABLE_UPLOAD_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_type",
@@ -2135,6 +2223,7 @@ pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &crate::common::EXPS_SET_PROCESS_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2421,6 +2510,7 @@ pub(crate) static DECISION_TABLE_DATASET_LINK_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decision_table_name",
@@ -2431,6 +2521,7 @@ pub(crate) static DECISION_TABLE_DATASET_LINK_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decision_tbl_dataset_parameters",
@@ -2441,6 +2532,7 @@ pub(crate) static DECISION_TABLE_DATASET_LINK_DESCRIPTOR: crate::descriptor::Typ
                     &DECISION_TBL_DATASET_PARAMETER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2451,6 +2543,7 @@ pub(crate) static DECISION_TABLE_DATASET_LINK_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_default",
@@ -2461,6 +2554,7 @@ pub(crate) static DECISION_TABLE_DATASET_LINK_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "setup_name",
@@ -2471,6 +2565,7 @@ pub(crate) static DECISION_TABLE_DATASET_LINK_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object",
@@ -2481,6 +2576,7 @@ pub(crate) static DECISION_TABLE_DATASET_LINK_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2702,6 +2798,7 @@ pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_incremental_sync_date",
@@ -2712,6 +2809,7 @@ pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_sync_date",
@@ -2722,6 +2820,7 @@ pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rank",
@@ -2730,6 +2829,7 @@ pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descript
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "refresh_failed_reason",
@@ -2740,6 +2840,7 @@ pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "refresh_status",
@@ -2750,6 +2851,7 @@ pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descript
                     &DECISION_TABLE_REFRESH_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_date",
@@ -2760,6 +2862,7 @@ pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "upload_status",
@@ -2770,6 +2873,7 @@ pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descript
                     &DECISION_TABLE_UPLOAD_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_name",
@@ -2780,6 +2884,7 @@ pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -2788,6 +2893,7 @@ pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descript
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_status",
@@ -2798,6 +2904,7 @@ pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descript
                     &DECISION_TABLE_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3100,6 +3207,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     &DT_PARAMETER_DATA_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decimal_scale",
@@ -3108,6 +3216,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "domain_object",
@@ -3118,6 +3227,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_name",
@@ -3128,6 +3238,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_path",
@@ -3138,6 +3249,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_group_by_field",
@@ -3148,6 +3260,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_priority_field",
@@ -3158,6 +3271,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -3168,6 +3282,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "length",
@@ -3176,6 +3291,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -3186,6 +3302,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     &DECISION_TABLE_OPERATOR_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -3194,6 +3311,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_type",
@@ -3204,6 +3322,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     &DECISION_TABLE_SORT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage",
@@ -3214,6 +3333,7 @@ pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     &DECISION_TABLE_PARAMETER_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3478,6 +3598,7 @@ pub(crate) static DECISION_TABLE_SOURCE_CRITERIA_DESCRIPTOR: crate::descriptor::
                     &DT_SOURCE_CRITERIA_OPERATOR_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -3486,6 +3607,7 @@ pub(crate) static DECISION_TABLE_SOURCE_CRITERIA_DESCRIPTOR: crate::descriptor::
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -3496,6 +3618,7 @@ pub(crate) static DECISION_TABLE_SOURCE_CRITERIA_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -3506,6 +3629,7 @@ pub(crate) static DECISION_TABLE_SOURCE_CRITERIA_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_type",
@@ -3516,6 +3640,7 @@ pub(crate) static DECISION_TABLE_SOURCE_CRITERIA_DESCRIPTOR: crate::descriptor::
                     &DT_SOURCE_CRITERIA_VALUE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3778,6 +3903,7 @@ pub(crate) static DECISION_TBL_DATASET_PARAMETER_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dataset_source_object",
@@ -3788,6 +3914,7 @@ pub(crate) static DECISION_TBL_DATASET_PARAMETER_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_name",
@@ -3798,6 +3925,7 @@ pub(crate) static DECISION_TBL_DATASET_PARAMETER_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3914,6 +4042,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 crate::descriptor::ScalarKind::String,
             ),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "additional_attribute",
@@ -3924,6 +4053,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 crate::descriptor::ScalarKind::String,
             ),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "context_definitions",
@@ -3934,6 +4064,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 crate::descriptor::ScalarKind::String,
             ),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "description",
@@ -3944,6 +4075,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 crate::descriptor::ScalarKind::String,
             ),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "execution_mode",
@@ -3954,6 +4086,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 crate::descriptor::TypeRef::new(&EXPS_SET_EXECUTION_MODE_DESCRIPTOR),
             ),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "execution_scale",
@@ -3964,6 +4097,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 crate::descriptor::TypeRef::new(&EXPS_SET_EXECUTION_SCALE_DESCRIPTOR),
             ),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "interface_source_type",
@@ -3976,6 +4110,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             ),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label",
@@ -3986,6 +4121,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 crate::descriptor::ScalarKind::String,
             ),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "process_type",
@@ -3998,6 +4134,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             ),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "resource_initialization_type",
@@ -4008,6 +4145,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 crate::descriptor::TypeRef::new(&RESOURCE_INITIALIZATION_TYPE_DESCRIPTOR),
             ),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "template",
@@ -4018,6 +4156,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 crate::descriptor::ScalarKind::Boolean,
             ),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "r#type",
@@ -4028,6 +4167,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 crate::descriptor::TypeRef::new(&EXPS_SET_TYPE_DESCRIPTOR),
             ),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "usage_subtype",
@@ -4038,6 +4178,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 crate::descriptor::TypeRef::new(&EXPS_SET_USAGE_SUBTYPE_DESCRIPTOR),
             ),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "versions",
@@ -4050,6 +4191,7 @@ pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                 ),
             ),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         },
     ],
     declared_values: &[],

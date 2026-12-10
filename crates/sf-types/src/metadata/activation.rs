@@ -171,6 +171,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_flow_type",
@@ -181,6 +182,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ACTIVATION_FLOW_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform_additional_metadata",
@@ -191,6 +193,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform_connector_type",
@@ -201,6 +204,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ACTIVATION_PLATFORM_CONNECTOR_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform_creation_type",
@@ -211,6 +215,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ACTIVATION_PLATFORM_CREATION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_connector",
@@ -221,6 +226,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -231,6 +237,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enabled",
@@ -241,6 +248,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "include_segment_names",
@@ -251,6 +259,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "logo_url",
@@ -261,6 +270,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -271,6 +281,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "notes",
@@ -281,6 +292,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_format",
@@ -291,6 +303,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ACTIVATION_PLATFORM_FILE_OUTPUT_FORMAT_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_grouping",
@@ -301,6 +314,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ACTIVATION_PLATFORM_FILE_OUTPUT_GROUPING_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "periodic_refresh_frequecy",
@@ -311,6 +325,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ACTIVATION_PLATFORM_PERIODIC_FULL_REFRESH_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform_processing_type",
@@ -321,6 +336,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ACTIVATION_PLATFORM_PROCESSING_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform_type",
@@ -331,6 +347,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ACTIVATION_PLATFORM_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "refresh_frequency",
@@ -341,6 +358,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ACTIVATION_PLATFORM_REFRESH_FREQUENCY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "refresh_mode",
@@ -351,6 +369,7 @@ pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &ACTIVATION_PLATFORM_REFRESH_MODE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -449,6 +468,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform",
@@ -459,6 +479,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "actv_platform_adnc_identifier",
@@ -469,6 +490,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apply_hash",
@@ -479,6 +501,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attribute_mapping_schemas",
@@ -489,6 +512,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "destination_name",
@@ -499,6 +523,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_name",
@@ -509,6 +534,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_from_source_object",
@@ -519,6 +545,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_identifier",
@@ -529,6 +556,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -539,6 +567,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -549,6 +578,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_name",
@@ -559,6 +589,7 @@ pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -748,6 +779,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform",
@@ -758,6 +790,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "help_text",
@@ -768,6 +801,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_hidden",
@@ -778,6 +812,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -788,6 +823,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -798,6 +834,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -808,6 +845,7 @@ pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeD
                     &ACTIVATION_PLATFORM_FIELD_DATA_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1516,6 +1554,7 @@ pub(crate) static ACTIVATION_TARGET_DESCRIPTOR: crate::descriptor::TypeDescripto
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -1566,6 +1605,7 @@ pub(crate) static ACTV_PFRM_DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "bucket_name",
@@ -1576,6 +1616,7 @@ pub(crate) static ACTV_PFRM_DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "export_directory",
@@ -1586,6 +1627,7 @@ pub(crate) static ACTV_PFRM_DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1596,6 +1638,7 @@ pub(crate) static ACTV_PFRM_DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1655,6 +1698,7 @@ pub(crate) static ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform",
@@ -1665,6 +1709,7 @@ pub(crate) static ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "identifier_hash_method",
@@ -1675,6 +1720,7 @@ pub(crate) static ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR: crate::descriptor::T
                     &ACTIVATION_PLATFORM_IDENTIFIER_HASH_METHOD_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "identifier_type",
@@ -1685,6 +1731,7 @@ pub(crate) static ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR: crate::descriptor::T
                     &ACTIVATION_PLATFORM_IDENTIFIER_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1695,6 +1742,7 @@ pub(crate) static ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1749,6 +1797,7 @@ pub(crate) static ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activation_platform_field",
@@ -1759,6 +1808,7 @@ pub(crate) static ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_default",
@@ -1769,6 +1819,7 @@ pub(crate) static ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1779,6 +1830,7 @@ pub(crate) static ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -1789,6 +1841,7 @@ pub(crate) static ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1841,6 +1894,7 @@ pub(crate) static ACTV_PLATFORM_O_AUTH_CONNECTOR_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1851,6 +1905,7 @@ pub(crate) static ACTV_PLATFORM_O_AUTH_CONNECTOR_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "oauth_provider",
@@ -1861,6 +1916,7 @@ pub(crate) static ACTV_PLATFORM_O_AUTH_CONNECTOR_DESCRIPTOR: crate::descriptor::
                     &O_AUTH_PROVIDER_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "oauth_url",
@@ -1871,6 +1927,7 @@ pub(crate) static ACTV_PLATFORM_O_AUTH_CONNECTOR_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1943,6 +2000,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1953,6 +2011,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "evaluation_conditions",
@@ -1963,6 +2022,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "evaluation_instructions",
@@ -1973,6 +2033,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "evaluation_scope",
@@ -1983,6 +2044,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     &EVALUATION_SCOPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -1993,6 +2055,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2003,6 +2066,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_competency_template",
@@ -2013,6 +2077,7 @@ pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

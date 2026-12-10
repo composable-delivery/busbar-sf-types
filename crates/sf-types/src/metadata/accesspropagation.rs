@@ -531,6 +531,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -541,6 +542,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -551,6 +553,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "jct_object_cstm_filter_exps",
@@ -561,6 +564,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "jct_object_filter_logic",
@@ -571,6 +575,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     &RRAD_JCT_OBJ_FILTER_LOGIC_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "junction_object",
@@ -581,6 +586,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -591,6 +597,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_record_access_fltr",
@@ -601,6 +608,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     &RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_record_access_map",
@@ -611,6 +619,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     &RELATED_RECORD_ACCESS_MAP_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "share_to",
@@ -621,6 +630,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     &RELATED_RECORD_ACCESS_DEF_SHARE_TO_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object",
@@ -631,6 +641,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object_cstm_filter_exps",
@@ -641,6 +652,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object_filter_logic",
@@ -651,6 +663,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     &RRAD_SOURCE_OBJ_FILTER_LOGIC_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -661,6 +674,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     &RELATED_RECORD_ACCESS_DEF_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object",
@@ -671,6 +685,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_cstm_filter_exps",
@@ -681,6 +696,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_filter_logic",
@@ -691,6 +707,7 @@ pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     &RRAD_TARGET_OBJ_FILTER_LOGIC_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -872,6 +889,7 @@ pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_type",
@@ -882,6 +900,7 @@ pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::Type
                     &RRAF_OBJECT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -892,6 +911,7 @@ pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::Type
                     &RRAF_OPERATOR_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -900,6 +920,7 @@ pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::Type
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -910,6 +931,7 @@ pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -959,6 +981,7 @@ pub(crate) static RELATED_RECORD_ACCESS_MAP_DESCRIPTOR: crate::descriptor::TypeD
                     &OBJECT_ACCESS_LEVEL_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_obj_participant_role",
@@ -969,6 +992,7 @@ pub(crate) static RELATED_RECORD_ACCESS_MAP_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_obj_access_level",
@@ -979,6 +1003,7 @@ pub(crate) static RELATED_RECORD_ACCESS_MAP_DESCRIPTOR: crate::descriptor::TypeD
                     &OBJECT_ACCESS_LEVEL_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_obj_participant_role",
@@ -989,6 +1014,7 @@ pub(crate) static RELATED_RECORD_ACCESS_MAP_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

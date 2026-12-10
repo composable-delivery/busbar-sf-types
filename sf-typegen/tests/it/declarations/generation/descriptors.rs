@@ -39,6 +39,7 @@ fn field(
         multiplicity,
         target,
         list_semantics: (multiplicity == Multiplicity::List).then_some(ListSemantics::Unclassified),
+        text_kind: None,
     }
 }
 

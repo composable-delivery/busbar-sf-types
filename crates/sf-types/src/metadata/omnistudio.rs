@@ -39,6 +39,7 @@ pub(crate) static COMPONENT_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescript
                     &COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_name",
@@ -49,6 +50,7 @@ pub(crate) static COMPONENT_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "identifier",
@@ -59,6 +61,7 @@ pub(crate) static COMPONENT_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility_rule",
@@ -69,6 +72,7 @@ pub(crate) static COMPONENT_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescript
                     &crate::common::UI_FORMULA_RULE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -114,6 +118,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -124,6 +129,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::Typ
                     &COMPONENT_INSTANCE_PROPERTY_TYPE_ENUM_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -134,6 +140,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_list",
@@ -144,6 +151,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::Typ
                     &COMPONENT_INSTANCE_PROPERTY_LIST_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -178,6 +186,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_LIST_DESCRIPTOR: crate::descriptor
                 &COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR,
             )),
             list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -216,6 +225,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "visibility_rule",
@@ -226,6 +236,7 @@ pub(crate) static COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR:
                 &crate::common::UI_FORMULA_RULE_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -335,6 +346,7 @@ pub(crate) static FIELD_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &FIELD_INSTANCE_PROPERTY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_item",
@@ -345,6 +357,7 @@ pub(crate) static FIELD_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "identifier",
@@ -355,6 +368,7 @@ pub(crate) static FIELD_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "visibility_rule",
@@ -365,6 +379,7 @@ pub(crate) static FIELD_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &crate::common::UI_FORMULA_RULE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -401,6 +416,7 @@ pub(crate) static FIELD_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -411,6 +427,7 @@ pub(crate) static FIELD_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -491,6 +508,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -501,6 +519,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "events",
@@ -511,6 +530,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &FLEXI_PAGE_EVENT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flexi_page_regions",
@@ -521,6 +541,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &FLEXI_PAGE_REGION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -531,6 +552,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_flexi_page",
@@ -541,6 +563,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform_actionlist",
@@ -551,6 +574,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &crate::common::PLATFORM_ACTION_LIST_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "quick_action_list",
@@ -561,6 +585,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &crate::common::QUICK_ACTION_LIST_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sobject_type",
@@ -571,6 +596,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "template",
@@ -581,6 +607,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &FLEXI_PAGE_TEMPLATE_INSTANCE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -591,6 +618,7 @@ pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &FLEXI_PAGE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -637,6 +665,7 @@ pub(crate) static FLEXI_PAGE_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_properties",
@@ -647,6 +676,7 @@ pub(crate) static FLEXI_PAGE_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &FLEXI_PAGE_EVENT_SOURCE_PROPERTY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_type",
@@ -657,6 +687,7 @@ pub(crate) static FLEXI_PAGE_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &FLEXIPAGE_EVENT_SOURCE_TYPE_ENUM_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "targets",
@@ -667,6 +698,7 @@ pub(crate) static FLEXI_PAGE_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -703,6 +735,7 @@ pub(crate) static FLEXI_PAGE_EVENT_PROPERTY_MAPPING_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -713,6 +746,7 @@ pub(crate) static FLEXI_PAGE_EVENT_PROPERTY_MAPPING_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -750,6 +784,7 @@ pub(crate) static FLEXI_PAGE_EVENT_SOURCE_PROPERTY_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -760,6 +795,7 @@ pub(crate) static FLEXI_PAGE_EVENT_SOURCE_PROPERTY_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -803,6 +839,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR: crate::descriptor::TypeDes
                     &FLEXI_PAGE_EVENT_PROPERTY_MAPPING_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "method",
@@ -813,6 +850,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -823,6 +861,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "properties",
@@ -833,6 +872,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR: crate::descriptor::TypeDes
                     &FLEXI_PAGE_EVENT_TARGET_PROPERTY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -843,6 +883,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR: crate::descriptor::TypeDes
                     &FLEXIPAGE_EVENT_TARGET_TYPE_ENUM_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -880,6 +921,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_PROPERTY_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -890,6 +932,7 @@ pub(crate) static FLEXI_PAGE_EVENT_TARGET_PROPERTY_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -963,6 +1006,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &REGION_FLAG_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "item_instances",
@@ -973,6 +1017,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &ITEM_INSTANCE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mode",
@@ -983,6 +1028,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &FLEXI_PAGE_REGION_MODE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -993,6 +1039,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "prependable",
@@ -1003,6 +1050,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &REGION_FLAG_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "replaceable",
@@ -1013,6 +1061,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &REGION_FLAG_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1023,6 +1072,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &FLEXI_PAGE_REGION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_instances",
@@ -1033,6 +1083,7 @@ pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescripto
                     &COMPONENT_INSTANCE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1199,6 +1250,7 @@ pub(crate) static FLEXI_PAGE_TEMPLATE_INSTANCE_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "properties",
@@ -1209,6 +1261,7 @@ pub(crate) static FLEXI_PAGE_TEMPLATE_INSTANCE_DESCRIPTOR: crate::descriptor::Ty
                     &COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1632,6 +1685,7 @@ pub(crate) static ITEM_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &COMPONENT_INSTANCE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_instance",
@@ -1642,6 +1696,7 @@ pub(crate) static ITEM_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &FIELD_INSTANCE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1769,6 +1824,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_type",
@@ -1779,6 +1835,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     &OMNI_ANALYTICS_COMPONENT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1789,6 +1846,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1799,6 +1857,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inclusion_rule",
@@ -1809,6 +1868,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1819,6 +1879,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_ext_tracking_def",
@@ -1829,6 +1890,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_ext_tracking_event_def_key",
@@ -1839,6 +1901,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "payload_template",
@@ -1849,6 +1912,7 @@ pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1919,6 +1983,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_type",
@@ -1929,6 +1994,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     &OMNI_ANALYTICS_COMPONENT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "component_version",
@@ -1939,6 +2005,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Decimal,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1949,6 +2016,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1959,6 +2027,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_tracking_component_def_key",
@@ -1969,6 +2038,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_tracking_group",
@@ -1979,6 +2049,7 @@ pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

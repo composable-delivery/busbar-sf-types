@@ -44,6 +44,7 @@ pub(crate) static TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -54,6 +55,7 @@ pub(crate) static TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -64,6 +66,7 @@ pub(crate) static TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -74,6 +77,7 @@ pub(crate) static TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "options",
@@ -84,6 +88,7 @@ pub(crate) static TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &TAG_OPTION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "properties",
@@ -94,6 +99,7 @@ pub(crate) static TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &TAG_PROPERTY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -136,6 +142,7 @@ pub(crate) static TAG_OPTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -146,6 +153,7 @@ pub(crate) static TAG_OPTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -182,6 +190,7 @@ pub(crate) static TAG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -192,6 +201,7 @@ pub(crate) static TAG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -247,6 +257,7 @@ pub(crate) static TAG_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -257,6 +268,7 @@ pub(crate) static TAG_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -267,6 +279,7 @@ pub(crate) static TAG_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -277,6 +290,7 @@ pub(crate) static TAG_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "options",
@@ -287,6 +301,7 @@ pub(crate) static TAG_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &TAG_OPTION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "properties",
@@ -297,6 +312,7 @@ pub(crate) static TAG_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &TAG_PROPERTY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tags",
@@ -307,6 +323,7 @@ pub(crate) static TAG_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     &TAG_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],

@@ -117,6 +117,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -127,6 +128,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -137,6 +139,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -147,6 +150,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lightning_component_def",
@@ -157,6 +161,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "supported_channel",
@@ -167,6 +172,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                     &SUPPORTED_CHANNEL_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tab_name",
@@ -177,6 +183,7 @@ pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

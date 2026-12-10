@@ -45,6 +45,7 @@ pub(crate) static REGLT_CNTNT_ACTN_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -55,6 +56,7 @@ pub(crate) static REGLT_CNTNT_ACTN_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -65,6 +67,7 @@ pub(crate) static REGLT_CNTNT_ACTN_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -73,6 +76,7 @@ pub(crate) static REGLT_CNTNT_ACTN_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -132,6 +136,7 @@ pub(crate) static REGLT_CNTNT_ACTN_TGT_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "access_level",
@@ -142,6 +147,7 @@ pub(crate) static REGLT_CNTNT_ACTN_TGT_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -152,6 +158,7 @@ pub(crate) static REGLT_CNTNT_ACTN_TGT_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_object_field_name",
@@ -162,6 +169,7 @@ pub(crate) static REGLT_CNTNT_ACTN_TGT_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reglt_cntnt_actn_def",
@@ -172,6 +180,7 @@ pub(crate) static REGLT_CNTNT_ACTN_TGT_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_api_name",
@@ -182,6 +191,7 @@ pub(crate) static REGLT_CNTNT_ACTN_TGT_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -236,6 +246,7 @@ pub(crate) static REGLT_CNTNT_POLICY_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -246,6 +257,7 @@ pub(crate) static REGLT_CNTNT_POLICY_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reglt_cntnt_actn_def",
@@ -256,6 +268,7 @@ pub(crate) static REGLT_CNTNT_POLICY_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reglt_cntnt_proc_sts_def",
@@ -266,6 +279,7 @@ pub(crate) static REGLT_CNTNT_POLICY_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reglt_cntnt_role_def",
@@ -276,6 +290,7 @@ pub(crate) static REGLT_CNTNT_POLICY_DEF_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -337,6 +352,7 @@ pub(crate) static REGLT_CNTNT_PROC_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -347,6 +363,7 @@ pub(crate) static REGLT_CNTNT_PROC_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -357,6 +374,7 @@ pub(crate) static REGLT_CNTNT_PROC_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -367,6 +385,7 @@ pub(crate) static REGLT_CNTNT_PROC_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -424,6 +443,7 @@ pub(crate) static REGLT_CNTNT_PROC_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_stage",
@@ -434,6 +454,7 @@ pub(crate) static REGLT_CNTNT_PROC_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reglt_cntnt_proc_def",
@@ -444,6 +465,7 @@ pub(crate) static REGLT_CNTNT_PROC_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reglt_cntnt_sts_def",
@@ -454,6 +476,7 @@ pub(crate) static REGLT_CNTNT_PROC_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -462,6 +485,7 @@ pub(crate) static REGLT_CNTNT_PROC_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -542,6 +566,7 @@ pub(crate) static REGLT_CNTNT_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -552,6 +577,7 @@ pub(crate) static REGLT_CNTNT_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -562,6 +588,7 @@ pub(crate) static REGLT_CNTNT_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -572,6 +599,7 @@ pub(crate) static REGLT_CNTNT_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "role_type",
@@ -582,6 +610,7 @@ pub(crate) static REGLT_CNTNT_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     &REGLT_CNTNT_ROLE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_system_identifier",
@@ -592,6 +621,7 @@ pub(crate) static REGLT_CNTNT_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_system_name",
@@ -602,6 +632,7 @@ pub(crate) static REGLT_CNTNT_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -714,6 +745,7 @@ pub(crate) static REGLT_CNTNT_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -724,6 +756,7 @@ pub(crate) static REGLT_CNTNT_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -734,6 +767,7 @@ pub(crate) static REGLT_CNTNT_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -785,6 +819,7 @@ pub(crate) static REGLT_CNTNT_TYPE_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -795,6 +830,7 @@ pub(crate) static REGLT_CNTNT_TYPE_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reglt_cntnt_role_def",
@@ -805,6 +841,7 @@ pub(crate) static REGLT_CNTNT_TYPE_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reglt_cntnt_type_def",
@@ -815,6 +852,7 @@ pub(crate) static REGLT_CNTNT_TYPE_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

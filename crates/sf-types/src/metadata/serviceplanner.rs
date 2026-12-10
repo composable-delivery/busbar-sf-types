@@ -53,6 +53,7 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "agent_output_variable_name",
@@ -63,6 +64,7 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_agent",
@@ -73,6 +75,7 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow",
@@ -83,6 +86,7 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "gen_op_feature",
@@ -93,6 +97,7 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &GEN_OP_FEATURE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -103,6 +108,7 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_id_input_variable_name",
@@ -113,6 +119,7 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_type",
@@ -123,6 +130,7 @@ pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -246,6 +254,7 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "eligibility_result_variable_name",
@@ -256,6 +265,7 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "failure_reason_output_variable_name",
@@ -266,6 +276,7 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flow",
@@ -276,6 +287,7 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -286,6 +298,7 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -296,6 +309,7 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_id_input_variable_name",
@@ -306,6 +320,7 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_type",
@@ -316,6 +331,7 @@ pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

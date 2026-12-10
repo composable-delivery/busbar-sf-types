@@ -167,6 +167,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_connected_asset_srvcs_cmpnt",
@@ -177,6 +178,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_fleet_management",
@@ -187,6 +189,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_funding_workbench",
@@ -197,6 +200,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_ind_manufacturing",
@@ -207,6 +211,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_industries_mfg_account_forecast",
@@ -217,6 +222,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_industries_mfg_adv_forecast",
@@ -227,6 +233,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_industries_mfg_ias",
@@ -237,6 +244,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_industries_mfg_program",
@@ -247,6 +255,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_industries_mfg_targets",
@@ -257,6 +266,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_mfg_agents",
@@ -267,6 +277,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_mfg_agents_exprc_cloud",
@@ -277,6 +288,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_mfg_agents_pilot",
@@ -287,6 +299,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_partner_lead_management",
@@ -297,6 +310,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_partner_performance_management",
@@ -307,6 +321,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_partner_visit_management",
@@ -317,6 +332,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_ptnr_lead_mgmt_mappings",
@@ -327,6 +343,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_rev_mgmt_for_sls_agr",
@@ -337,6 +354,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_veh_and_ast_lending",
@@ -347,6 +365,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_veh_asset_fin_addtnl_cmpnts",
@@ -357,6 +376,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_vehicle_and_asset_finance",
@@ -367,6 +387,7 @@ pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

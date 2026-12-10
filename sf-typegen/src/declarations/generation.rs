@@ -10,6 +10,7 @@ use super::model::{Model, Target, TypeId};
 use super::overlays::{self, Documentation};
 use super::resolution::Program;
 use super::tables;
+use super::text_kinds;
 use super::versions::Versions;
 use super::{
     AdditionsError, CycleExclusion, DeclarationSources, DocumentType, FieldDescriptor, FieldTarget,
@@ -249,6 +250,7 @@ fn describe(
                     multiplicity: f.multiplicity,
                     target,
                     list_semantics: list_semantics::of_field(&model.list_semantics, id, f),
+                    text_kind: f.text_kind,
                 }
             })
             .collect();
@@ -810,7 +812,7 @@ impl DeclarationSources {
         let mut categorizer = self.categorizer()?;
         let mut excluded: BTreeMap<String, CycleExclusion> = BTreeMap::new();
         loop {
-            let model = Model::build(program, categorizer.clone(), self.registry())?;
+            let mut model = Model::build(program, categorizer.clone(), self.registry())?;
             let culprits = cycle_culprits(&model);
             let names: BTreeSet<String> = culprits
                 .into_iter()
@@ -822,6 +824,7 @@ impl DeclarationSources {
                 })
                 .collect();
             if names.is_empty() {
+                text_kinds::apply(&mut model, self.text_kinds(), self.documentation_pages())?;
                 return Ok((model, excluded.into_values().collect()));
             }
             categorizer = categorizer.without(&names);
@@ -1113,6 +1116,10 @@ pub enum GenerationError {
     /// a field of the list's item type.
     #[error(transparent)]
     ListSemantics(#[from] list_semantics::ListSemanticsError),
+    /// An entry of the text kinds names no string field of the declarations, or a page of a
+    /// type that has no reference page.
+    #[error(transparent)]
+    TextKinds(#[from] text_kinds::TextKindsError),
     /// The API version history does not apply to the generation.
     #[error(transparent)]
     ApiVersions(#[from] SupportedVersionsError),

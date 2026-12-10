@@ -240,6 +240,7 @@ pub(crate) static VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id",
@@ -250,6 +251,7 @@ pub(crate) static VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -260,6 +262,7 @@ pub(crate) static VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reference_object",
@@ -270,6 +273,7 @@ pub(crate) static VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reference_page_url",
@@ -280,6 +284,7 @@ pub(crate) static VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reference_workflow_name",
@@ -290,6 +295,7 @@ pub(crate) static VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reference_workflow_type",
@@ -300,6 +306,7 @@ pub(crate) static VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR: crate::descriptor::
                     &REFERENCE_WORKFLOW_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "voice_engagement_media_usage",
@@ -310,6 +317,7 @@ pub(crate) static VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -387,6 +395,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content_asset_id",
@@ -397,6 +406,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_name",
@@ -407,6 +417,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_url",
@@ -417,6 +428,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id",
@@ -427,6 +439,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_custom",
@@ -437,6 +450,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -447,6 +461,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "message",
@@ -457,6 +472,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "upload_status",
@@ -467,6 +483,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR: crate::descriptor::Typ
                     &UPLOAD_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -520,6 +537,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_USAGE_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id",
@@ -530,6 +548,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_USAGE_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -540,6 +559,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_USAGE_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "media_name",
@@ -550,6 +570,7 @@ pub(crate) static VOICE_ENGAGEMENT_MEDIA_USAGE_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -634,6 +655,7 @@ pub(crate) static VOICE_ENGMT_MEDIA_FILE_ASGNT_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "assignment_type",
@@ -644,6 +666,7 @@ pub(crate) static VOICE_ENGMT_MEDIA_FILE_ASGNT_DESCRIPTOR: crate::descriptor::Ty
                     &ASSIGNMENT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id",
@@ -654,6 +677,7 @@ pub(crate) static VOICE_ENGMT_MEDIA_FILE_ASGNT_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -664,6 +688,7 @@ pub(crate) static VOICE_ENGMT_MEDIA_FILE_ASGNT_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_default",
@@ -674,6 +699,7 @@ pub(crate) static VOICE_ENGMT_MEDIA_FILE_ASGNT_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -684,6 +710,7 @@ pub(crate) static VOICE_ENGMT_MEDIA_FILE_ASGNT_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "voice_engagement_media_file",
@@ -694,6 +721,7 @@ pub(crate) static VOICE_ENGMT_MEDIA_FILE_ASGNT_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "voice_engagement_media_usage",
@@ -704,6 +732,7 @@ pub(crate) static VOICE_ENGMT_MEDIA_FILE_ASGNT_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -758,6 +787,7 @@ pub(crate) static VOICE_WORKFLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -768,6 +798,7 @@ pub(crate) static VOICE_WORKFLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -778,6 +809,7 @@ pub(crate) static VOICE_WORKFLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -844,6 +876,7 @@ pub(crate) static VOICE_WORKFLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -854,6 +887,7 @@ pub(crate) static VOICE_WORKFLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -864,6 +898,7 @@ pub(crate) static VOICE_WORKFLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "metadata_json",
@@ -874,6 +909,7 @@ pub(crate) static VOICE_WORKFLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "metadata_schema_version",
@@ -884,6 +920,7 @@ pub(crate) static VOICE_WORKFLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_type",
@@ -894,6 +931,7 @@ pub(crate) static VOICE_WORKFLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "run_in_mode",
@@ -904,6 +942,7 @@ pub(crate) static VOICE_WORKFLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -914,6 +953,7 @@ pub(crate) static VOICE_WORKFLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version_number",
@@ -922,6 +962,7 @@ pub(crate) static VOICE_WORKFLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDesc
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

@@ -184,6 +184,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_ac_auto_send_email",
@@ -194,6 +195,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_ac_change_target_assignee",
@@ -204,6 +206,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_ac_skip_weekends",
@@ -214,6 +217,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_assistive_cdnc_agent",
@@ -224,6 +228,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_auto_bdr_email_pref",
@@ -234,6 +239,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_auto_bdr_voice_pref",
@@ -244,6 +250,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_business_hours",
@@ -254,6 +261,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_cadence_variant_testing_pref",
@@ -264,6 +272,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_chg_tgt_assignee_usr_perm_pref",
@@ -274,6 +283,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_disposition_category",
@@ -284,6 +294,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_einstein_sdr_email_pref",
@@ -294,6 +305,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_engagement_wave_analytics_pref",
@@ -304,6 +316,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_high_velocity_sales",
@@ -314,6 +327,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_high_velocity_sales_setup",
@@ -324,6 +338,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_invoice_attribution_pref",
@@ -334,6 +349,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_log_a_call_for_cti_pref",
@@ -344,6 +360,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_log_tasks_for_linked_in_pref",
@@ -354,6 +371,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_multiple_cadences_pref",
@@ -364,6 +382,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_opportunity_attribution_perm_pref",
@@ -374,6 +393,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_prospecting_center_pref",
@@ -384,6 +404,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_quick_cadence_auto_send_email",
@@ -394,6 +415,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_task_logging_pref",
@@ -404,6 +426,7 @@ pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -461,6 +484,7 @@ pub(crate) static SALES_WORK_QUEUE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "feature_name",
@@ -471,6 +495,7 @@ pub(crate) static SALES_WORK_QUEUE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_entity",
@@ -481,6 +506,7 @@ pub(crate) static SALES_WORK_QUEUE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_field",
@@ -491,6 +517,7 @@ pub(crate) static SALES_WORK_QUEUE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

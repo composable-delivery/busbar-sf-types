@@ -34,6 +34,7 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 - `sobjects` holds typed records of ten standard objects, each with its field facts (`sobject-…`, one feature for each object).
 - `record_id::RecordId` and `record_id::KeyPrefix` are checked record IDs and key prefixes (no feature).
 - `values` holds checked values: `DurationDays` and `Features` (no feature), `Username`, `OrgName` and `TextPattern` (`text-pattern`), `Origin` (`origin`).
+- `text` holds the types of a string field whose text is the name of an object, the path of a field or a formula: `ObjectName`, `FieldPath` and `Formula` (no feature).
 - `temporal_value::TemporalValue`, `xsi_value::XsiValue` and `declared_enum::DeclaredEnum` are the types of a date field, of an element that states its `xsi:type`, and the trait of every generated enum.
 - `component::WithContent` gives the `content` of a component whose body is a file, such as `ApexClass`.
 - 953 types are added, and the doc comment of 711 types links to the type's page of the Metadata API Developer Guide.
@@ -67,6 +68,7 @@ A type's module is chosen by which components use it. Import a type from the cra
 | a number the schema does not type, such as those of the packaging records | `f64` | `f64` |
 | a field declared as a JavaScript `Date` | `serde_json::Value` | `temporal_value::TemporalValue` |
 | `CustomMetadataValue::value` | `Option<serde_json::Value>` | `Option<xsi_value::XsiValue>` |
+| a string its reference page states is the name of an object, the path of a field or a formula | `String` | `text::ObjectName`, `text::FieldPath` or `text::Formula`: `CustomField::reference_to` is `Option<ObjectName>` |
 | the fields of the types a struct extends | absent, except `full_name` on 14 types | fields of the struct: `full_name: Option<String>` on every component, `content` on a component with content |
 
 A `Decimal` keeps the scale a document wrote: `53.0` is written back as `53.0` and `53` as `53`. Make one with `"66.0".parse()`. In JSON it is a string, and a JSON number is not read; its JSON Schema is a string with a pattern.
@@ -74,6 +76,8 @@ A `Decimal` keeps the scale a document wrote: `53.0` is written back as `53.0` a
 A `TemporalValue` is a calendar date, a timestamp or a time of day, because the declarations write all three as `Date`. `date()`, `timestamp()` and `time()` return the `jiff` value when the field holds that kind, and the value is written back as the text it was read from. Make one with `parse()` or `From` a `jiff::civil::Date`, `jiff::Timestamp` or `jiff::civil::Time`.
 
 An `XsiValue` holds the `xsi:type`, `xsi:nil` and text of an element; `as_str()`, `as_bool()`, `as_i32()`, `as_f64()`, `as_date()` and `as_timestamp()` read it. `QuickActionParametersTranslation::value` and `ReportBlockInfo::block_id` hold one too. A component that holds one declares the `xsi` and `xsd` namespaces on its root element when the written document uses them (`MetadataType::XSI_NAMESPACES`); 0.0.1 never declared them.
+
+An `ObjectName`, `FieldPath` or `Formula` holds the text a document wrote and refuses none. Make one with `From` a `&str` or a `String`, read it with `as_str()`, and compare it with a `&str`; `FieldPath::object()` and `field()` are the parts before and after the first `.`. In JSON and in XML it is the string it was. 17 fields have one of these types, listed in `sf-typegen/schema/text-kinds.toml`: the object of a lookup field, of an object permission, of a quick action, of a report type and of the four record elements of a flow; the field of a field permission and the two fields of a roll-up summary; and the formula of a field, a validation rule, a workflow rule and a workflow field update.
 
 64 fields are still `serde_json::Value`: 52 in `packaging`, where the declarations give no type, and 12 in seven category modules.
 
@@ -262,6 +266,7 @@ Every generated type implements `descriptor::Described`, whose `DESCRIPTOR` is a
 | `TypeKind` | `MetadataComponent`, `Settings`, `MetadataBase`, `NestedValue`, `Enum`, `ToolingRecord`, `Index` |
 | `FieldDescriptor` | a field's Rust name, wire name, `Presence`, `Multiplicity` and `FieldTarget` |
 | `FieldDescriptor::list_semantics()` | for a list, its `ListSemantics`: `Set { keys }`, `Ordered`, or `Unclassified` where no source states which |
+| `FieldDescriptor::text_kind()` | for a string field its reference page states the kind of, its `TextKind`: `ObjectName`, `FieldPath` or `Formula` |
 | `descriptor::catalog()` | a `Catalog`: `types()`, `types_named(&str)`, `modules()`, `features()` of the enabled build |
 | `TypeDescriptor::new` and the `with_…` functions | a descriptor for a type outside the crate |
 

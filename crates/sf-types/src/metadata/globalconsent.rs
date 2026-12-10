@@ -254,6 +254,7 @@ pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -264,6 +265,7 @@ pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -274,6 +276,7 @@ pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "key_attributes",
@@ -284,6 +287,7 @@ pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -294,6 +298,7 @@ pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -362,6 +367,7 @@ pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attribute_type",
@@ -372,6 +378,7 @@ pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descripto
                     &EXTENDED_ATTRIBUTE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_type",
@@ -382,6 +389,7 @@ pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descripto
                     &EXTENDED_FIELD_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -392,6 +400,7 @@ pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "picklist_values",
@@ -402,6 +411,7 @@ pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -460,6 +470,7 @@ pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "consent_type",
@@ -470,6 +481,7 @@ pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor
                     &GLBL_CONSENT_MGMT_CONSENT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -480,6 +492,7 @@ pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -490,6 +503,7 @@ pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "layout",
@@ -500,6 +514,7 @@ pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -559,6 +574,7 @@ pub(crate) static GLOBAL_CONSENT_PURPOSE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "consent_type",
@@ -569,6 +585,7 @@ pub(crate) static GLOBAL_CONSENT_PURPOSE_DESCRIPTOR: crate::descriptor::TypeDesc
                     &GLBL_CONSENT_MGMT_CONSENT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -579,6 +596,7 @@ pub(crate) static GLOBAL_CONSENT_PURPOSE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -589,6 +607,7 @@ pub(crate) static GLOBAL_CONSENT_PURPOSE_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -641,6 +660,7 @@ pub(crate) static GLOBAL_CONSENT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -651,6 +671,7 @@ pub(crate) static GLOBAL_CONSENT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -661,6 +682,7 @@ pub(crate) static GLOBAL_CONSENT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

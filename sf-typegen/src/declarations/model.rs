@@ -119,6 +119,9 @@ pub(super) struct Field {
     /// Whether the field is an `XsiValue` named by [`XSI_VALUE_FIELDS`], whose documents
     /// Salesforce always writes with the `xsi` and `xsd` namespaces declared.
     pub xsi_always: bool,
+    /// What the text of a string field is, when the text kinds given to the generation name
+    /// it; `None` until [`text_kinds::apply`](super::text_kinds::apply) gives it.
+    pub text_kind: Option<super::TextKind>,
 }
 
 impl Field {
@@ -609,6 +612,7 @@ impl<'p> Builder<'p> {
                 target,
                 boxed: false,
                 xsi_always,
+                text_kind: None,
             });
         }
         Ok(fields)
@@ -1041,6 +1045,7 @@ impl<'p> Builder<'p> {
                     target: Target::Type(id),
                     boxed: false,
                     xsi_always: false,
+                    text_kind: None,
                 }
             })
             .collect();

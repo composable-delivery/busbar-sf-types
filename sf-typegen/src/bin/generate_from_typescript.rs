@@ -21,6 +21,9 @@
 //!   --list-semantics <file>  the lists a source states are sets identified by a key, or
 //!                            ordered, each with its source (default
 //!                            sf-typegen/schema/list-semantics.toml; used when the file exists)
+//!   --text-kinds <file>      the string fields a reference page states are the name of an
+//!                            object, the path of a field or a formula (default
+//!                            sf-typegen/schema/text-kinds.toml; used when the file exists)
 //!   --api-versions <file>    the API versions each type, field and enum value is declared in,
 //!                            which the descriptors state (default
 //!                            sf-typegen/schema/api-versions.json; used when the file exists)
@@ -57,8 +60,8 @@ use sf_typegen::api_versions::ApiVersionHistory;
 use sf_typegen::categorizer::Categorizer;
 use sf_typegen::declarations::{
     DeclarationSource, DeclarationSources, FieldTarget, FormatterError, Generation,
-    ListSemanticsFile, OutputCrate, PackageName, TypeKind, BASELINE_FILE, REQUIREMENTS_FILE,
-    REQUIREMENT_CATEGORIES_FILE,
+    ListSemanticsFile, OutputCrate, PackageName, TextKindsFile, TypeKind, BASELINE_FILE,
+    REQUIREMENTS_FILE, REQUIREMENT_CATEGORIES_FILE,
 };
 use sf_typegen::documentation_pages::DocumentationPages;
 use sf_typegen::graph::{RelationshipType, TypeGraph};
@@ -80,6 +83,7 @@ struct Options {
     additions: PathBuf,
     omissions: PathBuf,
     list_semantics: PathBuf,
+    text_kinds: PathBuf,
     api_versions: PathBuf,
     requirements: PathBuf,
     requirement_categories: PathBuf,
@@ -102,6 +106,7 @@ impl Options {
             additions: PathBuf::from("sf-typegen/schema/wsdl-additions.json"),
             omissions: PathBuf::from("sf-typegen/schema/omissions.toml"),
             list_semantics: PathBuf::from("sf-typegen/schema/list-semantics.toml"),
+            text_kinds: PathBuf::from("sf-typegen/schema/text-kinds.toml"),
             api_versions: PathBuf::from("sf-typegen/schema/api-versions.json"),
             requirements: PathBuf::from(REQUIREMENTS_FILE),
             requirement_categories: PathBuf::from(REQUIREMENT_CATEGORIES_FILE),
@@ -134,6 +139,7 @@ impl Options {
                 "--additions" => options.additions = value,
                 "--omissions" => options.omissions = value,
                 "--list-semantics" => options.list_semantics = value,
+                "--text-kinds" => options.text_kinds = value,
                 "--api-versions" => options.api_versions = value,
                 "--requirements" => options.requirements = value,
                 "--requirement-categories" => options.requirement_categories = value,
@@ -210,6 +216,13 @@ fn main() -> Result<()> {
         let semantics = ListSemanticsFile::from_toml(&text)
             .with_context(|| format!("parsing {}", options.list_semantics.display()))?;
         sources = sources.with_list_semantics(semantics);
+    }
+    if options.text_kinds.is_file() {
+        let text = std::fs::read_to_string(&options.text_kinds)
+            .with_context(|| format!("reading {}", options.text_kinds.display()))?;
+        let kinds = TextKindsFile::from_toml(&text)
+            .with_context(|| format!("parsing {}", options.text_kinds.display()))?;
+        sources = sources.with_text_kinds(kinds);
     }
     if options.api_versions.is_file() {
         let text = std::fs::read_to_string(&options.api_versions)

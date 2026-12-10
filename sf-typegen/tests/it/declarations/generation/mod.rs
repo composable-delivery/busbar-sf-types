@@ -26,6 +26,7 @@ mod required_enums;
 mod requirement_categories;
 mod settings_types;
 mod stability;
+mod text_kinds;
 mod uncategorized;
 mod writes;
 mod xsi_values;

@@ -72,6 +72,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "accounting_model_config",
@@ -82,6 +83,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_for_allocation_type",
@@ -92,6 +94,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_for_payment_type",
@@ -102,6 +105,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_for_transaction_type",
@@ -112,6 +116,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -122,6 +127,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "mapping_behavior",
@@ -132,6 +138,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                     &MAPPING_BEHAVIOR_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -142,6 +149,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field",
@@ -152,6 +160,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_field",
@@ -162,6 +171,7 @@ pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -278,6 +288,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "accounting_type",
@@ -288,6 +299,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     &ACCOUNTING_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_accrual_account_code",
@@ -298,6 +310,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_write_off_account_code",
@@ -308,6 +321,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "earliest_created_date",
@@ -318,6 +332,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expected_cash_flow_grouping",
@@ -328,6 +343,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     &EXPECTED_CASH_FLOW_GROUPING_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "finance_book",
@@ -338,6 +354,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "internal_mapping_details",
@@ -348,6 +365,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -358,6 +376,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_grouped_by_fund_account",
@@ -368,6 +387,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_used",
@@ -378,6 +398,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "job_filter_criteria",
@@ -388,6 +409,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -398,6 +420,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "paid_cash_flow_grouping",
@@ -408,6 +431,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     &PAID_CASH_FLOW_GROUPING_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_type_filter",
@@ -418,6 +442,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "run_order",
@@ -426,6 +451,7 @@ pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -514,6 +540,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_accounting_subledger",
@@ -524,6 +551,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_asl_data_cloud",
@@ -534,6 +562,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_finance_period",
@@ -544,6 +573,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_payment_method_adjust",
@@ -554,6 +584,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_scheduled_job",
@@ -564,6 +595,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_skip_reversal_logic",
@@ -574,6 +606,7 @@ pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -711,6 +744,7 @@ pub(crate) static BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activity_type",
@@ -721,6 +755,7 @@ pub(crate) static BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR: crate::descriptor::TypeDes
                     &BATCH_CALC_JOB_ACTIVITY_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -731,6 +766,7 @@ pub(crate) static BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -741,6 +777,7 @@ pub(crate) static BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -877,6 +914,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -887,6 +925,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                     &BATCH_CALC_JOB_AGGREGATE_FIELD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_by",
@@ -897,6 +936,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -907,6 +947,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -917,6 +958,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -927,6 +969,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -966,6 +1009,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_FIELD_DESCRIPTOR: crate::descriptor::
                     &BATCH_CALC_JOB_AGGREGATE_FUNCTION_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "alias",
@@ -976,6 +1020,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_FIELD_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -986,6 +1031,7 @@ pub(crate) static BATCH_CALC_JOB_AGGREGATE_FIELD_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1133,6 +1179,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1143,6 +1190,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1153,6 +1201,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writeback_object_relationships",
@@ -1163,6 +1212,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor:
                     &BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writeback_sequence",
@@ -1171,6 +1221,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor:
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1230,6 +1281,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "child_writeback_object_name",
@@ -1238,6 +1290,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "parent_writeback_object_field",
@@ -1246,6 +1299,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "parent_writeback_object_name",
@@ -1254,6 +1308,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "relationship_name",
@@ -1262,6 +1317,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "sequence_number",
@@ -1270,6 +1326,7 @@ pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1402,6 +1459,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "extension_name",
@@ -1412,6 +1470,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "extension_namespace",
@@ -1422,6 +1481,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1432,6 +1492,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1442,6 +1503,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -1452,6 +1514,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                     &BATCH_CALC_JOB_CUSTOM_NODE_PARAMETER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sources",
@@ -1462,6 +1525,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1497,6 +1561,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_PARAMETER_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "value",
@@ -1505,6 +1570,7 @@ pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_PARAMETER_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1672,6 +1738,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_CSV_DELIMITER_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1682,6 +1749,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -1692,6 +1760,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_identifier",
@@ -1702,6 +1771,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_path",
@@ -1712,6 +1782,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_source",
@@ -1722,6 +1793,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_FILE_SOURCE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1732,6 +1804,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1742,6 +1815,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_data_source",
@@ -1752,6 +1826,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -1762,6 +1837,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subtype",
@@ -1772,6 +1848,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_SUBTYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1782,6 +1859,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_DATASOURCE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1833,6 +1911,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -1843,6 +1922,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR: crate::descriptor:
                     &BATCH_CALC_JOB_DATA_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_primary_key",
@@ -1853,6 +1933,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -1863,6 +1944,7 @@ pub(crate) static BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2266,6 +2348,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "activities",
@@ -2276,6 +2359,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregates",
@@ -2286,6 +2370,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "api_version",
@@ -2296,6 +2381,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "appends",
@@ -2306,6 +2392,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_UNION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "atomic_writebacks",
@@ -2316,6 +2403,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "currency_conversion",
@@ -2326,6 +2414,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &CURRENCY_CONVERSION_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "custom_nodes",
@@ -2336,6 +2425,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_space_api_name",
@@ -2346,6 +2436,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "datasources",
@@ -2356,6 +2447,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "definition_run_mode",
@@ -2366,6 +2458,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_DEF_RUN_MODE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "definition_type",
@@ -2376,6 +2469,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_DEF_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2386,6 +2480,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "does_gen_all_failed_records",
@@ -2396,6 +2491,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_platform_object_type",
@@ -2406,6 +2502,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &EXECUTION_PLATFORM_OBJECT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "execution_platform_type",
@@ -2416,6 +2513,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &EXECUTION_PLATFORM_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filters",
@@ -2426,6 +2524,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_FILTER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecasts",
@@ -2436,6 +2535,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_FORECAST_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hierarchy_paths",
@@ -2446,6 +2546,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_template",
@@ -2456,6 +2557,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "joins",
@@ -2466,6 +2568,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2476,6 +2579,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parameters",
@@ -2486,6 +2590,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_PARAMETER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_type",
@@ -2496,6 +2601,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_PROCESS_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -2506,6 +2612,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_JOB_DEFINITION_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "steps",
@@ -2516,6 +2623,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_STEP_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_currency_iso_code",
@@ -2526,6 +2634,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &crate::common::CURRENCY_ISO_CODE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transforms",
@@ -2536,6 +2645,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writebacks",
@@ -2546,6 +2656,7 @@ pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2682,6 +2793,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                     &BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2692,6 +2804,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_condition",
@@ -2702,6 +2815,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_parameter_name",
@@ -2712,6 +2826,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_dynamic_filter",
@@ -2722,6 +2837,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2732,6 +2848,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2742,6 +2859,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -2752,6 +2870,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2799,6 +2918,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -2809,6 +2929,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                     &BATCH_CALC_JOB_FILTER_OPERATOR_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -2817,6 +2938,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -2827,6 +2949,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -2837,6 +2960,7 @@ pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3051,6 +3175,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                     &BATCH_CALC_JOB_FRCST_ACCURACY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregation_fields",
@@ -3061,6 +3186,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                     &BTCH_CALC_JOB_FRCST_AGGR_FLD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_field_name",
@@ -3071,6 +3197,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3081,6 +3208,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_model_type",
@@ -3091,6 +3219,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                     &BATCH_CALC_JOB_FRCST_MODEL_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_period_count",
@@ -3099,6 +3228,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "forecast_period_type",
@@ -3109,6 +3239,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                     &BATCH_CALC_JOB_FRCST_PERIOD_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_fields",
@@ -3119,6 +3250,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                     &BATCH_CALC_JOB_FRCST_GRP_FLD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3129,6 +3261,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3139,6 +3272,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "period_start_date_name",
@@ -3149,6 +3283,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "seasonality",
@@ -3159,6 +3294,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                     &BATCH_CALC_JOB_FRCST_SEASONALITY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_exclude_last_period",
@@ -3169,6 +3305,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -3179,6 +3316,7 @@ pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3282,6 +3420,7 @@ pub(crate) static BATCH_CALC_JOB_FRCST_GRP_FLD_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_by",
@@ -3292,6 +3431,7 @@ pub(crate) static BATCH_CALC_JOB_FRCST_GRP_FLD_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3751,6 +3891,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                     &BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -3761,6 +3902,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hierarchy_field_name",
@@ -3771,6 +3913,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_aggregation_required",
@@ -3781,6 +3924,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_self_field_value_included",
@@ -3791,6 +3935,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -3801,6 +3946,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -3811,6 +3957,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_field_name",
@@ -3821,6 +3968,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rollup_percentage_field_name",
@@ -3831,6 +3979,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "self_field_name",
@@ -3841,6 +3990,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -3851,6 +4001,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3899,6 +4050,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "aggregate_function",
@@ -3909,6 +4061,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR:
                 &BATCH_CALC_JOB_HIER_PATH_AGGR_FUNC_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "aggregation_field_name",
@@ -3917,6 +4070,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "should_exclude_parent_value",
@@ -3925,6 +4079,7 @@ pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -3962,6 +4117,7 @@ pub(crate) static BATCH_CALC_JOB_JOIN_KEY_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "secondary_source_field_name",
@@ -3972,6 +4128,7 @@ pub(crate) static BATCH_CALC_JOB_JOIN_KEY_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4011,6 +4168,7 @@ pub(crate) static BATCH_CALC_JOB_JOIN_RESULT_FIELD_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -4021,6 +4179,7 @@ pub(crate) static BATCH_CALC_JOB_JOIN_RESULT_FIELD_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -4031,6 +4190,7 @@ pub(crate) static BATCH_CALC_JOB_JOIN_RESULT_FIELD_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4068,6 +4228,7 @@ pub(crate) static BATCH_CALC_JOB_ORDER_BY_FIELD_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order_type",
@@ -4078,6 +4239,7 @@ pub(crate) static BATCH_CALC_JOB_ORDER_BY_FIELD_DESCRIPTOR: crate::descriptor::T
                     &BATCH_CALC_JOB_ORDER_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4195,6 +4357,7 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     &BATCH_CALC_JOB_PARAMETER_DATA_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_value",
@@ -4205,6 +4368,7 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -4215,6 +4379,7 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_multi_value",
@@ -4225,6 +4390,7 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -4235,6 +4401,7 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4245,6 +4412,7 @@ pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4397,6 +4565,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -4407,6 +4576,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                     &BATCH_CALC_JOB_JOIN_RESULT_FIELD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "has_look_up_multiple_values",
@@ -4417,6 +4587,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "join_keys",
@@ -4427,6 +4598,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                     &BATCH_CALC_JOB_JOIN_KEY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -4437,6 +4609,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4447,6 +4620,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_source_name",
@@ -4457,6 +4631,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "secondary_source_name",
@@ -4467,6 +4642,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -4477,6 +4653,7 @@ pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::Type
                     &BATCH_CALC_JOB_SOURCE_JOIN_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4597,6 +4774,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4607,6 +4785,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_nodes",
@@ -4617,6 +4796,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                     &BATCH_CALC_JOB_STEP_PROC_NODE_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sources",
@@ -4627,6 +4807,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4668,6 +4849,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_PROC_NODE_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -4676,6 +4858,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_PROC_NODE_DESCRIPTOR: crate::descriptor::T
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4804,6 +4987,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dropped_fields",
@@ -4814,6 +4998,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                     &BATCH_CALC_JOB_TRANSFORM_DROPPED_FIELD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression_fields",
@@ -4824,6 +5009,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                     &BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -4834,6 +5020,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -4844,6 +5031,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "order_by",
@@ -4854,6 +5042,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                     &BATCH_CALC_JOB_ORDER_BY_FIELD_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "partition_by",
@@ -4864,6 +5053,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -4874,6 +5064,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "transformation_type",
@@ -4884,6 +5075,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDe
                     &BATCH_CALC_JOB_TRANSFORM_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -4942,6 +5134,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_type",
@@ -4952,6 +5145,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
                 &BATCH_CALC_JOB_DATA_TYPE_DESCRIPTOR,
             )),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "decimal_places",
@@ -4960,6 +5154,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "display_order",
@@ -4968,6 +5163,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "expression",
@@ -4976,6 +5172,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "length",
@@ -4984,6 +5181,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -5016,6 +5214,7 @@ pub(crate) static BATCH_CALC_JOB_TRANSFORM_DROPPED_FIELD_DESCRIPTOR:
         multiplicity: crate::descriptor::Multiplicity::One,
         target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
         list_semantics: None,
+        text_kind: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -5135,6 +5334,7 @@ pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_disjointed_schema",
@@ -5145,6 +5345,7 @@ pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5155,6 +5356,7 @@ pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -5165,6 +5367,7 @@ pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sources",
@@ -5175,6 +5378,7 @@ pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5458,6 +5662,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                     &BATCH_CALC_JOB_WRITEBACK_KEY_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_autogenerated",
@@ -5468,6 +5673,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_name",
@@ -5478,6 +5684,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "relationship_name",
@@ -5488,6 +5695,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "runtime_parameter",
@@ -5498,6 +5706,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_field_name",
@@ -5508,6 +5717,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_field_name",
@@ -5518,6 +5728,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -5678,6 +5889,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -5688,6 +5900,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_id_field_name",
@@ -5698,6 +5911,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -5708,6 +5922,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     &BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_condition",
@@ -5718,6 +5933,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "folder_name",
@@ -5728,6 +5944,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_by",
@@ -5738,6 +5955,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_changed_row",
@@ -5748,6 +5966,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_existing_dataset",
@@ -5758,6 +5977,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "json_structure_type",
@@ -5768,6 +5988,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     &BATCH_CALC_JOB_WB_JSON_STRUCT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -5778,6 +5999,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -5788,6 +6010,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operation_type",
@@ -5798,6 +6021,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     &BATCH_CALC_JOB_WRITEBACK_OPN_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sharing_inheritance_object_name",
@@ -5808,6 +6032,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_create_target_object",
@@ -5818,6 +6043,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_mng_row_lock_for_grouped_rec",
@@ -5828,6 +6054,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_name",
@@ -5838,6 +6065,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "storage_type",
@@ -5848,6 +6076,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     &BATCH_CALC_JOB_WRITEBACK_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_category",
@@ -5858,6 +6087,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     &BATCH_CALC_JOB_WB_TARGET_OBJ_CATEG_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_object_name",
@@ -5868,6 +6098,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writeback_record_max_limit",
@@ -5876,6 +6107,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writeback_sequence",
@@ -5884,6 +6116,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "writeback_user",
@@ -5894,6 +6127,7 @@ pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor:
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -6452,6 +6686,7 @@ pub(crate) static BTCH_CALC_JOB_FRCST_AGGR_FLD_DESCRIPTOR: crate::descriptor::Ty
                     &BATCH_CALC_JOB_AGGREGATE_FUNCTION_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "aggregation_result_label",
@@ -6462,6 +6697,7 @@ pub(crate) static BTCH_CALC_JOB_FRCST_AGGR_FLD_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_name",
@@ -6472,6 +6708,7 @@ pub(crate) static BTCH_CALC_JOB_FRCST_AGGR_FLD_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

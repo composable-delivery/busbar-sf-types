@@ -333,6 +333,7 @@ mod tests {
             target: Target::Scalar(ScalarKind::String),
             boxed: false,
             xsi_always: false,
+            text_kind: None,
         }
     }
 

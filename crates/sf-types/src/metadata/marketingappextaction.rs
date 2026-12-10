@@ -56,6 +56,7 @@ pub(crate) static MARKETING_APP_EXT_ACTION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_params",
@@ -66,6 +67,7 @@ pub(crate) static MARKETING_APP_EXT_ACTION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_schema",
@@ -76,6 +78,7 @@ pub(crate) static MARKETING_APP_EXT_ACTION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_selector",
@@ -86,6 +89,7 @@ pub(crate) static MARKETING_APP_EXT_ACTION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "api_name",
@@ -96,6 +100,7 @@ pub(crate) static MARKETING_APP_EXT_ACTION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -106,6 +111,7 @@ pub(crate) static MARKETING_APP_EXT_ACTION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -116,6 +122,7 @@ pub(crate) static MARKETING_APP_EXT_ACTION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "marketing_app_extension",
@@ -126,6 +133,7 @@ pub(crate) static MARKETING_APP_EXT_ACTION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -201,6 +209,7 @@ pub(crate) static MARKETING_APP_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -211,6 +220,7 @@ pub(crate) static MARKETING_APP_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -221,6 +231,7 @@ pub(crate) static MARKETING_APP_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -231,6 +242,7 @@ pub(crate) static MARKETING_APP_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "marketing_app_ext_actions",
@@ -241,6 +253,7 @@ pub(crate) static MARKETING_APP_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDes
                     &MARKETING_APP_EXT_ACTION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "marketing_app_ext_activities",
@@ -251,6 +264,7 @@ pub(crate) static MARKETING_APP_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDes
                     &crate::metadata::pardotadvanced::MARKETING_APP_EXT_ACTIVITY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -261,6 +275,7 @@ pub(crate) static MARKETING_APP_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

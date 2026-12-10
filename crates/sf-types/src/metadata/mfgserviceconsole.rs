@@ -37,6 +37,7 @@ pub(crate) static MFG_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_mfg_service_console",
@@ -47,6 +48,7 @@ pub(crate) static MFG_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

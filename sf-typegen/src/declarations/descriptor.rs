@@ -103,6 +103,38 @@ pub struct FieldDescriptor {
     /// [`ListSemantics::Unclassified`] unless the list semantics given to the generation name
     /// the field. `None` for a field of another multiplicity.
     pub list_semantics: Option<ListSemantics>,
+    /// What the text of a [`ScalarKind::String`] field is, when the text kinds given to the
+    /// generation name the field; `None` for any other field.
+    pub text_kind: Option<TextKind>,
+}
+
+/// What the text of a string field is: the kind an entry of the text kinds file states.
+///
+/// The generator writes a field of a kind as the type of the generated crate's `text` module
+/// that has the kind's name, which holds the text as a document writes it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum TextKind {
+    /// The API name of an object, such as `Account` or `Invoice__c`: written as `ObjectName`.
+    ObjectName,
+    /// The API name of an object, a `.`, and the API name of a field of it, such as
+    /// `Account.Industry`: written as `FieldPath`.
+    FieldPath,
+    /// One formula of the platform's formula language: written as `Formula`.
+    Formula,
+}
+
+impl TextKind {
+    /// The name of the kind's variant, which is also the name of its type in the generated
+    /// crate's `text` module.
+    #[must_use]
+    pub const fn type_name(self) -> &'static str {
+        match self {
+            Self::ObjectName => "ObjectName",
+            Self::FieldPath => "FieldPath",
+            Self::Formula => "Formula",
+        }
+    }
 }
 
 /// What is known of a list: whether the order of its items, or a key of each, says what the
@@ -160,7 +192,8 @@ pub enum FieldTarget {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ScalarKind {
-    /// `string`, written as `String`.
+    /// `string`, written as `String`, or as the type of the field's
+    /// [`text_kind`](FieldDescriptor::text_kind) when it has one.
     String,
     /// `boolean`, written as `bool`.
     Boolean,

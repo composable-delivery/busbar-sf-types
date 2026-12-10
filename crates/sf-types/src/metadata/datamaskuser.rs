@@ -280,6 +280,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active_revision",
@@ -290,6 +291,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_records_per_object",
@@ -298,6 +300,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -308,6 +311,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -318,6 +322,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_snapshot_copy",
@@ -328,6 +333,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -338,6 +344,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "last_run_date",
@@ -348,6 +355,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::TemporalValue,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "locale",
@@ -358,6 +366,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &DATA_MASK_LOCALE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_snapshot",
@@ -368,6 +377,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_type",
@@ -378,6 +388,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &DATA_MASK_POLICY_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "run_frequency",
@@ -388,6 +399,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &DATA_MASK_RUN_FREQUENCY_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "run_on_refresh",
@@ -398,6 +410,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "scheduled_start",
@@ -408,6 +421,7 @@ pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::TemporalValue,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

@@ -69,6 +69,7 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "record_id",
     "registry",
     "sobjects",
+    "text",
     "traits",
     "values",
     "xsi_value",
@@ -615,7 +616,13 @@ impl<'m> Emitter<'m> {
     fn field_type(&self, field: &Field, from: &str) -> TokenStream {
         let mut inner = match &field.target {
             Target::Type(id) => self.type_path(*id, from),
-            Target::Scalar(ScalarKind::String) => quote! { String },
+            Target::Scalar(ScalarKind::String) => match field.text_kind {
+                Some(kind) => {
+                    let name = format_ident!("{}", kind.type_name());
+                    quote! { crate::text::#name }
+                }
+                None => quote! { String },
+            },
             Target::Scalar(ScalarKind::Boolean) => quote! { bool },
             Target::Scalar(ScalarKind::Number) => quote! { f64 },
             Target::Scalar(ScalarKind::Int) => quote! { i32 },
@@ -863,6 +870,13 @@ impl<'m> Emitter<'m> {
                     quote! { Some(crate::descriptor::ListSemantics::Set { keys: &[#(#keys),*] }) }
                 }
             };
+            let text_kind = match f.text_kind {
+                Some(kind) => {
+                    let kind = format_ident!("{}", kind.type_name());
+                    quote! { Some(crate::descriptor::TextKind::#kind) }
+                }
+                None => quote! { None },
+            };
             quote! {
                 crate::descriptor::FieldDescriptor {
                     rust_name: #rust,
@@ -871,6 +885,7 @@ impl<'m> Emitter<'m> {
                     multiplicity: crate::descriptor::Multiplicity::#multiplicity,
                     target: crate::descriptor::FieldTarget::#target,
                     list_semantics: #list_semantics,
+                    text_kind: #text_kind,
                 }
             }
         });

@@ -151,6 +151,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     &CONTACT_POINT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "consent_capture_source",
@@ -161,6 +162,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "effective_to_date",
@@ -171,6 +173,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "effective_to_date_time",
@@ -181,6 +184,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "effective_to_type",
@@ -191,6 +195,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     &PREF_CENTER_FORM_EFFECTIVE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "effective_to_unit",
@@ -201,6 +206,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     &PREF_CENTER_FORM_EFFECTIVE_UNIT_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "effective_to_value",
@@ -209,6 +215,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "form_description",
@@ -219,6 +226,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "form_input_type",
@@ -229,6 +237,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     &FORM_INPUT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "form_title",
@@ -239,6 +248,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "image_url",
@@ -249,6 +259,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_opt_in_label",
@@ -259,6 +270,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_opt_out_label",
@@ -269,6 +281,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_unsubscribe_rendered_top",
@@ -279,6 +292,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "items",
@@ -289,6 +303,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     &CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "record_name_value",
@@ -299,6 +314,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "submit_button_label",
@@ -309,6 +325,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unsubscribe_action_type",
@@ -319,6 +336,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     &UNSUBSCRIBE_ACTION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unsubscribe_input_type",
@@ -329,6 +347,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     &UNSUBSCRIBE_INPUT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unsubscribe_section_description",
@@ -339,6 +358,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unsubscribe_section_submit_label",
@@ -349,6 +369,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unsubscribe_section_title",
@@ -359,6 +380,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -398,6 +420,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -408,6 +431,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR: crate::descriptor::Ty
                     &CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -418,6 +442,7 @@ pub(crate) static CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -532,6 +557,7 @@ pub(crate) static CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR: crate::descriptor::T
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -568,6 +594,7 @@ pub(crate) static CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "attribute_value",
@@ -578,6 +605,7 @@ pub(crate) static CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -755,6 +783,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR: crate::descriptor::T
                     &CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "config_json",
@@ -765,6 +794,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "form_identifier",
@@ -775,6 +805,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "index",
@@ -783,6 +814,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR: crate::descriptor::T
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "read_only",
@@ -793,6 +825,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "title",
@@ -803,6 +836,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -813,6 +847,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR: crate::descriptor::T
                     &CONSENT_PREF_FORM_CMPNT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -900,6 +935,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "allowed_domains",
@@ -910,6 +946,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     &CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "country",
@@ -920,6 +957,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_variant",
@@ -930,6 +968,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -940,6 +979,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "form_type",
@@ -950,6 +990,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     &CONSENT_PREFERENCE_FORM_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -960,6 +1001,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "locale",
@@ -970,6 +1012,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_form_def",
@@ -980,6 +1023,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "region",
@@ -990,6 +1034,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "related_consent_template",
@@ -1000,6 +1045,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "versions",
@@ -1010,6 +1056,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::Typ
                     &CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1065,6 +1112,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR: crate::descriptor::Ty
                     &CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "components",
@@ -1075,6 +1123,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR: crate::descriptor::Ty
                     &CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_text",
@@ -1085,6 +1134,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR: crate::descriptor::Ty
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "index",
@@ -1093,6 +1143,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR: crate::descriptor::Ty
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1239,6 +1290,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_form_handler",
@@ -1249,6 +1301,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "customizations",
@@ -1259,6 +1312,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::Typ
                     &CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "error_message",
@@ -1269,6 +1323,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "form_settings",
@@ -1279,6 +1334,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "permission_set",
@@ -1289,6 +1345,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sections",
@@ -1299,6 +1356,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::Typ
                     &CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "success_message",
@@ -1309,6 +1367,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "version",
@@ -1317,6 +1376,7 @@ pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::Typ
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1373,6 +1433,7 @@ pub(crate) static CONSENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1383,6 +1444,7 @@ pub(crate) static CONSENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_groups",
@@ -1393,6 +1455,7 @@ pub(crate) static CONSENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &CONSENT_TEMPLATE_FILTER_GROUP_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -1403,6 +1466,7 @@ pub(crate) static CONSENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1413,6 +1477,7 @@ pub(crate) static CONSENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_field_filters",
@@ -1423,6 +1488,7 @@ pub(crate) static CONSENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &CONSENT_TEMPLATE_OBJECT_FIELD_FILTER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1433,6 +1499,7 @@ pub(crate) static CONSENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &CONSENT_TEMPLATE_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1477,6 +1544,7 @@ pub(crate) static CONSENT_TEMPLATE_BASIC_FILTER_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_value",
@@ -1487,6 +1555,7 @@ pub(crate) static CONSENT_TEMPLATE_BASIC_FILTER_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -1497,6 +1566,7 @@ pub(crate) static CONSENT_TEMPLATE_BASIC_FILTER_DESCRIPTOR: crate::descriptor::T
                     &CONSENT_TEMPLATE_FILTER_OPERATOR_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1531,6 +1601,7 @@ pub(crate) static CONSENT_TEMPLATE_CONTACT_POINT_FILTER_DESCRIPTOR:
             &CONTACT_POINT_ENTITY_TYPE_DESCRIPTOR,
         )),
         list_semantics: None,
+        text_kind: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -1567,6 +1638,7 @@ pub(crate) static CONSENT_TEMPLATE_FILTER_GROUP_DESCRIPTOR: crate::descriptor::T
                     &CONSENT_TEMPLATE_BASIC_FILTER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "contact_point_filters",
@@ -1577,6 +1649,7 @@ pub(crate) static CONSENT_TEMPLATE_FILTER_GROUP_DESCRIPTOR: crate::descriptor::T
                     &CONSENT_TEMPLATE_CONTACT_POINT_FILTER_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1672,6 +1745,7 @@ pub(crate) static CONSENT_TEMPLATE_OBJECT_FIELD_FILTER_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "object_ref",
@@ -1680,6 +1754,7 @@ pub(crate) static CONSENT_TEMPLATE_OBJECT_FIELD_FILTER_DESCRIPTOR:
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
             list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -1956,6 +2031,7 @@ pub(crate) static DSAR_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1966,6 +2042,7 @@ pub(crate) static DSAR_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -1976,6 +2053,7 @@ pub(crate) static DSAR_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1986,6 +2064,7 @@ pub(crate) static DSAR_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2238,6 +2317,7 @@ pub(crate) static PRIVACY_ORG_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "api_version",
@@ -2248,6 +2328,7 @@ pub(crate) static PRIVACY_ORG_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2258,6 +2339,7 @@ pub(crate) static PRIVACY_ORG_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2268,6 +2350,7 @@ pub(crate) static PRIVACY_ORG_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                     &PRIVACY_ORG_CONFIG_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -2278,6 +2361,7 @@ pub(crate) static PRIVACY_ORG_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2395,6 +2479,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "category",
@@ -2405,6 +2490,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id",
@@ -2415,6 +2501,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_enabled",
@@ -2425,6 +2512,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -2435,6 +2523,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2445,6 +2534,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2505,6 +2595,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_GRP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "channel_name",
@@ -2515,6 +2606,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_GRP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2525,6 +2617,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_GRP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "id",
@@ -2535,6 +2628,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_GRP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -2545,6 +2639,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_GRP_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sensitive_data_rule_elmnts",
@@ -2555,6 +2650,7 @@ pub(crate) static SENSITIVE_DATA_RULE_ELMNT_GRP_DESCRIPTOR: crate::descriptor::T
                     &SENSITIVE_DATA_RULE_ELMNT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],

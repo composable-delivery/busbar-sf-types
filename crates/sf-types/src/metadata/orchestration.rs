@@ -33,6 +33,7 @@ pub(crate) static ORCHESTRATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content",
@@ -43,6 +44,7 @@ pub(crate) static ORCHESTRATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "context",
@@ -53,6 +55,7 @@ pub(crate) static ORCHESTRATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -63,6 +66,7 @@ pub(crate) static ORCHESTRATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -140,6 +144,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "datasets",
@@ -150,6 +155,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescr
                     &ORCHESTRATION_CONTEXT_DATASET_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -160,6 +166,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "events",
@@ -170,6 +177,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescr
                     &ORCHESTRATION_CONTEXT_EVENT_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "image_file",
@@ -180,6 +188,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "image_scale",
@@ -188,6 +197,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescr
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -198,6 +208,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "runtime_type",
@@ -208,6 +219,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "salesforce_object",
@@ -218,6 +230,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "salesforce_object_primary_key",
@@ -228,6 +241,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -271,6 +285,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DATASET_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "orchestration_dataset",
@@ -281,6 +296,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_DATASET_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -322,6 +338,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_EVENT_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "orchestration_event",
@@ -332,6 +349,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_EVENT_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform_event",
@@ -342,6 +360,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_EVENT_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "platform_event_primary_key",
@@ -352,6 +371,7 @@ pub(crate) static ORCHESTRATION_CONTEXT_EVENT_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

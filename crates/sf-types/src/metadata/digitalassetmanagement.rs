@@ -36,6 +36,7 @@ pub(crate) static DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "icon",
@@ -46,6 +47,7 @@ pub(crate) static DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -56,6 +58,7 @@ pub(crate) static DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -66,6 +69,7 @@ pub(crate) static DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDes
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -124,6 +128,7 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dgt_asset_mgmt_provider",
@@ -134,6 +139,7 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lightning_component_bundle",
@@ -144,6 +150,7 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -154,6 +161,7 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -164,6 +172,7 @@ pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR: crate::descriptor::T
                     &DGT_ASSET_MGMT_PRVD_LGHT_CPNT_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

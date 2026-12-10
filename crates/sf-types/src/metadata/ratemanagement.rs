@@ -51,6 +51,7 @@ pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -61,6 +62,7 @@ pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decision_table_parameter",
@@ -71,6 +73,7 @@ pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_path",
@@ -81,6 +84,7 @@ pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "object_field",
@@ -91,6 +95,7 @@ pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "operator",
@@ -101,6 +106,7 @@ pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "procedure_plan_option",
@@ -111,6 +117,7 @@ pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDe
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -119,6 +126,7 @@ pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDe
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -180,6 +188,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -190,6 +199,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -200,6 +210,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -210,6 +221,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_object",
@@ -220,6 +232,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "procedure_plan_definition_version",
@@ -230,6 +243,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     &PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_type",
@@ -240,6 +254,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeD
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -321,6 +336,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_read_context_mapping",
@@ -331,6 +347,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_save_context_mapping",
@@ -341,6 +358,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -351,6 +369,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "effective_from",
@@ -361,6 +380,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "effective_to",
@@ -371,6 +391,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inherited_from",
@@ -381,6 +402,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -391,6 +413,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "procedure_plan_definition",
@@ -401,6 +424,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "procedure_plan_section",
@@ -411,6 +435,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                     &PROCEDURE_PLAN_SECTION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "rank",
@@ -419,6 +444,7 @@ pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descripto
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -540,6 +566,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_class_name",
@@ -550,6 +577,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "criteria_logic",
@@ -560,6 +588,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ctx_definition_output_field",
@@ -570,6 +599,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ctx_mapping_output_field",
@@ -580,6 +610,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "decision_table",
@@ -590,6 +621,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression_set_api_name",
@@ -600,6 +632,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression_set_definition",
@@ -610,6 +643,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression_set_label",
@@ -620,6 +654,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression_set_output_field",
@@ -630,6 +665,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "primary_object",
@@ -640,6 +676,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "priority",
@@ -648,6 +685,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "procedure_plan_criterion",
@@ -658,6 +696,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     &PROCEDURE_PLAN_CRITERION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "procedure_plan_section",
@@ -668,6 +707,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "read_context_mapping",
@@ -678,6 +718,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "save_context_mapping",
@@ -688,6 +729,7 @@ pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -747,6 +789,7 @@ pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_inherited",
@@ -757,6 +800,7 @@ pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "phase",
@@ -767,6 +811,7 @@ pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "procedure_plan_option",
@@ -777,6 +822,7 @@ pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDesc
                     &PROCEDURE_PLAN_OPTION_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "procedure_plan_version",
@@ -787,6 +833,7 @@ pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "resolution_type",
@@ -797,6 +844,7 @@ pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "section_type",
@@ -807,6 +855,7 @@ pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence",
@@ -815,6 +864,7 @@ pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDesc
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sub_section_type",
@@ -825,6 +875,7 @@ pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

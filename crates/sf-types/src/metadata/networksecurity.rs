@@ -38,6 +38,7 @@ pub(crate) static BLACKLISTED_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "blocked_by_api_whitelisting",
@@ -48,6 +49,7 @@ pub(crate) static BLACKLISTED_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "consumer_key",
@@ -58,6 +60,7 @@ pub(crate) static BLACKLISTED_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "consumer_name",
@@ -68,6 +71,7 @@ pub(crate) static BLACKLISTED_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -78,6 +82,7 @@ pub(crate) static BLACKLISTED_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescri
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -125,6 +130,7 @@ pub(crate) static CORS_WHITELIST_ORIGIN_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "url_pattern",
@@ -135,6 +141,7 @@ pub(crate) static CORS_WHITELIST_ORIGIN_DESCRIPTOR: crate::descriptor::TypeDescr
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -413,6 +420,7 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -423,6 +431,7 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_ip_address",
@@ -433,6 +442,7 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ip_address_feature",
@@ -443,6 +453,7 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &IP_ADDRESS_FEATURE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ip_address_usage_scope",
@@ -453,6 +464,7 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     &IP_ADDRESS_USAGE_SCOPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_protected",
@@ -463,6 +475,7 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -473,6 +486,7 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_ip_address",
@@ -483,6 +497,7 @@ pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -652,6 +667,7 @@ pub(crate) static INBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::T
                     &INBOUND_CONN_PROPERTY_NAME_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_value",
@@ -662,6 +678,7 @@ pub(crate) static INBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::T
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -714,6 +731,7 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connection_type",
@@ -724,6 +742,7 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                     &EXTERNAL_CONNECTION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -734,6 +753,7 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "inbound_network_conn_properties",
@@ -744,6 +764,7 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                     &INBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -754,6 +775,7 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -764,6 +786,7 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -774,6 +797,7 @@ pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Type
                     &EXTERNAL_CONNECTION_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -968,6 +992,7 @@ pub(crate) static OUTBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::
                     &OUTBOUND_CONN_PROPERTY_NAME_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_value",
@@ -978,6 +1003,7 @@ pub(crate) static OUTBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1034,6 +1060,7 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "connection_type",
@@ -1044,6 +1071,7 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                     &EXTERNAL_CONNECTION_TYPE_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1054,6 +1082,7 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -1064,6 +1093,7 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1074,6 +1104,7 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "outbound_network_conn_properties",
@@ -1084,6 +1115,7 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                     &OUTBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR,
                 )),
                 list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -1094,6 +1126,7 @@ pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::Typ
                     &EXTERNAL_CONNECTION_STATUS_DESCRIPTOR,
                 )),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1142,6 +1175,7 @@ pub(crate) static REDIRECT_WHITELIST_URL_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "url",
@@ -1152,6 +1186,7 @@ pub(crate) static REDIRECT_WHITELIST_URL_DESCRIPTOR: crate::descriptor::TypeDesc
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

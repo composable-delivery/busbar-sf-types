@@ -34,6 +34,7 @@ pub(crate) static TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::String,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_tmf_outbound_notification",
@@ -44,6 +45,7 @@ pub(crate) static TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR: crate::descript
                     crate::descriptor::ScalarKind::Boolean,
                 ),
                 list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

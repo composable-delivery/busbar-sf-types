@@ -180,6 +180,7 @@ mod tests {
             target,
             boxed: false,
             xsi_always: false,
+            text_kind: None,
         }
     }
 

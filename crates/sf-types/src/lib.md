@@ -79,6 +79,7 @@ each is formatted; `canonical` is the module.
 | `canonical` | The canonical form of a document read against its type, its BLAKE3 digests, and the comparison of two documents by them | `canonical` |
 | [`sobjects`] | Typed records of standard objects, and the facts of each field | the vocabulary always; each object with its `sobject-…` feature |
 | [`values`] | Checked values, such as a user name or an org's origin | some always, the rest with `text-pattern` or `origin` |
+| [`text`] | The types of a string field whose text is the name of an object, the path of a field or a formula | always |
 | [`record_id`] | Record IDs and key prefixes | always |
 | [`temporal_value`], `xsi_value`, [`declared_enum`] | The types of fields that hold a date or time, a value with an `xsi:type`, and the trait of every generated enum | `xsi_value` with the features of the types that hold one |
 | `schema_registry` | The JSON Schema of each enabled type, by name | `schemars` |
