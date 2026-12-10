@@ -20,7 +20,7 @@ Most of `crates/sf-types/src` is generated. A generated file begins with the lin
 | What an org answers to `describeMetadata` and `describeValueType` at each API version | the version table of the `api-versions` feature |
 | Salesforce's index of documentation pages | the link from a type to its page |
 
-The declarations are incomplete and in places wrong. `sf-typegen/schema/omissions.toml` states each correction, with the file of the fixtures or the URL that is its evidence.
+The declarations are incomplete and in places wrong. `sf-typegen/schema/omissions.toml` states each correction. A test proves each by finding a document of the retrieved fixtures that holds it; an entry no such document holds cites a URL instead. The file names no component of an org.
 
 The lists whose items are a set are stated in `sf-typegen/schema/list-semantics.toml`, each with the file of source-deploy-retrieve that states it.
 
