@@ -26,8 +26,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let output_dir = if args.len() > 1 {
         PathBuf::from(&args[1])
     } else {
-        // Assume running from workspace root
-        PathBuf::from("site/public/schemas")
+        PathBuf::from("schemas")
     };
 
     fs::create_dir_all(&output_dir)?;

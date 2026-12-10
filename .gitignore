@@ -8,11 +8,11 @@ target/
 
 node_modules/
 
-# Playwright
-/test-results/
-/playwright-report/
-/blob-report/
-/playwright/.cache/
+# Documentation site (Astro Starlight)
+.astro/
+.vite/
+site/dist/
+site/.generated/
 
 # Logs
 *.log
