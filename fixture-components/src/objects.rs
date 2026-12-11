@@ -11,6 +11,45 @@ pub const RECORD_OBJECT_MEMBER: &str = "Built_Record__c";
 /// The member name of the custom metadata type.
 pub const VALUE_TYPE_MEMBER: &str = "Built_Value__mdt";
 
+/// The API name of the number field `Amount__c` of `Built_Record__c`.
+pub const AMOUNT_FIELD: &str = "Amount__c";
+
+/// The API name of the whole-number field `Count__c` of `Built_Record__c`.
+pub const COUNT_FIELD: &str = "Count__c";
+
+/// The API name of the date field `Due__c` of `Built_Record__c`.
+pub const DUE_FIELD: &str = "Due__c";
+
+/// The API name of the whole-number field of `Built_Value__mdt`.
+pub const WHOLE_FIELD: &str = "Whole__c";
+
+/// The API name of the decimal field of `Built_Value__mdt`.
+pub const DECIMAL_FIELD: &str = "Decimal__c";
+
+/// The API name of the date field of `Built_Value__mdt`.
+pub const DAY_FIELD: &str = "Day__c";
+
+/// The API name of the date and time field of `Built_Value__mdt`.
+pub const MOMENT_FIELD: &str = "Moment__c";
+
+/// The API name of the checkbox field of `Built_Value__mdt`.
+pub const FLAG_FIELD: &str = "Flag__c";
+
+/// The API name of the text field of `Built_Value__mdt`.
+pub const WORDS_FIELD: &str = "Words__c";
+
+/// The API name of the long text area field of `Built_Value__mdt`.
+pub const LONG_FIELD: &str = "Long__c";
+
+/// The API name of the phone field of `Built_Value__mdt`.
+pub const PHONE_FIELD: &str = "Phone__c";
+
+/// The API name of the email field of `Built_Value__mdt`.
+pub const EMAIL_FIELD: &str = "Email__c";
+
+/// The API name of the URL field of `Built_Value__mdt`.
+pub const URL_FIELD: &str = "Url__c";
+
 /// Returns a field of `field_type` with the API name `full_name` and the label `label`.
 fn field(full_name: &str, label: &str, field_type: FieldType) -> CustomField {
     CustomField {
@@ -49,9 +88,9 @@ pub fn built_record_object() -> CustomObject {
         }],
         deployment_status: Some(DeploymentStatus::Deployed),
         fields: vec![
-            number("Amount__c", "Amount", 18, 2),
-            number("Count__c", "Count", 18, 0),
-            field("Due__c", "Due", FieldType::Date),
+            number(AMOUNT_FIELD, "Amount", 18, 2),
+            number(COUNT_FIELD, "Count", 18, 0),
+            field(DUE_FIELD, "Due", FieldType::Date),
         ],
         label: Some("Built Record".to_owned()),
         name_field: Some(field("Name", "Built Record Name", FieldType::Text)),
@@ -67,29 +106,29 @@ pub fn built_record_object() -> CustomObject {
 pub fn built_value_type() -> CustomObject {
     let flag = CustomField {
         default_value: Some("false".to_owned()),
-        ..field("Flag__c", "Flag", FieldType::Checkbox)
+        ..field(FLAG_FIELD, "Flag", FieldType::Checkbox)
     };
     let words = CustomField {
         length: Some(255),
-        ..field("Words__c", "Words", FieldType::Text)
+        ..field(WORDS_FIELD, "Words", FieldType::Text)
     };
     let long = CustomField {
         length: Some(32768),
         visible_lines: Some(3),
-        ..field("Long__c", "Long", FieldType::LongTextArea)
+        ..field(LONG_FIELD, "Long", FieldType::LongTextArea)
     };
     CustomObject {
         fields: vec![
-            number("Whole__c", "Whole", 18, 0),
-            number("Decimal__c", "Decimal", 16, 2),
-            field("Day__c", "Day", FieldType::Date),
-            field("Moment__c", "Moment", FieldType::DateTime),
+            number(WHOLE_FIELD, "Whole", 18, 0),
+            number(DECIMAL_FIELD, "Decimal", 16, 2),
+            field(DAY_FIELD, "Day", FieldType::Date),
+            field(MOMENT_FIELD, "Moment", FieldType::DateTime),
             flag,
             words,
             long,
-            field("Phone__c", "Phone", FieldType::Phone),
-            field("Email__c", "Email", FieldType::Email),
-            field("Url__c", "Url", FieldType::Url),
+            field(PHONE_FIELD, "Phone", FieldType::Phone),
+            field(EMAIL_FIELD, "Email", FieldType::Email),
+            field(URL_FIELD, "Url", FieldType::Url),
         ],
         label: Some("Built Value".to_owned()),
         plural_label: Some("Built Values".to_owned()),
