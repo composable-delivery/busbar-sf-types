@@ -243,7 +243,7 @@ A `sobjects::Picklist` holds a listed value of its enum or the text an org retur
 |---|---|---|
 | `schema_registry::all_schema_types()` | the names `schema_for_type` accepts | removed; `descriptor::catalog().types()` lists the enabled types |
 | `schema_registry::schema_for_type` | by type name | by Rust name, or `module::Name` for a name two modules share |
-| Struct derives | `Debug, Clone, Serialize, Deserialize, Default` | the same and `PartialEq`, except the twelve structs without `Default` named under [required fields](#breaking-required-and-optional-fields) |
+| Struct derives | `Debug, Clone, Serialize, Deserialize, Default` | the same and `PartialEq`, except the eleven structs without `Default` named under [required fields](#breaking-required-and-optional-fields) |
 | docs.rs | built with every feature | built with every feature but `schemars`, whose derives take the build past the memory docs.rs allows |
 
 ## New: `document`, a metadata document as written
