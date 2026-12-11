@@ -2,6 +2,8 @@
 
 use busbar_sf_types::metadata::custommetadata::{CustomMetadata, CustomMetadataValue};
 use busbar_sf_types::xsi_value::XsiValue;
+use jiff::civil::Date;
+use jiff::Timestamp;
 
 /// The member name of the record with a value for every field.
 pub const FILLED_MEMBER: &str = "Built_Value.Filled";
@@ -9,33 +11,12 @@ pub const FILLED_MEMBER: &str = "Built_Value.Filled";
 /// The member name of the record whose values are nil.
 pub const EMPTY_MEMBER: &str = "Built_Value.Empty";
 
-/// The `xsi:type` of a whole number.
-const XSD_INT: &str = "xsd:int";
+/// The day `Day__c` of `Built_Value.Filled` holds: 2026-01-31.
+const DAY: Date = jiff::civil::date(2026, 1, 31);
 
-/// The `xsi:type` of a decimal number.
-const XSD_DOUBLE: &str = "xsd:double";
-
-/// The `xsi:type` of a date.
-const XSD_DATE: &str = "xsd:date";
-
-/// The `xsi:type` of a date and time.
-const XSD_DATE_TIME: &str = "xsd:dateTime";
-
-/// The `xsi:type` of a boolean.
-const XSD_BOOLEAN: &str = "xsd:boolean";
-
-/// The `xsi:type` of text.
-const XSD_STRING: &str = "xsd:string";
-
-/// Returns a value of the XML Schema type `xsd_type` whose text is `text`.
-fn typed(xsd_type: &str, text: &str) -> XsiValue {
-    XsiValue::new().with_xsi_type(xsd_type).with_text(text)
-}
-
-/// Returns a nil value, `xsi:nil="true"`.
-fn nil() -> XsiValue {
-    XsiValue::new().with_xsi_nil("true")
-}
+/// The instant `Moment__c` of `Built_Value.Filled` holds: 2026-01-31T12:30:00Z, as seconds
+/// since the Unix epoch.
+const MOMENT: Timestamp = Timestamp::constant(1_769_862_600, 0);
 
 /// Returns the record labelled `label` that holds `values`, each a field and its value, in
 /// that order.
@@ -60,21 +41,18 @@ pub fn built_filled_record() -> CustomMetadata {
     record(
         "Filled",
         [
-            ("Whole__c", typed(XSD_INT, "42")),
-            ("Decimal__c", typed(XSD_DOUBLE, "12.50")),
-            ("Day__c", typed(XSD_DATE, "2026-01-31")),
-            (
-                "Moment__c",
-                typed(XSD_DATE_TIME, "2026-01-31T12:30:00.000Z"),
-            ),
-            ("Flag__c", typed(XSD_BOOLEAN, "true")),
-            ("Words__c", typed(XSD_STRING, "some words")),
-            ("Long__c", typed(XSD_STRING, "line one\nline two")),
-            ("Phone__c", typed(XSD_STRING, "+1 555 0100")),
-            ("Email__c", typed(XSD_STRING, "someone@example.com")),
+            ("Whole__c", XsiValue::int(42)),
+            ("Decimal__c", XsiValue::double(12.5)),
+            ("Day__c", XsiValue::date(DAY)),
+            ("Moment__c", XsiValue::date_time(MOMENT)),
+            ("Flag__c", XsiValue::boolean(true)),
+            ("Words__c", XsiValue::string("some words")),
+            ("Long__c", XsiValue::string("line one\nline two")),
+            ("Phone__c", XsiValue::string("+1 555 0100")),
+            ("Email__c", XsiValue::string("someone@example.com")),
             (
                 "Url__c",
-                typed(XSD_STRING, "https://example.com/path?a=1&b=2"),
+                XsiValue::string("https://example.com/path?a=1&b=2"),
             ),
         ],
     )
@@ -87,16 +65,16 @@ pub fn built_empty_record() -> CustomMetadata {
     record(
         "Empty",
         [
-            ("Whole__c", nil()),
-            ("Decimal__c", nil()),
-            ("Day__c", nil()),
-            ("Moment__c", nil()),
-            ("Flag__c", typed(XSD_BOOLEAN, "false")),
-            ("Words__c", nil()),
-            ("Long__c", nil()),
-            ("Phone__c", nil()),
-            ("Email__c", nil()),
-            ("Url__c", nil()),
+            ("Whole__c", XsiValue::nil()),
+            ("Decimal__c", XsiValue::nil()),
+            ("Day__c", XsiValue::nil()),
+            ("Moment__c", XsiValue::nil()),
+            ("Flag__c", XsiValue::boolean(false)),
+            ("Words__c", XsiValue::nil()),
+            ("Long__c", XsiValue::nil()),
+            ("Phone__c", XsiValue::nil()),
+            ("Email__c", XsiValue::nil()),
+            ("Url__c", XsiValue::nil()),
         ],
     )
 }
@@ -155,6 +133,16 @@ mod tests {
             );
         }
         assert_eq!(filled.values.len(), object.fields.len());
+    }
+
+    #[test]
+    fn the_moment_is_half_past_noon_on_the_day() {
+        let filled = built_filled_record();
+        assert_eq!(
+            value_of(&filled, "Moment__c").text.as_deref(),
+            Some("2026-01-31T12:30:00.000Z")
+        );
+        assert_eq!(value_of(&filled, "Day__c").as_date(), Some(DAY));
     }
 
     #[test]

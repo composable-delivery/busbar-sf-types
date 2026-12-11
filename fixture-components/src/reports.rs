@@ -143,7 +143,7 @@ pub fn built_joined_report() -> Report {
             ),
         ],
         block_info: Some(ReportBlockInfo {
-            block_id: XsiValue::new().with_xsi_nil("true"),
+            block_id: XsiValue::nil(),
             join_table: ACCOUNT_JOIN_TABLE.to_owned(),
             ..ReportBlockInfo::default()
         }),
