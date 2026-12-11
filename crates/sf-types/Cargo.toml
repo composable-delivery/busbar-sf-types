@@ -138,6 +138,14 @@ name = "scratch_org_requirements"
 required-features = ["full", "scratch-org-requirements"]
 
 [[test]]
+name = "org_support"
+required-features = ["metadata_api", "registry", "ai", "apex", "documents", "email", "objects", "reports", "settings"]
+
+[[test]]
+name = "org_support_baseline"
+required-features = ["full", "registry", "scratch-org-requirements"]
+
+[[test]]
 name = "requirement_table"
 required-features = ["full", "scratch-org-requirements"]
 
