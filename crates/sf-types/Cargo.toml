@@ -166,6 +166,10 @@ name = "enum_lists"
 required-features = ["full", "dyn-component"]
 
 [[test]]
+name = "xsi_value_constructors"
+required-features = ["custommetadata"]
+
+[[test]]
 name = "xsi_values"
 required-features = ["full", "dyn-component"]
 
