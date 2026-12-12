@@ -1,0 +1,32 @@
+[package]
+name = "fixture-components"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Metadata API components built from the generated types of busbar-sf-types, written as a deployable directory"
+
+[dependencies]
+busbar-sf-types = { workspace = true, features = [
+    "apex",
+    "automation",
+    "custommetadata",
+    "integration",
+    "objects",
+    "registry",
+    "reports",
+] }
+const_format = "0.2.37"
+jiff = "1.0.1"
+rust_decimal = { version = "1.43.0", default-features = false, features = ["std"] }
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[[bin]]
+name = "write-fixture-components"
+path = "src/bin/write_fixture_components.rs"

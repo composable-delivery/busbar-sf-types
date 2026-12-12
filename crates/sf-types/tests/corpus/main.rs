@@ -30,9 +30,9 @@ use tables::{
 
 /// `(corpus, documents, parsed strictly)`.
 const EXPECTED_TOTALS: &[(&str, usize, usize)] = &[
-    ("66.0", 5987, 5987),
-    ("67.0", 5997, 5997),
-    ("68.0", 6031, 6031),
+    ("66.0", 6020, 6020),
+    ("67.0", 6034, 6034),
+    ("68.0", 6068, 6068),
 ];
 
 /// `(corpus, root element, reason, count)` of the documents strict parsing refuses: none. A
@@ -48,20 +48,24 @@ const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[];
 /// known loss: the written document differs from the original in an element, an attribute or
 /// the text of a leaf.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
-    ("66.0", [5939, 22, 26, 0, 0]),
-    ("67.0", [5949, 22, 26, 0, 0]),
-    ("68.0", [5971, 34, 26, 0, 0]),
+    ("66.0", [5969, 22, 29, 0, 0]),
+    ("67.0", [5983, 22, 29, 0, 0]),
+    ("68.0", [6004, 35, 29, 0, 0]),
 ];
 
 /// `(corpus, root element, count)` of the documents whose content differs after a write; each
 /// row is a known loss.
 ///
-/// Every row is one cause: a translation holds `<gender>` or `<startsWith>` with a comment and
-/// no value, which the type reads as an absent value and writes as no element.
+/// Every row is an element with no value, which the type reads as an absent value and writes
+/// as no element: a translation holds `<gender>` or `<startsWith>` with a comment and no value,
+/// and a report type holds `<baseObject></baseObject>`.
 const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
     ("66.0", "CustomObjectTranslation", 26),
+    ("66.0", "ReportType", 3),
     ("67.0", "CustomObjectTranslation", 26),
+    ("67.0", "ReportType", 3),
     ("68.0", "CustomObjectTranslation", 26),
+    ("68.0", "ReportType", 3),
 ];
 
 fn describe(analysis: &Analysis) -> String {

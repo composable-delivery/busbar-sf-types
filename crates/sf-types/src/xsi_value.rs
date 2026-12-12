@@ -11,6 +11,19 @@ use jiff::civil::Date;
 use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
+/// The `xsi:type` of text.
+const XSD_STRING: &str = "xsd:string";
+/// The `xsi:type` of `true` or `false`.
+const XSD_BOOLEAN: &str = "xsd:boolean";
+/// The `xsi:type` of a whole number.
+const XSD_INT: &str = "xsd:int";
+/// The `xsi:type` of a number.
+const XSD_DOUBLE: &str = "xsd:double";
+/// The `xsi:type` of a date.
+const XSD_DATE: &str = "xsd:date";
+/// The `xsi:type` of a date and time.
+const XSD_DATE_TIME: &str = "xsd:dateTime";
+
 /// An element with an optional `xsi:type` attribute, an optional `xsi:nil` attribute and
 /// optional text.
 ///
@@ -49,7 +62,13 @@ use serde::{Deserialize, Serialize};
 /// the one that has none, so the document does not read back as the value, and the update is
 /// refused with [`UpdateError::NotApplied`](crate::document::UpdateError::NotApplied).
 ///
-/// The struct is `#[non_exhaustive]`: build one with [`new`](Self::new) and the `with_`
+/// # Building a value
+///
+/// [`string`](Self::string), [`boolean`](Self::boolean), [`int`](Self::int),
+/// [`double`](Self::double), [`date`](Self::date) and [`date_time`](Self::date_time) each
+/// return the value of one XML Schema type, written as an org writes it, and
+/// [`nil`](Self::nil) returns the absent value. The struct is `#[non_exhaustive]`: a value of
+/// another type, or one written another way, is built with [`new`](Self::new) and the `with_`
 /// methods.
 ///
 /// # Examples
@@ -57,9 +76,13 @@ use serde::{Deserialize, Serialize};
 /// ```
 /// use busbar_sf_types::xsi_value::XsiValue;
 ///
-/// let value = XsiValue::new().with_xsi_type("xsd:boolean").with_text("false");
+/// let value = XsiValue::boolean(false);
+/// assert_eq!(value.xsi_type.as_deref(), Some("xsd:boolean"));
 /// assert_eq!(value.as_bool(), Some(false));
 /// assert_eq!(value.as_f64(), None);
+///
+/// assert_eq!(XsiValue::double(42.0).text.as_deref(), Some("42.0"));
+/// assert!(XsiValue::nil().is_nil());
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -93,6 +116,83 @@ impl XsiValue {
         Self::default()
     }
 
+    /// Returns the absent value, `xsi:nil="true"` with no type and no text.
+    #[must_use]
+    pub fn nil() -> Self {
+        Self::new().with_xsi_nil("true")
+    }
+
+    /// Returns the `xsd:string` value whose text is `text`.
+    ///
+    /// The empty string is the value with no text, which [`as_str`](Self::as_str) reads as
+    /// the empty string.
+    #[must_use]
+    pub fn string(text: impl Into<String>) -> Self {
+        let text = text.into();
+        let value = Self::new().with_xsi_type(XSD_STRING);
+        if text.is_empty() {
+            value
+        } else {
+            value.with_text(text)
+        }
+    }
+
+    /// Returns the `xsd:boolean` value `true` or `false`.
+    #[must_use]
+    pub fn boolean(value: bool) -> Self {
+        Self::typed(XSD_BOOLEAN, if value { "true" } else { "false" })
+    }
+
+    /// Returns the `xsd:int` value of `value`.
+    ///
+    /// An org accepts this type for a number field and returns the number as `xsd:double`.
+    #[must_use]
+    pub fn int(value: i32) -> Self {
+        Self::typed(XSD_INT, value.to_string())
+    }
+
+    /// Returns the `xsd:double` value of `value`.
+    ///
+    /// The text is the shortest decimal that reads back as `value`, with at least one digit
+    /// after the point, as an org writes it: `42.0`, `12.5`. A number too large or too small
+    /// for that is written with an exponent, and the values that are not numbers as XML Schema
+    /// names them: `INF`, `-INF` and `NaN`.
+    #[must_use]
+    pub fn double(value: f64) -> Self {
+        let text = if value.is_nan() {
+            "NaN".to_owned()
+        } else if value == f64::INFINITY {
+            "INF".to_owned()
+        } else if value == f64::NEG_INFINITY {
+            "-INF".to_owned()
+        } else {
+            format!("{value:?}")
+        };
+        Self::typed(XSD_DOUBLE, text)
+    }
+
+    /// Returns the `xsd:date` value of `date`, written `YYYY-MM-DD`.
+    #[must_use]
+    pub fn date(date: Date) -> Self {
+        Self::typed(XSD_DATE, date.to_string())
+    }
+
+    /// Returns the `xsd:dateTime` value of `instant`, written in UTC with milliseconds as an
+    /// org writes it: `2026-01-31T12:30:00.000Z`. A part of `instant` finer than a millisecond
+    /// is not written.
+    #[must_use]
+    pub fn date_time(instant: Timestamp) -> Self {
+        Self::typed(
+            XSD_DATE_TIME,
+            instant.strftime("%Y-%m-%dT%H:%M:%S%.3fZ").to_string(),
+        )
+    }
+
+    /// Returns the value of type `xsi_type` whose text is `text`.
+    fn typed(xsi_type: &str, text: impl Into<String>) -> Self {
+        Self::new().with_xsi_type(xsi_type).with_text(text)
+    }
+
     /// Sets the value of the `xsi:type` attribute, such as `xsd:string`.
     #[must_use]
     pub fn with_xsi_type(mut self, xsi_type: impl Into<String>) -> Self {
@@ -124,7 +224,7 @@ impl XsiValue {
     /// empty string.
     #[must_use]
     pub fn as_str(&self) -> Option<&str> {
-        self.text_of("xsd:string")
+        self.text_of(XSD_STRING)
             .map(|text| text.unwrap_or_default())
     }
 
@@ -132,7 +232,7 @@ impl XsiValue {
     /// another or the text is not `true`, `false`, `1` or `0`.
     #[must_use]
     pub fn as_bool(&self) -> Option<bool> {
-        match self.collapsed_text_of("xsd:boolean")? {
+        match self.collapsed_text_of(XSD_BOOLEAN)? {
             "true" | "1" => Some(true),
             "false" | "0" => Some(false),
             _ => None,
@@ -143,28 +243,28 @@ impl XsiValue {
     /// another or the text is not an integer that fits.
     #[must_use]
     pub fn as_i32(&self) -> Option<i32> {
-        self.collapsed_text_of("xsd:int")?.parse().ok()
+        self.collapsed_text_of(XSD_INT)?.parse().ok()
     }
 
     /// Returns the number of a value whose type is `xsd:double`, or `None` when the type is
     /// another or the text is not a number.
     #[must_use]
     pub fn as_f64(&self) -> Option<f64> {
-        self.collapsed_text_of("xsd:double")?.parse().ok()
+        self.collapsed_text_of(XSD_DOUBLE)?.parse().ok()
     }
 
     /// Returns the date of a value whose type is `xsd:date`, or `None` when the type is
     /// another or the text is not a date written `YYYY-MM-DD`.
     #[must_use]
     pub fn as_date(&self) -> Option<Date> {
-        self.collapsed_text_of("xsd:date")?.parse().ok()
+        self.collapsed_text_of(XSD_DATE)?.parse().ok()
     }
 
     /// Returns the instant of a value whose type is `xsd:dateTime`, or `None` when the type is
     /// another or the text is not a date and time with an offset.
     #[must_use]
     pub fn as_timestamp(&self) -> Option<Timestamp> {
-        self.collapsed_text_of("xsd:dateTime")?.parse().ok()
+        self.collapsed_text_of(XSD_DATE_TIME)?.parse().ok()
     }
 
     /// Returns the text without its leading and trailing XML whitespace when the stated type
