@@ -123,13 +123,15 @@ fn a_reference_is_refused_beside_an_evidence_on_a_type_change_and_when_not_an_ht
 }
 
 /// One element of a parsed document: its local name, the local names of its attributes and of
-/// its child elements, the local names of the child elements that state `xsi:nil="true"`, and
-/// its own text.
+/// its child elements, the local names of the child elements that hold no value, whether it
+/// states `xsi:nil="true"`, and its own text. An element holds no value when it states
+/// `xsi:nil="true"` or has neither text nor child elements.
 struct Node {
     name: String,
     attributes: Vec<String>,
     children: Vec<String>,
-    nil_children: Vec<String>,
+    valueless_children: Vec<String>,
+    nil: bool,
     text: String,
 }
 
@@ -140,10 +142,16 @@ impl Node {
     }
 
     /// Whether the element has a child element `name` that holds a value: one that does not
-    /// state `xsi:nil="true"`.
+    /// state `xsi:nil="true"` and has text or a child element.
     fn has_value_of(&self, name: &str) -> bool {
         let named = |children: &[String]| children.iter().filter(|child| *child == name).count();
-        named(&self.children) > named(&self.nil_children)
+        named(&self.children) > named(&self.valueless_children)
+    }
+
+    /// Whether the element holds no value: it states `xsi:nil="true"`, or has neither text nor
+    /// child elements.
+    fn is_valueless(&self) -> bool {
+        self.nil || (self.children.is_empty() && self.text.is_empty())
     }
 }
 
@@ -176,6 +184,23 @@ fn attribute_names(start: &BytesStart<'_>) -> Vec<String> {
         .collect()
 }
 
+/// Records the complete element `element` as a child of `parent` that holds no value, when it
+/// holds none.
+fn note_valueless(nodes: &mut [Node], element: usize, parent: Option<usize>) {
+    let Some(parent) = parent else { return };
+    if nodes[element].is_valueless() {
+        let name = nodes[element].name.clone();
+        nodes[parent].valueless_children.push(name);
+    }
+}
+
+/// Appends `text` to the text of the innermost open element.
+fn push_text(nodes: &mut [Node], open: &[usize], text: &str) {
+    if let Some(&current) = open.last() {
+        nodes[current].text.push_str(text);
+    }
+}
+
 /// Parses `text` into its elements in document order; the first is the root.
 fn parse_nodes(text: &str) -> Result<Vec<Node>, String> {
     let mut reader = Reader::from_str(text);
@@ -189,28 +214,36 @@ fn parse_nodes(text: &str) -> Result<Vec<Node>, String> {
                 let name = local_name(&start);
                 if let Some(&parent) = open.last() {
                     nodes[parent].children.push(name.clone());
-                    if is_nil(&start) {
-                        nodes[parent].nil_children.push(name.clone());
-                    }
                 }
                 nodes.push(Node {
                     name,
                     attributes: attribute_names(&start),
                     children: Vec::new(),
-                    nil_children: Vec::new(),
+                    valueless_children: Vec::new(),
+                    nil: is_nil(&start),
                     text: String::new(),
                 });
-                if !is_empty {
-                    open.push(nodes.len() - 1);
+                let index = nodes.len() - 1;
+                if is_empty {
+                    note_valueless(&mut nodes, index, open.last().copied());
+                } else {
+                    open.push(index);
                 }
             }
-            Event::Text(content) => {
-                if let Some(&current) = open.last() {
-                    nodes[current].text.push_str(content.trim());
-                }
+            // White space between elements is not text; a CDATA section and a reference are.
+            Event::Text(content) => push_text(&mut nodes, &open, content.trim()),
+            Event::CData(content) => {
+                let raw: &str = &content;
+                push_text(&mut nodes, &open, raw);
+            }
+            Event::GeneralRef(reference) => {
+                let name: &str = &reference;
+                push_text(&mut nodes, &open, &format!("&{name};"));
             }
             Event::End(_) => {
-                open.pop();
+                if let Some(closed) = open.pop() {
+                    note_valueless(&mut nodes, closed, open.last().copied());
+                }
             }
             Event::Eof => break,
             _ => {}
@@ -301,7 +334,7 @@ enum Claim<'a> {
     /// An element named for the type has a child element `name`.
     Element { holders: Vec<String>, name: &'a str },
     /// An element named for the type has no value of `name`: no child element `name`, or only
-    /// ones that state `xsi:nil="true"`.
+    /// ones that state `xsi:nil="true"` or have neither text nor child elements.
     Absent { holders: Vec<String>, name: &'a str },
     /// The root element is named `on` and has the XML attribute `name`.
     RootAttribute { on: &'a str, name: &'a str },
@@ -628,6 +661,35 @@ fn a_claim_is_held_only_by_a_document_with_what_it_names() {
         "<Root xmlns:xsi=\"urn:i\"><item xsi:nil=\"true\"/><item>one</item></Root>",
     );
     assert!(!absent(&["Root"], "item").held_by(&valued));
+    // An element with no text and no child elements holds no value, written either way.
+    let empty = document("things/Empty.thing", "<Root><item></item><more/></Root>");
+    assert!(absent(&["Root"], "item").held_by(&empty));
+    assert!(absent(&["Root"], "more").held_by(&empty));
+    let empty_and_valued = document(
+        "things/EmptyAndValued.thing",
+        "<Root><item></item><item>one</item></Root>",
+    );
+    assert!(!absent(&["Root"], "item").held_by(&empty_and_valued));
+    // White space alone is no text, and an attribute is no value.
+    let blank = document(
+        "things/Blank.thing",
+        "<Root><item>\n  </item><more a=\"1\"/></Root>",
+    );
+    assert!(absent(&["Root"], "item").held_by(&blank));
+    assert!(absent(&["Root"], "more").held_by(&blank));
+    // A reference and a CDATA section are text.
+    let escaped = document(
+        "things/Escaped.thing",
+        "<Root><item>&amp;</item><more><![CDATA[a]]></more></Root>",
+    );
+    assert!(!absent(&["Root"], "item").held_by(&escaped));
+    assert!(!absent(&["Root"], "more").held_by(&escaped));
+    // An element with a child element holds a value.
+    let nested = document(
+        "things/Nested.thing",
+        "<Root><item><sub>x</sub></item></Root>",
+    );
+    assert!(!absent(&["Root"], "item").held_by(&nested));
 
     let of_type = |holders: &[&str], required: &[&'static str]| Claim::Type {
         holders: names(holders),

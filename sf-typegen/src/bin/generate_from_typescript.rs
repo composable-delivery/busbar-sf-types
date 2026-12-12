@@ -358,6 +358,13 @@ fn summarize(generation: &Generation) {
     for entry in &generation.unlisted_api_versions {
         println!("  not in the version table: {entry}");
     }
+    println!(
+        "{} names of the requirements and baseline files name no generated component or settings type and are not in the requirement table",
+        generation.unlisted_requirements.len()
+    );
+    for name in &generation.unlisted_requirements {
+        println!("  not in the requirement table: {name}");
+    }
     let requirements = &generation.requirements;
     if requirements.requirements_given && !requirements.baseline_given {
         println!("no baseline file was given: no component is assigned by requirement");

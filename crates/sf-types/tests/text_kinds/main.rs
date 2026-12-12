@@ -8,24 +8,30 @@
 //! - A [`Formula`](busbar_sf_types::text::Formula) is any text: the corpus says only that the
 //!   field is read.
 //!
-//! The test pins, for each corpus, how many values of each kind it read.
+//! An empty element of an optional field is no value: the crate reads it as absent, so the test
+//! counts it under its kind and does not parse it. An empty element of a required field is
+//! parsed, and refused.
+//!
+//! The test pins, for each corpus, how many values of each kind it read and how many of them
+//! were empty elements of optional fields.
 //! `cargo test --test text_kinds -- --nocapture` prints the count of each field.
 
 #[path = "../corpus_files/mod.rs"]
 mod corpus_files;
 
-use busbar_sf_types::descriptor::{catalog, FieldTarget, TextKind, TypeDescriptor};
+use busbar_sf_types::descriptor::{catalog, FieldTarget, Presence, TextKind, TypeDescriptor};
 use busbar_sf_types::text::{FieldPath, ObjectName};
 use corpus_files::{corpus_documents, CorpusDocument, CORPORA};
 use quick_xml::events::Event;
 use quick_xml::Reader;
 use std::collections::BTreeMap;
 
-/// `(corpus, object names, field paths, formulas)`.
-const EXPECTED: &[(&str, usize, usize, usize)] = &[
-    ("66.0", 8752, 351_442, 60),
-    ("67.0", 8752, 351_442, 60),
-    ("68.0", 8752, 351_442, 60),
+/// `(corpus, object names, field paths, formulas, empty elements of optional fields)`. The last
+/// count is of values the three before it also count.
+const EXPECTED: &[(&str, usize, usize, usize, usize)] = &[
+    ("66.0", 8766, 352_466, 60, 3),
+    ("67.0", 8766, 352_466, 60, 3),
+    ("68.0", 8766, 352_466, 60, 3),
 ];
 
 /// Returns the one metadata component type whose name is `root`.
@@ -46,6 +52,8 @@ enum Open {
     /// A string field with a kind.
     Text {
         kind: TextKind,
+        /// Whether the field may be absent.
+        optional: bool,
         /// The field, as `Type.field`.
         field: String,
         /// The text read so far.
@@ -58,9 +66,54 @@ enum Open {
 /// One value of a field with a kind.
 struct Value {
     kind: TextKind,
+    /// Whether the field may be absent.
+    optional: bool,
     /// The field, as `Type.field`.
     field: String,
     text: String,
+}
+
+/// What the element `name` is, inside the innermost open element `holder` of a document whose
+/// root is read as `descriptor`.
+fn element(holder: Option<&Open>, descriptor: &'static TypeDescriptor, name: &str) -> Open {
+    let holder = match holder {
+        None => return Open::Struct(descriptor),
+        Some(Open::Struct(holder)) => holder,
+        Some(Open::Text { .. } | Open::Other) => return Open::Other,
+    };
+    let Some(field) = holder.field(name) else {
+        return Open::Other;
+    };
+    match (field.text_kind(), field.target()) {
+        (Some(kind), _) => Open::Text {
+            kind,
+            optional: field.presence() == Presence::Optional,
+            field: format!("{}.{name}", holder.rust_name()),
+            text: String::new(),
+        },
+        (None, FieldTarget::Type(_)) => field.target_type().map_or(Open::Other, Open::Struct),
+        (None, _) => Open::Other,
+    }
+}
+
+impl Open {
+    /// The value of the element once it is complete, when it is a string field with a kind.
+    fn into_value(self) -> Option<Value> {
+        match self {
+            Open::Text {
+                kind,
+                optional,
+                field,
+                text,
+            } => Some(Value {
+                kind,
+                optional,
+                field,
+                text,
+            }),
+            Open::Struct(_) | Open::Other => None,
+        }
+    }
 }
 
 /// Returns every value of a field with a kind in `document`, read as `descriptor`.
@@ -72,25 +125,13 @@ fn values(document: &CorpusDocument, descriptor: &'static TypeDescriptor) -> Vec
         match reader.read_event().expect("a corpus document is XML") {
             Event::Start(start) => {
                 let name: &str = start.local_name().into_inner();
-                let next = match open.last() {
-                    None => Open::Struct(descriptor),
-                    Some(Open::Struct(holder)) => match holder.field(name) {
-                        Some(field) => match (field.text_kind(), field.target()) {
-                            (Some(kind), _) => Open::Text {
-                                kind,
-                                field: format!("{}.{name}", holder.rust_name()),
-                                text: String::new(),
-                            },
-                            (None, FieldTarget::Type(_)) => {
-                                field.target_type().map_or(Open::Other, Open::Struct)
-                            }
-                            (None, _) => Open::Other,
-                        },
-                        None => Open::Other,
-                    },
-                    Some(Open::Text { .. } | Open::Other) => Open::Other,
-                };
+                let next = element(open.last(), descriptor, name);
                 open.push(next);
+            }
+            // `<name/>` is the element opened and closed with no text.
+            Event::Empty(start) => {
+                let name: &str = start.local_name().into_inner();
+                found.extend(element(open.last(), descriptor, name).into_value());
             }
             Event::Text(text) => {
                 if let Some(Open::Text { text: read, .. }) = open.last_mut() {
@@ -112,11 +153,7 @@ fn values(document: &CorpusDocument, descriptor: &'static TypeDescriptor) -> Vec
                     read.push(';');
                 }
             }
-            Event::End(_) => {
-                if let Some(Open::Text { kind, field, text }) = open.pop() {
-                    found.push(Value { kind, field, text });
-                }
-            }
+            Event::End(_) => found.extend(open.pop().and_then(Open::into_value)),
             Event::Eof => return found,
             _ => {}
         }
@@ -130,7 +167,7 @@ fn every_value_of_a_field_with_a_kind_parses_as_the_type_of_the_kind() {
     let mut by_field: BTreeMap<(String, TextKind), usize> = BTreeMap::new();
     for (name, directory) in CORPORA {
         let documents = corpus_documents(directory);
-        let (mut object_names, mut field_paths, mut formulas) = (0, 0, 0);
+        let (mut object_names, mut field_paths, mut formulas, mut absent) = (0, 0, 0, 0);
         for document in &documents {
             let Some(descriptor) = component(&document.root) else {
                 continue;
@@ -139,21 +176,20 @@ fn every_value_of_a_field_with_a_kind_parses_as_the_type_of_the_kind() {
                 *by_field
                     .entry((value.field.clone(), value.kind))
                     .or_default() += 1;
+                let is_absent = value.optional && value.text.is_empty();
+                absent += usize::from(is_absent);
+                let present = (!is_absent).then_some(value.text.as_str());
                 let refusal = match value.kind {
                     TextKind::ObjectName => {
                         object_names += 1;
-                        value
-                            .text
-                            .parse::<ObjectName>()
-                            .err()
+                        present
+                            .and_then(|text| text.parse::<ObjectName>().err())
                             .map(|error| error.to_string())
                     }
                     TextKind::FieldPath => {
                         field_paths += 1;
-                        value
-                            .text
-                            .parse::<FieldPath>()
-                            .err()
+                        present
+                            .and_then(|text| text.parse::<FieldPath>().err())
                             .map(|error| error.to_string())
                     }
                     TextKind::Formula => {
@@ -167,7 +203,7 @@ fn every_value_of_a_field_with_a_kind_parses_as_the_type_of_the_kind() {
                 }
             }
         }
-        found.push((name, object_names, field_paths, formulas));
+        found.push((name, object_names, field_paths, formulas, absent));
     }
     for ((field, kind), count) in &by_field {
         println!("{count:>8}  {field} ({kind:?})");
@@ -183,6 +219,6 @@ fn every_value_of_a_field_with_a_kind_parses_as_the_type_of_the_kind() {
             .collect::<Vec<_>>()
             .join("\n")
     );
-    let expected: Vec<(&str, usize, usize, usize)> = EXPECTED.to_vec();
+    let expected: Vec<(&str, usize, usize, usize, usize)> = EXPECTED.to_vec();
     assert_eq!(found, expected);
 }

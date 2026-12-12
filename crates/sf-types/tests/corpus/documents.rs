@@ -18,17 +18,17 @@ const EXPECTED_REFUSED: &[(&str, &str, usize)] = &[];
 /// `(corpus, files, accepted)`: the metadata documents of the corpus, and the ones of them that
 /// `Document::parse` accepted.
 const EXPECTED_ACCEPTED: &[(&str, usize, usize)] = &[
-    ("66.0", 5987, 5987),
-    ("67.0", 5997, 5997),
-    ("68.0", 6031, 6031),
+    ("66.0", 6020, 6020),
+    ("67.0", 6034, 6034),
+    ("68.0", 6068, 6068),
 ];
 
 /// `(corpus, accepted, refused, unknown type)` of the typed read of every metadata document,
 /// through [`read_component`].
 const EXPECTED_TYPED: &[(&str, usize, usize, usize)] = &[
-    ("66.0", 5987, 0, 0),
-    ("67.0", 5997, 0, 0),
-    ("68.0", 6031, 0, 0),
+    ("66.0", 6020, 0, 0),
+    ("67.0", 6034, 0, 0),
+    ("68.0", 6068, 0, 0),
 ];
 
 /// The reason `Document::parse` refused a file, without the offset.

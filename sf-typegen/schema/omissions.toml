@@ -20,7 +20,7 @@
 # shape the source declares only makes a required element optional. The generator compares the
 # declared type as it resolves it, not as text. What proves it is a document that holds no
 # value of the element: an element of the `on` type that lacks the element or holds it only as
-# `xsi:nil="true"`.
+# `xsi:nil="true"` or as an empty element, one with neither text nor child elements.
 #
 # A [[correction]] of a type that no metadata document holds, such as the argument of an API
 # call, states a `reference` in place of `evidence`: the URL of documentation or of client
@@ -339,6 +339,14 @@ optional = true
 list = false
 evidence = "retrieve"
 
+[[element]]
+on = "AgentforceForDevelopersSettings"
+name = "agentforceForDevelopersBYOK"
+type = "boolean"
+optional = true
+list = false
+evidence = "retrieve"
+
 # An org writes the name of a bundle as the attribute `fqn` of the root element.
 [[attribute]]
 on = "LightningComponentBundle"
@@ -366,7 +374,18 @@ declared = "string"
 type = "XsiValue"
 optional = false
 list = false
-evidence = "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/reports/reports/NPSP_Fundraising_Reports/GAU_Allocations_Payments.report"
+evidence = "retrieve"
+
+# The TypeScript declarations give `baseObject` as required; a report type is written with the
+# empty element `<baseObject></baseObject>`, which an object name refuses.
+[[correction]]
+on = "ReportType"
+name = "baseObject"
+declared = "string"
+type = "string"
+optional = true
+list = false
+evidence = "retrieve"
 
 # The TypeScript declarations give `status` as required; an Apex class is written without it.
 [[correction]]

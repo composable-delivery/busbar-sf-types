@@ -1280,6 +1280,13 @@ pub struct AgentforceForDevelopersSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub agentforce_for_developers_opt_out: Option<bool>,
+    #[serde(
+        rename = "agentforceForDevelopersBYOK",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub agentforce_for_developers_byok: Option<bool>,
 }
 /// The descriptor of [`AgentforceForDevelopersSettings`].
 pub(crate) static AGENTFORCE_FOR_DEVELOPERS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1318,6 +1325,17 @@ pub(crate) static AGENTFORCE_FOR_DEVELOPERS_SETTINGS_DESCRIPTOR: crate::descript
             crate::descriptor::FieldDescriptor {
                 rust_name: "agentforce_for_developers_opt_out",
                 wire_name: "agentforceForDevelopersOptOut",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "agentforce_for_developers_byok",
+                wire_name: "agentforceForDevelopersBYOK",
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(

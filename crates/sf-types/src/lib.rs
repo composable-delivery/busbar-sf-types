@@ -223,6 +223,8 @@ pub mod prelude;
 pub mod record_id;
 #[cfg(feature = "registry")]
 pub mod registry;
+#[cfg(feature = "scratch-org-requirements")]
+mod requirement_table;
 #[cfg(feature = "schemars")]
 pub mod schema_registry;
 pub mod settings;

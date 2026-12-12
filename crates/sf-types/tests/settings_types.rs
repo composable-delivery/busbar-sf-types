@@ -207,7 +207,7 @@ fn every_settings_file_of_the_fixtures_is_read_by_the_type_its_name_gives() {
 }
 
 /// The number of settings members the retrieves hold a file of.
-const SETTINGS_MEMBERS: usize = 258;
+const SETTINGS_MEMBERS: usize = 259;
 
 /// The registry lists a type named `IndustriesManufacturingSettings` with a directory of its
 /// own. An org returns the component as `settings/IndustriesManufacturing.settings`, so the
