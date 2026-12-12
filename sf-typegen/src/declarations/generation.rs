@@ -8,6 +8,7 @@ use super::list_semantics;
 use super::manifest;
 use super::model::{Model, Target, TypeId};
 use super::overlays::{self, Documentation};
+use super::requirement_table::RequirementTable;
 use super::resolution::Program;
 use super::tables;
 use super::text_kinds;
@@ -194,6 +195,16 @@ fn declared_items(
     Ok(items)
 }
 
+/// The entries of the inputs that a generated table leaves out, because they name nothing
+/// generated.
+#[derive(Debug, Default)]
+struct Unlisted {
+    /// The entries of the API version history.
+    api_versions: Vec<String>,
+    /// The names of the requirements and baseline files.
+    requirements: Vec<String>,
+}
+
 /// The [`Generation`] of `model`.
 fn describe(
     model: &Model,
@@ -202,7 +213,7 @@ fn describe(
     files_written: Vec<PathBuf>,
     files_removed: Vec<PathBuf>,
     requirements: RequirementsReport,
-    unlisted_api_versions: Vec<String>,
+    unlisted: Unlisted,
 ) -> Generation {
     let path_of = |id: usize| {
         model.types.get(id).map(|t| TypePath {
@@ -309,7 +320,8 @@ fn describe(
         requirements,
         document_types: documents.facts(model),
         unparsed_children: documents.unparsed.clone(),
-        unlisted_api_versions,
+        unlisted_api_versions: unlisted.api_versions,
+        unlisted_requirements: unlisted.requirements,
     }
 }
 
@@ -476,8 +488,8 @@ pub struct Generation {
     /// The generated crate's Cargo `[features]` table: each feature the generator owns,
     /// mapped to the features it enables.
     ///
-    /// The generator owns every module feature, every alias of one, `api-versions` and `full`;
-    /// any other
+    /// The generator owns every module feature, every alias of one, `api-versions`,
+    /// `scratch-org-requirements` and `full`; any other
     /// entry of the manifest's table (`default`, `schemars`, an aggregate such as
     /// `deployments`) is kept as it is and is not listed here. Ownership is by name: an
     /// existing entry whose name the generator computes is rewritten, whoever wrote it, so no
@@ -512,7 +524,10 @@ pub struct Generation {
     ///    declarations the graph after placement is acyclic and nothing merges.
     /// 5. `api-versions` has no module and enables nothing: it compiles the generated
     ///    `version_table.rs` and the hand-written code that reads it.
-    /// 6. `full` enables every module feature after merging, and `api-versions`.
+    /// 6. `scratch-org-requirements` has no module and enables nothing: it compiles the
+    ///    generated `requirement_table.rs` and the hand-written code that reads it.
+    /// 7. `full` enables every module feature after merging, `api-versions` and
+    ///    `scratch-org-requirements`.
     pub features: BTreeMap<String, BTreeSet<String>>,
     /// Every field generated as `serde_json::Value`, with the reason, ordered by owner and
     /// field.
@@ -548,6 +563,12 @@ pub struct Generation {
     /// field as `Type: field` and an enum value as `Enum: value`. Empty without a history. See
     /// [`DeclarationSources::with_api_versions`].
     pub unlisted_api_versions: Vec<String>,
+    /// Every name that the baseline file or the `types` of the requirements file lists and that
+    /// is the Salesforce name of no generated component or settings type, which the generated
+    /// requirement table therefore leaves out, in ascending order. Empty without both files.
+    /// See [`DeclarationSources::with_requirements`] and
+    /// [`DeclarationSources::with_baseline`].
+    pub unlisted_requirements: Vec<String>,
 }
 
 impl DeclarationSources {
@@ -737,6 +758,8 @@ impl DeclarationSources {
                 source: std::io::Error::other(e.to_string()),
             })?;
         let versions = Versions::new(self.api_versions(), &api_version)?.table(&model.types);
+        let requirement_table =
+            RequirementTable::of(self.requirements(), self.baseline(), &model.types);
         let declared = declared_items(&model, &api_version)?;
         let documents = self
             .registry()
@@ -752,7 +775,10 @@ impl DeclarationSources {
             &declared,
             &documents.types,
             &api_version,
-            &versions,
+            emit::Tables {
+                versions: &versions,
+                requirements: &requirement_table,
+            },
         );
         let emitted = format_files(output.source_dir(), emitted, &format)?;
         let manifest = manifest
@@ -799,7 +825,10 @@ impl DeclarationSources {
             files_written,
             files_removed,
             requirements,
-            versions.lacking,
+            Unlisted {
+                api_versions: versions.lacking,
+                requirements: requirement_table.unlisted,
+            },
         ))
     }
 
@@ -902,7 +931,7 @@ impl DeclarationSources {
                 Vec::new(),
                 Vec::new(),
                 RequirementsReport::default(),
-                Vec::new(),
+                Unlisted::default(),
             )
             .types,
             records,

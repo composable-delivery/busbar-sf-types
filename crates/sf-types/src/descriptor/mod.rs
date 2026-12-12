@@ -42,6 +42,11 @@
 //! at another version is found; `ApiVersion`, `VersionRange` and `MemberVersions` state the
 //! versions of a type, field or value.
 //!
+//! With the `scratch-org-requirements` feature, `TypeDescriptor::scratch_org_requirement`
+//! states the scratch org features and settings that Salesforce's Metadata Coverage Report
+//! names for a Metadata API component, and `ScratchOrgRequirements` unites them over a set of
+//! types.
+//!
 //! ```
 //! # #[cfg(feature = "apex")] {
 //! use busbar_sf_types::descriptor::{undeclared_elements, undeclared_values, Described};
@@ -66,6 +71,8 @@ mod described;
 mod feature_descriptor;
 mod field_descriptor;
 mod module_descriptor;
+#[cfg(feature = "scratch-org-requirements")]
+mod requirements;
 mod type_descriptor;
 mod type_ref;
 mod undeclared;
@@ -79,6 +86,13 @@ pub use field_descriptor::{
     FieldDescriptor, FieldTarget, ListSemantics, Multiplicity, Presence, ScalarKind, TextKind,
 };
 pub use module_descriptor::ModuleDescriptor;
+#[cfg(feature = "scratch-org-requirements")]
+pub(crate) use requirements::requirement_statics;
+#[cfg(feature = "scratch-org-requirements")]
+pub use requirements::{
+    baseline_sources, requirement_sources, RequirementSource, SampleDefinition,
+    ScratchOrgRequirement, ScratchOrgRequirements,
+};
 pub use type_descriptor::{TypeDescriptor, TypeKind};
 pub use type_ref::TypeRef;
 #[cfg(feature = "dyn-component")]

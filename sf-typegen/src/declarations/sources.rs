@@ -234,6 +234,18 @@ impl DeclarationSources {
         )?)
     }
 
+    /// Returns the requirements, if the set has them.
+    #[must_use]
+    pub fn requirements(&self) -> Option<&TypeRequirements> {
+        self.requirements.as_ref()
+    }
+
+    /// Returns the baseline, if the set has one.
+    #[must_use]
+    pub fn baseline(&self) -> Option<&BaselineTypes> {
+        self.baseline.as_ref()
+    }
+
     /// Whether [`with_requirements`](Self::with_requirements) was given requirements.
     #[must_use]
     pub fn has_requirements(&self) -> bool {

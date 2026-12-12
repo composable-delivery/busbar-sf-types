@@ -18,6 +18,7 @@ Most of `crates/sf-types/src` is generated. A generated file begins with the lin
 | `metadataRegistry.json` of Salesforce's source-deploy-retrieve library | the table of `registry` |
 | The describe of each listed standard object | the object modules of `sobjects` |
 | What an org answers to `describeMetadata` and `describeValueType` at each API version | the version table of the `api-versions` feature |
+| The sample scratch org definitions of the Metadata Coverage Report and the types an org with no added feature supports (`sf-typegen/schema/type-requirements.json`, `sf-typegen/schema/baseline-types.json`) | the requirement table of the `scratch-org-requirements` feature |
 | Salesforce's index of documentation pages | the link from a type to its page |
 
 The declarations are incomplete and in places wrong. `sf-typegen/schema/omissions.toml` states each correction. A test proves each by finding a document of the retrieved fixtures that holds it; an entry no such document holds cites a URL instead. The file names no component of an org.
