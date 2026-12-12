@@ -180,6 +180,7 @@ mod tests {
             target,
             boxed: false,
             xsi_always: false,
+            text_kind: None,
         }
     }
 
@@ -188,6 +189,7 @@ mod tests {
             types,
             categorizer: Categorizer::default(),
             registered: std::collections::BTreeSet::new(),
+            list_semantics: std::collections::BTreeMap::new(),
         })
     }
 

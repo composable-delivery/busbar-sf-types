@@ -40,6 +40,8 @@ pub(crate) static BRAND_KIT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_brand_center_cloning",
@@ -49,6 +51,8 @@ pub(crate) static BRAND_KIT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_brand_center_setup",
@@ -58,6 +62,8 @@ pub(crate) static BRAND_KIT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

@@ -157,6 +157,8 @@ pub(crate) static APPLICATION_SUBTYPE_DEFINITION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_usage_type",
@@ -166,6 +168,8 @@ pub(crate) static APPLICATION_SUBTYPE_DEFINITION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &APP_DOMAIN_USAGE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -175,6 +179,8 @@ pub(crate) static APPLICATION_SUBTYPE_DEFINITION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -184,6 +190,8 @@ pub(crate) static APPLICATION_SUBTYPE_DEFINITION_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -320,6 +328,8 @@ pub(crate) static BUSINESS_PROCESS_TYPE_DEFINITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_usage_type",
@@ -329,6 +339,8 @@ pub(crate) static BUSINESS_PROCESS_TYPE_DEFINITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &APP_DOMAIN_USAGE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -338,6 +350,8 @@ pub(crate) static BUSINESS_PROCESS_TYPE_DEFINITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -347,6 +361,8 @@ pub(crate) static BUSINESS_PROCESS_TYPE_DEFINITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -635,6 +651,8 @@ pub(crate) static EXPLAINABILITY_ACTION_DEFINITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_log_schema_type",
@@ -644,6 +662,8 @@ pub(crate) static EXPLAINABILITY_ACTION_DEFINITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTION_LOG_SCHEMA_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_subtype",
@@ -653,6 +673,8 @@ pub(crate) static EXPLAINABILITY_ACTION_DEFINITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "application_type",
@@ -662,6 +684,8 @@ pub(crate) static EXPLAINABILITY_ACTION_DEFINITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EAS_APP_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -671,6 +695,8 @@ pub(crate) static EXPLAINABILITY_ACTION_DEFINITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "internal",
@@ -680,6 +706,8 @@ pub(crate) static EXPLAINABILITY_ACTION_DEFINITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -689,6 +717,8 @@ pub(crate) static EXPLAINABILITY_ACTION_DEFINITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_type",
@@ -698,6 +728,8 @@ pub(crate) static EXPLAINABILITY_ACTION_DEFINITION_DESCRIPTOR: crate::descriptor
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -762,6 +794,8 @@ pub(crate) static EXPLAINABILITY_ACTION_VERSION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_log_message_template",
@@ -771,6 +805,8 @@ pub(crate) static EXPLAINABILITY_ACTION_VERSION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_specification",
@@ -780,6 +816,8 @@ pub(crate) static EXPLAINABILITY_ACTION_VERSION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -789,6 +827,8 @@ pub(crate) static EXPLAINABILITY_ACTION_VERSION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "definition_version",
@@ -796,6 +836,8 @@ pub(crate) static EXPLAINABILITY_ACTION_VERSION_DESCRIPTOR: crate::descriptor::T
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -805,6 +847,8 @@ pub(crate) static EXPLAINABILITY_ACTION_VERSION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "explainability_action_def",
@@ -814,6 +858,8 @@ pub(crate) static EXPLAINABILITY_ACTION_VERSION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -823,6 +869,8 @@ pub(crate) static EXPLAINABILITY_ACTION_VERSION_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -885,6 +933,8 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "evaluation_result",
@@ -894,6 +944,8 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EVALUATION_RESULT_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expression_set_step_type",
@@ -903,6 +955,8 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXPRESSION_SET_STEP_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "exps_set_process_type",
@@ -912,6 +966,8 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::EXPS_SET_PROCESS_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_default",
@@ -921,6 +977,8 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -930,6 +988,8 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "message",
@@ -939,6 +999,8 @@ pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -994,6 +1056,8 @@ pub(crate) static EXPRESSION_SET_MESSAGE_TOKEN_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1003,6 +1067,8 @@ pub(crate) static EXPRESSION_SET_MESSAGE_TOKEN_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1012,6 +1078,8 @@ pub(crate) static EXPRESSION_SET_MESSAGE_TOKEN_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1021,6 +1089,8 @@ pub(crate) static EXPRESSION_SET_MESSAGE_TOKEN_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1174,6 +1244,8 @@ pub(crate) static IDENTITY_VERIFICATION_PROC_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "identity_verification_proc_dtls",
@@ -1183,6 +1255,8 @@ pub(crate) static IDENTITY_VERIFICATION_PROC_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::metadata::identity::IDENTITY_VERIFICATION_PROC_DTL_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1192,6 +1266,8 @@ pub(crate) static IDENTITY_VERIFICATION_PROC_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "search_layout_type",
@@ -1201,6 +1277,8 @@ pub(crate) static IDENTITY_VERIFICATION_PROC_DEF_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &IDENTITY_VERIFICATION_SEARCH_LAYOUT_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1372,6 +1450,8 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ATTR_DATA_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_time_value",
@@ -1381,6 +1461,8 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "date_value",
@@ -1390,6 +1472,8 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1399,6 +1483,8 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1408,6 +1494,8 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "double_value",
@@ -1417,6 +1505,8 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "integer_value",
@@ -1424,6 +1514,8 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -1433,6 +1525,8 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "percentage_value",
@@ -1442,6 +1536,8 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "required",
@@ -1451,6 +1547,8 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "string_value",
@@ -1460,6 +1558,8 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "true_or_false_value",
@@ -1469,6 +1569,8 @@ pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1595,6 +1697,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "active",
@@ -1604,6 +1708,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "apex_class",
@@ -1613,6 +1719,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1622,6 +1730,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1631,6 +1741,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_service_operation_name",
@@ -1640,6 +1752,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "external_service_registration",
@@ -1649,6 +1763,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_based_apex_class",
@@ -1658,6 +1774,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_based_external_service",
@@ -1667,6 +1785,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_based_input_data_processor",
@@ -1676,6 +1796,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_based_omni_ui_card",
@@ -1685,6 +1807,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_based_output_data_processor",
@@ -1694,6 +1818,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_data_processor",
@@ -1703,6 +1829,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "integration_provider_attributes",
@@ -1712,6 +1840,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INTEGRATION_PROVIDER_ATTR_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "java_class_name",
@@ -1721,6 +1851,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_data_processor",
@@ -1730,6 +1862,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "provider_label",
@@ -1739,6 +1873,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -1748,6 +1884,8 @@ pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DEFINITION_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1834,6 +1972,8 @@ pub(crate) static SERVICE_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1843,6 +1983,8 @@ pub(crate) static SERVICE_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_label",
@@ -1852,6 +1994,8 @@ pub(crate) static SERVICE_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_process_attributes",
@@ -1861,6 +2005,8 @@ pub(crate) static SERVICE_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_process_dependencies",
@@ -1870,6 +2016,8 @@ pub(crate) static SERVICE_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SERVICE_PROCESS_DEPENDENCY_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "service_process_item_groups",
@@ -1879,6 +2027,8 @@ pub(crate) static SERVICE_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SERVICE_PROCESS_ITEM_GROUP_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "short_description",
@@ -1888,6 +2038,8 @@ pub(crate) static SERVICE_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_hide_empty_attributes",
@@ -1897,6 +2049,8 @@ pub(crate) static SERVICE_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "usage_type",
@@ -1906,6 +2060,8 @@ pub(crate) static SERVICE_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SVC_CATALOG_ITEM_USAGE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2020,6 +2176,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SVC_CTLG_ITEM_ATTR_ATTRIBUTE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "base_object_api_name",
@@ -2029,6 +2187,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_type",
@@ -2038,6 +2198,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SVC_CATALOG_ITEM_ATTR_DATA_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2047,6 +2209,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -2056,6 +2220,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "field_identifier",
@@ -2065,6 +2231,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_api_name",
@@ -2074,6 +2242,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_variable_value",
@@ -2083,6 +2253,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_attr_value_deriv_at_runtime",
@@ -2092,6 +2264,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -2101,6 +2275,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -2110,6 +2286,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_attribute",
@@ -2119,6 +2297,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "reference_object_api_name",
@@ -2128,6 +2308,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -2135,6 +2317,8 @@ pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2178,6 +2362,8 @@ pub(crate) static SERVICE_PROCESS_DEPENDENCY_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "process_step_name",
@@ -2187,6 +2373,8 @@ pub(crate) static SERVICE_PROCESS_DEPENDENCY_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SVC_CTLG_ITEM_DPND_PROC_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2196,6 +2384,8 @@ pub(crate) static SERVICE_PROCESS_DEPENDENCY_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SVC_CATALOG_ITEM_DEPENDENCY_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2234,6 +2424,8 @@ pub(crate) static SERVICE_PROCESS_ITEM_GROUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_name",
@@ -2243,6 +2435,8 @@ pub(crate) static SERVICE_PROCESS_ITEM_GROUP_DESCRIPTOR: crate::descriptor::Type
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sort_order",
@@ -2250,6 +2444,8 @@ pub(crate) static SERVICE_PROCESS_ITEM_GROUP_DESCRIPTOR: crate::descriptor::Type
                 presence: crate::descriptor::Presence::Required,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2317,6 +2513,8 @@ pub(crate) static SERVICE_PROCESS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_banking_service_agent",
@@ -2326,6 +2524,8 @@ pub(crate) static SERVICE_PROCESS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_banking_service_agent_external",
@@ -2335,6 +2535,8 @@ pub(crate) static SERVICE_PROCESS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_expose_svc_prc_artifacts_pref",
@@ -2344,6 +2546,8 @@ pub(crate) static SERVICE_PROCESS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_standard_service_process",
@@ -2353,6 +2557,8 @@ pub(crate) static SERVICE_PROCESS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDe
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

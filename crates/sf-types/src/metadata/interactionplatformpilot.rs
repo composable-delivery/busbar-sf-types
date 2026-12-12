@@ -588,6 +588,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "batch_size",
@@ -597,6 +599,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "clean_response_cache_type",
@@ -606,6 +610,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_mapper_definition_item",
@@ -615,6 +621,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -624,6 +632,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expected_input_json",
@@ -633,6 +643,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expected_input_other_data",
@@ -642,6 +654,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expected_input_xml",
@@ -651,6 +665,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expected_output_json",
@@ -660,6 +676,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expected_output_other_data",
@@ -669,6 +687,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "expected_output_xml",
@@ -678,6 +698,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "global_key",
@@ -687,6 +709,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_parsing_class_name",
@@ -696,6 +720,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_type",
@@ -705,6 +731,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DATA_MAPPER_INPUT_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -714,6 +742,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_assignment_rules_used",
@@ -723,6 +753,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_deleted_on_success",
@@ -732,6 +764,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_error_ignored",
@@ -741,6 +775,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_fld_level_security_enabled",
@@ -750,6 +786,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_managed_using_std_designer",
@@ -759,6 +797,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_null_inp_included_in_oput",
@@ -768,6 +808,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_process_super_bulk",
@@ -777,6 +819,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_rollback_on_error",
@@ -786,6 +830,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_source_object_default",
@@ -795,6 +841,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_xml_declaration_removed",
@@ -804,6 +852,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -813,6 +863,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_parsing_class_name",
@@ -822,6 +874,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_type",
@@ -831,6 +885,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DATA_MAPPER_OUTPUT_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "override_key",
@@ -840,6 +896,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "preprocessor_class_name",
@@ -849,6 +907,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "preview_json_data",
@@ -858,6 +918,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "preview_other_data",
@@ -867,6 +929,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "preview_source_object_data",
@@ -876,6 +940,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "preview_xml_data",
@@ -885,6 +951,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "references",
@@ -894,6 +962,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "required_permission",
@@ -903,6 +973,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "response_cache_ttl_minutes",
@@ -912,6 +984,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_object",
@@ -921,6 +995,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "synchronous_process_threshold",
@@ -930,6 +1006,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_output_doc_identifier",
@@ -939,6 +1017,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_output_file_name",
@@ -948,6 +1028,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -957,6 +1039,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DATA_MAPPER_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "xml_output_tags_order",
@@ -966,6 +1050,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1209,6 +1295,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_mapper_definition_name",
@@ -1218,6 +1306,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "default_value",
@@ -1227,6 +1317,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_data_type",
@@ -1236,6 +1328,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DM_ITEM_FILTER_DATA_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_group",
@@ -1245,6 +1339,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_operator",
@@ -1254,6 +1350,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DM_ITEM_FILTER_OPERATOR_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "filter_value",
@@ -1263,6 +1361,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula_converted",
@@ -1272,6 +1372,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula_expression",
@@ -1281,6 +1383,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula_result_path",
@@ -1290,6 +1394,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "formula_sequence",
@@ -1299,6 +1405,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "global_key",
@@ -1308,6 +1416,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_field",
@@ -1317,6 +1427,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_object",
@@ -1326,6 +1438,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "input_object_query_sequence",
@@ -1335,6 +1449,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_disabled",
@@ -1344,6 +1460,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required_for_upsert",
@@ -1353,6 +1471,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_upsert_key",
@@ -1362,6 +1482,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "linked_field",
@@ -1371,6 +1493,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "linked_object_sequence",
@@ -1380,6 +1504,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lookup_by_field",
@@ -1389,6 +1515,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lookup_object",
@@ -1398,6 +1526,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "lookup_returned_field",
@@ -1407,6 +1537,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_creation_sequence",
@@ -1416,6 +1548,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_field",
@@ -1425,6 +1559,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_field_data_type",
@@ -1434,6 +1570,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "output_object",
@@ -1443,6 +1581,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_mapping",
@@ -1452,6 +1592,8 @@ pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1785,6 +1927,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "author_name",
@@ -1794,6 +1938,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "cloned_from_flexcard_key",
@@ -1803,6 +1949,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_source_configuration",
@@ -1812,6 +1960,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1821,6 +1971,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flexcard_key",
@@ -1830,6 +1982,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "flexcard_type",
@@ -1839,6 +1993,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXCARD_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -1848,6 +2004,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_managed_using_std_designer",
@@ -1857,6 +2015,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_tracking_enabled",
@@ -1866,6 +2026,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1875,6 +2037,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "override_key",
@@ -1884,6 +2048,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_set_config",
@@ -1893,6 +2059,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "references",
@@ -1902,6 +2070,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sample_data_source_response",
@@ -1911,6 +2081,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "styling_configuration",
@@ -1920,6 +2092,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_set_config_raw",
@@ -1929,6 +2103,8 @@ pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2025,6 +2201,8 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "data_source",
@@ -2034,6 +2212,8 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_properties",
@@ -2043,6 +2223,8 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_lwc",
@@ -2052,6 +2234,8 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "integration_procedure_root_config",
@@ -2061,6 +2245,8 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_flex",
@@ -2070,6 +2256,8 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_script_root_config",
@@ -2079,6 +2267,8 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::common::OMNI_SCRIPT_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "selectable_mode",
@@ -2088,6 +2278,8 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "states",
@@ -2097,6 +2289,8 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "theme",
@@ -2106,6 +2300,8 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "title",
@@ -2115,6 +2311,8 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "xml_object",
@@ -2124,6 +2322,8 @@ pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2226,6 +2426,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "blank_card_state",
@@ -2235,6 +2437,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "child_cards",
@@ -2244,6 +2448,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "components",
@@ -2253,6 +2459,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "conditions",
@@ -2262,6 +2470,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "defined_actions",
@@ -2271,6 +2481,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "documents",
@@ -2280,6 +2492,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "dynamic_properties",
@@ -2289,6 +2503,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "fields",
@@ -2298,6 +2514,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_smart_action",
@@ -2307,6 +2525,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -2316,6 +2536,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omniscripts",
@@ -2325,6 +2547,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "smart_action",
@@ -2334,6 +2558,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "style_object",
@@ -2343,6 +2569,8 @@ pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2505,6 +2733,8 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "integ_procd_def_elmnt_name",
@@ -2514,6 +2744,8 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -2523,6 +2755,8 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "level",
@@ -2532,6 +2766,8 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_element_name",
@@ -2541,6 +2777,8 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "parent_element_type",
@@ -2550,6 +2788,8 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_set_config",
@@ -2559,6 +2799,8 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sequence_number",
@@ -2568,6 +2810,8 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Decimal,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2577,6 +2821,8 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_set_config_raw",
@@ -2586,6 +2832,8 @@ pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::Typ
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -2725,6 +2973,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "clean_response_cache_type",
@@ -2734,6 +2984,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -2743,6 +2995,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "integ_procd_name",
@@ -2752,6 +3006,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "integration_procd_def_elmnt",
@@ -2761,6 +3017,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "integration_procedure_def_key",
@@ -2770,6 +3028,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "integration_procedure_input",
@@ -2779,6 +3039,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "integration_procedure_output",
@@ -2788,6 +3050,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "integration_procedure_type",
@@ -2797,6 +3061,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -2806,6 +3072,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_integ_procd_signature_avl",
@@ -2815,6 +3083,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_managed_using_std_designer",
@@ -2824,6 +3094,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_metadata_cache_disabled",
@@ -2833,6 +3105,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -2842,6 +3116,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "override_key",
@@ -2851,6 +3127,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_set_config",
@@ -2860,6 +3138,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "references",
@@ -2869,6 +3149,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "required_permission",
@@ -2878,6 +3160,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "sub_type",
@@ -2887,6 +3171,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "r#type",
@@ -2896,6 +3182,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "property_set_config_raw",
@@ -2905,6 +3193,8 @@ pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::Ty
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -3331,6 +3621,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "add_to_cache_conditional_formula",
@@ -3338,6 +3630,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "additional_chainable_response",
@@ -3345,6 +3639,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "additional_input",
@@ -3352,6 +3648,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "additional_output",
@@ -3359,6 +3657,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assert_conditional_formula",
@@ -3366,6 +3666,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "assert_failure_message",
@@ -3373,6 +3675,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "attachment_list",
@@ -3380,6 +3684,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "bundle",
@@ -3387,6 +3693,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cache_block_output",
@@ -3394,6 +3702,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cache_keys",
@@ -3401,6 +3711,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "cache_type",
@@ -3408,6 +3720,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chain_on_step",
@@ -3415,6 +3729,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "community_id",
@@ -3422,6 +3738,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "content_version_list",
@@ -3429,6 +3747,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "data_raptor_input_parameters",
@@ -3436,6 +3756,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "delete_s_object",
@@ -3443,6 +3765,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dis_on_tplt",
@@ -3450,6 +3774,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "disable_chainable",
@@ -3457,6 +3783,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_properties",
@@ -3464,6 +3792,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "element_value_map",
@@ -3471,6 +3801,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_information",
@@ -3478,6 +3810,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "email_template_information",
@@ -3485,6 +3819,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "execution_conditional_formula",
@@ -3492,6 +3828,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "fail_on_block_error",
@@ -3499,6 +3837,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "fail_on_step_error",
@@ -3506,6 +3846,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "failure_conditional_formula",
@@ -3513,6 +3855,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "failure_response",
@@ -3520,6 +3864,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "file_id",
@@ -3527,6 +3873,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "id",
@@ -3534,6 +3882,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ignore_cache",
@@ -3541,6 +3891,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ignore_cache_conditional_formula",
@@ -3548,6 +3900,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "image_id",
@@ -3555,6 +3909,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "input_data",
@@ -3562,6 +3918,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integration_procedure_key",
@@ -3569,6 +3927,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integration_procedure_root_config",
@@ -3578,6 +3938,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR,
             )),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "internal_notes",
@@ -3585,6 +3947,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_active",
@@ -3592,6 +3956,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_if_else_block",
@@ -3599,6 +3965,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "loop_list",
@@ -3606,6 +3974,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "loop_output",
@@ -3613,6 +3983,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "markup_type",
@@ -3620,6 +3992,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mentioned_user_id",
@@ -3627,6 +4001,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "named_credential",
@@ -3634,6 +4010,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "org_wide_email_address",
@@ -3641,6 +4019,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "post_action_logging",
@@ -3648,6 +4028,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "pre_action_logging",
@@ -3655,6 +4037,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "refresh_cache_conditional_formula",
@@ -3662,6 +4046,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "remote_class",
@@ -3669,6 +4055,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "remote_method",
@@ -3676,6 +4064,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "remote_options",
@@ -3683,6 +4073,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "response_format",
@@ -3690,6 +4082,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "response_json_node",
@@ -3697,6 +4091,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "response_json_path",
@@ -3704,6 +4100,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rest_method",
@@ -3711,6 +4109,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rest_options",
@@ -3718,6 +4118,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rest_path",
@@ -3725,6 +4127,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "retry_count",
@@ -3732,6 +4136,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "return_full_data_json",
@@ -3739,6 +4145,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "return_only_additional_output",
@@ -3746,6 +4154,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "return_only_failure_response",
@@ -3753,6 +4163,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "send_json_node",
@@ -3760,6 +4172,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "send_json_path",
@@ -3767,6 +4181,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "send_only_additional_input",
@@ -3774,6 +4190,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "subject_id",
@@ -3781,6 +4199,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "text",
@@ -3788,6 +4208,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ttl_minutes",
@@ -3795,6 +4217,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "use_formulas",
@@ -3802,6 +4226,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "use_template",
@@ -3809,6 +4235,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "vlc_response_headers",
@@ -3816,6 +4244,8 @@ pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -4067,6 +4497,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "auto_save_on_step_next",
@@ -4074,6 +4506,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_actual_time_limit",
@@ -4081,6 +4515,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_cpu_limit",
@@ -4088,6 +4524,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_dml_rows_limit",
@@ -4095,6 +4533,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_dml_statements_limit",
@@ -4102,6 +4542,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_heap_size_limit",
@@ -4109,6 +4551,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_queries_limit",
@@ -4116,6 +4560,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_query_rows_limit",
@@ -4123,6 +4569,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "chainable_sosl_queries_limit",
@@ -4130,6 +4578,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "columns_property_map",
@@ -4137,6 +4587,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "description",
@@ -4144,6 +4596,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "disable_definition_cache",
@@ -4151,6 +4605,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "dynamic_properties",
@@ -4158,6 +4614,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "include_all_actions_in_response",
@@ -4165,6 +4623,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integration_procedure_input",
@@ -4172,6 +4632,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "integration_procedure_output",
@@ -4179,6 +4641,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "is_integ_procd_signature_avl",
@@ -4186,6 +4650,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label_plural",
@@ -4193,6 +4659,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "label_singular",
@@ -4200,6 +4668,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "link_to_external_object",
@@ -4207,6 +4677,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "mock_response_map",
@@ -4214,6 +4686,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name_column",
@@ -4221,6 +4695,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "omni_process_id",
@@ -4228,6 +4704,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "persistent_component",
@@ -4235,6 +4713,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "queueable_chainable_cpu_limit",
@@ -4242,6 +4722,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "queueable_chainable_heap_size_limit",
@@ -4249,6 +4731,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "queueable_chainable_queries_limit",
@@ -4256,6 +4740,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "relationship_fields_map",
@@ -4263,6 +4749,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "required_permission",
@@ -4270,6 +4758,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "rollback_on_error",
@@ -4277,6 +4767,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "tracking_custom_data",
@@ -4284,6 +4776,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "transient_values",
@@ -4291,6 +4785,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "ttl_minutes",
@@ -4298,6 +4794,8 @@ pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:
             presence: crate::descriptor::Presence::Optional,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+            list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],

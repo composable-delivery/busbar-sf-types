@@ -3,7 +3,8 @@
 
 use super::documents::{string_field, Document};
 use super::features::Features;
-use super::features::{API_VERSIONS, COMMON};
+use super::features::{API_VERSIONS, COMMON, SCRATCH_ORG_REQUIREMENTS};
+use super::list_semantics;
 use super::model::{
     scratch_def_key, Body, Field, GenType, Model, Target, TypeId, SCRATCH_DEF_MODULE,
     SCRATCH_ORG_SETTINGS,
@@ -11,9 +12,11 @@ use super::model::{
 use super::naming::screaming_snake_case;
 use super::overlays::Documentation;
 use super::placement::CROSS_CATEGORY;
+use super::requirement_table::RequirementTable;
 use super::versions::{Members, VersionTable};
-use super::{Multiplicity, Presence, ScalarKind, TypeKind};
+use super::{ListSemantics, Multiplicity, Presence, ScalarKind, TextKind, TypeKind};
 use crate::api_versions::VersionRange;
+use crate::type_requirements::Source;
 use proc_macro2::{Ident, Literal, Span, TokenStream};
 use quote::{format_ident, quote};
 use std::collections::{BTreeMap, BTreeSet};
@@ -56,6 +59,7 @@ pub const CRATE_DOC: &str = "lib.md";
 /// directory `<name>/` under the crate's `src/`. Adding a hand-written module means adding
 /// its name here.
 pub const HAND_WRITTEN_MODULES: &[&str] = &[
+    "canonical",
     "component",
     "temporal_value",
     "declared_enum",
@@ -67,6 +71,7 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "record_id",
     "registry",
     "sobjects",
+    "text",
     "traits",
     "values",
     "xsi_value",
@@ -75,8 +80,11 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
 
 /// The names in [`HAND_WRITTEN_MODULES`] whose `pub mod` the generated `lib.rs` gates on a
 /// Cargo feature, each with the feature.
-const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] =
-    &[("dyn_component", "dyn-component"), ("registry", "registry")];
+const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] = &[
+    ("canonical", "canonical"),
+    ("dyn_component", "dyn-component"),
+    ("registry", "registry"),
+];
 
 /// The names in [`HAND_WRITTEN_MODULES`] that the generated `lib.rs` declares as `pub(crate)`
 /// because only the generated code of the crate names what they hold. It also gates each on
@@ -96,6 +104,10 @@ const DYN_COMPONENT_PARSER: &str = "dyn_component_parser.rs";
 /// The file of the version table, which the generated `lib.rs` declares as the private module
 /// `version_table` and the hand-written `descriptor` module reads.
 const VERSION_TABLE: &str = "version_table.rs";
+
+/// The file of the scratch org requirement table, which the generated `lib.rs` declares as the
+/// private module `requirement_table` and the hand-written `descriptor` module reads.
+const REQUIREMENT_TABLE: &str = "requirement_table.rs";
 
 /// The widest line of the version table.
 const VERSION_TABLE_WIDTH: usize = 100;
@@ -125,6 +137,15 @@ pub(super) struct DeclaredItems {
     pub secret: bool,
 }
 
+/// The generated tables that files state: the API versions and the scratch org requirements.
+#[derive(Debug, Clone, Copy)]
+pub(super) struct Tables<'t> {
+    /// The API versions the version table states.
+    pub versions: &'t VersionTable,
+    /// The scratch org requirements the requirement table states.
+    pub requirements: &'t RequirementTable,
+}
+
 /// Every generated file, by path relative to the source directory, with its text.
 pub(super) fn files(
     model: &Model,
@@ -133,7 +154,7 @@ pub(super) fn files(
     declared: &BTreeMap<TypeId, DeclaredItems>,
     documents: &BTreeMap<TypeId, Document>,
     api_version: &str,
-    versions: &VersionTable,
+    tables: Tables<'_>,
 ) -> BTreeMap<PathBuf, String> {
     Emitter::new(
         model,
@@ -142,7 +163,7 @@ pub(super) fn files(
         declared,
         documents,
         api_version,
-        versions,
+        tables,
     )
     .files()
 }
@@ -152,6 +173,8 @@ struct Emitter<'m> {
     api_version: &'m str,
     /// The API versions the version table states.
     versions: &'m VersionTable,
+    /// The scratch org requirements the requirement table states.
+    requirements: &'m RequirementTable,
     model: &'m Model,
     features: &'m Features,
     documentation: Documentation<'m>,
@@ -333,7 +356,7 @@ impl<'m> Emitter<'m> {
         declared: &'m BTreeMap<TypeId, DeclaredItems>,
         documents: &'m BTreeMap<TypeId, Document>,
         api_version: &'m str,
-        versions: &'m VersionTable,
+        tables: Tables<'m>,
     ) -> Self {
         let mut modules: BTreeMap<String, Vec<TypeId>> = BTreeMap::new();
         for (id, t) in model.types.iter().enumerate() {
@@ -361,7 +384,8 @@ impl<'m> Emitter<'m> {
         }
         Self {
             api_version,
-            versions,
+            versions: tables.versions,
+            requirements: tables.requirements,
             model,
             features,
             documentation,
@@ -462,6 +486,10 @@ impl<'m> Emitter<'m> {
             )),
         );
         files.insert(PathBuf::from(VERSION_TABLE), version_table(self.versions));
+        files.insert(
+            PathBuf::from(REQUIREMENT_TABLE),
+            requirement_table(self.requirements),
+        );
         files.insert(
             PathBuf::from("descriptor_table.rs"),
             render(self.descriptor_table()),
@@ -610,7 +638,13 @@ impl<'m> Emitter<'m> {
     fn field_type(&self, field: &Field, from: &str) -> TokenStream {
         let mut inner = match &field.target {
             Target::Type(id) => self.type_path(*id, from),
-            Target::Scalar(ScalarKind::String) => quote! { String },
+            Target::Scalar(ScalarKind::String) => match field.text_kind {
+                Some(kind) => {
+                    let name = format_ident!("{}", kind.type_name());
+                    quote! { crate::text::#name }
+                }
+                None => quote! { String },
+            },
             Target::Scalar(ScalarKind::Boolean) => quote! { bool },
             Target::Scalar(ScalarKind::Number) => quote! { f64 },
             Target::Scalar(ScalarKind::Int) => quote! { i32 },
@@ -637,8 +671,9 @@ impl<'m> Emitter<'m> {
     }
 
     /// Whether an empty element of the optional `field` is its absent value: the field holds
-    /// one generated enum, number or boolean, which the XML deserializer refuses an empty
-    /// element for. A string takes the empty element as the empty string.
+    /// one generated enum, number, boolean, or string of a text kind whose type refuses the
+    /// empty text ([`TextKind::has_default`]), which the XML deserializer refuses an empty
+    /// element for. Any other string takes the empty element as the empty string.
     fn empty_is_absent(&self, field: &Field) -> bool {
         if field.multiplicity != Multiplicity::One || field.boxed {
             return false;
@@ -652,9 +687,10 @@ impl<'m> Emitter<'m> {
                 | ScalarKind::Decimal,
             ) => true,
             Target::Type(_) => self.is_generated_enum(field),
-            Target::Scalar(
-                ScalarKind::String | ScalarKind::TemporalValue | ScalarKind::XsiValue,
-            )
+            Target::Scalar(ScalarKind::String) => {
+                field.text_kind.is_some_and(|kind| !kind.has_default())
+            }
+            Target::Scalar(ScalarKind::TemporalValue | ScalarKind::XsiValue)
             | Target::Untyped(..) => false,
         }
     }
@@ -706,7 +742,8 @@ impl<'m> Emitter<'m> {
     ///
     /// One generated enum does not: its `Default` is its first declared value, which a document
     /// that omits the element does not state, so the document is refused for the missing field.
-    /// A type without a `Default` is refused the same way.
+    /// A type without a `Default` is refused the same way, the type of a text kind among them
+    /// ([`TextKind::has_default`](super::TextKind::has_default)).
     ///
     /// Only the field's own type is examined. A required field whose type is a struct with a
     /// `Default` reads as that `Default` when absent, even when the struct has a required enum
@@ -718,6 +755,9 @@ impl<'m> Emitter<'m> {
     fn absent_reads_as_default(&self, field: &Field) -> bool {
         match (&field.multiplicity, &field.target) {
             (Multiplicity::List | Multiplicity::Map, _) | (_, Target::Untyped(..)) => true,
+            (_, Target::Scalar(ScalarKind::String)) => {
+                field.text_kind.is_none_or(TextKind::has_default)
+            }
             (_, Target::Scalar(kind)) => *kind != ScalarKind::TemporalValue,
             (_, Target::Type(id)) => {
                 self.model.types[*id].default && !self.is_generated_enum(field)
@@ -846,6 +886,22 @@ impl<'m> Emitter<'m> {
                 }
                 Target::Untyped(..) => quote! { Untyped },
             };
+            let list_semantics = match list_semantics::of_field(&self.model.list_semantics, id, f) {
+                None => quote! { None },
+                Some(ListSemantics::Unclassified) => {
+                    quote! { Some(crate::descriptor::ListSemantics::Unclassified) }
+                }
+                Some(ListSemantics::Set { keys }) => {
+                    quote! { Some(crate::descriptor::ListSemantics::Set { keys: &[#(#keys),*] }) }
+                }
+            };
+            let text_kind = match f.text_kind {
+                Some(kind) => {
+                    let kind = format_ident!("{}", kind.type_name());
+                    quote! { Some(crate::descriptor::TextKind::#kind) }
+                }
+                None => quote! { None },
+            };
             quote! {
                 crate::descriptor::FieldDescriptor {
                     rust_name: #rust,
@@ -853,6 +909,8 @@ impl<'m> Emitter<'m> {
                     presence: crate::descriptor::Presence::#presence,
                     multiplicity: crate::descriptor::Multiplicity::#multiplicity,
                     target: crate::descriptor::FieldTarget::#target,
+                    list_semantics: #list_semantics,
+                    text_kind: #text_kind,
                 }
             }
         });
@@ -1225,6 +1283,8 @@ fn lib_rs(
         mod descriptor_table;
         #[cfg(feature = #API_VERSIONS)]
         mod version_table;
+        #[cfg(feature = #SCRATCH_ORG_REQUIREMENTS)]
+        mod requirement_table;
         pub mod prelude;
         #[cfg(feature = "schemars")]
         pub mod schema_registry;
@@ -1285,7 +1345,56 @@ fn version_table(table: &VersionTable) -> String {
     text
 }
 
-/// Adds to `text` the section `name` of the version table: `entries`, packed into lines.
+/// The text of `requirement_table.rs`: one invocation of the generated crate's
+/// `requirement_statics` macro, which holds the sources of the two files and then the baseline
+/// and the sample definitions, each list in ascending order of name.
+///
+/// A source is written as its API version and its label. A sample is written as the name of
+/// the type, its features and its settings.
+fn requirement_table(table: &RequirementTable) -> String {
+    let sources = |sources: &[Source]| {
+        sources
+            .iter()
+            .map(|source| format!("{:?} {:?},", source.api_version, source.label))
+            .collect::<Vec<_>>()
+    };
+    let names = |names: &BTreeSet<String>| {
+        let listed: Vec<String> = names.iter().map(|name| format!("{name:?}")).collect();
+        format!("[{}]", listed.join(", "))
+    };
+    let mut text = format!(
+        "//{GENERATED}\n//! The scratch org features and settings that the Metadata Coverage \
+         Report's sample definitions\n//! name for each type, and the types an org with no added \
+         feature supports.\ncrate::descriptor::requirement_statics! {{\n"
+    );
+    section(
+        &mut text,
+        "requirement_sources",
+        sources(&table.requirement_sources).into_iter(),
+    );
+    section(
+        &mut text,
+        "baseline_sources",
+        sources(&table.baseline_sources).into_iter(),
+    );
+    section(
+        &mut text,
+        "baseline",
+        table.baseline.iter().map(|name| format!("{name:?},")),
+    );
+    section(
+        &mut text,
+        "samples",
+        table.samples.iter().map(|(name, sample)| {
+            let (features, settings) = (names(&sample.features), names(&sample.settings));
+            format!("{name:?} {features} {settings},")
+        }),
+    );
+    text.push_str("}\n");
+    text
+}
+
+/// Adds to `text` the section `name` of a table: `entries`, packed into lines.
 fn section(text: &mut String, name: &str, entries: impl Iterator<Item = String>) {
     const INDENT: &str = "        ";
     let mut lines: Vec<String> = Vec::new();

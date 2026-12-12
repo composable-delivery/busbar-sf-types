@@ -8,6 +8,7 @@ The guides are at <https://docs.muselab.com/busbar-sf-types/>, and the reference
 |---|---|
 | [`crates/sf-types`](crates/sf-types) | The crate [`busbar-sf-types`](https://crates.io/crates/busbar-sf-types). Its [README](crates/sf-types/README.md) and its [documentation](https://docs.rs/busbar-sf-types) say how to use it |
 | [`sf-typegen`](sf-typegen) | The generator, and the committed inputs it reads |
+| [`fixture-components`](fixture-components) | A program that builds metadata components from the generated types and writes them as a Metadata API directory, to deploy to the org of the fixtures |
 | `crates/sf-types/tests/fixtures` | A git submodule: the Metadata API retrieves of one scratch org at each supported API version, which the tests parse |
 | [`docs`](docs) | The pages of the documentation site, as Markdown |
 | [`site`](site) | The Astro Starlight application that builds the documentation site from `docs`; [CONTRIBUTING.md](CONTRIBUTING.md#documentation-site) says how to build it |
@@ -23,11 +24,16 @@ Most of `crates/sf-types/src` is generated. A generated file begins with the lin
 | `metadataRegistry.json` of Salesforce's source-deploy-retrieve library | the table of `registry` |
 | The describe of each listed standard object | the object modules of `sobjects` |
 | What an org answers to `describeMetadata` and `describeValueType` at each API version | the version table of the `api-versions` feature |
+| The sample scratch org definitions of the Metadata Coverage Report and the types an org with no added feature supports (`sf-typegen/schema/type-requirements.json`, `sf-typegen/schema/baseline-types.json`) | the requirement table of the `scratch-org-requirements` feature |
 | Salesforce's index of documentation pages | the link from a type to its page |
 
-The declarations are incomplete and in places wrong. `sf-typegen/schema/omissions.toml` states each correction, with the file of the fixtures or the URL that is its evidence.
+The declarations are incomplete and in places wrong. `sf-typegen/schema/omissions.toml` states each correction. A test proves each by finding a document of the retrieved fixtures that holds it; an entry no such document holds cites a URL instead. The file names no component of an org.
 
-The modules `traits`, `component`, `document`, `dyn_component`, `descriptor`, `registry`, `sobjects`, `values`, `record_id` and the value types are written by hand, as is the crate documentation in `crates/sf-types/src/lib.md`.
+The generator reads which lists are sets from the child types of `sf-typegen/registry/source-deploy-retrieve/metadataRegistry.json` and of the presets in its `presets/` directory: a child's `uniqueIdElement` is the key, and a child without a `uniqueIdElement` whose parent's transformer is `decomposed` is keyed by `fullName` or `name`.
+
+The string fields whose text is the name of an object, the path of a field or a formula are stated in `sf-typegen/schema/text-kinds.toml`, each with the type whose page of the Metadata API Developer Guide states it.
+
+The modules `traits`, `component`, `document`, `dyn_component`, `descriptor`, `registry`, `canonical`, `sobjects`, `values`, `text`, `record_id` and the value types are written by hand, as is the crate documentation in `crates/sf-types/src/lib.md`.
 
 ## Regenerate
 
@@ -45,7 +51,7 @@ A generation from unchanged inputs changes no file, and CI fails when it would. 
 ```bash
 git submodule update --init
 cargo test --workspace
-cargo test -p busbar-sf-types --features full,dyn-component,registry,scratch-org-settings
+cargo test -p busbar-sf-types --features full,dyn-component,registry,scratch-org-settings,canonical
 ```
 
 The second test command parses every document of the fixtures. It compiles every category of types, which takes several minutes and several gigabytes of memory.

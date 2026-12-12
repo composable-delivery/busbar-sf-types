@@ -83,6 +83,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_plan_template_item",
@@ -92,6 +94,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_plan_template_item_dependencies",
@@ -101,6 +105,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTION_PLAN_TEMPLATE_ITEM_DEPENDENCY_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "action_plan_type",
@@ -110,6 +116,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTION_PLAN_TEMPLATE_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "category",
@@ -119,6 +127,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -128,6 +138,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "estimated_completion_days",
@@ -135,6 +147,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_based_template_path",
@@ -144,6 +158,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_ad_hoc_item_creation_enabled",
@@ -153,6 +169,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -162,6 +180,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "source_type",
@@ -171,6 +191,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -180,6 +202,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "subcategory",
@@ -189,6 +213,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "target_entity_type",
@@ -198,6 +224,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unique_name",
@@ -207,6 +235,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescri
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -266,6 +296,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "display_order",
@@ -273,6 +305,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_required",
@@ -282,6 +316,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "item_entity_type",
@@ -291,6 +327,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -300,6 +338,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "unique_name",
@@ -309,6 +349,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -347,6 +389,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DEPENDENCY_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "name",
@@ -354,6 +398,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DEPENDENCY_DESCRIPTOR:
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "previous_template_item",
@@ -363,6 +409,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DEPENDENCY_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR,
             )),
+            list_semantics: None,
+            text_kind: None,
         },
         crate::descriptor::FieldDescriptor {
             rust_name: "template_item",
@@ -372,6 +420,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DEPENDENCY_DESCRIPTOR:
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR,
             )),
+            list_semantics: None,
+            text_kind: None,
         },
     ],
     declared_values: &[],
@@ -420,6 +470,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "name",
@@ -429,6 +481,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_formula",
@@ -438,6 +492,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value_literal",
@@ -447,6 +503,8 @@ pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -634,6 +692,8 @@ pub(crate) static OMNI_EXT_TRACKING_DEF_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -643,6 +703,8 @@ pub(crate) static OMNI_EXT_TRACKING_DEF_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -652,6 +714,8 @@ pub(crate) static OMNI_EXT_TRACKING_DEF_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -661,6 +725,8 @@ pub(crate) static OMNI_EXT_TRACKING_DEF_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -670,6 +736,8 @@ pub(crate) static OMNI_EXT_TRACKING_DEF_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_ext_tracking_def_key",
@@ -679,6 +747,8 @@ pub(crate) static OMNI_EXT_TRACKING_DEF_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_ext_tracking_event_defs",
@@ -688,6 +758,8 @@ pub(crate) static OMNI_EXT_TRACKING_DEF_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::metadata::omnistudio::OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tracking_framework_information",
@@ -697,6 +769,8 @@ pub(crate) static OMNI_EXT_TRACKING_DEF_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "tracking_service_provider",
@@ -706,6 +780,8 @@ pub(crate) static OMNI_EXT_TRACKING_DEF_DESCRIPTOR: crate::descriptor::TypeDescr
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &EXTERNAL_TRACKING_VENDOR_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -782,6 +858,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "config_name",
@@ -791,6 +869,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_async_card_caching_enabled",
@@ -800,6 +880,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_card_apex_remote_disabled",
@@ -809,6 +891,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_card_cache_disabled",
@@ -818,6 +902,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_card_data_tfrm_disabled",
@@ -827,6 +913,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_card_integration_proc_disabled",
@@ -836,6 +924,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_card_rest_api_disabled",
@@ -845,6 +935,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_card_soql_disabled",
@@ -854,6 +946,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_card_sosl_disabled",
@@ -863,6 +957,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_card_streaming_api_disabled",
@@ -872,6 +968,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_data_tfrm_encrp_fields_disabled",
@@ -881,6 +979,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -890,6 +990,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "setup_owner",
@@ -899,6 +1001,8 @@ pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -945,6 +1049,8 @@ pub(crate) static OMNI_INTERACTION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -954,6 +1060,8 @@ pub(crate) static OMNI_INTERACTION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "value",
@@ -963,6 +1071,8 @@ pub(crate) static OMNI_INTERACTION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDes
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -1044,6 +1154,8 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -1053,6 +1165,8 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "developer_name",
@@ -1062,6 +1176,8 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "end_date",
@@ -1071,6 +1187,8 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::TemporalValue,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "group_type",
@@ -1080,6 +1198,8 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &OMNI_TRACKING_GROUP_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_active",
@@ -1089,6 +1209,8 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -1098,6 +1220,8 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "max_age_in_days",
@@ -1105,6 +1229,8 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 presence: crate::descriptor::Presence::Optional,
                 multiplicity: crate::descriptor::Multiplicity::One,
                 target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Int),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_ext_tracking_def",
@@ -1114,6 +1240,8 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_tracking_component_defs",
@@ -1123,6 +1251,8 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &crate::metadata::omnistudio::OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "omni_tracking_group_key",
@@ -1132,6 +1262,8 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "start_date",
@@ -1141,6 +1273,8 @@ pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescrip
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::TemporalValue,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

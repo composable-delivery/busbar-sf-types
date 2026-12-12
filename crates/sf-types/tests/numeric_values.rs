@@ -1,11 +1,17 @@
 //! A number the Metadata API schema types is read and written as the kind it gives: `int` as
 //! `i32`, `long` as `i64` and `double` as [`Decimal`], which keeps the scale a document wrote.
 
+use std::fs;
+
 use busbar_sf_types::metadata::ai::AIWorksheetTemplate;
 use busbar_sf_types::metadata::apex::{ApexClass, ApexComponent};
 use busbar_sf_types::metadata::identity::Certificate;
 use busbar_sf_types::traits::XmlSerializable;
 use busbar_sf_types::Decimal;
+
+mod fixture_files;
+
+use fixture_files::fixture_path;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 
@@ -109,7 +115,11 @@ fn a_long_holds_a_value_above_the_largest_int() {
 
 #[test]
 fn the_json_of_a_decimal_is_the_string_as_written() {
-    let class = ApexClass::from_metadata_xml(&apex_class("53.0")).expect("a valid document");
+    let xml = fs::read_to_string(fixture_path(
+        "retrieved/68.0/classes/ACCT_AccountMerge_TDTM.cls-meta.xml",
+    ))
+    .expect("the fixture is readable");
+    let class = ApexClass::from_metadata_xml(&xml).expect("a valid document");
     let json = serde_json::to_value(&class).expect("the class serializes");
     assert_eq!(json["apiVersion"], "53.0");
     let back: ApexClass = serde_json::from_value(json).expect("the string is read back");

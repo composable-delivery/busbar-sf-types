@@ -6,6 +6,11 @@ use busbar_sf_types::registry::{
     CHILDREN_MAX, CHILDREN_MAX_DEPTH, CHILDREN_MAX_NAME_LEN, SOURCE_COMMIT,
 };
 use busbar_sf_types::traits::XmlError;
+use std::fs;
+
+mod fixture_files;
+
+use fixture_files::fixture_path;
 
 /// Every top-level type and every child type.
 fn every_type() -> impl Iterator<Item = &'static RegisteredType> {
@@ -327,15 +332,28 @@ fn a_custom_object_holds_fields_list_views_and_validation_rules() {
 }
 
 #[test]
-fn a_workflow_holds_alerts_and_rules() {
-    let xml = r#"<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <alerts><fullName>Notify</fullName></alerts>
-    <rules><fullName>Big_Deal</fullName><active>true</active></rules>
-</Workflow>"#;
-    let children = child_components(registered("Workflow"), xml).expect("a well-formed document");
+fn a_workflow_holds_alerts_field_updates_and_rules() {
+    let xml = fs::read_to_string(fixture_path(
+        "retrieved/68.0/workflows/Opportunity.workflow",
+    ))
+    .expect("the fixture is readable");
+    let children = child_components(registered("Workflow"), &xml).expect("a well-formed document");
     assert_eq!(
         summary(&children),
-        [("WorkflowAlert", "Notify"), ("WorkflowRule", "Big_Deal")]
+        [
+            ("WorkflowAlert", "Opportunity_Email_Acknowledgment"),
+            (
+                "WorkflowFieldUpdate",
+                "Opportunity_AcknowledgmentStatus_Update"
+            ),
+            (
+                "WorkflowFieldUpdate",
+                "Opportunity_Acknowledgment_Date_Update"
+            ),
+            ("WorkflowFieldUpdate", "Opportunity_Copy_FMV_to_Amount"),
+            ("WorkflowRule", "Opportunity Copy FMV to Amount"),
+            ("WorkflowRule", "Opportunity Email Acknowledgment"),
+        ]
     );
 }
 
@@ -355,14 +373,18 @@ fn custom_labels_hold_labels() {
 
 #[test]
 fn a_child_type_with_its_own_identifying_element_is_named_by_it() {
-    let xml = r#"<CustomObjectTranslation>
-    <fields><label>Ignored</label><name>Status__c</name></fields>
-</CustomObjectTranslation>"#;
+    let xml = fs::read_to_string(fixture_path(
+        "retrieved/68.0/objectTranslations/Data_Import_Field_Mapping_Set__mdt-de.objectTranslation",
+    ))
+    .expect("the fixture is readable");
     let parent = registered("CustomObjectTranslation");
-    let children = child_components(parent, xml).expect("a well-formed document");
+    let children = child_components(parent, &xml).expect("a well-formed document");
     assert_eq!(
         summary(&children),
-        [("CustomFieldTranslation", "Status__c")]
+        [(
+            "CustomFieldTranslation",
+            "Data_Import_Object_Mapping_Set__c"
+        )]
     );
     assert!(!children[0].metadata_type().is_addressable());
 }
@@ -436,9 +458,12 @@ fn the_root_element_name_is_not_checked() {
 
 #[test]
 fn a_document_without_matching_elements_has_no_children() {
-    let xml = "<CustomObject><label>Thing</label></CustomObject>";
+    let xml = fs::read_to_string(fixture_path(
+        "retrieved/68.0/objects/AITestSuiteRunJob.object",
+    ))
+    .expect("the fixture is readable");
     let children =
-        child_components(registered("CustomObject"), xml).expect("a well-formed document");
+        child_components(registered("CustomObject"), &xml).expect("a well-formed document");
     assert!(children.is_empty());
 }
 

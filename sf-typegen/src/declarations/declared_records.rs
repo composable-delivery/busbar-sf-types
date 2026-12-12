@@ -170,7 +170,10 @@ fn member_type(model: &Model, member: &Field) -> String {
             || "serde_json::Value".to_owned(),
             |t| format!("crate::{}::{}", t.module, t.rust_name),
         ),
-        Target::Scalar(ScalarKind::String) => "String".to_owned(),
+        Target::Scalar(ScalarKind::String) => member.text_kind.map_or_else(
+            || "String".to_owned(),
+            |kind| format!("crate::text::{}", kind.type_name()),
+        ),
         Target::Scalar(ScalarKind::Boolean) => "bool".to_owned(),
         Target::Scalar(ScalarKind::Number) => "f64".to_owned(),
         Target::Scalar(ScalarKind::Int) => "i32".to_owned(),

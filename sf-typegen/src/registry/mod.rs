@@ -31,8 +31,8 @@ mod render;
 mod describe_check;
 
 pub use checked::{Disagreement, MetadataRegistry, RegistryError, Source};
-pub use command::{read_registry, RegistryCommand, RegistryCommandError};
-pub use raw::RegistryFile;
+pub use command::{read_registry, read_registry_presets, RegistryCommand, RegistryCommandError};
+pub use raw::{RegistryFile, RegistryPreset};
 
 #[cfg(test)]
 mod tests {

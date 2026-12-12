@@ -321,12 +321,20 @@ fn files_under(root: &Path) -> BTreeMap<PathBuf, String> {
     files
 }
 
+/// Every file `sources` generates, by path relative to the source directory.
 fn written(sources: DeclarationSources) -> BTreeMap<PathBuf, String> {
     let output = tempfile::tempdir().expect("a temporary output directory");
     sources
         .generate(&OutputCrate::new(output.path()))
         .expect("generates");
     files_under(output.path())
+}
+
+/// `files` without the requirement table, which states the sources and the requirements of the
+/// files it was given and so differs whenever they do (`requirement_table.rs` tests it).
+fn without_requirement_table(mut files: BTreeMap<PathBuf, String>) -> BTreeMap<PathBuf, String> {
+    files.remove(Path::new("requirement_table.rs"));
+    files
 }
 
 #[test]
@@ -344,9 +352,10 @@ fn with_no_requirements_the_output_is_that_of_the_names_alone() {
             .with_baseline(baseline(&[], &[])),
     );
     let no_baseline = written(fixture_sources().with_requirements(fixture_requirements()));
-    assert_eq!(plain, every_feature_ignored);
-    assert_eq!(plain, empty);
-    assert_eq!(plain, no_baseline);
+    assert_eq!(plain, no_baseline, "every file, the requirement table too");
+    let plain = without_requirement_table(plain);
+    assert_eq!(plain, without_requirement_table(every_feature_ignored));
+    assert_eq!(plain, without_requirement_table(empty));
     assert!(!plain.contains_key(Path::new("metadata/zzfirst.rs")));
 }
 

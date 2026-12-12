@@ -1,10 +1,10 @@
 //! [`DeclarationSources`]: the set of packages one generation reads.
 
-use super::{DeclarationSource, GenerationError, PackageName};
+use super::{DeclarationSource, GenerationError, PackageName, TextKindsFile};
 use crate::api_versions::ApiVersionHistory;
 use crate::categorizer::{Categorizer, IgnoredFeatures};
 use crate::documentation_pages::DocumentationPages;
-use crate::registry::RegistryFile;
+use crate::registry::{RegistryFile, RegistryPreset};
 use crate::schema_additions::{Omissions, SchemaAdditions};
 use crate::type_requirements::{BaselineTypes, TypeRequirements};
 use std::path::Path;
@@ -66,6 +66,8 @@ pub struct DeclarationSources {
     registry: Option<RegistryFile>,
     additions: Option<SchemaAdditions>,
     omissions: Option<Omissions>,
+    registry_presets: Vec<RegistryPreset>,
+    text_kinds: Option<TextKindsFile>,
     api_versions: Option<ApiVersionHistory>,
     documentation_pages: Option<DocumentationPages>,
     requirements: Option<TypeRequirements>,
@@ -99,6 +101,8 @@ impl DeclarationSources {
             registry: None,
             additions: None,
             omissions: None,
+            registry_presets: Vec::new(),
+            text_kinds: None,
             api_versions: None,
             documentation_pages: None,
             requirements: None,
@@ -230,6 +234,18 @@ impl DeclarationSources {
         )?)
     }
 
+    /// Returns the requirements, if the set has them.
+    #[must_use]
+    pub fn requirements(&self) -> Option<&TypeRequirements> {
+        self.requirements.as_ref()
+    }
+
+    /// Returns the baseline, if the set has one.
+    #[must_use]
+    pub fn baseline(&self) -> Option<&BaselineTypes> {
+        self.baseline.as_ref()
+    }
+
     /// Whether [`with_requirements`](Self::with_requirements) was given requirements.
     #[must_use]
     pub fn has_requirements(&self) -> bool {
@@ -312,6 +328,32 @@ impl DeclarationSources {
     #[must_use]
     pub fn omissions(&self) -> Option<&Omissions> {
         self.omissions.as_ref()
+    }
+
+    /// The same set, with the kind a reference page states of the text of some string fields:
+    /// the name of an object, the path of a field or a formula.
+    ///
+    /// The generator writes each field `kinds` names as the type of the generated crate's
+    /// `text` module that has the kind's name, in place of `String`, and its
+    /// [`FieldDescriptor`](super::FieldDescriptor) has the kind as
+    /// [`text_kind`](super::FieldDescriptor::text_kind). Without text kinds every string field
+    /// is a `String` without a kind.
+    ///
+    /// # Errors
+    ///
+    /// [`generate`](Self::generate) returns [`GenerationError::TextKinds`] when an entry names
+    /// a type that is not one generated struct, a field that is not a string or a list of
+    /// strings of it, or, when the set has documentation pages, a page of a type that has none.
+    #[must_use]
+    pub fn with_text_kinds(mut self, kinds: TextKindsFile) -> Self {
+        self.text_kinds = Some(kinds);
+        self
+    }
+
+    /// Returns the text kinds, if the set has them.
+    #[must_use]
+    pub fn text_kinds(&self) -> Option<&TextKindsFile> {
+        self.text_kinds.as_ref()
     }
 
     /// The same set, with the Metadata API types, fields and enum values that an org shows
@@ -419,6 +461,9 @@ impl DeclarationSources {
     /// types under it; none of those children makes a document type.
     ///
     /// Without a registry no document type is generated.
+    ///
+    /// The registry also states which lists are sets; see
+    /// [`with_registry_preset`](Self::with_registry_preset).
     #[must_use]
     pub fn with_registry(mut self, registry: RegistryFile) -> Self {
         self.registry = Some(registry);
@@ -429,6 +474,46 @@ impl DeclarationSources {
     #[must_use]
     pub fn registry(&self) -> Option<&RegistryFile> {
         self.registry.as_ref()
+    }
+
+    /// The same set, with `preset`, a registry file whose statements are added to those of the
+    /// registry, added to the registry files the generation reads the lists' semantics from;
+    /// the preset's name names the file in error messages.
+    ///
+    /// Each child type of the registry and of every preset states the semantics of one list:
+    /// the child's parent is the struct that holds the list, and the child's `xmlElementName`,
+    /// or its `directoryName` when it has none, is the wire name of the list field.
+    ///
+    /// - A child with a `uniqueIdElement` states a set keyed by it.
+    /// - A child without one, whose parent's `strategies.transformer` is `decomposed`, states a
+    ///   set keyed by `fullName` when the item struct has a field of that wire name holding one
+    ///   value, and by `name` otherwise.
+    /// - Any other child states nothing.
+    ///
+    /// Each [`FieldDescriptor`](super::FieldDescriptor) of a list has
+    /// [`list_semantics`](super::FieldDescriptor::list_semantics): the set a statement gives
+    /// it, or [`ListSemantics::Unclassified`](super::ListSemantics::Unclassified) when no
+    /// statement names it. Without a registry and without presets every list is unclassified.
+    /// Presets only add statements, and are not read for anything else.
+    ///
+    /// # Errors
+    ///
+    /// [`generate`](Self::generate) returns [`GenerationError::ListSemantics`] when a stated
+    /// child's parent is not one generated struct, its element is not a list field of that
+    /// struct, the list's items are not a generated struct, the key is not a field of one value
+    /// of the items, or two statements give one list different keys. The message names the
+    /// parent and the child.
+    #[must_use]
+    pub fn with_registry_preset(mut self, preset: RegistryPreset) -> Self {
+        self.registry_presets.push(preset);
+        self
+    }
+
+    /// Returns the presets added by [`with_registry_preset`](Self::with_registry_preset), in
+    /// the order they were added.
+    #[must_use]
+    pub fn registry_presets(&self) -> &[RegistryPreset] {
+        &self.registry_presets
     }
 
     /// The same set, with the documentation overlays in the TOML file at `path`: a table per

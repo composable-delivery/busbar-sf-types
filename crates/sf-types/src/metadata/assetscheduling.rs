@@ -37,6 +37,8 @@ pub(crate) static APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -46,6 +48,8 @@ pub(crate) static APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_applicable_duration",
@@ -55,6 +59,8 @@ pub(crate) static APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &POLICY_APPLICABLE_DURATION_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "policy_type",
@@ -64,6 +70,8 @@ pub(crate) static APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &ASSIGNMENT_POLICY_TYPE_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "utilization_factor",
@@ -73,6 +81,8 @@ pub(crate) static APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &UTILIZATION_FACTOR_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -173,6 +183,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "appointment_assignment_policy",
@@ -182,6 +194,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "appointment_start_time_interval",
@@ -191,6 +205,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "ext_cal_event_handler",
@@ -200,6 +216,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_extl_calendar_integ_enabled",
@@ -209,6 +227,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_svc_terr_op_hours_with_shifts_used",
@@ -218,6 +238,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "is_svc_territory_member_shift_used",
@@ -227,6 +249,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "master_label",
@@ -236,6 +260,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_check_external_calendar",
@@ -245,6 +271,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_consider_calendar_events",
@@ -254,6 +282,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_enforce_excluded_resource",
@@ -263,6 +293,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_enforce_required_resource",
@@ -272,6 +304,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_match_skill",
@@ -281,6 +315,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_match_skill_level",
@@ -290,6 +326,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_respect_visiting_hours",
@@ -299,6 +337,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_use_primary_members",
@@ -308,6 +348,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "should_use_secondary_members",
@@ -317,6 +359,8 @@ pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::T
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

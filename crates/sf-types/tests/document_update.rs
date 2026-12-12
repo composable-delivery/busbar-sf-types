@@ -1,8 +1,11 @@
-//! `Document::update` on small inline documents: one test for each rule of the merge, and the
-//! errors of an update.
+//! `Document::update` on documents: one test for each rule of the merge, and the errors of an
+//! update.
 //!
-//! Every document is written with an explicit layout, so each assertion states the exact text
-//! that must result.
+//! A document is either written inline with an explicit layout, or is one that an org returned,
+//! read from the fixtures. Each assertion states the exact text that must result, or derives it
+//! from the text of the document read.
+
+use std::fs;
 
 use busbar_sf_types::component::MetadataType;
 use busbar_sf_types::descriptor::{
@@ -18,6 +21,10 @@ use busbar_sf_types::packaging::packages::PackageVersion;
 use busbar_sf_types::traits::XmlSerializable;
 use busbar_sf_types::xsi_value::XsiValue;
 use serde::{Deserialize, Serialize};
+
+mod fixture_files;
+
+use fixture_files::fixture_path;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 
@@ -86,13 +93,28 @@ fn decimal(text: &str) -> busbar_sf_types::Decimal {
     text.parse().expect("a decimal")
 }
 
+/// The retrieved class with one `packageVersions` item and no other element but `apiVersion`
+/// (53.0) and `status` (Active).
+const ACCOUNT_MERGE_CLASS: &str = "retrieved/68.0/classes/ACCT_AccountMerge_TDTM.cls-meta.xml";
+
+/// The retrieved class with five `packageVersions` items, of the namespaces `npe01`, `npe03`,
+/// `npe4`, `npe5` and `npo02`.
+const CUSTOM_SETTINGS_CLASS: &str = "retrieved/68.0/classes/UTIL_CustomSettings_API.cls-meta.xml";
+
+/// The retrieved class with no `packageVersions` item.
+const ACCOUNTS_CLASS: &str = "retrieved/68.0/classes/ACCT_Accounts_TDTM.cls-meta.xml";
+
 #[test]
 fn a_changed_scalar_changes_only_the_text_of_its_element() {
-    let xml = class("    <apiVersion>66.0</apiVersion>\n    <status>Active</status>\n");
+    let xml =
+        fs::read_to_string(fixture_path(ACCOUNT_MERGE_CLASS)).expect("the fixture is readable");
     let written = updated!(ApexClass, &xml, |class| class.api_version = decimal("67.0"));
     assert_eq!(
         written,
-        class("    <apiVersion>67.0</apiVersion>\n    <status>Active</status>\n")
+        xml.replace(
+            "<apiVersion>53.0</apiVersion>",
+            "<apiVersion>67.0</apiVersion>"
+        )
     );
 }
 
@@ -123,21 +145,15 @@ fn a_document_updated_with_its_own_value_is_unchanged() {
 
 #[test]
 fn a_list_item_is_appended_after_the_last_item_with_the_indentation_of_its_neighbours() {
-    let xml = class(
-        "    <apiVersion>66.0</apiVersion>\n    <packageVersions>\n        <majorNumber>1</majorNumber>\n        \
-         <minorNumber>0</minorNumber>\n    </packageVersions>\n    <status>Active</status>\n",
-    );
+    let xml =
+        fs::read_to_string(fixture_path(ACCOUNT_MERGE_CLASS)).expect("the fixture is readable");
     let written = updated!(ApexClass, &xml, |class| {
         class.package_versions.push(version(2, 5));
     });
+    let appended = "    <packageVersions>\n        <majorNumber>2</majorNumber>\n        <minorNumber>5</minorNumber>\n    </packageVersions>\n";
     assert_eq!(
         written,
-        class(
-            "    <apiVersion>66.0</apiVersion>\n    <packageVersions>\n        <majorNumber>1</majorNumber>\n        \
-             <minorNumber>0</minorNumber>\n    </packageVersions>\n    \
-             <packageVersions>\n        <majorNumber>2</majorNumber>\n        <minorNumber>5</minorNumber>\n    </packageVersions>\n    \
-             <status>Active</status>\n"
-        )
+        xml.replace("    <status>", &format!("{appended}    <status>"))
     );
 }
 
@@ -465,9 +481,10 @@ fn record_value(value: XsiValue) -> CustomMetadataValue {
 
 #[test]
 fn a_namespace_declaration_the_root_lacks_is_added_when_a_new_attribute_needs_it() {
-    let xml = format!(
-        "<CustomMetadata xmlns=\"{NAMESPACE}\">\n    <label>L</label>\n</CustomMetadata>\n"
-    );
+    let xml = fs::read_to_string(fixture_path(
+        "retrieved/68.0/customMetadata/Data_Import_Object_Mapping_Set.Default_Object_Mapping_Set.md",
+    ))
+    .expect("the fixture is readable");
     let written = updated!(CustomMetadata, &xml, |record| {
         record
             .values
@@ -475,9 +492,14 @@ fn a_namespace_declaration_the_root_lacks_is_added_when_a_new_attribute_needs_it
     });
     assert_eq!(
         written,
-        format!(
-            "<CustomMetadata xmlns=\"{NAMESPACE}\" xmlns:xsi=\"{XSI}\" xmlns:xsd=\"{XSD}\">\n    <label>L</label>\n    \
-             <values>\n        <field>F__c</field>\n        <value xsi:type=\"xsd:string\">x</value>\n    </values>\n</CustomMetadata>\n"
+        xml.replace(
+            &format!("<CustomMetadata xmlns=\"{NAMESPACE}\">"),
+            &format!("<CustomMetadata xmlns=\"{NAMESPACE}\" xmlns:xsi=\"{XSI}\" xmlns:xsd=\"{XSD}\">")
+        )
+        .replace(
+            "    <protected>true</protected>\n",
+            "    <protected>true</protected>\n    \
+             <values>\n        <field>F__c</field>\n        <value xsi:type=\"xsd:string\">x</value>\n    </values>\n"
         )
     );
 }
@@ -522,22 +544,26 @@ fn a_namespace_declaration_the_root_has_is_not_added_again() {
 
 #[test]
 fn an_xsi_nil_attribute_is_set_and_cleared() {
-    let xml = format!(
-        "<CustomMetadata xmlns=\"{NAMESPACE}\" xmlns:xsi=\"{XSI}\" xmlns:xsd=\"{XSD}\">\n    <label>L</label>\n    <values>\n        \
-         <field>F__c</field>\n        <value xsi:type=\"xsd:string\">x</value>\n    </values>\n</CustomMetadata>\n"
-    );
+    let xml = fs::read_to_string(fixture_path(
+        "retrieved/68.0/customMetadata/Custom_Notification.Elevate_Advert.md",
+    ))
+    .expect("the fixture is readable");
     let nil = updated!(CustomMetadata, &xml, |record| {
         record.values[0].value = Some(value(None, Some("true"), None));
     });
     assert_eq!(
         nil,
         xml.replace(
-            "<value xsi:type=\"xsd:string\">x</value>",
+            "<value xsi:type=\"xsd:string\">USNonElevateCustomers</value>",
             "<value xsi:nil=\"true\"></value>"
         )
     );
     let cleared = updated!(CustomMetadata, &nil, |record| {
-        record.values[0].value = Some(value(Some("xsd:string"), None, Some("x")));
+        record.values[0].value = Some(value(
+            Some("xsd:string"),
+            None,
+            Some("USNonElevateCustomers"),
+        ));
     });
     assert_eq!(cleared, xml);
 }
@@ -556,7 +582,8 @@ fn an_attribute_that_changes_keeps_its_quotes_and_the_attributes_around_it() {
 
 #[test]
 fn updating_twice_with_one_value_is_updating_once() {
-    let xml = class(THREE_VERSIONS);
+    let xml =
+        fs::read_to_string(fixture_path(CUSTOM_SETTINGS_CLASS)).expect("the fixture is readable");
     let mut document = Document::parse(&xml).expect("parses");
     let mut value: ApexClass = document.read().expect("reads");
     value.package_versions.remove(1);
@@ -571,7 +598,10 @@ fn updating_twice_with_one_value_is_updating_once() {
 
 #[test]
 fn a_document_of_another_type_is_refused_and_left_unchanged() {
-    let xml = format!("<ApexTrigger xmlns=\"{NAMESPACE}\"><status>Active</status></ApexTrigger>");
+    let xml = fs::read_to_string(fixture_path(
+        "retrieved/68.0/triggers/TDTM_Account.trigger-meta.xml",
+    ))
+    .expect("the fixture is readable");
     let mut document = Document::parse(&xml).expect("parses");
     let error = document
         .update(&ApexClass::default())
@@ -627,19 +657,21 @@ fn an_empty_root_receives_its_first_children() {
 
 #[test]
 fn new_elements_keep_the_order_of_the_serialized_value() {
-    let xml = class("    <apiVersion>66.0</apiVersion>\n    <status>Active</status>\n");
+    let xml =
+        fs::read_to_string(fixture_path(ACCOUNT_MERGE_CLASS)).expect("the fixture is readable");
     let written = updated!(ApexClass, &xml, |class| {
         class.full_name = Some("N".to_owned());
         class.content = Some("C".to_owned());
         class.package_versions.push(version(1, 2));
     });
+    let appended = "    <packageVersions>\n        <majorNumber>1</majorNumber>\n        <minorNumber>2</minorNumber>\n    </packageVersions>\n";
     assert_eq!(
         written,
-        class(
-            "    <fullName>N</fullName>\n    <content>C</content>\n    <apiVersion>66.0</apiVersion>\n    \
-             <packageVersions>\n        <majorNumber>1</majorNumber>\n        <minorNumber>2</minorNumber>\n    </packageVersions>\n    \
-             <status>Active</status>\n"
+        xml.replace(
+            "    <apiVersion>",
+            "    <fullName>N</fullName>\n    <content>C</content>\n    <apiVersion>"
         )
+        .replace("    <status>", &format!("{appended}    <status>"))
     );
 }
 
@@ -1086,7 +1118,8 @@ fn a_document_parsed_with_larger_limits_is_not_read_or_updated_past_the_typed_re
 
 #[test]
 fn a_document_updated_twice_from_equal_documents_gives_equal_text() {
-    let xml = class(THREE_VERSIONS);
+    let xml =
+        fs::read_to_string(fixture_path(CUSTOM_SETTINGS_CLASS)).expect("the fixture is readable");
     let results: Vec<String> = (0..2)
         .map(|_| {
             updated!(ApexClass, &xml, |class| {
@@ -1132,10 +1165,12 @@ fn a_text_that_does_not_read_back_as_written_is_still_written() {
 
 #[test]
 fn an_empty_list_is_written() {
-    let body = "    <apiVersion>66.0</apiVersion>\n";
-    let written = try_update(body, |class| class.package_versions = Vec::new())
-        .expect("the update is accepted");
-    assert_eq!(written, class(body));
+    let xml = fs::read_to_string(fixture_path(ACCOUNTS_CLASS)).expect("the fixture is readable");
+    let mut document = Document::parse(&xml).expect("the document parses");
+    let mut value: ApexClass = document.read().expect("the document reads");
+    value.package_versions = Vec::new();
+    document.update(&value).expect("the update is accepted");
+    assert_eq!(document.to_xml(), xml);
 }
 
 #[test]

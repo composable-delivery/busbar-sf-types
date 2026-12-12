@@ -5,8 +5,14 @@
 //! 2. Deserializes XML back to structs (roundtrip)
 //! 3. Handles the XML declaration properly
 
+use std::fs;
+
 use busbar_sf_types::traits::XmlSerializable;
 use busbar_sf_types::AccountPlanSettings;
+
+mod fixture_files;
+
+use fixture_files::fixture_path;
 
 #[test]
 fn test_to_metadata_xml_includes_xml_declaration() {
@@ -100,13 +106,11 @@ fn test_from_metadata_xml_deserializes_correctly() {
 
 #[test]
 fn test_from_metadata_xml_handles_false_value() {
-    let xml = r#"<?xml version="1.0" encoding="UTF-8"?>
-<AccountPlanSettings xmlns="http://soap.sforce.com/2006/04/metadata">
-    <enableAccountPlan>false</enableAccountPlan>
-</AccountPlanSettings>"#;
+    let xml = fs::read_to_string(fixture_path("retrieved/68.0/settings/AccountPlan.settings"))
+        .expect("the fixture is readable");
 
     let settings =
-        AccountPlanSettings::from_metadata_xml(xml).expect("Failed to deserialize from XML");
+        AccountPlanSettings::from_metadata_xml(&xml).expect("Failed to deserialize from XML");
 
     assert_eq!(settings.enable_account_plan, Some(false));
 }

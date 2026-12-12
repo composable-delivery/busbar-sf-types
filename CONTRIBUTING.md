@@ -16,7 +16,7 @@ The metadata types in this project benefit from rich documentation. We generate 
 
 - **Categories**: Organize and classify metadata types in `sf-typegen/src/categories.rs`
 - **Overlays**: Add descriptions of types and fields in `sf-typegen/overlays.toml`
-- **Omissions**: State what the declarations lack or get wrong in `sf-typegen/schema/omissions.toml`, each entry with its evidence
+- **Omissions**: State what the declarations lack or get wrong in `sf-typegen/schema/omissions.toml`, each entry with `evidence = "retrieve"` when a document of the retrieved fixtures holds it (a test finds the document; the file names none), and a URL otherwise
 
 See `missing_categories.json` and `missing_overlays.json` for areas that need attention.
 

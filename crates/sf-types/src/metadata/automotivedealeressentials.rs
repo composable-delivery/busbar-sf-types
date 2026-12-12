@@ -96,6 +96,8 @@ pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_auto_agents_pilot",
@@ -105,6 +107,8 @@ pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_automotive_agents",
@@ -114,6 +118,8 @@ pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_automotive_appraisals",
@@ -123,6 +129,8 @@ pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_automotive_cloud",
@@ -132,6 +140,8 @@ pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_automotive_scheduler",
@@ -141,6 +151,8 @@ pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_automotive_service_agents",
@@ -150,6 +162,8 @@ pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_automotive_service_excellence",
@@ -159,6 +173,8 @@ pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_connected_veh_srvcs_cmpnt",
@@ -168,6 +184,8 @@ pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_dealer_essntls_automotive",
@@ -177,6 +195,8 @@ pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_gen_ai_for_auto_pilot",
@@ -186,6 +206,8 @@ pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

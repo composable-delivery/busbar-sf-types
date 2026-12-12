@@ -43,10 +43,14 @@ mod update;
 mod update_error;
 #[cfg(test)]
 mod update_tests;
+#[cfg(feature = "canonical")]
+mod view;
 
 pub use error::DocumentError;
 pub use limits::Limits;
 pub use update_error::UpdateError;
+#[cfg(feature = "canonical")]
+pub(crate) use view::{Child, Element};
 
 pub(crate) use scan::{scan, Sink, Token};
 

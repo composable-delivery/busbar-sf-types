@@ -4,11 +4,14 @@ use super::declared_records::declared_records;
 use super::documents::{self, Documents};
 use super::emit;
 use super::features::{self, Features};
+use super::list_semantics;
 use super::manifest;
 use super::model::{Model, Target, TypeId};
 use super::overlays::{self, Documentation};
+use super::requirement_table::RequirementTable;
 use super::resolution::Program;
 use super::tables;
+use super::text_kinds;
 use super::versions::Versions;
 use super::{
     AdditionsError, CycleExclusion, DeclarationSources, DocumentType, FieldDescriptor, FieldTarget,
@@ -192,6 +195,16 @@ fn declared_items(
     Ok(items)
 }
 
+/// The entries of the inputs that a generated table leaves out, because they name nothing
+/// generated.
+#[derive(Debug, Default)]
+struct Unlisted {
+    /// The entries of the API version history.
+    api_versions: Vec<String>,
+    /// The names of the requirements and baseline files.
+    requirements: Vec<String>,
+}
+
 /// The [`Generation`] of `model`.
 fn describe(
     model: &Model,
@@ -200,7 +213,7 @@ fn describe(
     files_written: Vec<PathBuf>,
     files_removed: Vec<PathBuf>,
     requirements: RequirementsReport,
-    unlisted_api_versions: Vec<String>,
+    unlisted: Unlisted,
 ) -> Generation {
     let path_of = |id: usize| {
         model.types.get(id).map(|t| TypePath {
@@ -247,6 +260,8 @@ fn describe(
                     presence: f.presence,
                     multiplicity: f.multiplicity,
                     target,
+                    list_semantics: list_semantics::of_field(&model.list_semantics, id, f),
+                    text_kind: f.text_kind,
                 }
             })
             .collect();
@@ -305,7 +320,8 @@ fn describe(
         requirements,
         document_types: documents.facts(model),
         unparsed_children: documents.unparsed.clone(),
-        unlisted_api_versions,
+        unlisted_api_versions: unlisted.api_versions,
+        unlisted_requirements: unlisted.requirements,
     }
 }
 
@@ -472,8 +488,8 @@ pub struct Generation {
     /// The generated crate's Cargo `[features]` table: each feature the generator owns,
     /// mapped to the features it enables.
     ///
-    /// The generator owns every module feature, every alias of one, `api-versions` and `full`;
-    /// any other
+    /// The generator owns every module feature, every alias of one, `api-versions`,
+    /// `scratch-org-requirements` and `full`; any other
     /// entry of the manifest's table (`default`, `schemars`, an aggregate such as
     /// `deployments`) is kept as it is and is not listed here. Ownership is by name: an
     /// existing entry whose name the generator computes is rewritten, whoever wrote it, so no
@@ -508,7 +524,10 @@ pub struct Generation {
     ///    declarations the graph after placement is acyclic and nothing merges.
     /// 5. `api-versions` has no module and enables nothing: it compiles the generated
     ///    `version_table.rs` and the hand-written code that reads it.
-    /// 6. `full` enables every module feature after merging, and `api-versions`.
+    /// 6. `scratch-org-requirements` has no module and enables nothing: it compiles the
+    ///    generated `requirement_table.rs` and the hand-written code that reads it.
+    /// 7. `full` enables every module feature after merging, `api-versions` and
+    ///    `scratch-org-requirements`.
     pub features: BTreeMap<String, BTreeSet<String>>,
     /// Every field generated as `serde_json::Value`, with the reason, ordered by owner and
     /// field.
@@ -544,6 +563,12 @@ pub struct Generation {
     /// field as `Type: field` and an enum value as `Enum: value`. Empty without a history. See
     /// [`DeclarationSources::with_api_versions`].
     pub unlisted_api_versions: Vec<String>,
+    /// Every name that the baseline file or the `types` of the requirements file lists and that
+    /// is the Salesforce name of no generated component or settings type, which the generated
+    /// requirement table therefore leaves out, in ascending order. Empty without both files.
+    /// See [`DeclarationSources::with_requirements`] and
+    /// [`DeclarationSources::with_baseline`].
+    pub unlisted_requirements: Vec<String>,
 }
 
 impl DeclarationSources {
@@ -713,7 +738,9 @@ impl DeclarationSources {
     {
         let overlays = overlays::read(self.overlays())?;
         let program = Program::read(self)?;
-        let (model, cycle_exclusions) = self.build_model(&program)?;
+        let (mut model, cycle_exclusions) = self.build_model(&program)?;
+        model.list_semantics =
+            list_semantics::resolve(&model, self.registry(), self.registry_presets())?;
         if self.checks_categories() {
             tables::check_categories(&model)?;
         }
@@ -731,6 +758,12 @@ impl DeclarationSources {
                 source: std::io::Error::other(e.to_string()),
             })?;
         let versions = Versions::new(self.api_versions(), &api_version)?.table(&model.types);
+        let requirement_table = RequirementTable::of(
+            self.requirements(),
+            self.baseline(),
+            self.registry(),
+            &model.types,
+        );
         let declared = declared_items(&model, &api_version)?;
         let documents = self
             .registry()
@@ -746,7 +779,10 @@ impl DeclarationSources {
             &declared,
             &documents.types,
             &api_version,
-            &versions,
+            emit::Tables {
+                versions: &versions,
+                requirements: &requirement_table,
+            },
         );
         let emitted = format_files(output.source_dir(), emitted, &format)?;
         let manifest = manifest
@@ -793,7 +829,10 @@ impl DeclarationSources {
             files_written,
             files_removed,
             requirements,
-            versions.lacking,
+            Unlisted {
+                api_versions: versions.lacking,
+                requirements: requirement_table.unlisted,
+            },
         ))
     }
 
@@ -807,7 +846,7 @@ impl DeclarationSources {
         let mut categorizer = self.categorizer()?;
         let mut excluded: BTreeMap<String, CycleExclusion> = BTreeMap::new();
         loop {
-            let model = Model::build(program, categorizer.clone(), self.registry())?;
+            let mut model = Model::build(program, categorizer.clone(), self.registry())?;
             let culprits = cycle_culprits(&model);
             let names: BTreeSet<String> = culprits
                 .into_iter()
@@ -819,6 +858,7 @@ impl DeclarationSources {
                 })
                 .collect();
             if names.is_empty() {
+                text_kinds::apply(&mut model, self.text_kinds(), self.documentation_pages())?;
                 return Ok((model, excluded.into_values().collect()));
             }
             categorizer = categorizer.without(&names);
@@ -878,7 +918,9 @@ impl DeclarationSources {
         describes: &[(SObjectApi, &DescribeSObject)],
     ) -> Result<(Vec<TypeDescriptor>, Vec<DeclaredRecord>), GenerationError> {
         let program = Program::read(self)?;
-        let (model, _) = self.build_model(&program)?;
+        let (mut model, _) = self.build_model(&program)?;
+        model.list_semantics =
+            list_semantics::resolve(&model, self.registry(), self.registry_presets())?;
         let features = Features::of(&model)?;
         let records = declared_records(&model, describes)
             .into_iter()
@@ -893,7 +935,7 @@ impl DeclarationSources {
                 Vec::new(),
                 Vec::new(),
                 RequirementsReport::default(),
-                Vec::new(),
+                Unlisted::default(),
             )
             .types,
             records,
@@ -1105,6 +1147,14 @@ pub enum GenerationError {
     /// The omissions do not apply to the declarations and the additions.
     #[error(transparent)]
     Omissions(#[from] OmissionsError),
+    /// A child type of the registry or of a preset states a set that the declarations do not
+    /// hold, or two statements give one list different keys.
+    #[error(transparent)]
+    ListSemantics(#[from] list_semantics::ListSemanticsError),
+    /// An entry of the text kinds names no string field of the declarations, or a page of a
+    /// type that has no reference page.
+    #[error(transparent)]
+    TextKinds(#[from] text_kinds::TextKindsError),
     /// The API version history does not apply to the generation.
     #[error(transparent)]
     ApiVersions(#[from] SupportedVersionsError),

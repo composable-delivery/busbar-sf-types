@@ -22,6 +22,38 @@ pub struct RegistryFile {
     pub child_types: BTreeMap<String, String>,
 }
 
+/// A [`RegistryFile`] offered beside the registry, with the name it is known by.
+///
+/// The name is the file name of the preset in messages.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RegistryPreset {
+    name: String,
+    file: RegistryFile,
+}
+
+impl RegistryPreset {
+    /// A preset called `name` holding `file`.
+    #[must_use]
+    pub fn new(name: impl Into<String>, file: RegistryFile) -> Self {
+        Self {
+            name: name.into(),
+            file,
+        }
+    }
+
+    /// The name of the preset.
+    #[must_use]
+    pub fn name(&self) -> &str {
+        &self.name
+    }
+
+    /// The registry file of the preset.
+    #[must_use]
+    pub fn file(&self) -> &RegistryFile {
+        &self.file
+    }
+}
+
 /// One type, top-level or child: `MetadataType` of `types.ts`.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]

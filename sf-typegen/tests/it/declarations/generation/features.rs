@@ -260,13 +260,17 @@ fn full_enables_every_module_feature_after_merging_and_api_versions() {
             .iter()
             .map(|m| m.feature.clone())
             .collect();
-        assert!(!wanted.contains("api-versions"), "{case}: no module has it");
-        wanted.insert("api-versions".to_owned());
+        for feature in ["api-versions", "scratch-org-requirements"] {
+            assert!(!wanted.contains(feature), "{case}: no module has {feature}");
+            wanted.insert(feature.to_owned());
+        }
         assert_eq!(enables(&generated.generation, "full"), &wanted, "{case}");
-        assert!(
-            enables(&generated.generation, "api-versions").is_empty(),
-            "{case}"
-        );
+        for feature in ["api-versions", "scratch-org-requirements"] {
+            assert!(
+                enables(&generated.generation, feature).is_empty(),
+                "{case}: {feature}"
+            );
+        }
     }
 }
 

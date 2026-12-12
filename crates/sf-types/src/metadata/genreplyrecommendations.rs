@@ -106,6 +106,8 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_ai_reply_recommendations",
@@ -115,6 +117,8 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_gen_reply_recommendations",
@@ -124,6 +128,8 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_proactive_service_replies",
@@ -133,6 +139,8 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_service_einstein_gpt_grounding",
@@ -142,6 +150,8 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_service_replies_auto_translate",
@@ -151,6 +161,8 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_service_replies_capability_for_sa",
@@ -160,6 +172,8 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_service_replies_pause",
@@ -169,6 +183,8 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_service_replies_voice_for_sa",
@@ -178,6 +194,8 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "hide_sr_post_button",
@@ -187,6 +205,8 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_multi_intent_for_sr",
@@ -196,6 +216,8 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "enable_service_einstein_gpt_email_gen",
@@ -205,6 +227,8 @@ pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descripto
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::Boolean,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],

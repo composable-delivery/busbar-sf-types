@@ -34,6 +34,8 @@ pub(crate) static DIGITAL_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "content",
@@ -43,6 +45,8 @@ pub(crate) static DIGITAL_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_name",
@@ -52,6 +56,8 @@ pub(crate) static DIGITAL_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "file_path",
@@ -61,6 +67,8 @@ pub(crate) static DIGITAL_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "format",
@@ -70,6 +78,8 @@ pub(crate) static DIGITAL_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescript
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -137,6 +147,8 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "description",
@@ -146,6 +158,8 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "digital_experience_folder_shares",
@@ -155,6 +169,8 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DIGITAL_EXPERIENCE_FOLDER_SHARES_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "label",
@@ -164,6 +180,8 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "modules",
@@ -173,6 +191,8 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DIGITAL_EXPERIENCE_MODULE_COLLECTION_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "space_resources",
@@ -182,6 +202,8 @@ pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &DIGITAL_EXPERIENCE_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -224,6 +246,8 @@ pub(crate) static DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "shared_with",
@@ -233,6 +257,8 @@ pub(crate) static DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR: crate::descriptor:
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &SHARED_WITH_DESCRIPTOR,
                 )),
+                list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -266,6 +292,8 @@ pub(crate) static DIGITAL_EXPERIENCE_FOLDER_SHARES_DESCRIPTOR: crate::descriptor
             target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                 &DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR,
             )),
+            list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,
@@ -307,6 +335,8 @@ pub(crate) static DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "module_config",
@@ -316,6 +346,8 @@ pub(crate) static DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
             },
             crate::descriptor::FieldDescriptor {
                 rust_name: "status",
@@ -325,6 +357,8 @@ pub(crate) static DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR: crate::descriptor::TypeD
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &MANAGED_CONTENT_SPACE_MODULE_STATUS_ENUM_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
             },
         ],
         declared_values: &[],
@@ -358,6 +392,8 @@ pub(crate) static DIGITAL_EXPERIENCE_MODULE_COLLECTION_DESCRIPTOR:
         target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
             &DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR,
         )),
+        list_semantics: Some(crate::descriptor::ListSemantics::Unclassified),
+        text_kind: None,
     }],
     declared_values: &[],
     registry_type_name: None,
@@ -451,6 +487,8 @@ pub(crate) static SHARED_WITH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             presence: crate::descriptor::Presence::Required,
             multiplicity: crate::descriptor::Multiplicity::One,
             target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
         }],
         declared_values: &[],
         registry_type_name: None,

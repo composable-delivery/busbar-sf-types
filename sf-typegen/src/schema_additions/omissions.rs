@@ -12,6 +12,12 @@ use std::collections::{BTreeMap, BTreeSet};
 /// `anyType`, and is recorded by [`Omissions::xsi_value_elements`].
 pub const XSI_VALUE_TYPE: &str = "XsiValue";
 
+/// The `evidence` of an entry that a document of the retrieved fixtures proves.
+///
+/// The evidence names no document. The crate's `committed_omissions` test searches the
+/// retrieve for one that holds what the entry declares, and fails when none does.
+pub const RETRIEVE_EVIDENCE: &str = "retrieve";
+
 /// The name of the type as the additions declare it.
 fn declared_type(type_name: &str) -> &str {
     if type_name == XSI_VALUE_TYPE {
@@ -26,17 +32,19 @@ fn declared_type(type_name: &str) -> &str {
 ///
 /// The file is TOML, read by [`from_toml`](Self::from_toml). Each entry is a table of an array
 /// named for what it declares, and each has an `evidence` string that says where the thing was
-/// observed: a path relative to the repository, or a Salesforce API version and document type.
-/// The reader does not open the path; the crate's `committed_omissions` test does, for the
-/// committed file. An evidence that is not a path, such as the URL of a file in a public
-/// repository, is a source note this repository does not check. A correction of a type that no document holds states a `reference` in place of an
-/// `evidence`, as described below.
+/// observed. The evidence [`RETRIEVE_EVIDENCE`] (`"retrieve"`) says that a document of the
+/// retrieved fixtures holds it. It names no document: the crate's `committed_omissions` test
+/// searches the retrieve for one that holds what the entry declares, so the file names no
+/// component of any org. Any other evidence, such as the URL of a file in a public
+/// repository, is a source note this repository does not check, for a thing no document of
+/// the retrieve holds. A correction of a type that no document holds states a `reference` in
+/// place of an `evidence`, as described below.
 ///
 /// ```toml
 /// [[type]]                      # a type no source declares
 /// name = "ExampleParameter"
 /// base = "Metadata"
-/// evidence = "crates/sf-types/tests/fixtures/example.parameter-meta.xml"
+/// evidence = "retrieve"
 ///
 /// [[type.element]]              # an element of that type
 /// name = "value"
@@ -69,7 +77,7 @@ fn declared_type(type_name: &str) -> &str {
 /// type = "ExampleConfigs"       # the type documents hold
 /// optional = true
 /// list = false
-/// evidence = "crates/sf-types/tests/fixtures/example.bundle-meta.xml"
+/// evidence = "retrieve"
 /// ```
 ///
 /// The `name` of an element or an attribute, in `[[type.element]]`, `[[type.attribute]]`,
@@ -89,7 +97,7 @@ fn declared_type(type_name: &str) -> &str {
 /// shape the source declares only makes the element optional: it corrects a source that
 /// declares the element required when documents omit it. The declared type is compared as the
 /// generator resolves it, not as text, so `declared = "number"` with `type = "int"` keeps the
-/// type of an element that an addition makes an `int`. Its `evidence` is a document that holds
+/// type of an element that an addition makes an `int`. What proves it is a document that holds
 /// an element named for the `on` type without a value of the element (the element is absent,
 /// or states `xsi:nil="true"`), and the generator refuses the entry
 /// once the source declares the element optional, with `?` or with a `null` or `undefined`
@@ -105,7 +113,7 @@ fn declared_type(type_name: &str) -> &str {
 /// type = "ExampleStatus"
 /// optional = true
 /// list = false
-/// evidence = "crates/sf-types/tests/fixtures/example.cls-meta.xml"
+/// evidence = "retrieve"
 /// ```
 ///
 /// A `[[correction]]` of a type that no metadata document holds, such as the argument of an
@@ -136,7 +144,7 @@ fn declared_type(type_name: &str) -> &str {
 /// ```toml
 /// [[type]]
 /// name = "ExampleConfig"
-/// evidence = "crates/sf-types/tests/fixtures/example.bundle-meta.xml"
+/// evidence = "retrieve"
 ///
 /// [[type.attribute]]            # <ExampleConfig targets="...">
 /// name = "targets"
@@ -156,7 +164,7 @@ fn declared_type(type_name: &str) -> &str {
 /// name = "fqn"
 /// type = "string"
 /// optional = true
-/// evidence = "crates/sf-types/tests/fixtures/example.bundle-meta.xml"
+/// evidence = "retrieve"
 /// ```
 ///
 /// An element, or an element of a type, whose `type` is [`XSI_VALUE_TYPE`] (`"XsiValue"`)
@@ -167,13 +175,13 @@ fn declared_type(type_name: &str) -> &str {
 /// A `[[settings_member]]` names a component that an org deploys as a member of the type
 /// `Settings` although the registry lists a type of the component's name. Without the entry
 /// the generator takes the component for one of that registry type, in a directory of its
-/// own. The `type` ends in `Settings`, and the `evidence` is a file an org returned in the
-/// directory `settings`, named for the member, whose root element is the type.
+/// own. The `type` ends in `Settings`, and what proves the entry is a file an org returned in
+/// the directory `settings`, named for the member, whose root element is the type.
 ///
 /// ```toml
 /// [[settings_member]]           # settings/Example.settings, with the root ExampleSettings
 /// type = "ExampleSettings"
-/// evidence = "crates/sf-types/tests/fixtures/settings/Example.settings"
+/// evidence = "retrieve"
 /// ```
 ///
 /// Entries are merged into the declarations by the code that merges [`SchemaAdditions`], after

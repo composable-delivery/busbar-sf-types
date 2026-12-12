@@ -20,7 +20,7 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 - **Settings types.** 47 types that implemented `SettingsType` in 0.0.1 do not, and `ScratchOrgSettings` has no field for 13 of them. An implementation of `SettingsType` outside the crate must state `MEMBER_NAME`. See [settings](#breaking-settings-types).
 - **Packaging records.** `PackageInstallRequest` and `SubscriberPackageVersion` have every field as an `Option` of a typed value, and `PackageInstallRequest` cannot be serialized. See [packaging](#breaking-packageinstallrequest-and-subscriberpackageversion).
 - **Decimal numbers in JSON.** A `Decimal` field is written to JSON as a string (`"apiVersion": "53.0"`) and is read from a string; 0.0.1 wrote and read a JSON number.
-- **Smaller removals.** `schema_registry::all_schema_types` is removed, and 7 structs do not implement `Default`. See [smaller changes](#breaking-smaller-changes).
+- **Smaller removals.** `schema_registry::all_schema_types` is removed, and 12 structs do not implement `Default`. See [smaller changes](#breaking-smaller-changes).
 
 ## New
 
@@ -29,10 +29,14 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 - `descriptor::undeclared_elements`, `undeclared_values` and `nil_required_elements` check the text of a document against a type without deserializing it (no feature).
 - `dyn_component` parses, strictly parses and updates a document as the type a string names (`dyn-component`).
 - `registry` is the metadata type registry of Salesforce's source-deploy-retrieve library: directory, suffix, child types and strategies of each metadata type (`registry`).
+- `canonical` reads a document against its type in a canonical form and gives BLAKE3 digests that two copies of one component share however each is formatted (`canonical`).
 - The strict checks can be made as the API version a package states, 66.0 to 68.0 (`api-versions`).
+- A Metadata API component states the scratch org features and settings that Salesforce's Metadata Coverage Report names for it, and the types an org with no added feature supports (`scratch-org-requirements`).
+- `descriptor::OrgSupport` reads one org's `describeMetadata` result and list of settings components, and names the types of a set that the org does not declare (`metadata_api` with `registry`).
 - `sobjects` holds typed records of ten standard objects, each with its field facts (`sobject-…`, one feature for each object).
 - `record_id::RecordId` and `record_id::KeyPrefix` are checked record IDs and key prefixes (no feature).
 - `values` holds checked values: `DurationDays` and `Features` (no feature), `Username`, `OrgName` and `TextPattern` (`text-pattern`), `Origin` (`origin`).
+- `text` holds the types of a string field whose text is the name of an object, the path of a field or a formula: `ObjectName`, `FieldPath` and `Formula` (no feature).
 - `temporal_value::TemporalValue`, `xsi_value::XsiValue` and `declared_enum::DeclaredEnum` are the types of a date field, of an element that states its `xsi:type`, and the trait of every generated enum.
 - `component::WithContent` gives the `content` of a component whose body is a file, such as `ApexClass`.
 - 953 types are added, and the doc comment of 711 types links to the type's page of the Metadata API Developer Guide.
@@ -66,13 +70,16 @@ A type's module is chosen by which components use it. Import a type from the cra
 | a number the schema does not type, such as those of the packaging records | `f64` | `f64` |
 | a field declared as a JavaScript `Date` | `serde_json::Value` | `temporal_value::TemporalValue` |
 | `CustomMetadataValue::value` | `Option<serde_json::Value>` | `Option<xsi_value::XsiValue>` |
+| a string its reference page states is the name of an object, the path of a field or a formula | `String` | `text::ObjectName`, `text::FieldPath` or `text::Formula`: `CustomField::reference_to` is `Option<ObjectName>` |
 | the fields of the types a struct extends | absent, except `full_name` on 14 types | fields of the struct: `full_name: Option<String>` on every component, `content` on a component with content |
 
 A `Decimal` keeps the scale a document wrote: `53.0` is written back as `53.0` and `53` as `53`. Make one with `"66.0".parse()`. In JSON it is a string, and a JSON number is not read; its JSON Schema is a string with a pattern.
 
 A `TemporalValue` is a calendar date, a timestamp or a time of day, because the declarations write all three as `Date`. `date()`, `timestamp()` and `time()` return the `jiff` value when the field holds that kind, and the value is written back as the text it was read from. Make one with `parse()` or `From` a `jiff::civil::Date`, `jiff::Timestamp` or `jiff::civil::Time`.
 
-An `XsiValue` holds the `xsi:type`, `xsi:nil` and text of an element; `as_str()`, `as_bool()`, `as_i32()`, `as_f64()`, `as_date()` and `as_timestamp()` read it. `QuickActionParametersTranslation::value` and `ReportBlockInfo::block_id` hold one too. A component that holds one declares the `xsi` and `xsd` namespaces on its root element when the written document uses them (`MetadataType::XSI_NAMESPACES`); 0.0.1 never declared them.
+An `XsiValue` holds the `xsi:type`, `xsi:nil` and text of an element; `as_str()`, `as_bool()`, `as_i32()`, `as_f64()`, `as_date()` and `as_timestamp()` read it. `XsiValue::string`, `boolean`, `int`, `double`, `date`, `date_time` and `nil` build one from a typed argument, written as an org writes it: a double as `42.0`, a date and time in UTC as `2026-01-31T12:30:00.000Z`. `QuickActionParametersTranslation::value` and `ReportBlockInfo::block_id` hold one too. A component that holds one declares the `xsi` and `xsd` namespaces on its root element when the written document uses them (`MetadataType::XSI_NAMESPACES`); 0.0.1 never declared them.
+
+An `ObjectName` is an API name: an ASCII letter, then ASCII letters, digits and `_`. A `FieldPath` is two API names joined by one `.`, and `object()` and `field()` return the two. Make either with `parse()` or `TryFrom<String>`; a text of another form is refused with a `ParseObjectNameError` or a `ParseFieldPathError` that holds the text, and a document whose element holds one is not read. Neither has a `Default`. A `Formula` accepts every text and is made with `From` a `&str` or a `String`. Read any of the three with `as_str()` and compare it with a `&str`. In JSON and in XML each is the string it was. 17 fields have one of these types, listed in `sf-typegen/schema/text-kinds.toml`: the object of a lookup field, of an object permission, of a quick action, of a report type and of the four record elements of a flow; the field of a field permission and the two fields of a roll-up summary; and the formula of a field, a validation rule, a workflow rule and a workflow field update.
 
 64 fields are still `serde_json::Value`: 52 in `packaging`, where the declarations give no type, and 12 in seven category modules.
 
@@ -97,6 +104,7 @@ In both versions a field the declarations give as optional is an `Option`, and a
 |---|---|---|
 | one generated enum | the enum's first declared value | refused: ``missing field `status` `` |
 | a string, boolean, number, struct or list | the type's `Default` | the type's `Default` |
+| a string that is now a `text::ObjectName` or a `text::FieldPath` | the empty string | refused |
 | a date | `serde_json::Value::Null` | refused |
 
 An `ApexTrigger` document without `<status>` read as `Inactive` in 0.0.1 and is refused in 0.0.2. The enums still derive `Default`, and a required struct that is absent still reads as its `Default`, which holds the first declared value of each required enum in it.
@@ -112,8 +120,11 @@ A required field whose element documents omit is declared optional from the docu
 | `EmployeeUserSettings::email_encoding`, `profile` | `String` | `Option<String>` |
 | `IdentityProviderSettings::certificate_name` | `String` | `Option<String>` |
 | `ProfilePasswordPolicy::profile`, `ProfileSessionSetting::profile` | `String` | `Option<String>` |
+| `ReportType::base_object` | `String` | `Option<ObjectName>` |
 
-Seven structs that derived `Default` in 0.0.1 do not in 0.0.2, six of them because they hold a required date: `RuleDefinition`, `DeployMessage`, `DeployResult`, `FileProperties`, `InboundCertificate`, `TimeSheetTemplate` and `ApiSchemaTypes`.
+An org returns some report types with the empty element `<baseObject></baseObject>`, which reads as `None`.
+
+Eleven structs that derived `Default` in 0.0.1 do not in 0.0.2. Six hold a required date: `RuleDefinition`, `DeployMessage`, `DeployResult`, `FileProperties`, `InboundCertificate` and `TimeSheetTemplate`. Four hold a required object name or field path, which has no `Default`: `ProfileObjectPermissions`, `ProfileFieldLevelSecurity`, `PermissionSetObjectPermissions` and `PermissionSetFieldPermissions`. The eleventh is `ApiSchemaTypes`.
 
 ## Breaking: traits and errors
 
@@ -162,7 +173,7 @@ A refusal is an `XmlError::Deserialize`. To read under other bounds, parse with 
 | `ai-dev` | `ai`, `bots`, `discovery` | `ai`, `bots`, `cganalytics` |
 | `industry-dev` | `industries`, `servicecloud`, `commerce`, `lifesciences` | `industries`, `servicecloud`, `commerce`, `industriesunifiedinventory` |
 | `packaging` | `packaging::packages` | `packaging::packages`, and the dependency `secrecy`; `packaging::bundles` and `packaging::versions` are behind `packagebundles` and `packageversions` |
-| `full` | every category, and the module `uncategorized` | every category, `settings`, `scratch-org-settings`, `packaging` and `api-versions`. It does not enable `dyn-component`, `registry`, `schemars`, `text-pattern`, `origin` or any `sobject-…` feature |
+| `full` | every category, and the module `uncategorized` | every category, `settings`, `scratch-org-settings`, `packaging`, `api-versions` and `scratch-org-requirements`. It does not enable `dyn-component`, `registry`, `schemars`, `text-pattern`, `origin` or any `sobject-…` feature |
 | `schemars` | `JsonSchema` on every type and `schema_registry` | the same; `schema_registry::all_schema_types` is removed |
 
 What to change: replace a removed feature by the feature of the module that holds the type in 0.0.2, which `descriptor::Described::DESCRIPTOR` states as `feature()`, and replace `settings` by `scratch-org-settings` where `ScratchOrgSettings` or a settings type of a category module is used.
@@ -232,7 +243,7 @@ A `sobjects::Picklist` holds a listed value of its enum or the text an org retur
 |---|---|---|
 | `schema_registry::all_schema_types()` | the names `schema_for_type` accepts | removed; `descriptor::catalog().types()` lists the enabled types |
 | `schema_registry::schema_for_type` | by type name | by Rust name, or `module::Name` for a name two modules share |
-| Struct derives | `Debug, Clone, Serialize, Deserialize, Default` | the same and `PartialEq`, except the seven structs without `Default` named under [required fields](#breaking-required-and-optional-fields) |
+| Struct derives | `Debug, Clone, Serialize, Deserialize, Default` | the same and `PartialEq`, except the eleven structs without `Default` named under [required fields](#breaking-required-and-optional-fields) |
 | docs.rs | built with every feature | built with every feature but `schemars`, whose derives take the build past the memory docs.rs allows |
 
 ## New: `document`, a metadata document as written
@@ -260,6 +271,8 @@ Every generated type implements `descriptor::Described`, whose `DESCRIPTOR` is a
 | `TypeDescriptor::registry_type_name()`, `settings_member()` | the registry type whose entry describes the type's document, and the member name of a settings type |
 | `TypeKind` | `MetadataComponent`, `Settings`, `MetadataBase`, `NestedValue`, `Enum`, `ToolingRecord`, `Index` |
 | `FieldDescriptor` | a field's Rust name, wire name, `Presence`, `Multiplicity` and `FieldTarget` |
+| `FieldDescriptor::list_semantics()` | for a list, its `ListSemantics`: `Set { keys }`, `Ordered`, or `Unclassified` where no source states which |
+| `FieldDescriptor::text_kind()` | for a string field its reference page states the kind of, its `TextKind`: `ObjectName`, `FieldPath` or `Formula` |
 | `descriptor::catalog()` | a `Catalog`: `types()`, `types_named(&str)`, `modules()`, `features()` of the enabled build |
 | `TypeDescriptor::new` and the `with_…` functions | a descriptor for a type outside the crate |
 
@@ -302,6 +315,34 @@ The types are those of one API version, 68.0. With `api-versions`, a check takes
 | `UndeclaredElement::version()`, `declared_in()`, and the same on `UndeclaredValue` | the version checked, and the versions known to declare what was reported |
 | `descriptor::UnsupportedApiVersionError`, in `XmlError::UnsupportedApiVersion` and `ParseComponentError::UnsupportedApiVersion` | the refusal of a version outside `SUPPORTED_API_VERSIONS` |
 
+## New: `scratch-org-requirements`, what a type needs of a scratch org
+
+With `scratch-org-requirements`, a Metadata API component states what two committed files say about it: the sample scratch org definitions of Salesforce's Metadata Coverage Report, and the types an org with no added feature supports. `full` enables the feature, which adds items and changes none.
+
+A requirement applies to a component or settings type only. Any other type (a nested value type, an enum, an abstract base, a Tooling record, an index, or a type with no Salesforce name) is `NotAComponent`. A sample definition is a set of features with which the report shows the component. It is sufficient by that report and is not shown to be minimal. Only the keys of its `settings` object are held, not their values. A component or settings type that neither file states anything for is `NotStated`, which does not say that it needs nothing.
+
+| Item | Is |
+|---|---|
+| `TypeDescriptor::scratch_org_requirement()` | a `ScratchOrgRequirement`, found by the type's Salesforce name |
+| `descriptor::ScratchOrgRequirement` | `NotAComponent` (the type is not deployed on its own, so no requirement applies), `Baseline` (an org with no added feature supports the component, which takes precedence over a sample definition), `Sample(SampleDefinition)` or `NotStated`; `#[non_exhaustive]` |
+| `descriptor::SampleDefinition` | the sorted `features()` and `settings()` (keys only) of a sample definition |
+| `descriptor::ScratchOrgRequirements::of(types)` | the union over a set of types: `features()`, `settings()`, and the Salesforce names `not_stated()`; a `NotAComponent` type adds nothing |
+| `descriptor::requirement_sources()`, `baseline_sources()`, and `descriptor::RequirementSource` | the API version and label of each source of the two files |
+
+Without either file the generator writes an empty table, and every component or settings type is `NotStated`.
+
+A folder type (`DashboardFolder`, `DocumentFolder`, `EmailFolder`, `EmailTemplateFolder`, `ReportFolder`) deploys with the type whose components it holds, but neither file names it: the coverage report lists it among the types with no definition. The generator reads which type a folder type holds from the registry of its sources (`folderContentType`), and the table gives the folder type the requirement of that type: baseline if that type is baseline, the same sample definition if it has one, otherwise nothing. A statement for the folder type's own name in the baseline or among the `types` of the requirements file takes precedence. Without a registry in the sources, every type is looked up under its own name. With the committed files, the five folder types are baseline, as `Dashboard`, `Document`, `EmailTemplate` and `Report` are.
+
+## New: `descriptor::OrgSupport`, what an org declares
+
+With `metadata_api` and `registry`, `OrgSupport::new(&DescribeMetadataResult, &[FileProperties])` reads the names that two results of one org list: the result of `describeMetadata`, and the result of `listMetadata` for the type `Settings`. It reads the type level only: a field that a type declares and the org lacks is not checked, and `Declared` does not say that a deploy succeeds, because dependencies, limits and permissions are not read. `full` enables `metadata_api` and not `registry`, so the module needs `registry` beside it.
+
+| Item | Is |
+|---|---|
+| `OrgSupport::of(&TypeDescriptor)` | a `Support`: a component is `Declared` when its Salesforce name is an `xml_name` or a `child_xml_names` entry of the describe; a folder type is `Declared` when the type whose components it holds (the registry's `folder_content_type`) is such a name, because a describe lists the type stored in folders and not its folder type; a settings type is `Declared` when the list has a component whose `full_name` is its `settings_member()`, and with an empty list every settings type is `NotDeclared` |
+| `descriptor::Support` | `Declared`, `NotDeclared`, or `NotAComponent` (the type is not a component or settings type, or has no Salesforce name, so the describe result and the list of settings components do not speak about it); `#[non_exhaustive]` |
+| `OrgSupport::not_declared(types)` | the Salesforce names of the types of a set that are `NotDeclared`, sorted, with no repeat |
+
 ## New: `registry`, the metadata type registry
 
 With `registry`, the module holds one `RegisteredType` for each type of `metadataRegistry.json` of Salesforce's source-deploy-retrieve library, at the commit `registry::SOURCE_COMMIT`.
@@ -316,6 +357,27 @@ With `registry`, the module holds one `RegisteredType` for each type of `metadat
 | the child components inside a parent's document | `child_components` |
 
 A `RegisteredType` states `name()`, `directory_name()`, `suffix()`, `in_folder()`, `folder_type()`, `children()`, the strategies `adapter()`, `transformer()`, `decomposition()` and `recomposition()`, and `descriptor()`, the generated type of the same name. The module names the strategies; it does not resolve files or convert between formats.
+
+## New: `canonical`, the canonical form of a document and its digests
+
+With `canonical`, `canonical::digest(&Document, &TypeDescriptor, &Options)` reads a document against its type and returns `Digests`.
+
+| Item | Is |
+|---|---|
+| `Digests::ordered()` | the digest of the form with each unclassified list in document order |
+| `Digests::order_free()` | the digest of the form with the items of each unclassified list sorted |
+| `Digests::unclassified()` | each unclassified list of more than one item, by schema path |
+| `Digests::basis()`, `canonical::basis` | the digest of what the others depend on besides the document: the form's version, the facts of the type's descriptors, and the options |
+| `Digests::compare` | a `Comparison`: `Same`, `Different`, `SameUpToOrder` naming the lists whose order differs, or `DifferentBasis` |
+| `digest_children`, `child_element_names` | the digests of each child component a parent's document holds, and the elements that hold them |
+| `Options::leave_out`, `Options::substitute` | a form without an element, and a form with a field's text replaced by what a `Normalizer` returns |
+| `canonical::write` | the canonical text, for reading while debugging |
+
+Formatting, the order of differently named elements, namespace prefixes, CDATA sections and the lexical forms of one boolean or number do not change a digest. An element or value the type does not declare is an `Error` that lists every `Problem` by path.
+
+A list is a set, whose order does not count, only where a source states it: 44 lists, from the `uniqueIdElement` of a child type in the registry or its beta permission set preset, and from the child types the registry has written as files of their own. The generator reads them from those two files.
+
+Digests made by two builds of the crate, or with two sets of options, are compared only where `Digests::basis()` is equal.
 
 ## New: `sobjects`, `record_id` and `values`
 
@@ -384,7 +446,7 @@ Retrieves of one org at API 66.0, 67.0 and 68.0 hold documents that the TypeScri
 | | 0.0.1 | 0.0.2 |
 |---|---|---|
 | Generated types | 2296 | 3214 |
-| Cargo features | 98 | 223 |
+| Cargo features | 98 | 224 |
 | Types implementing `MetadataType` | 1537 | 1001 |
 | Types no longer generated | 35 | |
 | Types added | | 953 |
@@ -402,7 +464,7 @@ Retrieves of one org at API 66.0, 67.0 and 68.0 hold documents that the TypeScri
 
 ## Features
 
-New (142): `accesspropagation`, `accountingsubledgergrowthedition`, `accountplans`, `actionableeventorchestration`, `admissionsconnectuser`, `advanceddecisiontable`, `agentforceforhealthcloudaddon`, `agentforceforpartnersonwhatsapp`, `api-versions`, `api_schema_types`, `assetconnectedservices`, `assetscheduling`, `associationengine`, `automotivedealeressentials`, `b2bcommerce`, `b2bloyaltymanagement`, `b2ccommercegmv`, `b2cloyaltymanagementplus`, `benefitmanagement`, `billingadvanced`, `brandkit`, `brokerage`, `businessrulesengine`, `byotexternaltelephonyplatformlicense`, `caseclassification`, `cganalytics`, `channelpartnerinventory`, `chatbot`, `chatteranswers`, `claimmgmtfoundation`, `clausemanagement`, `commercebuyermessaging`, `commercerlmsubscription`, `commonprm`, `commsb2cserviceconsole`, `commscloud`, `communities`, `configmanagement`, `consentbannersettings`, `consumergoods`, `contextservice`, `crmuser`, `customerservicecatalog`, `datamaskuser`, `dataprivacy`, `dealintelligence`, `delegateaccess`, `digitalassetmanagement`, `digitalinsuranceclaimmanagement`, `disclosureframework`, `dyn-component`, `eanduagentforce`, `eanducoretimesheetservice`, `easytrialheaderallowed`, `educationcloud`, `einsteinassistant`, `einsteincommanderpilotfeature`, `einsteindocreader`, `einsteinforfinancialservices`, `embeddedaiformfg`, `emergencymanagement`, `employeemanagement`, `enablement`, `enforceomatic`, `eventlogfile`, `fieldservicemobileextension`, `financialservices`, `financialservicesuser`, `fleetmanagement`, `fslmpsettingsdeployment`, `genaiassessmentquestions`, `genreplyrecommendations`, `globalconsent`, `globalpromotionsmgmtbasic`, `healthcloudstarter`, `highscaleorders`, `industriesepcmvpnext`, `industriesfieldservice`, `industriesmanufacturing`, `industriesunifiedinventory`, `insurancebrokerage`, `interactionplatformpilot`, `inventoryallocation`, `inventoryreplenishment`, `licensingsettings`, `liveagent`, `marketingappextaction`, `materialityassessment`, `mediaanalytics`, `mediacloud`, `metadata_api`, `mfgserviceconsole`, `multichannelnotificationsfeature`, `mutualauthentication`, `networksecurity`, `nftcloudentities`, `objectlinking`, `omnistudioorgperm`, `orchestration`, `origin`, `packagebundles`, `packageversions`, `pardotadvanced`, `platformcompute`, `ratemanagement`, `rebateandaccrualmgmtadvncd`, `recordlifecyclecompanion`, `referralmanagement`, `referralmarketing`, `registry`, `regulatorycontent`, `revsubscriptionmanagement`, `salesaccountmanagement`, `salesforcepricing`, `scratch-org-settings`, `securitycenter`, `servicemanagementcollaboration`, `serviceplanner`, `serviceworkforcemanagement`, `sfscoremigration`, `sobject-active-scratch-org`, `sobject-apex-class`, `sobject-apex-trigger`, `sobject-organization`, `sobject-package-install-request`, `sobject-permission-set`, `sobject-permission-set-assignment`, `sobject-scratch-org-info`, `sobject-subscriber-package-version`, `sobject-user`, `stockrotation`, `surveyadvancedfeatures`, `tagging`, `teamsintegrationfeature`, `tenantsecurity`, `territorymanagement`, `text-pattern`, `uiplugin`, `unifiedsummary`, `voice`, `webstoredefinitionenabled`, `workflowflowactionfeature`.
+New (144): `accesspropagation`, `accountingsubledgergrowthedition`, `accountplans`, `actionableeventorchestration`, `admissionsconnectuser`, `advanceddecisiontable`, `agentforceforhealthcloudaddon`, `agentforceforpartnersonwhatsapp`, `api-versions`, `api_schema_types`, `assetconnectedservices`, `assetscheduling`, `associationengine`, `automotivedealeressentials`, `b2bcommerce`, `b2bloyaltymanagement`, `b2ccommercegmv`, `b2cloyaltymanagementplus`, `benefitmanagement`, `billingadvanced`, `brandkit`, `brokerage`, `businessrulesengine`, `byotexternaltelephonyplatformlicense`, `canonical`, `caseclassification`, `cganalytics`, `channelpartnerinventory`, `chatbot`, `chatteranswers`, `claimmgmtfoundation`, `clausemanagement`, `commercebuyermessaging`, `commercerlmsubscription`, `commonprm`, `commsb2cserviceconsole`, `commscloud`, `communities`, `configmanagement`, `consentbannersettings`, `consumergoods`, `contextservice`, `crmuser`, `customerservicecatalog`, `datamaskuser`, `dataprivacy`, `dealintelligence`, `delegateaccess`, `digitalassetmanagement`, `digitalinsuranceclaimmanagement`, `disclosureframework`, `dyn-component`, `eanduagentforce`, `eanducoretimesheetservice`, `easytrialheaderallowed`, `educationcloud`, `einsteinassistant`, `einsteincommanderpilotfeature`, `einsteindocreader`, `einsteinforfinancialservices`, `embeddedaiformfg`, `emergencymanagement`, `employeemanagement`, `enablement`, `enforceomatic`, `eventlogfile`, `fieldservicemobileextension`, `financialservices`, `financialservicesuser`, `fleetmanagement`, `fslmpsettingsdeployment`, `genaiassessmentquestions`, `genreplyrecommendations`, `globalconsent`, `globalpromotionsmgmtbasic`, `healthcloudstarter`, `highscaleorders`, `industriesepcmvpnext`, `industriesfieldservice`, `industriesmanufacturing`, `industriesunifiedinventory`, `insurancebrokerage`, `interactionplatformpilot`, `inventoryallocation`, `inventoryreplenishment`, `licensingsettings`, `liveagent`, `marketingappextaction`, `materialityassessment`, `mediaanalytics`, `mediacloud`, `metadata_api`, `mfgserviceconsole`, `multichannelnotificationsfeature`, `mutualauthentication`, `networksecurity`, `nftcloudentities`, `objectlinking`, `omnistudioorgperm`, `orchestration`, `origin`, `packagebundles`, `packageversions`, `pardotadvanced`, `platformcompute`, `ratemanagement`, `rebateandaccrualmgmtadvncd`, `recordlifecyclecompanion`, `referralmanagement`, `referralmarketing`, `registry`, `regulatorycontent`, `revsubscriptionmanagement`, `salesaccountmanagement`, `salesforcepricing`, `scratch-org-requirements`, `scratch-org-settings`, `securitycenter`, `servicemanagementcollaboration`, `serviceplanner`, `serviceworkforcemanagement`, `sfscoremigration`, `sobject-active-scratch-org`, `sobject-apex-class`, `sobject-apex-trigger`, `sobject-organization`, `sobject-package-install-request`, `sobject-permission-set`, `sobject-permission-set-assignment`, `sobject-scratch-org-info`, `sobject-subscriber-package-version`, `sobject-user`, `stockrotation`, `surveyadvancedfeatures`, `tagging`, `teamsintegrationfeature`, `tenantsecurity`, `territorymanagement`, `text-pattern`, `uiplugin`, `unifiedsummary`, `voice`, `webstoredefinitionenabled`, `workflowflowactionfeature`.
 
 Removed (17): `codecoverage`, `components`, `conditions`, `copilot`, `decisions`, `discovery`, `explainability`, `lifesciences`, `loyalty`, `navigation`, `policies`, `relatedrecords`, `reputation`, `slack`, `standard`, `telemetry`, `workspace`.
 

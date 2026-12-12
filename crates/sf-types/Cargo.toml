@@ -28,6 +28,7 @@ regex = { version = "1.13.2", optional = true, default-features = false, feature
 # values::Origin, behind `origin`.
 url = { version = "2.5.8", optional = true }
 http = { version = "1.5.0", optional = true }
+blake3 = { version = "1.8.9", default-features = false, features = ["std"], optional = true }
 
 [dev-dependencies]
 jsonschema = { version = "0.61.2", default-features = false }
@@ -47,6 +48,11 @@ name = "corpus_memory"
 harness = false
 required-features = ["full", "dyn-component"]
 
+[[bench]]
+name = "canonical"
+harness = false
+required-features = ["full", "dyn-component", "canonical"]
+
 [[bin]]
 name = "schema-gen"
 path = "src/bin/schema_gen.rs"
@@ -59,6 +65,10 @@ required-features = ["apex"]
 [[example]]
 name = "xml_demo"
 required-features = ["settings"]
+
+[[example]]
+name = "canonical_tree"
+required-features = ["canonical", "full", "registry"]
 
 [[test]]
 name = "moved_to_common"
@@ -85,6 +95,21 @@ name = "registry"
 required-features = ["registry"]
 
 [[test]]
+name = "canonical"
+path = "tests/canonical/main.rs"
+required-features = ["canonical", "automation", "lwc", "objects", "registry"]
+
+[[test]]
+name = "canonical_corpus"
+path = "tests/canonical_corpus/main.rs"
+required-features = ["canonical", "full"]
+
+[[test]]
+name = "text_kinds"
+path = "tests/text_kinds/main.rs"
+required-features = ["full"]
+
+[[test]]
 name = "registry_full"
 required-features = ["full", "registry"]
 
@@ -109,6 +134,22 @@ name = "api_versions"
 required-features = ["full", "dyn-component"]
 
 [[test]]
+name = "scratch_org_requirements"
+required-features = ["full", "scratch-org-requirements"]
+
+[[test]]
+name = "org_support"
+required-features = ["metadata_api", "registry", "ai", "apex", "documents", "email", "objects", "reports", "settings"]
+
+[[test]]
+name = "org_support_baseline"
+required-features = ["full", "registry", "scratch-org-requirements"]
+
+[[test]]
+name = "requirement_table"
+required-features = ["full", "scratch-org-requirements"]
+
+[[test]]
 name = "dyn_component"
 required-features = ["full", "dyn-component"]
 
@@ -123,6 +164,10 @@ required-features = ["full", "dyn-component"]
 [[test]]
 name = "enum_lists"
 required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "xsi_value_constructors"
+required-features = ["custommetadata"]
 
 [[test]]
 name = "xsi_values"
@@ -181,9 +226,20 @@ dyn-component = []
 # dyn_component::parse_component_strict_at). It adds items and changes none. The generator
 # defines it among the generated features below, where `full` enables it.
 
+# scratch-org-requirements: the scratch org features and settings that Salesforce's Metadata
+# Coverage Report names for a type, and the types an org with no added feature supports
+# (descriptor::{ScratchOrgRequirement, SampleDefinition, ScratchOrgRequirements,
+# RequirementSource}, the TypeDescriptor accessor scratch_org_requirement, and the functions
+# requirement_sources and baseline_sources). It adds items and changes none. The generator
+# defines it among the generated features below, where `full` enables it.
+
 # registry: the metadata type registry of Salesforce's source-deploy-retrieve library, a table
 # of every metadata type's directory, suffix, child types and file layout.
 registry = []
+
+# canonical: the canonical form of a metadata document read against its type, and the BLAKE3
+# digests of it that two copies of one component share whatever their formatting.
+canonical = ["dep:blake3"]
 
 # =============================================================================
 # Use case bundles - convenient feature combinations
@@ -347,7 +403,7 @@ flows = ["common"]
 folders = ["common"]
 forecasting = ["common"]
 fslmpsettingsdeployment = ["common"]
-full = ["accesspropagation", "accountingsubledgergrowthedition", "accountplans", "actionableeventorchestration", "activation", "admissionsconnectuser", "advanceddecisiontable", "agentforceforhealthcloudaddon", "agentforceforpartnersonwhatsapp", "ai", "analytics", "apex", "api-versions", "api_schema_types", "applications", "assessments", "assetconnectedservices", "assetscheduling", "associationengine", "automation", "automotivedealeressentials", "b2bcommerce", "b2bloyaltymanagement", "b2ccommercegmv", "b2cloyaltymanagementplus", "batch", "benefitmanagement", "billingadvanced", "bots", "brandkit", "briefcase", "brokerage", "businessrules", "businessrulesengine", "byotexternaltelephonyplatformlicense", "callcenter", "caseclassification", "cganalytics", "channelpartnerinventory", "channels", "chatbot", "chatteranswers", "claimmgmtfoundation", "clausemanagement", "commerce", "commercebuyermessaging", "commercerlmsubscription", "common", "commonprm", "commsb2cserviceconsole", "commscloud", "communities", "configmanagement", "consentbannersettings", "consumergoods", "contextservice", "cpq", "crmuser", "customerservicecatalog", "custommetadata", "datacloud", "datamaskuser", "dataprivacy", "dealintelligence", "delegateaccess", "deploy", "digitalassetmanagement", "digitalexperience", "digitalinsuranceclaimmanagement", "disclosureframework", "documents", "eanduagentforce", "eanducoretimesheetservice", "easytrialheaderallowed", "educationcloud", "einsteinassistant", "einsteincommanderpilotfeature", "einsteindocreader", "einsteinforfinancialservices", "email", "embeddedaiformfg", "emergencymanagement", "employeemanagement", "enablement", "enforceomatic", "eventlogfile", "experience", "externalapps", "features", "feed", "fieldmappings", "fieldservicemobileextension", "financialservices", "financialservicesuser", "fleetmanagement", "flows", "folders", "forecasting", "fslmpsettingsdeployment", "genaiassessmentquestions", "genreplyrecommendations", "globalconsent", "globalpromotionsmgmtbasic", "healthcloudstarter", "highscaleorders", "homepage", "identity", "industries", "industriesepcmvpnext", "industriesfieldservice", "industriesmanufacturing", "industriesunifiedinventory", "insurancebrokerage", "integration", "interactionplatformpilot", "inventoryallocation", "inventoryreplenishment", "invocable", "layouts", "licensingsettings", "lightning", "liveagent", "lwc", "managedcontent", "mappings", "marketing", "marketingappextaction", "materialityassessment", "mediaanalytics", "mediacloud", "messaging", "metadata_api", "mfgserviceconsole", "mobilesecurity", "multichannelnotificationsfeature", "mutualauthentication", "nba", "networksecurity", "nftcloudentities", "objectlinking", "objectmappings", "objects", "omnichannel", "omnistudio", "omnistudioorgperm", "orchestration", "packagebundles", "packageversions", "packaging", "pardotadvanced", "permissions", "picklists", "platformcompute", "platformevents", "portals", "quickactions", "ratemanagement", "rebateandaccrualmgmtadvncd", "recordactions", "recordlifecyclecompanion", "referralmanagement", "referralmarketing", "regulatorycontent", "reports", "revsubscriptionmanagement", "salesaccountmanagement", "salesforcepricing", "scheduling", "scratch-org-settings", "search", "securitycenter", "servicecatalog", "servicecloud", "servicemanagementcollaboration", "serviceplanner", "serviceworkforcemanagement", "settings", "sfscoremigration", "stages", "stockrotation", "surveyadvancedfeatures", "tagging", "teamsintegrationfeature", "tenantsecurity", "territorymanagement", "transactionsecurity", "translations", "uiconfig", "uiplugin", "unifiedsummary", "useraccess", "visualization", "voice", "webstoredefinitionenabled", "workflowflowactionfeature"]
+full = ["accesspropagation", "accountingsubledgergrowthedition", "accountplans", "actionableeventorchestration", "activation", "admissionsconnectuser", "advanceddecisiontable", "agentforceforhealthcloudaddon", "agentforceforpartnersonwhatsapp", "ai", "analytics", "apex", "api-versions", "api_schema_types", "applications", "assessments", "assetconnectedservices", "assetscheduling", "associationengine", "automation", "automotivedealeressentials", "b2bcommerce", "b2bloyaltymanagement", "b2ccommercegmv", "b2cloyaltymanagementplus", "batch", "benefitmanagement", "billingadvanced", "bots", "brandkit", "briefcase", "brokerage", "businessrules", "businessrulesengine", "byotexternaltelephonyplatformlicense", "callcenter", "caseclassification", "cganalytics", "channelpartnerinventory", "channels", "chatbot", "chatteranswers", "claimmgmtfoundation", "clausemanagement", "commerce", "commercebuyermessaging", "commercerlmsubscription", "common", "commonprm", "commsb2cserviceconsole", "commscloud", "communities", "configmanagement", "consentbannersettings", "consumergoods", "contextservice", "cpq", "crmuser", "customerservicecatalog", "custommetadata", "datacloud", "datamaskuser", "dataprivacy", "dealintelligence", "delegateaccess", "deploy", "digitalassetmanagement", "digitalexperience", "digitalinsuranceclaimmanagement", "disclosureframework", "documents", "eanduagentforce", "eanducoretimesheetservice", "easytrialheaderallowed", "educationcloud", "einsteinassistant", "einsteincommanderpilotfeature", "einsteindocreader", "einsteinforfinancialservices", "email", "embeddedaiformfg", "emergencymanagement", "employeemanagement", "enablement", "enforceomatic", "eventlogfile", "experience", "externalapps", "features", "feed", "fieldmappings", "fieldservicemobileextension", "financialservices", "financialservicesuser", "fleetmanagement", "flows", "folders", "forecasting", "fslmpsettingsdeployment", "genaiassessmentquestions", "genreplyrecommendations", "globalconsent", "globalpromotionsmgmtbasic", "healthcloudstarter", "highscaleorders", "homepage", "identity", "industries", "industriesepcmvpnext", "industriesfieldservice", "industriesmanufacturing", "industriesunifiedinventory", "insurancebrokerage", "integration", "interactionplatformpilot", "inventoryallocation", "inventoryreplenishment", "invocable", "layouts", "licensingsettings", "lightning", "liveagent", "lwc", "managedcontent", "mappings", "marketing", "marketingappextaction", "materialityassessment", "mediaanalytics", "mediacloud", "messaging", "metadata_api", "mfgserviceconsole", "mobilesecurity", "multichannelnotificationsfeature", "mutualauthentication", "nba", "networksecurity", "nftcloudentities", "objectlinking", "objectmappings", "objects", "omnichannel", "omnistudio", "omnistudioorgperm", "orchestration", "packagebundles", "packageversions", "packaging", "pardotadvanced", "permissions", "picklists", "platformcompute", "platformevents", "portals", "quickactions", "ratemanagement", "rebateandaccrualmgmtadvncd", "recordactions", "recordlifecyclecompanion", "referralmanagement", "referralmarketing", "regulatorycontent", "reports", "revsubscriptionmanagement", "salesaccountmanagement", "salesforcepricing", "scheduling", "scratch-org-requirements", "scratch-org-settings", "search", "securitycenter", "servicecatalog", "servicecloud", "servicemanagementcollaboration", "serviceplanner", "serviceworkforcemanagement", "settings", "sfscoremigration", "stages", "stockrotation", "surveyadvancedfeatures", "tagging", "teamsintegrationfeature", "tenantsecurity", "territorymanagement", "transactionsecurity", "translations", "uiconfig", "uiplugin", "unifiedsummary", "useraccess", "visualization", "voice", "webstoredefinitionenabled", "workflowflowactionfeature"]
 genaiassessmentquestions = ["common"]
 genreplyrecommendations = ["common"]
 globalconsent = ["common"]
@@ -417,6 +473,7 @@ revsubscriptionmanagement = ["common"]
 salesaccountmanagement = ["common"]
 salesforcepricing = ["advanceddecisiontable", "common"]
 scheduling = ["common"]
+scratch-org-requirements = []
 scratch-org-settings = ["accountingsubledgergrowthedition", "accountplans", "actionableeventorchestration", "agentforceforhealthcloudaddon", "agentforceforpartnersonwhatsapp", "assetconnectedservices", "associationengine", "automotivedealeressentials", "b2bcommerce", "b2bloyaltymanagement", "b2cloyaltymanagementplus", "billingadvanced", "brandkit", "brokerage", "caseclassification", "channelpartnerinventory", "chatbot", "chatteranswers", "claimmgmtfoundation", "commercerlmsubscription", "common", "commsb2cserviceconsole", "commscloud", "crmuser", "dealintelligence", "eanduagentforce", "eanducoretimesheetservice", "easytrialheaderallowed", "einsteinassistant", "emergencymanagement", "eventlogfile", "fleetmanagement", "fslmpsettingsdeployment", "genaiassessmentquestions", "genreplyrecommendations", "globalpromotionsmgmtbasic", "industriesfieldservice", "industriesmanufacturing", "insurancebrokerage", "inventoryallocation", "inventoryreplenishment", "licensingsettings", "mediaanalytics", "mediacloud", "mfgserviceconsole", "multichannelnotificationsfeature", "nftcloudentities", "rebateandaccrualmgmtadvncd", "referralmarketing", "revsubscriptionmanagement", "salesaccountmanagement", "serviceworkforcemanagement", "settings", "stockrotation"]
 search = ["common", "objects"]
 securitycenter = ["common"]
@@ -455,6 +512,7 @@ features = [
     "full",
     "dyn-component",
     "registry",
+    "canonical",
     "text-pattern",
     "origin",
     "sobject-active-scratch-org",

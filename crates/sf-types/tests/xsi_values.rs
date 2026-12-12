@@ -2,6 +2,8 @@
 //! attribute, `xsi:nil` attribute and text, and a document that can hold one declares the `xsi`
 //! and `xsd` namespaces on its root element.
 
+use std::fs;
+
 use busbar_sf_types::metadata::apex::ApexClass;
 use busbar_sf_types::metadata::custommetadata::CustomMetadata;
 use busbar_sf_types::metadata::objects::{
@@ -9,6 +11,10 @@ use busbar_sf_types::metadata::objects::{
 };
 use busbar_sf_types::traits::XmlSerializable;
 use busbar_sf_types::xsi_value::XsiValue;
+
+mod fixture_files;
+
+use fixture_files::fixture_path;
 
 const METADATA: &str = "http://soap.sforce.com/2006/04/metadata";
 const XSI: &str = "http://www.w3.org/2001/XMLSchema-instance";
@@ -59,27 +65,68 @@ fn assert_round_trips(value: &str) {
     );
 }
 
+/// Reads the retrieved record `file` of the custom metadata directory of the 68.0 retrieve.
+fn retrieved_record(file: &str) -> CustomMetadata {
+    let xml = fs::read_to_string(fixture_path(&format!(
+        "retrieved/68.0/customMetadata/{file}"
+    )))
+    .expect("the fixture is readable");
+    CustomMetadata::from_metadata_xml(&xml).unwrap_or_else(|error| panic!("{file}: {error}"))
+}
+
+/// The value the record states for `field`.
+fn value_of<'a>(record: &'a CustomMetadata, field: &str) -> &'a XsiValue {
+    let entry = record
+        .values
+        .iter()
+        .find(|entry| entry.field == field)
+        .unwrap_or_else(|| panic!("the record has no value for {field}"));
+    entry
+        .value
+        .as_ref()
+        .unwrap_or_else(|| panic!("{field} has no value element"))
+}
+
+/// Asserts that `record` is written with `element`, and that the written document reads back
+/// as the same record.
+fn assert_record_round_trips(record: &CustomMetadata, element: &str) {
+    let xml = record.to_metadata_xml().expect("the record is writable");
+    assert!(xml.contains(element), "{element} is not in {xml}");
+    assert_eq!(
+        &CustomMetadata::from_metadata_xml(&xml).expect("the written document reads back"),
+        record,
+        "{element}"
+    );
+}
+
 #[test]
 fn a_string_round_trips() {
-    let value = r#"<value xsi:type="xsd:string">Default_Field_Mapping_Set</value>"#;
-    let parsed = parse(value);
+    let record = retrieved_record("Data_Import_Object_Mapping.Payment.md");
+    let parsed = value_of(&record, "Data_Import_Object_Mapping_Set__c");
     assert_eq!(parsed.xsi_type.as_deref(), Some("xsd:string"));
-    assert_eq!(parsed.text.as_deref(), Some("Default_Field_Mapping_Set"));
+    assert_eq!(parsed.text.as_deref(), Some("Default_Object_Mapping_Set"));
     assert_eq!(parsed.xsi_nil, None);
-    assert_eq!(parsed.as_str(), Some("Default_Field_Mapping_Set"));
-    assert_round_trips(value);
+    assert_eq!(parsed.as_str(), Some("Default_Object_Mapping_Set"));
+    assert_record_round_trips(
+        &record,
+        r#"<value xsi:type="xsd:string">Default_Object_Mapping_Set</value>"#,
+    );
 }
 
 #[test]
 fn a_boolean_round_trips() {
-    let value = r#"<value xsi:type="xsd:boolean">false</value>"#;
-    let parsed = parse(value);
+    let record = retrieved_record("Data_Import_Object_Mapping.Payment.md");
+    let parsed = value_of(&record, "Is_Deleted__c");
     assert_eq!(parsed.xsi_type.as_deref(), Some("xsd:boolean"));
     assert_eq!(parsed.text.as_deref(), Some("false"));
     assert_eq!(parsed.as_bool(), Some(false));
     assert_eq!(parsed.as_str(), None);
-    assert_round_trips(value);
-    assert_round_trips(r#"<value xsi:type="xsd:boolean">true</value>"#);
+    assert_record_round_trips(&record, r#"<value xsi:type="xsd:boolean">false</value>"#);
+
+    let record = retrieved_record("GetStartedChecklistItem.Add_User.md");
+    let parsed = value_of(&record, "Has_Link__c");
+    assert_eq!(parsed.as_bool(), Some(true));
+    assert_record_round_trips(&record, r#"<value xsi:type="xsd:boolean">true</value>"#);
 }
 
 #[test]
@@ -93,12 +140,12 @@ fn an_int_round_trips() {
 
 #[test]
 fn a_double_round_trips_with_its_text_as_written() {
-    let value = r#"<value xsi:type="xsd:double">10.0</value>"#;
-    let parsed = parse(value);
+    let record = retrieved_record("GetStartedChecklistItem.Add_User.md");
+    let parsed = value_of(&record, "Position__c");
     assert_eq!(parsed.xsi_type.as_deref(), Some("xsd:double"));
-    assert_eq!(parsed.text.as_deref(), Some("10.0"));
-    assert_eq!(parsed.as_f64(), Some(10.0));
-    assert_round_trips(value);
+    assert_eq!(parsed.text.as_deref(), Some("1.0"));
+    assert_eq!(parsed.as_f64(), Some(1.0));
+    assert_record_round_trips(&record, r#"<value xsi:type="xsd:double">1.0</value>"#);
 }
 
 #[test]
@@ -122,13 +169,13 @@ fn a_date_time_round_trips() {
 
 #[test]
 fn a_nil_value_keeps_its_attribute() {
-    let value = r#"<value xsi:nil="true"/>"#;
-    let parsed = parse(value);
+    let record = retrieved_record("Data_Import_Object_Mapping.Payment.md");
+    let parsed = value_of(&record, "Predecessor__c");
     assert_eq!(parsed.xsi_nil.as_deref(), Some("true"));
     assert_eq!(parsed.xsi_type, None);
     assert_eq!(parsed.text, None);
     assert!(parsed.is_nil());
-    assert_round_trips(value);
+    assert_record_round_trips(&record, r#"<value xsi:nil="true"/>"#);
 }
 
 #[test]
@@ -230,7 +277,9 @@ fn an_empty_string_has_no_text_and_is_written_as_an_empty_element() {
 
 #[test]
 fn a_written_record_declares_the_namespaces_after_the_metadata_namespace() {
-    let xml = written(r#"<value xsi:type="xsd:boolean">false</value>"#);
+    let xml = retrieved_record("Data_Import_Object_Mapping.Payment.md")
+        .to_metadata_xml()
+        .expect("the record is writable");
     let root =
         format!(r#"<CustomMetadata xmlns="{METADATA}" xmlns:xsi="{XSI}" xmlns:xsd="{XSD}">"#);
     assert!(xml.contains(&root), "unexpected root in {xml}");

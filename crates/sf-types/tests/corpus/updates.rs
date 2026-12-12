@@ -55,9 +55,9 @@ use crate::documents::texts;
 /// The count of undeclared elements checked is 0 for every set because no fixture holds an
 /// undeclared element. The injected-element pass is what exercises that property.
 const EXPECTED_TESTED: &[(&str, [usize; 8])] = &[
-    ("66.0", [5987, 5750, 4295, 4852, 0, 2416, 3772, 3772]),
-    ("67.0", [5997, 5746, 4291, 4852, 0, 2415, 3769, 3769]),
-    ("68.0", [6031, 5749, 4294, 4852, 0, 2416, 3772, 3772]),
+    ("66.0", [6020, 5781, 4324, 4865, 0, 2427, 3793, 3793]),
+    ("67.0", [6034, 5781, 4324, 4865, 0, 2427, 3793, 3793]),
+    ("68.0", [6068, 5784, 4327, 4865, 0, 2428, 3796, 3796]),
 ];
 
 /// `(property, corpus, root element, reason, count)` of the documents and pairs a property

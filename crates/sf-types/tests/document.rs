@@ -1,6 +1,12 @@
 //! Tests of [`Document`]: what [`Document::to_xml`] preserves, each limit, and each refusal.
 
+use std::fs;
+
 use busbar_sf_types::document::{Document, DocumentError, Limits};
+
+mod fixture_files;
+
+use fixture_files::fixture_path;
 
 fn round_trip(xml: &str) {
     let document = Document::parse(xml).unwrap_or_else(|error| panic!("{xml:?}: {error}"));
@@ -99,9 +105,17 @@ fn the_root_names_are_read_as_written() {
 
 #[test]
 fn a_document_is_cloned_and_compared_by_its_text() {
-    let document = Document::parse("<a>x</a>").expect("parses");
+    let german = fs::read_to_string(fixture_path(
+        "retrieved/68.0/objectTranslations/Account-de.objectTranslation",
+    ))
+    .expect("the fixture is readable");
+    let japanese = fs::read_to_string(fixture_path(
+        "retrieved/68.0/objectTranslations/Account-ja.objectTranslation",
+    ))
+    .expect("the fixture is readable");
+    let document = Document::parse(&german).expect("parses");
     assert_eq!(document.clone(), document);
-    assert_ne!(document, Document::parse("<a>y</a>").expect("parses"));
+    assert_ne!(document, Document::parse(&japanese).expect("parses"));
 }
 
 /// `depth` elements open at the deepest point.

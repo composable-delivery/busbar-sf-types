@@ -8034,6 +8034,7 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
             "salesaccountmanagement",
             "salesforcepricing",
             "scheduling",
+            "scratch-org-requirements",
             "scratch-org-settings",
             "search",
             "securitycenter",
@@ -8408,6 +8409,11 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
         name: "scheduling",
         enables: &["common"],
         enabled: cfg!(feature = "scheduling"),
+    },
+    crate::descriptor::FeatureDescriptor {
+        name: "scratch-org-requirements",
+        enables: &[],
+        enabled: cfg!(feature = "scratch-org-requirements"),
     },
     crate::descriptor::FeatureDescriptor {
         name: "scratch-org-settings",

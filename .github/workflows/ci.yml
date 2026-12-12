@@ -190,8 +190,8 @@ jobs:
         with:
           key: fixtures
       # The tests that parse the fixtures need every metadata type, which the default features
-      # do not build.
-      - run: cargo test -p busbar-sf-types --features full,dyn-component,registry,scratch-org-settings
+      # do not build; `canonical` reads each of them in its canonical form.
+      - run: cargo test -p busbar-sf-types --features full,dyn-component,registry,scratch-org-settings,canonical
       # The examples in the documentation of the modules behind features the fixture tests do
       # not enable.
       - run: >-
@@ -215,7 +215,7 @@ jobs:
       - name: Build the crate's docs with the features docs.rs uses (deny warnings)
         run: >-
           cargo doc -p busbar-sf-types --no-deps --features
-          full,dyn-component,registry,text-pattern,origin,sobject-active-scratch-org,sobject-apex-class,sobject-apex-trigger,sobject-organization,sobject-package-install-request,sobject-permission-set,sobject-permission-set-assignment,sobject-scratch-org-info,sobject-subscriber-package-version,sobject-user
+          full,dyn-component,registry,canonical,text-pattern,origin,sobject-active-scratch-org,sobject-apex-class,sobject-apex-trigger,sobject-organization,sobject-package-install-request,sobject-permission-set,sobject-permission-set-assignment,sobject-scratch-org-info,sobject-subscriber-package-version,sobject-user
         env:
           RUSTDOCFLAGS: -D warnings
           CARGO_PROFILE_DEV_DEBUG: line-tables-only

@@ -8,8 +8,21 @@ use busbar_sf_types::metadata::applications::CustomApplication;
 use busbar_sf_types::metadata::reports::{Report, ReportColumn, ReportFormat};
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
 use std::error::Error;
+use std::fs;
+
+mod fixture_files;
+
+use fixture_files::fixture_path;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
+
+/// A report whose third column states two summary types and whose format is `Summary`.
+const FLOW_SCREEN_REPORT: &str =
+    "retrieved/68.0/reports/unfiled$public/flow_screen_prebuilt_report.report";
+
+/// A report whose fourth column states one summary type and whose others state none.
+const INDIVIDUAL_CONTACTS_REPORT: &str =
+    "retrieved/68.0/reports/NPSP_Health_Check/Individual_Contacts_by_Account_Type.report";
 
 fn document(root: &str, body: &str) -> String {
     format!(
@@ -68,16 +81,22 @@ fn assert_names_undeclared<T: DeclaredEnum>(message: &str, text: &str) {
 
 #[test]
 fn no_items_is_an_empty_list() {
-    let column = parse_column("<field>X</field>");
+    let xml = fs::read_to_string(fixture_path(INDIVIDUAL_CONTACTS_REPORT))
+        .expect("the fixture is readable");
+    let report = Report::from_metadata_xml(&xml).expect("a valid document");
+    let column = &report.columns[0];
     assert!(column.aggregate_types.is_empty());
-    assert_eq!(column.field, "X");
+    assert_eq!(column.field, "FIRST_NAME");
 }
 
 #[test]
 fn one_item_is_a_list_of_one() {
-    let column = parse_column("<aggregateTypes>Sum</aggregateTypes><field>X</field>");
+    let xml = fs::read_to_string(fixture_path(INDIVIDUAL_CONTACTS_REPORT))
+        .expect("the fixture is readable");
+    let report = Report::from_metadata_xml(&xml).expect("a valid document");
+    let column = &report.columns[3];
     assert_eq!(column.aggregate_types, [ReportSummaryType::Sum]);
-    assert_eq!(column.field, "X");
+    assert_eq!(column.field, "Account.npe01__SYSTEMIsIndividual__c");
 }
 
 #[test]
@@ -186,10 +205,8 @@ fn an_item_is_not_trimmed() {
 
 #[test]
 fn a_list_is_written_as_one_element_per_item() {
-    let xml = report(
-        "<aggregateTypes>Sum</aggregateTypes><aggregateTypes>Average</aggregateTypes>\
-         <field>X</field>",
-    );
+    let xml =
+        fs::read_to_string(fixture_path(FLOW_SCREEN_REPORT)).expect("the fixture is readable");
     let parsed = Report::from_metadata_xml(&xml).expect("a valid document");
     let written = parsed.to_metadata_xml().expect("a writable report");
     assert!(
@@ -204,24 +221,34 @@ fn a_list_is_written_as_one_element_per_item() {
 
 #[test]
 fn an_empty_list_writes_no_element() {
-    let parsed = Report::from_metadata_xml(&report("<field>X</field>")).expect("valid");
+    let xml = fs::read_to_string(fixture_path(
+        "retrieved/68.0/reports/unfiled$public/Top_level_report_cZJ.report",
+    ))
+    .expect("the fixture is readable");
+    let parsed = Report::from_metadata_xml(&xml).expect("valid");
+    assert!(!parsed.columns.is_empty());
     let written = parsed.to_metadata_xml().expect("a writable report");
     assert!(!written.contains("aggregateTypes"), "{written}");
 }
 
 #[test]
 fn a_list_on_another_type_is_read_and_written() {
-    let xml = document(
-        "CustomApplication",
-        "<label>L</label><formFactors>Small</formFactors><formFactors>Large</formFactors>\
-         <description>D</description>",
-    );
+    let xml = fs::read_to_string(fixture_path(
+        "retrieved/68.0/applications/standard__LightningSales.app",
+    ))
+    .expect("the fixture is readable");
     let parsed = CustomApplication::from_metadata_xml(&xml).expect("a valid document");
-    assert_eq!(parsed.form_factors, [FormFactor::Small, FormFactor::Large]);
-    assert_eq!(parsed.label.as_deref(), Some("L"));
+    assert_eq!(
+        parsed.form_factors,
+        [FormFactor::Small, FormFactor::Medium, FormFactor::Large]
+    );
+    assert_eq!(parsed.label.as_deref(), Some("Sales"));
     let written = parsed.to_metadata_xml().expect("a writable application");
     assert!(
-        written.contains("<formFactors>Small</formFactors><formFactors>Large</formFactors>"),
+        written.contains(
+            "<formFactors>Small</formFactors><formFactors>Medium</formFactors>\
+             <formFactors>Large</formFactors>"
+        ),
         "{written}"
     );
     let reparsed = CustomApplication::from_metadata_xml(&written).expect("parses");
@@ -230,7 +257,8 @@ fn a_list_on_another_type_is_read_and_written() {
 
 #[test]
 fn a_single_enum_field_still_reads_its_text() {
-    let xml = document("Report", "<format>Summary</format>");
+    let xml =
+        fs::read_to_string(fixture_path(FLOW_SCREEN_REPORT)).expect("the fixture is readable");
     let parsed = Report::from_metadata_xml(&xml).expect("a valid document");
     assert_eq!(parsed.format, ReportFormat::Summary);
 }

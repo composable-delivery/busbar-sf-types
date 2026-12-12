@@ -8,8 +8,16 @@ use busbar_sf_types::dyn_component::{
 use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
 use busbar_sf_types::metadata::objects::CustomFieldTranslation;
 use busbar_sf_types::settings::org_settings::AccountSettings;
+use std::fs;
+
+mod fixture_files;
+
+use fixture_files::fixture_path;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
+
+/// The retrieved class whose `apiVersion` is 53.0 and whose `status` is Active.
+const ACCOUNT_MERGE_CLASS: &str = "retrieved/68.0/classes/ACCT_AccountMerge_TDTM.cls-meta.xml";
 
 fn apex_class(extra: &str) -> String {
     format!(
@@ -31,13 +39,15 @@ fn error(result: Result<Box<dyn DynComponent>, ParseComponentError>) -> ParseCom
 
 #[test]
 fn a_type_named_by_a_string_parses_into_its_generated_type() {
-    let component = parse_component("ApexClass", &apex_class("")).expect("a valid document");
+    let xml =
+        fs::read_to_string(fixture_path(ACCOUNT_MERGE_CLASS)).expect("the fixture is readable");
+    let component = parse_component("ApexClass", &xml).expect("a valid document");
     assert_eq!(component.descriptor().salesforce_name(), Some("ApexClass"));
     let class = component
         .as_any()
         .downcast_ref::<ApexClass>()
         .expect("an ApexClass");
-    assert_eq!(class.api_version, "66.0".parse().expect("a decimal"));
+    assert_eq!(class.api_version, "53.0".parse().expect("a decimal"));
 }
 
 #[test]
@@ -61,8 +71,10 @@ fn a_settings_type_parses_by_name() {
 
 #[test]
 fn an_unknown_type_name_is_unknown_type() {
+    let xml =
+        fs::read_to_string(fixture_path(ACCOUNT_MERGE_CLASS)).expect("the fixture is readable");
     for parse in [parse_component, parse_component_strict] {
-        match error(parse("NoSuchType", &apex_class(""))) {
+        match error(parse("NoSuchType", &xml)) {
             ParseComponentError::UnknownType { type_name } => assert_eq!(type_name, "NoSuchType"),
             other => panic!("{other:?}"),
         }
@@ -231,7 +243,9 @@ fn the_undeclared_values_message_lists_ten_paths_and_holds_no_text() {
 
 #[test]
 fn the_strict_parser_parses_a_document_that_declares_only_known_elements() {
-    let component = parse_component_strict("ApexClass", &apex_class("")).expect("a valid document");
+    let xml =
+        fs::read_to_string(fixture_path(ACCOUNT_MERGE_CLASS)).expect("the fixture is readable");
+    let component = parse_component_strict("ApexClass", &xml).expect("a valid document");
     assert!(component.as_any().is::<ApexClass>());
 }
 
@@ -245,7 +259,9 @@ fn the_strict_parser_reports_a_document_that_is_not_xml_as_an_xml_error() {
 
 #[test]
 fn a_serialized_component_parses_again_to_an_equal_value() {
-    let component = parse_component("ApexClass", &apex_class("")).expect("a valid document");
+    let fixture =
+        fs::read_to_string(fixture_path(ACCOUNT_MERGE_CLASS)).expect("the fixture is readable");
+    let component = parse_component("ApexClass", &fixture).expect("a valid document");
     let xml = component.erased_to_metadata_xml().expect("serializes");
     let again = parse_component("ApexClass", &xml).expect("the serialized document parses");
     let (first, second) = (
@@ -258,12 +274,14 @@ fn a_serialized_component_parses_again_to_an_equal_value() {
 
 #[test]
 fn a_boxed_component_downcasts_by_value() {
-    let component = parse_component("ApexClass", &apex_class("")).expect("a valid document");
+    let xml =
+        fs::read_to_string(fixture_path(ACCOUNT_MERGE_CLASS)).expect("the fixture is readable");
+    let component = parse_component("ApexClass", &xml).expect("a valid document");
     let class = component
         .into_any()
         .downcast::<ApexClass>()
         .expect("an ApexClass");
-    assert_eq!(class.api_version, "66.0".parse().expect("a decimal"));
+    assert_eq!(class.api_version, "53.0".parse().expect("a decimal"));
 }
 
 #[test]
@@ -329,7 +347,9 @@ fn the_undeclared_message_lists_ten_paths_and_counts_the_rest() {
 
 #[test]
 fn a_parsed_component_is_debug_and_names_its_type() {
-    let component = parse_component("ApexClass", &apex_class("")).expect("a valid document");
+    let xml =
+        fs::read_to_string(fixture_path(ACCOUNT_MERGE_CLASS)).expect("the fixture is readable");
+    let component = parse_component("ApexClass", &xml).expect("a valid document");
     assert!(format!("{component:?}").contains("ApexClass"));
 }
 

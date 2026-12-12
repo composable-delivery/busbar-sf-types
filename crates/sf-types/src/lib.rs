@@ -20,6 +20,8 @@ pub const SUPPORTED_API_VERSIONS: descriptor::VersionRange = descriptor::Version
     descriptor::ApiVersion::new(66),
     descriptor::ApiVersion::new(68),
 );
+#[cfg(feature = "canonical")]
+pub mod canonical;
 #[cfg(feature = "common")]
 pub mod common;
 pub mod component;
@@ -221,11 +223,14 @@ pub mod prelude;
 pub mod record_id;
 #[cfg(feature = "registry")]
 pub mod registry;
+#[cfg(feature = "scratch-org-requirements")]
+mod requirement_table;
 #[cfg(feature = "schemars")]
 pub mod schema_registry;
 pub mod settings;
 pub mod sobjects;
 pub mod temporal_value;
+pub mod text;
 pub mod traits;
 pub mod values;
 #[cfg(feature = "api-versions")]
