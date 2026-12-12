@@ -120,8 +120,11 @@ A required field whose element documents omit is declared optional from the docu
 | `EmployeeUserSettings::email_encoding`, `profile` | `String` | `Option<String>` |
 | `IdentityProviderSettings::certificate_name` | `String` | `Option<String>` |
 | `ProfilePasswordPolicy::profile`, `ProfileSessionSetting::profile` | `String` | `Option<String>` |
+| `ReportType::base_object` | `String` | `Option<ObjectName>` |
 
-Twelve structs that derived `Default` in 0.0.1 do not in 0.0.2. Six hold a required date: `RuleDefinition`, `DeployMessage`, `DeployResult`, `FileProperties`, `InboundCertificate` and `TimeSheetTemplate`. Five hold a required object name or field path, which has no `Default`: `ProfileObjectPermissions`, `ProfileFieldLevelSecurity`, `PermissionSetObjectPermissions`, `PermissionSetFieldPermissions` and `ReportType`. The twelfth is `ApiSchemaTypes`.
+An org returns some report types with the empty element `<baseObject></baseObject>`, which reads as `None`.
+
+Eleven structs that derived `Default` in 0.0.1 do not in 0.0.2. Six hold a required date: `RuleDefinition`, `DeployMessage`, `DeployResult`, `FileProperties`, `InboundCertificate` and `TimeSheetTemplate`. Four hold a required object name or field path, which has no `Default`: `ProfileObjectPermissions`, `ProfileFieldLevelSecurity`, `PermissionSetObjectPermissions` and `PermissionSetFieldPermissions`. The eleventh is `ApiSchemaTypes`.
 
 ## Breaking: traits and errors
 
@@ -240,7 +243,7 @@ A `sobjects::Picklist` holds a listed value of its enum or the text an org retur
 |---|---|---|
 | `schema_registry::all_schema_types()` | the names `schema_for_type` accepts | removed; `descriptor::catalog().types()` lists the enabled types |
 | `schema_registry::schema_for_type` | by type name | by Rust name, or `module::Name` for a name two modules share |
-| Struct derives | `Debug, Clone, Serialize, Deserialize, Default` | the same and `PartialEq`, except the twelve structs without `Default` named under [required fields](#breaking-required-and-optional-fields) |
+| Struct derives | `Debug, Clone, Serialize, Deserialize, Default` | the same and `PartialEq`, except the eleven structs without `Default` named under [required fields](#breaking-required-and-optional-fields) |
 | docs.rs | built with every feature | built with every feature but `schemars`, whose derives take the build past the memory docs.rs allows |
 
 ## New: `document`, a metadata document as written

@@ -8,7 +8,7 @@ use busbar_sf_types::metadata::automation::{
     WorkflowAlert, WorkflowEmailRecipient, WorkflowFieldUpdate, WorkflowRule, WorkflowTriggerTypes,
 };
 
-use crate::objects::RECORD_OBJECT_MEMBER;
+use crate::objects::{AMOUNT_FIELD, COUNT_FIELD, RECORD_OBJECT_MEMBER};
 
 /// The member name of the workflow, which is the name of the object it belongs to.
 pub const WORKFLOW_MEMBER: &str = RECORD_OBJECT_MEMBER;
@@ -62,7 +62,7 @@ pub fn built_workflow() -> Workflow {
         ],
         field_updates: vec![WorkflowFieldUpdate {
             full_name: Some(FIELD_UPDATE.to_owned()),
-            field: "Count__c".to_owned(),
+            field: COUNT_FIELD.to_owned(),
             literal_value: Some("1".to_owned()),
             name: "Built Set Count".to_owned(),
             notify_assignee: false,
@@ -84,7 +84,7 @@ pub fn built_workflow() -> Workflow {
             ],
             active: true,
             criteria_items: vec![FilterItem {
-                field: format!("{RECORD_OBJECT_MEMBER}.Amount__c"),
+                field: format!("{RECORD_OBJECT_MEMBER}.{AMOUNT_FIELD}"),
                 operation: FilterOperation::GreaterThan,
                 value: Some("100".to_owned()),
                 ..FilterItem::default()

@@ -18,9 +18,9 @@ use std::collections::BTreeMap;
 
 /// `(corpus, documents, digested, refused, with an unclassified list of more than one item)`.
 const EXPECTED: &[(&str, usize, usize, usize, usize)] = &[
-    ("66.0", 5987, 5987, 0, 3232),
-    ("67.0", 5997, 5997, 0, 3229),
-    ("68.0", 6031, 6031, 0, 3231),
+    ("66.0", 6020, 6020, 0, 3251),
+    ("67.0", 6034, 6034, 0, 3251),
+    ("68.0", 6068, 6068, 0, 3253),
 ];
 
 /// Returns the one metadata component type whose name is `root`.

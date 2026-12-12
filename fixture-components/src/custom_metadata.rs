@@ -5,6 +5,11 @@ use busbar_sf_types::xsi_value::XsiValue;
 use jiff::civil::Date;
 use jiff::Timestamp;
 
+use crate::objects::{
+    DAY_FIELD, DECIMAL_FIELD, EMAIL_FIELD, FLAG_FIELD, LONG_FIELD, MOMENT_FIELD, PHONE_FIELD,
+    URL_FIELD, WHOLE_FIELD, WORDS_FIELD,
+};
+
 /// The member name of the record with a value for every field.
 pub const FILLED_MEMBER: &str = "Built_Value.Filled";
 
@@ -41,17 +46,17 @@ pub fn built_filled_record() -> CustomMetadata {
     record(
         "Filled",
         [
-            ("Whole__c", XsiValue::int(42)),
-            ("Decimal__c", XsiValue::double(12.5)),
-            ("Day__c", XsiValue::date(DAY)),
-            ("Moment__c", XsiValue::date_time(MOMENT)),
-            ("Flag__c", XsiValue::boolean(true)),
-            ("Words__c", XsiValue::string("some words")),
-            ("Long__c", XsiValue::string("line one\nline two")),
-            ("Phone__c", XsiValue::string("+1 555 0100")),
-            ("Email__c", XsiValue::string("someone@example.com")),
+            (WHOLE_FIELD, XsiValue::int(42)),
+            (DECIMAL_FIELD, XsiValue::double(12.5)),
+            (DAY_FIELD, XsiValue::date(DAY)),
+            (MOMENT_FIELD, XsiValue::date_time(MOMENT)),
+            (FLAG_FIELD, XsiValue::boolean(true)),
+            (WORDS_FIELD, XsiValue::string("some words")),
+            (LONG_FIELD, XsiValue::string("line one\nline two")),
+            (PHONE_FIELD, XsiValue::string("+1 555 0100")),
+            (EMAIL_FIELD, XsiValue::string("someone@example.com")),
             (
-                "Url__c",
+                URL_FIELD,
                 XsiValue::string("https://example.com/path?a=1&b=2"),
             ),
         ],
@@ -65,16 +70,16 @@ pub fn built_empty_record() -> CustomMetadata {
     record(
         "Empty",
         [
-            ("Whole__c", XsiValue::nil()),
-            ("Decimal__c", XsiValue::nil()),
-            ("Day__c", XsiValue::nil()),
-            ("Moment__c", XsiValue::nil()),
-            ("Flag__c", XsiValue::boolean(false)),
-            ("Words__c", XsiValue::nil()),
-            ("Long__c", XsiValue::nil()),
-            ("Phone__c", XsiValue::nil()),
-            ("Email__c", XsiValue::nil()),
-            ("Url__c", XsiValue::nil()),
+            (WHOLE_FIELD, XsiValue::nil()),
+            (DECIMAL_FIELD, XsiValue::nil()),
+            (DAY_FIELD, XsiValue::nil()),
+            (MOMENT_FIELD, XsiValue::nil()),
+            (FLAG_FIELD, XsiValue::boolean(false)),
+            (WORDS_FIELD, XsiValue::nil()),
+            (LONG_FIELD, XsiValue::nil()),
+            (PHONE_FIELD, XsiValue::nil()),
+            (EMAIL_FIELD, XsiValue::nil()),
+            (URL_FIELD, XsiValue::nil()),
         ],
     )
 }
@@ -139,10 +144,10 @@ mod tests {
     fn the_moment_is_half_past_noon_on_the_day() {
         let filled = built_filled_record();
         assert_eq!(
-            value_of(&filled, "Moment__c").text.as_deref(),
+            value_of(&filled, MOMENT_FIELD).text.as_deref(),
             Some("2026-01-31T12:30:00.000Z")
         );
-        assert_eq!(value_of(&filled, "Day__c").as_date(), Some(DAY));
+        assert_eq!(value_of(&filled, DAY_FIELD).as_date(), Some(DAY));
     }
 
     #[test]
