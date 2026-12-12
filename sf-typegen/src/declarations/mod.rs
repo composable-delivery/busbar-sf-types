@@ -30,6 +30,7 @@ mod output;
 mod overlays;
 mod placement;
 mod report;
+mod requirement_table;
 mod resolution;
 mod source;
 mod sources;

@@ -1,0 +1,10 @@
+import { Metadata } from './metadata';
+export type ZzBaseContent = Metadata & { label?: string };
+export type ZzBaseFolder = Metadata & { label?: string };
+export type ZzSampleContent = Metadata & { label?: string };
+export type ZzSampleFolder = Metadata & { label?: string };
+export type ZzNeitherContent = Metadata & { label?: string };
+export type ZzNeitherFolder = Metadata & { label?: string };
+export type ZzOwnContent = Metadata & { label?: string };
+export type ZzOwnFolder = Metadata & { label?: string };
+export type ZzPlain = Metadata & { label?: string };

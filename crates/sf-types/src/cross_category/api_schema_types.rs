@@ -4775,7 +4775,7 @@ pub struct ApiSchemaTypes {
     pub report_param: crate::metadata::reports::ReportParam,
     #[serde(rename = "ReportTimeFrameFilter", default)]
     pub report_time_frame_filter: crate::metadata::reports::ReportTimeFrameFilter,
-    #[serde(rename = "ReportType")]
+    #[serde(rename = "ReportType", default)]
     pub report_type: crate::metadata::reports::ReportType,
     #[serde(rename = "ObjectRelationship", default)]
     pub object_relationship: crate::metadata::reports::ObjectRelationship,
