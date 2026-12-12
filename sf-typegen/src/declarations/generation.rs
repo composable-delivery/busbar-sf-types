@@ -758,8 +758,12 @@ impl DeclarationSources {
                 source: std::io::Error::other(e.to_string()),
             })?;
         let versions = Versions::new(self.api_versions(), &api_version)?.table(&model.types);
-        let requirement_table =
-            RequirementTable::of(self.requirements(), self.baseline(), &model.types);
+        let requirement_table = RequirementTable::of(
+            self.requirements(),
+            self.baseline(),
+            self.registry(),
+            &model.types,
+        );
         let declared = declared_items(&model, &api_version)?;
         let documents = self
             .registry()

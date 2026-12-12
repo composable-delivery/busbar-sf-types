@@ -17,6 +17,7 @@ use crate::requirement_table;
 /// | Descriptor | Found |
 /// |---|---|
 /// | of a generated component or settings type | the entry under its Salesforce name, or [`NotStated`](ScratchOrgRequirement::NotStated) when the table has none |
+/// | of a generated folder type, such as `ReportFolder` | the entry of the type whose components it holds, as the registry of the generator's sources states it, unless the files state the folder type's own name |
 /// | built with [`new`](Self::new) as a component or settings type under the Salesforce name of a generated one | that same entry |
 /// | of any other kind, such as a nested value type, an enum, an abstract base, a [`TypeKind::ToolingRecord`](crate::descriptor::TypeKind::ToolingRecord) or a [`TypeKind::Index`](crate::descriptor::TypeKind::Index), or with no Salesforce name | [`NotAComponent`](ScratchOrgRequirement::NotAComponent) |
 impl TypeDescriptor {

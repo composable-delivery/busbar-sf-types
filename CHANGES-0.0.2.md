@@ -32,6 +32,7 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 - `canonical` reads a document against its type in a canonical form and gives BLAKE3 digests that two copies of one component share however each is formatted (`canonical`).
 - The strict checks can be made as the API version a package states, 66.0 to 68.0 (`api-versions`).
 - A Metadata API component states the scratch org features and settings that Salesforce's Metadata Coverage Report names for it, and the types an org with no added feature supports (`scratch-org-requirements`).
+- `descriptor::OrgSupport` reads one org's `describeMetadata` result and list of settings components, and names the types of a set that the org does not declare (`metadata_api` with `registry`).
 - `sobjects` holds typed records of ten standard objects, each with its field facts (`sobject-…`, one feature for each object).
 - `record_id::RecordId` and `record_id::KeyPrefix` are checked record IDs and key prefixes (no feature).
 - `values` holds checked values: `DurationDays` and `Features` (no feature), `Username`, `OrgName` and `TextPattern` (`text-pattern`), `Origin` (`origin`).
@@ -326,6 +327,18 @@ A requirement applies to a component or settings type only. Any other type (a ne
 | `descriptor::requirement_sources()`, `baseline_sources()`, and `descriptor::RequirementSource` | the API version and label of each source of the two files |
 
 Without either file the generator writes an empty table, and every component or settings type is `NotStated`.
+
+A folder type (`DashboardFolder`, `DocumentFolder`, `EmailFolder`, `EmailTemplateFolder`, `ReportFolder`) deploys with the type whose components it holds, but neither file names it: the coverage report lists it among the types with no definition. The generator reads which type a folder type holds from the registry of its sources (`folderContentType`), and the table gives the folder type the requirement of that type: baseline if that type is baseline, the same sample definition if it has one, otherwise nothing. A statement for the folder type's own name in the baseline or among the `types` of the requirements file takes precedence. Without a registry in the sources, every type is looked up under its own name. With the committed files, the five folder types are baseline, as `Dashboard`, `Document`, `EmailTemplate` and `Report` are.
+
+## New: `descriptor::OrgSupport`, what an org declares
+
+With `metadata_api` and `registry`, `OrgSupport::new(&DescribeMetadataResult, &[FileProperties])` reads the names that two results of one org list: the result of `describeMetadata`, and the result of `listMetadata` for the type `Settings`. It reads the type level only: a field that a type declares and the org lacks is not checked, and `Declared` does not say that a deploy succeeds, because dependencies, limits and permissions are not read. `full` enables `metadata_api` and not `registry`, so the module needs `registry` beside it.
+
+| Item | Is |
+|---|---|
+| `OrgSupport::of(&TypeDescriptor)` | a `Support`: a component is `Declared` when its Salesforce name is an `xml_name` or a `child_xml_names` entry of the describe; a folder type is `Declared` when the type whose components it holds (the registry's `folder_content_type`) is such a name, because a describe lists the type stored in folders and not its folder type; a settings type is `Declared` when the list has a component whose `full_name` is its `settings_member()`, and with an empty list every settings type is `NotDeclared` |
+| `descriptor::Support` | `Declared`, `NotDeclared`, or `NotAComponent` (the type is not a component or settings type, or has no Salesforce name, so the describe result and the list of settings components do not speak about it); `#[non_exhaustive]` |
+| `OrgSupport::not_declared(types)` | the Salesforce names of the types of a set that are `NotDeclared`, sorted, with no repeat |
 
 ## New: `registry`, the metadata type registry
 

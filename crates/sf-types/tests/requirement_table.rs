@@ -3,7 +3,12 @@
 //!
 //! Every component or settings type with a Salesforce name must state what the files say for
 //! its name; every other descriptor must be
-//! [`NotAComponent`](ScratchOrgRequirement::NotAComponent).
+//! [`NotAComponent`](ScratchOrgRequirement::NotAComponent). A folder type, one that the
+//! committed registry file gives a `folderContentType`, states what the files say for the type
+//! whose components it holds, unless the files state the folder type's own name. The test reads
+//! that rule from the registry file, not from the crate's own registry table.
+
+mod registry_file;
 
 use busbar_sf_types::descriptor::{catalog, ScratchOrgRequirement};
 use serde_json::Value;
@@ -43,12 +48,14 @@ fn every_descriptor_of_the_catalog_states_what_the_files_say() {
     let samples = requirements["types"]
         .as_object()
         .expect("types is an object");
+    let folders = registry_file::folder_contents();
+    assert!(!folders.is_empty(), "the registry file has folder types");
 
     // Counts of the four cases: baseline, sample, not stated, not a component.
     let mut counts = [0_usize; 4];
     for descriptor in catalog().types() {
         let actual = descriptor.scratch_org_requirement();
-        let name = match descriptor.salesforce_name() {
+        let own_name = match descriptor.salesforce_name() {
             Some(name) if descriptor.kind().is_metadata_component() => name,
             _ => {
                 assert_eq!(
@@ -62,6 +69,13 @@ fn every_descriptor_of_the_catalog_states_what_the_files_say() {
                 counts[3] += 1;
                 continue;
             }
+        };
+        // The name the files are read under: that of the type a folder type holds, unless the
+        // files state the folder type's own name.
+        let stated = baseline.contains(own_name) || samples.contains_key(own_name);
+        let name = match folders.get(own_name) {
+            Some(content) if !stated => content.as_str(),
+            _ => own_name,
         };
         if baseline.contains(name) {
             assert_eq!(actual, ScratchOrgRequirement::Baseline, "{name}");

@@ -6,10 +6,11 @@
 //! `ZzTied`, `ApexListed`, `ZzListedSettings` and `ZzNothing`, the nested value `ZzPart` and
 //! the enum `ZzStatus`.
 
-use crate::generated::{committed_sources, fixture_source, sources};
+use crate::generated::{committed_registry_dir, committed_sources, fixture_source, sources};
 use sf_typegen::declarations::{DeclarationSources, Generation, OutputCrate, TypeKind};
+use sf_typegen::registry::{read_registry, MetadataRegistry};
 use sf_typegen::type_requirements::{BaselineTypes, TypeRequirements};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 
 /// The file the generator writes.
@@ -448,21 +449,53 @@ fn committed_files() -> (TypeRequirements, BaselineTypes) {
     (requirements, baseline)
 }
 
+/// The name of the type each top-level folder type of the committed registry holds, by the
+/// folder type's name.
+fn committed_folder_contents() -> BTreeMap<String, String> {
+    let registry = read_registry(&committed_registry_dir())
+        .unwrap_or_else(|error| panic!("the committed registry is read: {error}"))
+        .file;
+    let names: BTreeMap<&str, &str> = registry
+        .types
+        .values()
+        .map(|registered| (registered.id.as_str(), registered.name.as_str()))
+        .collect();
+    registry
+        .types
+        .values()
+        .filter_map(|registered| {
+            let content = names.get(registered.folder_content_type.as_deref()?)?;
+            Some((registered.name.clone(), (*content).to_owned()))
+        })
+        .collect()
+}
+
 #[test]
 fn the_committed_files_give_each_generated_type_its_baseline_or_its_exact_sample() {
     let (generation, text) = generate(committed_sources());
     let table = parse(&text);
     let (requirements, baseline) = committed_files();
     let generated = component_names(&generation);
+    let folders = committed_folder_contents();
+    assert!(
+        !folders.is_empty(),
+        "the committed registry has folder types"
+    );
     let mut counts = (0, 0, 0);
     for name in &generated {
         let listed_in_baseline = table.baseline.iter().any(|listed| listed == name);
         let sample = table.sample(name);
-        if baseline.lists(name) {
+        // A folder type is looked up under the type it holds, unless a file states its own name.
+        let stated = baseline.lists(name) || requirements.types.contains_key(*name);
+        let looked_up = match folders.get(*name) {
+            Some(content) if !stated => content.as_str(),
+            _ => name,
+        };
+        if baseline.lists(looked_up) {
             assert!(listed_in_baseline, "{name} is in the baseline file");
             assert_eq!(sample, None, "{name} is baseline and has no sample");
             counts.0 += 1;
-        } else if let Some(requirement) = requirements.types.get(*name) {
+        } else if let Some(requirement) = requirements.types.get(looked_up) {
             assert!(!listed_in_baseline, "{name}");
             let features: Vec<String> = requirement.features.iter().cloned().collect();
             let settings: Vec<String> = requirement.settings.iter().cloned().collect();
@@ -498,4 +531,108 @@ fn the_committed_sources_are_those_of_the_files() {
     };
     assert_eq!(table.requirement_sources, pairs(&requirements.sources));
     assert_eq!(table.baseline_sources, pairs(&baseline.sources));
+}
+
+/// A registry with four folder types and the types they hold, and one type that is no folder
+/// type: `ZzBaseFolder` holds `ZzBaseContent`, `ZzSampleFolder` holds `ZzSampleContent`,
+/// `ZzNeitherFolder` holds `ZzNeitherContent`, and `ZzOwnFolder` holds `ZzOwnContent`.
+const FOLDER_REGISTRY: &str = r#"{
+  "types": {
+    "zzbasecontent": {"id": "zzbasecontent", "name": "ZzBaseContent", "directoryName": "a", "folderType": "zzbasefolder", "inFolder": true},
+    "zzbasefolder": {"id": "zzbasefolder", "name": "ZzBaseFolder", "directoryName": "a", "folderContentType": "zzbasecontent"},
+    "zzsamplecontent": {"id": "zzsamplecontent", "name": "ZzSampleContent", "directoryName": "b", "folderType": "zzsamplefolder", "inFolder": true},
+    "zzsamplefolder": {"id": "zzsamplefolder", "name": "ZzSampleFolder", "directoryName": "b", "folderContentType": "zzsamplecontent"},
+    "zzneithercontent": {"id": "zzneithercontent", "name": "ZzNeitherContent", "directoryName": "c", "folderType": "zzneitherfolder", "inFolder": true},
+    "zzneitherfolder": {"id": "zzneitherfolder", "name": "ZzNeitherFolder", "directoryName": "c", "folderContentType": "zzneithercontent"},
+    "zzowncontent": {"id": "zzowncontent", "name": "ZzOwnContent", "directoryName": "d", "folderType": "zzownfolder", "inFolder": true},
+    "zzownfolder": {"id": "zzownfolder", "name": "ZzOwnFolder", "directoryName": "d", "folderContentType": "zzowncontent"},
+    "zzplain": {"id": "zzplain", "name": "ZzPlain", "directoryName": "e"}
+  },
+  "suffixes": {},
+  "strictDirectoryNames": {},
+  "childTypes": {}
+}"#;
+
+/// The source line of [`FOLDER_REGISTRY`].
+const FOLDER_REGISTRY_SOURCE: &str =
+    "https://example.org/repository\n0123456789abcdef0123456789abcdef01234567\n";
+
+/// The table of the fixture `requirement_folders` generated with [`FOLDER_REGISTRY`] when
+/// `with_registry` is true, and without a registry otherwise. The baseline lists
+/// `ZzBaseContent` and `ZzOwnFolder`. The requirements give `ZzSampleContent` and `ZzOwnContent`
+/// each a sample definition, and none to `ZzNeitherContent` or to a folder type but `ZzOwnFolder`.
+fn folder_table(with_registry: bool) -> Table {
+    let requirements = requirements(
+        &[
+            ("ZzSampleContent", &["ZZSAMPLE"], &["zzSettings"]),
+            ("ZzOwnContent", &["ZZCONTENT"], &[]),
+        ],
+        &["ZzNeitherFolder", "ZzSampleFolder"],
+    );
+    let baseline = baseline(&["ZzBaseContent", "ZzOwnFolder"], &[]);
+    let mut declarations = sources([fixture_source("requirement_folders")])
+        .with_requirements(requirements)
+        .with_baseline(baseline);
+    if with_registry {
+        let registry = MetadataRegistry::parse(FOLDER_REGISTRY, FOLDER_REGISTRY_SOURCE)
+            .unwrap_or_else(|error| panic!("{error}"));
+        declarations = declarations.with_registry(registry.file);
+    }
+    parse(&generate(declarations).1)
+}
+
+#[test]
+fn a_folder_type_whose_content_type_is_baseline_is_baseline() {
+    let table = folder_table(true);
+    assert!(table.baseline.contains(&"ZzBaseFolder".to_owned()));
+    assert_eq!(table.sample("ZzBaseFolder"), None);
+}
+
+#[test]
+fn a_folder_type_whose_content_type_has_a_sample_has_that_sample() {
+    let table = folder_table(true);
+    let expected = (strings(&["ZZSAMPLE"]), strings(&["zzSettings"]));
+    assert_eq!(table.sample("ZzSampleContent"), Some(&expected));
+    assert_eq!(table.sample("ZzSampleFolder"), Some(&expected));
+    assert!(!table.baseline.contains(&"ZzSampleFolder".to_owned()));
+}
+
+#[test]
+fn a_folder_type_whose_content_type_is_in_neither_file_is_not_listed() {
+    let table = folder_table(true);
+    assert!(!table.baseline.contains(&"ZzNeitherFolder".to_owned()));
+    assert_eq!(table.sample("ZzNeitherFolder"), None);
+}
+
+#[test]
+fn a_folder_type_a_file_states_by_its_own_name_keeps_that_statement() {
+    let table = folder_table(true);
+    assert!(table.baseline.contains(&"ZzOwnFolder".to_owned()));
+    assert_eq!(table.sample("ZzOwnFolder"), None);
+    assert_eq!(
+        table.sample("ZzOwnContent"),
+        Some(&(strings(&["ZZCONTENT"]), Vec::new()))
+    );
+}
+
+#[test]
+fn a_type_that_is_no_folder_type_is_looked_up_under_its_own_name() {
+    let table = folder_table(true);
+    assert!(!table.baseline.contains(&"ZzPlain".to_owned()));
+    assert_eq!(table.sample("ZzPlain"), None);
+    assert_eq!(
+        table.baseline,
+        strings(&["ZzBaseContent", "ZzBaseFolder", "ZzOwnFolder"])
+    );
+    assert_eq!(
+        table.sampled(),
+        ["ZzOwnContent", "ZzSampleContent", "ZzSampleFolder"]
+    );
+}
+
+#[test]
+fn without_a_registry_every_type_is_looked_up_under_its_own_name() {
+    let table = folder_table(false);
+    assert_eq!(table.baseline, strings(&["ZzBaseContent", "ZzOwnFolder"]));
+    assert_eq!(table.sampled(), ["ZzOwnContent", "ZzSampleContent"]);
 }
