@@ -90,6 +90,7 @@ export default defineConfig({
           items: [
             { label: 'Read and write a metadata document', slug: 'how-to/read-and-write-a-document' },
             { label: 'Change a document and keep the rest', slug: 'how-to/change-a-document' },
+            { label: 'Build a component in Rust', slug: 'how-to/build-a-component' },
             { label: 'Parse a document by the name of its type', slug: 'how-to/parse-by-type-name' },
             { label: 'Look up a metadata type', slug: 'how-to/look-up-a-metadata-type' },
             { label: 'Check a document as an API version', slug: 'how-to/check-as-an-api-version' },

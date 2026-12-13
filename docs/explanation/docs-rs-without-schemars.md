@@ -20,7 +20,7 @@ Nearly all of the difference is `schemars`, which derives a JSON Schema for ever
 
 ## What docs.rs builds
 
-The documentation is built with `full`, `dyn-component`, `registry`, `text-pattern`, `origin` and every `sobject-…` feature. Every module but `schema_registry` is in it, and every generated type.
+The documentation is built with `full`, `dyn-component`, `registry`, `canonical`, `builders`, `text-pattern`, `origin` and every `sobject-…` feature. Every module but `schema_registry` is in it, and every generated type.
 
 The repository's CI builds the documentation with the same features and denies warnings.
 

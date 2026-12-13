@@ -523,6 +523,7 @@ features = [
     "dyn-component",
     "registry",
     "canonical",
+    "builders",
     "text-pattern",
     "origin",
     "sobject-active-scratch-org",
