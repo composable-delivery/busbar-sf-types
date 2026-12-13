@@ -105,10 +105,11 @@ busbar-sf-types = { version = "0.0.2", features = ["apex", "objects", "dyn-compo
 | one for each category, such as `apex`, `objects`, `flows`, `permissions` | The module of that category under [`metadata`], and the features of the categories its types refer to. [`catalog().features()`](descriptor::Catalog::features) lists them all, and each [`TypeDescriptor`](descriptor::TypeDescriptor) names its own |
 | `settings`, `scratch-org-settings` | The org settings types an org with no added feature supports; every settings type and the typed `settings` object of a scratch org definition |
 | `packaging` | The Tooling API records and requests of packaging |
-| `full` | Every category, `settings`, `scratch-org-settings`, `packaging`, `api-versions` and `scratch-org-requirements`. It does not enable `dyn-component`, `registry`, `canonical`, `schemars`, `text-pattern`, `origin` or any `sobject-…` feature |
+| `full` | Every category, `settings`, `scratch-org-settings`, `packaging`, `api-versions` and `scratch-org-requirements`. It does not enable `dyn-component`, `registry`, `canonical`, `builders`, `schemars`, `text-pattern`, `origin` or any `sobject-…` feature |
 | `dyn-component` | `dyn_component`. It instantiates a deserializer for every enabled document type, which is why `full` leaves it out |
 | `registry` | `registry` |
 | `canonical` | `canonical`, and the `blake3` crate it hashes with |
+| `builders` | A `with_<field>` setter for each field of every generated struct except the records of `sobjects`. `new` takes the required fields other than `bool`, in declaration order, and exists for a struct with at most seven of them; a required `bool` starts `false`. A setter of a list or map adds to it |
 | `api-versions` | The API versions in which an org is known to declare a type, a field or an enum value, the constant `SUPPORTED_API_VERSIONS`, and the checks of a document as the API version its package states |
 | `scratch-org-requirements` | The scratch org features and settings that Salesforce's Metadata Coverage Report names for a Metadata API component, and the types an org with no added feature supports: `TypeDescriptor::scratch_org_requirement` and `ScratchOrgRequirements` in [`descriptor`]; a folder type states the requirement of the type it holds |
 | `metadata_api` | The Metadata API's own result types; with `registry`, also `OrgSupport` and `Support` in [`descriptor`] |

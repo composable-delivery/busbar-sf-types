@@ -14,6 +14,7 @@
 //! [`ModuleDescriptor`]s.
 
 mod additions;
+mod constructors;
 mod declared;
 mod declared_records;
 mod descriptor;

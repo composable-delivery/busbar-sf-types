@@ -199,6 +199,10 @@ path = "tests/corpus/main.rs"
 required-features = ["full", "dyn-component"]
 
 [[test]]
+name = "constructors"
+required-features = ["builders", "reports", "custommetadata", "apex", "objects", "permissions", "ai", "automation"]
+
+[[test]]
 name = "it"
 path = "tests/it/main.rs"
 required-features = ["objects", "permissions", "flows", "apex"]
@@ -240,6 +244,12 @@ registry = []
 # canonical: the canonical form of a metadata document read against its type, and the BLAKE3
 # digests of it that two copies of one component share whatever their formatting.
 canonical = ["dep:blake3"]
+
+# builders: a chained `with_<field>` setter for each field of every generated struct (not the
+# records of `sobjects`), and `new` taking the required fields other than `bool`, for a struct with
+# at most seven of them. A setter of a list or map adds to it. It adds methods and changes none,
+# and it is not part of `full`, because it adds an `impl` block to each enabled struct.
+builders = []
 
 # =============================================================================
 # Use case bundles - convenient feature combinations

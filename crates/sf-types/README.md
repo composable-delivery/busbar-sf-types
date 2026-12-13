@@ -103,6 +103,7 @@ assert_eq!(registry::parent_of(field).map(|parent| parent.name()), Some("CustomO
 | `dyn-component` | parsing, checking and updating a document as the type a string names |
 | `registry` | the metadata type registry |
 | `canonical` | the canonical form of a document read against its type, and its BLAKE3 digests |
+| `builders` | a `with_<field>` setter for each field of every generated struct, and `new` taking its required fields other than `bool`, for a struct with at most seven; a list or map setter adds |
 | `api-versions` | the API versions in which a type, field or enum value is known to exist, and checks of a document as an earlier API version |
 | `scratch-org-requirements` | the scratch org features and settings that Salesforce's Metadata Coverage Report names for a Metadata API component, and the types an org with no added feature supports; a folder type states the requirement of the type it holds |
 | `metadata_api` | the Metadata API's own result types; with `registry` also `descriptor::OrgSupport`, which reads an org's `describeMetadata` result and list of settings components and names the types it does not declare, judging a folder type by the type it holds |
@@ -110,7 +111,7 @@ assert_eq!(registry::parent_of(field).map(|parent| parent.name()), Some("CustomO
 | `text-pattern`, `origin` | checked values, such as a user name or an org's HTTPS origin |
 | `sobject-…`, such as `sobject-user` | the typed record of one standard object |
 
-`full` does not enable `dyn-component`, `registry`, `schemars`, `text-pattern`, `origin` or the `sobject-…` features. The [crate documentation](https://docs.rs/busbar-sf-types) lists every module and the feature that compiles it.
+`full` does not enable `dyn-component`, `registry`, `builders`, `schemars`, `text-pattern`, `origin` or the `sobject-…` features. The [crate documentation](https://docs.rs/busbar-sf-types) lists every module and the feature that compiles it.
 
 ## Minimum Rust version
 
