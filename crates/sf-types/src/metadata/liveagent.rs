@@ -8,6 +8,26 @@ pub struct AgentConfigAssignments {
     #[serde(rename = "users", default, skip_serializing_if = "Option::is_none")]
     pub users: Option<AgentConfigUserAssignments>,
 }
+#[cfg(feature = "builders")]
+impl AgentConfigAssignments {
+    /// Returns a `AgentConfigAssignments` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `profiles`.
+    #[must_use]
+    pub fn with_profiles(mut self, profiles: AgentConfigProfileAssignments) -> Self {
+        self.profiles = Some(profiles);
+        self
+    }
+    /// Sets `users`.
+    #[must_use]
+    pub fn with_users(mut self, users: AgentConfigUserAssignments) -> Self {
+        self.users = Some(users);
+        self
+    }
+}
 /// The descriptor of [`AgentConfigAssignments`].
 pub(crate) static AGENT_CONFIG_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -55,6 +75,20 @@ pub struct AgentConfigButtons {
     #[serde(rename = "button", default)]
     pub button: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl AgentConfigButtons {
+    /// Returns a `AgentConfigButtons` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `button`.
+    #[must_use]
+    pub fn with_button(mut self, button: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.button.extend(button.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`AgentConfigButtons`].
 pub(crate) static AGENT_CONFIG_BUTTONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -85,6 +119,20 @@ impl crate::descriptor::Described for AgentConfigButtons {
 pub struct AgentConfigProfileAssignments {
     #[serde(rename = "profile", default)]
     pub profile: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl AgentConfigProfileAssignments {
+    /// Returns a `AgentConfigProfileAssignments` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `profile`.
+    #[must_use]
+    pub fn with_profile(mut self, profile: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.profile.extend(profile.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`AgentConfigProfileAssignments`].
 pub(crate) static AGENT_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -118,6 +166,20 @@ pub struct AgentConfigSkills {
     #[serde(rename = "skill", default)]
     pub skill: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl AgentConfigSkills {
+    /// Returns a `AgentConfigSkills` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `skill`.
+    #[must_use]
+    pub fn with_skill(mut self, skill: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.skill.extend(skill.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`AgentConfigSkills`].
 pub(crate) static AGENT_CONFIG_SKILLS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -148,6 +210,20 @@ impl crate::descriptor::Described for AgentConfigSkills {
 pub struct AgentConfigUserAssignments {
     #[serde(rename = "user", default)]
     pub user: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl AgentConfigUserAssignments {
+    /// Returns a `AgentConfigUserAssignments` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `user`.
+    #[must_use]
+    pub fn with_user(mut self, user: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.user.extend(user.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`AgentConfigUserAssignments`].
 pub(crate) static AGENT_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -324,6 +400,184 @@ pub struct EmbeddedServiceLiveAgent {
         skip_serializing_if = "Option::is_none"
     )]
     pub waiting_state_background_img: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl EmbeddedServiceLiveAgent {
+    /// Returns a `EmbeddedServiceLiveAgent` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        embedded_service_config: impl Into<String>,
+        font_size: EmbeddedServiceFontSize,
+        live_chat_button: impl Into<String>,
+        live_chat_deployment: impl Into<String>,
+        master_label: impl Into<String>,
+        scenario: EmbeddedServiceScenario,
+    ) -> Self {
+        Self {
+            full_name: None,
+            avatar_img: None,
+            embedded_service_config: embedded_service_config.into(),
+            embedded_service_quick_actions: Vec::new(),
+            enabled: false,
+            font_size,
+            is_offline_case_enabled: None,
+            is_queue_position_enabled: None,
+            live_agent_chat_url: None,
+            live_agent_content_url: None,
+            live_chat_button: live_chat_button.into(),
+            live_chat_deployment: live_chat_deployment.into(),
+            master_label: master_label.into(),
+            offline_case_background_img: None,
+            prechat_background_img: None,
+            prechat_enabled: false,
+            prechat_json: None,
+            scenario,
+            small_company_logo_img: None,
+            waiting_state_background_img: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `avatarImg`.
+    #[must_use]
+    pub fn with_avatar_img(mut self, avatar_img: impl Into<String>) -> Self {
+        self.avatar_img = Some(avatar_img.into());
+        self
+    }
+    /// Sets `embeddedServiceConfig`.
+    #[must_use]
+    pub fn with_embedded_service_config(
+        mut self,
+        embedded_service_config: impl Into<String>,
+    ) -> Self {
+        self.embedded_service_config = embedded_service_config.into();
+        self
+    }
+    /// Adds to `embeddedServiceQuickActions`.
+    #[must_use]
+    pub fn with_embedded_service_quick_actions(
+        mut self,
+        embedded_service_quick_actions: impl IntoIterator<Item = EmbeddedServiceQuickAction>,
+    ) -> Self {
+        self.embedded_service_quick_actions
+            .extend(embedded_service_quick_actions);
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `fontSize`.
+    #[must_use]
+    pub fn with_font_size(mut self, font_size: EmbeddedServiceFontSize) -> Self {
+        self.font_size = font_size;
+        self
+    }
+    /// Sets `isOfflineCaseEnabled`.
+    #[must_use]
+    pub fn with_is_offline_case_enabled(mut self, is_offline_case_enabled: bool) -> Self {
+        self.is_offline_case_enabled = Some(is_offline_case_enabled);
+        self
+    }
+    /// Sets `isQueuePositionEnabled`.
+    #[must_use]
+    pub fn with_is_queue_position_enabled(mut self, is_queue_position_enabled: bool) -> Self {
+        self.is_queue_position_enabled = Some(is_queue_position_enabled);
+        self
+    }
+    /// Sets `liveAgentChatUrl`.
+    #[must_use]
+    pub fn with_live_agent_chat_url(mut self, live_agent_chat_url: impl Into<String>) -> Self {
+        self.live_agent_chat_url = Some(live_agent_chat_url.into());
+        self
+    }
+    /// Sets `liveAgentContentUrl`.
+    #[must_use]
+    pub fn with_live_agent_content_url(
+        mut self,
+        live_agent_content_url: impl Into<String>,
+    ) -> Self {
+        self.live_agent_content_url = Some(live_agent_content_url.into());
+        self
+    }
+    /// Sets `liveChatButton`.
+    #[must_use]
+    pub fn with_live_chat_button(mut self, live_chat_button: impl Into<String>) -> Self {
+        self.live_chat_button = live_chat_button.into();
+        self
+    }
+    /// Sets `liveChatDeployment`.
+    #[must_use]
+    pub fn with_live_chat_deployment(mut self, live_chat_deployment: impl Into<String>) -> Self {
+        self.live_chat_deployment = live_chat_deployment.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `offlineCaseBackgroundImg`.
+    #[must_use]
+    pub fn with_offline_case_background_img(
+        mut self,
+        offline_case_background_img: impl Into<String>,
+    ) -> Self {
+        self.offline_case_background_img = Some(offline_case_background_img.into());
+        self
+    }
+    /// Sets `prechatBackgroundImg`.
+    #[must_use]
+    pub fn with_prechat_background_img(
+        mut self,
+        prechat_background_img: impl Into<String>,
+    ) -> Self {
+        self.prechat_background_img = Some(prechat_background_img.into());
+        self
+    }
+    /// Sets `prechatEnabled`.
+    #[must_use]
+    pub fn with_prechat_enabled(mut self, prechat_enabled: bool) -> Self {
+        self.prechat_enabled = prechat_enabled;
+        self
+    }
+    /// Sets `prechatJson`.
+    #[must_use]
+    pub fn with_prechat_json(mut self, prechat_json: impl Into<String>) -> Self {
+        self.prechat_json = Some(prechat_json.into());
+        self
+    }
+    /// Sets `scenario`.
+    #[must_use]
+    pub fn with_scenario(mut self, scenario: EmbeddedServiceScenario) -> Self {
+        self.scenario = scenario;
+        self
+    }
+    /// Sets `smallCompanyLogoImg`.
+    #[must_use]
+    pub fn with_small_company_logo_img(
+        mut self,
+        small_company_logo_img: impl Into<String>,
+    ) -> Self {
+        self.small_company_logo_img = Some(small_company_logo_img.into());
+        self
+    }
+    /// Sets `waitingStateBackgroundImg`.
+    #[must_use]
+    pub fn with_waiting_state_background_img(
+        mut self,
+        waiting_state_background_img: impl Into<String>,
+    ) -> Self {
+        self.waiting_state_background_img = Some(waiting_state_background_img.into());
+        self
+    }
 }
 /// The descriptor of [`EmbeddedServiceLiveAgent`].
 pub(crate) static EMBEDDED_SERVICE_LIVE_AGENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -588,6 +842,56 @@ pub struct EmbeddedServiceQuickAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub quick_action_type: Option<EmbeddedServiceQuickActionType>,
+}
+#[cfg(feature = "builders")]
+impl EmbeddedServiceQuickAction {
+    /// Returns a `EmbeddedServiceQuickAction` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        embedded_service_live_agent: impl Into<String>,
+        order: i32,
+        quick_action_definition: impl Into<String>,
+    ) -> Self {
+        Self {
+            embedded_service_live_agent: embedded_service_live_agent.into(),
+            order,
+            quick_action_definition: quick_action_definition.into(),
+            quick_action_type: None,
+        }
+    }
+    /// Sets `embeddedServiceLiveAgent`.
+    #[must_use]
+    pub fn with_embedded_service_live_agent(
+        mut self,
+        embedded_service_live_agent: impl Into<String>,
+    ) -> Self {
+        self.embedded_service_live_agent = embedded_service_live_agent.into();
+        self
+    }
+    /// Sets `order`.
+    #[must_use]
+    pub fn with_order(mut self, order: i32) -> Self {
+        self.order = order;
+        self
+    }
+    /// Sets `quickActionDefinition`.
+    #[must_use]
+    pub fn with_quick_action_definition(
+        mut self,
+        quick_action_definition: impl Into<String>,
+    ) -> Self {
+        self.quick_action_definition = quick_action_definition.into();
+        self
+    }
+    /// Sets `quickActionType`.
+    #[must_use]
+    pub fn with_quick_action_type(
+        mut self,
+        quick_action_type: EmbeddedServiceQuickActionType,
+    ) -> Self {
+        self.quick_action_type = Some(quick_action_type);
+        self
+    }
 }
 /// The descriptor of [`EmbeddedServiceQuickAction`].
 pub(crate) static EMBEDDED_SERVICE_QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -976,6 +1280,252 @@ pub struct LiveChatAgentConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub transferable_skills: Option<AgentConfigSkills>,
+}
+#[cfg(feature = "builders")]
+impl LiveChatAgentConfig {
+    /// Returns a `LiveChatAgentConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            assignments: None,
+            auto_greeting: None,
+            capacity: None,
+            critical_wait_time: None,
+            custom_agent_name: None,
+            disable_transfer_conference_greeting: None,
+            enable_agent_file_transfer: None,
+            enable_agent_sneak_peek: None,
+            enable_assistance_flag: None,
+            enable_auto_away_on_decline: None,
+            enable_auto_away_on_push_timeout: None,
+            enable_chat_conferencing: None,
+            enable_chat_monitoring: None,
+            enable_chat_transfer_to_agent: None,
+            enable_chat_transfer_to_button: None,
+            enable_chat_transfer_to_skill: None,
+            enable_logout_sound: None,
+            enable_notifications: None,
+            enable_request_sound: None,
+            enable_sneak_peek: None,
+            enable_visitor_blocking: None,
+            enable_whisper_message: None,
+            label: label.into(),
+            supervisor_default_agent_status_filter: None,
+            supervisor_default_button_filter: None,
+            supervisor_default_skill_filter: None,
+            supervisor_skills: None,
+            transferable_buttons: None,
+            transferable_skills: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `assignments`.
+    #[must_use]
+    pub fn with_assignments(mut self, assignments: AgentConfigAssignments) -> Self {
+        self.assignments = Some(assignments);
+        self
+    }
+    /// Sets `autoGreeting`.
+    #[must_use]
+    pub fn with_auto_greeting(mut self, auto_greeting: impl Into<String>) -> Self {
+        self.auto_greeting = Some(auto_greeting.into());
+        self
+    }
+    /// Sets `capacity`.
+    #[must_use]
+    pub fn with_capacity(mut self, capacity: i32) -> Self {
+        self.capacity = Some(capacity);
+        self
+    }
+    /// Sets `criticalWaitTime`.
+    #[must_use]
+    pub fn with_critical_wait_time(mut self, critical_wait_time: i32) -> Self {
+        self.critical_wait_time = Some(critical_wait_time);
+        self
+    }
+    /// Sets `customAgentName`.
+    #[must_use]
+    pub fn with_custom_agent_name(mut self, custom_agent_name: impl Into<String>) -> Self {
+        self.custom_agent_name = Some(custom_agent_name.into());
+        self
+    }
+    /// Sets `disableTransferConferenceGreeting`.
+    #[must_use]
+    pub fn with_disable_transfer_conference_greeting(
+        mut self,
+        disable_transfer_conference_greeting: bool,
+    ) -> Self {
+        self.disable_transfer_conference_greeting = Some(disable_transfer_conference_greeting);
+        self
+    }
+    /// Sets `enableAgentFileTransfer`.
+    #[must_use]
+    pub fn with_enable_agent_file_transfer(mut self, enable_agent_file_transfer: bool) -> Self {
+        self.enable_agent_file_transfer = Some(enable_agent_file_transfer);
+        self
+    }
+    /// Sets `enableAgentSneakPeek`.
+    #[must_use]
+    pub fn with_enable_agent_sneak_peek(mut self, enable_agent_sneak_peek: bool) -> Self {
+        self.enable_agent_sneak_peek = Some(enable_agent_sneak_peek);
+        self
+    }
+    /// Sets `enableAssistanceFlag`.
+    #[must_use]
+    pub fn with_enable_assistance_flag(mut self, enable_assistance_flag: bool) -> Self {
+        self.enable_assistance_flag = Some(enable_assistance_flag);
+        self
+    }
+    /// Sets `enableAutoAwayOnDecline`.
+    #[must_use]
+    pub fn with_enable_auto_away_on_decline(mut self, enable_auto_away_on_decline: bool) -> Self {
+        self.enable_auto_away_on_decline = Some(enable_auto_away_on_decline);
+        self
+    }
+    /// Sets `enableAutoAwayOnPushTimeout`.
+    #[must_use]
+    pub fn with_enable_auto_away_on_push_timeout(
+        mut self,
+        enable_auto_away_on_push_timeout: bool,
+    ) -> Self {
+        self.enable_auto_away_on_push_timeout = Some(enable_auto_away_on_push_timeout);
+        self
+    }
+    /// Sets `enableChatConferencing`.
+    #[must_use]
+    pub fn with_enable_chat_conferencing(mut self, enable_chat_conferencing: bool) -> Self {
+        self.enable_chat_conferencing = Some(enable_chat_conferencing);
+        self
+    }
+    /// Sets `enableChatMonitoring`.
+    #[must_use]
+    pub fn with_enable_chat_monitoring(mut self, enable_chat_monitoring: bool) -> Self {
+        self.enable_chat_monitoring = Some(enable_chat_monitoring);
+        self
+    }
+    /// Sets `enableChatTransferToAgent`.
+    #[must_use]
+    pub fn with_enable_chat_transfer_to_agent(
+        mut self,
+        enable_chat_transfer_to_agent: bool,
+    ) -> Self {
+        self.enable_chat_transfer_to_agent = Some(enable_chat_transfer_to_agent);
+        self
+    }
+    /// Sets `enableChatTransferToButton`.
+    #[must_use]
+    pub fn with_enable_chat_transfer_to_button(
+        mut self,
+        enable_chat_transfer_to_button: bool,
+    ) -> Self {
+        self.enable_chat_transfer_to_button = Some(enable_chat_transfer_to_button);
+        self
+    }
+    /// Sets `enableChatTransferToSkill`.
+    #[must_use]
+    pub fn with_enable_chat_transfer_to_skill(
+        mut self,
+        enable_chat_transfer_to_skill: bool,
+    ) -> Self {
+        self.enable_chat_transfer_to_skill = Some(enable_chat_transfer_to_skill);
+        self
+    }
+    /// Sets `enableLogoutSound`.
+    #[must_use]
+    pub fn with_enable_logout_sound(mut self, enable_logout_sound: bool) -> Self {
+        self.enable_logout_sound = Some(enable_logout_sound);
+        self
+    }
+    /// Sets `enableNotifications`.
+    #[must_use]
+    pub fn with_enable_notifications(mut self, enable_notifications: bool) -> Self {
+        self.enable_notifications = Some(enable_notifications);
+        self
+    }
+    /// Sets `enableRequestSound`.
+    #[must_use]
+    pub fn with_enable_request_sound(mut self, enable_request_sound: bool) -> Self {
+        self.enable_request_sound = Some(enable_request_sound);
+        self
+    }
+    /// Sets `enableSneakPeek`.
+    #[must_use]
+    pub fn with_enable_sneak_peek(mut self, enable_sneak_peek: bool) -> Self {
+        self.enable_sneak_peek = Some(enable_sneak_peek);
+        self
+    }
+    /// Sets `enableVisitorBlocking`.
+    #[must_use]
+    pub fn with_enable_visitor_blocking(mut self, enable_visitor_blocking: bool) -> Self {
+        self.enable_visitor_blocking = Some(enable_visitor_blocking);
+        self
+    }
+    /// Sets `enableWhisperMessage`.
+    #[must_use]
+    pub fn with_enable_whisper_message(mut self, enable_whisper_message: bool) -> Self {
+        self.enable_whisper_message = Some(enable_whisper_message);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `supervisorDefaultAgentStatusFilter`.
+    #[must_use]
+    pub fn with_supervisor_default_agent_status_filter(
+        mut self,
+        supervisor_default_agent_status_filter: SupervisorAgentStatusFilter,
+    ) -> Self {
+        self.supervisor_default_agent_status_filter = Some(supervisor_default_agent_status_filter);
+        self
+    }
+    /// Sets `supervisorDefaultButtonFilter`.
+    #[must_use]
+    pub fn with_supervisor_default_button_filter(
+        mut self,
+        supervisor_default_button_filter: impl Into<String>,
+    ) -> Self {
+        self.supervisor_default_button_filter = Some(supervisor_default_button_filter.into());
+        self
+    }
+    /// Sets `supervisorDefaultSkillFilter`.
+    #[must_use]
+    pub fn with_supervisor_default_skill_filter(
+        mut self,
+        supervisor_default_skill_filter: impl Into<String>,
+    ) -> Self {
+        self.supervisor_default_skill_filter = Some(supervisor_default_skill_filter.into());
+        self
+    }
+    /// Sets `supervisorSkills`.
+    #[must_use]
+    pub fn with_supervisor_skills(
+        mut self,
+        supervisor_skills: SupervisorAgentConfigSkills,
+    ) -> Self {
+        self.supervisor_skills = Some(supervisor_skills);
+        self
+    }
+    /// Sets `transferableButtons`.
+    #[must_use]
+    pub fn with_transferable_buttons(mut self, transferable_buttons: AgentConfigButtons) -> Self {
+        self.transferable_buttons = Some(transferable_buttons);
+        self
+    }
+    /// Sets `transferableSkills`.
+    #[must_use]
+    pub fn with_transferable_skills(mut self, transferable_skills: AgentConfigSkills) -> Self {
+        self.transferable_skills = Some(transferable_skills);
+        self
+    }
 }
 /// The descriptor of [`LiveChatAgentConfig`].
 pub(crate) static LIVE_CHAT_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1546,6 +2096,305 @@ pub struct LiveChatButton {
     )]
     pub window_language: Option<crate::common::Language>,
 }
+#[cfg(feature = "builders")]
+impl LiveChatButton {
+    /// Returns a `LiveChatButton` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        routing_type: LiveChatButtonRoutingType,
+        r#type: LiveChatButtonType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            animation: None,
+            auto_greeting: None,
+            chasitor_idle_timeout: None,
+            chasitor_idle_timeout_warning: None,
+            chat_page: None,
+            custom_agent_name: None,
+            deployments: None,
+            enable_queue: None,
+            invite_end_position: None,
+            invite_image: None,
+            invite_start_position: None,
+            is_active: None,
+            label: label.into(),
+            number_of_rerouting_attempts: None,
+            offline_image: None,
+            online_image: None,
+            options_custom_routing_is_enabled: None,
+            options_has_chasitor_idle_timeout: false,
+            options_has_invite_after_accept: None,
+            options_has_invite_after_reject: None,
+            options_has_reroute_declined_request: None,
+            options_is_auto_accept: None,
+            options_is_invite_auto_remove: None,
+            overall_queue_length: None,
+            per_agent_queue_length: None,
+            post_chat_page: None,
+            post_chat_url: None,
+            pre_chat_form_page: None,
+            pre_chat_form_url: None,
+            push_time_out: None,
+            routing_type,
+            site: None,
+            skills: None,
+            time_to_remove_invite: None,
+            r#type,
+            window_language: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `animation`.
+    #[must_use]
+    pub fn with_animation(mut self, animation: LiveChatButtonPresentation) -> Self {
+        self.animation = Some(animation);
+        self
+    }
+    /// Sets `autoGreeting`.
+    #[must_use]
+    pub fn with_auto_greeting(mut self, auto_greeting: impl Into<String>) -> Self {
+        self.auto_greeting = Some(auto_greeting.into());
+        self
+    }
+    /// Sets `chasitorIdleTimeout`.
+    #[must_use]
+    pub fn with_chasitor_idle_timeout(mut self, chasitor_idle_timeout: i32) -> Self {
+        self.chasitor_idle_timeout = Some(chasitor_idle_timeout);
+        self
+    }
+    /// Sets `chasitorIdleTimeoutWarning`.
+    #[must_use]
+    pub fn with_chasitor_idle_timeout_warning(
+        mut self,
+        chasitor_idle_timeout_warning: i32,
+    ) -> Self {
+        self.chasitor_idle_timeout_warning = Some(chasitor_idle_timeout_warning);
+        self
+    }
+    /// Sets `chatPage`.
+    #[must_use]
+    pub fn with_chat_page(mut self, chat_page: impl Into<String>) -> Self {
+        self.chat_page = Some(chat_page.into());
+        self
+    }
+    /// Sets `customAgentName`.
+    #[must_use]
+    pub fn with_custom_agent_name(mut self, custom_agent_name: impl Into<String>) -> Self {
+        self.custom_agent_name = Some(custom_agent_name.into());
+        self
+    }
+    /// Sets `deployments`.
+    #[must_use]
+    pub fn with_deployments(mut self, deployments: LiveChatButtonDeployments) -> Self {
+        self.deployments = Some(deployments);
+        self
+    }
+    /// Sets `enableQueue`.
+    #[must_use]
+    pub fn with_enable_queue(mut self, enable_queue: bool) -> Self {
+        self.enable_queue = Some(enable_queue);
+        self
+    }
+    /// Sets `inviteEndPosition`.
+    #[must_use]
+    pub fn with_invite_end_position(
+        mut self,
+        invite_end_position: LiveChatButtonInviteEndPosition,
+    ) -> Self {
+        self.invite_end_position = Some(invite_end_position);
+        self
+    }
+    /// Sets `inviteImage`.
+    #[must_use]
+    pub fn with_invite_image(mut self, invite_image: impl Into<String>) -> Self {
+        self.invite_image = Some(invite_image.into());
+        self
+    }
+    /// Sets `inviteStartPosition`.
+    #[must_use]
+    pub fn with_invite_start_position(
+        mut self,
+        invite_start_position: LiveChatButtonInviteStartPosition,
+    ) -> Self {
+        self.invite_start_position = Some(invite_start_position);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `numberOfReroutingAttempts`.
+    #[must_use]
+    pub fn with_number_of_rerouting_attempts(mut self, number_of_rerouting_attempts: i32) -> Self {
+        self.number_of_rerouting_attempts = Some(number_of_rerouting_attempts);
+        self
+    }
+    /// Sets `offlineImage`.
+    #[must_use]
+    pub fn with_offline_image(mut self, offline_image: impl Into<String>) -> Self {
+        self.offline_image = Some(offline_image.into());
+        self
+    }
+    /// Sets `onlineImage`.
+    #[must_use]
+    pub fn with_online_image(mut self, online_image: impl Into<String>) -> Self {
+        self.online_image = Some(online_image.into());
+        self
+    }
+    /// Sets `optionsCustomRoutingIsEnabled`.
+    #[must_use]
+    pub fn with_options_custom_routing_is_enabled(
+        mut self,
+        options_custom_routing_is_enabled: bool,
+    ) -> Self {
+        self.options_custom_routing_is_enabled = Some(options_custom_routing_is_enabled);
+        self
+    }
+    /// Sets `optionsHasChasitorIdleTimeout`.
+    #[must_use]
+    pub fn with_options_has_chasitor_idle_timeout(
+        mut self,
+        options_has_chasitor_idle_timeout: bool,
+    ) -> Self {
+        self.options_has_chasitor_idle_timeout = options_has_chasitor_idle_timeout;
+        self
+    }
+    /// Sets `optionsHasInviteAfterAccept`.
+    #[must_use]
+    pub fn with_options_has_invite_after_accept(
+        mut self,
+        options_has_invite_after_accept: bool,
+    ) -> Self {
+        self.options_has_invite_after_accept = Some(options_has_invite_after_accept);
+        self
+    }
+    /// Sets `optionsHasInviteAfterReject`.
+    #[must_use]
+    pub fn with_options_has_invite_after_reject(
+        mut self,
+        options_has_invite_after_reject: bool,
+    ) -> Self {
+        self.options_has_invite_after_reject = Some(options_has_invite_after_reject);
+        self
+    }
+    /// Sets `optionsHasRerouteDeclinedRequest`.
+    #[must_use]
+    pub fn with_options_has_reroute_declined_request(
+        mut self,
+        options_has_reroute_declined_request: bool,
+    ) -> Self {
+        self.options_has_reroute_declined_request = Some(options_has_reroute_declined_request);
+        self
+    }
+    /// Sets `optionsIsAutoAccept`.
+    #[must_use]
+    pub fn with_options_is_auto_accept(mut self, options_is_auto_accept: bool) -> Self {
+        self.options_is_auto_accept = Some(options_is_auto_accept);
+        self
+    }
+    /// Sets `optionsIsInviteAutoRemove`.
+    #[must_use]
+    pub fn with_options_is_invite_auto_remove(
+        mut self,
+        options_is_invite_auto_remove: bool,
+    ) -> Self {
+        self.options_is_invite_auto_remove = Some(options_is_invite_auto_remove);
+        self
+    }
+    /// Sets `overallQueueLength`.
+    #[must_use]
+    pub fn with_overall_queue_length(mut self, overall_queue_length: i32) -> Self {
+        self.overall_queue_length = Some(overall_queue_length);
+        self
+    }
+    /// Sets `perAgentQueueLength`.
+    #[must_use]
+    pub fn with_per_agent_queue_length(mut self, per_agent_queue_length: i32) -> Self {
+        self.per_agent_queue_length = Some(per_agent_queue_length);
+        self
+    }
+    /// Sets `postChatPage`.
+    #[must_use]
+    pub fn with_post_chat_page(mut self, post_chat_page: impl Into<String>) -> Self {
+        self.post_chat_page = Some(post_chat_page.into());
+        self
+    }
+    /// Sets `postChatUrl`.
+    #[must_use]
+    pub fn with_post_chat_url(mut self, post_chat_url: impl Into<String>) -> Self {
+        self.post_chat_url = Some(post_chat_url.into());
+        self
+    }
+    /// Sets `preChatFormPage`.
+    #[must_use]
+    pub fn with_pre_chat_form_page(mut self, pre_chat_form_page: impl Into<String>) -> Self {
+        self.pre_chat_form_page = Some(pre_chat_form_page.into());
+        self
+    }
+    /// Sets `preChatFormUrl`.
+    #[must_use]
+    pub fn with_pre_chat_form_url(mut self, pre_chat_form_url: impl Into<String>) -> Self {
+        self.pre_chat_form_url = Some(pre_chat_form_url.into());
+        self
+    }
+    /// Sets `pushTimeOut`.
+    #[must_use]
+    pub fn with_push_time_out(mut self, push_time_out: i32) -> Self {
+        self.push_time_out = Some(push_time_out);
+        self
+    }
+    /// Sets `routingType`.
+    #[must_use]
+    pub fn with_routing_type(mut self, routing_type: LiveChatButtonRoutingType) -> Self {
+        self.routing_type = routing_type;
+        self
+    }
+    /// Sets `site`.
+    #[must_use]
+    pub fn with_site(mut self, site: impl Into<String>) -> Self {
+        self.site = Some(site.into());
+        self
+    }
+    /// Sets `skills`.
+    #[must_use]
+    pub fn with_skills(mut self, skills: LiveChatButtonSkills) -> Self {
+        self.skills = Some(skills);
+        self
+    }
+    /// Sets `timeToRemoveInvite`.
+    #[must_use]
+    pub fn with_time_to_remove_invite(mut self, time_to_remove_invite: i32) -> Self {
+        self.time_to_remove_invite = Some(time_to_remove_invite);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: LiveChatButtonType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `windowLanguage`.
+    #[must_use]
+    pub fn with_window_language(mut self, window_language: crate::common::Language) -> Self {
+        self.window_language = Some(window_language);
+        self
+    }
+}
 /// The descriptor of [`LiveChatButton`].
 pub(crate) static LIVE_CHAT_BUTTON_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1971,6 +2820,24 @@ pub struct LiveChatButtonDeployments {
     #[serde(rename = "deployment", default)]
     pub deployment: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl LiveChatButtonDeployments {
+    /// Returns a `LiveChatButtonDeployments` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `deployment`.
+    #[must_use]
+    pub fn with_deployment(
+        mut self,
+        deployment: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.deployment
+            .extend(deployment.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`LiveChatButtonDeployments`].
 pub(crate) static LIVE_CHAT_BUTTON_DEPLOYMENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2354,6 +3221,20 @@ pub struct LiveChatButtonSkills {
     #[serde(rename = "skill", default)]
     pub skill: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl LiveChatButtonSkills {
+    /// Returns a `LiveChatButtonSkills` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `skill`.
+    #[must_use]
+    pub fn with_skill(mut self, skill: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.skill.extend(skill.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`LiveChatButtonSkills`].
 pub(crate) static LIVE_CHAT_BUTTON_SKILLS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2509,6 +3390,102 @@ pub struct LiveChatDeployment {
     pub site: Option<String>,
     #[serde(rename = "windowTitle", default)]
     pub window_title: String,
+}
+#[cfg(feature = "builders")]
+impl LiveChatDeployment {
+    /// Returns a `LiveChatDeployment` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, window_title: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            branding_image: None,
+            connection_timeout_duration: None,
+            connection_warning_duration: None,
+            display_queue_position: None,
+            domain_white_list: None,
+            enable_prechat_api: None,
+            enable_transcript_save: None,
+            label: label.into(),
+            mobile_branding_image: None,
+            site: None,
+            window_title: window_title.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `brandingImage`.
+    #[must_use]
+    pub fn with_branding_image(mut self, branding_image: impl Into<String>) -> Self {
+        self.branding_image = Some(branding_image.into());
+        self
+    }
+    /// Sets `connectionTimeoutDuration`.
+    #[must_use]
+    pub fn with_connection_timeout_duration(mut self, connection_timeout_duration: i32) -> Self {
+        self.connection_timeout_duration = Some(connection_timeout_duration);
+        self
+    }
+    /// Sets `connectionWarningDuration`.
+    #[must_use]
+    pub fn with_connection_warning_duration(mut self, connection_warning_duration: i32) -> Self {
+        self.connection_warning_duration = Some(connection_warning_duration);
+        self
+    }
+    /// Sets `displayQueuePosition`.
+    #[must_use]
+    pub fn with_display_queue_position(mut self, display_queue_position: bool) -> Self {
+        self.display_queue_position = Some(display_queue_position);
+        self
+    }
+    /// Sets `domainWhiteList`.
+    #[must_use]
+    pub fn with_domain_white_list(
+        mut self,
+        domain_white_list: LiveChatDeploymentDomainWhitelist,
+    ) -> Self {
+        self.domain_white_list = Some(domain_white_list);
+        self
+    }
+    /// Sets `enablePrechatApi`.
+    #[must_use]
+    pub fn with_enable_prechat_api(mut self, enable_prechat_api: bool) -> Self {
+        self.enable_prechat_api = Some(enable_prechat_api);
+        self
+    }
+    /// Sets `enableTranscriptSave`.
+    #[must_use]
+    pub fn with_enable_transcript_save(mut self, enable_transcript_save: bool) -> Self {
+        self.enable_transcript_save = Some(enable_transcript_save);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `mobileBrandingImage`.
+    #[must_use]
+    pub fn with_mobile_branding_image(mut self, mobile_branding_image: impl Into<String>) -> Self {
+        self.mobile_branding_image = Some(mobile_branding_image.into());
+        self
+    }
+    /// Sets `site`.
+    #[must_use]
+    pub fn with_site(mut self, site: impl Into<String>) -> Self {
+        self.site = Some(site.into());
+        self
+    }
+    /// Sets `windowTitle`.
+    #[must_use]
+    pub fn with_window_title(mut self, window_title: impl Into<String>) -> Self {
+        self.window_title = window_title.into();
+        self
+    }
 }
 /// The descriptor of [`LiveChatDeployment`].
 pub(crate) static LIVE_CHAT_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2670,6 +3647,20 @@ pub struct LiveChatDeploymentDomainWhitelist {
     #[serde(rename = "domain", default)]
     pub domain: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl LiveChatDeploymentDomainWhitelist {
+    /// Returns a `LiveChatDeploymentDomainWhitelist` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `domain`.
+    #[must_use]
+    pub fn with_domain(mut self, domain: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.domain.extend(domain.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`LiveChatDeploymentDomainWhitelist`].
 pub(crate) static LIVE_CHAT_DEPLOYMENT_DOMAIN_WHITELIST_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -2701,6 +3692,20 @@ impl crate::descriptor::Described for LiveChatDeploymentDomainWhitelist {
 pub struct SupervisorAgentConfigSkills {
     #[serde(rename = "skill", default)]
     pub skill: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl SupervisorAgentConfigSkills {
+    /// Returns a `SupervisorAgentConfigSkills` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `skill`.
+    #[must_use]
+    pub fn with_skill(mut self, skill: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.skill.extend(skill.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`SupervisorAgentConfigSkills`].
 pub(crate) static SUPERVISOR_AGENT_CONFIG_SKILLS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

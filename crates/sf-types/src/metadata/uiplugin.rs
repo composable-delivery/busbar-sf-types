@@ -22,6 +22,71 @@ pub struct UiPlugin {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl UiPlugin {
+    /// Returns a `UiPlugin` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        extension_point_identifier: impl Into<String>,
+        language: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            description: None,
+            extension_point_identifier: extension_point_identifier.into(),
+            is_enabled: false,
+            language: language.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `extensionPointIdentifier`.
+    #[must_use]
+    pub fn with_extension_point_identifier(
+        mut self,
+        extension_point_identifier: impl Into<String>,
+    ) -> Self {
+        self.extension_point_identifier = extension_point_identifier.into();
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = is_enabled;
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = language.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`UiPlugin`].
 pub(crate) static UI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

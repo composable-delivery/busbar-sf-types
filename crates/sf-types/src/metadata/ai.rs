@@ -21,6 +21,54 @@ pub struct AIApplication {
     #[serde(rename = "type")]
     pub r#type: AIApplicationType,
 }
+#[cfg(feature = "builders")]
+impl AIApplication {
+    /// Returns a `AIApplication` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        status: AIApplicationStatus,
+        r#type: AIApplicationType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            developer_name: developer_name.into(),
+            master_label: None,
+            status,
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: AIApplicationStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: AIApplicationType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`AIApplication`].
 pub(crate) static AI_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -147,6 +195,77 @@ pub struct AIApplicationConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub scoring_mode: Option<AIScoringMode>,
+}
+#[cfg(feature = "builders")]
+impl AIApplicationConfig {
+    /// Returns a `AIApplicationConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        ai_application_developer_name: impl Into<String>,
+        developer_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            ai_application_developer_name: ai_application_developer_name.into(),
+            application_id: None,
+            developer_name: developer_name.into(),
+            insight_reason_enabled: None,
+            master_label: None,
+            rank: None,
+            scoring_mode: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aiApplicationDeveloperName`.
+    #[must_use]
+    pub fn with_ai_application_developer_name(
+        mut self,
+        ai_application_developer_name: impl Into<String>,
+    ) -> Self {
+        self.ai_application_developer_name = ai_application_developer_name.into();
+        self
+    }
+    /// Sets `applicationId`.
+    #[must_use]
+    pub fn with_application_id(mut self, application_id: impl Into<String>) -> Self {
+        self.application_id = Some(application_id.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `insightReasonEnabled`.
+    #[must_use]
+    pub fn with_insight_reason_enabled(mut self, insight_reason_enabled: bool) -> Self {
+        self.insight_reason_enabled = Some(insight_reason_enabled);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `rank`.
+    #[must_use]
+    pub fn with_rank(mut self, rank: i32) -> Self {
+        self.rank = Some(rank);
+        self
+    }
+    /// Sets `scoringMode`.
+    #[must_use]
+    pub fn with_scoring_mode(mut self, scoring_mode: AIScoringMode) -> Self {
+        self.scoring_mode = Some(scoring_mode);
+        self
+    }
 }
 /// The descriptor of [`AIApplicationConfig`].
 pub(crate) static AI_APPLICATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -428,6 +547,92 @@ pub struct AIFeatureExtractor {
     pub input_context: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl AIFeatureExtractor {
+    /// Returns a `AIFeatureExtractor` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        extractor_type: ExtractorType,
+        feature_input_type: FeatureInputType,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            batch_input_source_identifier: None,
+            batch_input_source_information: None,
+            batch_input_source_type: None,
+            class_name: None,
+            developer_name: developer_name.into(),
+            extractor_type,
+            feature_input_type,
+            input_context: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `batchInputSourceIdentifier`.
+    #[must_use]
+    pub fn with_batch_input_source_identifier(
+        mut self,
+        batch_input_source_identifier: impl Into<String>,
+    ) -> Self {
+        self.batch_input_source_identifier = Some(batch_input_source_identifier.into());
+        self
+    }
+    /// Sets `batchInputSourceInformation`.
+    #[must_use]
+    pub fn with_batch_input_source_information(
+        mut self,
+        batch_input_source_information: impl Into<String>,
+    ) -> Self {
+        self.batch_input_source_information = Some(batch_input_source_information.into());
+        self
+    }
+    /// Sets `batchInputSourceType`.
+    #[must_use]
+    pub fn with_batch_input_source_type(
+        mut self,
+        batch_input_source_type: BatchInputSourceType,
+    ) -> Self {
+        self.batch_input_source_type = Some(batch_input_source_type);
+        self
+    }
+    /// Sets `className`.
+    #[must_use]
+    pub fn with_class_name(mut self, class_name: impl Into<String>) -> Self {
+        self.class_name = Some(class_name.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `extractorType`.
+    #[must_use]
+    pub fn with_extractor_type(mut self, extractor_type: ExtractorType) -> Self {
+        self.extractor_type = extractor_type;
+        self
+    }
+    /// Sets `featureInputType`.
+    #[must_use]
+    pub fn with_feature_input_type(mut self, feature_input_type: FeatureInputType) -> Self {
+        self.feature_input_type = feature_input_type;
+        self
+    }
+    /// Sets `inputContext`.
+    #[must_use]
+    pub fn with_input_context(mut self, input_context: impl Into<String>) -> Self {
+        self.input_context = Some(input_context.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`AIFeatureExtractor`].
 pub(crate) static AI_FEATURE_EXTRACTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -787,6 +992,20 @@ pub struct AIGeneratedDescriptionEnrichment {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AIGeneratedDescriptionEnrichment {
+    /// Returns a `AIGeneratedDescriptionEnrichment` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+}
 /// The descriptor of [`AIGeneratedDescriptionEnrichment`].
 pub(crate) static AI_GENERATED_DESCRIPTION_ENRICHMENT_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1008,6 +1227,75 @@ pub struct AIScoringModelDefVersion {
     )]
     pub status: Option<AIScoringModelVersionStatus>,
 }
+#[cfg(feature = "builders")]
+impl AIScoringModelDefVersion {
+    /// Returns a `AIScoringModelDefVersion` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        ai_scoring_model_definition: impl Into<String>,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        model_mode: AIScoringModelDefVersionMode,
+    ) -> Self {
+        Self {
+            full_name: None,
+            ai_scoring_model_definition: ai_scoring_model_definition.into(),
+            ai_scoring_steps: Vec::new(),
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            model_mode,
+            status: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aiScoringModelDefinition`.
+    #[must_use]
+    pub fn with_ai_scoring_model_definition(
+        mut self,
+        ai_scoring_model_definition: impl Into<String>,
+    ) -> Self {
+        self.ai_scoring_model_definition = ai_scoring_model_definition.into();
+        self
+    }
+    /// Adds to `aiScoringSteps`.
+    #[must_use]
+    pub fn with_ai_scoring_steps(
+        mut self,
+        ai_scoring_steps: impl IntoIterator<Item = AIScoringStep>,
+    ) -> Self {
+        self.ai_scoring_steps.extend(ai_scoring_steps);
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `modelMode`.
+    #[must_use]
+    pub fn with_model_mode(mut self, model_mode: AIScoringModelDefVersionMode) -> Self {
+        self.model_mode = model_mode;
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: AIScoringModelVersionStatus) -> Self {
+        self.status = Some(status);
+        self
+    }
+}
 /// The descriptor of [`AIScoringModelDefVersion`].
 pub(crate) static AI_SCORING_MODEL_DEF_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1199,6 +1487,54 @@ pub struct AIScoringModelDefinition {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl AIScoringModelDefinition {
+    /// Returns a `AIScoringModelDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(ai_model_config: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            ai_model_config: ai_model_config.into(),
+            ai_scoring_model_def_versions: Vec::new(),
+            description: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aiModelConfig`.
+    #[must_use]
+    pub fn with_ai_model_config(mut self, ai_model_config: impl Into<String>) -> Self {
+        self.ai_model_config = ai_model_config.into();
+        self
+    }
+    /// Adds to `aiScoringModelDefVersions`.
+    #[must_use]
+    pub fn with_ai_scoring_model_def_versions(
+        mut self,
+        ai_scoring_model_def_versions: impl IntoIterator<Item = AIScoringModelDefVersion>,
+    ) -> Self {
+        self.ai_scoring_model_def_versions
+            .extend(ai_scoring_model_def_versions);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`AIScoringModelDefinition`].
 pub(crate) static AI_SCORING_MODEL_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1385,6 +1721,29 @@ pub struct AIScoringStep {
     )]
     pub step_detail: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AIScoringStep {
+    /// Returns a `AIScoringStep` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(ai_model_config_step: impl Into<String>) -> Self {
+        Self {
+            ai_model_config_step: ai_model_config_step.into(),
+            step_detail: None,
+        }
+    }
+    /// Sets `aiModelConfigStep`.
+    #[must_use]
+    pub fn with_ai_model_config_step(mut self, ai_model_config_step: impl Into<String>) -> Self {
+        self.ai_model_config_step = ai_model_config_step.into();
+        self
+    }
+    /// Sets `stepDetail`.
+    #[must_use]
+    pub fn with_step_detail(mut self, step_detail: impl Into<String>) -> Self {
+        self.step_detail = Some(step_detail.into());
+        self
+    }
+}
 /// The descriptor of [`AIScoringStep`].
 pub(crate) static AI_SCORING_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1538,6 +1897,178 @@ pub struct AIUsecaseDefinition {
     pub suggestion_impact_minimum_pct: Option<i32>,
     #[serde(rename = "usecaseName", default)]
     pub usecase_name: String,
+}
+#[cfg(feature = "builders")]
+impl AIUsecaseDefinition {
+    /// Returns a `AIUsecaseDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        creator_type: CreatorType,
+        master_label: impl Into<String>,
+        usecase_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            ai_usecase_field_mappings: Vec::new(),
+            ai_usecase_models: Vec::new(),
+            creator_type,
+            master_label: master_label.into(),
+            maximum_insight_count: None,
+            maximum_recommendation_count: None,
+            maximum_suggestion_count: None,
+            primary_response_object: None,
+            recommendation_response_object: None,
+            recommendation_source: None,
+            secondary_response_object: None,
+            should_save_features: None,
+            should_save_insights: None,
+            should_save_recommendation: None,
+            should_save_request_response: None,
+            should_save_score: None,
+            should_save_suggestions: None,
+            suggestion_impact_minimum_pct: None,
+            usecase_name: usecase_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `aiUsecaseFieldMappings`.
+    #[must_use]
+    pub fn with_ai_usecase_field_mappings(
+        mut self,
+        ai_usecase_field_mappings: impl IntoIterator<Item = AIUsecaseFieldMapping>,
+    ) -> Self {
+        self.ai_usecase_field_mappings
+            .extend(ai_usecase_field_mappings);
+        self
+    }
+    /// Adds to `aiUsecaseModels`.
+    #[must_use]
+    pub fn with_ai_usecase_models(
+        mut self,
+        ai_usecase_models: impl IntoIterator<Item = AIUsecaseModel>,
+    ) -> Self {
+        self.ai_usecase_models.extend(ai_usecase_models);
+        self
+    }
+    /// Sets `creatorType`.
+    #[must_use]
+    pub fn with_creator_type(mut self, creator_type: CreatorType) -> Self {
+        self.creator_type = creator_type;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `maximumInsightCount`.
+    #[must_use]
+    pub fn with_maximum_insight_count(mut self, maximum_insight_count: i32) -> Self {
+        self.maximum_insight_count = Some(maximum_insight_count);
+        self
+    }
+    /// Sets `maximumRecommendationCount`.
+    #[must_use]
+    pub fn with_maximum_recommendation_count(mut self, maximum_recommendation_count: i32) -> Self {
+        self.maximum_recommendation_count = Some(maximum_recommendation_count);
+        self
+    }
+    /// Sets `maximumSuggestionCount`.
+    #[must_use]
+    pub fn with_maximum_suggestion_count(mut self, maximum_suggestion_count: i32) -> Self {
+        self.maximum_suggestion_count = Some(maximum_suggestion_count);
+        self
+    }
+    /// Sets `primaryResponseObject`.
+    #[must_use]
+    pub fn with_primary_response_object(
+        mut self,
+        primary_response_object: impl Into<String>,
+    ) -> Self {
+        self.primary_response_object = Some(primary_response_object.into());
+        self
+    }
+    /// Sets `recommendationResponseObject`.
+    #[must_use]
+    pub fn with_recommendation_response_object(
+        mut self,
+        recommendation_response_object: impl Into<String>,
+    ) -> Self {
+        self.recommendation_response_object = Some(recommendation_response_object.into());
+        self
+    }
+    /// Sets `recommendationSource`.
+    #[must_use]
+    pub fn with_recommendation_source(mut self, recommendation_source: RcmdSourceType) -> Self {
+        self.recommendation_source = Some(recommendation_source);
+        self
+    }
+    /// Sets `secondaryResponseObject`.
+    #[must_use]
+    pub fn with_secondary_response_object(
+        mut self,
+        secondary_response_object: impl Into<String>,
+    ) -> Self {
+        self.secondary_response_object = Some(secondary_response_object.into());
+        self
+    }
+    /// Sets `shouldSaveFeatures`.
+    #[must_use]
+    pub fn with_should_save_features(mut self, should_save_features: bool) -> Self {
+        self.should_save_features = Some(should_save_features);
+        self
+    }
+    /// Sets `shouldSaveInsights`.
+    #[must_use]
+    pub fn with_should_save_insights(mut self, should_save_insights: bool) -> Self {
+        self.should_save_insights = Some(should_save_insights);
+        self
+    }
+    /// Sets `shouldSaveRecommendation`.
+    #[must_use]
+    pub fn with_should_save_recommendation(mut self, should_save_recommendation: bool) -> Self {
+        self.should_save_recommendation = Some(should_save_recommendation);
+        self
+    }
+    /// Sets `shouldSaveRequestResponse`.
+    #[must_use]
+    pub fn with_should_save_request_response(mut self, should_save_request_response: bool) -> Self {
+        self.should_save_request_response = Some(should_save_request_response);
+        self
+    }
+    /// Sets `shouldSaveScore`.
+    #[must_use]
+    pub fn with_should_save_score(mut self, should_save_score: bool) -> Self {
+        self.should_save_score = Some(should_save_score);
+        self
+    }
+    /// Sets `shouldSaveSuggestions`.
+    #[must_use]
+    pub fn with_should_save_suggestions(mut self, should_save_suggestions: bool) -> Self {
+        self.should_save_suggestions = Some(should_save_suggestions);
+        self
+    }
+    /// Sets `suggestionImpactMinimumPct`.
+    #[must_use]
+    pub fn with_suggestion_impact_minimum_pct(
+        mut self,
+        suggestion_impact_minimum_pct: i32,
+    ) -> Self {
+        self.suggestion_impact_minimum_pct = Some(suggestion_impact_minimum_pct);
+        self
+    }
+    /// Sets `usecaseName`.
+    #[must_use]
+    pub fn with_usecase_name(mut self, usecase_name: impl Into<String>) -> Self {
+        self.usecase_name = usecase_name.into();
+        self
+    }
 }
 /// The descriptor of [`AIUsecaseDefinition`].
 pub(crate) static AI_USECASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1819,6 +2350,101 @@ pub struct AIUsecaseFieldMapping {
     )]
     pub sequence_number: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl AIUsecaseFieldMapping {
+    /// Returns a `AIUsecaseFieldMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        mapped_field_name: impl Into<String>,
+        mapped_field_type: MappedFieldType,
+        master_label: impl Into<String>,
+        response_field_name: impl Into<String>,
+        response_object: impl Into<String>,
+    ) -> Self {
+        Self {
+            additional_field_information: None,
+            custom_prediction_label: None,
+            developer_name: developer_name.into(),
+            join_field_information: None,
+            mapped_field_name: mapped_field_name.into(),
+            mapped_field_type,
+            master_label: master_label.into(),
+            response_field_name: response_field_name.into(),
+            response_object: response_object.into(),
+            sequence_number: None,
+        }
+    }
+    /// Sets `additionalFieldInformation`.
+    #[must_use]
+    pub fn with_additional_field_information(
+        mut self,
+        additional_field_information: impl Into<String>,
+    ) -> Self {
+        self.additional_field_information = Some(additional_field_information.into());
+        self
+    }
+    /// Sets `customPredictionLabel`.
+    #[must_use]
+    pub fn with_custom_prediction_label(
+        mut self,
+        custom_prediction_label: impl Into<String>,
+    ) -> Self {
+        self.custom_prediction_label = Some(custom_prediction_label.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `joinFieldInformation`.
+    #[must_use]
+    pub fn with_join_field_information(
+        mut self,
+        join_field_information: impl Into<String>,
+    ) -> Self {
+        self.join_field_information = Some(join_field_information.into());
+        self
+    }
+    /// Sets `mappedFieldName`.
+    #[must_use]
+    pub fn with_mapped_field_name(mut self, mapped_field_name: impl Into<String>) -> Self {
+        self.mapped_field_name = mapped_field_name.into();
+        self
+    }
+    /// Sets `mappedFieldType`.
+    #[must_use]
+    pub fn with_mapped_field_type(mut self, mapped_field_type: MappedFieldType) -> Self {
+        self.mapped_field_type = mapped_field_type;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `responseFieldName`.
+    #[must_use]
+    pub fn with_response_field_name(mut self, response_field_name: impl Into<String>) -> Self {
+        self.response_field_name = response_field_name.into();
+        self
+    }
+    /// Sets `responseObject`.
+    #[must_use]
+    pub fn with_response_object(mut self, response_object: impl Into<String>) -> Self {
+        self.response_object = response_object.into();
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = Some(sequence_number);
+        self
+    }
+}
 /// The descriptor of [`AIUsecaseFieldMapping`].
 pub(crate) static AI_USECASE_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1971,6 +2597,74 @@ pub struct AIUsecaseModel {
     pub prediction_definition: Option<String>,
     #[serde(rename = "predictionPlatform")]
     pub prediction_platform: PredictionPlatform,
+}
+#[cfg(feature = "builders")]
+impl AIUsecaseModel {
+    /// Returns a `AIUsecaseModel` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        prediction_platform: PredictionPlatform,
+    ) -> Self {
+        Self {
+            ai_feature_extractors: Vec::new(),
+            are_predct_gen_in_real_time: false,
+            default_feature_extractor: None,
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            prediction_definition: None,
+            prediction_platform,
+        }
+    }
+    /// Adds to `aiFeatureExtractors`.
+    #[must_use]
+    pub fn with_ai_feature_extractors(
+        mut self,
+        ai_feature_extractors: impl IntoIterator<Item = AIFeatureExtractor>,
+    ) -> Self {
+        self.ai_feature_extractors.extend(ai_feature_extractors);
+        self
+    }
+    /// Sets `arePredctGenInRealTime`.
+    #[must_use]
+    pub fn with_are_predct_gen_in_real_time(mut self, are_predct_gen_in_real_time: bool) -> Self {
+        self.are_predct_gen_in_real_time = are_predct_gen_in_real_time;
+        self
+    }
+    /// Sets `defaultFeatureExtractor`.
+    #[must_use]
+    pub fn with_default_feature_extractor(
+        mut self,
+        default_feature_extractor: AIFeatureExtractor,
+    ) -> Self {
+        self.default_feature_extractor = Some(default_feature_extractor);
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `predictionDefinition`.
+    #[must_use]
+    pub fn with_prediction_definition(mut self, prediction_definition: impl Into<String>) -> Self {
+        self.prediction_definition = Some(prediction_definition.into());
+        self
+    }
+    /// Sets `predictionPlatform`.
+    #[must_use]
+    pub fn with_prediction_platform(mut self, prediction_platform: PredictionPlatform) -> Self {
+        self.prediction_platform = prediction_platform;
+        self
+    }
 }
 /// The descriptor of [`AIUsecaseModel`].
 pub(crate) static AI_USECASE_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2325,6 +3019,88 @@ pub struct AIWorksheetTemplate {
     )]
     pub usage_count: Option<i64>,
 }
+#[cfg(feature = "builders")]
+impl AIWorksheetTemplate {
+    /// Returns a `AIWorksheetTemplate` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            category: None,
+            columns: Vec::new(),
+            description: None,
+            is_active: None,
+            label: label.into(),
+            source: None,
+            template_state: None,
+            update_mode: None,
+            usage_count: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `category`.
+    #[must_use]
+    pub fn with_category(mut self, category: AIWorksheetTemplateCategory) -> Self {
+        self.category = Some(category);
+        self
+    }
+    /// Adds to `columns`.
+    #[must_use]
+    pub fn with_columns(
+        mut self,
+        columns: impl IntoIterator<Item = AIWorksheetTemplateColumn>,
+    ) -> Self {
+        self.columns.extend(columns);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: AIWorksheetTemplateSource) -> Self {
+        self.source = Some(source);
+        self
+    }
+    /// Sets `templateState`.
+    #[must_use]
+    pub fn with_template_state(mut self, template_state: impl Into<String>) -> Self {
+        self.template_state = Some(template_state.into());
+        self
+    }
+    /// Sets `updateMode`.
+    #[must_use]
+    pub fn with_update_mode(mut self, update_mode: UpdateMode) -> Self {
+        self.update_mode = Some(update_mode);
+        self
+    }
+    /// Sets `usageCount`.
+    #[must_use]
+    pub fn with_usage_count(mut self, usage_count: i64) -> Self {
+        self.usage_count = Some(usage_count);
+        self
+    }
+}
 /// The descriptor of [`AIWorksheetTemplate`].
 pub(crate) static AI_WORKSHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2544,6 +3320,36 @@ pub struct AIWorksheetTemplateColumn {
     )]
     pub r#type: Option<AIWorksheetColumnType>,
 }
+#[cfg(feature = "builders")]
+impl AIWorksheetTemplateColumn {
+    /// Returns a `AIWorksheetTemplateColumn` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(column_name: impl Into<String>) -> Self {
+        Self {
+            column_name: column_name.into(),
+            config: None,
+            r#type: None,
+        }
+    }
+    /// Sets `columnName`.
+    #[must_use]
+    pub fn with_column_name(mut self, column_name: impl Into<String>) -> Self {
+        self.column_name = column_name.into();
+        self
+    }
+    /// Sets `config`.
+    #[must_use]
+    pub fn with_config(mut self, config: impl Into<String>) -> Self {
+        self.config = Some(config.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: AIWorksheetColumnType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+}
 /// The descriptor of [`AIWorksheetTemplateColumn`].
 pub(crate) static AI_WORKSHEET_TEMPLATE_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2742,6 +3548,54 @@ pub struct AiAgentBundleAssignment {
     )]
     pub is_public: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl AiAgentBundleAssignment {
+    /// Returns a `AiAgentBundleAssignment` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        agent: impl Into<String>,
+        agent_type: impl Into<String>,
+        bundle: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            agent: agent.into(),
+            agent_type: agent_type.into(),
+            bundle: bundle.into(),
+            is_public: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `agent`.
+    #[must_use]
+    pub fn with_agent(mut self, agent: impl Into<String>) -> Self {
+        self.agent = agent.into();
+        self
+    }
+    /// Sets `agentType`.
+    #[must_use]
+    pub fn with_agent_type(mut self, agent_type: impl Into<String>) -> Self {
+        self.agent_type = agent_type.into();
+        self
+    }
+    /// Sets `bundle`.
+    #[must_use]
+    pub fn with_bundle(mut self, bundle: impl Into<String>) -> Self {
+        self.bundle = bundle.into();
+        self
+    }
+    /// Sets `isPublic`.
+    #[must_use]
+    pub fn with_is_public(mut self, is_public: bool) -> Self {
+        self.is_public = Some(is_public);
+        self
+    }
+}
 /// The descriptor of [`AiAgentBundleAssignment`].
 pub(crate) static AI_AGENT_BUNDLE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2872,6 +3726,74 @@ pub struct AiAgentDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<crate::common::BotType>,
+}
+#[cfg(feature = "builders")]
+impl AiAgentDefinition {
+    /// Returns a `AiAgentDefinition` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `agentDSLEnabled`.
+    #[must_use]
+    pub fn with_agent_dsl_enabled(mut self, agent_dsl_enabled: bool) -> Self {
+        self.agent_dsl_enabled = Some(agent_dsl_enabled);
+        self
+    }
+    /// Sets `agentDescription`.
+    #[must_use]
+    pub fn with_agent_description(mut self, agent_description: impl Into<String>) -> Self {
+        self.agent_description = Some(agent_description.into());
+        self
+    }
+    /// Sets `agentType`.
+    #[must_use]
+    pub fn with_agent_type(mut self, agent_type: impl Into<String>) -> Self {
+        self.agent_type = Some(agent_type.into());
+        self
+    }
+    /// Sets `botUser`.
+    #[must_use]
+    pub fn with_bot_user(mut self, bot_user: impl Into<String>) -> Self {
+        self.bot_user = Some(bot_user.into());
+        self
+    }
+    /// Adds to `contextVariables`.
+    #[must_use]
+    pub fn with_context_variables(
+        mut self,
+        context_variables: impl IntoIterator<Item = crate::common::ConversationContextVariable>,
+    ) -> Self {
+        self.context_variables.extend(context_variables);
+        self
+    }
+    /// Sets `logPrivateConversationData`.
+    #[must_use]
+    pub fn with_log_private_conversation_data(
+        mut self,
+        log_private_conversation_data: bool,
+    ) -> Self {
+        self.log_private_conversation_data = Some(log_private_conversation_data);
+        self
+    }
+    /// Sets `richContentEnabled`.
+    #[must_use]
+    pub fn with_rich_content_enabled(mut self, rich_content_enabled: bool) -> Self {
+        self.rich_content_enabled = Some(rich_content_enabled);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: crate::common::BotType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
 }
 /// The descriptor of [`AiAgentDefinition`].
 pub(crate) static AI_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3008,6 +3930,40 @@ pub struct AiAgentDefinitionFieldLevelRecordAccess {
     #[serde(rename = "object", default)]
     pub object: String,
 }
+#[cfg(feature = "builders")]
+impl AiAgentDefinitionFieldLevelRecordAccess {
+    /// Returns a `AiAgentDefinitionFieldLevelRecordAccess` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        access_level: AiAgentRecordAccessLevel,
+        field: impl Into<String>,
+        object: impl Into<String>,
+    ) -> Self {
+        Self {
+            access_level,
+            field: field.into(),
+            object: object.into(),
+        }
+    }
+    /// Sets `accessLevel`.
+    #[must_use]
+    pub fn with_access_level(mut self, access_level: AiAgentRecordAccessLevel) -> Self {
+        self.access_level = access_level;
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: impl Into<String>) -> Self {
+        self.object = object.into();
+        self
+    }
+}
 /// The descriptor of [`AiAgentDefinitionFieldLevelRecordAccess`].
 pub(crate) static AI_AGENT_DEFINITION_FIELD_LEVEL_RECORD_ACCESS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -3095,6 +4051,118 @@ pub struct AiAgentDefinitionPlanner {
     pub rule_expression_assignments: Vec<GenAiPlannerRuleExprAsgn>,
     #[serde(rename = "ruleExpressions", default)]
     pub rule_expressions: Vec<GenAiPlannerRuleExprDef>,
+}
+#[cfg(feature = "builders")]
+impl AiAgentDefinitionPlanner {
+    /// Returns a `AiAgentDefinitionPlanner` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, planner_type: PlannerType) -> Self {
+        Self {
+            full_name: None,
+            attribute_mappings: Vec::new(),
+            bot_template: None,
+            capabilities: None,
+            description: None,
+            gen_ai_functions: Vec::new(),
+            gen_ai_plugins: Vec::new(),
+            master_label: master_label.into(),
+            planner_surfaces: Vec::new(),
+            planner_type,
+            rule_expression_assignments: Vec::new(),
+            rule_expressions: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `attributeMappings`.
+    #[must_use]
+    pub fn with_attribute_mappings(
+        mut self,
+        attribute_mappings: impl IntoIterator<Item = GenAiPlannerAttrMapping>,
+    ) -> Self {
+        self.attribute_mappings.extend(attribute_mappings);
+        self
+    }
+    /// Sets `botTemplate`.
+    #[must_use]
+    pub fn with_bot_template(mut self, bot_template: impl Into<String>) -> Self {
+        self.bot_template = Some(bot_template.into());
+        self
+    }
+    /// Sets `capabilities`.
+    #[must_use]
+    pub fn with_capabilities(mut self, capabilities: impl Into<String>) -> Self {
+        self.capabilities = Some(capabilities.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `genAiFunctions`.
+    #[must_use]
+    pub fn with_gen_ai_functions(
+        mut self,
+        gen_ai_functions: impl IntoIterator<Item = GenAiPlannerFunctionDef>,
+    ) -> Self {
+        self.gen_ai_functions.extend(gen_ai_functions);
+        self
+    }
+    /// Adds to `genAiPlugins`.
+    #[must_use]
+    pub fn with_gen_ai_plugins(
+        mut self,
+        gen_ai_plugins: impl IntoIterator<Item = GenAiPlannerFunctionDef>,
+    ) -> Self {
+        self.gen_ai_plugins.extend(gen_ai_plugins);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `plannerSurfaces`.
+    #[must_use]
+    pub fn with_planner_surfaces(
+        mut self,
+        planner_surfaces: impl IntoIterator<Item = AiPlannerSurfaceDef>,
+    ) -> Self {
+        self.planner_surfaces.extend(planner_surfaces);
+        self
+    }
+    /// Sets `plannerType`.
+    #[must_use]
+    pub fn with_planner_type(mut self, planner_type: PlannerType) -> Self {
+        self.planner_type = planner_type;
+        self
+    }
+    /// Adds to `ruleExpressionAssignments`.
+    #[must_use]
+    pub fn with_rule_expression_assignments(
+        mut self,
+        rule_expression_assignments: impl IntoIterator<Item = GenAiPlannerRuleExprAsgn>,
+    ) -> Self {
+        self.rule_expression_assignments
+            .extend(rule_expression_assignments);
+        self
+    }
+    /// Adds to `ruleExpressions`.
+    #[must_use]
+    pub fn with_rule_expressions(
+        mut self,
+        rule_expressions: impl IntoIterator<Item = GenAiPlannerRuleExprDef>,
+    ) -> Self {
+        self.rule_expressions.extend(rule_expressions);
+        self
+    }
 }
 /// The descriptor of [`AiAgentDefinitionPlanner`].
 pub(crate) static AI_AGENT_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3434,6 +4502,221 @@ pub struct AiAgentDefinitionVersion {
         skip_serializing_if = "Option::is_none"
     )]
     pub version_number: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl AiAgentDefinitionVersion {
+    /// Returns a `AiAgentDefinitionVersion` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `aiAgentFieldLevelRecordAccesses`.
+    #[must_use]
+    pub fn with_ai_agent_field_level_record_accesses(
+        mut self,
+        ai_agent_field_level_record_accesses: impl IntoIterator<
+            Item = AiAgentDefinitionFieldLevelRecordAccess,
+        >,
+    ) -> Self {
+        self.ai_agent_field_level_record_accesses
+            .extend(ai_agent_field_level_record_accesses);
+        self
+    }
+    /// Sets `articleAnswersGPTEnabled`.
+    #[must_use]
+    pub fn with_article_answers_gpt_enabled(mut self, article_answers_gpt_enabled: bool) -> Self {
+        self.article_answers_gpt_enabled = Some(article_answers_gpt_enabled);
+        self
+    }
+    /// Sets `billingMode`.
+    #[must_use]
+    pub fn with_billing_mode(mut self, billing_mode: AgentBillingMode) -> Self {
+        self.billing_mode = Some(billing_mode);
+        self
+    }
+    /// Adds to `botDialogs`.
+    #[must_use]
+    pub fn with_bot_dialogs(
+        mut self,
+        bot_dialogs: impl IntoIterator<Item = crate::common::BotDialog>,
+    ) -> Self {
+        self.bot_dialogs.extend(bot_dialogs);
+        self
+    }
+    /// Sets `citationsEnabled`.
+    #[must_use]
+    pub fn with_citations_enabled(mut self, citations_enabled: bool) -> Self {
+        self.citations_enabled = Some(citations_enabled);
+        self
+    }
+    /// Sets `company`.
+    #[must_use]
+    pub fn with_company(mut self, company: impl Into<String>) -> Self {
+        self.company = Some(company.into());
+        self
+    }
+    /// Adds to `conversationVariables`.
+    #[must_use]
+    pub fn with_conversation_variables(
+        mut self,
+        conversation_variables: impl IntoIterator<Item = crate::common::ConversationVariable>,
+    ) -> Self {
+        self.conversation_variables.extend(conversation_variables);
+        self
+    }
+    /// Sets `copilotPrimaryLanguage`.
+    #[must_use]
+    pub fn with_copilot_primary_language(
+        mut self,
+        copilot_primary_language: crate::common::Language,
+    ) -> Self {
+        self.copilot_primary_language = Some(copilot_primary_language);
+        self
+    }
+    /// Sets `copilotSecondaryLanguages`.
+    #[must_use]
+    pub fn with_copilot_secondary_languages(
+        mut self,
+        copilot_secondary_languages: impl Into<String>,
+    ) -> Self {
+        self.copilot_secondary_languages = Some(copilot_secondary_languages.into());
+        self
+    }
+    /// Sets `entryDialog`.
+    #[must_use]
+    pub fn with_entry_dialog(mut self, entry_dialog: impl Into<String>) -> Self {
+        self.entry_dialog = Some(entry_dialog.into());
+        self
+    }
+    /// Sets `errorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = Some(error_message.into());
+        self
+    }
+    /// Sets `escalationMessage`.
+    #[must_use]
+    pub fn with_escalation_message(mut self, escalation_message: impl Into<String>) -> Self {
+        self.escalation_message = Some(escalation_message.into());
+        self
+    }
+    /// Sets `genAiPlannerName`.
+    #[must_use]
+    pub fn with_gen_ai_planner_name(mut self, gen_ai_planner_name: impl Into<String>) -> Self {
+        self.gen_ai_planner_name = Some(gen_ai_planner_name.into());
+        self
+    }
+    /// Sets `isScriptCompatibleAgent`.
+    #[must_use]
+    pub fn with_is_script_compatible_agent(mut self, is_script_compatible_agent: bool) -> Self {
+        self.is_script_compatible_agent = Some(is_script_compatible_agent);
+        self
+    }
+    /// Sets `knowledgeActionEnabled`.
+    #[must_use]
+    pub fn with_knowledge_action_enabled(mut self, knowledge_action_enabled: bool) -> Self {
+        self.knowledge_action_enabled = Some(knowledge_action_enabled);
+        self
+    }
+    /// Sets `knowledgeFallbackEnabled`.
+    #[must_use]
+    pub fn with_knowledge_fallback_enabled(mut self, knowledge_fallback_enabled: bool) -> Self {
+        self.knowledge_fallback_enabled = Some(knowledge_fallback_enabled);
+        self
+    }
+    /// Sets `mainMenuDialog`.
+    #[must_use]
+    pub fn with_main_menu_dialog(mut self, main_menu_dialog: impl Into<String>) -> Self {
+        self.main_menu_dialog = Some(main_menu_dialog.into());
+        self
+    }
+    /// Sets `planner`.
+    #[must_use]
+    pub fn with_planner(mut self, planner: AiAgentDefinitionPlanner) -> Self {
+        self.planner = Some(planner);
+        self
+    }
+    /// Sets `role`.
+    #[must_use]
+    pub fn with_role(mut self, role: impl Into<String>) -> Self {
+        self.role = Some(role.into());
+        self
+    }
+    /// Sets `smallTalkEnabled`.
+    #[must_use]
+    pub fn with_small_talk_enabled(mut self, small_talk_enabled: bool) -> Self {
+        self.small_talk_enabled = Some(small_talk_enabled);
+        self
+    }
+    /// Sets `staticPromptsEnabled`.
+    #[must_use]
+    pub fn with_static_prompts_enabled(mut self, static_prompts_enabled: bool) -> Self {
+        self.static_prompts_enabled = Some(static_prompts_enabled);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: BotStatusCode) -> Self {
+        self.status = Some(status);
+        self
+    }
+    /// Sets `stopRecPrompts`.
+    #[must_use]
+    pub fn with_stop_rec_prompts(mut self, stop_rec_prompts: bool) -> Self {
+        self.stop_rec_prompts = Some(stop_rec_prompts);
+        self
+    }
+    /// Sets `surfacesEnabled`.
+    #[must_use]
+    pub fn with_surfaces_enabled(mut self, surfaces_enabled: bool) -> Self {
+        self.surfaces_enabled = Some(surfaces_enabled);
+        self
+    }
+    /// Sets `toneType`.
+    #[must_use]
+    pub fn with_tone_type(mut self, tone_type: crate::common::GenAiBotToneType) -> Self {
+        self.tone_type = Some(tone_type);
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: i32) -> Self {
+        self.version = Some(version);
+        self
+    }
+    /// Sets `welcomeMessage`.
+    #[must_use]
+    pub fn with_welcome_message(mut self, welcome_message: impl Into<String>) -> Self {
+        self.welcome_message = Some(welcome_message.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `relatedAiAgentDefinition`.
+    #[must_use]
+    pub fn with_related_ai_agent_definition(
+        mut self,
+        related_ai_agent_definition: impl Into<String>,
+    ) -> Self {
+        self.related_ai_agent_definition = Some(related_ai_agent_definition.into());
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: i32) -> Self {
+        self.version_number = Some(version_number);
+        self
+    }
 }
 /// The descriptor of [`AiAgentDefinitionVersion`].
 pub(crate) static AI_AGENT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3883,6 +5166,50 @@ pub struct AiAuthoringBundle {
     )]
     pub version_tag: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AiAuthoringBundle {
+    /// Returns a `AiAuthoringBundle` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(bundle_type: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            bundle_type: bundle_type.into(),
+            target: None,
+            version_description: None,
+            version_tag: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `bundleType`.
+    #[must_use]
+    pub fn with_bundle_type(mut self, bundle_type: impl Into<String>) -> Self {
+        self.bundle_type = bundle_type.into();
+        self
+    }
+    /// Sets `target`.
+    #[must_use]
+    pub fn with_target(mut self, target: impl Into<String>) -> Self {
+        self.target = Some(target.into());
+        self
+    }
+    /// Sets `versionDescription`.
+    #[must_use]
+    pub fn with_version_description(mut self, version_description: impl Into<String>) -> Self {
+        self.version_description = Some(version_description.into());
+        self
+    }
+    /// Sets `versionTag`.
+    #[must_use]
+    pub fn with_version_tag(mut self, version_tag: impl Into<String>) -> Self {
+        self.version_tag = Some(version_tag.into());
+        self
+    }
+}
 /// The descriptor of [`AiAuthoringBundle`].
 pub(crate) static AI_AUTHORING_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3981,6 +5308,36 @@ pub struct AiBundle {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl AiBundle {
+    /// Returns a `AiBundle` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`AiBundle`].
 pub(crate) static AI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4055,6 +5412,26 @@ pub struct AiBundleVersion {
     )]
     pub description: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AiBundleVersion {
+    /// Returns a `AiBundleVersion` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+}
 /// The descriptor of [`AiBundleVersion`].
 pub(crate) static AI_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4119,6 +5496,26 @@ pub struct AiEvalCopilotTestCaseCntxtVar {
     )]
     pub variable_value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AiEvalCopilotTestCaseCntxtVar {
+    /// Returns a `AiEvalCopilotTestCaseCntxtVar` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `variableName`.
+    #[must_use]
+    pub fn with_variable_name(mut self, variable_name: impl Into<String>) -> Self {
+        self.variable_name = Some(variable_name.into());
+        self
+    }
+    /// Sets `variableValue`.
+    #[must_use]
+    pub fn with_variable_value(mut self, variable_value: impl Into<String>) -> Self {
+        self.variable_value = Some(variable_value.into());
+        self
+    }
+}
 /// The descriptor of [`AiEvalCopilotTestCaseCntxtVar`].
 pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CNTXT_VAR_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -4172,6 +5569,38 @@ pub struct AiEvalCopilotTestCaseConv {
     pub role: Option<String>,
     #[serde(rename = "topic", default, skip_serializing_if = "Option::is_none")]
     pub topic: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AiEvalCopilotTestCaseConv {
+    /// Returns a `AiEvalCopilotTestCaseConv` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `index`.
+    #[must_use]
+    pub fn with_index(mut self, index: i32) -> Self {
+        self.index = Some(index);
+        self
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = Some(message.into());
+        self
+    }
+    /// Sets `role`.
+    #[must_use]
+    pub fn with_role(mut self, role: impl Into<String>) -> Self {
+        self.role = Some(role.into());
+        self
+    }
+    /// Sets `topic`.
+    #[must_use]
+    pub fn with_topic(mut self, topic: impl Into<String>) -> Self {
+        self.topic = Some(topic.into());
+        self
+    }
 }
 /// The descriptor of [`AiEvalCopilotTestCaseConv`].
 pub(crate) static AI_EVAL_COPILOT_TEST_CASE_CONV_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4251,6 +5680,42 @@ pub struct AiEvaluationAgentTestCaseInput {
     pub conversation_history: Option<Vec<AiEvalCopilotTestCaseConv>>,
     #[serde(rename = "utterance", default, skip_serializing_if = "Option::is_none")]
     pub utterance: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AiEvaluationAgentTestCaseInput {
+    /// Returns a `AiEvaluationAgentTestCaseInput` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `contextVariable`.
+    #[must_use]
+    pub fn with_context_variable(
+        mut self,
+        context_variable: impl IntoIterator<Item = AiEvalCopilotTestCaseCntxtVar>,
+    ) -> Self {
+        self.context_variable
+            .get_or_insert_with(Vec::new)
+            .extend(context_variable);
+        self
+    }
+    /// Adds to `conversationHistory`.
+    #[must_use]
+    pub fn with_conversation_history(
+        mut self,
+        conversation_history: impl IntoIterator<Item = AiEvalCopilotTestCaseConv>,
+    ) -> Self {
+        self.conversation_history
+            .get_or_insert_with(Vec::new)
+            .extend(conversation_history);
+        self
+    }
+    /// Sets `utterance`.
+    #[must_use]
+    pub fn with_utterance(mut self, utterance: impl Into<String>) -> Self {
+        self.utterance = Some(utterance.into());
+        self
+    }
 }
 /// The descriptor of [`AiEvaluationAgentTestCaseInput`].
 pub(crate) static AI_EVALUATION_AGENT_TEST_CASE_INPUT_DESCRIPTOR:
@@ -4338,6 +5803,61 @@ pub struct AiEvaluationDefinition {
     pub subject_version: Option<String>,
     #[serde(rename = "testCase", default, skip_serializing_if = "Option::is_none")]
     pub test_case: Option<Vec<AiEvaluationTestCase>>,
+}
+#[cfg(feature = "builders")]
+impl AiEvaluationDefinition {
+    /// Returns a `AiEvaluationDefinition` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `subjectName`.
+    #[must_use]
+    pub fn with_subject_name(mut self, subject_name: impl Into<String>) -> Self {
+        self.subject_name = Some(subject_name.into());
+        self
+    }
+    /// Sets `subjectType`.
+    #[must_use]
+    pub fn with_subject_type(mut self, subject_type: impl Into<String>) -> Self {
+        self.subject_type = Some(subject_type.into());
+        self
+    }
+    /// Sets `subjectVersion`.
+    #[must_use]
+    pub fn with_subject_version(mut self, subject_version: impl Into<String>) -> Self {
+        self.subject_version = Some(subject_version.into());
+        self
+    }
+    /// Adds to `testCase`.
+    #[must_use]
+    pub fn with_test_case(
+        mut self,
+        test_case: impl IntoIterator<Item = AiEvaluationTestCase>,
+    ) -> Self {
+        self.test_case
+            .get_or_insert_with(Vec::new)
+            .extend(test_case);
+        self
+    }
 }
 /// The descriptor of [`AiEvaluationDefinition`].
 pub(crate) static AI_EVALUATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4459,6 +5979,43 @@ pub struct AiEvaluationExpectation {
     #[serde(rename = "parameter", default, skip_serializing_if = "Option::is_none")]
     pub parameter: Option<Vec<AiEvaluationTestCaseCritParam>>,
 }
+#[cfg(feature = "builders")]
+impl AiEvaluationExpectation {
+    /// Returns a `AiEvaluationExpectation` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `expectedValue`.
+    #[must_use]
+    pub fn with_expected_value(mut self, expected_value: impl Into<String>) -> Self {
+        self.expected_value = Some(expected_value.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Adds to `parameter`.
+    #[must_use]
+    pub fn with_parameter(
+        mut self,
+        parameter: impl IntoIterator<Item = AiEvaluationTestCaseCritParam>,
+    ) -> Self {
+        self.parameter
+            .get_or_insert_with(Vec::new)
+            .extend(parameter);
+        self
+    }
+}
 /// The descriptor of [`AiEvaluationExpectation`].
 pub(crate) static AI_EVALUATION_EXPECTATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4541,6 +6098,40 @@ pub struct AiEvaluationTestCase {
     )]
     pub number: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl AiEvaluationTestCase {
+    /// Returns a `AiEvaluationTestCase` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `expectation`.
+    #[must_use]
+    pub fn with_expectation(
+        mut self,
+        expectation: impl IntoIterator<Item = AiEvaluationExpectation>,
+    ) -> Self {
+        self.expectation
+            .get_or_insert_with(Vec::new)
+            .extend(expectation);
+        self
+    }
+    /// Adds to `inputs`.
+    #[must_use]
+    pub fn with_inputs(
+        mut self,
+        inputs: impl IntoIterator<Item = AiEvaluationAgentTestCaseInput>,
+    ) -> Self {
+        self.inputs.get_or_insert_with(Vec::new).extend(inputs);
+        self
+    }
+    /// Sets `number`.
+    #[must_use]
+    pub fn with_number(mut self, number: i32) -> Self {
+        self.number = Some(number);
+        self
+    }
+}
 /// The descriptor of [`AiEvaluationTestCase`].
 pub(crate) static AI_EVALUATION_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4600,6 +6191,36 @@ pub struct AiEvaluationTestCaseCritParam {
     pub name: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl AiEvaluationTestCaseCritParam {
+    /// Returns a `AiEvaluationTestCaseCritParam` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            is_reference: false,
+            name: name.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `isReference`.
+    #[must_use]
+    pub fn with_is_reference(mut self, is_reference: bool) -> Self {
+        self.is_reference = is_reference;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`AiEvaluationTestCaseCritParam`].
 pub(crate) static AI_EVALUATION_TEST_CASE_CRIT_PARAM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4666,6 +6287,39 @@ pub struct AiPlannerSurfOtbdRouteDef {
     pub outbound_route_name: String,
     #[serde(rename = "outboundRouteType")]
     pub outbound_route_type: OutboundRouteType,
+}
+#[cfg(feature = "builders")]
+impl AiPlannerSurfOtbdRouteDef {
+    /// Returns a `AiPlannerSurfOtbdRouteDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        outbound_route_name: impl Into<String>,
+        outbound_route_type: OutboundRouteType,
+    ) -> Self {
+        Self {
+            escalation_message: None,
+            outbound_route_name: outbound_route_name.into(),
+            outbound_route_type,
+        }
+    }
+    /// Sets `escalationMessage`.
+    #[must_use]
+    pub fn with_escalation_message(mut self, escalation_message: impl Into<String>) -> Self {
+        self.escalation_message = Some(escalation_message.into());
+        self
+    }
+    /// Sets `outboundRouteName`.
+    #[must_use]
+    pub fn with_outbound_route_name(mut self, outbound_route_name: impl Into<String>) -> Self {
+        self.outbound_route_name = outbound_route_name.into();
+        self
+    }
+    /// Sets `outboundRouteType`.
+    #[must_use]
+    pub fn with_outbound_route_type(mut self, outbound_route_type: OutboundRouteType) -> Self {
+        self.outbound_route_type = outbound_route_type;
+        self
+    }
 }
 /// The descriptor of [`AiPlannerSurfOtbdRouteDef`].
 pub(crate) static AI_PLANNER_SURF_OTBD_ROUTE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4742,6 +6396,53 @@ pub struct AiPlannerSurfaceDef {
     pub surface: String,
     #[serde(rename = "surfaceType")]
     pub surface_type: SurfaceType,
+}
+#[cfg(feature = "builders")]
+impl AiPlannerSurfaceDef {
+    /// Returns a `AiPlannerSurfaceDef` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(surface: impl Into<String>, surface_type: SurfaceType) -> Self {
+        Self {
+            adaptive_response_allowed: None,
+            call_recording_allowed: None,
+            outbound_route_configs: Vec::new(),
+            surface: surface.into(),
+            surface_type,
+        }
+    }
+    /// Sets `adaptiveResponseAllowed`.
+    #[must_use]
+    pub fn with_adaptive_response_allowed(mut self, adaptive_response_allowed: bool) -> Self {
+        self.adaptive_response_allowed = Some(adaptive_response_allowed);
+        self
+    }
+    /// Sets `callRecordingAllowed`.
+    #[must_use]
+    pub fn with_call_recording_allowed(mut self, call_recording_allowed: bool) -> Self {
+        self.call_recording_allowed = Some(call_recording_allowed);
+        self
+    }
+    /// Adds to `outboundRouteConfigs`.
+    #[must_use]
+    pub fn with_outbound_route_configs(
+        mut self,
+        outbound_route_configs: impl IntoIterator<Item = AiPlannerSurfOtbdRouteDef>,
+    ) -> Self {
+        self.outbound_route_configs.extend(outbound_route_configs);
+        self
+    }
+    /// Sets `surface`.
+    #[must_use]
+    pub fn with_surface(mut self, surface: impl Into<String>) -> Self {
+        self.surface = surface.into();
+        self
+    }
+    /// Sets `surfaceType`.
+    #[must_use]
+    pub fn with_surface_type(mut self, surface_type: SurfaceType) -> Self {
+        self.surface_type = surface_type;
+        self
+    }
 }
 /// The descriptor of [`AiPlannerSurfaceDef`].
 pub(crate) static AI_PLANNER_SURFACE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4841,6 +6542,50 @@ pub struct AiPlannerVoiceAvatarDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub replica_key: Option<AvatarReplicaKeyType>,
+}
+#[cfg(feature = "builders")]
+impl AiPlannerVoiceAvatarDef {
+    /// Returns a `AiPlannerVoiceAvatarDef` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `context`.
+    #[must_use]
+    pub fn with_context(mut self, context: impl Into<String>) -> Self {
+        self.context = Some(context.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = Some(developer_name.into());
+        self
+    }
+    /// Sets `imageUrl`.
+    #[must_use]
+    pub fn with_image_url(mut self, image_url: impl Into<String>) -> Self {
+        self.image_url = Some(image_url.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `replicaKey`.
+    #[must_use]
+    pub fn with_replica_key(mut self, replica_key: AvatarReplicaKeyType) -> Self {
+        self.replica_key = Some(replica_key);
+        self
+    }
 }
 /// The descriptor of [`AiPlannerVoiceAvatarDef`].
 pub(crate) static AI_PLANNER_VOICE_AVATAR_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5086,6 +6831,143 @@ pub struct AiPlannerVoiceDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_language_runtime_info: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AiPlannerVoiceDef {
+    /// Returns a `AiPlannerVoiceDef` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `additionalConfigs`.
+    #[must_use]
+    pub fn with_additional_configs(mut self, additional_configs: impl Into<String>) -> Self {
+        self.additional_configs = Some(additional_configs.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = Some(developer_name.into());
+        self
+    }
+    /// Sets `inboundFillerWordsBool`.
+    #[must_use]
+    pub fn with_inbound_filler_words_bool(mut self, inbound_filler_words_bool: bool) -> Self {
+        self.inbound_filler_words_bool = Some(inbound_filler_words_bool);
+        self
+    }
+    /// Sets `inboundKeywords`.
+    #[must_use]
+    pub fn with_inbound_keywords(mut self, inbound_keywords: impl Into<String>) -> Self {
+        self.inbound_keywords = Some(inbound_keywords.into());
+        self
+    }
+    /// Sets `inboundModel`.
+    #[must_use]
+    pub fn with_inbound_model(mut self, inbound_model: impl Into<String>) -> Self {
+        self.inbound_model = Some(inbound_model.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `languageCode`.
+    #[must_use]
+    pub fn with_language_code(mut self, language_code: impl Into<String>) -> Self {
+        self.language_code = Some(language_code.into());
+        self
+    }
+    /// Sets `outboundFillerSentences`.
+    #[must_use]
+    pub fn with_outbound_filler_sentences(
+        mut self,
+        outbound_filler_sentences: impl Into<String>,
+    ) -> Self {
+        self.outbound_filler_sentences = Some(outbound_filler_sentences.into());
+        self
+    }
+    /// Sets `outboundModel`.
+    #[must_use]
+    pub fn with_outbound_model(mut self, outbound_model: impl Into<String>) -> Self {
+        self.outbound_model = Some(outbound_model.into());
+        self
+    }
+    /// Sets `outboundSimilarity`.
+    #[must_use]
+    pub fn with_outbound_similarity(mut self, outbound_similarity: crate::Decimal) -> Self {
+        self.outbound_similarity = Some(outbound_similarity);
+        self
+    }
+    /// Sets `outboundSpeedNum`.
+    #[must_use]
+    pub fn with_outbound_speed_num(mut self, outbound_speed_num: crate::Decimal) -> Self {
+        self.outbound_speed_num = Some(outbound_speed_num);
+        self
+    }
+    /// Sets `outboundStability`.
+    #[must_use]
+    pub fn with_outbound_stability(mut self, outbound_stability: crate::Decimal) -> Self {
+        self.outbound_stability = Some(outbound_stability);
+        self
+    }
+    /// Sets `outboundStyleExaggeration`.
+    #[must_use]
+    pub fn with_outbound_style_exaggeration(
+        mut self,
+        outbound_style_exaggeration: crate::Decimal,
+    ) -> Self {
+        self.outbound_style_exaggeration = Some(outbound_style_exaggeration);
+        self
+    }
+    /// Sets `outboundVoice`.
+    #[must_use]
+    pub fn with_outbound_voice(mut self, outbound_voice: impl Into<String>) -> Self {
+        self.outbound_voice = Some(outbound_voice.into());
+        self
+    }
+    /// Sets `pronunciationDict`.
+    #[must_use]
+    pub fn with_pronunciation_dict(mut self, pronunciation_dict: impl Into<String>) -> Self {
+        self.pronunciation_dict = Some(pronunciation_dict.into());
+        self
+    }
+    /// Sets `voiceAvatarDef`.
+    #[must_use]
+    pub fn with_voice_avatar_def(mut self, voice_avatar_def: AiPlannerVoiceAvatarDef) -> Self {
+        self.voice_avatar_def = Some(voice_avatar_def);
+        self
+    }
+    /// Sets `voiceIdentifier`.
+    #[must_use]
+    pub fn with_voice_identifier(mut self, voice_identifier: impl Into<String>) -> Self {
+        self.voice_identifier = Some(voice_identifier.into());
+        self
+    }
+    /// Sets `voiceLanguageConfig`.
+    #[must_use]
+    pub fn with_voice_language_config(mut self, voice_language_config: impl Into<String>) -> Self {
+        self.voice_language_config = Some(voice_language_config.into());
+        self
+    }
+    /// Sets `voiceLanguageRuntimeInfo`.
+    #[must_use]
+    pub fn with_voice_language_runtime_info(
+        mut self,
+        voice_language_runtime_info: impl Into<String>,
+    ) -> Self {
+        self.voice_language_runtime_info = Some(voice_language_runtime_info.into());
+        self
+    }
 }
 /// The descriptor of [`AiPlannerVoiceDef`].
 pub(crate) static AI_PLANNER_VOICE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5348,6 +7230,48 @@ pub struct AiPluginUtteranceDef {
     #[serde(rename = "utterance", default)]
     pub utterance: String,
 }
+#[cfg(feature = "builders")]
+impl AiPluginUtteranceDef {
+    /// Returns a `AiPluginUtteranceDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        language: impl Into<String>,
+        master_label: impl Into<String>,
+        utterance: impl Into<String>,
+    ) -> Self {
+        Self {
+            developer_name: developer_name.into(),
+            language: language.into(),
+            master_label: master_label.into(),
+            utterance: utterance.into(),
+        }
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = language.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `utterance`.
+    #[must_use]
+    pub fn with_utterance(mut self, utterance: impl Into<String>) -> Self {
+        self.utterance = utterance.into();
+        self
+    }
+}
 /// The descriptor of [`AiPluginUtteranceDef`].
 pub(crate) static AI_PLUGIN_UTTERANCE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5439,6 +7363,77 @@ pub struct AiResponseFormat {
     pub master_label: String,
     #[serde(rename = "source", default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AiResponseFormat {
+    /// Returns a `AiResponseFormat` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(description: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: description.into(),
+            input: None,
+            instructions: Vec::new(),
+            invocation_target: None,
+            invocation_target_type: None,
+            master_label: master_label.into(),
+            source: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `input`.
+    #[must_use]
+    pub fn with_input(mut self, input: impl Into<String>) -> Self {
+        self.input = Some(input.into());
+        self
+    }
+    /// Adds to `instructions`.
+    #[must_use]
+    pub fn with_instructions(
+        mut self,
+        instructions: impl IntoIterator<Item = AiResponseFormatIstr>,
+    ) -> Self {
+        self.instructions.extend(instructions);
+        self
+    }
+    /// Sets `invocationTarget`.
+    #[must_use]
+    pub fn with_invocation_target(mut self, invocation_target: impl Into<String>) -> Self {
+        self.invocation_target = Some(invocation_target.into());
+        self
+    }
+    /// Sets `invocationTargetType`.
+    #[must_use]
+    pub fn with_invocation_target_type(
+        mut self,
+        invocation_target_type: ResponseFormatInvocableActionType,
+    ) -> Self {
+        self.invocation_target_type = Some(invocation_target_type);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
 }
 /// The descriptor of [`AiResponseFormat`].
 pub(crate) static AI_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5564,6 +7559,36 @@ pub struct AiResponseFormatIstr {
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,
 }
+#[cfg(feature = "builders")]
+impl AiResponseFormatIstr {
+    /// Returns a `AiResponseFormatIstr` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(instruction: impl Into<String>, sort_order: i32) -> Self {
+        Self {
+            full_name: None,
+            instruction: instruction.into(),
+            sort_order,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `instruction`.
+    #[must_use]
+    pub fn with_instruction(mut self, instruction: impl Into<String>) -> Self {
+        self.instruction = instruction.into();
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
+}
 /// The descriptor of [`AiResponseFormatIstr`].
 pub(crate) static AI_RESPONSE_FORMAT_ISTR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5641,6 +7666,38 @@ pub struct AiScorer {
         skip_serializing_if = "Option::is_none"
     )]
     pub scorer_type: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AiScorer {
+    /// Returns a `AiScorer` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `expectedValue`.
+    #[must_use]
+    pub fn with_expected_value(mut self, expected_value: impl Into<String>) -> Self {
+        self.expected_value = Some(expected_value.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `scorerType`.
+    #[must_use]
+    pub fn with_scorer_type(mut self, scorer_type: impl Into<String>) -> Self {
+        self.scorer_type = Some(scorer_type.into());
+        self
+    }
 }
 /// The descriptor of [`AiScorer`].
 pub(crate) static AI_SCORER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5723,6 +7780,81 @@ pub struct AiSurface {
     pub source: Option<String>,
     #[serde(rename = "surfaceType")]
     pub surface_type: SurfaceType,
+}
+#[cfg(feature = "builders")]
+impl AiSurface {
+    /// Returns a `AiSurface` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        master_label: impl Into<String>,
+        surface_type: SurfaceType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: description.into(),
+            inputs: Vec::new(),
+            instructions: Vec::new(),
+            master_label: master_label.into(),
+            response_formats: Vec::new(),
+            source: None,
+            surface_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Adds to `inputs`.
+    #[must_use]
+    pub fn with_inputs(mut self, inputs: impl IntoIterator<Item = AiSurfaceInput>) -> Self {
+        self.inputs.extend(inputs);
+        self
+    }
+    /// Adds to `instructions`.
+    #[must_use]
+    pub fn with_instructions(
+        mut self,
+        instructions: impl IntoIterator<Item = AiSurfaceInstruction>,
+    ) -> Self {
+        self.instructions.extend(instructions);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `responseFormats`.
+    #[must_use]
+    pub fn with_response_formats(
+        mut self,
+        response_formats: impl IntoIterator<Item = AiSurfaceResponseFormat>,
+    ) -> Self {
+        self.response_formats.extend(response_formats);
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
+    /// Sets `surfaceType`.
+    #[must_use]
+    pub fn with_surface_type(mut self, surface_type: SurfaceType) -> Self {
+        self.surface_type = surface_type;
+        self
+    }
 }
 /// The descriptor of [`AiSurface`].
 pub(crate) static AI_SURFACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5854,6 +7986,46 @@ pub struct AiSurfaceInput {
     #[serde(rename = "description", default)]
     pub description: String,
 }
+#[cfg(feature = "builders")]
+impl AiSurfaceInput {
+    /// Returns a `AiSurfaceInput` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_type: crate::common::ConversationDataType,
+        description: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            data_type,
+            default_value: None,
+            description: description.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::ConversationDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `defaultValue`.
+    #[must_use]
+    pub fn with_default_value(mut self, default_value: impl Into<String>) -> Self {
+        self.default_value = Some(default_value.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+}
 /// The descriptor of [`AiSurfaceInput`].
 pub(crate) static AI_SURFACE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5934,6 +8106,36 @@ pub struct AiSurfaceInstruction {
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,
 }
+#[cfg(feature = "builders")]
+impl AiSurfaceInstruction {
+    /// Returns a `AiSurfaceInstruction` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(instruction: impl Into<String>, sort_order: i32) -> Self {
+        Self {
+            full_name: None,
+            instruction: instruction.into(),
+            sort_order,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `instruction`.
+    #[must_use]
+    pub fn with_instruction(mut self, instruction: impl Into<String>) -> Self {
+        self.instruction = instruction.into();
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
+}
 /// The descriptor of [`AiSurfaceInstruction`].
 pub(crate) static AI_SURFACE_INSTRUCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6000,6 +8202,29 @@ pub struct AiSurfaceResponseFormat {
     #[serde(rename = "responseFormat", default)]
     pub response_format: String,
 }
+#[cfg(feature = "builders")]
+impl AiSurfaceResponseFormat {
+    /// Returns a `AiSurfaceResponseFormat` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(response_format: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            response_format: response_format.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `responseFormat`.
+    #[must_use]
+    pub fn with_response_format(mut self, response_format: impl Into<String>) -> Self {
+        self.response_format = response_format.into();
+        self
+    }
+}
 /// The descriptor of [`AiSurfaceResponseFormat`].
 pub(crate) static AI_SURFACE_RESPONSE_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6055,6 +8280,32 @@ pub struct AiTestCase {
     pub number: Option<i32>,
     #[serde(rename = "scorer", default, skip_serializing_if = "Option::is_none")]
     pub scorer: Option<Vec<AiScorer>>,
+}
+#[cfg(feature = "builders")]
+impl AiTestCase {
+    /// Returns a `AiTestCase` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `inputs`.
+    #[must_use]
+    pub fn with_inputs(mut self, inputs: impl IntoIterator<Item = AiTestCaseInput>) -> Self {
+        self.inputs.get_or_insert_with(Vec::new).extend(inputs);
+        self
+    }
+    /// Sets `number`.
+    #[must_use]
+    pub fn with_number(mut self, number: i32) -> Self {
+        self.number = Some(number);
+        self
+    }
+    /// Adds to `scorer`.
+    #[must_use]
+    pub fn with_scorer(mut self, scorer: impl IntoIterator<Item = AiScorer>) -> Self {
+        self.scorer.get_or_insert_with(Vec::new).extend(scorer);
+        self
+    }
 }
 /// The descriptor of [`AiTestCase`].
 pub(crate) static AI_TEST_CASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6121,6 +8372,26 @@ pub struct AiTestCaseContextVar {
     )]
     pub variable_value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AiTestCaseContextVar {
+    /// Returns a `AiTestCaseContextVar` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `variableName`.
+    #[must_use]
+    pub fn with_variable_name(mut self, variable_name: impl Into<String>) -> Self {
+        self.variable_name = Some(variable_name.into());
+        self
+    }
+    /// Sets `variableValue`.
+    #[must_use]
+    pub fn with_variable_value(mut self, variable_value: impl Into<String>) -> Self {
+        self.variable_value = Some(variable_value.into());
+        self
+    }
+}
 /// The descriptor of [`AiTestCaseContextVar`].
 pub(crate) static AI_TEST_CASE_CONTEXT_VAR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6178,6 +8449,38 @@ pub struct AiTestCaseConvHistory {
     pub role: Option<String>,
     #[serde(rename = "topic", default, skip_serializing_if = "Option::is_none")]
     pub topic: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AiTestCaseConvHistory {
+    /// Returns a `AiTestCaseConvHistory` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `index`.
+    #[must_use]
+    pub fn with_index(mut self, index: i32) -> Self {
+        self.index = Some(index);
+        self
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = Some(message.into());
+        self
+    }
+    /// Sets `role`.
+    #[must_use]
+    pub fn with_role(mut self, role: impl Into<String>) -> Self {
+        self.role = Some(role.into());
+        self
+    }
+    /// Sets `topic`.
+    #[must_use]
+    pub fn with_topic(mut self, topic: impl Into<String>) -> Self {
+        self.topic = Some(topic.into());
+        self
+    }
 }
 /// The descriptor of [`AiTestCaseConvHistory`].
 pub(crate) static AI_TEST_CASE_CONV_HISTORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6264,6 +8567,53 @@ pub struct AiTestCaseInput {
     #[serde(rename = "utterance", default, skip_serializing_if = "Option::is_none")]
     pub utterance: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AiTestCaseInput {
+    /// Returns a `AiTestCaseInput` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `contextVariable`.
+    #[must_use]
+    pub fn with_context_variable(
+        mut self,
+        context_variable: impl IntoIterator<Item = AiTestCaseContextVar>,
+    ) -> Self {
+        self.context_variable
+            .get_or_insert_with(Vec::new)
+            .extend(context_variable);
+        self
+    }
+    /// Adds to `conversationHistory`.
+    #[must_use]
+    pub fn with_conversation_history(
+        mut self,
+        conversation_history: impl IntoIterator<Item = AiTestCaseConvHistory>,
+    ) -> Self {
+        self.conversation_history
+            .get_or_insert_with(Vec::new)
+            .extend(conversation_history);
+        self
+    }
+    /// Adds to `promptInput`.
+    #[must_use]
+    pub fn with_prompt_input(
+        mut self,
+        prompt_input: impl IntoIterator<Item = AiTestCasePromptInput>,
+    ) -> Self {
+        self.prompt_input
+            .get_or_insert_with(Vec::new)
+            .extend(prompt_input);
+        self
+    }
+    /// Sets `utterance`.
+    #[must_use]
+    pub fn with_utterance(mut self, utterance: impl Into<String>) -> Self {
+        self.utterance = Some(utterance.into());
+        self
+    }
+}
 /// The descriptor of [`AiTestCaseInput`].
 pub(crate) static AI_TEST_CASE_INPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6337,6 +8687,26 @@ pub struct AiTestCasePromptInput {
     pub reference_name: Option<String>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AiTestCasePromptInput {
+    /// Returns a `AiTestCasePromptInput` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `referenceName`.
+    #[must_use]
+    pub fn with_reference_name(mut self, reference_name: impl Into<String>) -> Self {
+        self.reference_name = Some(reference_name.into());
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`AiTestCasePromptInput`].
 pub(crate) static AI_TEST_CASE_PROMPT_INPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6415,6 +8785,58 @@ pub struct AiTestingDefinition {
     pub subject_version: Option<String>,
     #[serde(rename = "testCase", default, skip_serializing_if = "Option::is_none")]
     pub test_case: Option<Vec<AiTestCase>>,
+}
+#[cfg(feature = "builders")]
+impl AiTestingDefinition {
+    /// Returns a `AiTestingDefinition` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `subjectName`.
+    #[must_use]
+    pub fn with_subject_name(mut self, subject_name: impl Into<String>) -> Self {
+        self.subject_name = Some(subject_name.into());
+        self
+    }
+    /// Sets `subjectType`.
+    #[must_use]
+    pub fn with_subject_type(mut self, subject_type: impl Into<String>) -> Self {
+        self.subject_type = Some(subject_type.into());
+        self
+    }
+    /// Sets `subjectVersion`.
+    #[must_use]
+    pub fn with_subject_version(mut self, subject_version: impl Into<String>) -> Self {
+        self.subject_version = Some(subject_version.into());
+        self
+    }
+    /// Adds to `testCase`.
+    #[must_use]
+    pub fn with_test_case(mut self, test_case: impl IntoIterator<Item = AiTestCase>) -> Self {
+        self.test_case
+            .get_or_insert_with(Vec::new)
+            .extend(test_case);
+        self
+    }
 }
 /// The descriptor of [`AiTestingDefinition`].
 pub(crate) static AI_TESTING_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6928,6 +9350,69 @@ pub struct ConstraintOptDef {
     #[serde(rename = "solverType")]
     pub solver_type: ConstraintOptSolverType,
 }
+#[cfg(feature = "builders")]
+impl ConstraintOptDef {
+    /// Returns a `ConstraintOptDef` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        optimization_label: impl Into<String>,
+        solver_type: ConstraintOptSolverType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            constraint_opt_def_ai_model: Vec::new(),
+            constraint_opt_def_data_obj: Vec::new(),
+            label: label.into(),
+            optimization_label: optimization_label.into(),
+            solver_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `constraintOptDefAiModel`.
+    #[must_use]
+    pub fn with_constraint_opt_def_ai_model(
+        mut self,
+        constraint_opt_def_ai_model: impl IntoIterator<Item = ConstraintOptDefAiModel>,
+    ) -> Self {
+        self.constraint_opt_def_ai_model
+            .extend(constraint_opt_def_ai_model);
+        self
+    }
+    /// Adds to `constraintOptDefDataObj`.
+    #[must_use]
+    pub fn with_constraint_opt_def_data_obj(
+        mut self,
+        constraint_opt_def_data_obj: impl IntoIterator<Item = ConstraintOptDefDataObj>,
+    ) -> Self {
+        self.constraint_opt_def_data_obj
+            .extend(constraint_opt_def_data_obj);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `optimizationLabel`.
+    #[must_use]
+    pub fn with_optimization_label(mut self, optimization_label: impl Into<String>) -> Self {
+        self.optimization_label = optimization_label.into();
+        self
+    }
+    /// Sets `solverType`.
+    #[must_use]
+    pub fn with_solver_type(mut self, solver_type: ConstraintOptSolverType) -> Self {
+        self.solver_type = solver_type;
+        self
+    }
+}
 /// The descriptor of [`ConstraintOptDef`].
 pub(crate) static CONSTRAINT_OPT_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7026,6 +9511,22 @@ pub struct ConstraintOptDefAiModel {
     #[serde(rename = "model", default)]
     pub model: String,
 }
+#[cfg(feature = "builders")]
+impl ConstraintOptDefAiModel {
+    /// Returns a `ConstraintOptDefAiModel` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(model: impl Into<String>) -> Self {
+        Self {
+            model: model.into(),
+        }
+    }
+    /// Sets `model`.
+    #[must_use]
+    pub fn with_model(mut self, model: impl Into<String>) -> Self {
+        self.model = model.into();
+        self
+    }
+}
 /// The descriptor of [`ConstraintOptDefAiModel`].
 pub(crate) static CONSTRAINT_OPT_DEF_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7059,6 +9560,29 @@ pub struct ConstraintOptDefDataObj {
     pub data_model_object: String,
     #[serde(rename = "type")]
     pub r#type: ConstraintOptIOType,
+}
+#[cfg(feature = "builders")]
+impl ConstraintOptDefDataObj {
+    /// Returns a `ConstraintOptDefDataObj` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(data_model_object: impl Into<String>, r#type: ConstraintOptIOType) -> Self {
+        Self {
+            data_model_object: data_model_object.into(),
+            r#type,
+        }
+    }
+    /// Sets `dataModelObject`.
+    #[must_use]
+    pub fn with_data_model_object(mut self, data_model_object: impl Into<String>) -> Self {
+        self.data_model_object = data_model_object.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ConstraintOptIOType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`ConstraintOptDefDataObj`].
 pub(crate) static CONSTRAINT_OPT_DEF_DATA_OBJ_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7608,6 +10132,121 @@ pub struct GenAiFunction {
     #[serde(rename = "source", default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl GenAiFunction {
+    /// Returns a `GenAiFunction` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        invocation_target_type: PlannerFunctionInvocableTargetType,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            developer_name: None,
+            invocation_target: None,
+            invocation_target_type,
+            is_confirmation_required: None,
+            is_include_in_progress_indicator: None,
+            language: None,
+            local_developer_name: None,
+            mapping_attributes: Vec::new(),
+            master_label: master_label.into(),
+            progress_indicator_message: None,
+            source: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = Some(developer_name.into());
+        self
+    }
+    /// Sets `invocationTarget`.
+    #[must_use]
+    pub fn with_invocation_target(mut self, invocation_target: impl Into<String>) -> Self {
+        self.invocation_target = Some(invocation_target.into());
+        self
+    }
+    /// Sets `invocationTargetType`.
+    #[must_use]
+    pub fn with_invocation_target_type(
+        mut self,
+        invocation_target_type: PlannerFunctionInvocableTargetType,
+    ) -> Self {
+        self.invocation_target_type = invocation_target_type;
+        self
+    }
+    /// Sets `isConfirmationRequired`.
+    #[must_use]
+    pub fn with_is_confirmation_required(mut self, is_confirmation_required: bool) -> Self {
+        self.is_confirmation_required = Some(is_confirmation_required);
+        self
+    }
+    /// Sets `isIncludeInProgressIndicator`.
+    #[must_use]
+    pub fn with_is_include_in_progress_indicator(
+        mut self,
+        is_include_in_progress_indicator: bool,
+    ) -> Self {
+        self.is_include_in_progress_indicator = Some(is_include_in_progress_indicator);
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = Some(language.into());
+        self
+    }
+    /// Sets `localDeveloperName`.
+    #[must_use]
+    pub fn with_local_developer_name(mut self, local_developer_name: impl Into<String>) -> Self {
+        self.local_developer_name = Some(local_developer_name.into());
+        self
+    }
+    /// Adds to `mappingAttributes`.
+    #[must_use]
+    pub fn with_mapping_attributes(
+        mut self,
+        mapping_attributes: impl IntoIterator<Item = GenAiPlannerAttr>,
+    ) -> Self {
+        self.mapping_attributes.extend(mapping_attributes);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `progressIndicatorMessage`.
+    #[must_use]
+    pub fn with_progress_indicator_message(
+        mut self,
+        progress_indicator_message: impl Into<String>,
+    ) -> Self {
+        self.progress_indicator_message = Some(progress_indicator_message.into());
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
+}
 /// The descriptor of [`GenAiFunction`].
 pub(crate) static GEN_AI_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7812,6 +10451,108 @@ pub struct GenAiLocalPlugin {
     #[serde(rename = "scope", default, skip_serializing_if = "Option::is_none")]
     pub scope: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl GenAiLocalPlugin {
+    /// Returns a `GenAiLocalPlugin` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        language: impl Into<String>,
+        master_label: impl Into<String>,
+        name: impl Into<String>,
+        plugin_type: PluginType,
+    ) -> Self {
+        Self {
+            ai_plugin_utterances: Vec::new(),
+            can_escalate: None,
+            description: description.into(),
+            gen_ai_functions: Vec::new(),
+            gen_ai_plugin_instructions: Vec::new(),
+            language: language.into(),
+            local_developer_name: None,
+            master_label: master_label.into(),
+            name: name.into(),
+            plugin_type,
+            scope: None,
+        }
+    }
+    /// Adds to `aiPluginUtterances`.
+    #[must_use]
+    pub fn with_ai_plugin_utterances(
+        mut self,
+        ai_plugin_utterances: impl IntoIterator<Item = AiPluginUtteranceDef>,
+    ) -> Self {
+        self.ai_plugin_utterances.extend(ai_plugin_utterances);
+        self
+    }
+    /// Sets `canEscalate`.
+    #[must_use]
+    pub fn with_can_escalate(mut self, can_escalate: bool) -> Self {
+        self.can_escalate = Some(can_escalate);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Adds to `genAiFunctions`.
+    #[must_use]
+    pub fn with_gen_ai_functions(
+        mut self,
+        gen_ai_functions: impl IntoIterator<Item = GenAiPluginFunctionDef>,
+    ) -> Self {
+        self.gen_ai_functions.extend(gen_ai_functions);
+        self
+    }
+    /// Adds to `genAiPluginInstructions`.
+    #[must_use]
+    pub fn with_gen_ai_plugin_instructions(
+        mut self,
+        gen_ai_plugin_instructions: impl IntoIterator<Item = GenAiPluginInstructionDef>,
+    ) -> Self {
+        self.gen_ai_plugin_instructions
+            .extend(gen_ai_plugin_instructions);
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = language.into();
+        self
+    }
+    /// Sets `localDeveloperName`.
+    #[must_use]
+    pub fn with_local_developer_name(mut self, local_developer_name: impl Into<String>) -> Self {
+        self.local_developer_name = Some(local_developer_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `pluginType`.
+    #[must_use]
+    pub fn with_plugin_type(mut self, plugin_type: PluginType) -> Self {
+        self.plugin_type = plugin_type;
+        self
+    }
+    /// Sets `scope`.
+    #[must_use]
+    pub fn with_scope(mut self, scope: impl Into<String>) -> Self {
+        self.scope = Some(scope.into());
+        self
+    }
+}
 /// The descriptor of [`GenAiLocalPlugin`].
 pub(crate) static GEN_AI_LOCAL_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7969,6 +10710,55 @@ pub struct GenAiPlannerAttr {
     #[serde(rename = "parameterType")]
     pub parameter_type: PlannerAttrMappingType,
 }
+#[cfg(feature = "builders")]
+impl GenAiPlannerAttr {
+    /// Returns a `GenAiPlannerAttr` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        parameter_name: impl Into<String>,
+        parameter_type: PlannerAttrMappingType,
+    ) -> Self {
+        Self {
+            description: None,
+            label: label.into(),
+            name: name.into(),
+            parameter_name: parameter_name.into(),
+            parameter_type,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `parameterName`.
+    #[must_use]
+    pub fn with_parameter_name(mut self, parameter_name: impl Into<String>) -> Self {
+        self.parameter_name = parameter_name.into();
+        self
+    }
+    /// Sets `parameterType`.
+    #[must_use]
+    pub fn with_parameter_type(mut self, parameter_type: PlannerAttrMappingType) -> Self {
+        self.parameter_type = parameter_type;
+        self
+    }
+}
 /// The descriptor of [`GenAiPlannerAttr`].
 pub(crate) static GEN_AI_PLANNER_ATTR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8063,6 +10853,54 @@ pub struct GenAiPlannerAttrMapping {
     pub mapping_target_name: Option<String>,
     #[serde(rename = "mappingType")]
     pub mapping_type: AttributeMappingType,
+}
+#[cfg(feature = "builders")]
+impl GenAiPlannerAttrMapping {
+    /// Returns a `GenAiPlannerAttrMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        attribute_name: impl Into<String>,
+        attribute_type: AttributeType,
+        mapping_type: AttributeMappingType,
+    ) -> Self {
+        Self {
+            attribute_name: attribute_name.into(),
+            attribute_type,
+            constant_value: None,
+            mapping_target_name: None,
+            mapping_type,
+        }
+    }
+    /// Sets `attributeName`.
+    #[must_use]
+    pub fn with_attribute_name(mut self, attribute_name: impl Into<String>) -> Self {
+        self.attribute_name = attribute_name.into();
+        self
+    }
+    /// Sets `attributeType`.
+    #[must_use]
+    pub fn with_attribute_type(mut self, attribute_type: AttributeType) -> Self {
+        self.attribute_type = attribute_type;
+        self
+    }
+    /// Sets `constantValue`.
+    #[must_use]
+    pub fn with_constant_value(mut self, constant_value: impl Into<String>) -> Self {
+        self.constant_value = Some(constant_value.into());
+        self
+    }
+    /// Sets `mappingTargetName`.
+    #[must_use]
+    pub fn with_mapping_target_name(mut self, mapping_target_name: impl Into<String>) -> Self {
+        self.mapping_target_name = Some(mapping_target_name.into());
+        self
+    }
+    /// Sets `mappingType`.
+    #[must_use]
+    pub fn with_mapping_type(mut self, mapping_type: AttributeMappingType) -> Self {
+        self.mapping_type = mapping_type;
+        self
+    }
 }
 /// The descriptor of [`GenAiPlannerAttrMapping`].
 pub(crate) static GEN_AI_PLANNER_ATTR_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8252,6 +11090,205 @@ pub struct GenAiPlannerBundle {
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_definition: Option<AiPlannerVoiceDef>,
+}
+#[cfg(feature = "builders")]
+impl GenAiPlannerBundle {
+    /// Returns a `GenAiPlannerBundle` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, planner_type: PlannerType) -> Self {
+        Self {
+            full_name: None,
+            agent_graph: None,
+            agent_graph_ref: None,
+            agent_script: None,
+            attribute_mappings: None,
+            bot_template: None,
+            capabilities: None,
+            description: None,
+            gen_ai_functions: None,
+            gen_ai_plugins: None,
+            local_action_links: None,
+            local_topic_links: None,
+            local_topics: None,
+            master_label: master_label.into(),
+            planner_actions: None,
+            planner_surfaces: None,
+            planner_type,
+            rule_expression_assignments: None,
+            rule_expressions: None,
+            voice_definition: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `agentGraph`.
+    #[must_use]
+    pub fn with_agent_graph(mut self, agent_graph: impl Into<String>) -> Self {
+        self.agent_graph = Some(agent_graph.into());
+        self
+    }
+    /// Sets `agentGraphRef`.
+    #[must_use]
+    pub fn with_agent_graph_ref(mut self, agent_graph_ref: impl Into<String>) -> Self {
+        self.agent_graph_ref = Some(agent_graph_ref.into());
+        self
+    }
+    /// Sets `agentScript`.
+    #[must_use]
+    pub fn with_agent_script(mut self, agent_script: impl Into<String>) -> Self {
+        self.agent_script = Some(agent_script.into());
+        self
+    }
+    /// Adds to `attributeMappings`.
+    #[must_use]
+    pub fn with_attribute_mappings(
+        mut self,
+        attribute_mappings: impl IntoIterator<Item = GenAiPlannerAttrMapping>,
+    ) -> Self {
+        self.attribute_mappings
+            .get_or_insert_with(Vec::new)
+            .extend(attribute_mappings);
+        self
+    }
+    /// Sets `botTemplate`.
+    #[must_use]
+    pub fn with_bot_template(mut self, bot_template: impl Into<String>) -> Self {
+        self.bot_template = Some(bot_template.into());
+        self
+    }
+    /// Sets `capabilities`.
+    #[must_use]
+    pub fn with_capabilities(mut self, capabilities: impl Into<String>) -> Self {
+        self.capabilities = Some(capabilities.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `genAiFunctions`.
+    #[must_use]
+    pub fn with_gen_ai_functions(
+        mut self,
+        gen_ai_functions: impl IntoIterator<Item = GenAiPlannerFunctionDef>,
+    ) -> Self {
+        self.gen_ai_functions
+            .get_or_insert_with(Vec::new)
+            .extend(gen_ai_functions);
+        self
+    }
+    /// Adds to `genAiPlugins`.
+    #[must_use]
+    pub fn with_gen_ai_plugins(
+        mut self,
+        gen_ai_plugins: impl IntoIterator<Item = GenAiPlannerFunctionDef>,
+    ) -> Self {
+        self.gen_ai_plugins
+            .get_or_insert_with(Vec::new)
+            .extend(gen_ai_plugins);
+        self
+    }
+    /// Adds to `localActionLinks`.
+    #[must_use]
+    pub fn with_local_action_links(
+        mut self,
+        local_action_links: impl IntoIterator<Item = GenAiPlannerFunctionDef>,
+    ) -> Self {
+        self.local_action_links
+            .get_or_insert_with(Vec::new)
+            .extend(local_action_links);
+        self
+    }
+    /// Adds to `localTopicLinks`.
+    #[must_use]
+    pub fn with_local_topic_links(
+        mut self,
+        local_topic_links: impl IntoIterator<Item = GenAiPlannerFunctionDef>,
+    ) -> Self {
+        self.local_topic_links
+            .get_or_insert_with(Vec::new)
+            .extend(local_topic_links);
+        self
+    }
+    /// Adds to `localTopics`.
+    #[must_use]
+    pub fn with_local_topics(
+        mut self,
+        local_topics: impl IntoIterator<Item = GenAiPlugin>,
+    ) -> Self {
+        self.local_topics
+            .get_or_insert_with(Vec::new)
+            .extend(local_topics);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `plannerActions`.
+    #[must_use]
+    pub fn with_planner_actions(
+        mut self,
+        planner_actions: impl IntoIterator<Item = GenAiFunction>,
+    ) -> Self {
+        self.planner_actions
+            .get_or_insert_with(Vec::new)
+            .extend(planner_actions);
+        self
+    }
+    /// Adds to `plannerSurfaces`.
+    #[must_use]
+    pub fn with_planner_surfaces(
+        mut self,
+        planner_surfaces: impl IntoIterator<Item = AiPlannerSurfaceDef>,
+    ) -> Self {
+        self.planner_surfaces
+            .get_or_insert_with(Vec::new)
+            .extend(planner_surfaces);
+        self
+    }
+    /// Sets `plannerType`.
+    #[must_use]
+    pub fn with_planner_type(mut self, planner_type: PlannerType) -> Self {
+        self.planner_type = planner_type;
+        self
+    }
+    /// Adds to `ruleExpressionAssignments`.
+    #[must_use]
+    pub fn with_rule_expression_assignments(
+        mut self,
+        rule_expression_assignments: impl IntoIterator<Item = GenAiPlannerRuleExprAsgn>,
+    ) -> Self {
+        self.rule_expression_assignments
+            .get_or_insert_with(Vec::new)
+            .extend(rule_expression_assignments);
+        self
+    }
+    /// Adds to `ruleExpressions`.
+    #[must_use]
+    pub fn with_rule_expressions(
+        mut self,
+        rule_expressions: impl IntoIterator<Item = GenAiPlannerRuleExprDef>,
+    ) -> Self {
+        self.rule_expressions
+            .get_or_insert_with(Vec::new)
+            .extend(rule_expressions);
+        self
+    }
+    /// Sets `voiceDefinition`.
+    #[must_use]
+    pub fn with_voice_definition(mut self, voice_definition: AiPlannerVoiceDef) -> Self {
+        self.voice_definition = Some(voice_definition);
+        self
+    }
 }
 /// The descriptor of [`GenAiPlannerBundle`].
 pub(crate) static GEN_AI_PLANNER_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8522,6 +11559,35 @@ pub struct GenAiPlannerFunctionDef {
     )]
     pub gen_ai_plugin_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl GenAiPlannerFunctionDef {
+    /// Returns a `GenAiPlannerFunctionDef` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `genAiCustomizedPlugin`.
+    #[must_use]
+    pub fn with_gen_ai_customized_plugin(
+        mut self,
+        gen_ai_customized_plugin: GenAiLocalPlugin,
+    ) -> Self {
+        self.gen_ai_customized_plugin = Some(gen_ai_customized_plugin);
+        self
+    }
+    /// Sets `genAiFunctionName`.
+    #[must_use]
+    pub fn with_gen_ai_function_name(mut self, gen_ai_function_name: impl Into<String>) -> Self {
+        self.gen_ai_function_name = Some(gen_ai_function_name.into());
+        self
+    }
+    /// Sets `genAiPluginName`.
+    #[must_use]
+    pub fn with_gen_ai_plugin_name(mut self, gen_ai_plugin_name: impl Into<String>) -> Self {
+        self.gen_ai_plugin_name = Some(gen_ai_plugin_name.into());
+        self
+    }
+}
 /// The descriptor of [`GenAiPlannerFunctionDef`].
 pub(crate) static GEN_AI_PLANNER_FUNCTION_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8583,6 +11649,40 @@ pub struct GenAiPlannerRuleExprAsgn {
     pub target_name: String,
     #[serde(rename = "targetType", default)]
     pub target_type: String,
+}
+#[cfg(feature = "builders")]
+impl GenAiPlannerRuleExprAsgn {
+    /// Returns a `GenAiPlannerRuleExprAsgn` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        rule_expression_name: impl Into<String>,
+        target_name: impl Into<String>,
+        target_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            rule_expression_name: rule_expression_name.into(),
+            target_name: target_name.into(),
+            target_type: target_type.into(),
+        }
+    }
+    /// Sets `ruleExpressionName`.
+    #[must_use]
+    pub fn with_rule_expression_name(mut self, rule_expression_name: impl Into<String>) -> Self {
+        self.rule_expression_name = rule_expression_name.into();
+        self
+    }
+    /// Sets `targetName`.
+    #[must_use]
+    pub fn with_target_name(mut self, target_name: impl Into<String>) -> Self {
+        self.target_name = target_name.into();
+        self
+    }
+    /// Sets `targetType`.
+    #[must_use]
+    pub fn with_target_type(mut self, target_type: impl Into<String>) -> Self {
+        self.target_type = target_type.into();
+        self
+    }
 }
 /// The descriptor of [`GenAiPlannerRuleExprAsgn`].
 pub(crate) static GEN_AI_PLANNER_RULE_EXPR_ASGN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8651,6 +11751,47 @@ pub struct GenAiPlannerRuleExprCondition {
         skip_serializing_if = "Option::is_none"
     )]
     pub right_operand_value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl GenAiPlannerRuleExprCondition {
+    /// Returns a `GenAiPlannerRuleExprCondition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        left_operand: impl Into<String>,
+        left_operand_type: GenAiAgentVariableType,
+        operator: impl Into<String>,
+    ) -> Self {
+        Self {
+            left_operand: left_operand.into(),
+            left_operand_type,
+            operator: operator.into(),
+            right_operand_value: None,
+        }
+    }
+    /// Sets `leftOperand`.
+    #[must_use]
+    pub fn with_left_operand(mut self, left_operand: impl Into<String>) -> Self {
+        self.left_operand = left_operand.into();
+        self
+    }
+    /// Sets `leftOperandType`.
+    #[must_use]
+    pub fn with_left_operand_type(mut self, left_operand_type: GenAiAgentVariableType) -> Self {
+        self.left_operand_type = left_operand_type;
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: impl Into<String>) -> Self {
+        self.operator = operator.into();
+        self
+    }
+    /// Sets `rightOperandValue`.
+    #[must_use]
+    pub fn with_right_operand_value(mut self, right_operand_value: impl Into<String>) -> Self {
+        self.right_operand_value = Some(right_operand_value.into());
+        self
+    }
 }
 /// The descriptor of [`GenAiPlannerRuleExprCondition`].
 pub(crate) static GEN_AI_PLANNER_RULE_EXPR_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8737,6 +11878,53 @@ pub struct GenAiPlannerRuleExprDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub expression_type: Option<ExpressionType>,
+}
+#[cfg(feature = "builders")]
+impl GenAiPlannerRuleExprDef {
+    /// Returns a `GenAiPlannerRuleExprDef` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(expression_label: impl Into<String>, expression_name: impl Into<String>) -> Self {
+        Self {
+            conditions: Vec::new(),
+            expression: None,
+            expression_label: expression_label.into(),
+            expression_name: expression_name.into(),
+            expression_type: None,
+        }
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(
+        mut self,
+        conditions: impl IntoIterator<Item = GenAiPlannerRuleExprCondition>,
+    ) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+    /// Sets `expression`.
+    #[must_use]
+    pub fn with_expression(mut self, expression: impl Into<String>) -> Self {
+        self.expression = Some(expression.into());
+        self
+    }
+    /// Sets `expressionLabel`.
+    #[must_use]
+    pub fn with_expression_label(mut self, expression_label: impl Into<String>) -> Self {
+        self.expression_label = expression_label.into();
+        self
+    }
+    /// Sets `expressionName`.
+    #[must_use]
+    pub fn with_expression_name(mut self, expression_name: impl Into<String>) -> Self {
+        self.expression_name = expression_name.into();
+        self
+    }
+    /// Sets `expressionType`.
+    #[must_use]
+    pub fn with_expression_type(mut self, expression_type: ExpressionType) -> Self {
+        self.expression_type = Some(expression_type);
+        self
+    }
 }
 /// The descriptor of [`GenAiPlannerRuleExprDef`].
 pub(crate) static GEN_AI_PLANNER_RULE_EXPR_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8865,6 +12053,140 @@ pub struct GenAiPlugin {
     pub scope: Option<String>,
     #[serde(rename = "source", default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl GenAiPlugin {
+    /// Returns a `GenAiPlugin` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        language: impl Into<String>,
+        master_label: impl Into<String>,
+        plugin_type: PluginType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            ai_plugin_utterances: Vec::new(),
+            can_escalate: None,
+            description: None,
+            developer_name: None,
+            gen_ai_functions: Vec::new(),
+            gen_ai_plugin_instructions: Vec::new(),
+            language: language.into(),
+            local_action_links: Vec::new(),
+            local_actions: Vec::new(),
+            local_developer_name: None,
+            master_label: master_label.into(),
+            plugin_type,
+            scope: None,
+            source: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `aiPluginUtterances`.
+    #[must_use]
+    pub fn with_ai_plugin_utterances(
+        mut self,
+        ai_plugin_utterances: impl IntoIterator<Item = AiPluginUtteranceDef>,
+    ) -> Self {
+        self.ai_plugin_utterances.extend(ai_plugin_utterances);
+        self
+    }
+    /// Sets `canEscalate`.
+    #[must_use]
+    pub fn with_can_escalate(mut self, can_escalate: bool) -> Self {
+        self.can_escalate = Some(can_escalate);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = Some(developer_name.into());
+        self
+    }
+    /// Adds to `genAiFunctions`.
+    #[must_use]
+    pub fn with_gen_ai_functions(
+        mut self,
+        gen_ai_functions: impl IntoIterator<Item = GenAiPluginFunctionDef>,
+    ) -> Self {
+        self.gen_ai_functions.extend(gen_ai_functions);
+        self
+    }
+    /// Adds to `genAiPluginInstructions`.
+    #[must_use]
+    pub fn with_gen_ai_plugin_instructions(
+        mut self,
+        gen_ai_plugin_instructions: impl IntoIterator<Item = GenAiPluginInstructionDef>,
+    ) -> Self {
+        self.gen_ai_plugin_instructions
+            .extend(gen_ai_plugin_instructions);
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = language.into();
+        self
+    }
+    /// Adds to `localActionLinks`.
+    #[must_use]
+    pub fn with_local_action_links(
+        mut self,
+        local_action_links: impl IntoIterator<Item = GenAiPluginFunctionDef>,
+    ) -> Self {
+        self.local_action_links.extend(local_action_links);
+        self
+    }
+    /// Adds to `localActions`.
+    #[must_use]
+    pub fn with_local_actions(
+        mut self,
+        local_actions: impl IntoIterator<Item = GenAiFunction>,
+    ) -> Self {
+        self.local_actions.extend(local_actions);
+        self
+    }
+    /// Sets `localDeveloperName`.
+    #[must_use]
+    pub fn with_local_developer_name(mut self, local_developer_name: impl Into<String>) -> Self {
+        self.local_developer_name = Some(local_developer_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `pluginType`.
+    #[must_use]
+    pub fn with_plugin_type(mut self, plugin_type: PluginType) -> Self {
+        self.plugin_type = plugin_type;
+        self
+    }
+    /// Sets `scope`.
+    #[must_use]
+    pub fn with_scope(mut self, scope: impl Into<String>) -> Self {
+        self.scope = Some(scope.into());
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
 }
 /// The descriptor of [`GenAiPlugin`].
 pub(crate) static GEN_AI_PLUGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9063,6 +12385,22 @@ pub struct GenAiPluginFunctionDef {
     #[serde(rename = "functionName", default)]
     pub function_name: String,
 }
+#[cfg(feature = "builders")]
+impl GenAiPluginFunctionDef {
+    /// Returns a `GenAiPluginFunctionDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(function_name: impl Into<String>) -> Self {
+        Self {
+            function_name: function_name.into(),
+        }
+    }
+    /// Sets `functionName`.
+    #[must_use]
+    pub fn with_function_name(mut self, function_name: impl Into<String>) -> Self {
+        self.function_name = function_name.into();
+        self
+    }
+}
 /// The descriptor of [`GenAiPluginFunctionDef`].
 pub(crate) static GEN_AI_PLUGIN_FUNCTION_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -9105,6 +12443,56 @@ pub struct GenAiPluginInstructionDef {
     pub master_label: String,
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,
+}
+#[cfg(feature = "builders")]
+impl GenAiPluginInstructionDef {
+    /// Returns a `GenAiPluginInstructionDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        developer_name: impl Into<String>,
+        language: impl Into<String>,
+        master_label: impl Into<String>,
+        sort_order: i32,
+    ) -> Self {
+        Self {
+            description: description.into(),
+            developer_name: developer_name.into(),
+            language: language.into(),
+            master_label: master_label.into(),
+            sort_order,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = language.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
 }
 /// The descriptor of [`GenAiPluginInstructionDef`].
 pub(crate) static GEN_AI_PLUGIN_INSTRUCTION_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9218,6 +12606,108 @@ pub struct MLDataDefinition {
     pub training_filter: Option<MLFilter>,
     #[serde(rename = "type")]
     pub r#type: MLDataDefinitionType,
+}
+#[cfg(feature = "builders")]
+impl MLDataDefinition {
+    /// Returns a `MLDataDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        entity_developer_name: impl Into<String>,
+        parent_definition_dev_name: impl Into<String>,
+        r#type: MLDataDefinitionType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            developer_name: developer_name.into(),
+            entity_developer_name: entity_developer_name.into(),
+            excluded_fields: Vec::new(),
+            included_fields: Vec::new(),
+            join_fields: Vec::new(),
+            parent_definition_dev_name: parent_definition_dev_name.into(),
+            scoring_filter: None,
+            segment_filter: None,
+            training_filter: None,
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `entityDeveloperName`.
+    #[must_use]
+    pub fn with_entity_developer_name(mut self, entity_developer_name: impl Into<String>) -> Self {
+        self.entity_developer_name = entity_developer_name.into();
+        self
+    }
+    /// Adds to `excludedFields`.
+    #[must_use]
+    pub fn with_excluded_fields(
+        mut self,
+        excluded_fields: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.excluded_fields
+            .extend(excluded_fields.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `includedFields`.
+    #[must_use]
+    pub fn with_included_fields(
+        mut self,
+        included_fields: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.included_fields
+            .extend(included_fields.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `joinFields`.
+    #[must_use]
+    pub fn with_join_fields(mut self, join_fields: impl IntoIterator<Item = MLField>) -> Self {
+        self.join_fields.extend(join_fields);
+        self
+    }
+    /// Sets `parentDefinitionDevName`.
+    #[must_use]
+    pub fn with_parent_definition_dev_name(
+        mut self,
+        parent_definition_dev_name: impl Into<String>,
+    ) -> Self {
+        self.parent_definition_dev_name = parent_definition_dev_name.into();
+        self
+    }
+    /// Sets `scoringFilter`.
+    #[must_use]
+    pub fn with_scoring_filter(mut self, scoring_filter: MLFilter) -> Self {
+        self.scoring_filter = Some(scoring_filter);
+        self
+    }
+    /// Sets `segmentFilter`.
+    #[must_use]
+    pub fn with_segment_filter(mut self, segment_filter: MLFilter) -> Self {
+        self.segment_filter = Some(segment_filter);
+        self
+    }
+    /// Sets `trainingFilter`.
+    #[must_use]
+    pub fn with_training_filter(mut self, training_filter: MLFilter) -> Self {
+        self.training_filter = Some(training_filter);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: MLDataDefinitionType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`MLDataDefinition`].
 pub(crate) static ML_DATA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9465,6 +12955,50 @@ pub struct MLField {
     pub relation_type: Option<MLRelationType>,
     #[serde(rename = "type")]
     pub r#type: MLFieldType,
+}
+#[cfg(feature = "builders")]
+impl MLField {
+    /// Returns a `MLField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: MLFieldType) -> Self {
+        Self {
+            entity: None,
+            field: None,
+            related_field: None,
+            relation_type: None,
+            r#type,
+        }
+    }
+    /// Sets `entity`.
+    #[must_use]
+    pub fn with_entity(mut self, entity: impl Into<String>) -> Self {
+        self.entity = Some(entity.into());
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = Some(field.into());
+        self
+    }
+    /// Sets `relatedField`.
+    #[must_use]
+    pub fn with_related_field(mut self, related_field: MLField) -> Self {
+        self.related_field = Some(Box::new(related_field));
+        self
+    }
+    /// Sets `relationType`.
+    #[must_use]
+    pub fn with_relation_type(mut self, relation_type: MLRelationType) -> Self {
+        self.relation_type = Some(relation_type);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: MLFieldType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`MLField`].
 pub(crate) static ML_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9714,6 +13248,106 @@ pub struct MLFilter {
     )]
     pub sort_order: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl MLFilter {
+    /// Returns a `MLFilter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(filter_name: impl Into<String>, operation: AIFilterOperation) -> Self {
+        Self {
+            filter_name: filter_name.into(),
+            lh_filter: None,
+            lh_prediction_field: None,
+            lh_type: None,
+            lh_unit: None,
+            lh_value: None,
+            operation,
+            rh_filter: None,
+            rh_prediction_field: None,
+            rh_type: None,
+            rh_unit: None,
+            rh_value: None,
+            sort_order: None,
+        }
+    }
+    /// Sets `filterName`.
+    #[must_use]
+    pub fn with_filter_name(mut self, filter_name: impl Into<String>) -> Self {
+        self.filter_name = filter_name.into();
+        self
+    }
+    /// Sets `lhFilter`.
+    #[must_use]
+    pub fn with_lh_filter(mut self, lh_filter: MLFilter) -> Self {
+        self.lh_filter = Some(Box::new(lh_filter));
+        self
+    }
+    /// Sets `lhPredictionField`.
+    #[must_use]
+    pub fn with_lh_prediction_field(mut self, lh_prediction_field: impl Into<String>) -> Self {
+        self.lh_prediction_field = Some(lh_prediction_field.into());
+        self
+    }
+    /// Sets `lhType`.
+    #[must_use]
+    pub fn with_lh_type(mut self, lh_type: AIValueType) -> Self {
+        self.lh_type = Some(lh_type);
+        self
+    }
+    /// Sets `lhUnit`.
+    #[must_use]
+    pub fn with_lh_unit(mut self, lh_unit: AIFilterUnit) -> Self {
+        self.lh_unit = Some(lh_unit);
+        self
+    }
+    /// Sets `lhValue`.
+    #[must_use]
+    pub fn with_lh_value(mut self, lh_value: impl Into<String>) -> Self {
+        self.lh_value = Some(lh_value.into());
+        self
+    }
+    /// Sets `operation`.
+    #[must_use]
+    pub fn with_operation(mut self, operation: AIFilterOperation) -> Self {
+        self.operation = operation;
+        self
+    }
+    /// Sets `rhFilter`.
+    #[must_use]
+    pub fn with_rh_filter(mut self, rh_filter: MLFilter) -> Self {
+        self.rh_filter = Some(Box::new(rh_filter));
+        self
+    }
+    /// Sets `rhPredictionField`.
+    #[must_use]
+    pub fn with_rh_prediction_field(mut self, rh_prediction_field: impl Into<String>) -> Self {
+        self.rh_prediction_field = Some(rh_prediction_field.into());
+        self
+    }
+    /// Sets `rhType`.
+    #[must_use]
+    pub fn with_rh_type(mut self, rh_type: AIValueType) -> Self {
+        self.rh_type = Some(rh_type);
+        self
+    }
+    /// Sets `rhUnit`.
+    #[must_use]
+    pub fn with_rh_unit(mut self, rh_unit: AIFilterUnit) -> Self {
+        self.rh_unit = Some(rh_unit);
+        self
+    }
+    /// Sets `rhValue`.
+    #[must_use]
+    pub fn with_rh_value(mut self, rh_value: impl Into<String>) -> Self {
+        self.rh_value = Some(rh_value.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = Some(sort_order);
+        self
+    }
+}
 /// The descriptor of [`MLFilter`].
 pub(crate) static ML_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -9932,6 +13566,107 @@ pub struct MLPredictionDefinition {
     pub status: MLPredictionDefinitionStatus,
     #[serde(rename = "type")]
     pub r#type: AIPredictionType,
+}
+#[cfg(feature = "builders")]
+impl MLPredictionDefinition {
+    /// Returns a `MLPredictionDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        ai_application_developer_name: impl Into<String>,
+        developer_name: impl Into<String>,
+        status: MLPredictionDefinitionStatus,
+        r#type: AIPredictionType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            ai_application_developer_name: ai_application_developer_name.into(),
+            description: None,
+            developer_name: developer_name.into(),
+            master_label: None,
+            negative_expression: None,
+            positive_expression: None,
+            prediction_field: None,
+            priority: None,
+            pushback_field: None,
+            status,
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aiApplicationDeveloperName`.
+    #[must_use]
+    pub fn with_ai_application_developer_name(
+        mut self,
+        ai_application_developer_name: impl Into<String>,
+    ) -> Self {
+        self.ai_application_developer_name = ai_application_developer_name.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `negativeExpression`.
+    #[must_use]
+    pub fn with_negative_expression(mut self, negative_expression: MLFilter) -> Self {
+        self.negative_expression = Some(negative_expression);
+        self
+    }
+    /// Sets `positiveExpression`.
+    #[must_use]
+    pub fn with_positive_expression(mut self, positive_expression: MLFilter) -> Self {
+        self.positive_expression = Some(positive_expression);
+        self
+    }
+    /// Sets `predictionField`.
+    #[must_use]
+    pub fn with_prediction_field(mut self, prediction_field: impl Into<String>) -> Self {
+        self.prediction_field = Some(prediction_field.into());
+        self
+    }
+    /// Sets `priority`.
+    #[must_use]
+    pub fn with_priority(mut self, priority: i32) -> Self {
+        self.priority = Some(priority);
+        self
+    }
+    /// Sets `pushbackField`.
+    #[must_use]
+    pub fn with_pushback_field(mut self, pushback_field: impl Into<String>) -> Self {
+        self.pushback_field = Some(pushback_field.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: MLPredictionDefinitionStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: AIPredictionType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`MLPredictionDefinition`].
 pub(crate) static ML_PREDICTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -10199,6 +13934,96 @@ pub struct MLRecommendationDefinition {
     pub positive_expression: Option<MLFilter>,
     #[serde(rename = "status")]
     pub status: MLRecommendationDefinitionStatus,
+}
+#[cfg(feature = "builders")]
+impl MLRecommendationDefinition {
+    /// Returns a `MLRecommendationDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        ai_application_developer_name: impl Into<String>,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        status: MLRecommendationDefinitionStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            ai_application_developer_name: ai_application_developer_name.into(),
+            description: None,
+            developer_name: developer_name.into(),
+            external_id: None,
+            interaction_date_time_field: None,
+            master_label: master_label.into(),
+            negative_expression: None,
+            positive_expression: None,
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aiApplicationDeveloperName`.
+    #[must_use]
+    pub fn with_ai_application_developer_name(
+        mut self,
+        ai_application_developer_name: impl Into<String>,
+    ) -> Self {
+        self.ai_application_developer_name = ai_application_developer_name.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `externalId`.
+    #[must_use]
+    pub fn with_external_id(mut self, external_id: impl Into<String>) -> Self {
+        self.external_id = Some(external_id.into());
+        self
+    }
+    /// Sets `interactionDateTimeField`.
+    #[must_use]
+    pub fn with_interaction_date_time_field(
+        mut self,
+        interaction_date_time_field: impl Into<String>,
+    ) -> Self {
+        self.interaction_date_time_field = Some(interaction_date_time_field.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `negativeExpression`.
+    #[must_use]
+    pub fn with_negative_expression(mut self, negative_expression: MLFilter) -> Self {
+        self.negative_expression = Some(negative_expression);
+        self
+    }
+    /// Sets `positiveExpression`.
+    #[must_use]
+    pub fn with_positive_expression(mut self, positive_expression: MLFilter) -> Self {
+        self.positive_expression = Some(positive_expression);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: MLRecommendationDefinitionStatus) -> Self {
+        self.status = status;
+        self
+    }
 }
 /// The descriptor of [`MLRecommendationDefinition`].
 pub(crate) static ML_RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -10577,6 +14402,63 @@ pub struct McpServerDefinition {
     #[serde(rename = "tools", default)]
     pub tools: Vec<McpServerToolDefinition>,
 }
+#[cfg(feature = "builders")]
+impl McpServerDefinition {
+    /// Returns a `McpServerDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(description: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: description.into(),
+            master_label: master_label.into(),
+            prompts: Vec::new(),
+            resources: Vec::new(),
+            tools: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `prompts`.
+    #[must_use]
+    pub fn with_prompts(
+        mut self,
+        prompts: impl IntoIterator<Item = McpServerPromptDefinition>,
+    ) -> Self {
+        self.prompts.extend(prompts);
+        self
+    }
+    /// Adds to `resources`.
+    #[must_use]
+    pub fn with_resources(
+        mut self,
+        resources: impl IntoIterator<Item = McpServerResourceDefinition>,
+    ) -> Self {
+        self.resources.extend(resources);
+        self
+    }
+    /// Adds to `tools`.
+    #[must_use]
+    pub fn with_tools(mut self, tools: impl IntoIterator<Item = McpServerToolDefinition>) -> Self {
+        self.tools.extend(tools);
+        self
+    }
+}
 /// The descriptor of [`McpServerDefinition`].
 pub(crate) static MCP_SERVER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -10690,6 +14572,43 @@ pub struct McpServerPromptDefinition {
     )]
     pub prompt_title: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl McpServerPromptDefinition {
+    /// Returns a `McpServerPromptDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(prompt_name: impl Into<String>, prompt_template_name: impl Into<String>) -> Self {
+        Self {
+            description_override: None,
+            prompt_name: prompt_name.into(),
+            prompt_template_name: prompt_template_name.into(),
+            prompt_title: None,
+        }
+    }
+    /// Sets `descriptionOverride`.
+    #[must_use]
+    pub fn with_description_override(mut self, description_override: impl Into<String>) -> Self {
+        self.description_override = Some(description_override.into());
+        self
+    }
+    /// Sets `promptName`.
+    #[must_use]
+    pub fn with_prompt_name(mut self, prompt_name: impl Into<String>) -> Self {
+        self.prompt_name = prompt_name.into();
+        self
+    }
+    /// Sets `promptTemplateName`.
+    #[must_use]
+    pub fn with_prompt_template_name(mut self, prompt_template_name: impl Into<String>) -> Self {
+        self.prompt_template_name = prompt_template_name.into();
+        self
+    }
+    /// Sets `promptTitle`.
+    #[must_use]
+    pub fn with_prompt_title(mut self, prompt_title: impl Into<String>) -> Self {
+        self.prompt_title = Some(prompt_title.into());
+        self
+    }
+}
 /// The descriptor of [`McpServerPromptDefinition`].
 pub(crate) static MCP_SERVER_PROMPT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -10773,6 +14692,43 @@ pub struct McpServerResourceDefinition {
     #[serde(rename = "resourceUri", default)]
     pub resource_uri: String,
 }
+#[cfg(feature = "builders")]
+impl McpServerResourceDefinition {
+    /// Returns a `McpServerResourceDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(resource_name: impl Into<String>, resource_uri: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            resource_name: resource_name.into(),
+            resource_title: None,
+            resource_uri: resource_uri.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `resourceName`.
+    #[must_use]
+    pub fn with_resource_name(mut self, resource_name: impl Into<String>) -> Self {
+        self.resource_name = resource_name.into();
+        self
+    }
+    /// Sets `resourceTitle`.
+    #[must_use]
+    pub fn with_resource_title(mut self, resource_title: impl Into<String>) -> Self {
+        self.resource_title = Some(resource_title.into());
+        self
+    }
+    /// Sets `resourceUri`.
+    #[must_use]
+    pub fn with_resource_uri(mut self, resource_uri: impl Into<String>) -> Self {
+        self.resource_uri = resource_uri.into();
+        self
+    }
+}
 /// The descriptor of [`McpServerResourceDefinition`].
 pub(crate) static MCP_SERVER_RESOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -10845,6 +14801,40 @@ pub struct McpServerToolApiDefinition {
     pub api_source: ApiSource,
     #[serde(rename = "operation", default)]
     pub operation: String,
+}
+#[cfg(feature = "builders")]
+impl McpServerToolApiDefinition {
+    /// Returns a `McpServerToolApiDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        api_identifier: impl Into<String>,
+        api_source: ApiSource,
+        operation: impl Into<String>,
+    ) -> Self {
+        Self {
+            api_identifier: api_identifier.into(),
+            api_source,
+            operation: operation.into(),
+        }
+    }
+    /// Sets `apiIdentifier`.
+    #[must_use]
+    pub fn with_api_identifier(mut self, api_identifier: impl Into<String>) -> Self {
+        self.api_identifier = api_identifier.into();
+        self
+    }
+    /// Sets `apiSource`.
+    #[must_use]
+    pub fn with_api_source(mut self, api_source: ApiSource) -> Self {
+        self.api_source = api_source;
+        self
+    }
+    /// Sets `operation`.
+    #[must_use]
+    pub fn with_operation(mut self, operation: impl Into<String>) -> Self {
+        self.operation = operation.into();
+        self
+    }
 }
 /// The descriptor of [`McpServerToolApiDefinition`].
 pub(crate) static MCP_SERVER_TOOL_API_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -10958,6 +14948,85 @@ pub struct McpServerToolDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub ui_resource: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl McpServerToolDefinition {
+    /// Returns a `McpServerToolDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(tool_name: impl Into<String>) -> Self {
+        Self {
+            api_definition: None,
+            description_override: None,
+            destructive: None,
+            idempotent: None,
+            open_world: None,
+            read_only: None,
+            return_direct: None,
+            tool_name: tool_name.into(),
+            tool_title: None,
+            ui_resource: None,
+        }
+    }
+    /// Sets `apiDefinition`.
+    #[must_use]
+    pub fn with_api_definition(mut self, api_definition: McpServerToolApiDefinition) -> Self {
+        self.api_definition = Some(api_definition);
+        self
+    }
+    /// Sets `descriptionOverride`.
+    #[must_use]
+    pub fn with_description_override(mut self, description_override: impl Into<String>) -> Self {
+        self.description_override = Some(description_override.into());
+        self
+    }
+    /// Sets `destructive`.
+    #[must_use]
+    pub fn with_destructive(mut self, destructive: bool) -> Self {
+        self.destructive = Some(destructive);
+        self
+    }
+    /// Sets `idempotent`.
+    #[must_use]
+    pub fn with_idempotent(mut self, idempotent: bool) -> Self {
+        self.idempotent = Some(idempotent);
+        self
+    }
+    /// Sets `openWorld`.
+    #[must_use]
+    pub fn with_open_world(mut self, open_world: bool) -> Self {
+        self.open_world = Some(open_world);
+        self
+    }
+    /// Sets `readOnly`.
+    #[must_use]
+    pub fn with_read_only(mut self, read_only: bool) -> Self {
+        self.read_only = Some(read_only);
+        self
+    }
+    /// Sets `returnDirect`.
+    #[must_use]
+    pub fn with_return_direct(mut self, return_direct: bool) -> Self {
+        self.return_direct = Some(return_direct);
+        self
+    }
+    /// Sets `toolName`.
+    #[must_use]
+    pub fn with_tool_name(mut self, tool_name: impl Into<String>) -> Self {
+        self.tool_name = tool_name.into();
+        self
+    }
+    /// Sets `toolTitle`.
+    #[must_use]
+    pub fn with_tool_title(mut self, tool_title: impl Into<String>) -> Self {
+        self.tool_title = Some(tool_title.into());
+        self
+    }
+    /// Sets `uiResource`.
+    #[must_use]
+    pub fn with_ui_resource(mut self, ui_resource: impl Into<String>) -> Self {
+        self.ui_resource = Some(ui_resource.into());
+        self
+    }
 }
 /// The descriptor of [`McpServerToolDefinition`].
 pub(crate) static MCP_SERVER_TOOL_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11210,6 +15279,90 @@ pub struct MlModelConnection {
     pub registered_model_api_name: Option<String>,
     #[serde(rename = "type")]
     pub r#type: MlModelConnectorType,
+}
+#[cfg(feature = "builders")]
+impl MlModelConnection {
+    /// Returns a `MlModelConnection` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, r#type: MlModelConnectorType) -> Self {
+        Self {
+            full_name: None,
+            deploy_status: None,
+            endpoints: Vec::new(),
+            external_system_registry: None,
+            foundational_model_name: None,
+            label: label.into(),
+            output_features: Vec::new(),
+            registered_model_api_name: None,
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `deployStatus`.
+    #[must_use]
+    pub fn with_deploy_status(mut self, deploy_status: MlModelDeployStatus) -> Self {
+        self.deploy_status = Some(deploy_status);
+        self
+    }
+    /// Adds to `endpoints`.
+    #[must_use]
+    pub fn with_endpoints(mut self, endpoints: impl IntoIterator<Item = MlModelEndpoint>) -> Self {
+        self.endpoints.extend(endpoints);
+        self
+    }
+    /// Sets `externalSystemRegistry`.
+    #[must_use]
+    pub fn with_external_system_registry(
+        mut self,
+        external_system_registry: impl Into<String>,
+    ) -> Self {
+        self.external_system_registry = Some(external_system_registry.into());
+        self
+    }
+    /// Sets `foundationalModelName`.
+    #[must_use]
+    pub fn with_foundational_model_name(
+        mut self,
+        foundational_model_name: impl Into<String>,
+    ) -> Self {
+        self.foundational_model_name = Some(foundational_model_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `outputFeatures`.
+    #[must_use]
+    pub fn with_output_features(
+        mut self,
+        output_features: impl IntoIterator<Item = MlModelOutput>,
+    ) -> Self {
+        self.output_features.extend(output_features);
+        self
+    }
+    /// Sets `registeredModelApiName`.
+    #[must_use]
+    pub fn with_registered_model_api_name(
+        mut self,
+        registered_model_api_name: impl Into<String>,
+    ) -> Self {
+        self.registered_model_api_name = Some(registered_model_api_name.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: MlModelConnectorType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`MlModelConnection`].
 pub(crate) static ML_MODEL_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11536,6 +15689,67 @@ pub struct MlModelEndpoint {
     #[serde(rename = "url", default)]
     pub url: String,
 }
+#[cfg(feature = "builders")]
+impl MlModelEndpoint {
+    /// Returns a `MlModelEndpoint` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>, url: impl Into<String>) -> Self {
+        Self {
+            input_schema: None,
+            label: label.into(),
+            name: name.into(),
+            output_schema: None,
+            outputs: Vec::new(),
+            r#type: None,
+            url: url.into(),
+        }
+    }
+    /// Sets `inputSchema`.
+    #[must_use]
+    pub fn with_input_schema(mut self, input_schema: impl Into<String>) -> Self {
+        self.input_schema = Some(input_schema.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `outputSchema`.
+    #[must_use]
+    pub fn with_output_schema(mut self, output_schema: impl Into<String>) -> Self {
+        self.output_schema = Some(output_schema.into());
+        self
+    }
+    /// Adds to `outputs`.
+    #[must_use]
+    pub fn with_outputs(
+        mut self,
+        outputs: impl IntoIterator<Item = MlModelOutputEndpoint>,
+    ) -> Self {
+        self.outputs.extend(outputs);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: MlModelEndpointType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+    /// Sets `url`.
+    #[must_use]
+    pub fn with_url(mut self, url: impl Into<String>) -> Self {
+        self.url = url.into();
+        self
+    }
+}
 /// The descriptor of [`MlModelEndpoint`].
 pub(crate) static ML_MODEL_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -11703,6 +15917,40 @@ pub struct MlModelOutput {
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
+#[cfg(feature = "builders")]
+impl MlModelOutput {
+    /// Returns a `MlModelOutput` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            label: label.into(),
+            name: name.into(),
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+}
 /// The descriptor of [`MlModelOutput`].
 pub(crate) static ML_MODEL_OUTPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -11767,6 +16015,55 @@ pub struct MlModelOutputEndpoint {
     pub output_feature: String,
     #[serde(rename = "position", default)]
     pub position: i32,
+}
+#[cfg(feature = "builders")]
+impl MlModelOutputEndpoint {
+    /// Returns a `MlModelOutputEndpoint` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        output_feature: impl Into<String>,
+        position: i32,
+    ) -> Self {
+        Self {
+            json_path: None,
+            label: label.into(),
+            name: name.into(),
+            output_feature: output_feature.into(),
+            position,
+        }
+    }
+    /// Sets `jsonPath`.
+    #[must_use]
+    pub fn with_json_path(mut self, json_path: impl Into<String>) -> Self {
+        self.json_path = Some(json_path.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `outputFeature`.
+    #[must_use]
+    pub fn with_output_feature(mut self, output_feature: impl Into<String>) -> Self {
+        self.output_feature = output_feature.into();
+        self
+    }
+    /// Sets `position`.
+    #[must_use]
+    pub fn with_position(mut self, position: i32) -> Self {
+        self.position = position;
+        self
+    }
 }
 /// The descriptor of [`MlModelOutputEndpoint`].
 pub(crate) static ML_MODEL_OUTPUT_ENDPOINT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11875,6 +16172,67 @@ pub struct MlModelSchema {
     pub multi_row_result_key: Option<String>,
     #[serde(rename = "schema", default)]
     pub schema: String,
+}
+#[cfg(feature = "builders")]
+impl MlModelSchema {
+    /// Returns a `MlModelSchema` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, schema: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            format: None,
+            is_multi_row_prediction: None,
+            label: label.into(),
+            multi_row_prediction_key: None,
+            multi_row_result_key: None,
+            schema: schema.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `format`.
+    #[must_use]
+    pub fn with_format(mut self, format: MlInferenceFormat) -> Self {
+        self.format = Some(format);
+        self
+    }
+    /// Sets `isMultiRowPrediction`.
+    #[must_use]
+    pub fn with_is_multi_row_prediction(mut self, is_multi_row_prediction: bool) -> Self {
+        self.is_multi_row_prediction = Some(is_multi_row_prediction);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `multiRowPredictionKey`.
+    #[must_use]
+    pub fn with_multi_row_prediction_key(
+        mut self,
+        multi_row_prediction_key: impl Into<String>,
+    ) -> Self {
+        self.multi_row_prediction_key = Some(multi_row_prediction_key.into());
+        self
+    }
+    /// Sets `multiRowResultKey`.
+    #[must_use]
+    pub fn with_multi_row_result_key(mut self, multi_row_result_key: impl Into<String>) -> Self {
+        self.multi_row_result_key = Some(multi_row_result_key.into());
+        self
+    }
+    /// Sets `schema`.
+    #[must_use]
+    pub fn with_schema(mut self, schema: impl Into<String>) -> Self {
+        self.schema = schema.into();
+        self
+    }
 }
 /// The descriptor of [`MlModelSchema`].
 pub(crate) static ML_MODEL_SCHEMA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -12486,6 +16844,39 @@ pub struct Prompt {
     pub master_label: String,
     #[serde(rename = "promptVersions", default)]
     pub prompt_versions: Vec<PromptVersion>,
+}
+#[cfg(feature = "builders")]
+impl Prompt {
+    /// Returns a `Prompt` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            master_label: master_label.into(),
+            prompt_versions: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `promptVersions`.
+    #[must_use]
+    pub fn with_prompt_versions(
+        mut self,
+        prompt_versions: impl IntoIterator<Item = PromptVersion>,
+    ) -> Self {
+        self.prompt_versions.extend(prompt_versions);
+        self
+    }
 }
 /// The descriptor of [`Prompt`].
 pub(crate) static PROMPT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -13441,6 +17832,374 @@ pub struct PromptVersion {
     pub version_number: i32,
     #[serde(rename = "videoLink", default, skip_serializing_if = "Option::is_none")]
     pub video_link: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PromptVersion {
+    /// Returns a `PromptVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        body: impl Into<String>,
+        display_type: PromptDisplayType,
+        master_label: impl Into<String>,
+        title: impl Into<String>,
+        version_number: i32,
+    ) -> Self {
+        Self {
+            action_button_label: None,
+            action_button_link: None,
+            body: body.into(),
+            custom_application: None,
+            delay_days: None,
+            description: None,
+            dismiss_button_label: None,
+            display_position: None,
+            display_type,
+            element_relative_position: None,
+            end_date: None,
+            experience: None,
+            experience_context: None,
+            header: None,
+            icon: None,
+            image: None,
+            image_alt_text: None,
+            image_link: None,
+            image_location: None,
+            index_with_is_published: None,
+            index_without_is_published: None,
+            is_published: None,
+            master_label: master_label.into(),
+            published_by_user: None,
+            published_date: None,
+            reference_element_context: None,
+            should_display_action_button: None,
+            should_ignore_global_delay: None,
+            start_date: None,
+            step_number: None,
+            target_app_developer_name: None,
+            target_app_namespace_prefix: None,
+            target_page_key_1: None,
+            target_page_key_2: None,
+            target_page_key_3: None,
+            target_page_key_4: None,
+            target_page_type: None,
+            target_record_type: None,
+            theme_color: None,
+            theme_saturation: None,
+            times_to_display: None,
+            title: title.into(),
+            ui_formula_rule: None,
+            user_access: None,
+            user_profile_access: None,
+            version_number,
+            video_link: None,
+        }
+    }
+    /// Sets `actionButtonLabel`.
+    #[must_use]
+    pub fn with_action_button_label(mut self, action_button_label: impl Into<String>) -> Self {
+        self.action_button_label = Some(action_button_label.into());
+        self
+    }
+    /// Sets `actionButtonLink`.
+    #[must_use]
+    pub fn with_action_button_link(mut self, action_button_link: impl Into<String>) -> Self {
+        self.action_button_link = Some(action_button_link.into());
+        self
+    }
+    /// Sets `body`.
+    #[must_use]
+    pub fn with_body(mut self, body: impl Into<String>) -> Self {
+        self.body = body.into();
+        self
+    }
+    /// Sets `customApplication`.
+    #[must_use]
+    pub fn with_custom_application(mut self, custom_application: impl Into<String>) -> Self {
+        self.custom_application = Some(custom_application.into());
+        self
+    }
+    /// Sets `delayDays`.
+    #[must_use]
+    pub fn with_delay_days(mut self, delay_days: i32) -> Self {
+        self.delay_days = Some(delay_days);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `dismissButtonLabel`.
+    #[must_use]
+    pub fn with_dismiss_button_label(mut self, dismiss_button_label: impl Into<String>) -> Self {
+        self.dismiss_button_label = Some(dismiss_button_label.into());
+        self
+    }
+    /// Sets `displayPosition`.
+    #[must_use]
+    pub fn with_display_position(mut self, display_position: PromptDisplayPosition) -> Self {
+        self.display_position = Some(display_position);
+        self
+    }
+    /// Sets `displayType`.
+    #[must_use]
+    pub fn with_display_type(mut self, display_type: PromptDisplayType) -> Self {
+        self.display_type = display_type;
+        self
+    }
+    /// Sets `elementRelativePosition`.
+    #[must_use]
+    pub fn with_element_relative_position(
+        mut self,
+        element_relative_position: PromptElementRelativePosition,
+    ) -> Self {
+        self.element_relative_position = Some(element_relative_position);
+        self
+    }
+    /// Sets `endDate`.
+    #[must_use]
+    pub fn with_end_date(mut self, end_date: crate::temporal_value::TemporalValue) -> Self {
+        self.end_date = Some(end_date);
+        self
+    }
+    /// Sets `experience`.
+    #[must_use]
+    pub fn with_experience(mut self, experience: PromptExperience) -> Self {
+        self.experience = Some(experience);
+        self
+    }
+    /// Sets `experienceContext`.
+    #[must_use]
+    pub fn with_experience_context(mut self, experience_context: impl Into<String>) -> Self {
+        self.experience_context = Some(experience_context.into());
+        self
+    }
+    /// Sets `header`.
+    #[must_use]
+    pub fn with_header(mut self, header: impl Into<String>) -> Self {
+        self.header = Some(header.into());
+        self
+    }
+    /// Sets `icon`.
+    #[must_use]
+    pub fn with_icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = Some(icon.into());
+        self
+    }
+    /// Sets `image`.
+    #[must_use]
+    pub fn with_image(mut self, image: impl Into<String>) -> Self {
+        self.image = Some(image.into());
+        self
+    }
+    /// Sets `imageAltText`.
+    #[must_use]
+    pub fn with_image_alt_text(mut self, image_alt_text: impl Into<String>) -> Self {
+        self.image_alt_text = Some(image_alt_text.into());
+        self
+    }
+    /// Sets `imageLink`.
+    #[must_use]
+    pub fn with_image_link(mut self, image_link: impl Into<String>) -> Self {
+        self.image_link = Some(image_link.into());
+        self
+    }
+    /// Sets `imageLocation`.
+    #[must_use]
+    pub fn with_image_location(mut self, image_location: PromptImageLocation) -> Self {
+        self.image_location = Some(image_location);
+        self
+    }
+    /// Sets `indexWithIsPublished`.
+    #[must_use]
+    pub fn with_index_with_is_published(
+        mut self,
+        index_with_is_published: impl Into<String>,
+    ) -> Self {
+        self.index_with_is_published = Some(index_with_is_published.into());
+        self
+    }
+    /// Sets `indexWithoutIsPublished`.
+    #[must_use]
+    pub fn with_index_without_is_published(
+        mut self,
+        index_without_is_published: impl Into<String>,
+    ) -> Self {
+        self.index_without_is_published = Some(index_without_is_published.into());
+        self
+    }
+    /// Sets `isPublished`.
+    #[must_use]
+    pub fn with_is_published(mut self, is_published: bool) -> Self {
+        self.is_published = Some(is_published);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `publishedByUser`.
+    #[must_use]
+    pub fn with_published_by_user(mut self, published_by_user: impl Into<String>) -> Self {
+        self.published_by_user = Some(published_by_user.into());
+        self
+    }
+    /// Sets `publishedDate`.
+    #[must_use]
+    pub fn with_published_date(
+        mut self,
+        published_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.published_date = Some(published_date);
+        self
+    }
+    /// Sets `referenceElementContext`.
+    #[must_use]
+    pub fn with_reference_element_context(
+        mut self,
+        reference_element_context: impl Into<String>,
+    ) -> Self {
+        self.reference_element_context = Some(reference_element_context.into());
+        self
+    }
+    /// Sets `shouldDisplayActionButton`.
+    #[must_use]
+    pub fn with_should_display_action_button(mut self, should_display_action_button: bool) -> Self {
+        self.should_display_action_button = Some(should_display_action_button);
+        self
+    }
+    /// Sets `shouldIgnoreGlobalDelay`.
+    #[must_use]
+    pub fn with_should_ignore_global_delay(mut self, should_ignore_global_delay: bool) -> Self {
+        self.should_ignore_global_delay = Some(should_ignore_global_delay);
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: crate::temporal_value::TemporalValue) -> Self {
+        self.start_date = Some(start_date);
+        self
+    }
+    /// Sets `stepNumber`.
+    #[must_use]
+    pub fn with_step_number(mut self, step_number: i32) -> Self {
+        self.step_number = Some(step_number);
+        self
+    }
+    /// Sets `targetAppDeveloperName`.
+    #[must_use]
+    pub fn with_target_app_developer_name(
+        mut self,
+        target_app_developer_name: impl Into<String>,
+    ) -> Self {
+        self.target_app_developer_name = Some(target_app_developer_name.into());
+        self
+    }
+    /// Sets `targetAppNamespacePrefix`.
+    #[must_use]
+    pub fn with_target_app_namespace_prefix(
+        mut self,
+        target_app_namespace_prefix: impl Into<String>,
+    ) -> Self {
+        self.target_app_namespace_prefix = Some(target_app_namespace_prefix.into());
+        self
+    }
+    /// Sets `targetPageKey1`.
+    #[must_use]
+    pub fn with_target_page_key_1(mut self, target_page_key_1: impl Into<String>) -> Self {
+        self.target_page_key_1 = Some(target_page_key_1.into());
+        self
+    }
+    /// Sets `targetPageKey2`.
+    #[must_use]
+    pub fn with_target_page_key_2(mut self, target_page_key_2: impl Into<String>) -> Self {
+        self.target_page_key_2 = Some(target_page_key_2.into());
+        self
+    }
+    /// Sets `targetPageKey3`.
+    #[must_use]
+    pub fn with_target_page_key_3(mut self, target_page_key_3: impl Into<String>) -> Self {
+        self.target_page_key_3 = Some(target_page_key_3.into());
+        self
+    }
+    /// Sets `targetPageKey4`.
+    #[must_use]
+    pub fn with_target_page_key_4(mut self, target_page_key_4: impl Into<String>) -> Self {
+        self.target_page_key_4 = Some(target_page_key_4.into());
+        self
+    }
+    /// Sets `targetPageType`.
+    #[must_use]
+    pub fn with_target_page_type(mut self, target_page_type: impl Into<String>) -> Self {
+        self.target_page_type = Some(target_page_type.into());
+        self
+    }
+    /// Sets `targetRecordType`.
+    #[must_use]
+    pub fn with_target_record_type(mut self, target_record_type: impl Into<String>) -> Self {
+        self.target_record_type = Some(target_record_type.into());
+        self
+    }
+    /// Sets `themeColor`.
+    #[must_use]
+    pub fn with_theme_color(mut self, theme_color: PromptThemeColor) -> Self {
+        self.theme_color = Some(theme_color);
+        self
+    }
+    /// Sets `themeSaturation`.
+    #[must_use]
+    pub fn with_theme_saturation(mut self, theme_saturation: PromptThemeSaturation) -> Self {
+        self.theme_saturation = Some(theme_saturation);
+        self
+    }
+    /// Sets `timesToDisplay`.
+    #[must_use]
+    pub fn with_times_to_display(mut self, times_to_display: i32) -> Self {
+        self.times_to_display = Some(times_to_display);
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = title.into();
+        self
+    }
+    /// Sets `uiFormulaRule`.
+    #[must_use]
+    pub fn with_ui_formula_rule(mut self, ui_formula_rule: crate::common::UiFormulaRule) -> Self {
+        self.ui_formula_rule = Some(ui_formula_rule);
+        self
+    }
+    /// Sets `userAccess`.
+    #[must_use]
+    pub fn with_user_access(mut self, user_access: PromptUserAccess) -> Self {
+        self.user_access = Some(user_access);
+        self
+    }
+    /// Sets `userProfileAccess`.
+    #[must_use]
+    pub fn with_user_profile_access(
+        mut self,
+        user_profile_access: PromptUserProfileAccess,
+    ) -> Self {
+        self.user_profile_access = Some(user_profile_access);
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: i32) -> Self {
+        self.version_number = version_number;
+        self
+    }
+    /// Sets `videoLink`.
+    #[must_use]
+    pub fn with_video_link(mut self, video_link: impl Into<String>) -> Self {
+        self.video_link = Some(video_link.into());
+        self
+    }
 }
 /// The descriptor of [`PromptVersion`].
 pub(crate) static PROMPT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -19,6 +19,46 @@ pub struct ScopedAccess {
     #[serde(rename = "scopedAccessRules", default)]
     pub scoped_access_rules: Vec<ScopedAccessRule>,
 }
+#[cfg(feature = "builders")]
+impl ScopedAccess {
+    /// Returns a `ScopedAccess` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            label: label.into(),
+            scoped_access_rules: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `scopedAccessRules`.
+    #[must_use]
+    pub fn with_scoped_access_rules(
+        mut self,
+        scoped_access_rules: impl IntoIterator<Item = ScopedAccessRule>,
+    ) -> Self {
+        self.scoped_access_rules.extend(scoped_access_rules);
+        self
+    }
+}
 /// The descriptor of [`ScopedAccess`].
 pub(crate) static SCOPED_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -106,6 +146,54 @@ pub struct ScopedAccessRule {
     pub effect: String,
     #[serde(rename = "resource", default)]
     pub resource: String,
+}
+#[cfg(feature = "builders")]
+impl ScopedAccessRule {
+    /// Returns a `ScopedAccessRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        action: impl Into<String>,
+        effect: impl Into<String>,
+        resource: impl Into<String>,
+    ) -> Self {
+        Self {
+            action: action.into(),
+            component: None,
+            description: None,
+            effect: effect.into(),
+            resource: resource.into(),
+        }
+    }
+    /// Sets `action`.
+    #[must_use]
+    pub fn with_action(mut self, action: impl Into<String>) -> Self {
+        self.action = action.into();
+        self
+    }
+    /// Sets `component`.
+    #[must_use]
+    pub fn with_component(mut self, component: impl Into<String>) -> Self {
+        self.component = Some(component.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `effect`.
+    #[must_use]
+    pub fn with_effect(mut self, effect: impl Into<String>) -> Self {
+        self.effect = effect.into();
+        self
+    }
+    /// Sets `resource`.
+    #[must_use]
+    pub fn with_resource(mut self, resource: impl Into<String>) -> Self {
+        self.resource = resource.into();
+        self
+    }
 }
 /// The descriptor of [`ScopedAccessRule`].
 pub(crate) static SCOPED_ACCESS_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -204,6 +292,72 @@ pub struct UserAuthCertificate {
     pub serial_number: String,
     #[serde(rename = "user", default)]
     pub user: String,
+}
+#[cfg(feature = "builders")]
+impl UserAuthCertificate {
+    /// Returns a `UserAuthCertificate` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        serial_number: impl Into<String>,
+        user: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            developer_name: developer_name.into(),
+            expiration_date: None,
+            master_label: master_label.into(),
+            serial_number: serial_number.into(),
+            user: user.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `expirationDate`.
+    #[must_use]
+    pub fn with_expiration_date(
+        mut self,
+        expiration_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.expiration_date = Some(expiration_date);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `serialNumber`.
+    #[must_use]
+    pub fn with_serial_number(mut self, serial_number: impl Into<String>) -> Self {
+        self.serial_number = serial_number.into();
+        self
+    }
+    /// Sets `user`.
+    #[must_use]
+    pub fn with_user(mut self, user: impl Into<String>) -> Self {
+        self.user = user.into();
+        self
+    }
 }
 /// The descriptor of [`UserAuthCertificate`].
 pub(crate) static USER_AUTH_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -373,6 +527,99 @@ pub struct UserProvisioningConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_account_mapping: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl UserProvisioningConfig {
+    /// Returns a `UserProvisioningConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(connected_app: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            approval_required: None,
+            connected_app: connected_app.into(),
+            enabled: None,
+            enabled_operations: None,
+            flow: None,
+            master_label: master_label.into(),
+            named_credential: None,
+            notes: None,
+            on_update_attributes: None,
+            recon_filter: None,
+            user_account_mapping: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `approvalRequired`.
+    #[must_use]
+    pub fn with_approval_required(mut self, approval_required: impl Into<String>) -> Self {
+        self.approval_required = Some(approval_required.into());
+        self
+    }
+    /// Sets `connectedApp`.
+    #[must_use]
+    pub fn with_connected_app(mut self, connected_app: impl Into<String>) -> Self {
+        self.connected_app = connected_app.into();
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = Some(enabled);
+        self
+    }
+    /// Sets `enabledOperations`.
+    #[must_use]
+    pub fn with_enabled_operations(mut self, enabled_operations: impl Into<String>) -> Self {
+        self.enabled_operations = Some(enabled_operations.into());
+        self
+    }
+    /// Sets `flow`.
+    #[must_use]
+    pub fn with_flow(mut self, flow: impl Into<String>) -> Self {
+        self.flow = Some(flow.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `namedCredential`.
+    #[must_use]
+    pub fn with_named_credential(mut self, named_credential: impl Into<String>) -> Self {
+        self.named_credential = Some(named_credential.into());
+        self
+    }
+    /// Sets `notes`.
+    #[must_use]
+    pub fn with_notes(mut self, notes: impl Into<String>) -> Self {
+        self.notes = Some(notes.into());
+        self
+    }
+    /// Sets `onUpdateAttributes`.
+    #[must_use]
+    pub fn with_on_update_attributes(mut self, on_update_attributes: impl Into<String>) -> Self {
+        self.on_update_attributes = Some(on_update_attributes.into());
+        self
+    }
+    /// Sets `reconFilter`.
+    #[must_use]
+    pub fn with_recon_filter(mut self, recon_filter: impl Into<String>) -> Self {
+        self.recon_filter = Some(recon_filter.into());
+        self
+    }
+    /// Sets `userAccountMapping`.
+    #[must_use]
+    pub fn with_user_account_mapping(mut self, user_account_mapping: impl Into<String>) -> Self {
+        self.user_account_mapping = Some(user_account_mapping.into());
+        self
+    }
 }
 /// The descriptor of [`UserProvisioningConfig`].
 pub(crate) static USER_PROVISIONING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =

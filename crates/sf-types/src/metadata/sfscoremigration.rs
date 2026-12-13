@@ -192,6 +192,110 @@ pub struct ServiceScheduleConfig {
     )]
     pub travel_time_buffer: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl ServiceScheduleConfig {
+    /// Returns a `ServiceScheduleConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        distance_measurement_unit: DistanceMeasurementUnit,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            are_only_approved_absn_considered: None,
+            default_aerial_travel_speed: None,
+            distance_measurement_unit,
+            is_cmplx_wrk_sldng_by_terr_enabled: None,
+            is_indv_rsrc_crew_schd_considered: None,
+            is_svc_rsrc_crews_skill_agg: None,
+            master_label: master_label.into(),
+            max_days_for_scheduling_horizon: None,
+            scheduling_mode: None,
+            travel_time_buffer: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `areOnlyApprovedAbsnConsidered`.
+    #[must_use]
+    pub fn with_are_only_approved_absn_considered(
+        mut self,
+        are_only_approved_absn_considered: bool,
+    ) -> Self {
+        self.are_only_approved_absn_considered = Some(are_only_approved_absn_considered);
+        self
+    }
+    /// Sets `defaultAerialTravelSpeed`.
+    #[must_use]
+    pub fn with_default_aerial_travel_speed(mut self, default_aerial_travel_speed: i32) -> Self {
+        self.default_aerial_travel_speed = Some(default_aerial_travel_speed);
+        self
+    }
+    /// Sets `distanceMeasurementUnit`.
+    #[must_use]
+    pub fn with_distance_measurement_unit(
+        mut self,
+        distance_measurement_unit: DistanceMeasurementUnit,
+    ) -> Self {
+        self.distance_measurement_unit = distance_measurement_unit;
+        self
+    }
+    /// Sets `isCmplxWrkSldngByTerrEnabled`.
+    #[must_use]
+    pub fn with_is_cmplx_wrk_sldng_by_terr_enabled(
+        mut self,
+        is_cmplx_wrk_sldng_by_terr_enabled: bool,
+    ) -> Self {
+        self.is_cmplx_wrk_sldng_by_terr_enabled = Some(is_cmplx_wrk_sldng_by_terr_enabled);
+        self
+    }
+    /// Sets `isIndvRsrcCrewSchdConsidered`.
+    #[must_use]
+    pub fn with_is_indv_rsrc_crew_schd_considered(
+        mut self,
+        is_indv_rsrc_crew_schd_considered: bool,
+    ) -> Self {
+        self.is_indv_rsrc_crew_schd_considered = Some(is_indv_rsrc_crew_schd_considered);
+        self
+    }
+    /// Sets `isSvcRsrcCrewsSkillAgg`.
+    #[must_use]
+    pub fn with_is_svc_rsrc_crews_skill_agg(mut self, is_svc_rsrc_crews_skill_agg: bool) -> Self {
+        self.is_svc_rsrc_crews_skill_agg = Some(is_svc_rsrc_crews_skill_agg);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `maxDaysForSchedulingHorizon`.
+    #[must_use]
+    pub fn with_max_days_for_scheduling_horizon(
+        mut self,
+        max_days_for_scheduling_horizon: i32,
+    ) -> Self {
+        self.max_days_for_scheduling_horizon = Some(max_days_for_scheduling_horizon);
+        self
+    }
+    /// Sets `schedulingMode`.
+    #[must_use]
+    pub fn with_scheduling_mode(mut self, scheduling_mode: SchedulingMode) -> Self {
+        self.scheduling_mode = Some(scheduling_mode);
+        self
+    }
+    /// Sets `travelTimeBuffer`.
+    #[must_use]
+    pub fn with_travel_time_buffer(mut self, travel_time_buffer: i32) -> Self {
+        self.travel_time_buffer = Some(travel_time_buffer);
+        self
+    }
+}
 /// The descriptor of [`ServiceScheduleConfig`].
 pub(crate) static SERVICE_SCHEDULE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

@@ -20,6 +20,43 @@ pub struct SecurityCustomBaseline {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl SecurityCustomBaseline {
+    /// Returns a `SecurityCustomBaseline` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            baseline: None,
+            is_default: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `baseline`.
+    #[must_use]
+    pub fn with_baseline(mut self, baseline: impl Into<String>) -> Self {
+        self.baseline = Some(baseline.into());
+        self
+    }
+    /// Sets `isDefault`.
+    #[must_use]
+    pub fn with_is_default(mut self, is_default: bool) -> Self {
+        self.is_default = Some(is_default);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`SecurityCustomBaseline`].
 pub(crate) static SECURITY_CUSTOM_BASELINE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -104,6 +141,56 @@ pub struct SecuritySignalSourceDef {
     pub status: SecuritySignalStatus,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl SecuritySignalSourceDef {
+    /// Returns a `SecuritySignalSourceDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        display_name: impl Into<String>,
+        domino_app: impl Into<String>,
+        mkt_data_connection: impl Into<String>,
+        status: SecuritySignalStatus,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            display_name: display_name.into(),
+            domino_app: domino_app.into(),
+            mkt_data_connection: mkt_data_connection.into(),
+            status,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = display_name.into();
+        self
+    }
+    /// Sets `dominoApp`.
+    #[must_use]
+    pub fn with_domino_app(mut self, domino_app: impl Into<String>) -> Self {
+        self.domino_app = domino_app.into();
+        self
+    }
+    /// Sets `mktDataConnection`.
+    #[must_use]
+    pub fn with_mkt_data_connection(mut self, mkt_data_connection: impl Into<String>) -> Self {
+        self.mkt_data_connection = mkt_data_connection.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: SecuritySignalStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`SecuritySignalSourceDef`].
 pub(crate) static SECURITY_SIGNAL_SOURCE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -262,6 +349,47 @@ pub struct SecuritySignalWorkspace {
     pub label: String,
     #[serde(rename = "securitySignalSourceDefs", default)]
     pub security_signal_source_defs: Vec<SecuritySignalSourceDef>,
+}
+#[cfg(feature = "builders")]
+impl SecuritySignalWorkspace {
+    /// Returns a `SecuritySignalWorkspace` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(data_space: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            data_space: data_space.into(),
+            label: label.into(),
+            security_signal_source_defs: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dataSpace`.
+    #[must_use]
+    pub fn with_data_space(mut self, data_space: impl Into<String>) -> Self {
+        self.data_space = data_space.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `securitySignalSourceDefs`.
+    #[must_use]
+    pub fn with_security_signal_source_defs(
+        mut self,
+        security_signal_source_defs: impl IntoIterator<Item = SecuritySignalSourceDef>,
+    ) -> Self {
+        self.security_signal_source_defs
+            .extend(security_signal_source_defs);
+        self
+    }
 }
 /// The descriptor of [`SecuritySignalWorkspace`].
 pub(crate) static SECURITY_SIGNAL_WORKSPACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

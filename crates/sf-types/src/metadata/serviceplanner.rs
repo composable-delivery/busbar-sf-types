@@ -32,6 +32,81 @@ pub struct GenOpAgentConfig {
     #[serde(rename = "targetObjectType", default)]
     pub target_object_type: String,
 }
+#[cfg(feature = "builders")]
+impl GenOpAgentConfig {
+    /// Returns a `GenOpAgentConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        gen_op_feature: GenOpFeature,
+        label: impl Into<String>,
+        target_object_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            agent_output_variable_name: None,
+            default_agent: None,
+            flow: None,
+            gen_op_feature,
+            label: label.into(),
+            target_id_input_variable_name: None,
+            target_object_type: target_object_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `agentOutputVariableName`.
+    #[must_use]
+    pub fn with_agent_output_variable_name(
+        mut self,
+        agent_output_variable_name: impl Into<String>,
+    ) -> Self {
+        self.agent_output_variable_name = Some(agent_output_variable_name.into());
+        self
+    }
+    /// Sets `defaultAgent`.
+    #[must_use]
+    pub fn with_default_agent(mut self, default_agent: impl Into<String>) -> Self {
+        self.default_agent = Some(default_agent.into());
+        self
+    }
+    /// Sets `flow`.
+    #[must_use]
+    pub fn with_flow(mut self, flow: impl Into<String>) -> Self {
+        self.flow = Some(flow.into());
+        self
+    }
+    /// Sets `genOpFeature`.
+    #[must_use]
+    pub fn with_gen_op_feature(mut self, gen_op_feature: GenOpFeature) -> Self {
+        self.gen_op_feature = gen_op_feature;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `targetIdInputVariableName`.
+    #[must_use]
+    pub fn with_target_id_input_variable_name(
+        mut self,
+        target_id_input_variable_name: impl Into<String>,
+    ) -> Self {
+        self.target_id_input_variable_name = Some(target_id_input_variable_name.into());
+        self
+    }
+    /// Sets `targetObjectType`.
+    #[must_use]
+    pub fn with_target_object_type(mut self, target_object_type: impl Into<String>) -> Self {
+        self.target_object_type = target_object_type.into();
+        self
+    }
+}
 /// The descriptor of [`GenOpAgentConfig`].
 pub(crate) static GEN_OP_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -232,6 +307,85 @@ pub struct GenOpPlanEligibilityConfig {
     pub target_id_input_variable_name: String,
     #[serde(rename = "targetObjectType", default)]
     pub target_object_type: String,
+}
+#[cfg(feature = "builders")]
+impl GenOpPlanEligibilityConfig {
+    /// Returns a `GenOpPlanEligibilityConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        eligibility_result_variable_name: impl Into<String>,
+        master_label: impl Into<String>,
+        target_id_input_variable_name: impl Into<String>,
+        target_object_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            eligibility_result_variable_name: eligibility_result_variable_name.into(),
+            failure_reason_output_variable_name: None,
+            flow: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            target_id_input_variable_name: target_id_input_variable_name.into(),
+            target_object_type: target_object_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `eligibilityResultVariableName`.
+    #[must_use]
+    pub fn with_eligibility_result_variable_name(
+        mut self,
+        eligibility_result_variable_name: impl Into<String>,
+    ) -> Self {
+        self.eligibility_result_variable_name = eligibility_result_variable_name.into();
+        self
+    }
+    /// Sets `failureReasonOutputVariableName`.
+    #[must_use]
+    pub fn with_failure_reason_output_variable_name(
+        mut self,
+        failure_reason_output_variable_name: impl Into<String>,
+    ) -> Self {
+        self.failure_reason_output_variable_name = Some(failure_reason_output_variable_name.into());
+        self
+    }
+    /// Sets `flow`.
+    #[must_use]
+    pub fn with_flow(mut self, flow: impl Into<String>) -> Self {
+        self.flow = Some(flow.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `targetIdInputVariableName`.
+    #[must_use]
+    pub fn with_target_id_input_variable_name(
+        mut self,
+        target_id_input_variable_name: impl Into<String>,
+    ) -> Self {
+        self.target_id_input_variable_name = target_id_input_variable_name.into();
+        self
+    }
+    /// Sets `targetObjectType`.
+    #[must_use]
+    pub fn with_target_object_type(mut self, target_object_type: impl Into<String>) -> Self {
+        self.target_object_type = target_object_type.into();
+        self
+    }
 }
 /// The descriptor of [`GenOpPlanEligibilityConfig`].
 pub(crate) static GEN_OP_PLAN_ELIGIBILITY_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -20,6 +20,47 @@ pub struct ComponentInstance {
     )]
     pub visibility_rule: Option<crate::common::UiFormulaRule>,
 }
+#[cfg(feature = "builders")]
+impl ComponentInstance {
+    /// Returns a `ComponentInstance` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(component_name: impl Into<String>) -> Self {
+        Self {
+            component_instance_properties: Vec::new(),
+            component_name: component_name.into(),
+            identifier: None,
+            visibility_rule: None,
+        }
+    }
+    /// Adds to `componentInstanceProperties`.
+    #[must_use]
+    pub fn with_component_instance_properties(
+        mut self,
+        component_instance_properties: impl IntoIterator<Item = ComponentInstanceProperty>,
+    ) -> Self {
+        self.component_instance_properties
+            .extend(component_instance_properties);
+        self
+    }
+    /// Sets `componentName`.
+    #[must_use]
+    pub fn with_component_name(mut self, component_name: impl Into<String>) -> Self {
+        self.component_name = component_name.into();
+        self
+    }
+    /// Sets `identifier`.
+    #[must_use]
+    pub fn with_identifier(mut self, identifier: impl Into<String>) -> Self {
+        self.identifier = Some(identifier.into());
+        self
+    }
+    /// Sets `visibilityRule`.
+    #[must_use]
+    pub fn with_visibility_rule(mut self, visibility_rule: crate::common::UiFormulaRule) -> Self {
+        self.visibility_rule = Some(visibility_rule);
+        self
+    }
+}
 /// The descriptor of [`ComponentInstance`].
 pub(crate) static COMPONENT_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -99,6 +140,38 @@ pub struct ComponentInstanceProperty {
     #[serde(rename = "valueList", default, skip_serializing_if = "Option::is_none")]
     pub value_list: Option<ComponentInstancePropertyList>,
 }
+#[cfg(feature = "builders")]
+impl ComponentInstanceProperty {
+    /// Returns a `ComponentInstanceProperty` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ComponentInstancePropertyTypeEnum) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+    /// Sets `valueList`.
+    #[must_use]
+    pub fn with_value_list(mut self, value_list: ComponentInstancePropertyList) -> Self {
+        self.value_list = Some(value_list);
+        self
+    }
+}
 /// The descriptor of [`ComponentInstanceProperty`].
 pub(crate) static COMPONENT_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -168,6 +241,23 @@ pub struct ComponentInstancePropertyList {
     #[serde(rename = "valueListItems", default)]
     pub value_list_items: Vec<ComponentInstancePropertyListItem>,
 }
+#[cfg(feature = "builders")]
+impl ComponentInstancePropertyList {
+    /// Returns a `ComponentInstancePropertyList` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `valueListItems`.
+    #[must_use]
+    pub fn with_value_list_items(
+        mut self,
+        value_list_items: impl IntoIterator<Item = ComponentInstancePropertyListItem>,
+    ) -> Self {
+        self.value_list_items.extend(value_list_items);
+        self
+    }
+}
 /// The descriptor of [`ComponentInstancePropertyList`].
 pub(crate) static COMPONENT_INSTANCE_PROPERTY_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -207,6 +297,26 @@ pub struct ComponentInstancePropertyListItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub visibility_rule: Option<crate::common::UiFormulaRule>,
+}
+#[cfg(feature = "builders")]
+impl ComponentInstancePropertyListItem {
+    /// Returns a `ComponentInstancePropertyListItem` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+    /// Sets `visibilityRule`.
+    #[must_use]
+    pub fn with_visibility_rule(mut self, visibility_rule: crate::common::UiFormulaRule) -> Self {
+        self.visibility_rule = Some(visibility_rule);
+        self
+    }
 }
 /// The descriptor of [`ComponentInstancePropertyListItem`].
 pub(crate) static COMPONENT_INSTANCE_PROPERTY_LIST_ITEM_DESCRIPTOR:
@@ -327,6 +437,47 @@ pub struct FieldInstance {
     )]
     pub visibility_rule: Option<crate::common::UiFormulaRule>,
 }
+#[cfg(feature = "builders")]
+impl FieldInstance {
+    /// Returns a `FieldInstance` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(field_item: impl Into<String>) -> Self {
+        Self {
+            field_instance_properties: Vec::new(),
+            field_item: field_item.into(),
+            identifier: None,
+            visibility_rule: None,
+        }
+    }
+    /// Adds to `fieldInstanceProperties`.
+    #[must_use]
+    pub fn with_field_instance_properties(
+        mut self,
+        field_instance_properties: impl IntoIterator<Item = FieldInstanceProperty>,
+    ) -> Self {
+        self.field_instance_properties
+            .extend(field_instance_properties);
+        self
+    }
+    /// Sets `fieldItem`.
+    #[must_use]
+    pub fn with_field_item(mut self, field_item: impl Into<String>) -> Self {
+        self.field_item = field_item.into();
+        self
+    }
+    /// Sets `identifier`.
+    #[must_use]
+    pub fn with_identifier(mut self, identifier: impl Into<String>) -> Self {
+        self.identifier = Some(identifier.into());
+        self
+    }
+    /// Sets `visibilityRule`.
+    #[must_use]
+    pub fn with_visibility_rule(mut self, visibility_rule: crate::common::UiFormulaRule) -> Self {
+        self.visibility_rule = Some(visibility_rule);
+        self
+    }
+}
 /// The descriptor of [`FieldInstance`].
 pub(crate) static FIELD_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -396,6 +547,26 @@ pub struct FieldInstanceProperty {
     pub name: Option<String>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FieldInstanceProperty {
+    /// Returns a `FieldInstanceProperty` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`FieldInstanceProperty`].
 pub(crate) static FIELD_INSTANCE_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -486,6 +657,105 @@ pub struct FlexiPage {
     pub template: FlexiPageTemplateInstance,
     #[serde(rename = "type")]
     pub r#type: FlexiPageType,
+}
+#[cfg(feature = "builders")]
+impl FlexiPage {
+    /// Returns a `FlexiPage` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        template: FlexiPageTemplateInstance,
+        r#type: FlexiPageType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            events: Vec::new(),
+            flexi_page_regions: Vec::new(),
+            master_label: master_label.into(),
+            parent_flexi_page: None,
+            platform_actionlist: None,
+            quick_action_list: None,
+            sobject_type: None,
+            template,
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `events`.
+    #[must_use]
+    pub fn with_events(mut self, events: impl IntoIterator<Item = FlexiPageEvent>) -> Self {
+        self.events.extend(events);
+        self
+    }
+    /// Adds to `flexiPageRegions`.
+    #[must_use]
+    pub fn with_flexi_page_regions(
+        mut self,
+        flexi_page_regions: impl IntoIterator<Item = FlexiPageRegion>,
+    ) -> Self {
+        self.flexi_page_regions.extend(flexi_page_regions);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `parentFlexiPage`.
+    #[must_use]
+    pub fn with_parent_flexi_page(mut self, parent_flexi_page: impl Into<String>) -> Self {
+        self.parent_flexi_page = Some(parent_flexi_page.into());
+        self
+    }
+    /// Sets `platformActionlist`.
+    #[must_use]
+    pub fn with_platform_actionlist(
+        mut self,
+        platform_actionlist: crate::common::PlatformActionList,
+    ) -> Self {
+        self.platform_actionlist = Some(platform_actionlist);
+        self
+    }
+    /// Sets `quickActionList`.
+    #[must_use]
+    pub fn with_quick_action_list(
+        mut self,
+        quick_action_list: crate::common::QuickActionList,
+    ) -> Self {
+        self.quick_action_list = Some(quick_action_list);
+        self
+    }
+    /// Sets `sobjectType`.
+    #[must_use]
+    pub fn with_sobject_type(mut self, sobject_type: impl Into<String>) -> Self {
+        self.sobject_type = Some(sobject_type.into());
+        self
+    }
+    /// Sets `template`.
+    #[must_use]
+    pub fn with_template(mut self, template: FlexiPageTemplateInstance) -> Self {
+        self.template = template;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: FlexiPageType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`FlexiPage`].
 pub(crate) static FLEXI_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -646,6 +916,46 @@ pub struct FlexiPageEvent {
     #[serde(rename = "targets", default)]
     pub targets: Vec<FlexiPageEventTarget>,
 }
+#[cfg(feature = "builders")]
+impl FlexiPageEvent {
+    /// Returns a `FlexiPageEvent` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(source_name: impl Into<String>, source_type: FlexipageEventSourceTypeEnum) -> Self {
+        Self {
+            source_name: source_name.into(),
+            source_properties: Vec::new(),
+            source_type,
+            targets: Vec::new(),
+        }
+    }
+    /// Sets `sourceName`.
+    #[must_use]
+    pub fn with_source_name(mut self, source_name: impl Into<String>) -> Self {
+        self.source_name = source_name.into();
+        self
+    }
+    /// Adds to `sourceProperties`.
+    #[must_use]
+    pub fn with_source_properties(
+        mut self,
+        source_properties: impl IntoIterator<Item = FlexiPageEventSourceProperty>,
+    ) -> Self {
+        self.source_properties.extend(source_properties);
+        self
+    }
+    /// Sets `sourceType`.
+    #[must_use]
+    pub fn with_source_type(mut self, source_type: FlexipageEventSourceTypeEnum) -> Self {
+        self.source_type = source_type;
+        self
+    }
+    /// Adds to `targets`.
+    #[must_use]
+    pub fn with_targets(mut self, targets: impl IntoIterator<Item = FlexiPageEventTarget>) -> Self {
+        self.targets.extend(targets);
+        self
+    }
+}
 /// The descriptor of [`FlexiPageEvent`].
 pub(crate) static FLEXI_PAGE_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -716,6 +1026,29 @@ pub struct FlexiPageEventPropertyMapping {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlexiPageEventPropertyMapping {
+    /// Returns a `FlexiPageEventPropertyMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+}
 /// The descriptor of [`FlexiPageEventPropertyMapping`].
 pub(crate) static FLEXI_PAGE_EVENT_PROPERTY_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -764,6 +1097,29 @@ pub struct FlexiPageEventSourceProperty {
     pub name: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl FlexiPageEventSourceProperty {
+    /// Returns a `FlexiPageEventSourceProperty` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`FlexiPageEventSourceProperty`].
 pub(crate) static FLEXI_PAGE_EVENT_SOURCE_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -819,6 +1175,60 @@ pub struct FlexiPageEventTarget {
     pub properties: Vec<FlexiPageEventTargetProperty>,
     #[serde(rename = "type")]
     pub r#type: FlexipageEventTargetTypeEnum,
+}
+#[cfg(feature = "builders")]
+impl FlexiPageEventTarget {
+    /// Returns a `FlexiPageEventTarget` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        method: impl Into<String>,
+        name: impl Into<String>,
+        r#type: FlexipageEventTargetTypeEnum,
+    ) -> Self {
+        Self {
+            mappings: Vec::new(),
+            method: method.into(),
+            name: name.into(),
+            properties: Vec::new(),
+            r#type,
+        }
+    }
+    /// Adds to `mappings`.
+    #[must_use]
+    pub fn with_mappings(
+        mut self,
+        mappings: impl IntoIterator<Item = FlexiPageEventPropertyMapping>,
+    ) -> Self {
+        self.mappings.extend(mappings);
+        self
+    }
+    /// Sets `method`.
+    #[must_use]
+    pub fn with_method(mut self, method: impl Into<String>) -> Self {
+        self.method = method.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `properties`.
+    #[must_use]
+    pub fn with_properties(
+        mut self,
+        properties: impl IntoIterator<Item = FlexiPageEventTargetProperty>,
+    ) -> Self {
+        self.properties.extend(properties);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: FlexipageEventTargetTypeEnum) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`FlexiPageEventTarget`].
 pub(crate) static FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -901,6 +1311,29 @@ pub struct FlexiPageEventTargetProperty {
     pub name: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl FlexiPageEventTargetProperty {
+    /// Returns a `FlexiPageEventTargetProperty` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`FlexiPageEventTargetProperty`].
 pub(crate) static FLEXI_PAGE_EVENT_TARGET_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -986,6 +1419,79 @@ pub struct FlexiPageRegion {
         skip_serializing_if = "Option::is_none"
     )]
     pub component_instances: Option<Vec<ComponentInstance>>,
+}
+#[cfg(feature = "builders")]
+impl FlexiPageRegion {
+    /// Returns a `FlexiPageRegion` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>, r#type: FlexiPageRegionType) -> Self {
+        Self {
+            appendable: None,
+            item_instances: Vec::new(),
+            mode: None,
+            name: name.into(),
+            prependable: None,
+            replaceable: None,
+            r#type,
+            component_instances: None,
+        }
+    }
+    /// Sets `appendable`.
+    #[must_use]
+    pub fn with_appendable(mut self, appendable: RegionFlagStatus) -> Self {
+        self.appendable = Some(appendable);
+        self
+    }
+    /// Adds to `itemInstances`.
+    #[must_use]
+    pub fn with_item_instances(
+        mut self,
+        item_instances: impl IntoIterator<Item = ItemInstance>,
+    ) -> Self {
+        self.item_instances.extend(item_instances);
+        self
+    }
+    /// Sets `mode`.
+    #[must_use]
+    pub fn with_mode(mut self, mode: FlexiPageRegionMode) -> Self {
+        self.mode = Some(mode);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `prependable`.
+    #[must_use]
+    pub fn with_prependable(mut self, prependable: RegionFlagStatus) -> Self {
+        self.prependable = Some(prependable);
+        self
+    }
+    /// Sets `replaceable`.
+    #[must_use]
+    pub fn with_replaceable(mut self, replaceable: RegionFlagStatus) -> Self {
+        self.replaceable = Some(replaceable);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: FlexiPageRegionType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Adds to `componentInstances`.
+    #[must_use]
+    pub fn with_component_instances(
+        mut self,
+        component_instances: impl IntoIterator<Item = ComponentInstance>,
+    ) -> Self {
+        self.component_instances
+            .get_or_insert_with(Vec::new)
+            .extend(component_instances);
+        self
+    }
 }
 /// The descriptor of [`FlexiPageRegion`].
 pub(crate) static FLEXI_PAGE_REGION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1230,6 +1736,32 @@ pub struct FlexiPageTemplateInstance {
     pub name: String,
     #[serde(rename = "properties", default)]
     pub properties: Vec<ComponentInstanceProperty>,
+}
+#[cfg(feature = "builders")]
+impl FlexiPageTemplateInstance {
+    /// Returns a `FlexiPageTemplateInstance` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            properties: Vec::new(),
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `properties`.
+    #[must_use]
+    pub fn with_properties(
+        mut self,
+        properties: impl IntoIterator<Item = ComponentInstanceProperty>,
+    ) -> Self {
+        self.properties.extend(properties);
+        self
+    }
 }
 /// The descriptor of [`FlexiPageTemplateInstance`].
 pub(crate) static FLEXI_PAGE_TEMPLATE_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1666,6 +2198,26 @@ pub struct ItemInstance {
     )]
     pub field_instance: Option<FieldInstance>,
 }
+#[cfg(feature = "builders")]
+impl ItemInstance {
+    /// Returns a `ItemInstance` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `componentInstance`.
+    #[must_use]
+    pub fn with_component_instance(mut self, component_instance: ComponentInstance) -> Self {
+        self.component_instance = Some(component_instance);
+        self
+    }
+    /// Sets `fieldInstance`.
+    #[must_use]
+    pub fn with_field_instance(mut self, field_instance: FieldInstance) -> Self {
+        self.field_instance = Some(field_instance);
+        self
+    }
+}
 /// The descriptor of [`ItemInstance`].
 pub(crate) static ITEM_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1802,6 +2354,87 @@ pub struct OmniExtTrackingEventDef {
     pub omni_ext_tracking_event_def_key: Option<String>,
     #[serde(rename = "payloadTemplate", default)]
     pub payload_template: String,
+}
+#[cfg(feature = "builders")]
+impl OmniExtTrackingEventDef {
+    /// Returns a `OmniExtTrackingEventDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        component_type: OmniAnalyticsComponentType,
+        developer_name: impl Into<String>,
+        inclusion_rule: impl Into<String>,
+        master_label: impl Into<String>,
+        payload_template: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            component_type,
+            description: None,
+            developer_name: developer_name.into(),
+            inclusion_rule: inclusion_rule.into(),
+            master_label: master_label.into(),
+            omni_ext_tracking_def: None,
+            omni_ext_tracking_event_def_key: None,
+            payload_template: payload_template.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `componentType`.
+    #[must_use]
+    pub fn with_component_type(mut self, component_type: OmniAnalyticsComponentType) -> Self {
+        self.component_type = component_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `inclusionRule`.
+    #[must_use]
+    pub fn with_inclusion_rule(mut self, inclusion_rule: impl Into<String>) -> Self {
+        self.inclusion_rule = inclusion_rule.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `omniExtTrackingDef`.
+    #[must_use]
+    pub fn with_omni_ext_tracking_def(mut self, omni_ext_tracking_def: impl Into<String>) -> Self {
+        self.omni_ext_tracking_def = Some(omni_ext_tracking_def.into());
+        self
+    }
+    /// Sets `omniExtTrackingEventDefKey`.
+    #[must_use]
+    pub fn with_omni_ext_tracking_event_def_key(
+        mut self,
+        omni_ext_tracking_event_def_key: impl Into<String>,
+    ) -> Self {
+        self.omni_ext_tracking_event_def_key = Some(omni_ext_tracking_event_def_key.into());
+        self
+    }
+    /// Sets `payloadTemplate`.
+    #[must_use]
+    pub fn with_payload_template(mut self, payload_template: impl Into<String>) -> Self {
+        self.payload_template = payload_template.into();
+        self
+    }
 }
 /// The descriptor of [`OmniExtTrackingEventDef`].
 pub(crate) static OMNI_EXT_TRACKING_EVENT_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1961,6 +2594,72 @@ pub struct OmniTrackingComponentDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub omni_tracking_group: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl OmniTrackingComponentDef {
+    /// Returns a `OmniTrackingComponentDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        component_type: OmniAnalyticsComponentType,
+        component_version: crate::Decimal,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            component_type,
+            component_version,
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            omni_tracking_component_def_key: None,
+            omni_tracking_group: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `componentType`.
+    #[must_use]
+    pub fn with_component_type(mut self, component_type: OmniAnalyticsComponentType) -> Self {
+        self.component_type = component_type;
+        self
+    }
+    /// Sets `componentVersion`.
+    #[must_use]
+    pub fn with_component_version(mut self, component_version: crate::Decimal) -> Self {
+        self.component_version = component_version;
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `omniTrackingComponentDefKey`.
+    #[must_use]
+    pub fn with_omni_tracking_component_def_key(
+        mut self,
+        omni_tracking_component_def_key: impl Into<String>,
+    ) -> Self {
+        self.omni_tracking_component_def_key = Some(omni_tracking_component_def_key.into());
+        self
+    }
+    /// Sets `omniTrackingGroup`.
+    #[must_use]
+    pub fn with_omni_tracking_group(mut self, omni_tracking_group: impl Into<String>) -> Self {
+        self.omni_tracking_group = Some(omni_tracking_group.into());
+        self
+    }
 }
 /// The descriptor of [`OmniTrackingComponentDef`].
 pub(crate) static OMNI_TRACKING_COMPONENT_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =

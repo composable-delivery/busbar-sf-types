@@ -53,6 +53,110 @@ pub struct HealthInsDataSyncDefn {
     )]
     pub sync_mode: Option<HealthInsSyncMode>,
 }
+#[cfg(feature = "builders")]
+impl HealthInsDataSyncDefn {
+    /// Returns a `HealthInsDataSyncDefn` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        execution_process_reference: impl Into<String>,
+        execution_process_type: HealthInsExecutionType,
+        label: impl Into<String>,
+        source_object_api_name: impl Into<String>,
+        status: HealthInsDataSyncDefnStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            batch_size: None,
+            change_detection_field: None,
+            execution_process_reference: execution_process_reference.into(),
+            execution_process_type,
+            label: label.into(),
+            max_retry_attempts: None,
+            retry_delay_seconds: None,
+            source_object_api_name: source_object_api_name.into(),
+            status,
+            sync_mode: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `batchSize`.
+    #[must_use]
+    pub fn with_batch_size(mut self, batch_size: i32) -> Self {
+        self.batch_size = Some(batch_size);
+        self
+    }
+    /// Sets `changeDetectionField`.
+    #[must_use]
+    pub fn with_change_detection_field(
+        mut self,
+        change_detection_field: impl Into<String>,
+    ) -> Self {
+        self.change_detection_field = Some(change_detection_field.into());
+        self
+    }
+    /// Sets `executionProcessReference`.
+    #[must_use]
+    pub fn with_execution_process_reference(
+        mut self,
+        execution_process_reference: impl Into<String>,
+    ) -> Self {
+        self.execution_process_reference = execution_process_reference.into();
+        self
+    }
+    /// Sets `executionProcessType`.
+    #[must_use]
+    pub fn with_execution_process_type(
+        mut self,
+        execution_process_type: HealthInsExecutionType,
+    ) -> Self {
+        self.execution_process_type = execution_process_type;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `maxRetryAttempts`.
+    #[must_use]
+    pub fn with_max_retry_attempts(mut self, max_retry_attempts: i32) -> Self {
+        self.max_retry_attempts = Some(max_retry_attempts);
+        self
+    }
+    /// Sets `retryDelaySeconds`.
+    #[must_use]
+    pub fn with_retry_delay_seconds(mut self, retry_delay_seconds: i32) -> Self {
+        self.retry_delay_seconds = Some(retry_delay_seconds);
+        self
+    }
+    /// Sets `sourceObjectApiName`.
+    #[must_use]
+    pub fn with_source_object_api_name(
+        mut self,
+        source_object_api_name: impl Into<String>,
+    ) -> Self {
+        self.source_object_api_name = source_object_api_name.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: HealthInsDataSyncDefnStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `syncMode`.
+    #[must_use]
+    pub fn with_sync_mode(mut self, sync_mode: HealthInsSyncMode) -> Self {
+        self.sync_mode = Some(sync_mode);
+        self
+    }
+}
 /// The descriptor of [`HealthInsDataSyncDefn`].
 pub(crate) static HEALTH_INS_DATA_SYNC_DEFN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

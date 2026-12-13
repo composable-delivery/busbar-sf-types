@@ -26,6 +26,86 @@ pub struct Bundle {
     #[serde(rename = "SystemModstamp", default)]
     pub system_modstamp: String,
 }
+#[cfg(feature = "builders")]
+impl Bundle {
+    /// Returns a `Bundle` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        bundle_name: impl Into<String>,
+        id: impl Into<String>,
+        created_date: impl Into<String>,
+        created_by_id: impl Into<String>,
+        last_modified_date: impl Into<String>,
+        last_modified_by_id: impl Into<String>,
+        system_modstamp: impl Into<String>,
+    ) -> Self {
+        Self {
+            bundle_name: bundle_name.into(),
+            description: None,
+            id: id.into(),
+            is_deleted: false,
+            created_date: created_date.into(),
+            created_by_id: created_by_id.into(),
+            last_modified_date: last_modified_date.into(),
+            last_modified_by_id: last_modified_by_id.into(),
+            system_modstamp: system_modstamp.into(),
+        }
+    }
+    /// Sets `BundleName`.
+    #[must_use]
+    pub fn with_bundle_name(mut self, bundle_name: impl Into<String>) -> Self {
+        self.bundle_name = bundle_name.into();
+        self
+    }
+    /// Sets `Description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `IsDeleted`.
+    #[must_use]
+    pub fn with_is_deleted(mut self, is_deleted: bool) -> Self {
+        self.is_deleted = is_deleted;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: impl Into<String>) -> Self {
+        self.created_date = created_date.into();
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Sets `LastModifiedDate`.
+    #[must_use]
+    pub fn with_last_modified_date(mut self, last_modified_date: impl Into<String>) -> Self {
+        self.last_modified_date = last_modified_date.into();
+        self
+    }
+    /// Sets `LastModifiedById`.
+    #[must_use]
+    pub fn with_last_modified_by_id(mut self, last_modified_by_id: impl Into<String>) -> Self {
+        self.last_modified_by_id = last_modified_by_id.into();
+        self
+    }
+    /// Sets `SystemModstamp`.
+    #[must_use]
+    pub fn with_system_modstamp(mut self, system_modstamp: impl Into<String>) -> Self {
+        self.system_modstamp = system_modstamp.into();
+        self
+    }
+}
 /// The descriptor of [`Bundle`].
 pub(crate) static BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -151,6 +231,29 @@ pub struct BundleCreateOptions {
     #[serde(rename = "Description", default)]
     pub description: String,
 }
+#[cfg(feature = "builders")]
+impl BundleCreateOptions {
+    /// Returns a `BundleCreateOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(bundle_name: impl Into<String>, description: impl Into<String>) -> Self {
+        Self {
+            bundle_name: bundle_name.into(),
+            description: description.into(),
+        }
+    }
+    /// Sets `BundleName`.
+    #[must_use]
+    pub fn with_bundle_name(mut self, bundle_name: impl Into<String>) -> Self {
+        self.bundle_name = bundle_name.into();
+        self
+    }
+    /// Sets `Description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+}
 /// The descriptor of [`BundleCreateOptions`].
 pub(crate) static BUNDLE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -205,6 +308,61 @@ pub struct BundleInstallOptions {
     pub development_organization: String,
     #[serde(rename = "polling", default, skip_serializing_if = "Option::is_none")]
     pub polling: Option<BundleInstallOptionsPolling>,
+}
+#[cfg(feature = "builders")]
+impl BundleInstallOptions {
+    /// Returns a `BundleInstallOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        connection: serde_json::Value,
+        project: serde_json::Value,
+        package_bundle_version: impl Into<String>,
+        development_organization: impl Into<String>,
+    ) -> Self {
+        Self {
+            connection,
+            project,
+            package_bundle_version: package_bundle_version.into(),
+            development_organization: development_organization.into(),
+            polling: None,
+        }
+    }
+    /// Sets `connection`.
+    #[must_use]
+    pub fn with_connection(mut self, connection: serde_json::Value) -> Self {
+        self.connection = connection;
+        self
+    }
+    /// Sets `project`.
+    #[must_use]
+    pub fn with_project(mut self, project: serde_json::Value) -> Self {
+        self.project = project;
+        self
+    }
+    /// Sets `PackageBundleVersion`.
+    #[must_use]
+    pub fn with_package_bundle_version(
+        mut self,
+        package_bundle_version: impl Into<String>,
+    ) -> Self {
+        self.package_bundle_version = package_bundle_version.into();
+        self
+    }
+    /// Sets `DevelopmentOrganization`.
+    #[must_use]
+    pub fn with_development_organization(
+        mut self,
+        development_organization: impl Into<String>,
+    ) -> Self {
+        self.development_organization = development_organization.into();
+        self
+    }
+    /// Sets `polling`.
+    #[must_use]
+    pub fn with_polling(mut self, polling: BundleInstallOptionsPolling) -> Self {
+        self.polling = Some(polling);
+        self
+    }
 }
 /// The descriptor of [`BundleInstallOptions`].
 pub(crate) static BUNDLE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -284,6 +442,26 @@ pub struct BundleInstallOptionsPolling {
     #[serde(rename = "frequency", default)]
     pub frequency: serde_json::Value,
 }
+#[cfg(feature = "builders")]
+impl BundleInstallOptionsPolling {
+    /// Returns a `BundleInstallOptionsPolling` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(timeout: serde_json::Value, frequency: serde_json::Value) -> Self {
+        Self { timeout, frequency }
+    }
+    /// Sets `timeout`.
+    #[must_use]
+    pub fn with_timeout(mut self, timeout: serde_json::Value) -> Self {
+        self.timeout = timeout;
+        self
+    }
+    /// Sets `frequency`.
+    #[must_use]
+    pub fn with_frequency(mut self, frequency: serde_json::Value) -> Self {
+        self.frequency = frequency;
+        self
+    }
+}
 /// The descriptor of [`BundleInstallOptionsPolling`].
 pub(crate) static BUNDLE_INSTALL_OPTIONS_POLLING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -332,6 +510,50 @@ pub struct BundleUninstallOptions {
     pub package_bundle_version: String,
     #[serde(rename = "polling", default, skip_serializing_if = "Option::is_none")]
     pub polling: Option<BundleUninstallOptionsPolling>,
+}
+#[cfg(feature = "builders")]
+impl BundleUninstallOptions {
+    /// Returns a `BundleUninstallOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        connection: serde_json::Value,
+        project: serde_json::Value,
+        package_bundle_version: impl Into<String>,
+    ) -> Self {
+        Self {
+            connection,
+            project,
+            package_bundle_version: package_bundle_version.into(),
+            polling: None,
+        }
+    }
+    /// Sets `connection`.
+    #[must_use]
+    pub fn with_connection(mut self, connection: serde_json::Value) -> Self {
+        self.connection = connection;
+        self
+    }
+    /// Sets `project`.
+    #[must_use]
+    pub fn with_project(mut self, project: serde_json::Value) -> Self {
+        self.project = project;
+        self
+    }
+    /// Sets `PackageBundleVersion`.
+    #[must_use]
+    pub fn with_package_bundle_version(
+        mut self,
+        package_bundle_version: impl Into<String>,
+    ) -> Self {
+        self.package_bundle_version = package_bundle_version.into();
+        self
+    }
+    /// Sets `polling`.
+    #[must_use]
+    pub fn with_polling(mut self, polling: BundleUninstallOptionsPolling) -> Self {
+        self.polling = Some(polling);
+        self
+    }
 }
 /// The descriptor of [`BundleUninstallOptions`].
 pub(crate) static BUNDLE_UNINSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -400,6 +622,26 @@ pub struct BundleUninstallOptionsPolling {
     #[serde(rename = "frequency", default)]
     pub frequency: serde_json::Value,
 }
+#[cfg(feature = "builders")]
+impl BundleUninstallOptionsPolling {
+    /// Returns a `BundleUninstallOptionsPolling` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(timeout: serde_json::Value, frequency: serde_json::Value) -> Self {
+        Self { timeout, frequency }
+    }
+    /// Sets `timeout`.
+    #[must_use]
+    pub fn with_timeout(mut self, timeout: serde_json::Value) -> Self {
+        self.timeout = timeout;
+        self
+    }
+    /// Sets `frequency`.
+    #[must_use]
+    pub fn with_frequency(mut self, frequency: serde_json::Value) -> Self {
+        self.frequency = frequency;
+        self
+    }
+}
 /// The descriptor of [`BundleUninstallOptionsPolling`].
 pub(crate) static BUNDLE_UNINSTALL_OPTIONS_POLLING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -462,6 +704,75 @@ pub struct BundleVersion {
     pub last_modified_date: String,
     #[serde(rename = "LastModifiedById", default)]
     pub last_modified_by_id: String,
+}
+#[cfg(feature = "builders")]
+impl BundleVersion {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `PackageBundle`.
+    #[must_use]
+    pub fn with_package_bundle(mut self, package_bundle: Bundle) -> Self {
+        self.package_bundle = package_bundle;
+        self
+    }
+    /// Sets `VersionName`.
+    #[must_use]
+    pub fn with_version_name(mut self, version_name: impl Into<String>) -> Self {
+        self.version_name = version_name.into();
+        self
+    }
+    /// Sets `MajorVersion`.
+    #[must_use]
+    pub fn with_major_version(mut self, major_version: impl Into<String>) -> Self {
+        self.major_version = major_version.into();
+        self
+    }
+    /// Sets `MinorVersion`.
+    #[must_use]
+    pub fn with_minor_version(mut self, minor_version: impl Into<String>) -> Self {
+        self.minor_version = minor_version.into();
+        self
+    }
+    /// Sets `Ancestor`.
+    #[must_use]
+    pub fn with_ancestor(mut self, ancestor: serde_json::Value) -> Self {
+        self.ancestor = ancestor;
+        self
+    }
+    /// Sets `IsReleased`.
+    #[must_use]
+    pub fn with_is_released(mut self, is_released: bool) -> Self {
+        self.is_released = is_released;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: impl Into<String>) -> Self {
+        self.created_date = created_date.into();
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Sets `LastModifiedDate`.
+    #[must_use]
+    pub fn with_last_modified_date(mut self, last_modified_date: impl Into<String>) -> Self {
+        self.last_modified_date = last_modified_date.into();
+        self
+    }
+    /// Sets `LastModifiedById`.
+    #[must_use]
+    pub fn with_last_modified_by_id(mut self, last_modified_by_id: impl Into<String>) -> Self {
+        self.last_modified_by_id = last_modified_by_id.into();
+        self
+    }
 }
 /// The descriptor of [`BundleVersion`].
 pub(crate) static BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -626,6 +937,89 @@ pub struct BundleVersionCreateOptions {
     #[serde(rename = "polling", default, skip_serializing_if = "Option::is_none")]
     pub polling: Option<BundleVersionCreateOptionsPolling>,
 }
+#[cfg(feature = "builders")]
+impl BundleVersionCreateOptions {
+    /// Returns a `BundleVersionCreateOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        connection: serde_json::Value,
+        project: serde_json::Value,
+        package_bundle: impl Into<String>,
+        major_version: impl Into<String>,
+        minor_version: impl Into<String>,
+        ancestor: serde_json::Value,
+        bundle_version_components_path: impl Into<String>,
+    ) -> Self {
+        Self {
+            connection,
+            project,
+            package_bundle: package_bundle.into(),
+            major_version: major_version.into(),
+            minor_version: minor_version.into(),
+            ancestor,
+            bundle_version_components_path: bundle_version_components_path.into(),
+            description: None,
+            polling: None,
+        }
+    }
+    /// Sets `connection`.
+    #[must_use]
+    pub fn with_connection(mut self, connection: serde_json::Value) -> Self {
+        self.connection = connection;
+        self
+    }
+    /// Sets `project`.
+    #[must_use]
+    pub fn with_project(mut self, project: serde_json::Value) -> Self {
+        self.project = project;
+        self
+    }
+    /// Sets `PackageBundle`.
+    #[must_use]
+    pub fn with_package_bundle(mut self, package_bundle: impl Into<String>) -> Self {
+        self.package_bundle = package_bundle.into();
+        self
+    }
+    /// Sets `MajorVersion`.
+    #[must_use]
+    pub fn with_major_version(mut self, major_version: impl Into<String>) -> Self {
+        self.major_version = major_version.into();
+        self
+    }
+    /// Sets `MinorVersion`.
+    #[must_use]
+    pub fn with_minor_version(mut self, minor_version: impl Into<String>) -> Self {
+        self.minor_version = minor_version.into();
+        self
+    }
+    /// Sets `Ancestor`.
+    #[must_use]
+    pub fn with_ancestor(mut self, ancestor: serde_json::Value) -> Self {
+        self.ancestor = ancestor;
+        self
+    }
+    /// Sets `BundleVersionComponentsPath`.
+    #[must_use]
+    pub fn with_bundle_version_components_path(
+        mut self,
+        bundle_version_components_path: impl Into<String>,
+    ) -> Self {
+        self.bundle_version_components_path = bundle_version_components_path.into();
+        self
+    }
+    /// Sets `Description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `polling`.
+    #[must_use]
+    pub fn with_polling(mut self, polling: BundleVersionCreateOptionsPolling) -> Self {
+        self.polling = Some(polling);
+        self
+    }
+}
 /// The descriptor of [`BundleVersionCreateOptions`].
 pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -746,6 +1140,26 @@ pub struct BundleVersionCreateOptionsPolling {
     #[serde(rename = "frequency", default)]
     pub frequency: serde_json::Value,
 }
+#[cfg(feature = "builders")]
+impl BundleVersionCreateOptionsPolling {
+    /// Returns a `BundleVersionCreateOptionsPolling` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(timeout: serde_json::Value, frequency: serde_json::Value) -> Self {
+        Self { timeout, frequency }
+    }
+    /// Sets `timeout`.
+    #[must_use]
+    pub fn with_timeout(mut self, timeout: serde_json::Value) -> Self {
+        self.timeout = timeout;
+        self
+    }
+    /// Sets `frequency`.
+    #[must_use]
+    pub fn with_frequency(mut self, frequency: serde_json::Value) -> Self {
+        self.frequency = frequency;
+        self
+    }
+}
 /// The descriptor of [`BundleVersionCreateOptionsPolling`].
 pub(crate) static BUNDLE_VERSION_CREATE_OPTIONS_POLLING_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -800,6 +1214,42 @@ pub struct PkgBundleVerUninstallReq {
         skip_serializing_if = "Option::is_none"
     )]
     pub validation_error: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PkgBundleVerUninstallReq {
+    /// Returns a `PkgBundleVerUninstallReq` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(package_bundle_version_id: impl Into<String>) -> Self {
+        Self {
+            package_bundle_version_id: package_bundle_version_id.into(),
+            installed_pkg_bundle_version_id: None,
+            validation_error: None,
+        }
+    }
+    /// Sets `PackageBundleVersionId`.
+    #[must_use]
+    pub fn with_package_bundle_version_id(
+        mut self,
+        package_bundle_version_id: impl Into<String>,
+    ) -> Self {
+        self.package_bundle_version_id = package_bundle_version_id.into();
+        self
+    }
+    /// Sets `InstalledPkgBundleVersionId`.
+    #[must_use]
+    pub fn with_installed_pkg_bundle_version_id(
+        mut self,
+        installed_pkg_bundle_version_id: impl Into<String>,
+    ) -> Self {
+        self.installed_pkg_bundle_version_id = Some(installed_pkg_bundle_version_id.into());
+        self
+    }
+    /// Sets `ValidationError`.
+    #[must_use]
+    pub fn with_validation_error(mut self, validation_error: impl Into<String>) -> Self {
+        self.validation_error = Some(validation_error.into());
+        self
+    }
 }
 /// The descriptor of [`PkgBundleVerUninstallReq`].
 pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -880,6 +1330,85 @@ pub struct PkgBundleVerUninstallReqResult {
     pub created_by_id: String,
     #[serde(rename = "Error", default, skip_serializing_if = "Option::is_none")]
     pub error: Option<Vec<String>>,
+}
+#[cfg(feature = "builders")]
+impl PkgBundleVerUninstallReqResult {
+    /// Returns a `PkgBundleVerUninstallReqResult` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        package_bundle_version_id: impl Into<String>,
+        id: impl Into<String>,
+        uninstall_status: serde_json::Value,
+        created_date: impl Into<String>,
+        created_by_id: impl Into<String>,
+    ) -> Self {
+        Self {
+            package_bundle_version_id: package_bundle_version_id.into(),
+            installed_pkg_bundle_version_id: None,
+            validation_error: None,
+            id: id.into(),
+            uninstall_status,
+            created_date: created_date.into(),
+            created_by_id: created_by_id.into(),
+            error: None,
+        }
+    }
+    /// Sets `PackageBundleVersionId`.
+    #[must_use]
+    pub fn with_package_bundle_version_id(
+        mut self,
+        package_bundle_version_id: impl Into<String>,
+    ) -> Self {
+        self.package_bundle_version_id = package_bundle_version_id.into();
+        self
+    }
+    /// Sets `InstalledPkgBundleVersionId`.
+    #[must_use]
+    pub fn with_installed_pkg_bundle_version_id(
+        mut self,
+        installed_pkg_bundle_version_id: impl Into<String>,
+    ) -> Self {
+        self.installed_pkg_bundle_version_id = Some(installed_pkg_bundle_version_id.into());
+        self
+    }
+    /// Sets `ValidationError`.
+    #[must_use]
+    pub fn with_validation_error(mut self, validation_error: impl Into<String>) -> Self {
+        self.validation_error = Some(validation_error.into());
+        self
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `UninstallStatus`.
+    #[must_use]
+    pub fn with_uninstall_status(mut self, uninstall_status: serde_json::Value) -> Self {
+        self.uninstall_status = uninstall_status;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: impl Into<String>) -> Self {
+        self.created_date = created_date.into();
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Adds to `Error`.
+    #[must_use]
+    pub fn with_error(mut self, error: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.error
+            .get_or_insert_with(Vec::new)
+            .extend(error.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`PkgBundleVerUninstallReqResult`].
 pub(crate) static PKG_BUNDLE_VER_UNINSTALL_REQ_RESULT_DESCRIPTOR:
@@ -982,6 +1511,38 @@ pub struct PkgBundleVersionInstallReq {
     #[serde(rename = "DevelopmentOrganization", default)]
     pub development_organization: String,
 }
+#[cfg(feature = "builders")]
+impl PkgBundleVersionInstallReq {
+    /// Returns a `PkgBundleVersionInstallReq` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        package_bundle_version_id: impl Into<String>,
+        development_organization: impl Into<String>,
+    ) -> Self {
+        Self {
+            package_bundle_version_id: package_bundle_version_id.into(),
+            development_organization: development_organization.into(),
+        }
+    }
+    /// Sets `PackageBundleVersionId`.
+    #[must_use]
+    pub fn with_package_bundle_version_id(
+        mut self,
+        package_bundle_version_id: impl Into<String>,
+    ) -> Self {
+        self.package_bundle_version_id = package_bundle_version_id.into();
+        self
+    }
+    /// Sets `DevelopmentOrganization`.
+    #[must_use]
+    pub fn with_development_organization(
+        mut self,
+        development_organization: impl Into<String>,
+    ) -> Self {
+        self.development_organization = development_organization.into();
+        self
+    }
+}
 /// The descriptor of [`PkgBundleVersionInstallReq`].
 pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1042,6 +1603,87 @@ pub struct PkgBundleVersionInstallReqResult {
     pub created_by_id: String,
     #[serde(rename = "Error", default, skip_serializing_if = "Option::is_none")]
     pub error: Option<Vec<String>>,
+}
+#[cfg(feature = "builders")]
+impl PkgBundleVersionInstallReqResult {
+    /// Returns a `PkgBundleVersionInstallReqResult` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        package_bundle_version_id: impl Into<String>,
+        development_organization: impl Into<String>,
+        id: impl Into<String>,
+        install_status: serde_json::Value,
+        validation_error: impl Into<String>,
+        created_date: impl Into<String>,
+        created_by_id: impl Into<String>,
+    ) -> Self {
+        Self {
+            package_bundle_version_id: package_bundle_version_id.into(),
+            development_organization: development_organization.into(),
+            id: id.into(),
+            install_status,
+            validation_error: validation_error.into(),
+            created_date: created_date.into(),
+            created_by_id: created_by_id.into(),
+            error: None,
+        }
+    }
+    /// Sets `PackageBundleVersionId`.
+    #[must_use]
+    pub fn with_package_bundle_version_id(
+        mut self,
+        package_bundle_version_id: impl Into<String>,
+    ) -> Self {
+        self.package_bundle_version_id = package_bundle_version_id.into();
+        self
+    }
+    /// Sets `DevelopmentOrganization`.
+    #[must_use]
+    pub fn with_development_organization(
+        mut self,
+        development_organization: impl Into<String>,
+    ) -> Self {
+        self.development_organization = development_organization.into();
+        self
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `InstallStatus`.
+    #[must_use]
+    pub fn with_install_status(mut self, install_status: serde_json::Value) -> Self {
+        self.install_status = install_status;
+        self
+    }
+    /// Sets `ValidationError`.
+    #[must_use]
+    pub fn with_validation_error(mut self, validation_error: impl Into<String>) -> Self {
+        self.validation_error = validation_error.into();
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: impl Into<String>) -> Self {
+        self.created_date = created_date.into();
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Adds to `Error`.
+    #[must_use]
+    pub fn with_error(mut self, error: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.error
+            .get_or_insert_with(Vec::new)
+            .extend(error.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`PkgBundleVersionInstallReqResult`].
 pub(crate) static PKG_BUNDLE_VERSION_INSTALL_REQ_RESULT_DESCRIPTOR:

@@ -2156,6 +2156,2783 @@ pub struct ScratchOrgSettings {
         crate::settings::org_settings::WorkforceSchedulingSettings,
     >,
 }
+#[cfg(feature = "builders")]
+impl ScratchOrgSettings {
+    /// Returns a `ScratchOrgSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `aiReplyRecommendationsSettings`.
+    #[must_use]
+    pub fn with_ai_reply_recommendations_settings(
+        mut self,
+        ai_reply_recommendations_settings: crate::metadata::genreplyrecommendations::AIReplyRecommendationsSettings,
+    ) -> Self {
+        self.ai_reply_recommendations_settings = Some(ai_reply_recommendations_settings);
+        self
+    }
+    /// Sets `accountIntelligenceSettings`.
+    #[must_use]
+    pub fn with_account_intelligence_settings(
+        mut self,
+        account_intelligence_settings: crate::settings::org_settings::AccountIntelligenceSettings,
+    ) -> Self {
+        self.account_intelligence_settings = Some(account_intelligence_settings);
+        self
+    }
+    /// Sets `accountPlanSettings`.
+    #[must_use]
+    pub fn with_account_plan_settings(
+        mut self,
+        account_plan_settings: crate::metadata::accountplans::AccountPlanSettings,
+    ) -> Self {
+        self.account_plan_settings = Some(account_plan_settings);
+        self
+    }
+    /// Sets `accountSettings`.
+    #[must_use]
+    pub fn with_account_settings(
+        mut self,
+        account_settings: crate::settings::org_settings::AccountSettings,
+    ) -> Self {
+        self.account_settings = Some(account_settings);
+        self
+    }
+    /// Sets `accountingSettings`.
+    #[must_use]
+    pub fn with_accounting_settings(
+        mut self,
+        accounting_settings: crate::metadata::accountingsubledgergrowthedition::AccountingSettings,
+    ) -> Self {
+        self.accounting_settings = Some(accounting_settings);
+        self
+    }
+    /// Sets `actionsSettings`.
+    #[must_use]
+    pub fn with_actions_settings(
+        mut self,
+        actions_settings: crate::settings::org_settings::ActionsSettings,
+    ) -> Self {
+        self.actions_settings = Some(actions_settings);
+        self
+    }
+    /// Sets `activitiesSettings`.
+    #[must_use]
+    pub fn with_activities_settings(
+        mut self,
+        activities_settings: crate::settings::org_settings::ActivitiesSettings,
+    ) -> Self {
+        self.activities_settings = Some(activities_settings);
+        self
+    }
+    /// Sets `addressSettings`.
+    #[must_use]
+    pub fn with_address_settings(
+        mut self,
+        address_settings: crate::settings::org_settings::AddressSettings,
+    ) -> Self {
+        self.address_settings = Some(address_settings);
+        self
+    }
+    /// Sets `adminSuccessSettings`.
+    #[must_use]
+    pub fn with_admin_success_settings(
+        mut self,
+        admin_success_settings: crate::settings::org_settings::AdminSuccessSettings,
+    ) -> Self {
+        self.admin_success_settings = Some(admin_success_settings);
+        self
+    }
+    /// Sets `agentPlatformSettings`.
+    #[must_use]
+    pub fn with_agent_platform_settings(
+        mut self,
+        agent_platform_settings: crate::settings::org_settings::AgentPlatformSettings,
+    ) -> Self {
+        self.agent_platform_settings = Some(agent_platform_settings);
+        self
+    }
+    /// Sets `agentforceAccountManagementSettings`.
+    #[must_use]
+    pub fn with_agentforce_account_management_settings(
+        mut self,
+        agentforce_account_management_settings: crate::metadata::salesaccountmanagement::AgentforceAccountManagementSettings,
+    ) -> Self {
+        self.agentforce_account_management_settings = Some(agentforce_account_management_settings);
+        self
+    }
+    /// Sets `agentforceForDevelopersSettings`.
+    #[must_use]
+    pub fn with_agentforce_for_developers_settings(
+        mut self,
+        agentforce_for_developers_settings: crate::settings::org_settings::AgentforceForDevelopersSettings,
+    ) -> Self {
+        self.agentforce_for_developers_settings = Some(agentforce_for_developers_settings);
+        self
+    }
+    /// Sets `agentforcePlatformTracingSettings`.
+    #[must_use]
+    pub fn with_agentforce_platform_tracing_settings(
+        mut self,
+        agentforce_platform_tracing_settings: crate::settings::org_settings::AgentforcePlatformTracingSettings,
+    ) -> Self {
+        self.agentforce_platform_tracing_settings = Some(agentforce_platform_tracing_settings);
+        self
+    }
+    /// Sets `agentforceProspectingSettings`.
+    #[must_use]
+    pub fn with_agentforce_prospecting_settings(
+        mut self,
+        agentforce_prospecting_settings: crate::settings::org_settings::AgentforceProspectingSettings,
+    ) -> Self {
+        self.agentforce_prospecting_settings = Some(agentforce_prospecting_settings);
+        self
+    }
+    /// Sets `agentforceSessionTracingSettings`.
+    #[must_use]
+    pub fn with_agentforce_session_tracing_settings(
+        mut self,
+        agentforce_session_tracing_settings: crate::settings::org_settings::AgentforceSessionTracingSettings,
+    ) -> Self {
+        self.agentforce_session_tracing_settings = Some(agentforce_session_tracing_settings);
+        self
+    }
+    /// Sets `ai4MSettings`.
+    #[must_use]
+    pub fn with_ai_4_m_settings(
+        mut self,
+        ai_4_m_settings: crate::settings::org_settings::Ai4mSettings,
+    ) -> Self {
+        self.ai_4_m_settings = Some(ai_4_m_settings);
+        self
+    }
+    /// Sets `analyticsSettings`.
+    #[must_use]
+    pub fn with_analytics_settings(
+        mut self,
+        analytics_settings: crate::settings::org_settings::AnalyticsSettings,
+    ) -> Self {
+        self.analytics_settings = Some(analytics_settings);
+        self
+    }
+    /// Sets `apexLimitSettings`.
+    #[must_use]
+    pub fn with_apex_limit_settings(
+        mut self,
+        apex_limit_settings: crate::metadata::fslmpsettingsdeployment::ApexLimitSettings,
+    ) -> Self {
+        self.apex_limit_settings = Some(apex_limit_settings);
+        self
+    }
+    /// Sets `apexSettings`.
+    #[must_use]
+    pub fn with_apex_settings(
+        mut self,
+        apex_settings: crate::settings::org_settings::ApexSettings,
+    ) -> Self {
+        self.apex_settings = Some(apex_settings);
+        self
+    }
+    /// Sets `appAnalyticsSettings`.
+    #[must_use]
+    pub fn with_app_analytics_settings(
+        mut self,
+        app_analytics_settings: crate::settings::org_settings::AppAnalyticsSettings,
+    ) -> Self {
+        self.app_analytics_settings = Some(app_analytics_settings);
+        self
+    }
+    /// Sets `appExperienceSettings`.
+    #[must_use]
+    pub fn with_app_experience_settings(
+        mut self,
+        app_experience_settings: crate::settings::org_settings::AppExperienceSettings,
+    ) -> Self {
+        self.app_experience_settings = Some(app_experience_settings);
+        self
+    }
+    /// Sets `appStudioSettings`.
+    #[must_use]
+    pub fn with_app_studio_settings(
+        mut self,
+        app_studio_settings: crate::settings::org_settings::AppStudioSettings,
+    ) -> Self {
+        self.app_studio_settings = Some(app_studio_settings);
+        self
+    }
+    /// Sets `appointmentBookingSettings`.
+    #[must_use]
+    pub fn with_appointment_booking_settings(
+        mut self,
+        appointment_booking_settings: crate::metadata::fslmpsettingsdeployment::AppointmentBookingSettings,
+    ) -> Self {
+        self.appointment_booking_settings = Some(appointment_booking_settings);
+        self
+    }
+    /// Sets `associationEngineSettings`.
+    #[must_use]
+    pub fn with_association_engine_settings(
+        mut self,
+        association_engine_settings: crate::metadata::actionableeventorchestration::AssociationEngineSettings,
+    ) -> Self {
+        self.association_engine_settings = Some(association_engine_settings);
+        self
+    }
+    /// Sets `automatedContactsSettings`.
+    #[must_use]
+    pub fn with_automated_contacts_settings(
+        mut self,
+        automated_contacts_settings: crate::settings::org_settings::AutomatedContactsSettings,
+    ) -> Self {
+        self.automated_contacts_settings = Some(automated_contacts_settings);
+        self
+    }
+    /// Sets `automatorConfigSettings`.
+    #[must_use]
+    pub fn with_automator_config_settings(
+        mut self,
+        automator_config_settings: crate::metadata::fslmpsettingsdeployment::AutomatorConfigSettings,
+    ) -> Self {
+        self.automator_config_settings = Some(automator_config_settings);
+        self
+    }
+    /// Sets `billingSettings`.
+    #[must_use]
+    pub fn with_billing_settings(
+        mut self,
+        billing_settings: crate::metadata::billingadvanced::BillingSettings,
+    ) -> Self {
+        self.billing_settings = Some(billing_settings);
+        self
+    }
+    /// Sets `blockchainSettings`.
+    #[must_use]
+    pub fn with_blockchain_settings(
+        mut self,
+        blockchain_settings: crate::settings::org_settings::BlockchainSettings,
+    ) -> Self {
+        self.blockchain_settings = Some(blockchain_settings);
+        self
+    }
+    /// Sets `botSettings`.
+    #[must_use]
+    pub fn with_bot_settings(
+        mut self,
+        bot_settings: crate::settings::org_settings::BotSettings,
+    ) -> Self {
+        self.bot_settings = Some(bot_settings);
+        self
+    }
+    /// Sets `branchManagementSettings`.
+    #[must_use]
+    pub fn with_branch_management_settings(
+        mut self,
+        branch_management_settings: crate::metadata::actionableeventorchestration::BranchManagementSettings,
+    ) -> Self {
+        self.branch_management_settings = Some(branch_management_settings);
+        self
+    }
+    /// Sets `brandKitSettings`.
+    #[must_use]
+    pub fn with_brand_kit_settings(
+        mut self,
+        brand_kit_settings: crate::metadata::brandkit::BrandKitSettings,
+    ) -> Self {
+        self.brand_kit_settings = Some(brand_kit_settings);
+        self
+    }
+    /// Sets `businessHoursSettings`.
+    #[must_use]
+    pub fn with_business_hours_settings(
+        mut self,
+        business_hours_settings: crate::settings::org_settings::BusinessHoursSettings,
+    ) -> Self {
+        self.business_hours_settings = Some(business_hours_settings);
+        self
+    }
+    /// Sets `businessValueMetricsSettings`.
+    #[must_use]
+    pub fn with_business_value_metrics_settings(
+        mut self,
+        business_value_metrics_settings: crate::settings::org_settings::BusinessValueMetricsSettings,
+    ) -> Self {
+        self.business_value_metrics_settings = Some(business_value_metrics_settings);
+        self
+    }
+    /// Sets `campaignSettings`.
+    #[must_use]
+    pub fn with_campaign_settings(
+        mut self,
+        campaign_settings: crate::settings::org_settings::CampaignSettings,
+    ) -> Self {
+        self.campaign_settings = Some(campaign_settings);
+        self
+    }
+    /// Sets `caseSettings`.
+    #[must_use]
+    pub fn with_case_settings(
+        mut self,
+        case_settings: crate::settings::org_settings::CaseSettings,
+    ) -> Self {
+        self.case_settings = Some(case_settings);
+        self
+    }
+    /// Sets `channelRevMgmtSettings`.
+    #[must_use]
+    pub fn with_channel_rev_mgmt_settings(
+        mut self,
+        channel_rev_mgmt_settings: crate::metadata::industriesmanufacturing::ChannelRevMgmtSettings,
+    ) -> Self {
+        self.channel_rev_mgmt_settings = Some(channel_rev_mgmt_settings);
+        self
+    }
+    /// Sets `chatterAnswersSettings`.
+    #[must_use]
+    pub fn with_chatter_answers_settings(
+        mut self,
+        chatter_answers_settings: crate::metadata::chatteranswers::ChatterAnswersSettings,
+    ) -> Self {
+        self.chatter_answers_settings = Some(chatter_answers_settings);
+        self
+    }
+    /// Sets `chatterEmailsMdSettings`.
+    #[must_use]
+    pub fn with_chatter_emails_md_settings(
+        mut self,
+        chatter_emails_md_settings: crate::settings::org_settings::ChatterEmailsMDSettings,
+    ) -> Self {
+        self.chatter_emails_md_settings = Some(chatter_emails_md_settings);
+        self
+    }
+    /// Sets `chatterSettings`.
+    #[must_use]
+    pub fn with_chatter_settings(
+        mut self,
+        chatter_settings: crate::settings::org_settings::ChatterSettings,
+    ) -> Self {
+        self.chatter_settings = Some(chatter_settings);
+        self
+    }
+    /// Sets `claimFinancialSettings`.
+    #[must_use]
+    pub fn with_claim_financial_settings(
+        mut self,
+        claim_financial_settings: crate::metadata::associationengine::ClaimFinancialSettings,
+    ) -> Self {
+        self.claim_financial_settings = Some(claim_financial_settings);
+        self
+    }
+    /// Sets `claimMgmtFoundationEnabledSettings`.
+    #[must_use]
+    pub fn with_claim_mgmt_foundation_enabled_settings(
+        mut self,
+        claim_mgmt_foundation_enabled_settings: crate::metadata::claimmgmtfoundation::ClaimMgmtFoundationEnabledSettings,
+    ) -> Self {
+        self.claim_mgmt_foundation_enabled_settings = Some(claim_mgmt_foundation_enabled_settings);
+        self
+    }
+    /// Sets `codeBuilderSettings`.
+    #[must_use]
+    pub fn with_code_builder_settings(
+        mut self,
+        code_builder_settings: crate::settings::org_settings::CodeBuilderSettings,
+    ) -> Self {
+        self.code_builder_settings = Some(code_builder_settings);
+        self
+    }
+    /// Sets `collectionsDashboardSettings`.
+    #[must_use]
+    pub fn with_collections_dashboard_settings(
+        mut self,
+        collections_dashboard_settings: crate::metadata::revsubscriptionmanagement::CollectionsDashboardSettings,
+    ) -> Self {
+        self.collections_dashboard_settings = Some(collections_dashboard_settings);
+        self
+    }
+    /// Sets `commerceSettings`.
+    #[must_use]
+    pub fn with_commerce_settings(
+        mut self,
+        commerce_settings: crate::settings::org_settings::CommerceSettings,
+    ) -> Self {
+        self.commerce_settings = Some(commerce_settings);
+        self
+    }
+    /// Sets `commsServiceConsoleSettings`.
+    #[must_use]
+    pub fn with_comms_service_console_settings(
+        mut self,
+        comms_service_console_settings: crate::metadata::commsb2cserviceconsole::CommsServiceConsoleSettings,
+    ) -> Self {
+        self.comms_service_console_settings = Some(comms_service_console_settings);
+        self
+    }
+    /// Sets `communitiesSettings`.
+    #[must_use]
+    pub fn with_communities_settings(
+        mut self,
+        communities_settings: crate::settings::org_settings::CommunitiesSettings,
+    ) -> Self {
+        self.communities_settings = Some(communities_settings);
+        self
+    }
+    /// Sets `companySettings`.
+    #[must_use]
+    pub fn with_company_settings(
+        mut self,
+        company_settings: crate::settings::org_settings::CompanySettings,
+    ) -> Self {
+        self.company_settings = Some(company_settings);
+        self
+    }
+    /// Sets `connectedAppSettings`.
+    #[must_use]
+    pub fn with_connected_app_settings(
+        mut self,
+        connected_app_settings: crate::settings::org_settings::ConnectedAppSettings,
+    ) -> Self {
+        self.connected_app_settings = Some(connected_app_settings);
+        self
+    }
+    /// Sets `contentSettings`.
+    #[must_use]
+    pub fn with_content_settings(
+        mut self,
+        content_settings: crate::settings::org_settings::ContentSettings,
+    ) -> Self {
+        self.content_settings = Some(content_settings);
+        self
+    }
+    /// Sets `contractSettings`.
+    #[must_use]
+    pub fn with_contract_settings(
+        mut self,
+        contract_settings: crate::settings::org_settings::ContractSettings,
+    ) -> Self {
+        self.contract_settings = Some(contract_settings);
+        self
+    }
+    /// Sets `conversationServiceIntegrationSettings`.
+    #[must_use]
+    pub fn with_conversation_service_integration_settings(
+        mut self,
+        conversation_service_integration_settings: crate::settings::org_settings::ConversationServiceIntegrationSettings,
+    ) -> Self {
+        self.conversation_service_integration_settings =
+            Some(conversation_service_integration_settings);
+        self
+    }
+    /// Sets `conversationalIntelligenceSettings`.
+    #[must_use]
+    pub fn with_conversational_intelligence_settings(
+        mut self,
+        conversational_intelligence_settings: crate::settings::org_settings::ConversationalIntelligenceSettings,
+    ) -> Self {
+        self.conversational_intelligence_settings = Some(conversational_intelligence_settings);
+        self
+    }
+    /// Sets `criteriaSettings`.
+    #[must_use]
+    pub fn with_criteria_settings(
+        mut self,
+        criteria_settings: crate::metadata::fslmpsettingsdeployment::CriteriaSettings,
+    ) -> Self {
+        self.criteria_settings = Some(criteria_settings);
+        self
+    }
+    /// Sets `currencySettings`.
+    #[must_use]
+    pub fn with_currency_settings(
+        mut self,
+        currency_settings: crate::settings::org_settings::CurrencySettings,
+    ) -> Self {
+        self.currency_settings = Some(currency_settings);
+        self
+    }
+    /// Sets `customAddressFieldSettings`.
+    #[must_use]
+    pub fn with_custom_address_field_settings(
+        mut self,
+        custom_address_field_settings: crate::settings::org_settings::CustomAddressFieldSettings,
+    ) -> Self {
+        self.custom_address_field_settings = Some(custom_address_field_settings);
+        self
+    }
+    /// Sets `customPreferencePageSettings`.
+    #[must_use]
+    pub fn with_custom_preference_page_settings(
+        mut self,
+        custom_preference_page_settings: crate::settings::org_settings::CustomPreferencePageSettings,
+    ) -> Self {
+        self.custom_preference_page_settings = Some(custom_preference_page_settings);
+        self
+    }
+    /// Sets `customerDataPlatformSettings`.
+    #[must_use]
+    pub fn with_customer_data_platform_settings(
+        mut self,
+        customer_data_platform_settings: crate::settings::org_settings::CustomerDataPlatformSettings,
+    ) -> Self {
+        self.customer_data_platform_settings = Some(customer_data_platform_settings);
+        self
+    }
+    /// Sets `customerIntelligenceSettings`.
+    #[must_use]
+    pub fn with_customer_intelligence_settings(
+        mut self,
+        customer_intelligence_settings: crate::settings::org_settings::CustomerIntelligenceSettings,
+    ) -> Self {
+        self.customer_intelligence_settings = Some(customer_intelligence_settings);
+        self
+    }
+    /// Sets `customizablePropensityScoringSettings`.
+    #[must_use]
+    pub fn with_customizable_propensity_scoring_settings(
+        mut self,
+        customizable_propensity_scoring_settings: crate::settings::org_settings::CustomizablePropensityScoringSettings,
+    ) -> Self {
+        self.customizable_propensity_scoring_settings =
+            Some(customizable_propensity_scoring_settings);
+        self
+    }
+    /// Sets `dcOpportunityScoringSettings`.
+    #[must_use]
+    pub fn with_dc_opportunity_scoring_settings(
+        mut self,
+        dc_opportunity_scoring_settings: crate::settings::org_settings::DCOpportunityScoringSettings,
+    ) -> Self {
+        self.dc_opportunity_scoring_settings = Some(dc_opportunity_scoring_settings);
+        self
+    }
+    /// Sets `dataDotComSettings`.
+    #[must_use]
+    pub fn with_data_dot_com_settings(
+        mut self,
+        data_dot_com_settings: crate::settings::org_settings::DataDotComSettings,
+    ) -> Self {
+        self.data_dot_com_settings = Some(data_dot_com_settings);
+        self
+    }
+    /// Sets `dataImportManagementSettings`.
+    #[must_use]
+    pub fn with_data_import_management_settings(
+        mut self,
+        data_import_management_settings: crate::settings::org_settings::DataImportManagementSettings,
+    ) -> Self {
+        self.data_import_management_settings = Some(data_import_management_settings);
+        self
+    }
+    /// Sets `dataMaskSettings`.
+    #[must_use]
+    pub fn with_data_mask_settings(
+        mut self,
+        data_mask_settings: crate::settings::org_settings::DataMaskSettings,
+    ) -> Self {
+        self.data_mask_settings = Some(data_mask_settings);
+        self
+    }
+    /// Sets `deploymentSettings`.
+    #[must_use]
+    pub fn with_deployment_settings(
+        mut self,
+        deployment_settings: crate::settings::org_settings::DeploymentSettings,
+    ) -> Self {
+        self.deployment_settings = Some(deployment_settings);
+        self
+    }
+    /// Sets `devHubSettings`.
+    #[must_use]
+    pub fn with_dev_hub_settings(
+        mut self,
+        dev_hub_settings: crate::settings::org_settings::DevHubSettings,
+    ) -> Self {
+        self.dev_hub_settings = Some(dev_hub_settings);
+        self
+    }
+    /// Sets `dictionariesSettings`.
+    #[must_use]
+    pub fn with_dictionaries_settings(
+        mut self,
+        dictionaries_settings: crate::metadata::fslmpsettingsdeployment::DictionariesSettings,
+    ) -> Self {
+        self.dictionaries_settings = Some(dictionaries_settings);
+        self
+    }
+    /// Sets `digitalWalletSettings`.
+    #[must_use]
+    pub fn with_digital_wallet_settings(
+        mut self,
+        digital_wallet_settings: crate::settings::org_settings::DigitalWalletSettings,
+    ) -> Self {
+        self.digital_wallet_settings = Some(digital_wallet_settings);
+        self
+    }
+    /// Sets `discoSettings`.
+    #[must_use]
+    pub fn with_disco_settings(
+        mut self,
+        disco_settings: crate::settings::org_settings::DiscoSettings,
+    ) -> Self {
+        self.disco_settings = Some(disco_settings);
+        self
+    }
+    /// Sets `discoverySettings`.
+    #[must_use]
+    pub fn with_discovery_settings(
+        mut self,
+        discovery_settings: crate::settings::org_settings::DiscoverySettings,
+    ) -> Self {
+        self.discovery_settings = Some(discovery_settings);
+        self
+    }
+    /// Sets `documentChecklistSettings`.
+    #[must_use]
+    pub fn with_document_checklist_settings(
+        mut self,
+        document_checklist_settings: crate::settings::org_settings::DocumentChecklistSettings,
+    ) -> Self {
+        self.document_checklist_settings = Some(document_checklist_settings);
+        self
+    }
+    /// Sets `dripFeedConfigSettings`.
+    #[must_use]
+    pub fn with_drip_feed_config_settings(
+        mut self,
+        drip_feed_config_settings: crate::metadata::fslmpsettingsdeployment::DripFeedConfigSettings,
+    ) -> Self {
+        self.drip_feed_config_settings = Some(drip_feed_config_settings);
+        self
+    }
+    /// Sets `dxGlobalTermsSettings`.
+    #[must_use]
+    pub fn with_dx_global_terms_settings(
+        mut self,
+        dx_global_terms_settings: crate::settings::org_settings::DxGlobalTermsSettings,
+    ) -> Self {
+        self.dx_global_terms_settings = Some(dx_global_terms_settings);
+        self
+    }
+    /// Sets `dynamicFormsSettings`.
+    #[must_use]
+    pub fn with_dynamic_forms_settings(
+        mut self,
+        dynamic_forms_settings: crate::settings::org_settings::DynamicFormsSettings,
+    ) -> Self {
+        self.dynamic_forms_settings = Some(dynamic_forms_settings);
+        self
+    }
+    /// Sets `dynamicFulfillmentOrchestratorSettings`.
+    #[must_use]
+    pub fn with_dynamic_fulfillment_orchestrator_settings(
+        mut self,
+        dynamic_fulfillment_orchestrator_settings: crate::metadata::commercerlmsubscription::DynamicFulfillmentOrchestratorSettings,
+    ) -> Self {
+        self.dynamic_fulfillment_orchestrator_settings =
+            Some(dynamic_fulfillment_orchestrator_settings);
+        self
+    }
+    /// Sets `dynamicGanttSettings`.
+    #[must_use]
+    pub fn with_dynamic_gantt_settings(
+        mut self,
+        dynamic_gantt_settings: crate::metadata::fslmpsettingsdeployment::DynamicGanttSettings,
+    ) -> Self {
+        self.dynamic_gantt_settings = Some(dynamic_gantt_settings);
+        self
+    }
+    /// Sets `eacSettings`.
+    #[must_use]
+    pub fn with_eac_settings(
+        mut self,
+        eac_settings: crate::settings::org_settings::EACSettings,
+    ) -> Self {
+        self.eac_settings = Some(eac_settings);
+        self
+    }
+    /// Sets `easyFreemiumSettings`.
+    #[must_use]
+    pub fn with_easy_freemium_settings(
+        mut self,
+        easy_freemium_settings: crate::settings::org_settings::EasyFreemiumSettings,
+    ) -> Self {
+        self.easy_freemium_settings = Some(easy_freemium_settings);
+        self
+    }
+    /// Sets `easySuitesInvoicingSettings`.
+    #[must_use]
+    pub fn with_easy_suites_invoicing_settings(
+        mut self,
+        easy_suites_invoicing_settings: crate::settings::org_settings::EasySuitesInvoicingSettings,
+    ) -> Self {
+        self.easy_suites_invoicing_settings = Some(easy_suites_invoicing_settings);
+        self
+    }
+    /// Sets `einsteinAiSettings`.
+    #[must_use]
+    pub fn with_einstein_ai_settings(
+        mut self,
+        einstein_ai_settings: crate::metadata::agentforceforhealthcloudaddon::EinsteinAISettings,
+    ) -> Self {
+        self.einstein_ai_settings = Some(einstein_ai_settings);
+        self
+    }
+    /// Sets `einsteinAgentSettings`.
+    #[must_use]
+    pub fn with_einstein_agent_settings(
+        mut self,
+        einstein_agent_settings: crate::metadata::caseclassification::EinsteinAgentSettings,
+    ) -> Self {
+        self.einstein_agent_settings = Some(einstein_agent_settings);
+        self
+    }
+    /// Sets `einsteinAssistantSettings`.
+    #[must_use]
+    pub fn with_einstein_assistant_settings(
+        mut self,
+        einstein_assistant_settings: crate::metadata::einsteinassistant::EinsteinAssistantSettings,
+    ) -> Self {
+        self.einstein_assistant_settings = Some(einstein_assistant_settings);
+        self
+    }
+    /// Sets `einsteinCopilotSettings`.
+    #[must_use]
+    pub fn with_einstein_copilot_settings(
+        mut self,
+        einstein_copilot_settings: crate::settings::org_settings::EinsteinCopilotSettings,
+    ) -> Self {
+        self.einstein_copilot_settings = Some(einstein_copilot_settings);
+        self
+    }
+    /// Sets `einsteinDealInsightsSettings`.
+    #[must_use]
+    pub fn with_einstein_deal_insights_settings(
+        mut self,
+        einstein_deal_insights_settings: crate::metadata::chatbot::EinsteinDealInsightsSettings,
+    ) -> Self {
+        self.einstein_deal_insights_settings = Some(einstein_deal_insights_settings);
+        self
+    }
+    /// Sets `einsteinDocumentCaptureSettings`.
+    #[must_use]
+    pub fn with_einstein_document_capture_settings(
+        mut self,
+        einstein_document_capture_settings: crate::settings::org_settings::EinsteinDocumentCaptureSettings,
+    ) -> Self {
+        self.einstein_document_capture_settings = Some(einstein_document_capture_settings);
+        self
+    }
+    /// Sets `einsteinGptSalesEmailsSettings`.
+    #[must_use]
+    pub fn with_einstein_gpt_sales_emails_settings(
+        mut self,
+        einstein_gpt_sales_emails_settings: crate::settings::org_settings::EinsteinGPTSalesEmailsSettings,
+    ) -> Self {
+        self.einstein_gpt_sales_emails_settings = Some(einstein_gpt_sales_emails_settings);
+        self
+    }
+    /// Sets `einsteinGptSettings`.
+    #[must_use]
+    pub fn with_einstein_gpt_settings(
+        mut self,
+        einstein_gpt_settings: crate::metadata::agentforceforhealthcloudaddon::EinsteinGptSettings,
+    ) -> Self {
+        self.einstein_gpt_settings = Some(einstein_gpt_settings);
+        self
+    }
+    /// Sets `emailAdministrationSettings`.
+    #[must_use]
+    pub fn with_email_administration_settings(
+        mut self,
+        email_administration_settings: crate::settings::org_settings::EmailAdministrationSettings,
+    ) -> Self {
+        self.email_administration_settings = Some(email_administration_settings);
+        self
+    }
+    /// Sets `emailAuthorizationSettings`.
+    #[must_use]
+    pub fn with_email_authorization_settings(
+        mut self,
+        email_authorization_settings: crate::settings::org_settings::EmailAuthorizationSettings,
+    ) -> Self {
+        self.email_authorization_settings = Some(email_authorization_settings);
+        self
+    }
+    /// Sets `emailIntegrationSettings`.
+    #[must_use]
+    pub fn with_email_integration_settings(
+        mut self,
+        email_integration_settings: crate::settings::org_settings::EmailIntegrationSettings,
+    ) -> Self {
+        self.email_integration_settings = Some(email_integration_settings);
+        self
+    }
+    /// Sets `emailTemplateSettings`.
+    #[must_use]
+    pub fn with_email_template_settings(
+        mut self,
+        email_template_settings: crate::settings::org_settings::EmailTemplateSettings,
+    ) -> Self {
+        self.email_template_settings = Some(email_template_settings);
+        self
+    }
+    /// Sets `emergencySettings`.
+    #[must_use]
+    pub fn with_emergency_settings(
+        mut self,
+        emergency_settings: crate::metadata::fslmpsettingsdeployment::EmergencySettings,
+    ) -> Self {
+        self.emergency_settings = Some(emergency_settings);
+        self
+    }
+    /// Sets `employeeFieldAccessSettings`.
+    #[must_use]
+    pub fn with_employee_field_access_settings(
+        mut self,
+        employee_field_access_settings: crate::settings::org_settings::EmployeeFieldAccessSettings,
+    ) -> Self {
+        self.employee_field_access_settings = Some(employee_field_access_settings);
+        self
+    }
+    /// Sets `employeeUserSettings`.
+    #[must_use]
+    pub fn with_employee_user_settings(
+        mut self,
+        employee_user_settings: crate::settings::org_settings::EmployeeUserSettings,
+    ) -> Self {
+        self.employee_user_settings = Some(employee_user_settings);
+        self
+    }
+    /// Sets `encryptionKeySettings`.
+    #[must_use]
+    pub fn with_encryption_key_settings(
+        mut self,
+        encryption_key_settings: crate::settings::org_settings::EncryptionKeySettings,
+    ) -> Self {
+        self.encryption_key_settings = Some(encryption_key_settings);
+        self
+    }
+    /// Sets `enhancedNotesSettings`.
+    #[must_use]
+    pub fn with_enhanced_notes_settings(
+        mut self,
+        enhanced_notes_settings: crate::settings::org_settings::EnhancedNotesSettings,
+    ) -> Self {
+        self.enhanced_notes_settings = Some(enhanced_notes_settings);
+        self
+    }
+    /// Sets `enhancedServiceWfmSettings`.
+    #[must_use]
+    pub fn with_enhanced_service_wfm_settings(
+        mut self,
+        enhanced_service_wfm_settings: crate::settings::org_settings::EnhancedServiceWFMSettings,
+    ) -> Self {
+        self.enhanced_service_wfm_settings = Some(enhanced_service_wfm_settings);
+        self
+    }
+    /// Sets `enterpriseApiSettings`.
+    #[must_use]
+    pub fn with_enterprise_api_settings(
+        mut self,
+        enterprise_api_settings: crate::settings::org_settings::EnterpriseApiSettings,
+    ) -> Self {
+        self.enterprise_api_settings = Some(enterprise_api_settings);
+        self
+    }
+    /// Sets `entitlementSettings`.
+    #[must_use]
+    pub fn with_entitlement_settings(
+        mut self,
+        entitlement_settings: crate::settings::org_settings::EntitlementSettings,
+    ) -> Self {
+        self.entitlement_settings = Some(entitlement_settings);
+        self
+    }
+    /// Sets `essentialsSettings`.
+    #[must_use]
+    pub fn with_essentials_settings(
+        mut self,
+        essentials_settings: crate::settings::org_settings::EssentialsSettings,
+    ) -> Self {
+        self.essentials_settings = Some(essentials_settings);
+        self
+    }
+    /// Sets `eventLogObjectSettings`.
+    #[must_use]
+    pub fn with_event_log_object_settings(
+        mut self,
+        event_log_object_settings: crate::metadata::eventlogfile::EventLogObjectSettings,
+    ) -> Self {
+        self.event_log_object_settings = Some(event_log_object_settings);
+        self
+    }
+    /// Sets `eventSettings`.
+    #[must_use]
+    pub fn with_event_settings(
+        mut self,
+        event_settings: crate::settings::org_settings::EventSettings,
+    ) -> Self {
+        self.event_settings = Some(event_settings);
+        self
+    }
+    /// Sets `evfSettings`.
+    #[must_use]
+    pub fn with_evf_settings(
+        mut self,
+        evf_settings: crate::settings::org_settings::EvfSettings,
+    ) -> Self {
+        self.evf_settings = Some(evf_settings);
+        self
+    }
+    /// Sets `evidenceMgmtSettings`.
+    #[must_use]
+    pub fn with_evidence_mgmt_settings(
+        mut self,
+        evidence_mgmt_settings: crate::settings::org_settings::EvidenceMgmtSettings,
+    ) -> Self {
+        self.evidence_mgmt_settings = Some(evidence_mgmt_settings);
+        self
+    }
+    /// Sets `experienceBundleSettings`.
+    #[must_use]
+    pub fn with_experience_bundle_settings(
+        mut self,
+        experience_bundle_settings: crate::settings::org_settings::ExperienceBundleSettings,
+    ) -> Self {
+        self.experience_bundle_settings = Some(experience_bundle_settings);
+        self
+    }
+    /// Sets `externalClientAppSettings`.
+    #[must_use]
+    pub fn with_external_client_app_settings(
+        mut self,
+        external_client_app_settings: crate::settings::org_settings::ExternalClientAppSettings,
+    ) -> Self {
+        self.external_client_app_settings = Some(external_client_app_settings);
+        self
+    }
+    /// Sets `fieldServiceSettings`.
+    #[must_use]
+    pub fn with_field_service_settings(
+        mut self,
+        field_service_settings: crate::settings::org_settings::FieldServiceSettings,
+    ) -> Self {
+        self.field_service_settings = Some(field_service_settings);
+        self
+    }
+    /// Sets `fileUploadAndDownloadSecuritySettings`.
+    #[must_use]
+    pub fn with_file_upload_and_download_security_settings(
+        mut self,
+        file_upload_and_download_security_settings: crate::settings::org_settings::FileUploadAndDownloadSecuritySettings,
+    ) -> Self {
+        self.file_upload_and_download_security_settings =
+            Some(file_upload_and_download_security_settings);
+        self
+    }
+    /// Sets `filesConnectSettings`.
+    #[must_use]
+    pub fn with_files_connect_settings(
+        mut self,
+        files_connect_settings: crate::settings::org_settings::FilesConnectSettings,
+    ) -> Self {
+        self.files_connect_settings = Some(files_connect_settings);
+        self
+    }
+    /// Sets `flowSettings`.
+    #[must_use]
+    pub fn with_flow_settings(
+        mut self,
+        flow_settings: crate::settings::org_settings::FlowSettings,
+    ) -> Self {
+        self.flow_settings = Some(flow_settings);
+        self
+    }
+    /// Sets `forecastingObjectListSettings`.
+    #[must_use]
+    pub fn with_forecasting_object_list_settings(
+        mut self,
+        forecasting_object_list_settings: crate::settings::org_settings::ForecastingObjectListSettings,
+    ) -> Self {
+        self.forecasting_object_list_settings = Some(forecasting_object_list_settings);
+        self
+    }
+    /// Sets `forecastingSettings`.
+    #[must_use]
+    pub fn with_forecasting_settings(
+        mut self,
+        forecasting_settings: crate::settings::org_settings::ForecastingSettings,
+    ) -> Self {
+        self.forecasting_settings = Some(forecasting_settings);
+        self
+    }
+    /// Sets `formulaSettings`.
+    #[must_use]
+    pub fn with_formula_settings(
+        mut self,
+        formula_settings: crate::settings::org_settings::FormulaSettings,
+    ) -> Self {
+        self.formula_settings = Some(formula_settings);
+        self
+    }
+    /// Sets `grcIntelligenceUddSettings`.
+    #[must_use]
+    pub fn with_grc_intelligence_udd_settings(
+        mut self,
+        grc_intelligence_udd_settings: crate::settings::org_settings::GRCIntelligenceUddSettings,
+    ) -> Self {
+        self.grc_intelligence_udd_settings = Some(grc_intelligence_udd_settings);
+        self
+    }
+    /// Sets `generalConfigSettings`.
+    #[must_use]
+    pub fn with_general_config_settings(
+        mut self,
+        general_config_settings: crate::metadata::fslmpsettingsdeployment::GeneralConfigSettings,
+    ) -> Self {
+        self.general_config_settings = Some(general_config_settings);
+        self
+    }
+    /// Sets `generativeCampaignsSettings`.
+    #[must_use]
+    pub fn with_generative_campaigns_settings(
+        mut self,
+        generative_campaigns_settings: crate::settings::org_settings::GenerativeCampaignsSettings,
+    ) -> Self {
+        self.generative_campaigns_settings = Some(generative_campaigns_settings);
+        self
+    }
+    /// Sets `geocodeSettings`.
+    #[must_use]
+    pub fn with_geocode_settings(
+        mut self,
+        geocode_settings: crate::metadata::fslmpsettingsdeployment::GeocodeSettings,
+    ) -> Self {
+        self.geocode_settings = Some(geocode_settings);
+        self
+    }
+    /// Sets `googleAppsSettings`.
+    #[must_use]
+    pub fn with_google_apps_settings(
+        mut self,
+        google_apps_settings: crate::settings::org_settings::GoogleAppsSettings,
+    ) -> Self {
+        self.google_apps_settings = Some(google_apps_settings);
+        self
+    }
+    /// Sets `helpSettings`.
+    #[must_use]
+    pub fn with_help_settings(
+        mut self,
+        help_settings: crate::settings::org_settings::HelpSettings,
+    ) -> Self {
+        self.help_settings = Some(help_settings);
+        self
+    }
+    /// Sets `herokuAppLinkSettings`.
+    #[must_use]
+    pub fn with_heroku_app_link_settings(
+        mut self,
+        heroku_app_link_settings: crate::settings::org_settings::HerokuAppLinkSettings,
+    ) -> Self {
+        self.heroku_app_link_settings = Some(heroku_app_link_settings);
+        self
+    }
+    /// Sets `highVelocitySalesSettings`.
+    #[must_use]
+    pub fn with_high_velocity_sales_settings(
+        mut self,
+        high_velocity_sales_settings: crate::metadata::crmuser::HighVelocitySalesSettings,
+    ) -> Self {
+        self.high_velocity_sales_settings = Some(high_velocity_sales_settings);
+        self
+    }
+    /// Sets `ideasSettings`.
+    #[must_use]
+    pub fn with_ideas_settings(
+        mut self,
+        ideas_settings: crate::settings::org_settings::IdeasSettings,
+    ) -> Self {
+        self.ideas_settings = Some(ideas_settings);
+        self
+    }
+    /// Sets `identityProviderSettings`.
+    #[must_use]
+    pub fn with_identity_provider_settings(
+        mut self,
+        identity_provider_settings: crate::settings::org_settings::IdentityProviderSettings,
+    ) -> Self {
+        self.identity_provider_settings = Some(identity_provider_settings);
+        self
+    }
+    /// Sets `incidentMgmtSettings`.
+    #[must_use]
+    pub fn with_incident_mgmt_settings(
+        mut self,
+        incident_mgmt_settings: crate::settings::org_settings::IncidentMgmtSettings,
+    ) -> Self {
+        self.incident_mgmt_settings = Some(incident_mgmt_settings);
+        self
+    }
+    /// Sets `includeEstTaxInQuoteCpqSettings`.
+    #[must_use]
+    pub fn with_include_est_tax_in_quote_cpq_settings(
+        mut self,
+        include_est_tax_in_quote_cpq_settings: crate::metadata::commercerlmsubscription::IncludeEstTaxInQuoteCPQSettings,
+    ) -> Self {
+        self.include_est_tax_in_quote_cpq_settings = Some(include_est_tax_in_quote_cpq_settings);
+        self
+    }
+    /// Sets `includeEstTaxInQuoteSettings`.
+    #[must_use]
+    pub fn with_include_est_tax_in_quote_settings(
+        mut self,
+        include_est_tax_in_quote_settings: crate::metadata::revsubscriptionmanagement::IncludeEstTaxInQuoteSettings,
+    ) -> Self {
+        self.include_est_tax_in_quote_settings = Some(include_est_tax_in_quote_settings);
+        self
+    }
+    /// Sets `industriesAutomotiveSettings`.
+    #[must_use]
+    pub fn with_industries_automotive_settings(
+        mut self,
+        industries_automotive_settings: crate::metadata::automotivedealeressentials::IndustriesAutomotiveSettings,
+    ) -> Self {
+        self.industries_automotive_settings = Some(industries_automotive_settings);
+        self
+    }
+    /// Sets `industriesChannelPartnerInventorySettings`.
+    #[must_use]
+    pub fn with_industries_channel_partner_inventory_settings(
+        mut self,
+        industries_channel_partner_inventory_settings: crate::metadata::channelpartnerinventory::IndustriesChannelPartnerInventorySettings,
+    ) -> Self {
+        self.industries_channel_partner_inventory_settings =
+            Some(industries_channel_partner_inventory_settings);
+        self
+    }
+    /// Sets `industriesCommunicationsSalesSettings`.
+    #[must_use]
+    pub fn with_industries_communications_sales_settings(
+        mut self,
+        industries_communications_sales_settings: crate::settings::org_settings::IndustriesCommunicationsSalesSettings,
+    ) -> Self {
+        self.industries_communications_sales_settings =
+            Some(industries_communications_sales_settings);
+        self
+    }
+    /// Sets `industriesConnectedServiceSettings`.
+    #[must_use]
+    pub fn with_industries_connected_service_settings(
+        mut self,
+        industries_connected_service_settings: crate::metadata::assetconnectedservices::IndustriesConnectedServiceSettings,
+    ) -> Self {
+        self.industries_connected_service_settings = Some(industries_connected_service_settings);
+        self
+    }
+    /// Sets `industriesConstraintsSettings`.
+    #[must_use]
+    pub fn with_industries_constraints_settings(
+        mut self,
+        industries_constraints_settings: crate::metadata::commercerlmsubscription::IndustriesConstraintsSettings,
+    ) -> Self {
+        self.industries_constraints_settings = Some(industries_constraints_settings);
+        self
+    }
+    /// Sets `industriesContextSettings`.
+    #[must_use]
+    pub fn with_industries_context_settings(
+        mut self,
+        industries_context_settings: crate::metadata::actionableeventorchestration::IndustriesContextSettings,
+    ) -> Self {
+        self.industries_context_settings = Some(industries_context_settings);
+        self
+    }
+    /// Sets `industriesEinsteinFeatureSettings`.
+    #[must_use]
+    pub fn with_industries_einstein_feature_settings(
+        mut self,
+        industries_einstein_feature_settings: crate::settings::org_settings::IndustriesEinsteinFeatureSettings,
+    ) -> Self {
+        self.industries_einstein_feature_settings = Some(industries_einstein_feature_settings);
+        self
+    }
+    /// Sets `industriesEnergyUtilitiesMultiSiteSettings`.
+    #[must_use]
+    pub fn with_industries_energy_utilities_multi_site_settings(
+        mut self,
+        industries_energy_utilities_multi_site_settings: crate::settings::org_settings::IndustriesEnergyUtilitiesMultiSiteSettings,
+    ) -> Self {
+        self.industries_energy_utilities_multi_site_settings =
+            Some(industries_energy_utilities_multi_site_settings);
+        self
+    }
+    /// Sets `industriesEventOrchSettings`.
+    #[must_use]
+    pub fn with_industries_event_orch_settings(
+        mut self,
+        industries_event_orch_settings: crate::metadata::actionableeventorchestration::IndustriesEventOrchSettings,
+    ) -> Self {
+        self.industries_event_orch_settings = Some(industries_event_orch_settings);
+        self
+    }
+    /// Sets `industriesFieldServiceSettings`.
+    #[must_use]
+    pub fn with_industries_field_service_settings(
+        mut self,
+        industries_field_service_settings: crate::metadata::industriesfieldservice::IndustriesFieldServiceSettings,
+    ) -> Self {
+        self.industries_field_service_settings = Some(industries_field_service_settings);
+        self
+    }
+    /// Sets `industriesGamificationSettings`.
+    #[must_use]
+    pub fn with_industries_gamification_settings(
+        mut self,
+        industries_gamification_settings: crate::metadata::b2bloyaltymanagement::IndustriesGamificationSettings,
+    ) -> Self {
+        self.industries_gamification_settings = Some(industries_gamification_settings);
+        self
+    }
+    /// Sets `industriesInsuranceSettings`.
+    #[must_use]
+    pub fn with_industries_insurance_settings(
+        mut self,
+        industries_insurance_settings: crate::settings::org_settings::IndustriesInsuranceSettings,
+    ) -> Self {
+        self.industries_insurance_settings = Some(industries_insurance_settings);
+        self
+    }
+    /// Sets `industriesLoyaltySettings`.
+    #[must_use]
+    pub fn with_industries_loyalty_settings(
+        mut self,
+        industries_loyalty_settings: crate::metadata::b2bloyaltymanagement::IndustriesLoyaltySettings,
+    ) -> Self {
+        self.industries_loyalty_settings = Some(industries_loyalty_settings);
+        self
+    }
+    /// Sets `industriesLsCommercialSettings`.
+    #[must_use]
+    pub fn with_industries_ls_commercial_settings(
+        mut self,
+        industries_ls_commercial_settings: crate::metadata::genaiassessmentquestions::IndustriesLsCommercialSettings,
+    ) -> Self {
+        self.industries_ls_commercial_settings = Some(industries_ls_commercial_settings);
+        self
+    }
+    /// Sets `industriesMaczPricingSettings`.
+    #[must_use]
+    pub fn with_industries_macz_pricing_settings(
+        mut self,
+        industries_macz_pricing_settings: crate::settings::org_settings::IndustriesMaczPricingSettings,
+    ) -> Self {
+        self.industries_macz_pricing_settings = Some(industries_macz_pricing_settings);
+        self
+    }
+    /// Sets `industriesManufacturingSettings`.
+    #[must_use]
+    pub fn with_industries_manufacturing_settings(
+        mut self,
+        industries_manufacturing_settings: crate::metadata::fleetmanagement::IndustriesManufacturingSettings,
+    ) -> Self {
+        self.industries_manufacturing_settings = Some(industries_manufacturing_settings);
+        self
+    }
+    /// Sets `industriesMfgAdvnOrderSettings`.
+    #[must_use]
+    pub fn with_industries_mfg_advn_order_settings(
+        mut self,
+        industries_mfg_advn_order_settings: crate::settings::org_settings::IndustriesMfgAdvnOrderSettings,
+    ) -> Self {
+        self.industries_mfg_advn_order_settings = Some(industries_mfg_advn_order_settings);
+        self
+    }
+    /// Sets `industriesMfgSampleManagementSettings`.
+    #[must_use]
+    pub fn with_industries_mfg_sample_management_settings(
+        mut self,
+        industries_mfg_sample_management_settings: crate::metadata::actionableeventorchestration::IndustriesMfgSampleManagementSettings,
+    ) -> Self {
+        self.industries_mfg_sample_management_settings =
+            Some(industries_mfg_sample_management_settings);
+        self
+    }
+    /// Sets `industriesPricingSettings`.
+    #[must_use]
+    pub fn with_industries_pricing_settings(
+        mut self,
+        industries_pricing_settings: crate::metadata::brokerage::IndustriesPricingSettings,
+    ) -> Self {
+        self.industries_pricing_settings = Some(industries_pricing_settings);
+        self
+    }
+    /// Sets `industriesRatingSettings`.
+    #[must_use]
+    pub fn with_industries_rating_settings(
+        mut self,
+        industries_rating_settings: crate::metadata::commercerlmsubscription::IndustriesRatingSettings,
+    ) -> Self {
+        self.industries_rating_settings = Some(industries_rating_settings);
+        self
+    }
+    /// Sets `industriesRepossessionSettings`.
+    #[must_use]
+    pub fn with_industries_repossession_settings(
+        mut self,
+        industries_repossession_settings: crate::settings::org_settings::IndustriesRepossessionSettings,
+    ) -> Self {
+        self.industries_repossession_settings = Some(industries_repossession_settings);
+        self
+    }
+    /// Sets `industriesSettings`.
+    #[must_use]
+    pub fn with_industries_settings(
+        mut self,
+        industries_settings: crate::settings::org_settings::IndustriesSettings,
+    ) -> Self {
+        self.industries_settings = Some(industries_settings);
+        self
+    }
+    /// Sets `industriesUnifiedInventorySettings`.
+    #[must_use]
+    pub fn with_industries_unified_inventory_settings(
+        mut self,
+        industries_unified_inventory_settings: crate::settings::org_settings::IndustriesUnifiedInventorySettings,
+    ) -> Self {
+        self.industries_unified_inventory_settings = Some(industries_unified_inventory_settings);
+        self
+    }
+    /// Sets `industriesUnifiedPromotionsSettings`.
+    #[must_use]
+    pub fn with_industries_unified_promotions_settings(
+        mut self,
+        industries_unified_promotions_settings: crate::metadata::globalpromotionsmgmtbasic::IndustriesUnifiedPromotionsSettings,
+    ) -> Self {
+        self.industries_unified_promotions_settings = Some(industries_unified_promotions_settings);
+        self
+    }
+    /// Sets `industriesUsageSettings`.
+    #[must_use]
+    pub fn with_industries_usage_settings(
+        mut self,
+        industries_usage_settings: crate::metadata::insurancebrokerage::IndustriesUsageSettings,
+    ) -> Self {
+        self.industries_usage_settings = Some(industries_usage_settings);
+        self
+    }
+    /// Sets `insuranceBrokerageSettings`.
+    #[must_use]
+    pub fn with_insurance_brokerage_settings(
+        mut self,
+        insurance_brokerage_settings: crate::settings::org_settings::InsuranceBrokerageSettings,
+    ) -> Self {
+        self.insurance_brokerage_settings = Some(insurance_brokerage_settings);
+        self
+    }
+    /// Sets `insuranceUnderwriterSettings`.
+    #[must_use]
+    pub fn with_insurance_underwriter_settings(
+        mut self,
+        insurance_underwriter_settings: crate::settings::org_settings::InsuranceUnderwriterSettings,
+    ) -> Self {
+        self.insurance_underwriter_settings = Some(insurance_underwriter_settings);
+        self
+    }
+    /// Sets `interestTaggingSettings`.
+    #[must_use]
+    pub fn with_interest_tagging_settings(
+        mut self,
+        interest_tagging_settings: crate::metadata::actionableeventorchestration::InterestTaggingSettings,
+    ) -> Self {
+        self.interest_tagging_settings = Some(interest_tagging_settings);
+        self
+    }
+    /// Sets `invLatePymntRiskCalcSettings`.
+    #[must_use]
+    pub fn with_inv_late_pymnt_risk_calc_settings(
+        mut self,
+        inv_late_pymnt_risk_calc_settings: crate::metadata::revsubscriptionmanagement::InvLatePymntRiskCalcSettings,
+    ) -> Self {
+        self.inv_late_pymnt_risk_calc_settings = Some(inv_late_pymnt_risk_calc_settings);
+        self
+    }
+    /// Sets `invMgmtForUnusableQtySettings`.
+    #[must_use]
+    pub fn with_inv_mgmt_for_unusable_qty_settings(
+        mut self,
+        inv_mgmt_for_unusable_qty_settings: crate::settings::org_settings::InvMgmtForUnusableQtySettings,
+    ) -> Self {
+        self.inv_mgmt_for_unusable_qty_settings = Some(inv_mgmt_for_unusable_qty_settings);
+        self
+    }
+    /// Sets `inventoryAllocationSettings`.
+    #[must_use]
+    pub fn with_inventory_allocation_settings(
+        mut self,
+        inventory_allocation_settings: crate::metadata::inventoryallocation::InventoryAllocationSettings,
+    ) -> Self {
+        self.inventory_allocation_settings = Some(inventory_allocation_settings);
+        self
+    }
+    /// Sets `inventoryReplenishmentSettings`.
+    #[must_use]
+    pub fn with_inventory_replenishment_settings(
+        mut self,
+        inventory_replenishment_settings: crate::metadata::inventoryreplenishment::InventoryReplenishmentSettings,
+    ) -> Self {
+        self.inventory_replenishment_settings = Some(inventory_replenishment_settings);
+        self
+    }
+    /// Sets `inventorySettings`.
+    #[must_use]
+    pub fn with_inventory_settings(
+        mut self,
+        inventory_settings: crate::metadata::b2bcommerce::InventorySettings,
+    ) -> Self {
+        self.inventory_settings = Some(inventory_settings);
+        self
+    }
+    /// Sets `invocableActionSettings`.
+    #[must_use]
+    pub fn with_invocable_action_settings(
+        mut self,
+        invocable_action_settings: crate::settings::org_settings::InvocableActionSettings,
+    ) -> Self {
+        self.invocable_action_settings = Some(invocable_action_settings);
+        self
+    }
+    /// Sets `ioTSettings`.
+    #[must_use]
+    pub fn with_io_t_settings(
+        mut self,
+        io_t_settings: crate::settings::org_settings::IoTSettings,
+    ) -> Self {
+        self.io_t_settings = Some(io_t_settings);
+        self
+    }
+    /// Sets `knowledgeGenerationSettings`.
+    #[must_use]
+    pub fn with_knowledge_generation_settings(
+        mut self,
+        knowledge_generation_settings: crate::settings::org_settings::KnowledgeGenerationSettings,
+    ) -> Self {
+        self.knowledge_generation_settings = Some(knowledge_generation_settings);
+        self
+    }
+    /// Sets `knowledgeSettings`.
+    #[must_use]
+    pub fn with_knowledge_settings(
+        mut self,
+        knowledge_settings: crate::settings::org_settings::KnowledgeSettings,
+    ) -> Self {
+        self.knowledge_settings = Some(knowledge_settings);
+        self
+    }
+    /// Sets `laborCostOptimCrewMgmtSettings`.
+    #[must_use]
+    pub fn with_labor_cost_optim_crew_mgmt_settings(
+        mut self,
+        labor_cost_optim_crew_mgmt_settings: crate::metadata::eanducoretimesheetservice::LaborCostOptimCrewMgmtSettings,
+    ) -> Self {
+        self.labor_cost_optim_crew_mgmt_settings = Some(labor_cost_optim_crew_mgmt_settings);
+        self
+    }
+    /// Sets `laborCostOptimizationSettings`.
+    #[must_use]
+    pub fn with_labor_cost_optimization_settings(
+        mut self,
+        labor_cost_optimization_settings: crate::metadata::eanducoretimesheetservice::LaborCostOptimizationSettings,
+    ) -> Self {
+        self.labor_cost_optimization_settings = Some(labor_cost_optimization_settings);
+        self
+    }
+    /// Sets `languageSettings`.
+    #[must_use]
+    pub fn with_language_settings(
+        mut self,
+        language_settings: crate::settings::org_settings::LanguageSettings,
+    ) -> Self {
+        self.language_settings = Some(language_settings);
+        self
+    }
+    /// Sets `largeQuotesandOrdersForRlmSettings`.
+    #[must_use]
+    pub fn with_large_quotesand_orders_for_rlm_settings(
+        mut self,
+        large_quotesand_orders_for_rlm_settings: crate::metadata::commercerlmsubscription::LargeQuotesandOrdersForRlmSettings,
+    ) -> Self {
+        self.large_quotesand_orders_for_rlm_settings =
+            Some(large_quotesand_orders_for_rlm_settings);
+        self
+    }
+    /// Sets `leadConfigSettings`.
+    #[must_use]
+    pub fn with_lead_config_settings(
+        mut self,
+        lead_config_settings: crate::settings::org_settings::LeadConfigSettings,
+    ) -> Self {
+        self.lead_config_settings = Some(lead_config_settings);
+        self
+    }
+    /// Sets `leadScoreSettings`.
+    #[must_use]
+    pub fn with_lead_score_settings(
+        mut self,
+        lead_score_settings: crate::settings::org_settings::LeadScoreSettings,
+    ) -> Self {
+        self.lead_score_settings = Some(lead_score_settings);
+        self
+    }
+    /// Sets `licensingSettings`.
+    #[must_use]
+    pub fn with_licensing_settings(
+        mut self,
+        licensing_settings: crate::metadata::licensingsettings::LicensingSettings,
+    ) -> Self {
+        self.licensing_settings = Some(licensing_settings);
+        self
+    }
+    /// Sets `lightningExperienceSettings`.
+    #[must_use]
+    pub fn with_lightning_experience_settings(
+        mut self,
+        lightning_experience_settings: crate::settings::org_settings::LightningExperienceSettings,
+    ) -> Self {
+        self.lightning_experience_settings = Some(lightning_experience_settings);
+        self
+    }
+    /// Sets `liveAgentSettings`.
+    #[must_use]
+    pub fn with_live_agent_settings(
+        mut self,
+        live_agent_settings: crate::settings::org_settings::LiveAgentSettings,
+    ) -> Self {
+        self.live_agent_settings = Some(live_agent_settings);
+        self
+    }
+    /// Sets `liveMessageSettings`.
+    #[must_use]
+    pub fn with_live_message_settings(
+        mut self,
+        live_message_settings: crate::metadata::agentforceforpartnersonwhatsapp::LiveMessageSettings,
+    ) -> Self {
+        self.live_message_settings = Some(live_message_settings);
+        self
+    }
+    /// Sets `logicSettings`.
+    #[must_use]
+    pub fn with_logic_settings(
+        mut self,
+        logic_settings: crate::metadata::fslmpsettingsdeployment::LogicSettings,
+    ) -> Self {
+        self.logic_settings = Some(logic_settings);
+        self
+    }
+    /// Sets `mceTransformationsSettings`.
+    #[must_use]
+    pub fn with_mce_transformations_settings(
+        mut self,
+        mce_transformations_settings: crate::settings::org_settings::MCETransformationsSettings,
+    ) -> Self {
+        self.mce_transformations_settings = Some(mce_transformations_settings);
+        self
+    }
+    /// Sets `macroSettings`.
+    #[must_use]
+    pub fn with_macro_settings(
+        mut self,
+        macro_settings: crate::settings::org_settings::MacroSettings,
+    ) -> Self {
+        self.macro_settings = Some(macro_settings);
+        self
+    }
+    /// Sets `mailMergeSettings`.
+    #[must_use]
+    pub fn with_mail_merge_settings(
+        mut self,
+        mail_merge_settings: crate::settings::org_settings::MailMergeSettings,
+    ) -> Self {
+        self.mail_merge_settings = Some(mail_merge_settings);
+        self
+    }
+    /// Sets `mapReportSettings`.
+    #[must_use]
+    pub fn with_map_report_settings(
+        mut self,
+        map_report_settings: crate::metadata::fslmpsettingsdeployment::MapReportSettings,
+    ) -> Self {
+        self.map_report_settings = Some(map_report_settings);
+        self
+    }
+    /// Sets `mapsAndLocationSettings`.
+    #[must_use]
+    pub fn with_maps_and_location_settings(
+        mut self,
+        maps_and_location_settings: crate::settings::org_settings::MapsAndLocationSettings,
+    ) -> Self {
+        self.maps_and_location_settings = Some(maps_and_location_settings);
+        self
+    }
+    /// Sets `mediaAdSalesSettings`.
+    #[must_use]
+    pub fn with_media_ad_sales_settings(
+        mut self,
+        media_ad_sales_settings: crate::metadata::mediacloud::MediaAdSalesSettings,
+    ) -> Self {
+        self.media_ad_sales_settings = Some(media_ad_sales_settings);
+        self
+    }
+    /// Sets `mediaAgentSettings`.
+    #[must_use]
+    pub fn with_media_agent_settings(
+        mut self,
+        media_agent_settings: crate::metadata::mediacloud::MediaAgentSettings,
+    ) -> Self {
+        self.media_agent_settings = Some(media_agent_settings);
+        self
+    }
+    /// Sets `meetingsSettings`.
+    #[must_use]
+    pub fn with_meetings_settings(
+        mut self,
+        meetings_settings: crate::settings::org_settings::MeetingsSettings,
+    ) -> Self {
+        self.meetings_settings = Some(meetings_settings);
+        self
+    }
+    /// Sets `mfgServiceConsoleSettings`.
+    #[must_use]
+    pub fn with_mfg_service_console_settings(
+        mut self,
+        mfg_service_console_settings: crate::metadata::mfgserviceconsole::MfgServiceConsoleSettings,
+    ) -> Self {
+        self.mfg_service_console_settings = Some(mfg_service_console_settings);
+        self
+    }
+    /// Sets `missionforceLogisticsSettings`.
+    #[must_use]
+    pub fn with_missionforce_logistics_settings(
+        mut self,
+        missionforce_logistics_settings: crate::settings::org_settings::MissionforceLogisticsSettings,
+    ) -> Self {
+        self.missionforce_logistics_settings = Some(missionforce_logistics_settings);
+        self
+    }
+    /// Sets `missionforceSettings`.
+    #[must_use]
+    pub fn with_missionforce_settings(
+        mut self,
+        missionforce_settings: crate::settings::org_settings::MissionforceSettings,
+    ) -> Self {
+        self.missionforce_settings = Some(missionforce_settings);
+        self
+    }
+    /// Sets `mktPlanningOpsSettings`.
+    #[must_use]
+    pub fn with_mkt_planning_ops_settings(
+        mut self,
+        mkt_planning_ops_settings: crate::settings::org_settings::MktPlanningOpsSettings,
+    ) -> Self {
+        self.mkt_planning_ops_settings = Some(mkt_planning_ops_settings);
+        self
+    }
+    /// Sets `mobileSettings`.
+    #[must_use]
+    pub fn with_mobile_settings(
+        mut self,
+        mobile_settings: crate::settings::org_settings::MobileSettings,
+    ) -> Self {
+        self.mobile_settings = Some(mobile_settings);
+        self
+    }
+    /// Sets `msTeamsAppSettings`.
+    #[must_use]
+    pub fn with_ms_teams_app_settings(
+        mut self,
+        ms_teams_app_settings: crate::settings::org_settings::MsTeamsAppSettings,
+    ) -> Self {
+        self.ms_teams_app_settings = Some(ms_teams_app_settings);
+        self
+    }
+    /// Sets `myDomainSettings`.
+    #[must_use]
+    pub fn with_my_domain_settings(
+        mut self,
+        my_domain_settings: crate::settings::org_settings::MyDomainSettings,
+    ) -> Self {
+        self.my_domain_settings = Some(my_domain_settings);
+        self
+    }
+    /// Sets `nameSettings`.
+    #[must_use]
+    pub fn with_name_settings(
+        mut self,
+        name_settings: crate::settings::org_settings::NameSettings,
+    ) -> Self {
+        self.name_settings = Some(name_settings);
+        self
+    }
+    /// Sets `notificationsSettings`.
+    #[must_use]
+    pub fn with_notifications_settings(
+        mut self,
+        notifications_settings: crate::settings::org_settings::NotificationsSettings,
+    ) -> Self {
+        self.notifications_settings = Some(notifications_settings);
+        self
+    }
+    /// Sets `oauthOidcSettings`.
+    #[must_use]
+    pub fn with_oauth_oidc_settings(
+        mut self,
+        oauth_oidc_settings: crate::settings::org_settings::OauthOidcSettings,
+    ) -> Self {
+        self.oauth_oidc_settings = Some(oauth_oidc_settings);
+        self
+    }
+    /// Sets `objectLinkingSettings`.
+    #[must_use]
+    pub fn with_object_linking_settings(
+        mut self,
+        object_linking_settings: crate::settings::org_settings::ObjectLinkingSettings,
+    ) -> Self {
+        self.object_linking_settings = Some(object_linking_settings);
+        self
+    }
+    /// Sets `objectMappingSettings`.
+    #[must_use]
+    pub fn with_object_mapping_settings(
+        mut self,
+        object_mapping_settings: crate::metadata::fslmpsettingsdeployment::ObjectMappingSettings,
+    ) -> Self {
+        self.object_mapping_settings = Some(object_mapping_settings);
+        self
+    }
+    /// Sets `omniChannelPricingSettings`.
+    #[must_use]
+    pub fn with_omni_channel_pricing_settings(
+        mut self,
+        omni_channel_pricing_settings: crate::settings::org_settings::OmniChannelPricingSettings,
+    ) -> Self {
+        self.omni_channel_pricing_settings = Some(omni_channel_pricing_settings);
+        self
+    }
+    /// Sets `omniChannelSettings`.
+    #[must_use]
+    pub fn with_omni_channel_settings(
+        mut self,
+        omni_channel_settings: crate::settings::org_settings::OmniChannelSettings,
+    ) -> Self {
+        self.omni_channel_settings = Some(omni_channel_settings);
+        self
+    }
+    /// Sets `omniStudioSettings`.
+    #[must_use]
+    pub fn with_omni_studio_settings(
+        mut self,
+        omni_studio_settings: crate::settings::org_settings::OmniStudioSettings,
+    ) -> Self {
+        self.omni_studio_settings = Some(omni_studio_settings);
+        self
+    }
+    /// Sets `onlineSalesSettings`.
+    #[must_use]
+    pub fn with_online_sales_settings(
+        mut self,
+        online_sales_settings: crate::settings::org_settings::OnlineSalesSettings,
+    ) -> Self {
+        self.online_sales_settings = Some(online_sales_settings);
+        self
+    }
+    /// Sets `opportunityScoreSettings`.
+    #[must_use]
+    pub fn with_opportunity_score_settings(
+        mut self,
+        opportunity_score_settings: crate::metadata::mediaanalytics::OpportunityScoreSettings,
+    ) -> Self {
+        self.opportunity_score_settings = Some(opportunity_score_settings);
+        self
+    }
+    /// Sets `opportunitySettings`.
+    #[must_use]
+    pub fn with_opportunity_settings(
+        mut self,
+        opportunity_settings: crate::settings::org_settings::OpportunitySettings,
+    ) -> Self {
+        self.opportunity_settings = Some(opportunity_settings);
+        self
+    }
+    /// Sets `optimizationSettings`.
+    #[must_use]
+    pub fn with_optimization_settings(
+        mut self,
+        optimization_settings: crate::metadata::fslmpsettingsdeployment::OptimizationSettings,
+    ) -> Self {
+        self.optimization_settings = Some(optimization_settings);
+        self
+    }
+    /// Sets `orderManagementSettings`.
+    #[must_use]
+    pub fn with_order_management_settings(
+        mut self,
+        order_management_settings: crate::settings::org_settings::OrderManagementSettings,
+    ) -> Self {
+        self.order_management_settings = Some(order_management_settings);
+        self
+    }
+    /// Sets `orderSettings`.
+    #[must_use]
+    pub fn with_order_settings(
+        mut self,
+        order_settings: crate::settings::org_settings::OrderSettings,
+    ) -> Self {
+        self.order_settings = Some(order_settings);
+        self
+    }
+    /// Sets `orgSettings`.
+    #[must_use]
+    pub fn with_org_settings(
+        mut self,
+        org_settings: crate::settings::org_settings::OrgSettings,
+    ) -> Self {
+        self.org_settings = Some(org_settings);
+        self
+    }
+    /// Sets `pardotEinsteinSettings`.
+    #[must_use]
+    pub fn with_pardot_einstein_settings(
+        mut self,
+        pardot_einstein_settings: crate::settings::org_settings::PardotEinsteinSettings,
+    ) -> Self {
+        self.pardot_einstein_settings = Some(pardot_einstein_settings);
+        self
+    }
+    /// Sets `pardotSettings`.
+    #[must_use]
+    pub fn with_pardot_settings(
+        mut self,
+        pardot_settings: crate::settings::org_settings::PardotSettings,
+    ) -> Self {
+        self.pardot_settings = Some(pardot_settings);
+        self
+    }
+    /// Sets `partyDataModelSettings`.
+    #[must_use]
+    pub fn with_party_data_model_settings(
+        mut self,
+        party_data_model_settings: crate::settings::org_settings::PartyDataModelSettings,
+    ) -> Self {
+        self.party_data_model_settings = Some(party_data_model_settings);
+        self
+    }
+    /// Sets `pathAssistantSettings`.
+    #[must_use]
+    pub fn with_path_assistant_settings(
+        mut self,
+        path_assistant_settings: crate::settings::org_settings::PathAssistantSettings,
+    ) -> Self {
+        self.path_assistant_settings = Some(path_assistant_settings);
+        self
+    }
+    /// Sets `paymentsManagementEnabledSettings`.
+    #[must_use]
+    pub fn with_payments_management_enabled_settings(
+        mut self,
+        payments_management_enabled_settings: crate::settings::org_settings::PaymentsManagementEnabledSettings,
+    ) -> Self {
+        self.payments_management_enabled_settings = Some(payments_management_enabled_settings);
+        self
+    }
+    /// Sets `paymentsSettings`.
+    #[must_use]
+    pub fn with_payments_settings(
+        mut self,
+        payments_settings: crate::settings::org_settings::PaymentsSettings,
+    ) -> Self {
+        self.payments_settings = Some(payments_settings);
+        self
+    }
+    /// Sets `paymentsSharingSettings`.
+    #[must_use]
+    pub fn with_payments_sharing_settings(
+        mut self,
+        payments_sharing_settings: crate::metadata::billingadvanced::PaymentsSharingSettings,
+    ) -> Self {
+        self.payments_sharing_settings = Some(payments_sharing_settings);
+        self
+    }
+    /// Sets `paynowStarterUpgradeEnabledSettings`.
+    #[must_use]
+    pub fn with_paynow_starter_upgrade_enabled_settings(
+        mut self,
+        paynow_starter_upgrade_enabled_settings: crate::metadata::easytrialheaderallowed::PaynowStarterUpgradeEnabledSettings,
+    ) -> Self {
+        self.paynow_starter_upgrade_enabled_settings =
+            Some(paynow_starter_upgrade_enabled_settings);
+        self
+    }
+    /// Sets `picklistSettings`.
+    #[must_use]
+    pub fn with_picklist_settings(
+        mut self,
+        picklist_settings: crate::settings::org_settings::PicklistSettings,
+    ) -> Self {
+        self.picklist_settings = Some(picklist_settings);
+        self
+    }
+    /// Sets `platformEncryptionSettings`.
+    #[must_use]
+    pub fn with_platform_encryption_settings(
+        mut self,
+        platform_encryption_settings: crate::settings::org_settings::PlatformEncryptionSettings,
+    ) -> Self {
+        self.platform_encryption_settings = Some(platform_encryption_settings);
+        self
+    }
+    /// Sets `platformEventSettings`.
+    #[must_use]
+    pub fn with_platform_event_settings(
+        mut self,
+        platform_event_settings: crate::settings::org_settings::PlatformEventSettings,
+    ) -> Self {
+        self.platform_event_settings = Some(platform_event_settings);
+        self
+    }
+    /// Sets `platformSlackSettings`.
+    #[must_use]
+    pub fn with_platform_slack_settings(
+        mut self,
+        platform_slack_settings: crate::settings::org_settings::PlatformSlackSettings,
+    ) -> Self {
+        self.platform_slack_settings = Some(platform_slack_settings);
+        self
+    }
+    /// Sets `platformWebIdeSettings`.
+    #[must_use]
+    pub fn with_platform_web_ide_settings(
+        mut self,
+        platform_web_ide_settings: crate::settings::org_settings::PlatformWebIdeSettings,
+    ) -> Self {
+        self.platform_web_ide_settings = Some(platform_web_ide_settings);
+        self
+    }
+    /// Sets `portalsSettings`.
+    #[must_use]
+    pub fn with_portals_settings(
+        mut self,
+        portals_settings: crate::settings::org_settings::PortalsSettings,
+    ) -> Self {
+        self.portals_settings = Some(portals_settings);
+        self
+    }
+    /// Sets `predictionBuilderSettings`.
+    #[must_use]
+    pub fn with_prediction_builder_settings(
+        mut self,
+        prediction_builder_settings: crate::settings::org_settings::PredictionBuilderSettings,
+    ) -> Self {
+        self.prediction_builder_settings = Some(prediction_builder_settings);
+        self
+    }
+    /// Sets `privacyAgentSettings`.
+    #[must_use]
+    pub fn with_privacy_agent_settings(
+        mut self,
+        privacy_agent_settings: crate::settings::org_settings::PrivacyAgentSettings,
+    ) -> Self {
+        self.privacy_agent_settings = Some(privacy_agent_settings);
+        self
+    }
+    /// Sets `privacySettings`.
+    #[must_use]
+    pub fn with_privacy_settings(
+        mut self,
+        privacy_settings: crate::settings::org_settings::PrivacySettings,
+    ) -> Self {
+        self.privacy_settings = Some(privacy_settings);
+        self
+    }
+    /// Sets `prmCoreSettings`.
+    #[must_use]
+    pub fn with_prm_core_settings(
+        mut self,
+        prm_core_settings: crate::settings::org_settings::PrmCoreSettings,
+    ) -> Self {
+        self.prm_core_settings = Some(prm_core_settings);
+        self
+    }
+    /// Sets `productCatalogManagementSettings`.
+    #[must_use]
+    pub fn with_product_catalog_management_settings(
+        mut self,
+        product_catalog_management_settings: crate::metadata::b2bloyaltymanagement::ProductCatalogManagementSettings,
+    ) -> Self {
+        self.product_catalog_management_settings = Some(product_catalog_management_settings);
+        self
+    }
+    /// Sets `productConfiguratorSettings`.
+    #[must_use]
+    pub fn with_product_configurator_settings(
+        mut self,
+        product_configurator_settings: crate::metadata::commercerlmsubscription::ProductConfiguratorSettings,
+    ) -> Self {
+        self.product_configurator_settings = Some(product_configurator_settings);
+        self
+    }
+    /// Sets `productDiscoverySettings`.
+    #[must_use]
+    pub fn with_product_discovery_settings(
+        mut self,
+        product_discovery_settings: crate::settings::org_settings::ProductDiscoverySettings,
+    ) -> Self {
+        self.product_discovery_settings = Some(product_discovery_settings);
+        self
+    }
+    /// Sets `productSettings`.
+    #[must_use]
+    pub fn with_product_settings(
+        mut self,
+        product_settings: crate::settings::org_settings::ProductSettings,
+    ) -> Self {
+        self.product_settings = Some(product_settings);
+        self
+    }
+    /// Sets `purchaseOrderMgmtSettings`.
+    #[must_use]
+    pub fn with_purchase_order_mgmt_settings(
+        mut self,
+        purchase_order_mgmt_settings: crate::settings::org_settings::PurchaseOrderMgmtSettings,
+    ) -> Self {
+        self.purchase_order_mgmt_settings = Some(purchase_order_mgmt_settings);
+        self
+    }
+    /// Sets `qualityManagementSettings`.
+    #[must_use]
+    pub fn with_quality_management_settings(
+        mut self,
+        quality_management_settings: crate::settings::org_settings::QualityManagementSettings,
+    ) -> Self {
+        self.quality_management_settings = Some(quality_management_settings);
+        self
+    }
+    /// Sets `quickTextSettings`.
+    #[must_use]
+    pub fn with_quick_text_settings(
+        mut self,
+        quick_text_settings: crate::settings::org_settings::QuickTextSettings,
+    ) -> Self {
+        self.quick_text_settings = Some(quick_text_settings);
+        self
+    }
+    /// Sets `quoteSettings`.
+    #[must_use]
+    pub fn with_quote_settings(
+        mut self,
+        quote_settings: crate::settings::org_settings::QuoteSettings,
+    ) -> Self {
+        self.quote_settings = Some(quote_settings);
+        self
+    }
+    /// Sets `realTimeEventSettings`.
+    #[must_use]
+    pub fn with_real_time_event_settings(
+        mut self,
+        real_time_event_settings: crate::settings::org_settings::RealTimeEventSettings,
+    ) -> Self {
+        self.real_time_event_settings = Some(real_time_event_settings);
+        self
+    }
+    /// Sets `rebateAndAccrualMgmtAdvncdSettings`.
+    #[must_use]
+    pub fn with_rebate_and_accrual_mgmt_advncd_settings(
+        mut self,
+        rebate_and_accrual_mgmt_advncd_settings: crate::metadata::rebateandaccrualmgmtadvncd::RebateAndAccrualMgmtAdvncdSettings,
+    ) -> Self {
+        self.rebate_and_accrual_mgmt_advncd_settings =
+            Some(rebate_and_accrual_mgmt_advncd_settings);
+        self
+    }
+    /// Sets `recommendationBuilderSettings`.
+    #[must_use]
+    pub fn with_recommendation_builder_settings(
+        mut self,
+        recommendation_builder_settings: crate::settings::org_settings::RecommendationBuilderSettings,
+    ) -> Self {
+        self.recommendation_builder_settings = Some(recommendation_builder_settings);
+        self
+    }
+    /// Sets `recordCompanionSettings`.
+    #[must_use]
+    pub fn with_record_companion_settings(
+        mut self,
+        record_companion_settings: crate::settings::org_settings::RecordCompanionSettings,
+    ) -> Self {
+        self.record_companion_settings = Some(record_companion_settings);
+        self
+    }
+    /// Sets `recordPageSettings`.
+    #[must_use]
+    pub fn with_record_page_settings(
+        mut self,
+        record_page_settings: crate::settings::org_settings::RecordPageSettings,
+    ) -> Self {
+        self.record_page_settings = Some(record_page_settings);
+        self
+    }
+    /// Sets `referralManagementSettings`.
+    #[must_use]
+    pub fn with_referral_management_settings(
+        mut self,
+        referral_management_settings: crate::settings::org_settings::ReferralManagementSettings,
+    ) -> Self {
+        self.referral_management_settings = Some(referral_management_settings);
+        self
+    }
+    /// Sets `referralMarketingSettings`.
+    #[must_use]
+    pub fn with_referral_marketing_settings(
+        mut self,
+        referral_marketing_settings: crate::metadata::referralmarketing::ReferralMarketingSettings,
+    ) -> Self {
+        self.referral_marketing_settings = Some(referral_marketing_settings);
+        self
+    }
+    /// Sets `releaseMgmtSettings`.
+    #[must_use]
+    pub fn with_release_mgmt_settings(
+        mut self,
+        release_mgmt_settings: crate::settings::org_settings::ReleaseMgmtSettings,
+    ) -> Self {
+        self.release_mgmt_settings = Some(release_mgmt_settings);
+        self
+    }
+    /// Sets `retailExecutionSettings`.
+    #[must_use]
+    pub fn with_retail_execution_settings(
+        mut self,
+        retail_execution_settings: crate::settings::org_settings::RetailExecutionSettings,
+    ) -> Self {
+        self.retail_execution_settings = Some(retail_execution_settings);
+        self
+    }
+    /// Sets `revenueManagementSettings`.
+    #[must_use]
+    pub fn with_revenue_management_settings(
+        mut self,
+        revenue_management_settings: crate::metadata::commercerlmsubscription::RevenueManagementSettings,
+    ) -> Self {
+        self.revenue_management_settings = Some(revenue_management_settings);
+        self
+    }
+    /// Sets `riskMgmtSettings`.
+    #[must_use]
+    pub fn with_risk_mgmt_settings(
+        mut self,
+        risk_mgmt_settings: crate::settings::org_settings::RiskMgmtSettings,
+    ) -> Self {
+        self.risk_mgmt_settings = Some(risk_mgmt_settings);
+        self
+    }
+    /// Sets `salesBotsSettings`.
+    #[must_use]
+    pub fn with_sales_bots_settings(
+        mut self,
+        sales_bots_settings: crate::settings::org_settings::SalesBotsSettings,
+    ) -> Self {
+        self.sales_bots_settings = Some(sales_bots_settings);
+        self
+    }
+    /// Sets `salesCloudSurfacesSettings`.
+    #[must_use]
+    pub fn with_sales_cloud_surfaces_settings(
+        mut self,
+        sales_cloud_surfaces_settings: crate::settings::org_settings::SalesCloudSurfacesSettings,
+    ) -> Self {
+        self.sales_cloud_surfaces_settings = Some(sales_cloud_surfaces_settings);
+        self
+    }
+    /// Sets `salesDealAgentSettings`.
+    #[must_use]
+    pub fn with_sales_deal_agent_settings(
+        mut self,
+        sales_deal_agent_settings: crate::metadata::salesaccountmanagement::SalesDealAgentSettings,
+    ) -> Self {
+        self.sales_deal_agent_settings = Some(sales_deal_agent_settings);
+        self
+    }
+    /// Sets `salesEmailAssistantSettings`.
+    #[must_use]
+    pub fn with_sales_email_assistant_settings(
+        mut self,
+        sales_email_assistant_settings: crate::settings::org_settings::SalesEmailAssistantSettings,
+    ) -> Self {
+        self.sales_email_assistant_settings = Some(sales_email_assistant_settings);
+        self
+    }
+    /// Sets `salesWorkQueueSettings`.
+    #[must_use]
+    pub fn with_sales_work_queue_settings(
+        mut self,
+        sales_work_queue_settings: crate::metadata::crmuser::SalesWorkQueueSettings,
+    ) -> Self {
+        self.sales_work_queue_settings = Some(sales_work_queue_settings);
+        self
+    }
+    /// Sets `sandboxSettings`.
+    #[must_use]
+    pub fn with_sandbox_settings(
+        mut self,
+        sandbox_settings: crate::settings::org_settings::SandboxSettings,
+    ) -> Self {
+        self.sandbox_settings = Some(sandbox_settings);
+        self
+    }
+    /// Sets `sceGlobalModelOptOutSettings`.
+    #[must_use]
+    pub fn with_sce_global_model_opt_out_settings(
+        mut self,
+        sce_global_model_opt_out_settings: crate::settings::org_settings::SceGlobalModelOptOutSettings,
+    ) -> Self {
+        self.sce_global_model_opt_out_settings = Some(sce_global_model_opt_out_settings);
+        self
+    }
+    /// Sets `schedulingRecipeSettings`.
+    #[must_use]
+    pub fn with_scheduling_recipe_settings(
+        mut self,
+        scheduling_recipe_settings: crate::metadata::fslmpsettingsdeployment::SchedulingRecipeSettings,
+    ) -> Self {
+        self.scheduling_recipe_settings = Some(scheduling_recipe_settings);
+        self
+    }
+    /// Sets `schemaSettings`.
+    #[must_use]
+    pub fn with_schema_settings(
+        mut self,
+        schema_settings: crate::settings::org_settings::SchemaSettings,
+    ) -> Self {
+        self.schema_settings = Some(schema_settings);
+        self
+    }
+    /// Sets `searchSettings`.
+    #[must_use]
+    pub fn with_search_settings(
+        mut self,
+        search_settings: crate::settings::org_settings::SearchSettings,
+    ) -> Self {
+        self.search_settings = Some(search_settings);
+        self
+    }
+    /// Sets `securityAgentSettings`.
+    #[must_use]
+    pub fn with_security_agent_settings(
+        mut self,
+        security_agent_settings: crate::settings::org_settings::SecurityAgentSettings,
+    ) -> Self {
+        self.security_agent_settings = Some(security_agent_settings);
+        self
+    }
+    /// Sets `securityHubSettings`.
+    #[must_use]
+    pub fn with_security_hub_settings(
+        mut self,
+        security_hub_settings: crate::settings::org_settings::SecurityHubSettings,
+    ) -> Self {
+        self.security_hub_settings = Some(security_hub_settings);
+        self
+    }
+    /// Sets `securitySettings`.
+    #[must_use]
+    pub fn with_security_settings(
+        mut self,
+        security_settings: crate::settings::org_settings::SecuritySettings,
+    ) -> Self {
+        self.security_settings = Some(security_settings);
+        self
+    }
+    /// Sets `selfServiceSettings`.
+    #[must_use]
+    pub fn with_self_service_settings(
+        mut self,
+        self_service_settings: crate::settings::org_settings::SelfServiceSettings,
+    ) -> Self {
+        self.self_service_settings = Some(self_service_settings);
+        self
+    }
+    /// Sets `sequenceServiceSettings`.
+    #[must_use]
+    pub fn with_sequence_service_settings(
+        mut self,
+        sequence_service_settings: crate::metadata::billingadvanced::SequenceServiceSettings,
+    ) -> Self {
+        self.sequence_service_settings = Some(sequence_service_settings);
+        self
+    }
+    /// Sets `serviceAiRecommendationsSettings`.
+    #[must_use]
+    pub fn with_service_ai_recommendations_settings(
+        mut self,
+        service_ai_recommendations_settings: crate::settings::org_settings::ServiceAIRecommendationsSettings,
+    ) -> Self {
+        self.service_ai_recommendations_settings = Some(service_ai_recommendations_settings);
+        self
+    }
+    /// Sets `serviceCatalogSettings`.
+    #[must_use]
+    pub fn with_service_catalog_settings(
+        mut self,
+        service_catalog_settings: crate::settings::org_settings::ServiceCatalogSettings,
+    ) -> Self {
+        self.service_catalog_settings = Some(service_catalog_settings);
+        self
+    }
+    /// Sets `serviceCloudNotificationOrchestratorSettings`.
+    #[must_use]
+    pub fn with_service_cloud_notification_orchestrator_settings(
+        mut self,
+        service_cloud_notification_orchestrator_settings: crate::metadata::multichannelnotificationsfeature::ServiceCloudNotificationOrchestratorSettings,
+    ) -> Self {
+        self.service_cloud_notification_orchestrator_settings =
+            Some(service_cloud_notification_orchestrator_settings);
+        self
+    }
+    /// Sets `serviceCloudVoiceSettings`.
+    #[must_use]
+    pub fn with_service_cloud_voice_settings(
+        mut self,
+        service_cloud_voice_settings: crate::settings::org_settings::ServiceCloudVoiceSettings,
+    ) -> Self {
+        self.service_cloud_voice_settings = Some(service_cloud_voice_settings);
+        self
+    }
+    /// Sets `serviceHamSettings`.
+    #[must_use]
+    pub fn with_service_ham_settings(
+        mut self,
+        service_ham_settings: crate::settings::org_settings::ServiceHamSettings,
+    ) -> Self {
+        self.service_ham_settings = Some(service_ham_settings);
+        self
+    }
+    /// Sets `serviceHeliosSettings`.
+    #[must_use]
+    pub fn with_service_helios_settings(
+        mut self,
+        service_helios_settings: crate::settings::org_settings::ServiceHeliosSettings,
+    ) -> Self {
+        self.service_helios_settings = Some(service_helios_settings);
+        self
+    }
+    /// Sets `serviceIssueManagementSettings`.
+    #[must_use]
+    pub fn with_service_issue_management_settings(
+        mut self,
+        service_issue_management_settings: crate::settings::org_settings::ServiceIssueManagementSettings,
+    ) -> Self {
+        self.service_issue_management_settings = Some(service_issue_management_settings);
+        self
+    }
+    /// Sets `serviceItamSettings`.
+    #[must_use]
+    pub fn with_service_itam_settings(
+        mut self,
+        service_itam_settings: crate::settings::org_settings::ServiceItamSettings,
+    ) -> Self {
+        self.service_itam_settings = Some(service_itam_settings);
+        self
+    }
+    /// Sets `serviceItomSettings`.
+    #[must_use]
+    pub fn with_service_itom_settings(
+        mut self,
+        service_itom_settings: crate::settings::org_settings::ServiceItomSettings,
+    ) -> Self {
+        self.service_itom_settings = Some(service_itom_settings);
+        self
+    }
+    /// Sets `serviceItsmChangeManagementSettings`.
+    #[must_use]
+    pub fn with_service_itsm_change_management_settings(
+        mut self,
+        service_itsm_change_management_settings: crate::settings::org_settings::ServiceItsmChangeManagementSettings,
+    ) -> Self {
+        self.service_itsm_change_management_settings =
+            Some(service_itsm_change_management_settings);
+        self
+    }
+    /// Sets `serviceItsmIntelligenceUddSettings`.
+    #[must_use]
+    pub fn with_service_itsm_intelligence_udd_settings(
+        mut self,
+        service_itsm_intelligence_udd_settings: crate::settings::org_settings::ServiceItsmIntelligenceUddSettings,
+    ) -> Self {
+        self.service_itsm_intelligence_udd_settings = Some(service_itsm_intelligence_udd_settings);
+        self
+    }
+    /// Sets `serviceLegalStatusesSettings`.
+    #[must_use]
+    pub fn with_service_legal_statuses_settings(
+        mut self,
+        service_legal_statuses_settings: crate::metadata::fslmpsettingsdeployment::ServiceLegalStatusesSettings,
+    ) -> Self {
+        self.service_legal_statuses_settings = Some(service_legal_statuses_settings);
+        self
+    }
+    /// Sets `serviceMgmtKnwlgArtclConfigSettings`.
+    #[must_use]
+    pub fn with_service_mgmt_knwlg_artcl_config_settings(
+        mut self,
+        service_mgmt_knwlg_artcl_config_settings: crate::metadata::emergencymanagement::ServiceMgmtKnwlgArtclConfigSettings,
+    ) -> Self {
+        self.service_mgmt_knwlg_artcl_config_settings =
+            Some(service_mgmt_knwlg_artcl_config_settings);
+        self
+    }
+    /// Sets `serviceProcessSettings`.
+    #[must_use]
+    pub fn with_service_process_settings(
+        mut self,
+        service_process_settings: crate::metadata::b2cloyaltymanagementplus::ServiceProcessSettings,
+    ) -> Self {
+        self.service_process_settings = Some(service_process_settings);
+        self
+    }
+    /// Sets `serviceRepAssistantSettings`.
+    #[must_use]
+    pub fn with_service_rep_assistant_settings(
+        mut self,
+        service_rep_assistant_settings: crate::settings::org_settings::ServiceRepAssistantSettings,
+    ) -> Self {
+        self.service_rep_assistant_settings = Some(service_rep_assistant_settings);
+        self
+    }
+    /// Sets `serviceSetupAssistantSettings`.
+    #[must_use]
+    pub fn with_service_setup_assistant_settings(
+        mut self,
+        service_setup_assistant_settings: crate::settings::org_settings::ServiceSetupAssistantSettings,
+    ) -> Self {
+        self.service_setup_assistant_settings = Some(service_setup_assistant_settings);
+        self
+    }
+    /// Sets `setupCopilotSettings`.
+    #[must_use]
+    pub fn with_setup_copilot_settings(
+        mut self,
+        setup_copilot_settings: crate::settings::org_settings::SetupCopilotSettings,
+    ) -> Self {
+        self.setup_copilot_settings = Some(setup_copilot_settings);
+        self
+    }
+    /// Sets `sharingSettings`.
+    #[must_use]
+    pub fn with_sharing_settings(
+        mut self,
+        sharing_settings: crate::settings::org_settings::SharingSettings,
+    ) -> Self {
+        self.sharing_settings = Some(sharing_settings);
+        self
+    }
+    /// Sets `siteSettings`.
+    #[must_use]
+    pub fn with_site_settings(
+        mut self,
+        site_settings: crate::settings::org_settings::SiteSettings,
+    ) -> Self {
+        self.site_settings = Some(site_settings);
+        self
+    }
+    /// Sets `soFieldMappingSettings`.
+    #[must_use]
+    pub fn with_so_field_mapping_settings(
+        mut self,
+        so_field_mapping_settings: crate::metadata::fslmpsettingsdeployment::SoFieldMappingSettings,
+    ) -> Self {
+        self.so_field_mapping_settings = Some(so_field_mapping_settings);
+        self
+    }
+    /// Sets `socialCustomerServiceSettings`.
+    #[must_use]
+    pub fn with_social_customer_service_settings(
+        mut self,
+        social_customer_service_settings: crate::settings::org_settings::SocialCustomerServiceSettings,
+    ) -> Self {
+        self.social_customer_service_settings = Some(social_customer_service_settings);
+        self
+    }
+    /// Sets `sourceTrackingSettings`.
+    #[must_use]
+    pub fn with_source_tracking_settings(
+        mut self,
+        source_tracking_settings: crate::settings::org_settings::SourceTrackingSettings,
+    ) -> Self {
+        self.source_tracking_settings = Some(source_tracking_settings);
+        self
+    }
+    /// Sets `spiffSettings`.
+    #[must_use]
+    pub fn with_spiff_settings(
+        mut self,
+        spiff_settings: crate::settings::org_settings::SpiffSettings,
+    ) -> Self {
+        self.spiff_settings = Some(spiff_settings);
+        self
+    }
+    /// Sets `statisticalDealInsightsSettings`.
+    #[must_use]
+    pub fn with_statistical_deal_insights_settings(
+        mut self,
+        statistical_deal_insights_settings: crate::settings::org_settings::StatisticalDealInsightsSettings,
+    ) -> Self {
+        self.statistical_deal_insights_settings = Some(statistical_deal_insights_settings);
+        self
+    }
+    /// Sets `stockRotationSettings`.
+    #[must_use]
+    pub fn with_stock_rotation_settings(
+        mut self,
+        stock_rotation_settings: crate::metadata::stockrotation::StockRotationSettings,
+    ) -> Self {
+        self.stock_rotation_settings = Some(stock_rotation_settings);
+        self
+    }
+    /// Sets `subscriptionManagementSettings`.
+    #[must_use]
+    pub fn with_subscription_management_settings(
+        mut self,
+        subscription_management_settings: crate::settings::org_settings::SubscriptionManagementSettings,
+    ) -> Self {
+        self.subscription_management_settings = Some(subscription_management_settings);
+        self
+    }
+    /// Sets `surveySettings`.
+    #[must_use]
+    pub fn with_survey_settings(
+        mut self,
+        survey_settings: crate::settings::org_settings::SurveySettings,
+    ) -> Self {
+        self.survey_settings = Some(survey_settings);
+        self
+    }
+    /// Sets `synchronizeSettings`.
+    #[must_use]
+    pub fn with_synchronize_settings(
+        mut self,
+        synchronize_settings: crate::metadata::fslmpsettingsdeployment::SynchronizeSettings,
+    ) -> Self {
+        self.synchronize_settings = Some(synchronize_settings);
+        self
+    }
+    /// Sets `systemNotificationSettings`.
+    #[must_use]
+    pub fn with_system_notification_settings(
+        mut self,
+        system_notification_settings: crate::settings::org_settings::SystemNotificationSettings,
+    ) -> Self {
+        self.system_notification_settings = Some(system_notification_settings);
+        self
+    }
+    /// Sets `territory2Settings`.
+    #[must_use]
+    pub fn with_territory_2_settings(
+        mut self,
+        territory_2_settings: crate::settings::org_settings::Territory2Settings,
+    ) -> Self {
+        self.territory_2_settings = Some(territory_2_settings);
+        self
+    }
+    /// Sets `thunderbirdVoiceSettings`.
+    #[must_use]
+    pub fn with_thunderbird_voice_settings(
+        mut self,
+        thunderbird_voice_settings: crate::settings::org_settings::ThunderbirdVoiceSettings,
+    ) -> Self {
+        self.thunderbird_voice_settings = Some(thunderbird_voice_settings);
+        self
+    }
+    /// Sets `tmfOutboundNotificationSettings`.
+    #[must_use]
+    pub fn with_tmf_outbound_notification_settings(
+        mut self,
+        tmf_outbound_notification_settings: crate::metadata::commscloud::TmfOutboundNotificationSettings,
+    ) -> Self {
+        self.tmf_outbound_notification_settings = Some(tmf_outbound_notification_settings);
+        self
+    }
+    /// Sets `tmshtLaborCostOptimAiSettings`.
+    #[must_use]
+    pub fn with_tmsht_labor_cost_optim_ai_settings(
+        mut self,
+        tmsht_labor_cost_optim_ai_settings: crate::metadata::eanduagentforce::TmshtLaborCostOptimAiSettings,
+    ) -> Self {
+        self.tmsht_labor_cost_optim_ai_settings = Some(tmsht_labor_cost_optim_ai_settings);
+        self
+    }
+    /// Sets `trailheadSettings`.
+    #[must_use]
+    pub fn with_trailhead_settings(
+        mut self,
+        trailhead_settings: crate::settings::org_settings::TrailheadSettings,
+    ) -> Self {
+        self.trailhead_settings = Some(trailhead_settings);
+        self
+    }
+    /// Sets `transactableMarketplacePrivateOfferSettings`.
+    #[must_use]
+    pub fn with_transactable_marketplace_private_offer_settings(
+        mut self,
+        transactable_marketplace_private_offer_settings: crate::settings::org_settings::TransactableMarketplacePrivateOfferSettings,
+    ) -> Self {
+        self.transactable_marketplace_private_offer_settings =
+            Some(transactable_marketplace_private_offer_settings);
+        self
+    }
+    /// Sets `trialOrgSettings`.
+    #[must_use]
+    pub fn with_trial_org_settings(
+        mut self,
+        trial_org_settings: crate::settings::org_settings::TrialOrgSettings,
+    ) -> Self {
+        self.trial_org_settings = Some(trial_org_settings);
+        self
+    }
+    /// Sets `triggerConfigurationsSettings`.
+    #[must_use]
+    pub fn with_trigger_configurations_settings(
+        mut self,
+        trigger_configurations_settings: crate::metadata::fslmpsettingsdeployment::TriggerConfigurationsSettings,
+    ) -> Self {
+        self.trigger_configurations_settings = Some(trigger_configurations_settings);
+        self
+    }
+    /// Sets `uiBundleSettings`.
+    #[must_use]
+    pub fn with_ui_bundle_settings(
+        mut self,
+        ui_bundle_settings: crate::settings::org_settings::UIBundleSettings,
+    ) -> Self {
+        self.ui_bundle_settings = Some(ui_bundle_settings);
+        self
+    }
+    /// Sets `uiWidgetSettings`.
+    #[must_use]
+    pub fn with_ui_widget_settings(
+        mut self,
+        ui_widget_settings: crate::settings::org_settings::UiWidgetSettings,
+    ) -> Self {
+        self.ui_widget_settings = Some(ui_widget_settings);
+        self
+    }
+    /// Sets `unifiedSalesIntelligenceSettings`.
+    #[must_use]
+    pub fn with_unified_sales_intelligence_settings(
+        mut self,
+        unified_sales_intelligence_settings: crate::metadata::dealintelligence::UnifiedSalesIntelligenceSettings,
+    ) -> Self {
+        self.unified_sales_intelligence_settings = Some(unified_sales_intelligence_settings);
+        self
+    }
+    /// Sets `userEngagementSettings`.
+    #[must_use]
+    pub fn with_user_engagement_settings(
+        mut self,
+        user_engagement_settings: crate::settings::org_settings::UserEngagementSettings,
+    ) -> Self {
+        self.user_engagement_settings = Some(user_engagement_settings);
+        self
+    }
+    /// Sets `userInterfaceSettings`.
+    #[must_use]
+    pub fn with_user_interface_settings(
+        mut self,
+        user_interface_settings: crate::settings::org_settings::UserInterfaceSettings,
+    ) -> Self {
+        self.user_interface_settings = Some(user_interface_settings);
+        self
+    }
+    /// Sets `userManagementSettings`.
+    #[must_use]
+    pub fn with_user_management_settings(
+        mut self,
+        user_management_settings: crate::settings::org_settings::UserManagementSettings,
+    ) -> Self {
+        self.user_management_settings = Some(user_management_settings);
+        self
+    }
+    /// Sets `voiceSettings`.
+    #[must_use]
+    pub fn with_voice_settings(
+        mut self,
+        voice_settings: crate::settings::org_settings::VoiceSettings,
+    ) -> Self {
+        self.voice_settings = Some(voice_settings);
+        self
+    }
+    /// Sets `warrantyLifecycleMgmtSettings`.
+    #[must_use]
+    pub fn with_warranty_lifecycle_mgmt_settings(
+        mut self,
+        warranty_lifecycle_mgmt_settings: crate::metadata::claimmgmtfoundation::WarrantyLifecycleMgmtSettings,
+    ) -> Self {
+        self.warranty_lifecycle_mgmt_settings = Some(warranty_lifecycle_mgmt_settings);
+        self
+    }
+    /// Sets `web3Settings`.
+    #[must_use]
+    pub fn with_web_3_settings(
+        mut self,
+        web_3_settings: crate::metadata::nftcloudentities::Web3Settings,
+    ) -> Self {
+        self.web_3_settings = Some(web_3_settings);
+        self
+    }
+    /// Sets `webToXSettings`.
+    #[must_use]
+    pub fn with_web_to_x_settings(
+        mut self,
+        web_to_x_settings: crate::settings::org_settings::WebToXSettings,
+    ) -> Self {
+        self.web_to_x_settings = Some(web_to_x_settings);
+        self
+    }
+    /// Sets `workDotComSettings`.
+    #[must_use]
+    pub fn with_work_dot_com_settings(
+        mut self,
+        work_dot_com_settings: crate::settings::org_settings::WorkDotComSettings,
+    ) -> Self {
+        self.work_dot_com_settings = Some(work_dot_com_settings);
+        self
+    }
+    /// Sets `workforceEngagementSettings`.
+    #[must_use]
+    pub fn with_workforce_engagement_settings(
+        mut self,
+        workforce_engagement_settings: crate::metadata::serviceworkforcemanagement::WorkforceEngagementSettings,
+    ) -> Self {
+        self.workforce_engagement_settings = Some(workforce_engagement_settings);
+        self
+    }
+    /// Sets `workforceManagementSettings`.
+    #[must_use]
+    pub fn with_workforce_management_settings(
+        mut self,
+        workforce_management_settings: crate::settings::org_settings::WorkforceManagementSettings,
+    ) -> Self {
+        self.workforce_management_settings = Some(workforce_management_settings);
+        self
+    }
+    /// Sets `workforceSchedulingSettings`.
+    #[must_use]
+    pub fn with_workforce_scheduling_settings(
+        mut self,
+        workforce_scheduling_settings: crate::settings::org_settings::WorkforceSchedulingSettings,
+    ) -> Self {
+        self.workforce_scheduling_settings = Some(workforce_scheduling_settings);
+        self
+    }
+}
 /// The descriptor of [`ScratchOrgSettings`].
 pub(crate) static SCRATCH_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
     rust_name: "ScratchOrgSettings",

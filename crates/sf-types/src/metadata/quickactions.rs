@@ -26,6 +26,86 @@ pub struct ActionLauncherItemDef {
     )]
     pub version_number: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ActionLauncherItemDef {
+    /// Returns a `ActionLauncherItemDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        identifier: impl Into<String>,
+        item_action_type: ItemActionType,
+        item_category: ItemCategory,
+        item_language: impl Into<String>,
+        master_label: impl Into<String>,
+        sub_type: impl Into<String>,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            identifier: identifier.into(),
+            item_action_type,
+            item_category,
+            item_language: item_language.into(),
+            master_label: master_label.into(),
+            sub_type: sub_type.into(),
+            r#type: r#type.into(),
+            version_number: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `identifier`.
+    #[must_use]
+    pub fn with_identifier(mut self, identifier: impl Into<String>) -> Self {
+        self.identifier = identifier.into();
+        self
+    }
+    /// Sets `itemActionType`.
+    #[must_use]
+    pub fn with_item_action_type(mut self, item_action_type: ItemActionType) -> Self {
+        self.item_action_type = item_action_type;
+        self
+    }
+    /// Sets `itemCategory`.
+    #[must_use]
+    pub fn with_item_category(mut self, item_category: ItemCategory) -> Self {
+        self.item_category = item_category;
+        self
+    }
+    /// Sets `itemLanguage`.
+    #[must_use]
+    pub fn with_item_language(mut self, item_language: impl Into<String>) -> Self {
+        self.item_language = item_language.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `subType`.
+    #[must_use]
+    pub fn with_sub_type(mut self, sub_type: impl Into<String>) -> Self {
+        self.sub_type = sub_type.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: impl Into<String>) -> Self {
+        self.version_number = Some(version_number.into());
+        self
+    }
+}
 /// The descriptor of [`ActionLauncherItemDef`].
 pub(crate) static ACTION_LAUNCHER_ITEM_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -244,6 +324,74 @@ pub struct ActionLinkGroupTemplate {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl ActionLinkGroupTemplate {
+    /// Returns a `ActionLinkGroupTemplate` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        category: PlatformActionGroupCategory,
+        executions_allowed: ActionLinkExecutionsAllowed,
+        name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            action_link_templates: Vec::new(),
+            category,
+            executions_allowed,
+            hours_until_expiration: None,
+            is_published: false,
+            name: name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `actionLinkTemplates`.
+    #[must_use]
+    pub fn with_action_link_templates(
+        mut self,
+        action_link_templates: impl IntoIterator<Item = ActionLinkTemplate>,
+    ) -> Self {
+        self.action_link_templates.extend(action_link_templates);
+        self
+    }
+    /// Sets `category`.
+    #[must_use]
+    pub fn with_category(mut self, category: PlatformActionGroupCategory) -> Self {
+        self.category = category;
+        self
+    }
+    /// Sets `executionsAllowed`.
+    #[must_use]
+    pub fn with_executions_allowed(
+        mut self,
+        executions_allowed: ActionLinkExecutionsAllowed,
+    ) -> Self {
+        self.executions_allowed = executions_allowed;
+        self
+    }
+    /// Sets `hoursUntilExpiration`.
+    #[must_use]
+    pub fn with_hours_until_expiration(mut self, hours_until_expiration: i32) -> Self {
+        self.hours_until_expiration = Some(hours_until_expiration);
+        self
+    }
+    /// Sets `isPublished`.
+    #[must_use]
+    pub fn with_is_published(mut self, is_published: bool) -> Self {
+        self.is_published = is_published;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`ActionLinkGroupTemplate`].
 pub(crate) static ACTION_LINK_GROUP_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -458,6 +606,106 @@ pub struct ActionLinkTemplate {
     pub user_alias: Option<String>,
     #[serde(rename = "userVisibility")]
     pub user_visibility: ActionLinkUserVisibility,
+}
+#[cfg(feature = "builders")]
+impl ActionLinkTemplate {
+    /// Returns a `ActionLinkTemplate` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        action_url: impl Into<String>,
+        label_key: impl Into<String>,
+        link_type: ActionLinkType,
+        method: ActionLinkHttpMethod,
+        position: i32,
+        user_visibility: ActionLinkUserVisibility,
+    ) -> Self {
+        Self {
+            action_url: action_url.into(),
+            headers: None,
+            is_confirmation_required: false,
+            is_group_default: false,
+            label: None,
+            label_key: label_key.into(),
+            link_type,
+            method,
+            position,
+            request_body: None,
+            user_alias: None,
+            user_visibility,
+        }
+    }
+    /// Sets `actionUrl`.
+    #[must_use]
+    pub fn with_action_url(mut self, action_url: impl Into<String>) -> Self {
+        self.action_url = action_url.into();
+        self
+    }
+    /// Sets `headers`.
+    #[must_use]
+    pub fn with_headers(mut self, headers: impl Into<String>) -> Self {
+        self.headers = Some(headers.into());
+        self
+    }
+    /// Sets `isConfirmationRequired`.
+    #[must_use]
+    pub fn with_is_confirmation_required(mut self, is_confirmation_required: bool) -> Self {
+        self.is_confirmation_required = is_confirmation_required;
+        self
+    }
+    /// Sets `isGroupDefault`.
+    #[must_use]
+    pub fn with_is_group_default(mut self, is_group_default: bool) -> Self {
+        self.is_group_default = is_group_default;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `labelKey`.
+    #[must_use]
+    pub fn with_label_key(mut self, label_key: impl Into<String>) -> Self {
+        self.label_key = label_key.into();
+        self
+    }
+    /// Sets `linkType`.
+    #[must_use]
+    pub fn with_link_type(mut self, link_type: ActionLinkType) -> Self {
+        self.link_type = link_type;
+        self
+    }
+    /// Sets `method`.
+    #[must_use]
+    pub fn with_method(mut self, method: ActionLinkHttpMethod) -> Self {
+        self.method = method;
+        self
+    }
+    /// Sets `position`.
+    #[must_use]
+    pub fn with_position(mut self, position: i32) -> Self {
+        self.position = position;
+        self
+    }
+    /// Sets `requestBody`.
+    #[must_use]
+    pub fn with_request_body(mut self, request_body: impl Into<String>) -> Self {
+        self.request_body = Some(request_body.into());
+        self
+    }
+    /// Sets `userAlias`.
+    #[must_use]
+    pub fn with_user_alias(mut self, user_alias: impl Into<String>) -> Self {
+        self.user_alias = Some(user_alias.into());
+        self
+    }
+    /// Sets `userVisibility`.
+    #[must_use]
+    pub fn with_user_visibility(mut self, user_visibility: ActionLinkUserVisibility) -> Self {
+        self.user_visibility = user_visibility;
+        self
+    }
 }
 /// The descriptor of [`ActionLinkTemplate`].
 pub(crate) static ACTION_LINK_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -836,6 +1084,36 @@ pub struct FieldOverride {
     )]
     pub literal_value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FieldOverride {
+    /// Returns a `FieldOverride` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field: impl Into<String>) -> Self {
+        Self {
+            field: field.into(),
+            formula: None,
+            literal_value: None,
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `formula`.
+    #[must_use]
+    pub fn with_formula(mut self, formula: impl Into<String>) -> Self {
+        self.formula = Some(formula.into());
+        self
+    }
+    /// Sets `literalValue`.
+    #[must_use]
+    pub fn with_literal_value(mut self, literal_value: impl Into<String>) -> Self {
+        self.literal_value = Some(literal_value.into());
+        self
+    }
+}
 /// The descriptor of [`FieldOverride`].
 pub(crate) static FIELD_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1202,6 +1480,199 @@ pub struct QuickAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub width: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl QuickAction {
+    /// Returns a `QuickAction` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(r#type: QuickActionType) -> Self {
+        Self {
+            full_name: None,
+            action_subtype: None,
+            canvas: None,
+            description: None,
+            field_overrides: Vec::new(),
+            flexi_page: None,
+            flow_definition: None,
+            height: None,
+            icon: None,
+            is_protected: None,
+            label: None,
+            lightning_component: None,
+            lightning_web_component: None,
+            modal_size: None,
+            options_create_feed_item: false,
+            page: None,
+            quick_action_layout: None,
+            quick_action_send_email_options: None,
+            standard_label: None,
+            success_message: None,
+            target_object: None,
+            target_parent_field: None,
+            target_record_type: None,
+            r#type,
+            width: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `actionSubtype`.
+    #[must_use]
+    pub fn with_action_subtype(mut self, action_subtype: ActionSubtype) -> Self {
+        self.action_subtype = Some(action_subtype);
+        self
+    }
+    /// Sets `canvas`.
+    #[must_use]
+    pub fn with_canvas(mut self, canvas: impl Into<String>) -> Self {
+        self.canvas = Some(canvas.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `fieldOverrides`.
+    #[must_use]
+    pub fn with_field_overrides(
+        mut self,
+        field_overrides: impl IntoIterator<Item = FieldOverride>,
+    ) -> Self {
+        self.field_overrides.extend(field_overrides);
+        self
+    }
+    /// Sets `flexiPage`.
+    #[must_use]
+    pub fn with_flexi_page(mut self, flexi_page: impl Into<String>) -> Self {
+        self.flexi_page = Some(flexi_page.into());
+        self
+    }
+    /// Sets `flowDefinition`.
+    #[must_use]
+    pub fn with_flow_definition(mut self, flow_definition: impl Into<String>) -> Self {
+        self.flow_definition = Some(flow_definition.into());
+        self
+    }
+    /// Sets `height`.
+    #[must_use]
+    pub fn with_height(mut self, height: i32) -> Self {
+        self.height = Some(height);
+        self
+    }
+    /// Sets `icon`.
+    #[must_use]
+    pub fn with_icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = Some(icon.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `lightningComponent`.
+    #[must_use]
+    pub fn with_lightning_component(mut self, lightning_component: impl Into<String>) -> Self {
+        self.lightning_component = Some(lightning_component.into());
+        self
+    }
+    /// Sets `lightningWebComponent`.
+    #[must_use]
+    pub fn with_lightning_web_component(
+        mut self,
+        lightning_web_component: impl Into<String>,
+    ) -> Self {
+        self.lightning_web_component = Some(lightning_web_component.into());
+        self
+    }
+    /// Sets `modalSize`.
+    #[must_use]
+    pub fn with_modal_size(mut self, modal_size: QuickActionModalSize) -> Self {
+        self.modal_size = Some(modal_size);
+        self
+    }
+    /// Sets `optionsCreateFeedItem`.
+    #[must_use]
+    pub fn with_options_create_feed_item(mut self, options_create_feed_item: bool) -> Self {
+        self.options_create_feed_item = options_create_feed_item;
+        self
+    }
+    /// Sets `page`.
+    #[must_use]
+    pub fn with_page(mut self, page: impl Into<String>) -> Self {
+        self.page = Some(page.into());
+        self
+    }
+    /// Sets `quickActionLayout`.
+    #[must_use]
+    pub fn with_quick_action_layout(mut self, quick_action_layout: QuickActionLayout) -> Self {
+        self.quick_action_layout = Some(quick_action_layout);
+        self
+    }
+    /// Sets `quickActionSendEmailOptions`.
+    #[must_use]
+    pub fn with_quick_action_send_email_options(
+        mut self,
+        quick_action_send_email_options: QuickActionSendEmailOptions,
+    ) -> Self {
+        self.quick_action_send_email_options = Some(quick_action_send_email_options);
+        self
+    }
+    /// Sets `standardLabel`.
+    #[must_use]
+    pub fn with_standard_label(mut self, standard_label: QuickActionLabel) -> Self {
+        self.standard_label = Some(standard_label);
+        self
+    }
+    /// Sets `successMessage`.
+    #[must_use]
+    pub fn with_success_message(mut self, success_message: impl Into<String>) -> Self {
+        self.success_message = Some(success_message.into());
+        self
+    }
+    /// Sets `targetObject`.
+    #[must_use]
+    pub fn with_target_object(mut self, target_object: crate::text::ObjectName) -> Self {
+        self.target_object = Some(target_object);
+        self
+    }
+    /// Sets `targetParentField`.
+    #[must_use]
+    pub fn with_target_parent_field(mut self, target_parent_field: impl Into<String>) -> Self {
+        self.target_parent_field = Some(target_parent_field.into());
+        self
+    }
+    /// Sets `targetRecordType`.
+    #[must_use]
+    pub fn with_target_record_type(mut self, target_record_type: impl Into<String>) -> Self {
+        self.target_record_type = Some(target_record_type.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: QuickActionType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `width`.
+    #[must_use]
+    pub fn with_width(mut self, width: i32) -> Self {
+        self.width = Some(width);
+        self
+    }
 }
 /// The descriptor of [`QuickAction`].
 pub(crate) static QUICK_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1744,6 +2215,36 @@ pub struct QuickActionLayout {
     #[serde(rename = "quickActionLayoutColumns", default)]
     pub quick_action_layout_columns: Vec<QuickActionLayoutColumn>,
 }
+#[cfg(feature = "builders")]
+impl QuickActionLayout {
+    /// Returns a `QuickActionLayout` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(layout_section_style: crate::common::LayoutSectionStyle) -> Self {
+        Self {
+            layout_section_style,
+            quick_action_layout_columns: Vec::new(),
+        }
+    }
+    /// Sets `layoutSectionStyle`.
+    #[must_use]
+    pub fn with_layout_section_style(
+        mut self,
+        layout_section_style: crate::common::LayoutSectionStyle,
+    ) -> Self {
+        self.layout_section_style = layout_section_style;
+        self
+    }
+    /// Adds to `quickActionLayoutColumns`.
+    #[must_use]
+    pub fn with_quick_action_layout_columns(
+        mut self,
+        quick_action_layout_columns: impl IntoIterator<Item = QuickActionLayoutColumn>,
+    ) -> Self {
+        self.quick_action_layout_columns
+            .extend(quick_action_layout_columns);
+        self
+    }
+}
 /// The descriptor of [`QuickActionLayout`].
 pub(crate) static QUICK_ACTION_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1789,6 +2290,24 @@ impl crate::descriptor::Described for QuickActionLayout {
 pub struct QuickActionLayoutColumn {
     #[serde(rename = "quickActionLayoutItems", default)]
     pub quick_action_layout_items: Vec<QuickActionLayoutItem>,
+}
+#[cfg(feature = "builders")]
+impl QuickActionLayoutColumn {
+    /// Returns a `QuickActionLayoutColumn` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `quickActionLayoutItems`.
+    #[must_use]
+    pub fn with_quick_action_layout_items(
+        mut self,
+        quick_action_layout_items: impl IntoIterator<Item = QuickActionLayoutItem>,
+    ) -> Self {
+        self.quick_action_layout_items
+            .extend(quick_action_layout_items);
+        self
+    }
 }
 /// The descriptor of [`QuickActionLayoutColumn`].
 pub(crate) static QUICK_ACTION_LAYOUT_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1837,6 +2356,32 @@ pub struct QuickActionLayoutItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub ui_behavior: Option<crate::common::UiBehavior>,
+}
+#[cfg(feature = "builders")]
+impl QuickActionLayoutItem {
+    /// Returns a `QuickActionLayoutItem` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `emptySpace`.
+    #[must_use]
+    pub fn with_empty_space(mut self, empty_space: bool) -> Self {
+        self.empty_space = Some(empty_space);
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = Some(field.into());
+        self
+    }
+    /// Sets `uiBehavior`.
+    #[must_use]
+    pub fn with_ui_behavior(mut self, ui_behavior: crate::common::UiBehavior) -> Self {
+        self.ui_behavior = Some(ui_behavior);
+        self
+    }
 }
 /// The descriptor of [`QuickActionLayoutItem`].
 pub(crate) static QUICK_ACTION_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1966,6 +2511,32 @@ pub struct QuickActionSendEmailOptions {
     pub default_email_template_name: Option<String>,
     #[serde(rename = "ignoreDefaultEmailTemplateSubject", default)]
     pub ignore_default_email_template_subject: bool,
+}
+#[cfg(feature = "builders")]
+impl QuickActionSendEmailOptions {
+    /// Returns a `QuickActionSendEmailOptions` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `defaultEmailTemplateName`.
+    #[must_use]
+    pub fn with_default_email_template_name(
+        mut self,
+        default_email_template_name: impl Into<String>,
+    ) -> Self {
+        self.default_email_template_name = Some(default_email_template_name.into());
+        self
+    }
+    /// Sets `ignoreDefaultEmailTemplateSubject`.
+    #[must_use]
+    pub fn with_ignore_default_email_template_subject(
+        mut self,
+        ignore_default_email_template_subject: bool,
+    ) -> Self {
+        self.ignore_default_email_template_subject = ignore_default_email_template_subject;
+        self
+    }
 }
 /// The descriptor of [`QuickActionSendEmailOptions`].
 pub(crate) static QUICK_ACTION_SEND_EMAIL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

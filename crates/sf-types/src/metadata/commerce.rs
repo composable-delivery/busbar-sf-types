@@ -37,6 +37,70 @@ pub struct GatewayProviderPaymentMethodType {
     )]
     pub record_type: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl GatewayProviderPaymentMethodType {
+    /// Returns a `GatewayProviderPaymentMethodType` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            comments: None,
+            gtwy_provider_payment_method_type: None,
+            master_label: master_label.into(),
+            payment_gateway_provider: None,
+            payment_method_type: None,
+            record_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `comments`.
+    #[must_use]
+    pub fn with_comments(mut self, comments: impl Into<String>) -> Self {
+        self.comments = Some(comments.into());
+        self
+    }
+    /// Sets `gtwyProviderPaymentMethodType`.
+    #[must_use]
+    pub fn with_gtwy_provider_payment_method_type(
+        mut self,
+        gtwy_provider_payment_method_type: impl Into<String>,
+    ) -> Self {
+        self.gtwy_provider_payment_method_type = Some(gtwy_provider_payment_method_type.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `paymentGatewayProvider`.
+    #[must_use]
+    pub fn with_payment_gateway_provider(
+        mut self,
+        payment_gateway_provider: impl Into<String>,
+    ) -> Self {
+        self.payment_gateway_provider = Some(payment_gateway_provider.into());
+        self
+    }
+    /// Sets `paymentMethodType`.
+    #[must_use]
+    pub fn with_payment_method_type(mut self, payment_method_type: impl Into<String>) -> Self {
+        self.payment_method_type = Some(payment_method_type.into());
+        self
+    }
+    /// Sets `recordType`.
+    #[must_use]
+    pub fn with_record_type(mut self, record_type: impl Into<String>) -> Self {
+        self.record_type = Some(record_type.into());
+        self
+    }
+}
 /// The descriptor of [`GatewayProviderPaymentMethodType`].
 pub(crate) static GATEWAY_PROVIDER_PAYMENT_METHOD_TYPE_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -288,6 +352,63 @@ pub struct PaymentGatewayProvider {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl PaymentGatewayProvider {
+    /// Returns a `PaymentGatewayProvider` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        idempotency_supported: IdempotencySupportStatus,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            apex_adapter: None,
+            comments: None,
+            gateway_type: None,
+            idempotency_supported,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `apexAdapter`.
+    #[must_use]
+    pub fn with_apex_adapter(mut self, apex_adapter: impl Into<String>) -> Self {
+        self.apex_adapter = Some(apex_adapter.into());
+        self
+    }
+    /// Sets `comments`.
+    #[must_use]
+    pub fn with_comments(mut self, comments: impl Into<String>) -> Self {
+        self.comments = Some(comments.into());
+        self
+    }
+    /// Sets `gatewayType`.
+    #[must_use]
+    pub fn with_gateway_type(mut self, gateway_type: GatewayType) -> Self {
+        self.gateway_type = Some(gateway_type);
+        self
+    }
+    /// Sets `idempotencySupported`.
+    #[must_use]
+    pub fn with_idempotency_supported(
+        mut self,
+        idempotency_supported: IdempotencySupportStatus,
+    ) -> Self {
+        self.idempotency_supported = idempotency_supported;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`PaymentGatewayProvider`].
 pub(crate) static PAYMENT_GATEWAY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -388,6 +509,32 @@ pub struct ProductFamilyUsage {
     pub full_name: Option<String>,
     #[serde(rename = "productFamilyUsageType")]
     pub product_family_usage_type: ProductFamilyUsageType,
+}
+#[cfg(feature = "builders")]
+impl ProductFamilyUsage {
+    /// Returns a `ProductFamilyUsage` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(product_family_usage_type: ProductFamilyUsageType) -> Self {
+        Self {
+            full_name: None,
+            product_family_usage_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `productFamilyUsageType`.
+    #[must_use]
+    pub fn with_product_family_usage_type(
+        mut self,
+        product_family_usage_type: ProductFamilyUsageType,
+    ) -> Self {
+        self.product_family_usage_type = product_family_usage_type;
+        self
+    }
 }
 /// The descriptor of [`ProductFamilyUsage`].
 pub(crate) static PRODUCT_FAMILY_USAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

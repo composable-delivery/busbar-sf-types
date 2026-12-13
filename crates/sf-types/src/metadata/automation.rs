@@ -304,6 +304,23 @@ pub struct ApprovalAction {
     #[serde(rename = "action", default)]
     pub action: Vec<crate::common::WorkflowActionReference>,
 }
+#[cfg(feature = "builders")]
+impl ApprovalAction {
+    /// Returns a `ApprovalAction` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `action`.
+    #[must_use]
+    pub fn with_action(
+        mut self,
+        action: impl IntoIterator<Item = crate::common::WorkflowActionReference>,
+    ) -> Self {
+        self.action.extend(action);
+        self
+    }
+}
 /// The descriptor of [`ApprovalAction`].
 pub(crate) static APPROVAL_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -344,6 +361,35 @@ pub struct ApprovalEntryCriteria {
     pub criteria_items: Vec<crate::common::FilterItem>,
     #[serde(rename = "formula", default, skip_serializing_if = "Option::is_none")]
     pub formula: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ApprovalEntryCriteria {
+    /// Returns a `ApprovalEntryCriteria` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `booleanFilter`.
+    #[must_use]
+    pub fn with_boolean_filter(mut self, boolean_filter: impl Into<String>) -> Self {
+        self.boolean_filter = Some(boolean_filter.into());
+        self
+    }
+    /// Adds to `criteriaItems`.
+    #[must_use]
+    pub fn with_criteria_items(
+        mut self,
+        criteria_items: impl IntoIterator<Item = crate::common::FilterItem>,
+    ) -> Self {
+        self.criteria_items.extend(criteria_items);
+        self
+    }
+    /// Sets `formula`.
+    #[must_use]
+    pub fn with_formula(mut self, formula: impl Into<String>) -> Self {
+        self.formula = Some(formula.into());
+        self
+    }
 }
 /// The descriptor of [`ApprovalEntryCriteria`].
 pub(crate) static APPROVAL_ENTRY_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -402,6 +448,20 @@ impl crate::descriptor::Described for ApprovalEntryCriteria {
 pub struct ApprovalPageField {
     #[serde(rename = "field", default)]
     pub field: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl ApprovalPageField {
+    /// Returns a `ApprovalPageField` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.field.extend(field.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`ApprovalPageField`].
 pub(crate) static APPROVAL_PAGE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -548,6 +608,181 @@ pub struct ApprovalProcess {
         skip_serializing_if = "Option::is_none"
     )]
     pub show_approval_history: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ApprovalProcess {
+    /// Returns a `ApprovalProcess` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, record_editability: RecordEditabilityType) -> Self {
+        Self {
+            full_name: None,
+            active: false,
+            allow_recall: None,
+            allowed_submitters: Vec::new(),
+            approval_page_fields: None,
+            approval_step: Vec::new(),
+            description: None,
+            email_template: None,
+            enable_mobile_device_access: None,
+            entry_criteria: None,
+            final_approval_actions: None,
+            final_approval_record_lock: None,
+            final_rejection_actions: None,
+            final_rejection_record_lock: None,
+            initial_submission_actions: None,
+            label: label.into(),
+            next_automated_approver: None,
+            post_template: None,
+            process_order: None,
+            recall_actions: None,
+            record_editability,
+            show_approval_history: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `allowRecall`.
+    #[must_use]
+    pub fn with_allow_recall(mut self, allow_recall: bool) -> Self {
+        self.allow_recall = Some(allow_recall);
+        self
+    }
+    /// Adds to `allowedSubmitters`.
+    #[must_use]
+    pub fn with_allowed_submitters(
+        mut self,
+        allowed_submitters: impl IntoIterator<Item = ApprovalSubmitter>,
+    ) -> Self {
+        self.allowed_submitters.extend(allowed_submitters);
+        self
+    }
+    /// Sets `approvalPageFields`.
+    #[must_use]
+    pub fn with_approval_page_fields(mut self, approval_page_fields: ApprovalPageField) -> Self {
+        self.approval_page_fields = Some(approval_page_fields);
+        self
+    }
+    /// Adds to `approvalStep`.
+    #[must_use]
+    pub fn with_approval_step(
+        mut self,
+        approval_step: impl IntoIterator<Item = ApprovalStep>,
+    ) -> Self {
+        self.approval_step.extend(approval_step);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `emailTemplate`.
+    #[must_use]
+    pub fn with_email_template(mut self, email_template: impl Into<String>) -> Self {
+        self.email_template = Some(email_template.into());
+        self
+    }
+    /// Sets `enableMobileDeviceAccess`.
+    #[must_use]
+    pub fn with_enable_mobile_device_access(mut self, enable_mobile_device_access: bool) -> Self {
+        self.enable_mobile_device_access = Some(enable_mobile_device_access);
+        self
+    }
+    /// Sets `entryCriteria`.
+    #[must_use]
+    pub fn with_entry_criteria(mut self, entry_criteria: ApprovalEntryCriteria) -> Self {
+        self.entry_criteria = Some(entry_criteria);
+        self
+    }
+    /// Sets `finalApprovalActions`.
+    #[must_use]
+    pub fn with_final_approval_actions(mut self, final_approval_actions: ApprovalAction) -> Self {
+        self.final_approval_actions = Some(final_approval_actions);
+        self
+    }
+    /// Sets `finalApprovalRecordLock`.
+    #[must_use]
+    pub fn with_final_approval_record_lock(mut self, final_approval_record_lock: bool) -> Self {
+        self.final_approval_record_lock = Some(final_approval_record_lock);
+        self
+    }
+    /// Sets `finalRejectionActions`.
+    #[must_use]
+    pub fn with_final_rejection_actions(mut self, final_rejection_actions: ApprovalAction) -> Self {
+        self.final_rejection_actions = Some(final_rejection_actions);
+        self
+    }
+    /// Sets `finalRejectionRecordLock`.
+    #[must_use]
+    pub fn with_final_rejection_record_lock(mut self, final_rejection_record_lock: bool) -> Self {
+        self.final_rejection_record_lock = Some(final_rejection_record_lock);
+        self
+    }
+    /// Sets `initialSubmissionActions`.
+    #[must_use]
+    pub fn with_initial_submission_actions(
+        mut self,
+        initial_submission_actions: ApprovalAction,
+    ) -> Self {
+        self.initial_submission_actions = Some(initial_submission_actions);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `nextAutomatedApprover`.
+    #[must_use]
+    pub fn with_next_automated_approver(
+        mut self,
+        next_automated_approver: NextAutomatedApprover,
+    ) -> Self {
+        self.next_automated_approver = Some(next_automated_approver);
+        self
+    }
+    /// Sets `postTemplate`.
+    #[must_use]
+    pub fn with_post_template(mut self, post_template: impl Into<String>) -> Self {
+        self.post_template = Some(post_template.into());
+        self
+    }
+    /// Sets `processOrder`.
+    #[must_use]
+    pub fn with_process_order(mut self, process_order: i32) -> Self {
+        self.process_order = Some(process_order);
+        self
+    }
+    /// Sets `recallActions`.
+    #[must_use]
+    pub fn with_recall_actions(mut self, recall_actions: ApprovalAction) -> Self {
+        self.recall_actions = Some(recall_actions);
+        self
+    }
+    /// Sets `recordEditability`.
+    #[must_use]
+    pub fn with_record_editability(mut self, record_editability: RecordEditabilityType) -> Self {
+        self.record_editability = record_editability;
+        self
+    }
+    /// Sets `showApprovalHistory`.
+    #[must_use]
+    pub fn with_show_approval_history(mut self, show_approval_history: bool) -> Self {
+        self.show_approval_history = Some(show_approval_history);
+        self
+    }
 }
 /// The descriptor of [`ApprovalProcess`].
 pub(crate) static APPROVAL_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -869,6 +1104,89 @@ pub struct ApprovalStep {
     )]
     pub rejection_actions: Option<ApprovalAction>,
 }
+#[cfg(feature = "builders")]
+impl ApprovalStep {
+    /// Returns a `ApprovalStep` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        assigned_approver: ApprovalStepApprover,
+        label: impl Into<String>,
+        name: impl Into<String>,
+    ) -> Self {
+        Self {
+            allow_delegate: None,
+            approval_actions: None,
+            assigned_approver,
+            description: None,
+            entry_criteria: None,
+            if_criteria_not_met: None,
+            label: label.into(),
+            name: name.into(),
+            reject_behavior: None,
+            rejection_actions: None,
+        }
+    }
+    /// Sets `allowDelegate`.
+    #[must_use]
+    pub fn with_allow_delegate(mut self, allow_delegate: bool) -> Self {
+        self.allow_delegate = Some(allow_delegate);
+        self
+    }
+    /// Sets `approvalActions`.
+    #[must_use]
+    pub fn with_approval_actions(mut self, approval_actions: ApprovalAction) -> Self {
+        self.approval_actions = Some(approval_actions);
+        self
+    }
+    /// Sets `assignedApprover`.
+    #[must_use]
+    pub fn with_assigned_approver(mut self, assigned_approver: ApprovalStepApprover) -> Self {
+        self.assigned_approver = assigned_approver;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `entryCriteria`.
+    #[must_use]
+    pub fn with_entry_criteria(mut self, entry_criteria: ApprovalEntryCriteria) -> Self {
+        self.entry_criteria = Some(entry_criteria);
+        self
+    }
+    /// Sets `ifCriteriaNotMet`.
+    #[must_use]
+    pub fn with_if_criteria_not_met(mut self, if_criteria_not_met: StepCriteriaNotMetType) -> Self {
+        self.if_criteria_not_met = Some(if_criteria_not_met);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `rejectBehavior`.
+    #[must_use]
+    pub fn with_reject_behavior(mut self, reject_behavior: ApprovalStepRejectBehavior) -> Self {
+        self.reject_behavior = Some(reject_behavior);
+        self
+    }
+    /// Sets `rejectionActions`.
+    #[must_use]
+    pub fn with_rejection_actions(mut self, rejection_actions: ApprovalAction) -> Self {
+        self.rejection_actions = Some(rejection_actions);
+        self
+    }
+}
 /// The descriptor of [`ApprovalStep`].
 pub(crate) static APPROVAL_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1010,6 +1328,26 @@ pub struct ApprovalStepApprover {
     )]
     pub when_multiple_approvers: Option<RoutingType>,
 }
+#[cfg(feature = "builders")]
+impl ApprovalStepApprover {
+    /// Returns a `ApprovalStepApprover` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `approver`.
+    #[must_use]
+    pub fn with_approver(mut self, approver: impl IntoIterator<Item = Approver>) -> Self {
+        self.approver.extend(approver);
+        self
+    }
+    /// Sets `whenMultipleApprovers`.
+    #[must_use]
+    pub fn with_when_multiple_approvers(mut self, when_multiple_approvers: RoutingType) -> Self {
+        self.when_multiple_approvers = Some(when_multiple_approvers);
+        self
+    }
+}
 /// The descriptor of [`ApprovalStepApprover`].
 pub(crate) static APPROVAL_STEP_APPROVER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1057,6 +1395,20 @@ pub struct ApprovalStepRejectBehavior {
     #[serde(rename = "type")]
     pub r#type: StepRejectBehaviorType,
 }
+#[cfg(feature = "builders")]
+impl ApprovalStepRejectBehavior {
+    /// Returns a `ApprovalStepRejectBehavior` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: StepRejectBehaviorType) -> Self {
+        Self { r#type }
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: StepRejectBehaviorType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`ApprovalStepRejectBehavior`].
 pub(crate) static APPROVAL_STEP_REJECT_BEHAVIOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1092,6 +1444,29 @@ pub struct ApprovalSubmitter {
     pub submitter: Option<String>,
     #[serde(rename = "type")]
     pub r#type: ProcessSubmitterType,
+}
+#[cfg(feature = "builders")]
+impl ApprovalSubmitter {
+    /// Returns a `ApprovalSubmitter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: ProcessSubmitterType) -> Self {
+        Self {
+            submitter: None,
+            r#type,
+        }
+    }
+    /// Sets `submitter`.
+    #[must_use]
+    pub fn with_submitter(mut self, submitter: impl Into<String>) -> Self {
+        self.submitter = Some(submitter.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ProcessSubmitterType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`ApprovalSubmitter`].
 pub(crate) static APPROVAL_SUBMITTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1140,6 +1515,26 @@ pub struct Approver {
     pub name: Option<String>,
     #[serde(rename = "type")]
     pub r#type: NextOwnerType,
+}
+#[cfg(feature = "builders")]
+impl Approver {
+    /// Returns a `Approver` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: NextOwnerType) -> Self {
+        Self { name: None, r#type }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: NextOwnerType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`Approver`].
 pub(crate) static APPROVER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1258,6 +1653,32 @@ pub struct AssignmentRule {
     #[serde(rename = "ruleEntry", default)]
     pub rule_entry: Vec<RuleEntry>,
 }
+#[cfg(feature = "builders")]
+impl AssignmentRule {
+    /// Returns a `AssignmentRule` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = Some(active);
+        self
+    }
+    /// Adds to `ruleEntry`.
+    #[must_use]
+    pub fn with_rule_entry(mut self, rule_entry: impl IntoIterator<Item = RuleEntry>) -> Self {
+        self.rule_entry.extend(rule_entry);
+        self
+    }
+}
 /// The descriptor of [`AssignmentRule`].
 pub(crate) static ASSIGNMENT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1328,6 +1749,29 @@ pub struct AssignmentRules {
     #[serde(rename = "assignmentRule", default)]
     pub assignment_rule: Vec<AssignmentRule>,
 }
+#[cfg(feature = "builders")]
+impl AssignmentRules {
+    /// Returns a `AssignmentRules` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `assignmentRule`.
+    #[must_use]
+    pub fn with_assignment_rule(
+        mut self,
+        assignment_rule: impl IntoIterator<Item = AssignmentRule>,
+    ) -> Self {
+        self.assignment_rule.extend(assignment_rule);
+        self
+    }
+}
 /// The descriptor of [`AssignmentRules`].
 pub(crate) static ASSIGNMENT_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1392,6 +1836,32 @@ pub struct AutoResponseRule {
     pub active: Option<bool>,
     #[serde(rename = "ruleEntry", default)]
     pub rule_entry: Vec<RuleEntry>,
+}
+#[cfg(feature = "builders")]
+impl AutoResponseRule {
+    /// Returns a `AutoResponseRule` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = Some(active);
+        self
+    }
+    /// Adds to `ruleEntry`.
+    #[must_use]
+    pub fn with_rule_entry(mut self, rule_entry: impl IntoIterator<Item = RuleEntry>) -> Self {
+        self.rule_entry.extend(rule_entry);
+        self
+    }
 }
 /// The descriptor of [`AutoResponseRule`].
 pub(crate) static AUTO_RESPONSE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1462,6 +1932,29 @@ pub struct AutoResponseRules {
     pub full_name: Option<String>,
     #[serde(rename = "autoResponseRule", default)]
     pub auto_response_rule: Vec<AutoResponseRule>,
+}
+#[cfg(feature = "builders")]
+impl AutoResponseRules {
+    /// Returns a `AutoResponseRules` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `autoResponseRule`.
+    #[must_use]
+    pub fn with_auto_response_rule(
+        mut self,
+        auto_response_rule: impl IntoIterator<Item = AutoResponseRule>,
+    ) -> Self {
+        self.auto_response_rule.extend(auto_response_rule);
+        self
+    }
 }
 /// The descriptor of [`AutoResponseRules`].
 pub(crate) static AUTO_RESPONSE_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1563,6 +2056,117 @@ pub struct AutomationPipeline {
     pub trigger_type: AutomationPipelineTrigType,
     #[serde(rename = "spec", default)]
     pub spec: String,
+}
+#[cfg(feature = "builders")]
+impl AutomationPipeline {
+    /// Returns a `AutomationPipeline` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        ace: impl Into<String>,
+        status: AutomationPipelineStatus,
+        trigger_type: AutomationPipelineTrigType,
+        spec: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            ace: ace.into(),
+            automation_pipeline_def_tmpl: None,
+            automation_pipeline_prmpt_tmpl: None,
+            description: None,
+            ir_binary: None,
+            is_template: None,
+            master_label: None,
+            source: None,
+            status,
+            summary: None,
+            trigger_type,
+            spec: spec.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `ace`.
+    #[must_use]
+    pub fn with_ace(mut self, ace: impl Into<String>) -> Self {
+        self.ace = ace.into();
+        self
+    }
+    /// Sets `automationPipelineDefTmpl`.
+    #[must_use]
+    pub fn with_automation_pipeline_def_tmpl(
+        mut self,
+        automation_pipeline_def_tmpl: impl Into<String>,
+    ) -> Self {
+        self.automation_pipeline_def_tmpl = Some(automation_pipeline_def_tmpl.into());
+        self
+    }
+    /// Sets `automationPipelinePrmptTmpl`.
+    #[must_use]
+    pub fn with_automation_pipeline_prmpt_tmpl(
+        mut self,
+        automation_pipeline_prmpt_tmpl: impl Into<String>,
+    ) -> Self {
+        self.automation_pipeline_prmpt_tmpl = Some(automation_pipeline_prmpt_tmpl.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `irBinary`.
+    #[must_use]
+    pub fn with_ir_binary(mut self, ir_binary: impl Into<String>) -> Self {
+        self.ir_binary = Some(ir_binary.into());
+        self
+    }
+    /// Sets `isTemplate`.
+    #[must_use]
+    pub fn with_is_template(mut self, is_template: bool) -> Self {
+        self.is_template = Some(is_template);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: AutomationPipelineStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `summary`.
+    #[must_use]
+    pub fn with_summary(mut self, summary: impl Into<String>) -> Self {
+        self.summary = Some(summary.into());
+        self
+    }
+    /// Sets `triggerType`.
+    #[must_use]
+    pub fn with_trigger_type(mut self, trigger_type: AutomationPipelineTrigType) -> Self {
+        self.trigger_type = trigger_type;
+        self
+    }
+    /// Sets `spec`.
+    #[must_use]
+    pub fn with_spec(mut self, spec: impl Into<String>) -> Self {
+        self.spec = spec.into();
+        self
+    }
 }
 /// The descriptor of [`AutomationPipeline`].
 pub(crate) static AUTOMATION_PIPELINE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2007,6 +2611,54 @@ pub struct CleanDataService {
     #[serde(rename = "matchEngine", default)]
     pub match_engine: String,
 }
+#[cfg(feature = "builders")]
+impl CleanDataService {
+    /// Returns a `CleanDataService` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        master_label: impl Into<String>,
+        match_engine: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            clean_rules: Vec::new(),
+            description: description.into(),
+            master_label: master_label.into(),
+            match_engine: match_engine.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `cleanRules`.
+    #[must_use]
+    pub fn with_clean_rules(mut self, clean_rules: impl IntoIterator<Item = CleanRule>) -> Self {
+        self.clean_rules.extend(clean_rules);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `matchEngine`.
+    #[must_use]
+    pub fn with_match_engine(mut self, match_engine: impl Into<String>) -> Self {
+        self.match_engine = match_engine.into();
+        self
+    }
+}
 /// The descriptor of [`CleanDataService`].
 pub(crate) static CLEAN_DATA_SERVICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2113,6 +2765,103 @@ pub struct CleanRule {
     pub status: CleanRuleStatus,
     #[serde(rename = "targetSobjectType", default)]
     pub target_sobject_type: String,
+}
+#[cfg(feature = "builders")]
+impl CleanRule {
+    /// Returns a `CleanRule` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        match_rule: impl Into<String>,
+        source_sobject_type: impl Into<String>,
+        status: CleanRuleStatus,
+        target_sobject_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            bulk_enabled: false,
+            bypass_triggers: false,
+            bypass_workflow: false,
+            description: description.into(),
+            developer_name: developer_name.into(),
+            field_mappings: Vec::new(),
+            master_label: master_label.into(),
+            match_rule: match_rule.into(),
+            source_sobject_type: source_sobject_type.into(),
+            status,
+            target_sobject_type: target_sobject_type.into(),
+        }
+    }
+    /// Sets `bulkEnabled`.
+    #[must_use]
+    pub fn with_bulk_enabled(mut self, bulk_enabled: bool) -> Self {
+        self.bulk_enabled = bulk_enabled;
+        self
+    }
+    /// Sets `bypassTriggers`.
+    #[must_use]
+    pub fn with_bypass_triggers(mut self, bypass_triggers: bool) -> Self {
+        self.bypass_triggers = bypass_triggers;
+        self
+    }
+    /// Sets `bypassWorkflow`.
+    #[must_use]
+    pub fn with_bypass_workflow(mut self, bypass_workflow: bool) -> Self {
+        self.bypass_workflow = bypass_workflow;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Adds to `fieldMappings`.
+    #[must_use]
+    pub fn with_field_mappings(
+        mut self,
+        field_mappings: impl IntoIterator<Item = FieldMapping>,
+    ) -> Self {
+        self.field_mappings.extend(field_mappings);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `matchRule`.
+    #[must_use]
+    pub fn with_match_rule(mut self, match_rule: impl Into<String>) -> Self {
+        self.match_rule = match_rule.into();
+        self
+    }
+    /// Sets `sourceSobjectType`.
+    #[must_use]
+    pub fn with_source_sobject_type(mut self, source_sobject_type: impl Into<String>) -> Self {
+        self.source_sobject_type = source_sobject_type.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: CleanRuleStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `targetSobjectType`.
+    #[must_use]
+    pub fn with_target_sobject_type(mut self, target_sobject_type: impl Into<String>) -> Self {
+        self.target_sobject_type = target_sobject_type.into();
+        self
+    }
 }
 /// The descriptor of [`CleanRule`].
 pub(crate) static CLEAN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2482,6 +3231,128 @@ pub struct DuplicateRule {
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,
 }
+#[cfg(feature = "builders")]
+impl DuplicateRule {
+    /// Returns a `DuplicateRule` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        action_on_insert: DupeActionType,
+        action_on_update: DupeActionType,
+        master_label: impl Into<String>,
+        security_option: DupeSecurityOptionType,
+        sort_order: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            action_on_insert,
+            action_on_update,
+            alert_text: None,
+            description: None,
+            duplicate_rule_filter: None,
+            duplicate_rule_match_rules: None,
+            is_active: false,
+            master_label: master_label.into(),
+            operations_on_insert: Vec::new(),
+            operations_on_update: Vec::new(),
+            security_option,
+            sort_order,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `actionOnInsert`.
+    #[must_use]
+    pub fn with_action_on_insert(mut self, action_on_insert: DupeActionType) -> Self {
+        self.action_on_insert = action_on_insert;
+        self
+    }
+    /// Sets `actionOnUpdate`.
+    #[must_use]
+    pub fn with_action_on_update(mut self, action_on_update: DupeActionType) -> Self {
+        self.action_on_update = action_on_update;
+        self
+    }
+    /// Sets `alertText`.
+    #[must_use]
+    pub fn with_alert_text(mut self, alert_text: impl Into<String>) -> Self {
+        self.alert_text = Some(alert_text.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `duplicateRuleFilter`.
+    #[must_use]
+    pub fn with_duplicate_rule_filter(
+        mut self,
+        duplicate_rule_filter: DuplicateRuleFilter,
+    ) -> Self {
+        self.duplicate_rule_filter = Some(duplicate_rule_filter);
+        self
+    }
+    /// Adds to `duplicateRuleMatchRules`.
+    #[must_use]
+    pub fn with_duplicate_rule_match_rules(
+        mut self,
+        duplicate_rule_match_rules: impl IntoIterator<Item = DuplicateRuleMatchRule>,
+    ) -> Self {
+        self.duplicate_rule_match_rules
+            .get_or_insert_with(Vec::new)
+            .extend(duplicate_rule_match_rules);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `operationsOnInsert`.
+    #[must_use]
+    pub fn with_operations_on_insert(
+        mut self,
+        operations_on_insert: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.operations_on_insert
+            .extend(operations_on_insert.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `operationsOnUpdate`.
+    #[must_use]
+    pub fn with_operations_on_update(
+        mut self,
+        operations_on_update: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.operations_on_update
+            .extend(operations_on_update.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `securityOption`.
+    #[must_use]
+    pub fn with_security_option(mut self, security_option: DupeSecurityOptionType) -> Self {
+        self.security_option = security_option;
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
+}
 /// The descriptor of [`DuplicateRule`].
 pub(crate) static DUPLICATE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2661,6 +3532,30 @@ pub struct DuplicateRuleFilter {
     #[serde(rename = "duplicateRuleFilterItems", default)]
     pub duplicate_rule_filter_items: Vec<DuplicateRuleFilterItem>,
 }
+#[cfg(feature = "builders")]
+impl DuplicateRuleFilter {
+    /// Returns a `DuplicateRuleFilter` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `booleanFilter`.
+    #[must_use]
+    pub fn with_boolean_filter(mut self, boolean_filter: impl Into<String>) -> Self {
+        self.boolean_filter = Some(boolean_filter.into());
+        self
+    }
+    /// Adds to `duplicateRuleFilterItems`.
+    #[must_use]
+    pub fn with_duplicate_rule_filter_items(
+        mut self,
+        duplicate_rule_filter_items: impl IntoIterator<Item = DuplicateRuleFilterItem>,
+    ) -> Self {
+        self.duplicate_rule_filter_items
+            .extend(duplicate_rule_filter_items);
+        self
+    }
+}
 /// The descriptor of [`DuplicateRuleFilter`].
 pub(crate) static DUPLICATE_RULE_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2721,6 +3616,62 @@ pub struct DuplicateRuleFilterItem {
     pub sort_order: i32,
     #[serde(rename = "table", default)]
     pub table: String,
+}
+#[cfg(feature = "builders")]
+impl DuplicateRuleFilterItem {
+    /// Returns a `DuplicateRuleFilterItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        field: impl Into<String>,
+        operation: crate::common::FilterOperation,
+        sort_order: i32,
+        table: impl Into<String>,
+    ) -> Self {
+        Self {
+            field: field.into(),
+            operation,
+            value: None,
+            value_field: None,
+            sort_order,
+            table: table.into(),
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `operation`.
+    #[must_use]
+    pub fn with_operation(mut self, operation: crate::common::FilterOperation) -> Self {
+        self.operation = operation;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+    /// Sets `valueField`.
+    #[must_use]
+    pub fn with_value_field(mut self, value_field: impl Into<String>) -> Self {
+        self.value_field = Some(value_field.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
+    /// Sets `table`.
+    #[must_use]
+    pub fn with_table(mut self, table: impl Into<String>) -> Self {
+        self.table = table.into();
+        self
+    }
 }
 /// The descriptor of [`DuplicateRuleFilterItem`].
 pub(crate) static DUPLICATE_RULE_FILTER_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2821,6 +3772,42 @@ pub struct DuplicateRuleMatchRule {
     )]
     pub object_mapping: Option<crate::common::ObjectMapping>,
 }
+#[cfg(feature = "builders")]
+impl DuplicateRuleMatchRule {
+    /// Returns a `DuplicateRuleMatchRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        match_rule_s_object_type: impl Into<String>,
+        matching_rule: impl Into<String>,
+    ) -> Self {
+        Self {
+            match_rule_s_object_type: match_rule_s_object_type.into(),
+            matching_rule: matching_rule.into(),
+            object_mapping: None,
+        }
+    }
+    /// Sets `matchRuleSObjectType`.
+    #[must_use]
+    pub fn with_match_rule_s_object_type(
+        mut self,
+        match_rule_s_object_type: impl Into<String>,
+    ) -> Self {
+        self.match_rule_s_object_type = match_rule_s_object_type.into();
+        self
+    }
+    /// Sets `matchingRule`.
+    #[must_use]
+    pub fn with_matching_rule(mut self, matching_rule: impl Into<String>) -> Self {
+        self.matching_rule = matching_rule.into();
+        self
+    }
+    /// Sets `objectMapping`.
+    #[must_use]
+    pub fn with_object_mapping(mut self, object_mapping: crate::common::ObjectMapping) -> Self {
+        self.object_mapping = Some(object_mapping);
+        self
+    }
+}
 /// The descriptor of [`DuplicateRuleMatchRule`].
 pub(crate) static DUPLICATE_RULE_MATCH_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2919,6 +3906,66 @@ pub struct EscalationAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub notify_to_template: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl EscalationAction {
+    /// Returns a `EscalationAction` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `assignedTo`.
+    #[must_use]
+    pub fn with_assigned_to(mut self, assigned_to: impl Into<String>) -> Self {
+        self.assigned_to = Some(assigned_to.into());
+        self
+    }
+    /// Sets `assignedToTemplate`.
+    #[must_use]
+    pub fn with_assigned_to_template(mut self, assigned_to_template: impl Into<String>) -> Self {
+        self.assigned_to_template = Some(assigned_to_template.into());
+        self
+    }
+    /// Sets `assignedToType`.
+    #[must_use]
+    pub fn with_assigned_to_type(mut self, assigned_to_type: AssignToLookupValueType) -> Self {
+        self.assigned_to_type = Some(assigned_to_type);
+        self
+    }
+    /// Sets `minutesToEscalation`.
+    #[must_use]
+    pub fn with_minutes_to_escalation(mut self, minutes_to_escalation: i32) -> Self {
+        self.minutes_to_escalation = Some(minutes_to_escalation);
+        self
+    }
+    /// Sets `notifyCaseOwner`.
+    #[must_use]
+    pub fn with_notify_case_owner(mut self, notify_case_owner: bool) -> Self {
+        self.notify_case_owner = Some(notify_case_owner);
+        self
+    }
+    /// Adds to `notifyEmail`.
+    #[must_use]
+    pub fn with_notify_email(
+        mut self,
+        notify_email: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.notify_email
+            .extend(notify_email.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `notifyTo`.
+    #[must_use]
+    pub fn with_notify_to(mut self, notify_to: impl Into<String>) -> Self {
+        self.notify_to = Some(notify_to.into());
+        self
+    }
+    /// Sets `notifyToTemplate`.
+    #[must_use]
+    pub fn with_notify_to_template(mut self, notify_to_template: impl Into<String>) -> Self {
+        self.notify_to_template = Some(notify_to_template.into());
+        self
+    }
 }
 /// The descriptor of [`EscalationAction`].
 pub(crate) static ESCALATION_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3039,6 +4086,32 @@ pub struct EscalationRule {
     #[serde(rename = "ruleEntry", default)]
     pub rule_entry: Vec<RuleEntry>,
 }
+#[cfg(feature = "builders")]
+impl EscalationRule {
+    /// Returns a `EscalationRule` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = Some(active);
+        self
+    }
+    /// Adds to `ruleEntry`.
+    #[must_use]
+    pub fn with_rule_entry(mut self, rule_entry: impl IntoIterator<Item = RuleEntry>) -> Self {
+        self.rule_entry.extend(rule_entry);
+        self
+    }
+}
 /// The descriptor of [`EscalationRule`].
 pub(crate) static ESCALATION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3108,6 +4181,29 @@ pub struct EscalationRules {
     pub full_name: Option<String>,
     #[serde(rename = "escalationRule", default)]
     pub escalation_rule: Vec<EscalationRule>,
+}
+#[cfg(feature = "builders")]
+impl EscalationRules {
+    /// Returns a `EscalationRules` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `escalationRule`.
+    #[must_use]
+    pub fn with_escalation_rule(
+        mut self,
+        escalation_rule: impl IntoIterator<Item = EscalationRule>,
+    ) -> Self {
+        self.escalation_rule.extend(escalation_rule);
+        self
+    }
 }
 /// The descriptor of [`EscalationRules`].
 pub(crate) static ESCALATION_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3233,6 +4329,50 @@ pub struct FieldMapping {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl FieldMapping {
+    /// Returns a `FieldMapping` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        s_object_type: impl Into<String>,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            s_object_type: s_object_type.into(),
+            developer_name: developer_name.into(),
+            field_mapping_rows: Vec::new(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `SObjectType`.
+    #[must_use]
+    pub fn with_s_object_type(mut self, s_object_type: impl Into<String>) -> Self {
+        self.s_object_type = s_object_type.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Adds to `fieldMappingRows`.
+    #[must_use]
+    pub fn with_field_mapping_rows(
+        mut self,
+        field_mapping_rows: impl IntoIterator<Item = FieldMappingRow>,
+    ) -> Self {
+        self.field_mapping_rows.extend(field_mapping_rows);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`FieldMapping`].
 pub(crate) static FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3305,6 +4445,43 @@ pub struct FieldMappingField {
     #[serde(rename = "priority", default)]
     pub priority: i32,
 }
+#[cfg(feature = "builders")]
+impl FieldMappingField {
+    /// Returns a `FieldMappingField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_service_field: impl Into<String>,
+        data_service_object_name: impl Into<String>,
+        priority: i32,
+    ) -> Self {
+        Self {
+            data_service_field: data_service_field.into(),
+            data_service_object_name: data_service_object_name.into(),
+            priority,
+        }
+    }
+    /// Sets `dataServiceField`.
+    #[must_use]
+    pub fn with_data_service_field(mut self, data_service_field: impl Into<String>) -> Self {
+        self.data_service_field = data_service_field.into();
+        self
+    }
+    /// Sets `dataServiceObjectName`.
+    #[must_use]
+    pub fn with_data_service_object_name(
+        mut self,
+        data_service_object_name: impl Into<String>,
+    ) -> Self {
+        self.data_service_object_name = data_service_object_name.into();
+        self
+    }
+    /// Sets `priority`.
+    #[must_use]
+    pub fn with_priority(mut self, priority: i32) -> Self {
+        self.priority = priority;
+        self
+    }
+}
 /// The descriptor of [`FieldMappingField`].
 pub(crate) static FIELD_MAPPING_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3365,6 +4542,50 @@ pub struct FieldMappingRow {
     pub field_name: String,
     #[serde(rename = "mappingOperation")]
     pub mapping_operation: MappingOperation,
+}
+#[cfg(feature = "builders")]
+impl FieldMappingRow {
+    /// Returns a `FieldMappingRow` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        s_object_type: impl Into<String>,
+        field_name: impl Into<String>,
+        mapping_operation: MappingOperation,
+    ) -> Self {
+        Self {
+            s_object_type: s_object_type.into(),
+            field_mapping_fields: Vec::new(),
+            field_name: field_name.into(),
+            mapping_operation,
+        }
+    }
+    /// Sets `SObjectType`.
+    #[must_use]
+    pub fn with_s_object_type(mut self, s_object_type: impl Into<String>) -> Self {
+        self.s_object_type = s_object_type.into();
+        self
+    }
+    /// Adds to `fieldMappingFields`.
+    #[must_use]
+    pub fn with_field_mapping_fields(
+        mut self,
+        field_mapping_fields: impl IntoIterator<Item = FieldMappingField>,
+    ) -> Self {
+        self.field_mapping_fields.extend(field_mapping_fields);
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+    /// Sets `mappingOperation`.
+    #[must_use]
+    pub fn with_mapping_operation(mut self, mapping_operation: MappingOperation) -> Self {
+        self.mapping_operation = mapping_operation;
+        self
+    }
 }
 /// The descriptor of [`FieldMappingRow`].
 pub(crate) static FIELD_MAPPING_ROW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3815,6 +5036,60 @@ pub struct MatchingRule {
     #[serde(rename = "ruleStatus")]
     pub rule_status: MatchingRuleStatus,
 }
+#[cfg(feature = "builders")]
+impl MatchingRule {
+    /// Returns a `MatchingRule` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, rule_status: MatchingRuleStatus) -> Self {
+        Self {
+            full_name: None,
+            boolean_filter: None,
+            description: None,
+            label: label.into(),
+            matching_rule_items: Vec::new(),
+            rule_status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `booleanFilter`.
+    #[must_use]
+    pub fn with_boolean_filter(mut self, boolean_filter: impl Into<String>) -> Self {
+        self.boolean_filter = Some(boolean_filter.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `matchingRuleItems`.
+    #[must_use]
+    pub fn with_matching_rule_items(
+        mut self,
+        matching_rule_items: impl IntoIterator<Item = MatchingRuleItem>,
+    ) -> Self {
+        self.matching_rule_items.extend(matching_rule_items);
+        self
+    }
+    /// Sets `ruleStatus`.
+    #[must_use]
+    pub fn with_rule_status(mut self, rule_status: MatchingRuleStatus) -> Self {
+        self.rule_status = rule_status;
+        self
+    }
+}
 /// The descriptor of [`MatchingRule`].
 pub(crate) static MATCHING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3921,6 +5196,36 @@ pub struct MatchingRuleItem {
     pub field_name: String,
     #[serde(rename = "matchingMethod")]
     pub matching_method: MatchingMethod,
+}
+#[cfg(feature = "builders")]
+impl MatchingRuleItem {
+    /// Returns a `MatchingRuleItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field_name: impl Into<String>, matching_method: MatchingMethod) -> Self {
+        Self {
+            blank_value_behavior: None,
+            field_name: field_name.into(),
+            matching_method,
+        }
+    }
+    /// Sets `blankValueBehavior`.
+    #[must_use]
+    pub fn with_blank_value_behavior(mut self, blank_value_behavior: BlankValueBehavior) -> Self {
+        self.blank_value_behavior = Some(blank_value_behavior);
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+    /// Sets `matchingMethod`.
+    #[must_use]
+    pub fn with_matching_method(mut self, matching_method: MatchingMethod) -> Self {
+        self.matching_method = matching_method;
+        self
+    }
 }
 /// The descriptor of [`MatchingRuleItem`].
 pub(crate) static MATCHING_RULE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4061,6 +5366,29 @@ pub struct MatchingRules {
     #[serde(rename = "matchingRules", default)]
     pub matching_rules: Vec<MatchingRule>,
 }
+#[cfg(feature = "builders")]
+impl MatchingRules {
+    /// Returns a `MatchingRules` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `matchingRules`.
+    #[must_use]
+    pub fn with_matching_rules(
+        mut self,
+        matching_rules: impl IntoIterator<Item = MatchingRule>,
+    ) -> Self {
+        self.matching_rules.extend(matching_rules);
+        self
+    }
+}
 /// The descriptor of [`MatchingRules`].
 pub(crate) static MATCHING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4123,6 +5451,32 @@ pub struct NextAutomatedApprover {
     pub use_approver_field_of_record_owner: Option<bool>,
     #[serde(rename = "userHierarchyField", default)]
     pub user_hierarchy_field: String,
+}
+#[cfg(feature = "builders")]
+impl NextAutomatedApprover {
+    /// Returns a `NextAutomatedApprover` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(user_hierarchy_field: impl Into<String>) -> Self {
+        Self {
+            use_approver_field_of_record_owner: None,
+            user_hierarchy_field: user_hierarchy_field.into(),
+        }
+    }
+    /// Sets `useApproverFieldOfRecordOwner`.
+    #[must_use]
+    pub fn with_use_approver_field_of_record_owner(
+        mut self,
+        use_approver_field_of_record_owner: bool,
+    ) -> Self {
+        self.use_approver_field_of_record_owner = Some(use_approver_field_of_record_owner);
+        self
+    }
+    /// Sets `userHierarchyField`.
+    #[must_use]
+    pub fn with_user_hierarchy_field(mut self, user_hierarchy_field: impl Into<String>) -> Self {
+        self.user_hierarchy_field = user_hierarchy_field.into();
+        self
+    }
 }
 /// The descriptor of [`NextAutomatedApprover`].
 pub(crate) static NEXT_AUTOMATED_APPROVER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5016,6 +6370,131 @@ pub struct RuleEntry {
     #[serde(rename = "template", default, skip_serializing_if = "Option::is_none")]
     pub template: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl RuleEntry {
+    /// Returns a `RuleEntry` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `assignedTo`.
+    #[must_use]
+    pub fn with_assigned_to(mut self, assigned_to: impl Into<String>) -> Self {
+        self.assigned_to = Some(assigned_to.into());
+        self
+    }
+    /// Sets `assignedToType`.
+    #[must_use]
+    pub fn with_assigned_to_type(mut self, assigned_to_type: AssignToLookupValueType) -> Self {
+        self.assigned_to_type = Some(assigned_to_type);
+        self
+    }
+    /// Sets `booleanFilter`.
+    #[must_use]
+    pub fn with_boolean_filter(mut self, boolean_filter: impl Into<String>) -> Self {
+        self.boolean_filter = Some(boolean_filter.into());
+        self
+    }
+    /// Sets `businessHours`.
+    #[must_use]
+    pub fn with_business_hours(mut self, business_hours: impl Into<String>) -> Self {
+        self.business_hours = Some(business_hours.into());
+        self
+    }
+    /// Sets `businessHoursSource`.
+    #[must_use]
+    pub fn with_business_hours_source(
+        mut self,
+        business_hours_source: BusinessHoursSourceType,
+    ) -> Self {
+        self.business_hours_source = Some(business_hours_source);
+        self
+    }
+    /// Adds to `criteriaItems`.
+    #[must_use]
+    pub fn with_criteria_items(
+        mut self,
+        criteria_items: impl IntoIterator<Item = crate::common::FilterItem>,
+    ) -> Self {
+        self.criteria_items.extend(criteria_items);
+        self
+    }
+    /// Sets `disableEscalationWhenModified`.
+    #[must_use]
+    pub fn with_disable_escalation_when_modified(
+        mut self,
+        disable_escalation_when_modified: bool,
+    ) -> Self {
+        self.disable_escalation_when_modified = Some(disable_escalation_when_modified);
+        self
+    }
+    /// Adds to `escalationAction`.
+    #[must_use]
+    pub fn with_escalation_action(
+        mut self,
+        escalation_action: impl IntoIterator<Item = EscalationAction>,
+    ) -> Self {
+        self.escalation_action.extend(escalation_action);
+        self
+    }
+    /// Sets `escalationStartTime`.
+    #[must_use]
+    pub fn with_escalation_start_time(
+        mut self,
+        escalation_start_time: EscalationStartTimeType,
+    ) -> Self {
+        self.escalation_start_time = Some(escalation_start_time);
+        self
+    }
+    /// Sets `formula`.
+    #[must_use]
+    pub fn with_formula(mut self, formula: impl Into<String>) -> Self {
+        self.formula = Some(formula.into());
+        self
+    }
+    /// Sets `notifyCcRecipients`.
+    #[must_use]
+    pub fn with_notify_cc_recipients(mut self, notify_cc_recipients: bool) -> Self {
+        self.notify_cc_recipients = Some(notify_cc_recipients);
+        self
+    }
+    /// Sets `overrideExistingTeams`.
+    #[must_use]
+    pub fn with_override_existing_teams(mut self, override_existing_teams: bool) -> Self {
+        self.override_existing_teams = Some(override_existing_teams);
+        self
+    }
+    /// Sets `replyToEmail`.
+    #[must_use]
+    pub fn with_reply_to_email(mut self, reply_to_email: impl Into<String>) -> Self {
+        self.reply_to_email = Some(reply_to_email.into());
+        self
+    }
+    /// Sets `senderEmail`.
+    #[must_use]
+    pub fn with_sender_email(mut self, sender_email: impl Into<String>) -> Self {
+        self.sender_email = Some(sender_email.into());
+        self
+    }
+    /// Sets `senderName`.
+    #[must_use]
+    pub fn with_sender_name(mut self, sender_name: impl Into<String>) -> Self {
+        self.sender_name = Some(sender_name.into());
+        self
+    }
+    /// Adds to `team`.
+    #[must_use]
+    pub fn with_team(mut self, team: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.team.extend(team.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `template`.
+    #[must_use]
+    pub fn with_template(mut self, template: impl Into<String>) -> Self {
+        self.template = Some(template.into());
+        self
+    }
+}
 /// The descriptor of [`RuleEntry`].
 pub(crate) static RULE_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5435,6 +6914,100 @@ pub struct Workflow {
     #[serde(rename = "tasks", default)]
     pub tasks: Vec<WorkflowTask>,
 }
+#[cfg(feature = "builders")]
+impl Workflow {
+    /// Returns a `Workflow` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `alerts`.
+    #[must_use]
+    pub fn with_alerts(mut self, alerts: impl IntoIterator<Item = WorkflowAlert>) -> Self {
+        self.alerts.extend(alerts);
+        self
+    }
+    /// Adds to `fieldUpdates`.
+    #[must_use]
+    pub fn with_field_updates(
+        mut self,
+        field_updates: impl IntoIterator<Item = WorkflowFieldUpdate>,
+    ) -> Self {
+        self.field_updates.extend(field_updates);
+        self
+    }
+    /// Adds to `flowActions`.
+    #[must_use]
+    pub fn with_flow_actions(
+        mut self,
+        flow_actions: impl IntoIterator<
+            Item = crate::metadata::workflowflowactionfeature::WorkflowFlowAction,
+        >,
+    ) -> Self {
+        self.flow_actions.extend(flow_actions);
+        self
+    }
+    /// Adds to `flowAutomation`.
+    #[must_use]
+    pub fn with_flow_automation(
+        mut self,
+        flow_automation: impl IntoIterator<Item = WorkflowFlowAutomation>,
+    ) -> Self {
+        self.flow_automation.extend(flow_automation);
+        self
+    }
+    /// Adds to `knowledgePublishes`.
+    #[must_use]
+    pub fn with_knowledge_publishes(
+        mut self,
+        knowledge_publishes: impl IntoIterator<Item = WorkflowKnowledgePublish>,
+    ) -> Self {
+        self.knowledge_publishes.extend(knowledge_publishes);
+        self
+    }
+    /// Adds to `notifications`.
+    #[must_use]
+    pub fn with_notifications(
+        mut self,
+        notifications: impl IntoIterator<Item = WorkflowNotification>,
+    ) -> Self {
+        self.notifications.extend(notifications);
+        self
+    }
+    /// Adds to `outboundMessages`.
+    #[must_use]
+    pub fn with_outbound_messages(
+        mut self,
+        outbound_messages: impl IntoIterator<Item = WorkflowOutboundMessage>,
+    ) -> Self {
+        self.outbound_messages.extend(outbound_messages);
+        self
+    }
+    /// Adds to `rules`.
+    #[must_use]
+    pub fn with_rules(mut self, rules: impl IntoIterator<Item = WorkflowRule>) -> Self {
+        self.rules.extend(rules);
+        self
+    }
+    /// Adds to `send`.
+    #[must_use]
+    pub fn with_send(mut self, send: impl IntoIterator<Item = WorkflowSend>) -> Self {
+        self.send.extend(send);
+        self
+    }
+    /// Adds to `tasks`.
+    #[must_use]
+    pub fn with_tasks(mut self, tasks: impl IntoIterator<Item = WorkflowTask>) -> Self {
+        self.tasks.extend(tasks);
+        self
+    }
+}
 /// The descriptor of [`Workflow`].
 pub(crate) static WORKFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5633,6 +7206,87 @@ pub struct WorkflowAlert {
     #[serde(rename = "template", default, skip_serializing_if = "Option::is_none")]
     pub template: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl WorkflowAlert {
+    /// Returns a `WorkflowAlert` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(description: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            cc_emails: Vec::new(),
+            description: description.into(),
+            prompt_template_version: None,
+            protected: false,
+            recipients: Vec::new(),
+            sender_address: None,
+            sender_type: None,
+            template: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `ccEmails`.
+    #[must_use]
+    pub fn with_cc_emails(
+        mut self,
+        cc_emails: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.cc_emails.extend(cc_emails.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `promptTemplateVersion`.
+    #[must_use]
+    pub fn with_prompt_template_version(
+        mut self,
+        prompt_template_version: impl Into<String>,
+    ) -> Self {
+        self.prompt_template_version = Some(prompt_template_version.into());
+        self
+    }
+    /// Sets `protected`.
+    #[must_use]
+    pub fn with_protected(mut self, protected: bool) -> Self {
+        self.protected = protected;
+        self
+    }
+    /// Adds to `recipients`.
+    #[must_use]
+    pub fn with_recipients(
+        mut self,
+        recipients: impl IntoIterator<Item = WorkflowEmailRecipient>,
+    ) -> Self {
+        self.recipients.extend(recipients);
+        self
+    }
+    /// Sets `senderAddress`.
+    #[must_use]
+    pub fn with_sender_address(mut self, sender_address: impl Into<String>) -> Self {
+        self.sender_address = Some(sender_address.into());
+        self
+    }
+    /// Sets `senderType`.
+    #[must_use]
+    pub fn with_sender_type(mut self, sender_type: ActionEmailSenderType) -> Self {
+        self.sender_type = Some(sender_type);
+        self
+    }
+    /// Sets `template`.
+    #[must_use]
+    pub fn with_template(mut self, template: impl Into<String>) -> Self {
+        self.template = Some(template.into());
+        self
+    }
+}
 /// The descriptor of [`WorkflowAlert`].
 pub(crate) static WORKFLOW_ALERT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5768,6 +7422,36 @@ pub struct WorkflowEmailRecipient {
     #[serde(rename = "type")]
     pub r#type: ActionEmailRecipientTypes,
 }
+#[cfg(feature = "builders")]
+impl WorkflowEmailRecipient {
+    /// Returns a `WorkflowEmailRecipient` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: ActionEmailRecipientTypes) -> Self {
+        Self {
+            field: None,
+            recipient: None,
+            r#type,
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = Some(field.into());
+        self
+    }
+    /// Sets `recipient`.
+    #[must_use]
+    pub fn with_recipient(mut self, recipient: impl Into<String>) -> Self {
+        self.recipient = Some(recipient.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ActionEmailRecipientTypes) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`WorkflowEmailRecipient`].
 pub(crate) static WORKFLOW_EMAIL_RECIPIENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5875,6 +7559,110 @@ pub struct WorkflowFieldUpdate {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_object: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl WorkflowFieldUpdate {
+    /// Returns a `WorkflowFieldUpdate` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        field: impl Into<String>,
+        name: impl Into<String>,
+        operation: FieldUpdateOperation,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            field: field.into(),
+            formula: None,
+            literal_value: None,
+            lookup_value: None,
+            lookup_value_type: None,
+            name: name.into(),
+            notify_assignee: false,
+            operation,
+            protected: false,
+            reevaluate_on_change: None,
+            target_object: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `formula`.
+    #[must_use]
+    pub fn with_formula(mut self, formula: crate::text::Formula) -> Self {
+        self.formula = Some(formula);
+        self
+    }
+    /// Sets `literalValue`.
+    #[must_use]
+    pub fn with_literal_value(mut self, literal_value: impl Into<String>) -> Self {
+        self.literal_value = Some(literal_value.into());
+        self
+    }
+    /// Sets `lookupValue`.
+    #[must_use]
+    pub fn with_lookup_value(mut self, lookup_value: impl Into<String>) -> Self {
+        self.lookup_value = Some(lookup_value.into());
+        self
+    }
+    /// Sets `lookupValueType`.
+    #[must_use]
+    pub fn with_lookup_value_type(mut self, lookup_value_type: LookupValueType) -> Self {
+        self.lookup_value_type = Some(lookup_value_type);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `notifyAssignee`.
+    #[must_use]
+    pub fn with_notify_assignee(mut self, notify_assignee: bool) -> Self {
+        self.notify_assignee = notify_assignee;
+        self
+    }
+    /// Sets `operation`.
+    #[must_use]
+    pub fn with_operation(mut self, operation: FieldUpdateOperation) -> Self {
+        self.operation = operation;
+        self
+    }
+    /// Sets `protected`.
+    #[must_use]
+    pub fn with_protected(mut self, protected: bool) -> Self {
+        self.protected = protected;
+        self
+    }
+    /// Sets `reevaluateOnChange`.
+    #[must_use]
+    pub fn with_reevaluate_on_change(mut self, reevaluate_on_change: bool) -> Self {
+        self.reevaluate_on_change = Some(reevaluate_on_change);
+        self
+    }
+    /// Sets `targetObject`.
+    #[must_use]
+    pub fn with_target_object(mut self, target_object: impl Into<String>) -> Self {
+        self.target_object = Some(target_object.into());
+        self
+    }
 }
 /// The descriptor of [`WorkflowFieldUpdate`].
 pub(crate) static WORKFLOW_FIELD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6107,6 +7895,80 @@ pub struct WorkflowFlowAutomation {
     )]
     pub object_type: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl WorkflowFlowAutomation {
+    /// Returns a `WorkflowFlowAutomation` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `activeOrLastInactiveVersion`.
+    #[must_use]
+    pub fn with_active_or_last_inactive_version(
+        mut self,
+        active_or_last_inactive_version: impl Into<String>,
+    ) -> Self {
+        self.active_or_last_inactive_version = Some(active_or_last_inactive_version.into());
+        self
+    }
+    /// Sets `activeOrLatestVersion`.
+    #[must_use]
+    pub fn with_active_or_latest_version(
+        mut self,
+        active_or_latest_version: impl Into<String>,
+    ) -> Self {
+        self.active_or_latest_version = Some(active_or_latest_version.into());
+        self
+    }
+    /// Sets `activeVersion`.
+    #[must_use]
+    pub fn with_active_version(mut self, active_version: impl Into<String>) -> Self {
+        self.active_version = Some(active_version.into());
+        self
+    }
+    /// Sets `fireflyGuid`.
+    #[must_use]
+    pub fn with_firefly_guid(mut self, firefly_guid: impl Into<String>) -> Self {
+        self.firefly_guid = Some(firefly_guid.into());
+        self
+    }
+    /// Sets `isFlowAccessEnabled`.
+    #[must_use]
+    pub fn with_is_flow_access_enabled(mut self, is_flow_access_enabled: bool) -> Self {
+        self.is_flow_access_enabled = Some(is_flow_access_enabled);
+        self
+    }
+    /// Sets `latestVersion`.
+    #[must_use]
+    pub fn with_latest_version(mut self, latest_version: impl Into<String>) -> Self {
+        self.latest_version = Some(latest_version.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `migratedFrom`.
+    #[must_use]
+    pub fn with_migrated_from(mut self, migrated_from: impl Into<String>) -> Self {
+        self.migrated_from = Some(migrated_from.into());
+        self
+    }
+    /// Sets `objectType`.
+    #[must_use]
+    pub fn with_object_type(mut self, object_type: impl Into<String>) -> Self {
+        self.object_type = Some(object_type.into());
+        self
+    }
+}
 /// The descriptor of [`WorkflowFlowAutomation`].
 pub(crate) static WORKFLOW_FLOW_AUTOMATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6264,6 +8126,57 @@ pub struct WorkflowKnowledgePublish {
     #[serde(rename = "protected", default)]
     pub protected: bool,
 }
+#[cfg(feature = "builders")]
+impl WorkflowKnowledgePublish {
+    /// Returns a `WorkflowKnowledgePublish` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(action: KnowledgeWorkflowAction, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            action,
+            description: None,
+            label: label.into(),
+            language: None,
+            protected: false,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `action`.
+    #[must_use]
+    pub fn with_action(mut self, action: KnowledgeWorkflowAction) -> Self {
+        self.action = action;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = Some(language.into());
+        self
+    }
+    /// Sets `protected`.
+    #[must_use]
+    pub fn with_protected(mut self, protected: bool) -> Self {
+        self.protected = protected;
+        self
+    }
+}
 /// The descriptor of [`WorkflowKnowledgePublish`].
 pub(crate) static WORKFLOW_KNOWLEDGE_PUBLISH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6406,6 +8319,93 @@ pub struct WorkflowNotification {
     pub trigger_event_type: NotificationTriggerType,
     #[serde(rename = "usageType")]
     pub usage_type: NotificationUsageType,
+}
+#[cfg(feature = "builders")]
+impl WorkflowNotification {
+    /// Returns a `WorkflowNotification` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        status: NotificationStatus,
+        trigger_event_type: NotificationTriggerType,
+        usage_type: NotificationUsageType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            notification_type: None,
+            ref_object_api_name: None,
+            reference_object: None,
+            related_object_api_ref: None,
+            status,
+            trigger_event_type,
+            usage_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `notificationType`.
+    #[must_use]
+    pub fn with_notification_type(mut self, notification_type: NotificationDefinitionType) -> Self {
+        self.notification_type = Some(notification_type);
+        self
+    }
+    /// Sets `refObjectApiName`.
+    #[must_use]
+    pub fn with_ref_object_api_name(mut self, ref_object_api_name: impl Into<String>) -> Self {
+        self.ref_object_api_name = Some(ref_object_api_name.into());
+        self
+    }
+    /// Sets `referenceObject`.
+    #[must_use]
+    pub fn with_reference_object(mut self, reference_object: NotificationTriggerObject) -> Self {
+        self.reference_object = Some(reference_object);
+        self
+    }
+    /// Sets `relatedObjectApiRef`.
+    #[must_use]
+    pub fn with_related_object_api_ref(
+        mut self,
+        related_object_api_ref: impl Into<String>,
+    ) -> Self {
+        self.related_object_api_ref = Some(related_object_api_ref.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: NotificationStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `triggerEventType`.
+    #[must_use]
+    pub fn with_trigger_event_type(mut self, trigger_event_type: NotificationTriggerType) -> Self {
+        self.trigger_event_type = trigger_event_type;
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: NotificationUsageType) -> Self {
+        self.usage_type = usage_type;
+        self
+    }
 }
 /// The descriptor of [`WorkflowNotification`].
 pub(crate) static WORKFLOW_NOTIFICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6584,6 +8584,90 @@ pub struct WorkflowOutboundMessage {
     )]
     pub use_dead_letter_queue: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl WorkflowOutboundMessage {
+    /// Returns a `WorkflowOutboundMessage` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        api_version: crate::Decimal,
+        endpoint_url: impl Into<String>,
+        integration_user: impl Into<String>,
+        name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            api_version,
+            description: None,
+            endpoint_url: endpoint_url.into(),
+            fields: Vec::new(),
+            include_session_id: false,
+            integration_user: integration_user.into(),
+            name: name.into(),
+            protected: false,
+            use_dead_letter_queue: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: crate::Decimal) -> Self {
+        self.api_version = api_version;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `endpointUrl`.
+    #[must_use]
+    pub fn with_endpoint_url(mut self, endpoint_url: impl Into<String>) -> Self {
+        self.endpoint_url = endpoint_url.into();
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(mut self, fields: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.fields.extend(fields.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `includeSessionId`.
+    #[must_use]
+    pub fn with_include_session_id(mut self, include_session_id: bool) -> Self {
+        self.include_session_id = include_session_id;
+        self
+    }
+    /// Sets `integrationUser`.
+    #[must_use]
+    pub fn with_integration_user(mut self, integration_user: impl Into<String>) -> Self {
+        self.integration_user = integration_user.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `protected`.
+    #[must_use]
+    pub fn with_protected(mut self, protected: bool) -> Self {
+        self.protected = protected;
+        self
+    }
+    /// Sets `useDeadLetterQueue`.
+    #[must_use]
+    pub fn with_use_dead_letter_queue(mut self, use_dead_letter_queue: bool) -> Self {
+        self.use_dead_letter_queue = Some(use_dead_letter_queue);
+        self
+    }
+}
 /// The descriptor of [`WorkflowOutboundMessage`].
 pub(crate) static WORKFLOW_OUTBOUND_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6757,6 +8841,97 @@ pub struct WorkflowRule {
     #[serde(rename = "workflowTimeTriggers", default)]
     pub workflow_time_triggers: Vec<WorkflowTimeTrigger>,
 }
+#[cfg(feature = "builders")]
+impl WorkflowRule {
+    /// Returns a `WorkflowRule` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(trigger_type: WorkflowTriggerTypes) -> Self {
+        Self {
+            full_name: None,
+            actions: Vec::new(),
+            active: false,
+            boolean_filter: None,
+            criteria_items: Vec::new(),
+            description: None,
+            failed_migration_tool_version: None,
+            formula: None,
+            trigger_type,
+            workflow_time_triggers: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `actions`.
+    #[must_use]
+    pub fn with_actions(
+        mut self,
+        actions: impl IntoIterator<Item = crate::common::WorkflowActionReference>,
+    ) -> Self {
+        self.actions.extend(actions);
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `booleanFilter`.
+    #[must_use]
+    pub fn with_boolean_filter(mut self, boolean_filter: impl Into<String>) -> Self {
+        self.boolean_filter = Some(boolean_filter.into());
+        self
+    }
+    /// Adds to `criteriaItems`.
+    #[must_use]
+    pub fn with_criteria_items(
+        mut self,
+        criteria_items: impl IntoIterator<Item = crate::common::FilterItem>,
+    ) -> Self {
+        self.criteria_items.extend(criteria_items);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `failedMigrationToolVersion`.
+    #[must_use]
+    pub fn with_failed_migration_tool_version(
+        mut self,
+        failed_migration_tool_version: impl Into<String>,
+    ) -> Self {
+        self.failed_migration_tool_version = Some(failed_migration_tool_version.into());
+        self
+    }
+    /// Sets `formula`.
+    #[must_use]
+    pub fn with_formula(mut self, formula: crate::text::Formula) -> Self {
+        self.formula = Some(formula);
+        self
+    }
+    /// Sets `triggerType`.
+    #[must_use]
+    pub fn with_trigger_type(mut self, trigger_type: WorkflowTriggerTypes) -> Self {
+        self.trigger_type = trigger_type;
+        self
+    }
+    /// Adds to `workflowTimeTriggers`.
+    #[must_use]
+    pub fn with_workflow_time_triggers(
+        mut self,
+        workflow_time_triggers: impl IntoIterator<Item = WorkflowTimeTrigger>,
+    ) -> Self {
+        self.workflow_time_triggers.extend(workflow_time_triggers);
+        self
+    }
+}
 /// The descriptor of [`WorkflowRule`].
 pub(crate) static WORKFLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6913,6 +9088,57 @@ pub struct WorkflowSend {
     #[serde(rename = "protected", default)]
     pub protected: bool,
 }
+#[cfg(feature = "builders")]
+impl WorkflowSend {
+    /// Returns a `WorkflowSend` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(action: SendAction, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            action,
+            description: None,
+            label: label.into(),
+            language: None,
+            protected: false,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `action`.
+    #[must_use]
+    pub fn with_action(mut self, action: SendAction) -> Self {
+        self.action = action;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = Some(language.into());
+        self
+    }
+    /// Sets `protected`.
+    #[must_use]
+    pub fn with_protected(mut self, protected: bool) -> Self {
+        self.protected = protected;
+        self
+    }
+}
 /// The descriptor of [`WorkflowSend`].
 pub(crate) static WORKFLOW_SEND_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7042,6 +9268,98 @@ pub struct WorkflowTask {
     pub status: String,
     #[serde(rename = "subject", default)]
     pub subject: String,
+}
+#[cfg(feature = "builders")]
+impl WorkflowTask {
+    /// Returns a `WorkflowTask` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        assigned_to_type: ActionTaskAssignedToTypes,
+        due_date_offset: i32,
+        priority: impl Into<String>,
+        status: impl Into<String>,
+        subject: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            assigned_to: None,
+            assigned_to_type,
+            description: None,
+            due_date_offset,
+            notify_assignee: false,
+            offset_from_field: None,
+            priority: priority.into(),
+            protected: false,
+            status: status.into(),
+            subject: subject.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `assignedTo`.
+    #[must_use]
+    pub fn with_assigned_to(mut self, assigned_to: impl Into<String>) -> Self {
+        self.assigned_to = Some(assigned_to.into());
+        self
+    }
+    /// Sets `assignedToType`.
+    #[must_use]
+    pub fn with_assigned_to_type(mut self, assigned_to_type: ActionTaskAssignedToTypes) -> Self {
+        self.assigned_to_type = assigned_to_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `dueDateOffset`.
+    #[must_use]
+    pub fn with_due_date_offset(mut self, due_date_offset: i32) -> Self {
+        self.due_date_offset = due_date_offset;
+        self
+    }
+    /// Sets `notifyAssignee`.
+    #[must_use]
+    pub fn with_notify_assignee(mut self, notify_assignee: bool) -> Self {
+        self.notify_assignee = notify_assignee;
+        self
+    }
+    /// Sets `offsetFromField`.
+    #[must_use]
+    pub fn with_offset_from_field(mut self, offset_from_field: impl Into<String>) -> Self {
+        self.offset_from_field = Some(offset_from_field.into());
+        self
+    }
+    /// Sets `priority`.
+    #[must_use]
+    pub fn with_priority(mut self, priority: impl Into<String>) -> Self {
+        self.priority = priority.into();
+        self
+    }
+    /// Sets `protected`.
+    #[must_use]
+    pub fn with_protected(mut self, protected: bool) -> Self {
+        self.protected = protected;
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+    /// Sets `subject`.
+    #[must_use]
+    pub fn with_subject(mut self, subject: impl Into<String>) -> Self {
+        self.subject = subject.into();
+        self
+    }
 }
 /// The descriptor of [`WorkflowTask`].
 pub(crate) static WORKFLOW_TASK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7207,6 +9525,49 @@ pub struct WorkflowTimeTrigger {
     pub time_length: Option<String>,
     #[serde(rename = "workflowTimeTriggerUnit")]
     pub workflow_time_trigger_unit: WorkflowTimeUnits,
+}
+#[cfg(feature = "builders")]
+impl WorkflowTimeTrigger {
+    /// Returns a `WorkflowTimeTrigger` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(workflow_time_trigger_unit: WorkflowTimeUnits) -> Self {
+        Self {
+            actions: Vec::new(),
+            offset_from_field: None,
+            time_length: None,
+            workflow_time_trigger_unit,
+        }
+    }
+    /// Adds to `actions`.
+    #[must_use]
+    pub fn with_actions(
+        mut self,
+        actions: impl IntoIterator<Item = crate::common::WorkflowActionReference>,
+    ) -> Self {
+        self.actions.extend(actions);
+        self
+    }
+    /// Sets `offsetFromField`.
+    #[must_use]
+    pub fn with_offset_from_field(mut self, offset_from_field: impl Into<String>) -> Self {
+        self.offset_from_field = Some(offset_from_field.into());
+        self
+    }
+    /// Sets `timeLength`.
+    #[must_use]
+    pub fn with_time_length(mut self, time_length: impl Into<String>) -> Self {
+        self.time_length = Some(time_length.into());
+        self
+    }
+    /// Sets `workflowTimeTriggerUnit`.
+    #[must_use]
+    pub fn with_workflow_time_trigger_unit(
+        mut self,
+        workflow_time_trigger_unit: WorkflowTimeUnits,
+    ) -> Self {
+        self.workflow_time_trigger_unit = workflow_time_trigger_unit;
+        self
+    }
 }
 /// The descriptor of [`WorkflowTimeTrigger`].
 pub(crate) static WORKFLOW_TIME_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescriptor =

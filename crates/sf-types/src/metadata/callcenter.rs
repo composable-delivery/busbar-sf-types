@@ -255,6 +255,96 @@ pub struct CallCenter {
     #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
     pub version: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl CallCenter {
+    /// Returns a `CallCenter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        display_name: impl Into<String>,
+        display_name_label: impl Into<String>,
+        internal_name_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            adapter_url: None,
+            contact_center_channels: Vec::new(),
+            custom_settings: None,
+            display_name: display_name.into(),
+            display_name_label: display_name_label.into(),
+            internal_name_label: internal_name_label.into(),
+            sections: Vec::new(),
+            vendor_call_center_status_maps: Vec::new(),
+            version: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `adapterUrl`.
+    #[must_use]
+    pub fn with_adapter_url(mut self, adapter_url: impl Into<String>) -> Self {
+        self.adapter_url = Some(adapter_url.into());
+        self
+    }
+    /// Adds to `contactCenterChannels`.
+    #[must_use]
+    pub fn with_contact_center_channels(
+        mut self,
+        contact_center_channels: impl IntoIterator<Item = ContactCenterChannel>,
+    ) -> Self {
+        self.contact_center_channels.extend(contact_center_channels);
+        self
+    }
+    /// Sets `customSettings`.
+    #[must_use]
+    pub fn with_custom_settings(mut self, custom_settings: impl Into<String>) -> Self {
+        self.custom_settings = Some(custom_settings.into());
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = display_name.into();
+        self
+    }
+    /// Sets `displayNameLabel`.
+    #[must_use]
+    pub fn with_display_name_label(mut self, display_name_label: impl Into<String>) -> Self {
+        self.display_name_label = display_name_label.into();
+        self
+    }
+    /// Sets `internalNameLabel`.
+    #[must_use]
+    pub fn with_internal_name_label(mut self, internal_name_label: impl Into<String>) -> Self {
+        self.internal_name_label = internal_name_label.into();
+        self
+    }
+    /// Adds to `sections`.
+    #[must_use]
+    pub fn with_sections(mut self, sections: impl IntoIterator<Item = CallCenterSection>) -> Self {
+        self.sections.extend(sections);
+        self
+    }
+    /// Adds to `vendorCallCenterStatusMaps`.
+    #[must_use]
+    pub fn with_vendor_call_center_status_maps(
+        mut self,
+        vendor_call_center_status_maps: impl IntoIterator<Item = VendorCallCenterStatusMap>,
+    ) -> Self {
+        self.vendor_call_center_status_maps
+            .extend(vendor_call_center_status_maps);
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: impl Into<String>) -> Self {
+        self.version = Some(version.into());
+        self
+    }
+}
 /// The descriptor of [`CallCenter`].
 pub(crate) static CALL_CENTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -401,6 +491,40 @@ pub struct CallCenterItem {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl CallCenterItem {
+    /// Returns a `CallCenterItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        value: impl Into<String>,
+    ) -> Self {
+        Self {
+            label: label.into(),
+            name: name.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`CallCenterItem`].
 pub(crate) static CALL_CENTER_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -461,6 +585,36 @@ pub struct CallCenterSection {
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl CallCenterSection {
+    /// Returns a `CallCenterSection` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            items: Vec::new(),
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `items`.
+    #[must_use]
+    pub fn with_items(mut self, items: impl IntoIterator<Item = CallCenterItem>) -> Self {
+        self.items.extend(items);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`CallCenterSection`].
 pub(crate) static CALL_CENTER_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -527,6 +681,43 @@ pub struct CallCoachingMediaProvider {
     pub provider_description: String,
     #[serde(rename = "providerName", default)]
     pub provider_name: String,
+}
+#[cfg(feature = "builders")]
+impl CallCoachingMediaProvider {
+    /// Returns a `CallCoachingMediaProvider` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(provider_description: impl Into<String>, provider_name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            is_active: false,
+            provider_description: provider_description.into(),
+            provider_name: provider_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `providerDescription`.
+    #[must_use]
+    pub fn with_provider_description(mut self, provider_description: impl Into<String>) -> Self {
+        self.provider_description = provider_description.into();
+        self
+    }
+    /// Sets `providerName`.
+    #[must_use]
+    pub fn with_provider_name(mut self, provider_name: impl Into<String>) -> Self {
+        self.provider_name = provider_name.into();
+        self
+    }
 }
 /// The descriptor of [`CallCoachingMediaProvider`].
 pub(crate) static CALL_COACHING_MEDIA_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -612,6 +803,55 @@ pub struct CallCtrAgentFavTrfrDest {
     pub name: String,
     #[serde(rename = "transferDestination", default)]
     pub transfer_destination: String,
+}
+#[cfg(feature = "builders")]
+impl CallCtrAgentFavTrfrDest {
+    /// Returns a `CallCtrAgentFavTrfrDest` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        agent: impl Into<String>,
+        call_center: impl Into<String>,
+        name: impl Into<String>,
+        transfer_destination: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            agent: agent.into(),
+            call_center: call_center.into(),
+            name: name.into(),
+            transfer_destination: transfer_destination.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `agent`.
+    #[must_use]
+    pub fn with_agent(mut self, agent: impl Into<String>) -> Self {
+        self.agent = agent.into();
+        self
+    }
+    /// Sets `callCenter`.
+    #[must_use]
+    pub fn with_call_center(mut self, call_center: impl Into<String>) -> Self {
+        self.call_center = call_center.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `transferDestination`.
+    #[must_use]
+    pub fn with_transfer_destination(mut self, transfer_destination: impl Into<String>) -> Self {
+        self.transfer_destination = transfer_destination.into();
+        self
+    }
 }
 /// The descriptor of [`CallCtrAgentFavTrfrDest`].
 pub(crate) static CALL_CTR_AGENT_FAV_TRFR_DEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -726,6 +966,63 @@ pub struct ContactCenterChannel {
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_mail_handler: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ContactCenterChannel {
+    /// Returns a `ContactCenterChannel` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(channel: impl Into<String>, contact_center: impl Into<String>) -> Self {
+        Self {
+            channel: channel.into(),
+            contact_center: contact_center.into(),
+            omni_callback_fallback_queue: None,
+            omni_callback_handler: None,
+            voice_mail_fallback_queue: None,
+            voice_mail_handler: None,
+        }
+    }
+    /// Sets `channel`.
+    #[must_use]
+    pub fn with_channel(mut self, channel: impl Into<String>) -> Self {
+        self.channel = channel.into();
+        self
+    }
+    /// Sets `contactCenter`.
+    #[must_use]
+    pub fn with_contact_center(mut self, contact_center: impl Into<String>) -> Self {
+        self.contact_center = contact_center.into();
+        self
+    }
+    /// Sets `omniCallbackFallbackQueue`.
+    #[must_use]
+    pub fn with_omni_callback_fallback_queue(
+        mut self,
+        omni_callback_fallback_queue: impl Into<String>,
+    ) -> Self {
+        self.omni_callback_fallback_queue = Some(omni_callback_fallback_queue.into());
+        self
+    }
+    /// Sets `omniCallbackHandler`.
+    #[must_use]
+    pub fn with_omni_callback_handler(mut self, omni_callback_handler: impl Into<String>) -> Self {
+        self.omni_callback_handler = Some(omni_callback_handler.into());
+        self
+    }
+    /// Sets `voiceMailFallbackQueue`.
+    #[must_use]
+    pub fn with_voice_mail_fallback_queue(
+        mut self,
+        voice_mail_fallback_queue: impl Into<String>,
+    ) -> Self {
+        self.voice_mail_fallback_queue = Some(voice_mail_fallback_queue.into());
+        self
+    }
+    /// Sets `voiceMailHandler`.
+    #[must_use]
+    pub fn with_voice_mail_handler(mut self, voice_mail_handler: impl Into<String>) -> Self {
+        self.voice_mail_handler = Some(voice_mail_handler.into());
+        self
+    }
 }
 /// The descriptor of [`ContactCenterChannel`].
 pub(crate) static CONTACT_CENTER_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -849,6 +1146,67 @@ pub struct ScndTelephPrvdOtbdDtl {
         skip_serializing_if = "Option::is_none"
     )]
     pub secondary_telephony_provider: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ScndTelephPrvdOtbdDtl {
+    /// Returns a `ScndTelephPrvdOtbdDtl` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            custom_header: None,
+            host_config: None,
+            id: None,
+            master_label: master_label.into(),
+            outbound_auth_enabled: None,
+            secondary_telephony_provider: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `customHeader`.
+    #[must_use]
+    pub fn with_custom_header(mut self, custom_header: impl Into<String>) -> Self {
+        self.custom_header = Some(custom_header.into());
+        self
+    }
+    /// Sets `hostConfig`.
+    #[must_use]
+    pub fn with_host_config(mut self, host_config: impl Into<String>) -> Self {
+        self.host_config = Some(host_config.into());
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `outboundAuthEnabled`.
+    #[must_use]
+    pub fn with_outbound_auth_enabled(mut self, outbound_auth_enabled: bool) -> Self {
+        self.outbound_auth_enabled = Some(outbound_auth_enabled);
+        self
+    }
+    /// Sets `secondaryTelephonyProvider`.
+    #[must_use]
+    pub fn with_secondary_telephony_provider(
+        mut self,
+        secondary_telephony_provider: impl Into<String>,
+    ) -> Self {
+        self.secondary_telephony_provider = Some(secondary_telephony_provider.into());
+        self
+    }
 }
 /// The descriptor of [`ScndTelephPrvdOtbdDtl`].
 pub(crate) static SCND_TELEPH_PRVD_OTBD_DTL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -986,6 +1344,57 @@ pub struct SecondaryTelephonyProvider {
     )]
     pub telephony_provider: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl SecondaryTelephonyProvider {
+    /// Returns a `SecondaryTelephonyProvider` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            id: None,
+            inbound_auth_enabled: None,
+            inbound_ip_allowlist: None,
+            master_label: master_label.into(),
+            telephony_provider: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `inboundAuthEnabled`.
+    #[must_use]
+    pub fn with_inbound_auth_enabled(mut self, inbound_auth_enabled: bool) -> Self {
+        self.inbound_auth_enabled = Some(inbound_auth_enabled);
+        self
+    }
+    /// Sets `inboundIpAllowlist`.
+    #[must_use]
+    pub fn with_inbound_ip_allowlist(mut self, inbound_ip_allowlist: impl Into<String>) -> Self {
+        self.inbound_ip_allowlist = Some(inbound_ip_allowlist.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `telephonyProvider`.
+    #[must_use]
+    pub fn with_telephony_provider(mut self, telephony_provider: impl Into<String>) -> Self {
+        self.telephony_provider = Some(telephony_provider.into());
+        self
+    }
+}
 /// The descriptor of [`SecondaryTelephonyProvider`].
 pub(crate) static SECONDARY_TELEPHONY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1103,6 +1512,69 @@ pub struct TelephonyProvider {
     pub provider_name: String,
     #[serde(rename = "trunkType")]
     pub trunk_type: TrunkType,
+}
+#[cfg(feature = "builders")]
+impl TelephonyProvider {
+    /// Returns a `TelephonyProvider` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        country: ByocCountryCode,
+        master_label: impl Into<String>,
+        provider_name: impl Into<String>,
+        trunk_type: TrunkType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            country,
+            external_identifier: None,
+            id: None,
+            master_label: master_label.into(),
+            provider_name: provider_name.into(),
+            trunk_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `country`.
+    #[must_use]
+    pub fn with_country(mut self, country: ByocCountryCode) -> Self {
+        self.country = country;
+        self
+    }
+    /// Sets `externalIdentifier`.
+    #[must_use]
+    pub fn with_external_identifier(mut self, external_identifier: impl Into<String>) -> Self {
+        self.external_identifier = Some(external_identifier.into());
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `providerName`.
+    #[must_use]
+    pub fn with_provider_name(mut self, provider_name: impl Into<String>) -> Self {
+        self.provider_name = provider_name.into();
+        self
+    }
+    /// Sets `trunkType`.
+    #[must_use]
+    pub fn with_trunk_type(mut self, trunk_type: TrunkType) -> Self {
+        self.trunk_type = trunk_type;
+        self
+    }
 }
 /// The descriptor of [`TelephonyProvider`].
 pub(crate) static TELEPHONY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1289,6 +1761,50 @@ pub struct TrustedTelephonyProvider {
     )]
     pub telephony_provider: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl TrustedTelephonyProvider {
+    /// Returns a `TrustedTelephonyProvider` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, provider_carrier: ByocTrustedAggregator) -> Self {
+        Self {
+            full_name: None,
+            id: None,
+            master_label: master_label.into(),
+            provider_carrier,
+            telephony_provider: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `providerCarrier`.
+    #[must_use]
+    pub fn with_provider_carrier(mut self, provider_carrier: ByocTrustedAggregator) -> Self {
+        self.provider_carrier = provider_carrier;
+        self
+    }
+    /// Sets `telephonyProvider`.
+    #[must_use]
+    pub fn with_telephony_provider(mut self, telephony_provider: impl Into<String>) -> Self {
+        self.telephony_provider = Some(telephony_provider.into());
+        self
+    }
+}
 /// The descriptor of [`TrustedTelephonyProvider`].
 pub(crate) static TRUSTED_TELEPHONY_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1378,6 +1894,35 @@ pub struct VendorCallCenterStatusMap {
     pub external_status: String,
     #[serde(rename = "servicePresenceStatus", default)]
     pub service_presence_status: String,
+}
+#[cfg(feature = "builders")]
+impl VendorCallCenterStatusMap {
+    /// Returns a `VendorCallCenterStatusMap` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        external_status: impl Into<String>,
+        service_presence_status: impl Into<String>,
+    ) -> Self {
+        Self {
+            external_status: external_status.into(),
+            service_presence_status: service_presence_status.into(),
+        }
+    }
+    /// Sets `externalStatus`.
+    #[must_use]
+    pub fn with_external_status(mut self, external_status: impl Into<String>) -> Self {
+        self.external_status = external_status.into();
+        self
+    }
+    /// Sets `servicePresenceStatus`.
+    #[must_use]
+    pub fn with_service_presence_status(
+        mut self,
+        service_presence_status: impl Into<String>,
+    ) -> Self {
+        self.service_presence_status = service_presence_status.into();
+        self
+    }
 }
 /// The descriptor of [`VendorCallCenterStatusMap`].
 pub(crate) static VENDOR_CALL_CENTER_STATUS_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =

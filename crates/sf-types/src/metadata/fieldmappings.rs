@@ -99,6 +99,106 @@ pub struct FieldRestrictionRule {
     #[serde(rename = "version", default)]
     pub version: i32,
 }
+#[cfg(feature = "builders")]
+impl FieldRestrictionRule {
+    /// Returns a `FieldRestrictionRule` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        enforcement_type: crate::common::EnforcementType,
+        master_label: impl Into<String>,
+        record_filter: impl Into<String>,
+        target_entity: impl Into<String>,
+        user_criteria: impl Into<String>,
+        version: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            active: false,
+            classification: Vec::new(),
+            classification_type: None,
+            description: None,
+            enforcement_type,
+            master_label: master_label.into(),
+            record_filter: record_filter.into(),
+            target_entity: target_entity.into(),
+            user_criteria: user_criteria.into(),
+            version,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Adds to `classification`.
+    #[must_use]
+    pub fn with_classification(
+        mut self,
+        classification: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.classification
+            .extend(classification.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `classificationType`.
+    #[must_use]
+    pub fn with_classification_type(mut self, classification_type: ClassificationType) -> Self {
+        self.classification_type = Some(classification_type);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `enforcementType`.
+    #[must_use]
+    pub fn with_enforcement_type(
+        mut self,
+        enforcement_type: crate::common::EnforcementType,
+    ) -> Self {
+        self.enforcement_type = enforcement_type;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `recordFilter`.
+    #[must_use]
+    pub fn with_record_filter(mut self, record_filter: impl Into<String>) -> Self {
+        self.record_filter = record_filter.into();
+        self
+    }
+    /// Sets `targetEntity`.
+    #[must_use]
+    pub fn with_target_entity(mut self, target_entity: impl Into<String>) -> Self {
+        self.target_entity = target_entity.into();
+        self
+    }
+    /// Sets `userCriteria`.
+    #[must_use]
+    pub fn with_user_criteria(mut self, user_criteria: impl Into<String>) -> Self {
+        self.user_criteria = user_criteria.into();
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: i32) -> Self {
+        self.version = version;
+        self
+    }
+}
 /// The descriptor of [`FieldRestrictionRule`].
 pub(crate) static FIELD_RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -279,6 +379,99 @@ pub struct FieldSrcTrgtRelationship {
     pub target_entity: String,
     #[serde(rename = "targetFieldName", default)]
     pub target_field_name: String,
+}
+#[cfg(feature = "builders")]
+impl FieldSrcTrgtRelationship {
+    /// Returns a `FieldSrcTrgtRelationship` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        definition_creation_type: crate::common::DefinitionCreationType,
+        master_label: impl Into<String>,
+        owner: FieldSrcTrgtRelationshipOwner,
+        relationship_cardinality: RelationshipCardinality,
+        source_field_name: impl Into<String>,
+        target_entity: impl Into<String>,
+        target_field_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            definition_creation_type,
+            lookup_field_name: None,
+            master_label: master_label.into(),
+            owner,
+            relationship_cardinality,
+            source_entity: None,
+            source_field_name: source_field_name.into(),
+            target_entity: target_entity.into(),
+            target_field_name: target_field_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `definitionCreationType`.
+    #[must_use]
+    pub fn with_definition_creation_type(
+        mut self,
+        definition_creation_type: crate::common::DefinitionCreationType,
+    ) -> Self {
+        self.definition_creation_type = definition_creation_type;
+        self
+    }
+    /// Sets `lookupFieldName`.
+    #[must_use]
+    pub fn with_lookup_field_name(mut self, lookup_field_name: impl Into<String>) -> Self {
+        self.lookup_field_name = Some(lookup_field_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `owner`.
+    #[must_use]
+    pub fn with_owner(mut self, owner: FieldSrcTrgtRelationshipOwner) -> Self {
+        self.owner = owner;
+        self
+    }
+    /// Sets `relationshipCardinality`.
+    #[must_use]
+    pub fn with_relationship_cardinality(
+        mut self,
+        relationship_cardinality: RelationshipCardinality,
+    ) -> Self {
+        self.relationship_cardinality = relationship_cardinality;
+        self
+    }
+    /// Sets `sourceEntity`.
+    #[must_use]
+    pub fn with_source_entity(mut self, source_entity: impl Into<String>) -> Self {
+        self.source_entity = Some(source_entity.into());
+        self
+    }
+    /// Sets `sourceFieldName`.
+    #[must_use]
+    pub fn with_source_field_name(mut self, source_field_name: impl Into<String>) -> Self {
+        self.source_field_name = source_field_name.into();
+        self
+    }
+    /// Sets `targetEntity`.
+    #[must_use]
+    pub fn with_target_entity(mut self, target_entity: impl Into<String>) -> Self {
+        self.target_entity = target_entity.into();
+        self
+    }
+    /// Sets `targetFieldName`.
+    #[must_use]
+    pub fn with_target_field_name(mut self, target_field_name: impl Into<String>) -> Self {
+        self.target_field_name = target_field_name.into();
+        self
+    }
 }
 /// The descriptor of [`FieldSrcTrgtRelationship`].
 pub(crate) static FIELD_SRC_TRGT_RELATIONSHIP_DESCRIPTOR: crate::descriptor::TypeDescriptor =

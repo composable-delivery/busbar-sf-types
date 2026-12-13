@@ -20,6 +20,32 @@ pub struct BrandKitSettings {
     )]
     pub enable_brand_center_setup: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl BrandKitSettings {
+    /// Returns a `BrandKitSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableBrandCenterCloning`.
+    #[must_use]
+    pub fn with_enable_brand_center_cloning(mut self, enable_brand_center_cloning: bool) -> Self {
+        self.enable_brand_center_cloning = Some(enable_brand_center_cloning);
+        self
+    }
+    /// Sets `enableBrandCenterSetup`.
+    #[must_use]
+    pub fn with_enable_brand_center_setup(mut self, enable_brand_center_setup: bool) -> Self {
+        self.enable_brand_center_setup = Some(enable_brand_center_setup);
+        self
+    }
+}
 /// The descriptor of [`BrandKitSettings`].
 pub(crate) static BRAND_KIT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

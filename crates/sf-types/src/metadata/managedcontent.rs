@@ -253,6 +253,68 @@ pub struct ManagedContentNodeType {
     )]
     pub placeholder_text: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ManagedContentNodeType {
+    /// Returns a `ManagedContentNodeType` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        node_label: impl Into<String>,
+        node_name: impl Into<String>,
+        node_type: MCNodeType,
+    ) -> Self {
+        Self {
+            help_text: None,
+            is_localizable: None,
+            is_required: None,
+            node_label: node_label.into(),
+            node_name: node_name.into(),
+            node_type,
+            placeholder_text: None,
+        }
+    }
+    /// Sets `helpText`.
+    #[must_use]
+    pub fn with_help_text(mut self, help_text: impl Into<String>) -> Self {
+        self.help_text = Some(help_text.into());
+        self
+    }
+    /// Sets `isLocalizable`.
+    #[must_use]
+    pub fn with_is_localizable(mut self, is_localizable: bool) -> Self {
+        self.is_localizable = Some(is_localizable);
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = Some(is_required);
+        self
+    }
+    /// Sets `nodeLabel`.
+    #[must_use]
+    pub fn with_node_label(mut self, node_label: impl Into<String>) -> Self {
+        self.node_label = node_label.into();
+        self
+    }
+    /// Sets `nodeName`.
+    #[must_use]
+    pub fn with_node_name(mut self, node_name: impl Into<String>) -> Self {
+        self.node_name = node_name.into();
+        self
+    }
+    /// Sets `nodeType`.
+    #[must_use]
+    pub fn with_node_type(mut self, node_type: MCNodeType) -> Self {
+        self.node_type = node_type;
+        self
+    }
+    /// Sets `placeholderText`.
+    #[must_use]
+    pub fn with_placeholder_text(mut self, placeholder_text: impl Into<String>) -> Self {
+        self.placeholder_text = Some(placeholder_text.into());
+        self
+    }
+}
 /// The descriptor of [`ManagedContentNodeType`].
 pub(crate) static MANAGED_CONTENT_NODE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -376,6 +438,61 @@ pub struct ManagedContentType {
     pub managed_content_node_types: Vec<ManagedContentNodeType>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl ManagedContentType {
+    /// Returns a `ManagedContentType` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(developer_name: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            developer_name: developer_name.into(),
+            is_metadata_content: None,
+            managed_content_node_types: Vec::new(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `isMetadataContent`.
+    #[must_use]
+    pub fn with_is_metadata_content(mut self, is_metadata_content: bool) -> Self {
+        self.is_metadata_content = Some(is_metadata_content);
+        self
+    }
+    /// Adds to `managedContentNodeTypes`.
+    #[must_use]
+    pub fn with_managed_content_node_types(
+        mut self,
+        managed_content_node_types: impl IntoIterator<Item = ManagedContentNodeType>,
+    ) -> Self {
+        self.managed_content_node_types
+            .extend(managed_content_node_types);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`ManagedContentType`].
 pub(crate) static MANAGED_CONTENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -505,6 +622,59 @@ pub struct ManagedEventSubscription {
     #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
     pub version: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ManagedEventSubscription {
+    /// Returns a `ManagedEventSubscription` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `defaultReplay`.
+    #[must_use]
+    pub fn with_default_replay(mut self, default_replay: EventSubscriptionReplayPreset) -> Self {
+        self.default_replay = Some(default_replay);
+        self
+    }
+    /// Sets `errorRecoveryReplay`.
+    #[must_use]
+    pub fn with_error_recovery_replay(
+        mut self,
+        error_recovery_replay: EventSubscriptionReplayPreset,
+    ) -> Self {
+        self.error_recovery_replay = Some(error_recovery_replay);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `state`.
+    #[must_use]
+    pub fn with_state(mut self, state: EventSubscriptionAdminState) -> Self {
+        self.state = Some(state);
+        self
+    }
+    /// Sets `topicName`.
+    #[must_use]
+    pub fn with_topic_name(mut self, topic_name: impl Into<String>) -> Self {
+        self.topic_name = Some(topic_name.into());
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: impl Into<String>) -> Self {
+        self.version = Some(version.into());
+        self
+    }
+}
 /// The descriptor of [`ManagedEventSubscription`].
 pub(crate) static MANAGED_EVENT_SUBSCRIPTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -625,6 +795,63 @@ pub struct ManagedTopic {
     #[serde(rename = "topicDescription", default)]
     pub topic_description: String,
 }
+#[cfg(feature = "builders")]
+impl ManagedTopic {
+    /// Returns a `ManagedTopic` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        managed_topic_type: impl Into<String>,
+        name: impl Into<String>,
+        parent_name: impl Into<String>,
+        position: i32,
+        topic_description: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            managed_topic_type: managed_topic_type.into(),
+            name: name.into(),
+            parent_name: parent_name.into(),
+            position,
+            topic_description: topic_description.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `managedTopicType`.
+    #[must_use]
+    pub fn with_managed_topic_type(mut self, managed_topic_type: impl Into<String>) -> Self {
+        self.managed_topic_type = managed_topic_type.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `parentName`.
+    #[must_use]
+    pub fn with_parent_name(mut self, parent_name: impl Into<String>) -> Self {
+        self.parent_name = parent_name.into();
+        self
+    }
+    /// Sets `position`.
+    #[must_use]
+    pub fn with_position(mut self, position: i32) -> Self {
+        self.position = position;
+        self
+    }
+    /// Sets `topicDescription`.
+    #[must_use]
+    pub fn with_topic_description(mut self, topic_description: impl Into<String>) -> Self {
+        self.topic_description = topic_description.into();
+        self
+    }
+}
 /// The descriptor of [`ManagedTopic`].
 pub(crate) static MANAGED_TOPIC_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -727,6 +954,36 @@ pub struct TopicsForObjects {
     pub enable_topics: bool,
     #[serde(rename = "entityApiName", default)]
     pub entity_api_name: String,
+}
+#[cfg(feature = "builders")]
+impl TopicsForObjects {
+    /// Returns a `TopicsForObjects` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(entity_api_name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            enable_topics: false,
+            entity_api_name: entity_api_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableTopics`.
+    #[must_use]
+    pub fn with_enable_topics(mut self, enable_topics: bool) -> Self {
+        self.enable_topics = enable_topics;
+        self
+    }
+    /// Sets `entityApiName`.
+    #[must_use]
+    pub fn with_entity_api_name(mut self, entity_api_name: impl Into<String>) -> Self {
+        self.entity_api_name = entity_api_name.into();
+        self
+    }
 }
 /// The descriptor of [`TopicsForObjects`].
 pub(crate) static TOPICS_FOR_OBJECTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -20,6 +20,36 @@ pub struct AppSettings {
     )]
     pub enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl AppSettings {
+    /// Returns a `AppSettings` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(connected_app_name: impl Into<String>) -> Self {
+        Self {
+            app_type: None,
+            connected_app_name: connected_app_name.into(),
+            enabled: None,
+        }
+    }
+    /// Sets `appType`.
+    #[must_use]
+    pub fn with_app_type(mut self, app_type: ConnectedAppType) -> Self {
+        self.app_type = Some(app_type);
+        self
+    }
+    /// Sets `connectedAppName`.
+    #[must_use]
+    pub fn with_connected_app_name(mut self, connected_app_name: impl Into<String>) -> Self {
+        self.connected_app_name = connected_app_name.into();
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = Some(enabled);
+        self
+    }
+}
 /// The descriptor of [`AppSettings`].
 pub(crate) static APP_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -157,6 +187,32 @@ pub struct NotificationChannels {
     )]
     pub slack_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl NotificationChannels {
+    /// Returns a `NotificationChannels` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `desktopEnabled`.
+    #[must_use]
+    pub fn with_desktop_enabled(mut self, desktop_enabled: bool) -> Self {
+        self.desktop_enabled = Some(desktop_enabled);
+        self
+    }
+    /// Sets `mobileEnabled`.
+    #[must_use]
+    pub fn with_mobile_enabled(mut self, mobile_enabled: bool) -> Self {
+        self.mobile_enabled = Some(mobile_enabled);
+        self
+    }
+    /// Sets `slackEnabled`.
+    #[must_use]
+    pub fn with_slack_enabled(mut self, slack_enabled: bool) -> Self {
+        self.slack_enabled = Some(slack_enabled);
+        self
+    }
+}
 /// The descriptor of [`NotificationChannels`].
 pub(crate) static NOTIFICATION_CHANNELS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -220,6 +276,30 @@ pub struct NotificationTypeConfig {
     #[serde(rename = "notificationTypeSettings", default)]
     pub notification_type_settings: Vec<NotificationTypeSettings>,
 }
+#[cfg(feature = "builders")]
+impl NotificationTypeConfig {
+    /// Returns a `NotificationTypeConfig` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `notificationTypeSettings`.
+    #[must_use]
+    pub fn with_notification_type_settings(
+        mut self,
+        notification_type_settings: impl IntoIterator<Item = NotificationTypeSettings>,
+    ) -> Self {
+        self.notification_type_settings
+            .extend(notification_type_settings);
+        self
+    }
+}
 /// The descriptor of [`NotificationTypeConfig`].
 pub(crate) static NOTIFICATION_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -282,6 +362,42 @@ pub struct NotificationTypeSettings {
     pub notification_channels: Option<NotificationChannels>,
     #[serde(rename = "notificationType", default)]
     pub notification_type: String,
+}
+#[cfg(feature = "builders")]
+impl NotificationTypeSettings {
+    /// Returns a `NotificationTypeSettings` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(notification_type: impl Into<String>) -> Self {
+        Self {
+            app_settings: Vec::new(),
+            notification_channels: None,
+            notification_type: notification_type.into(),
+        }
+    }
+    /// Adds to `appSettings`.
+    #[must_use]
+    pub fn with_app_settings(
+        mut self,
+        app_settings: impl IntoIterator<Item = AppSettings>,
+    ) -> Self {
+        self.app_settings.extend(app_settings);
+        self
+    }
+    /// Sets `notificationChannels`.
+    #[must_use]
+    pub fn with_notification_channels(
+        mut self,
+        notification_channels: NotificationChannels,
+    ) -> Self {
+        self.notification_channels = Some(notification_channels);
+        self
+    }
+    /// Sets `notificationType`.
+    #[must_use]
+    pub fn with_notification_type(mut self, notification_type: impl Into<String>) -> Self {
+        self.notification_type = notification_type.into();
+        self
+    }
 }
 /// The descriptor of [`NotificationTypeSettings`].
 pub(crate) static NOTIFICATION_TYPE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -354,6 +470,46 @@ pub struct NtfcnChannelActionDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_type: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl NtfcnChannelActionDef {
+    /// Returns a `NtfcnChannelActionDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, notification_action_name: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            notification_action_name: notification_action_name.into(),
+            target_reference: None,
+            target_type: None,
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `notificationActionName`.
+    #[must_use]
+    pub fn with_notification_action_name(
+        mut self,
+        notification_action_name: impl Into<String>,
+    ) -> Self {
+        self.notification_action_name = notification_action_name.into();
+        self
+    }
+    /// Sets `targetReference`.
+    #[must_use]
+    pub fn with_target_reference(mut self, target_reference: impl Into<String>) -> Self {
+        self.target_reference = Some(target_reference.into());
+        self
+    }
+    /// Sets `targetType`.
+    #[must_use]
+    pub fn with_target_type(mut self, target_type: impl Into<String>) -> Self {
+        self.target_type = Some(target_type.into());
+        self
+    }
 }
 /// The descriptor of [`NtfcnChannelActionDef`].
 pub(crate) static NTFCN_CHANNEL_ACTION_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -445,6 +601,38 @@ pub struct NtfcnChannelCont {
         skip_serializing_if = "Option::is_none"
     )]
     pub sender_email_address: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl NtfcnChannelCont {
+    /// Returns a `NtfcnChannelCont` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `emailTemplate`.
+    #[must_use]
+    pub fn with_email_template(mut self, email_template: impl Into<String>) -> Self {
+        self.email_template = Some(email_template.into());
+        self
+    }
+    /// Sets `messageBody`.
+    #[must_use]
+    pub fn with_message_body(mut self, message_body: impl Into<String>) -> Self {
+        self.message_body = Some(message_body.into());
+        self
+    }
+    /// Sets `messageTitle`.
+    #[must_use]
+    pub fn with_message_title(mut self, message_title: impl Into<String>) -> Self {
+        self.message_title = Some(message_title.into());
+        self
+    }
+    /// Sets `senderEmailAddress`.
+    #[must_use]
+    pub fn with_sender_email_address(mut self, sender_email_address: impl Into<String>) -> Self {
+        self.sender_email_address = Some(sender_email_address.into());
+        self
+    }
 }
 /// The descriptor of [`NtfcnChannelCont`].
 pub(crate) static NTFCN_CHANNEL_CONT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -538,6 +726,65 @@ pub struct NtfcnChannelDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub ntfcn_channel_recs: Option<Vec<NtfcnChannelRec>>,
+}
+#[cfg(feature = "builders")]
+impl NtfcnChannelDef {
+    /// Returns a `NtfcnChannelDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(channel_type: impl Into<String>) -> Self {
+        Self {
+            active: None,
+            channel_type: channel_type.into(),
+            ntfcn_channel_action_defs: None,
+            ntfcn_channel_conts: None,
+            ntfcn_channel_recs: None,
+        }
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = Some(active);
+        self
+    }
+    /// Sets `channelType`.
+    #[must_use]
+    pub fn with_channel_type(mut self, channel_type: impl Into<String>) -> Self {
+        self.channel_type = channel_type.into();
+        self
+    }
+    /// Adds to `ntfcnChannelActionDefs`.
+    #[must_use]
+    pub fn with_ntfcn_channel_action_defs(
+        mut self,
+        ntfcn_channel_action_defs: impl IntoIterator<Item = NtfcnChannelActionDef>,
+    ) -> Self {
+        self.ntfcn_channel_action_defs
+            .get_or_insert_with(Vec::new)
+            .extend(ntfcn_channel_action_defs);
+        self
+    }
+    /// Adds to `ntfcnChannelConts`.
+    #[must_use]
+    pub fn with_ntfcn_channel_conts(
+        mut self,
+        ntfcn_channel_conts: impl IntoIterator<Item = NtfcnChannelCont>,
+    ) -> Self {
+        self.ntfcn_channel_conts
+            .get_or_insert_with(Vec::new)
+            .extend(ntfcn_channel_conts);
+        self
+    }
+    /// Adds to `ntfcnChannelRecs`.
+    #[must_use]
+    pub fn with_ntfcn_channel_recs(
+        mut self,
+        ntfcn_channel_recs: impl IntoIterator<Item = NtfcnChannelRec>,
+    ) -> Self {
+        self.ntfcn_channel_recs
+            .get_or_insert_with(Vec::new)
+            .extend(ntfcn_channel_recs);
+        self
+    }
 }
 /// The descriptor of [`NtfcnChannelDef`].
 pub(crate) static NTFCN_CHANNEL_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -639,6 +886,50 @@ pub struct NtfcnChannelRec {
     )]
     pub team_identifier: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl NtfcnChannelRec {
+    /// Returns a `NtfcnChannelRec` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(recipient: impl Into<String>, recipient_type: impl Into<String>) -> Self {
+        Self {
+            active: None,
+            recipient: recipient.into(),
+            recipient_type: recipient_type.into(),
+            target_identifier: None,
+            team_identifier: None,
+        }
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = Some(active);
+        self
+    }
+    /// Sets `recipient`.
+    #[must_use]
+    pub fn with_recipient(mut self, recipient: impl Into<String>) -> Self {
+        self.recipient = recipient.into();
+        self
+    }
+    /// Sets `recipientType`.
+    #[must_use]
+    pub fn with_recipient_type(mut self, recipient_type: impl Into<String>) -> Self {
+        self.recipient_type = recipient_type.into();
+        self
+    }
+    /// Sets `targetIdentifier`.
+    #[must_use]
+    pub fn with_target_identifier(mut self, target_identifier: impl Into<String>) -> Self {
+        self.target_identifier = Some(target_identifier.into());
+        self
+    }
+    /// Sets `teamIdentifier`.
+    #[must_use]
+    pub fn with_team_identifier(mut self, team_identifier: impl Into<String>) -> Self {
+        self.team_identifier = Some(team_identifier.into());
+        self
+    }
+}
 /// The descriptor of [`NtfcnChannelRec`].
 pub(crate) static NTFCN_CHANNEL_REC_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -724,6 +1015,48 @@ pub struct NtfcnCondition {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl NtfcnCondition {
+    /// Returns a `NtfcnCondition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        field_name: impl Into<String>,
+        operator: impl Into<String>,
+        sequence_number: i32,
+        value: impl Into<String>,
+    ) -> Self {
+        Self {
+            field_name: field_name.into(),
+            operator: operator.into(),
+            sequence_number,
+            value: value.into(),
+        }
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: impl Into<String>) -> Self {
+        self.operator = operator.into();
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`NtfcnCondition`].
 pub(crate) static NTFCN_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -803,6 +1136,45 @@ pub struct NtfcnCriteria {
     pub custom_expression: Option<String>,
     #[serde(rename = "expressionType", default)]
     pub expression_type: String,
+}
+#[cfg(feature = "builders")]
+impl NtfcnCriteria {
+    /// Returns a `NtfcnCriteria` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(expression_type: impl Into<String>) -> Self {
+        Self {
+            condition: None,
+            criteria_name: None,
+            custom_expression: None,
+            expression_type: expression_type.into(),
+        }
+    }
+    /// Adds to `condition`.
+    #[must_use]
+    pub fn with_condition(mut self, condition: impl IntoIterator<Item = NtfcnCondition>) -> Self {
+        self.condition
+            .get_or_insert_with(Vec::new)
+            .extend(condition);
+        self
+    }
+    /// Sets `criteriaName`.
+    #[must_use]
+    pub fn with_criteria_name(mut self, criteria_name: impl Into<String>) -> Self {
+        self.criteria_name = Some(criteria_name.into());
+        self
+    }
+    /// Sets `customExpression`.
+    #[must_use]
+    pub fn with_custom_expression(mut self, custom_expression: impl Into<String>) -> Self {
+        self.custom_expression = Some(custom_expression.into());
+        self
+    }
+    /// Sets `expressionType`.
+    #[must_use]
+    pub fn with_expression_type(mut self, expression_type: impl Into<String>) -> Self {
+        self.expression_type = expression_type.into();
+        self
+    }
 }
 /// The descriptor of [`NtfcnCriteria`].
 pub(crate) static NTFCN_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -913,6 +1285,118 @@ pub struct NtfcnDefinition {
     pub trigger_event_type: String,
     #[serde(rename = "usageType", default)]
     pub usage_type: String,
+}
+#[cfg(feature = "builders")]
+impl NtfcnDefinition {
+    /// Returns a `NtfcnDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        notification_type: impl Into<String>,
+        reference_object: impl Into<String>,
+        trigger_event_type: impl Into<String>,
+        usage_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            master_label: master_label.into(),
+            notification_criteria: None,
+            notification_type: notification_type.into(),
+            ntfcn_channel_defs: None,
+            ref_object_api_name: None,
+            reference_object: reference_object.into(),
+            related_object_api_ref: None,
+            status: None,
+            trigger_event_type: trigger_event_type.into(),
+            usage_type: usage_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `notificationCriteria`.
+    #[must_use]
+    pub fn with_notification_criteria(
+        mut self,
+        notification_criteria: impl IntoIterator<Item = NtfcnCriteria>,
+    ) -> Self {
+        self.notification_criteria
+            .get_or_insert_with(Vec::new)
+            .extend(notification_criteria);
+        self
+    }
+    /// Sets `notificationType`.
+    #[must_use]
+    pub fn with_notification_type(mut self, notification_type: impl Into<String>) -> Self {
+        self.notification_type = notification_type.into();
+        self
+    }
+    /// Adds to `ntfcnChannelDefs`.
+    #[must_use]
+    pub fn with_ntfcn_channel_defs(
+        mut self,
+        ntfcn_channel_defs: impl IntoIterator<Item = NtfcnChannelDef>,
+    ) -> Self {
+        self.ntfcn_channel_defs
+            .get_or_insert_with(Vec::new)
+            .extend(ntfcn_channel_defs);
+        self
+    }
+    /// Sets `refObjectApiName`.
+    #[must_use]
+    pub fn with_ref_object_api_name(mut self, ref_object_api_name: impl Into<String>) -> Self {
+        self.ref_object_api_name = Some(ref_object_api_name.into());
+        self
+    }
+    /// Sets `referenceObject`.
+    #[must_use]
+    pub fn with_reference_object(mut self, reference_object: impl Into<String>) -> Self {
+        self.reference_object = reference_object.into();
+        self
+    }
+    /// Sets `relatedObjectApiRef`.
+    #[must_use]
+    pub fn with_related_object_api_ref(
+        mut self,
+        related_object_api_ref: impl Into<String>,
+    ) -> Self {
+        self.related_object_api_ref = Some(related_object_api_ref.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = Some(status.into());
+        self
+    }
+    /// Sets `triggerEventType`.
+    #[must_use]
+    pub fn with_trigger_event_type(mut self, trigger_event_type: impl Into<String>) -> Self {
+        self.trigger_event_type = trigger_event_type.into();
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: impl Into<String>) -> Self {
+        self.usage_type = usage_type.into();
+        self
+    }
 }
 /// The descriptor of [`NtfcnDefinition`].
 pub(crate) static NTFCN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1093,6 +1577,54 @@ pub struct PlatformCachePartition {
     #[serde(rename = "platformCachePartitionTypes", default)]
     pub platform_cache_partition_types: Vec<PlatformCachePartitionType>,
 }
+#[cfg(feature = "builders")]
+impl PlatformCachePartition {
+    /// Returns a `PlatformCachePartition` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_default_partition: false,
+            master_label: master_label.into(),
+            platform_cache_partition_types: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isDefaultPartition`.
+    #[must_use]
+    pub fn with_is_default_partition(mut self, is_default_partition: bool) -> Self {
+        self.is_default_partition = is_default_partition;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `platformCachePartitionTypes`.
+    #[must_use]
+    pub fn with_platform_cache_partition_types(
+        mut self,
+        platform_cache_partition_types: impl IntoIterator<Item = PlatformCachePartitionType>,
+    ) -> Self {
+        self.platform_cache_partition_types
+            .extend(platform_cache_partition_types);
+        self
+    }
+}
 /// The descriptor of [`PlatformCachePartition`].
 pub(crate) static PLATFORM_CACHE_PARTITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1188,6 +1720,56 @@ pub struct PlatformCachePartitionType {
     pub allocated_trial_capacity: i32,
     #[serde(rename = "cacheType")]
     pub cache_type: PlatformCacheType,
+}
+#[cfg(feature = "builders")]
+impl PlatformCachePartitionType {
+    /// Returns a `PlatformCachePartitionType` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        allocated_capacity: i32,
+        allocated_partner_capacity: i32,
+        allocated_purchased_capacity: i32,
+        allocated_trial_capacity: i32,
+        cache_type: PlatformCacheType,
+    ) -> Self {
+        Self {
+            allocated_capacity,
+            allocated_partner_capacity,
+            allocated_purchased_capacity,
+            allocated_trial_capacity,
+            cache_type,
+        }
+    }
+    /// Sets `allocatedCapacity`.
+    #[must_use]
+    pub fn with_allocated_capacity(mut self, allocated_capacity: i32) -> Self {
+        self.allocated_capacity = allocated_capacity;
+        self
+    }
+    /// Sets `allocatedPartnerCapacity`.
+    #[must_use]
+    pub fn with_allocated_partner_capacity(mut self, allocated_partner_capacity: i32) -> Self {
+        self.allocated_partner_capacity = allocated_partner_capacity;
+        self
+    }
+    /// Sets `allocatedPurchasedCapacity`.
+    #[must_use]
+    pub fn with_allocated_purchased_capacity(mut self, allocated_purchased_capacity: i32) -> Self {
+        self.allocated_purchased_capacity = allocated_purchased_capacity;
+        self
+    }
+    /// Sets `allocatedTrialCapacity`.
+    #[must_use]
+    pub fn with_allocated_trial_capacity(mut self, allocated_trial_capacity: i32) -> Self {
+        self.allocated_trial_capacity = allocated_trial_capacity;
+        self
+    }
+    /// Sets `cacheType`.
+    #[must_use]
+    pub fn with_cache_type(mut self, cache_type: PlatformCacheType) -> Self {
+        self.cache_type = cache_type;
+        self
+    }
 }
 /// The descriptor of [`PlatformCachePartitionType`].
 pub(crate) static PLATFORM_CACHE_PARTITION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1347,6 +1929,67 @@ pub struct PlatformEventMigration {
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
     pub start_date: Option<crate::temporal_value::TemporalValue>,
 }
+#[cfg(feature = "builders")]
+impl PlatformEventMigration {
+    /// Returns a `PlatformEventMigration` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(event_object: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            end_date: None,
+            event_object: event_object.into(),
+            high_volume_position: None,
+            master_label: master_label.into(),
+            migration_status: None,
+            start_date: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `endDate`.
+    #[must_use]
+    pub fn with_end_date(mut self, end_date: crate::temporal_value::TemporalValue) -> Self {
+        self.end_date = Some(end_date);
+        self
+    }
+    /// Sets `eventObject`.
+    #[must_use]
+    pub fn with_event_object(mut self, event_object: impl Into<String>) -> Self {
+        self.event_object = event_object.into();
+        self
+    }
+    /// Sets `highVolumePosition`.
+    #[must_use]
+    pub fn with_high_volume_position(mut self, high_volume_position: i32) -> Self {
+        self.high_volume_position = Some(high_volume_position);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `migrationStatus`.
+    #[must_use]
+    pub fn with_migration_status(
+        mut self,
+        migration_status: PlatformEventsMigrationStatus,
+    ) -> Self {
+        self.migration_status = Some(migration_status);
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: crate::temporal_value::TemporalValue) -> Self {
+        self.start_date = Some(start_date);
+        self
+    }
+}
 /// The descriptor of [`PlatformEventMigration`].
 pub(crate) static PLATFORM_EVENT_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1490,6 +2133,77 @@ pub struct PlatformEventSubscriberConfig {
     pub platform_event_consumer: String,
     #[serde(rename = "user", default, skip_serializing_if = "Option::is_none")]
     pub user: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PlatformEventSubscriberConfig {
+    /// Returns a `PlatformEventSubscriberConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        platform_event_consumer: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            batch_size: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            num_partitions: None,
+            partition_key: None,
+            platform_event_consumer: platform_event_consumer.into(),
+            user: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `batchSize`.
+    #[must_use]
+    pub fn with_batch_size(mut self, batch_size: i32) -> Self {
+        self.batch_size = Some(batch_size);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `numPartitions`.
+    #[must_use]
+    pub fn with_num_partitions(mut self, num_partitions: i32) -> Self {
+        self.num_partitions = Some(num_partitions);
+        self
+    }
+    /// Sets `partitionKey`.
+    #[must_use]
+    pub fn with_partition_key(mut self, partition_key: impl Into<String>) -> Self {
+        self.partition_key = Some(partition_key.into());
+        self
+    }
+    /// Sets `platformEventConsumer`.
+    #[must_use]
+    pub fn with_platform_event_consumer(
+        mut self,
+        platform_event_consumer: impl Into<String>,
+    ) -> Self {
+        self.platform_event_consumer = platform_event_consumer.into();
+        self
+    }
+    /// Sets `user`.
+    #[must_use]
+    pub fn with_user(mut self, user: impl Into<String>) -> Self {
+        self.user = Some(user.into());
+        self
+    }
 }
 /// The descriptor of [`PlatformEventSubscriberConfig`].
 pub(crate) static PLATFORM_EVENT_SUBSCRIBER_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =

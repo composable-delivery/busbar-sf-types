@@ -101,6 +101,84 @@ pub struct AgenticCtxtDecorDefinition {
     #[serde(rename = "status")]
     pub status: AgenticCtxtDecorDefinitionStatus,
 }
+#[cfg(feature = "builders")]
+impl AgenticCtxtDecorDefinition {
+    /// Returns a `AgenticCtxtDecorDefinition` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        agentic_context_decorator_type: AgenticContextDecoratorType,
+        label: impl Into<String>,
+        status: AgenticCtxtDecorDefinitionStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            agentic_context_decorator_type,
+            description: None,
+            greeting_msg_prompt_template: None,
+            is_recommendation_enabled: false,
+            label: label.into(),
+            recommendation_persnl_parm: None,
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `agenticContextDecoratorType`.
+    #[must_use]
+    pub fn with_agentic_context_decorator_type(
+        mut self,
+        agentic_context_decorator_type: AgenticContextDecoratorType,
+    ) -> Self {
+        self.agentic_context_decorator_type = agentic_context_decorator_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `greetingMsgPromptTemplate`.
+    #[must_use]
+    pub fn with_greeting_msg_prompt_template(
+        mut self,
+        greeting_msg_prompt_template: impl Into<String>,
+    ) -> Self {
+        self.greeting_msg_prompt_template = Some(greeting_msg_prompt_template.into());
+        self
+    }
+    /// Sets `isRecommendationEnabled`.
+    #[must_use]
+    pub fn with_is_recommendation_enabled(mut self, is_recommendation_enabled: bool) -> Self {
+        self.is_recommendation_enabled = is_recommendation_enabled;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `recommendationPersnlParm`.
+    #[must_use]
+    pub fn with_recommendation_persnl_parm(
+        mut self,
+        recommendation_persnl_parm: impl Into<String>,
+    ) -> Self {
+        self.recommendation_persnl_parm = Some(recommendation_persnl_parm.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: AgenticCtxtDecorDefinitionStatus) -> Self {
+        self.status = status;
+        self
+    }
+}
 /// The descriptor of [`AgenticCtxtDecorDefinition`].
 pub(crate) static AGENTIC_CTXT_DECOR_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -353,6 +431,53 @@ pub struct ApplicationRecordTypeConfig {
     pub application_usage_type: ApplicationUsageType,
     #[serde(rename = "recordTypeName", default)]
     pub record_type_name: String,
+}
+#[cfg(feature = "builders")]
+impl ApplicationRecordTypeConfig {
+    /// Returns a `ApplicationRecordTypeConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        application_object_name: ApplicationObjectName,
+        application_usage_type: ApplicationUsageType,
+        record_type_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            application_object_name,
+            application_usage_type,
+            record_type_name: record_type_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `applicationObjectName`.
+    #[must_use]
+    pub fn with_application_object_name(
+        mut self,
+        application_object_name: ApplicationObjectName,
+    ) -> Self {
+        self.application_object_name = application_object_name;
+        self
+    }
+    /// Sets `applicationUsageType`.
+    #[must_use]
+    pub fn with_application_usage_type(
+        mut self,
+        application_usage_type: ApplicationUsageType,
+    ) -> Self {
+        self.application_usage_type = application_usage_type;
+        self
+    }
+    /// Sets `recordTypeName`.
+    #[must_use]
+    pub fn with_record_type_name(mut self, record_type_name: impl Into<String>) -> Self {
+        self.record_type_name = record_type_name.into();
+        self
+    }
 }
 /// The descriptor of [`ApplicationRecordTypeConfig`].
 pub(crate) static APPLICATION_RECORD_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -699,6 +824,43 @@ pub struct DocumentCategory {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl DocumentCategory {
+    /// Returns a `DocumentCategory` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_protected: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`DocumentCategory`].
 pub(crate) static DOCUMENT_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -790,6 +952,54 @@ pub struct DocumentCategoryDocumentType {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl DocumentCategoryDocumentType {
+    /// Returns a `DocumentCategoryDocumentType` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        document_category: impl Into<String>,
+        document_type: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            document_category: document_category.into(),
+            document_type: document_type.into(),
+            is_protected: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `documentCategory`.
+    #[must_use]
+    pub fn with_document_category(mut self, document_category: impl Into<String>) -> Self {
+        self.document_category = document_category.into();
+        self
+    }
+    /// Sets `documentType`.
+    #[must_use]
+    pub fn with_document_type(mut self, document_type: impl Into<String>) -> Self {
+        self.document_type = document_type.into();
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`DocumentCategoryDocumentType`].
 pub(crate) static DOCUMENT_CATEGORY_DOCUMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1010,6 +1220,107 @@ pub struct DocumentGenerationSetting {
         skip_serializing_if = "Option::is_none"
     )]
     pub preview_type: Option<PreviewType>,
+}
+#[cfg(feature = "builders")]
+impl DocumentGenerationSetting {
+    /// Returns a `DocumentGenerationSetting` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        document_template_library_name: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            batch_doc_gnrn_pct_limit_per_hour: None,
+            document_template_library_name: document_template_library_name.into(),
+            generation_mechanism: None,
+            guest_access_named_credential: None,
+            in_prog_doc_gen_rqst_tmot: None,
+            is_batch_doc_gnrn_enabled: None,
+            is_in_prog_rqst_tmot_enab: None,
+            is_server_side_doc_gen_enabled: None,
+            master_label: master_label.into(),
+            preview_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `batchDocGnrnPctLimitPerHour`.
+    #[must_use]
+    pub fn with_batch_doc_gnrn_pct_limit_per_hour(
+        mut self,
+        batch_doc_gnrn_pct_limit_per_hour: crate::Decimal,
+    ) -> Self {
+        self.batch_doc_gnrn_pct_limit_per_hour = Some(batch_doc_gnrn_pct_limit_per_hour);
+        self
+    }
+    /// Sets `documentTemplateLibraryName`.
+    #[must_use]
+    pub fn with_document_template_library_name(
+        mut self,
+        document_template_library_name: impl Into<String>,
+    ) -> Self {
+        self.document_template_library_name = document_template_library_name.into();
+        self
+    }
+    /// Sets `generationMechanism`.
+    #[must_use]
+    pub fn with_generation_mechanism(mut self, generation_mechanism: GenerationMechanism) -> Self {
+        self.generation_mechanism = Some(generation_mechanism);
+        self
+    }
+    /// Sets `guestAccessNamedCredential`.
+    #[must_use]
+    pub fn with_guest_access_named_credential(
+        mut self,
+        guest_access_named_credential: impl Into<String>,
+    ) -> Self {
+        self.guest_access_named_credential = Some(guest_access_named_credential.into());
+        self
+    }
+    /// Sets `inProgDocGenRqstTmot`.
+    #[must_use]
+    pub fn with_in_prog_doc_gen_rqst_tmot(mut self, in_prog_doc_gen_rqst_tmot: i32) -> Self {
+        self.in_prog_doc_gen_rqst_tmot = Some(in_prog_doc_gen_rqst_tmot);
+        self
+    }
+    /// Sets `isBatchDocGnrnEnabled`.
+    #[must_use]
+    pub fn with_is_batch_doc_gnrn_enabled(mut self, is_batch_doc_gnrn_enabled: bool) -> Self {
+        self.is_batch_doc_gnrn_enabled = Some(is_batch_doc_gnrn_enabled);
+        self
+    }
+    /// Sets `isInProgRqstTmotEnab`.
+    #[must_use]
+    pub fn with_is_in_prog_rqst_tmot_enab(mut self, is_in_prog_rqst_tmot_enab: bool) -> Self {
+        self.is_in_prog_rqst_tmot_enab = Some(is_in_prog_rqst_tmot_enab);
+        self
+    }
+    /// Sets `isServerSideDocGenEnabled`.
+    #[must_use]
+    pub fn with_is_server_side_doc_gen_enabled(
+        mut self,
+        is_server_side_doc_gen_enabled: bool,
+    ) -> Self {
+        self.is_server_side_doc_gen_enabled = Some(is_server_side_doc_gen_enabled);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `previewType`.
+    #[must_use]
+    pub fn with_preview_type(mut self, preview_type: PreviewType) -> Self {
+        self.preview_type = Some(preview_type);
+        self
+    }
 }
 /// The descriptor of [`DocumentGenerationSetting`].
 pub(crate) static DOCUMENT_GENERATION_SETTING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1362,6 +1673,309 @@ pub struct DocumentTemplate {
         skip_serializing_if = "Option::is_none"
     )]
     pub xml_relationship_metadata: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl DocumentTemplate {
+    /// Returns a `DocumentTemplate` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(token_mapping_type: TokenMappingType, r#type: DocumentTemplateType) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            context_definition_name: None,
+            context_filter_name: None,
+            context_mapping_name: None,
+            context_transformation_name: None,
+            custom_class_name: None,
+            default_font_style: None,
+            doc_temp_tokens: None,
+            document_conversion_resource_name: None,
+            document_generation_mechanism: None,
+            extract_omni_data_transform_name: None,
+            file_extension: None,
+            has_batchable_section: None,
+            is_active: None,
+            is_section_processed: None,
+            last_embedded_tmpl_section_key: None,
+            mapper_omni_data_transform_name: None,
+            master_label: None,
+            name: None,
+            namespace: None,
+            section_header_font_style: None,
+            section_header_font_style_value: None,
+            should_display_unmapped_token: None,
+            should_extract_embedded_tmpl_token: None,
+            status: None,
+            target_token_item_object: None,
+            target_token_object: None,
+            token_list: None,
+            token_mapping_method_type: None,
+            token_mapping_type,
+            r#type,
+            unique_name: None,
+            usage_type: None,
+            version_number: None,
+            xml_relationship_metadata: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `contextDefinitionName`.
+    #[must_use]
+    pub fn with_context_definition_name(
+        mut self,
+        context_definition_name: impl Into<String>,
+    ) -> Self {
+        self.context_definition_name = Some(context_definition_name.into());
+        self
+    }
+    /// Sets `contextFilterName`.
+    #[must_use]
+    pub fn with_context_filter_name(mut self, context_filter_name: impl Into<String>) -> Self {
+        self.context_filter_name = Some(context_filter_name.into());
+        self
+    }
+    /// Sets `contextMappingName`.
+    #[must_use]
+    pub fn with_context_mapping_name(mut self, context_mapping_name: impl Into<String>) -> Self {
+        self.context_mapping_name = Some(context_mapping_name.into());
+        self
+    }
+    /// Sets `contextTransformationName`.
+    #[must_use]
+    pub fn with_context_transformation_name(
+        mut self,
+        context_transformation_name: impl Into<String>,
+    ) -> Self {
+        self.context_transformation_name = Some(context_transformation_name.into());
+        self
+    }
+    /// Sets `customClassName`.
+    #[must_use]
+    pub fn with_custom_class_name(mut self, custom_class_name: impl Into<String>) -> Self {
+        self.custom_class_name = Some(custom_class_name.into());
+        self
+    }
+    /// Sets `defaultFontStyle`.
+    #[must_use]
+    pub fn with_default_font_style(mut self, default_font_style: impl Into<String>) -> Self {
+        self.default_font_style = Some(default_font_style.into());
+        self
+    }
+    /// Sets `docTempTokens`.
+    #[must_use]
+    pub fn with_doc_temp_tokens(mut self, doc_temp_tokens: impl Into<String>) -> Self {
+        self.doc_temp_tokens = Some(doc_temp_tokens.into());
+        self
+    }
+    /// Sets `documentConversionResourceName`.
+    #[must_use]
+    pub fn with_document_conversion_resource_name(
+        mut self,
+        document_conversion_resource_name: impl Into<String>,
+    ) -> Self {
+        self.document_conversion_resource_name = Some(document_conversion_resource_name.into());
+        self
+    }
+    /// Sets `documentGenerationMechanism`.
+    #[must_use]
+    pub fn with_document_generation_mechanism(
+        mut self,
+        document_generation_mechanism: DocumentGenerationMechanism,
+    ) -> Self {
+        self.document_generation_mechanism = Some(document_generation_mechanism);
+        self
+    }
+    /// Sets `extractOmniDataTransformName`.
+    #[must_use]
+    pub fn with_extract_omni_data_transform_name(
+        mut self,
+        extract_omni_data_transform_name: impl Into<String>,
+    ) -> Self {
+        self.extract_omni_data_transform_name = Some(extract_omni_data_transform_name.into());
+        self
+    }
+    /// Sets `fileExtension`.
+    #[must_use]
+    pub fn with_file_extension(mut self, file_extension: impl Into<String>) -> Self {
+        self.file_extension = Some(file_extension.into());
+        self
+    }
+    /// Sets `hasBatchableSection`.
+    #[must_use]
+    pub fn with_has_batchable_section(mut self, has_batchable_section: bool) -> Self {
+        self.has_batchable_section = Some(has_batchable_section);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isSectionProcessed`.
+    #[must_use]
+    pub fn with_is_section_processed(mut self, is_section_processed: bool) -> Self {
+        self.is_section_processed = Some(is_section_processed);
+        self
+    }
+    /// Sets `lastEmbeddedTmplSectionKey`.
+    #[must_use]
+    pub fn with_last_embedded_tmpl_section_key(
+        mut self,
+        last_embedded_tmpl_section_key: impl Into<String>,
+    ) -> Self {
+        self.last_embedded_tmpl_section_key = Some(last_embedded_tmpl_section_key.into());
+        self
+    }
+    /// Sets `mapperOmniDataTransformName`.
+    #[must_use]
+    pub fn with_mapper_omni_data_transform_name(
+        mut self,
+        mapper_omni_data_transform_name: impl Into<String>,
+    ) -> Self {
+        self.mapper_omni_data_transform_name = Some(mapper_omni_data_transform_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `namespace`.
+    #[must_use]
+    pub fn with_namespace(mut self, namespace: impl Into<String>) -> Self {
+        self.namespace = Some(namespace.into());
+        self
+    }
+    /// Sets `sectionHeaderFontStyle`.
+    #[must_use]
+    pub fn with_section_header_font_style(
+        mut self,
+        section_header_font_style: impl Into<String>,
+    ) -> Self {
+        self.section_header_font_style = Some(section_header_font_style.into());
+        self
+    }
+    /// Sets `sectionHeaderFontStyleValue`.
+    #[must_use]
+    pub fn with_section_header_font_style_value(
+        mut self,
+        section_header_font_style_value: impl Into<String>,
+    ) -> Self {
+        self.section_header_font_style_value = Some(section_header_font_style_value.into());
+        self
+    }
+    /// Sets `shouldDisplayUnmappedToken`.
+    #[must_use]
+    pub fn with_should_display_unmapped_token(
+        mut self,
+        should_display_unmapped_token: bool,
+    ) -> Self {
+        self.should_display_unmapped_token = Some(should_display_unmapped_token);
+        self
+    }
+    /// Sets `shouldExtractEmbeddedTmplToken`.
+    #[must_use]
+    pub fn with_should_extract_embedded_tmpl_token(
+        mut self,
+        should_extract_embedded_tmpl_token: bool,
+    ) -> Self {
+        self.should_extract_embedded_tmpl_token = Some(should_extract_embedded_tmpl_token);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: DocumentTemplateStatus) -> Self {
+        self.status = Some(status);
+        self
+    }
+    /// Sets `targetTokenItemObject`.
+    #[must_use]
+    pub fn with_target_token_item_object(
+        mut self,
+        target_token_item_object: TargetTokenItemObject,
+    ) -> Self {
+        self.target_token_item_object = Some(target_token_item_object);
+        self
+    }
+    /// Sets `targetTokenObject`.
+    #[must_use]
+    pub fn with_target_token_object(mut self, target_token_object: TargetTokenObject) -> Self {
+        self.target_token_object = Some(target_token_object);
+        self
+    }
+    /// Sets `tokenList`.
+    #[must_use]
+    pub fn with_token_list(mut self, token_list: impl Into<String>) -> Self {
+        self.token_list = Some(token_list.into());
+        self
+    }
+    /// Sets `tokenMappingMethodType`.
+    #[must_use]
+    pub fn with_token_mapping_method_type(
+        mut self,
+        token_mapping_method_type: TokenMappingMethodType,
+    ) -> Self {
+        self.token_mapping_method_type = Some(token_mapping_method_type);
+        self
+    }
+    /// Sets `tokenMappingType`.
+    #[must_use]
+    pub fn with_token_mapping_type(mut self, token_mapping_type: TokenMappingType) -> Self {
+        self.token_mapping_type = token_mapping_type;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DocumentTemplateType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `uniqueName`.
+    #[must_use]
+    pub fn with_unique_name(mut self, unique_name: impl Into<String>) -> Self {
+        self.unique_name = Some(unique_name.into());
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: DocumentTemplateUsageType) -> Self {
+        self.usage_type = Some(usage_type);
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: impl Into<String>) -> Self {
+        self.version_number = Some(version_number.into());
+        self
+    }
+    /// Sets `xmlRelationshipMetadata`.
+    #[must_use]
+    pub fn with_xml_relationship_metadata(
+        mut self,
+        xml_relationship_metadata: impl Into<String>,
+    ) -> Self {
+        self.xml_relationship_metadata = Some(xml_relationship_metadata.into());
+        self
+    }
 }
 /// The descriptor of [`DocumentTemplate`].
 pub(crate) static DOCUMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2016,6 +2630,64 @@ pub struct ESignatureConfig {
     #[serde(rename = "vendor")]
     pub vendor: Vendor,
 }
+#[cfg(feature = "builders")]
+impl ESignatureConfig {
+    /// Returns a `ESignatureConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, vendor: Vendor) -> Self {
+        Self {
+            full_name: None,
+            config_type: None,
+            config_value: None,
+            description: None,
+            group_type: None,
+            master_label: master_label.into(),
+            vendor,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `configType`.
+    #[must_use]
+    pub fn with_config_type(mut self, config_type: ConfigType) -> Self {
+        self.config_type = Some(config_type);
+        self
+    }
+    /// Sets `configValue`.
+    #[must_use]
+    pub fn with_config_value(mut self, config_value: impl Into<String>) -> Self {
+        self.config_value = Some(config_value.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `groupType`.
+    #[must_use]
+    pub fn with_group_type(mut self, group_type: ConfigGroup) -> Self {
+        self.group_type = Some(group_type);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `vendor`.
+    #[must_use]
+    pub fn with_vendor(mut self, vendor: Vendor) -> Self {
+        self.vendor = vendor;
+        self
+    }
+}
 /// The descriptor of [`ESignatureConfig`].
 pub(crate) static E_SIGNATURE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2185,6 +2857,109 @@ pub struct ESignatureEnvelopeConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub vendor_account_identifier: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ESignatureEnvelopeConfig {
+    /// Returns a `ESignatureEnvelopeConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        target_object_name: impl Into<String>,
+        vendor: Vendor,
+    ) -> Self {
+        Self {
+            full_name: None,
+            expiration_period: None,
+            expiration_warning_period: None,
+            first_reminder_period: None,
+            is_expiration_enabled: None,
+            is_reminder_enabled: None,
+            is_vendor_default_ntfcn_enabled: None,
+            master_label: master_label.into(),
+            reminder_interval_period: None,
+            target_object_name: target_object_name.into(),
+            vendor,
+            vendor_account_identifier: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `expirationPeriod`.
+    #[must_use]
+    pub fn with_expiration_period(mut self, expiration_period: i32) -> Self {
+        self.expiration_period = Some(expiration_period);
+        self
+    }
+    /// Sets `expirationWarningPeriod`.
+    #[must_use]
+    pub fn with_expiration_warning_period(mut self, expiration_warning_period: i32) -> Self {
+        self.expiration_warning_period = Some(expiration_warning_period);
+        self
+    }
+    /// Sets `firstReminderPeriod`.
+    #[must_use]
+    pub fn with_first_reminder_period(mut self, first_reminder_period: i32) -> Self {
+        self.first_reminder_period = Some(first_reminder_period);
+        self
+    }
+    /// Sets `isExpirationEnabled`.
+    #[must_use]
+    pub fn with_is_expiration_enabled(mut self, is_expiration_enabled: bool) -> Self {
+        self.is_expiration_enabled = Some(is_expiration_enabled);
+        self
+    }
+    /// Sets `isReminderEnabled`.
+    #[must_use]
+    pub fn with_is_reminder_enabled(mut self, is_reminder_enabled: bool) -> Self {
+        self.is_reminder_enabled = Some(is_reminder_enabled);
+        self
+    }
+    /// Sets `isVendorDefaultNtfcnEnabled`.
+    #[must_use]
+    pub fn with_is_vendor_default_ntfcn_enabled(
+        mut self,
+        is_vendor_default_ntfcn_enabled: bool,
+    ) -> Self {
+        self.is_vendor_default_ntfcn_enabled = Some(is_vendor_default_ntfcn_enabled);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `reminderIntervalPeriod`.
+    #[must_use]
+    pub fn with_reminder_interval_period(mut self, reminder_interval_period: i32) -> Self {
+        self.reminder_interval_period = Some(reminder_interval_period);
+        self
+    }
+    /// Sets `targetObjectName`.
+    #[must_use]
+    pub fn with_target_object_name(mut self, target_object_name: impl Into<String>) -> Self {
+        self.target_object_name = target_object_name.into();
+        self
+    }
+    /// Sets `vendor`.
+    #[must_use]
+    pub fn with_vendor(mut self, vendor: Vendor) -> Self {
+        self.vendor = vendor;
+        self
+    }
+    /// Sets `vendorAccountIdentifier`.
+    #[must_use]
+    pub fn with_vendor_account_identifier(
+        mut self,
+        vendor_account_identifier: impl Into<String>,
+    ) -> Self {
+        self.vendor_account_identifier = Some(vendor_account_identifier.into());
+        self
+    }
 }
 /// The descriptor of [`ESignatureEnvelopeConfig`].
 pub(crate) static E_SIGNATURE_ENVELOPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2487,6 +3262,93 @@ pub struct SelfSvcPortalTopic {
     #[serde(rename = "selfSvcPortalTopicProfile", default)]
     pub self_svc_portal_topic_profile: Vec<SelfSvcPortalTopicProfile>,
 }
+#[cfg(feature = "builders")]
+impl SelfSvcPortalTopic {
+    /// Returns a `SelfSvcPortalTopic` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(display_order: i32, label: impl Into<String>, network: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            display_order,
+            is_active: false,
+            is_home_page: false,
+            is_left_nav: false,
+            label: label.into(),
+            network: network.into(),
+            self_svc_portal_topic_item: Vec::new(),
+            self_svc_portal_topic_profile: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `displayOrder`.
+    #[must_use]
+    pub fn with_display_order(mut self, display_order: i32) -> Self {
+        self.display_order = display_order;
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isHomePage`.
+    #[must_use]
+    pub fn with_is_home_page(mut self, is_home_page: bool) -> Self {
+        self.is_home_page = is_home_page;
+        self
+    }
+    /// Sets `isLeftNav`.
+    #[must_use]
+    pub fn with_is_left_nav(mut self, is_left_nav: bool) -> Self {
+        self.is_left_nav = is_left_nav;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `network`.
+    #[must_use]
+    pub fn with_network(mut self, network: impl Into<String>) -> Self {
+        self.network = network.into();
+        self
+    }
+    /// Adds to `selfSvcPortalTopicItem`.
+    #[must_use]
+    pub fn with_self_svc_portal_topic_item(
+        mut self,
+        self_svc_portal_topic_item: impl IntoIterator<Item = SelfSvcPortalTopicItem>,
+    ) -> Self {
+        self.self_svc_portal_topic_item
+            .extend(self_svc_portal_topic_item);
+        self
+    }
+    /// Adds to `selfSvcPortalTopicProfile`.
+    #[must_use]
+    pub fn with_self_svc_portal_topic_profile(
+        mut self,
+        self_svc_portal_topic_profile: impl IntoIterator<Item = SelfSvcPortalTopicProfile>,
+    ) -> Self {
+        self.self_svc_portal_topic_profile
+            .extend(self_svc_portal_topic_profile);
+        self
+    }
+}
 /// The descriptor of [`SelfSvcPortalTopic`].
 pub(crate) static SELF_SVC_PORTAL_TOPIC_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2642,6 +3504,43 @@ pub struct SelfSvcPortalTopicItem {
     )]
     pub prompt_text: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl SelfSvcPortalTopicItem {
+    /// Returns a `SelfSvcPortalTopicItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(item_display_order: i32, label: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            item_display_order,
+            label: label.into(),
+            prompt_text: None,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `itemDisplayOrder`.
+    #[must_use]
+    pub fn with_item_display_order(mut self, item_display_order: i32) -> Self {
+        self.item_display_order = item_display_order;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `promptText`.
+    #[must_use]
+    pub fn with_prompt_text(mut self, prompt_text: impl Into<String>) -> Self {
+        self.prompt_text = Some(prompt_text.into());
+        self
+    }
+}
 /// The descriptor of [`SelfSvcPortalTopicItem`].
 pub(crate) static SELF_SVC_PORTAL_TOPIC_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2708,6 +3607,22 @@ impl crate::descriptor::Described for SelfSvcPortalTopicItem {
 pub struct SelfSvcPortalTopicProfile {
     #[serde(rename = "userProfile", default)]
     pub user_profile: String,
+}
+#[cfg(feature = "builders")]
+impl SelfSvcPortalTopicProfile {
+    /// Returns a `SelfSvcPortalTopicProfile` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(user_profile: impl Into<String>) -> Self {
+        Self {
+            user_profile: user_profile.into(),
+        }
+    }
+    /// Sets `userProfile`.
+    #[must_use]
+    pub fn with_user_profile(mut self, user_profile: impl Into<String>) -> Self {
+        self.user_profile = user_profile.into();
+        self
+    }
 }
 /// The descriptor of [`SelfSvcPortalTopicProfile`].
 pub(crate) static SELF_SVC_PORTAL_TOPIC_PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

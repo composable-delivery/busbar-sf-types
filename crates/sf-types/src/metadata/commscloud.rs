@@ -13,6 +13,29 @@ pub struct TmfOutboundNotificationSettings {
     )]
     pub enable_tmf_outbound_notification: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl TmfOutboundNotificationSettings {
+    /// Returns a `TmfOutboundNotificationSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableTMFOutboundNotification`.
+    #[must_use]
+    pub fn with_enable_tmf_outbound_notification(
+        mut self,
+        enable_tmf_outbound_notification: bool,
+    ) -> Self {
+        self.enable_tmf_outbound_notification = Some(enable_tmf_outbound_notification);
+        self
+    }
+}
 /// The descriptor of [`TmfOutboundNotificationSettings`].
 pub(crate) static TMF_OUTBOUND_NOTIFICATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

@@ -20,6 +20,38 @@ pub struct LicensingSettings {
     )]
     pub enable_on_demand_provisioning: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl LicensingSettings {
+    /// Returns a `LicensingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAutoCreateLicenseDefinition`.
+    #[must_use]
+    pub fn with_enable_auto_create_license_definition(
+        mut self,
+        enable_auto_create_license_definition: bool,
+    ) -> Self {
+        self.enable_auto_create_license_definition = Some(enable_auto_create_license_definition);
+        self
+    }
+    /// Sets `enableOnDemandProvisioning`.
+    #[must_use]
+    pub fn with_enable_on_demand_provisioning(
+        mut self,
+        enable_on_demand_provisioning: bool,
+    ) -> Self {
+        self.enable_on_demand_provisioning = Some(enable_on_demand_provisioning);
+        self
+    }
+}
 /// The descriptor of [`LicensingSettings`].
 pub(crate) static LICENSING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

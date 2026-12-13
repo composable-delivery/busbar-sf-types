@@ -29,6 +29,41 @@ pub struct FeatureParameterBoolean {
     )]
     pub value: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl FeatureParameterBoolean {
+    /// Returns a `FeatureParameterBoolean` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dataflowDirection`.
+    #[must_use]
+    pub fn with_dataflow_direction(
+        mut self,
+        dataflow_direction: FeatureParameterDataflowDirection,
+    ) -> Self {
+        self.dataflow_direction = Some(dataflow_direction);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: bool) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`FeatureParameterBoolean`].
 pub(crate) static FEATURE_PARAMETER_BOOLEAN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -187,6 +222,41 @@ pub struct FeatureParameterDate {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FeatureParameterDate {
+    /// Returns a `FeatureParameterDate` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dataflowDirection`.
+    #[must_use]
+    pub fn with_dataflow_direction(
+        mut self,
+        dataflow_direction: FeatureParameterDataflowDirection,
+    ) -> Self {
+        self.dataflow_direction = Some(dataflow_direction);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+}
 /// The descriptor of [`FeatureParameterDate`].
 pub(crate) static FEATURE_PARAMETER_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -286,6 +356,41 @@ pub struct FeatureParameterInteger {
         skip_serializing_if = "Option::is_none"
     )]
     pub value: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl FeatureParameterInteger {
+    /// Returns a `FeatureParameterInteger` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dataflowDirection`.
+    #[must_use]
+    pub fn with_dataflow_direction(
+        mut self,
+        dataflow_direction: FeatureParameterDataflowDirection,
+    ) -> Self {
+        self.dataflow_direction = Some(dataflow_direction);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: i32) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`FeatureParameterInteger`].
 pub(crate) static FEATURE_PARAMETER_INTEGER_DESCRIPTOR: crate::descriptor::TypeDescriptor =

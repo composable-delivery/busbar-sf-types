@@ -13,6 +13,26 @@ pub struct ClaimMgmtFoundationEnabledSettings {
     )]
     pub enable_warranty_claim_mgmt: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ClaimMgmtFoundationEnabledSettings {
+    /// Returns a `ClaimMgmtFoundationEnabledSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableWarrantyClaimMgmt`.
+    #[must_use]
+    pub fn with_enable_warranty_claim_mgmt(mut self, enable_warranty_claim_mgmt: bool) -> Self {
+        self.enable_warranty_claim_mgmt = Some(enable_warranty_claim_mgmt);
+        self
+    }
+}
 /// The descriptor of [`ClaimMgmtFoundationEnabledSettings`].
 pub(crate) static CLAIM_MGMT_FOUNDATION_ENABLED_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -78,6 +98,26 @@ pub struct WarrantyLifecycleMgmtSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_warranty_lc_mgmt: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl WarrantyLifecycleMgmtSettings {
+    /// Returns a `WarrantyLifecycleMgmtSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableWarrantyLCMgmt`.
+    #[must_use]
+    pub fn with_enable_warranty_lc_mgmt(mut self, enable_warranty_lc_mgmt: bool) -> Self {
+        self.enable_warranty_lc_mgmt = Some(enable_warranty_lc_mgmt);
+        self
+    }
 }
 /// The descriptor of [`WarrantyLifecycleMgmtSettings`].
 pub(crate) static WARRANTY_LIFECYCLE_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

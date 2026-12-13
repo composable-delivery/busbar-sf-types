@@ -16,6 +16,69 @@ pub struct CmsnStmtLineItemConfig {
     #[serde(rename = "successStatus", default)]
     pub success_status: String,
 }
+#[cfg(feature = "builders")]
+impl CmsnStmtLineItemConfig {
+    /// Returns a `CmsnStmtLineItemConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        failure_status: impl Into<String>,
+        ins_policy_matching_criteria: impl Into<String>,
+        master_label: impl Into<String>,
+        reprocessing_eligibility: impl Into<String>,
+        success_status: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            failure_status: failure_status.into(),
+            ins_policy_matching_criteria: ins_policy_matching_criteria.into(),
+            master_label: master_label.into(),
+            reprocessing_eligibility: reprocessing_eligibility.into(),
+            success_status: success_status.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `failureStatus`.
+    #[must_use]
+    pub fn with_failure_status(mut self, failure_status: impl Into<String>) -> Self {
+        self.failure_status = failure_status.into();
+        self
+    }
+    /// Sets `insPolicyMatchingCriteria`.
+    #[must_use]
+    pub fn with_ins_policy_matching_criteria(
+        mut self,
+        ins_policy_matching_criteria: impl Into<String>,
+    ) -> Self {
+        self.ins_policy_matching_criteria = ins_policy_matching_criteria.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `reprocessingEligibility`.
+    #[must_use]
+    pub fn with_reprocessing_eligibility(
+        mut self,
+        reprocessing_eligibility: impl Into<String>,
+    ) -> Self {
+        self.reprocessing_eligibility = reprocessing_eligibility.into();
+        self
+    }
+    /// Sets `successStatus`.
+    #[must_use]
+    pub fn with_success_status(mut self, success_status: impl Into<String>) -> Self {
+        self.success_status = success_status.into();
+        self
+    }
+}
 /// The descriptor of [`CmsnStmtLineItemConfig`].
 pub(crate) static CMSN_STMT_LINE_ITEM_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -130,6 +193,62 @@ pub struct CmsnStmtLineItemTypConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub prod_split_arng_line_item_type: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl CmsnStmtLineItemTypConfig {
+    /// Returns a `CmsnStmtLineItemTypConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        commission_stmt_line_item_type: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            brkr_rev_splt_arng_ln_itm_typ: None,
+            commission_stmt_line_item_type: commission_stmt_line_item_type.into(),
+            master_label: master_label.into(),
+            prod_split_arng_line_item_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `brkrRevSpltArngLnItmTyp`.
+    #[must_use]
+    pub fn with_brkr_rev_splt_arng_ln_itm_typ(
+        mut self,
+        brkr_rev_splt_arng_ln_itm_typ: impl Into<String>,
+    ) -> Self {
+        self.brkr_rev_splt_arng_ln_itm_typ = Some(brkr_rev_splt_arng_ln_itm_typ.into());
+        self
+    }
+    /// Sets `commissionStmtLineItemType`.
+    #[must_use]
+    pub fn with_commission_stmt_line_item_type(
+        mut self,
+        commission_stmt_line_item_type: impl Into<String>,
+    ) -> Self {
+        self.commission_stmt_line_item_type = commission_stmt_line_item_type.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `prodSplitArngLineItemType`.
+    #[must_use]
+    pub fn with_prod_split_arng_line_item_type(
+        mut self,
+        prod_split_arng_line_item_type: impl Into<String>,
+    ) -> Self {
+        self.prod_split_arng_line_item_type = Some(prod_split_arng_line_item_type.into());
+        self
+    }
 }
 /// The descriptor of [`CmsnStmtLineItemTypConfig`].
 pub(crate) static CMSN_STMT_LINE_ITEM_TYP_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -246,6 +365,96 @@ pub struct CommissionStatementConfig {
     pub std_cmsn_proc_btch_prc_job_def: Option<String>,
     #[serde(rename = "successStatus", default)]
     pub success_status: String,
+}
+#[cfg(feature = "builders")]
+impl CommissionStatementConfig {
+    /// Returns a `CommissionStatementConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        failure_status: impl Into<String>,
+        in_progress_status: impl Into<String>,
+        master_label: impl Into<String>,
+        partial_success_status: impl Into<String>,
+        success_status: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cmsn_proc_batch_prc_job_def: None,
+            failure_status: failure_status.into(),
+            in_progress_status: in_progress_status.into(),
+            invalid_producer_cmsn_status: None,
+            master_label: master_label.into(),
+            partial_success_status: partial_success_status.into(),
+            std_cmsn_proc_btch_prc_job_def: None,
+            success_status: success_status.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cmsnProcBatchPrcJobDef`.
+    #[must_use]
+    pub fn with_cmsn_proc_batch_prc_job_def(
+        mut self,
+        cmsn_proc_batch_prc_job_def: impl Into<String>,
+    ) -> Self {
+        self.cmsn_proc_batch_prc_job_def = Some(cmsn_proc_batch_prc_job_def.into());
+        self
+    }
+    /// Sets `failureStatus`.
+    #[must_use]
+    pub fn with_failure_status(mut self, failure_status: impl Into<String>) -> Self {
+        self.failure_status = failure_status.into();
+        self
+    }
+    /// Sets `inProgressStatus`.
+    #[must_use]
+    pub fn with_in_progress_status(mut self, in_progress_status: impl Into<String>) -> Self {
+        self.in_progress_status = in_progress_status.into();
+        self
+    }
+    /// Sets `invalidProducerCmsnStatus`.
+    #[must_use]
+    pub fn with_invalid_producer_cmsn_status(
+        mut self,
+        invalid_producer_cmsn_status: impl Into<String>,
+    ) -> Self {
+        self.invalid_producer_cmsn_status = Some(invalid_producer_cmsn_status.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `partialSuccessStatus`.
+    #[must_use]
+    pub fn with_partial_success_status(
+        mut self,
+        partial_success_status: impl Into<String>,
+    ) -> Self {
+        self.partial_success_status = partial_success_status.into();
+        self
+    }
+    /// Sets `stdCmsnProcBtchPrcJobDef`.
+    #[must_use]
+    pub fn with_std_cmsn_proc_btch_prc_job_def(
+        mut self,
+        std_cmsn_proc_btch_prc_job_def: impl Into<String>,
+    ) -> Self {
+        self.std_cmsn_proc_btch_prc_job_def = Some(std_cmsn_proc_btch_prc_job_def.into());
+        self
+    }
+    /// Sets `successStatus`.
+    #[must_use]
+    pub fn with_success_status(mut self, success_status: impl Into<String>) -> Self {
+        self.success_status = success_status.into();
+        self
+    }
 }
 /// The descriptor of [`CommissionStatementConfig`].
 pub(crate) static COMMISSION_STATEMENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -393,6 +602,35 @@ pub struct IndustriesUsageSettings {
     )]
     pub enable_usage_release_task_258: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesUsageSettings {
+    /// Returns a `IndustriesUsageSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableUsage`.
+    #[must_use]
+    pub fn with_enable_usage(mut self, enable_usage: bool) -> Self {
+        self.enable_usage = Some(enable_usage);
+        self
+    }
+    /// Sets `enableUsageReleaseTask258`.
+    #[must_use]
+    pub fn with_enable_usage_release_task_258(
+        mut self,
+        enable_usage_release_task_258: bool,
+    ) -> Self {
+        self.enable_usage_release_task_258 = Some(enable_usage_release_task_258);
+        self
+    }
+}
 /// The descriptor of [`IndustriesUsageSettings`].
 pub(crate) static INDUSTRIES_USAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -469,6 +707,47 @@ pub struct InsPlcyLineOfBusConfig {
     pub master_label: String,
     #[serde(rename = "termName", default)]
     pub term_name: String,
+}
+#[cfg(feature = "builders")]
+impl InsPlcyLineOfBusConfig {
+    /// Returns a `InsPlcyLineOfBusConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        line_of_business: impl Into<String>,
+        master_label: impl Into<String>,
+        term_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            line_of_business: line_of_business.into(),
+            master_label: master_label.into(),
+            term_name: term_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `lineOfBusiness`.
+    #[must_use]
+    pub fn with_line_of_business(mut self, line_of_business: impl Into<String>) -> Self {
+        self.line_of_business = line_of_business.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `termName`.
+    #[must_use]
+    pub fn with_term_name(mut self, term_name: impl Into<String>) -> Self {
+        self.term_name = term_name.into();
+        self
+    }
 }
 /// The descriptor of [`InsPlcyLineOfBusConfig`].
 pub(crate) static INS_PLCY_LINE_OF_BUS_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -572,6 +851,69 @@ pub struct InsPolicyManagementConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub std_premium_calc_exps_set_def: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl InsPolicyManagementConfig {
+    /// Returns a `InsPolicyManagementConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            expected_rev_exps_set_def: None,
+            label: label.into(),
+            premium_calc_exps_set_def: None,
+            std_expected_rev_exps_set_def: None,
+            std_premium_calc_exps_set_def: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `expectedRevExpsSetDef`.
+    #[must_use]
+    pub fn with_expected_rev_exps_set_def(
+        mut self,
+        expected_rev_exps_set_def: impl Into<String>,
+    ) -> Self {
+        self.expected_rev_exps_set_def = Some(expected_rev_exps_set_def.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `premiumCalcExpsSetDef`.
+    #[must_use]
+    pub fn with_premium_calc_exps_set_def(
+        mut self,
+        premium_calc_exps_set_def: impl Into<String>,
+    ) -> Self {
+        self.premium_calc_exps_set_def = Some(premium_calc_exps_set_def.into());
+        self
+    }
+    /// Sets `stdExpectedRevExpsSetDef`.
+    #[must_use]
+    pub fn with_std_expected_rev_exps_set_def(
+        mut self,
+        std_expected_rev_exps_set_def: impl Into<String>,
+    ) -> Self {
+        self.std_expected_rev_exps_set_def = Some(std_expected_rev_exps_set_def.into());
+        self
+    }
+    /// Sets `stdPremiumCalcExpsSetDef`.
+    #[must_use]
+    pub fn with_std_premium_calc_exps_set_def(
+        mut self,
+        std_premium_calc_exps_set_def: impl Into<String>,
+    ) -> Self {
+        self.std_premium_calc_exps_set_def = Some(std_premium_calc_exps_set_def.into());
+        self
+    }
 }
 /// The descriptor of [`InsPolicyManagementConfig`].
 pub(crate) static INS_POLICY_MANAGEMENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -677,6 +1019,53 @@ pub struct InsRatePlanCmsnConfig {
     pub display_fields: String,
     #[serde(rename = "ratePlanCommissionType", default)]
     pub rate_plan_commission_type: String,
+}
+#[cfg(feature = "builders")]
+impl InsRatePlanCmsnConfig {
+    /// Returns a `InsRatePlanCmsnConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        calculation_type: InsRatePlanCmsnConfigCalcType,
+        display_fields: impl Into<String>,
+        rate_plan_commission_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            calculation_type,
+            display_fields: display_fields.into(),
+            rate_plan_commission_type: rate_plan_commission_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `calculationType`.
+    #[must_use]
+    pub fn with_calculation_type(
+        mut self,
+        calculation_type: InsRatePlanCmsnConfigCalcType,
+    ) -> Self {
+        self.calculation_type = calculation_type;
+        self
+    }
+    /// Sets `displayFields`.
+    #[must_use]
+    pub fn with_display_fields(mut self, display_fields: impl Into<String>) -> Self {
+        self.display_fields = display_fields.into();
+        self
+    }
+    /// Sets `ratePlanCommissionType`.
+    #[must_use]
+    pub fn with_rate_plan_commission_type(
+        mut self,
+        rate_plan_commission_type: impl Into<String>,
+    ) -> Self {
+        self.rate_plan_commission_type = rate_plan_commission_type.into();
+        self
+    }
 }
 /// The descriptor of [`InsRatePlanCmsnConfig`].
 pub(crate) static INS_RATE_PLAN_CMSN_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -825,6 +1214,58 @@ pub struct InsRatePlanTypeConfig {
     pub rate_plan_type: String,
     #[serde(rename = "tierVisibility", default)]
     pub tier_visibility: String,
+}
+#[cfg(feature = "builders")]
+impl InsRatePlanTypeConfig {
+    /// Returns a `InsRatePlanTypeConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        display_fields: impl Into<String>,
+        rate_plan_commission_types: impl Into<String>,
+        rate_plan_type: impl Into<String>,
+        tier_visibility: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            display_fields: display_fields.into(),
+            rate_plan_commission_types: rate_plan_commission_types.into(),
+            rate_plan_type: rate_plan_type.into(),
+            tier_visibility: tier_visibility.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `displayFields`.
+    #[must_use]
+    pub fn with_display_fields(mut self, display_fields: impl Into<String>) -> Self {
+        self.display_fields = display_fields.into();
+        self
+    }
+    /// Sets `ratePlanCommissionTypes`.
+    #[must_use]
+    pub fn with_rate_plan_commission_types(
+        mut self,
+        rate_plan_commission_types: impl Into<String>,
+    ) -> Self {
+        self.rate_plan_commission_types = rate_plan_commission_types.into();
+        self
+    }
+    /// Sets `ratePlanType`.
+    #[must_use]
+    pub fn with_rate_plan_type(mut self, rate_plan_type: impl Into<String>) -> Self {
+        self.rate_plan_type = rate_plan_type.into();
+        self
+    }
+    /// Sets `tierVisibility`.
+    #[must_use]
+    pub fn with_tier_visibility(mut self, tier_visibility: impl Into<String>) -> Self {
+        self.tier_visibility = tier_visibility.into();
+        self
+    }
 }
 /// The descriptor of [`InsRatePlanTypeConfig`].
 pub(crate) static INS_RATE_PLAN_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =

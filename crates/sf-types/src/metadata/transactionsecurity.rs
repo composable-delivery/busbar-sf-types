@@ -97,6 +97,53 @@ pub struct TransactionSecurityAction {
     )]
     pub use_step_up: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl TransactionSecurityAction {
+    /// Returns a `TransactionSecurityAction` with each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `block`.
+    #[must_use]
+    pub fn with_block(mut self, block: bool) -> Self {
+        self.block = block;
+        self
+    }
+    /// Sets `endSession`.
+    #[must_use]
+    pub fn with_end_session(mut self, end_session: bool) -> Self {
+        self.end_session = end_session;
+        self
+    }
+    /// Sets `freezeUser`.
+    #[must_use]
+    pub fn with_freeze_user(mut self, freeze_user: bool) -> Self {
+        self.freeze_user = freeze_user;
+        self
+    }
+    /// Adds to `notifications`.
+    #[must_use]
+    pub fn with_notifications(
+        mut self,
+        notifications: impl IntoIterator<Item = TransactionSecurityNotification>,
+    ) -> Self {
+        self.notifications.extend(notifications);
+        self
+    }
+    /// Sets `twoFactorAuthentication`.
+    #[must_use]
+    pub fn with_two_factor_authentication(mut self, two_factor_authentication: bool) -> Self {
+        self.two_factor_authentication = two_factor_authentication;
+        self
+    }
+    /// Sets `useStepUp`.
+    #[must_use]
+    pub fn with_use_step_up(mut self, use_step_up: bool) -> Self {
+        self.use_step_up = Some(use_step_up);
+        self
+    }
+}
 /// The descriptor of [`TransactionSecurityAction`].
 pub(crate) static TRANSACTION_SECURITY_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -314,6 +361,36 @@ pub struct TransactionSecurityNotification {
     #[serde(rename = "user", default)]
     pub user: String,
 }
+#[cfg(feature = "builders")]
+impl TransactionSecurityNotification {
+    /// Returns a `TransactionSecurityNotification` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(user: impl Into<String>) -> Self {
+        Self {
+            in_app: false,
+            send_email: false,
+            user: user.into(),
+        }
+    }
+    /// Sets `inApp`.
+    #[must_use]
+    pub fn with_in_app(mut self, in_app: bool) -> Self {
+        self.in_app = in_app;
+        self
+    }
+    /// Sets `sendEmail`.
+    #[must_use]
+    pub fn with_send_email(mut self, send_email: bool) -> Self {
+        self.send_email = send_email;
+        self
+    }
+    /// Sets `user`.
+    #[must_use]
+    pub fn with_user(mut self, user: impl Into<String>) -> Self {
+        self.user = user.into();
+        self
+    }
+}
 /// The descriptor of [`TransactionSecurityNotification`].
 pub(crate) static TRANSACTION_SECURITY_NOTIFICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -445,6 +522,120 @@ pub struct TransactionSecurityPolicy {
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<TxnSecurityPolicyType>,
+}
+#[cfg(feature = "builders")]
+impl TransactionSecurityPolicy {
+    /// Returns a `TransactionSecurityPolicy` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(action: TransactionSecurityAction) -> Self {
+        Self {
+            full_name: None,
+            action,
+            active: false,
+            apex_class: None,
+            block_message: None,
+            custom_email_content: None,
+            description: None,
+            developer_name: None,
+            event_name: None,
+            event_type: None,
+            execution_user: None,
+            flow: None,
+            master_label: None,
+            resource_name: None,
+            r#type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `action`.
+    #[must_use]
+    pub fn with_action(mut self, action: TransactionSecurityAction) -> Self {
+        self.action = action;
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = Some(apex_class.into());
+        self
+    }
+    /// Sets `blockMessage`.
+    #[must_use]
+    pub fn with_block_message(mut self, block_message: impl Into<String>) -> Self {
+        self.block_message = Some(block_message.into());
+        self
+    }
+    /// Sets `customEmailContent`.
+    #[must_use]
+    pub fn with_custom_email_content(mut self, custom_email_content: impl Into<String>) -> Self {
+        self.custom_email_content = Some(custom_email_content.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = Some(developer_name.into());
+        self
+    }
+    /// Sets `eventName`.
+    #[must_use]
+    pub fn with_event_name(mut self, event_name: TransactionSecurityEventName) -> Self {
+        self.event_name = Some(event_name);
+        self
+    }
+    /// Sets `eventType`.
+    #[must_use]
+    pub fn with_event_type(mut self, event_type: MonitoredEvents) -> Self {
+        self.event_type = Some(event_type);
+        self
+    }
+    /// Sets `executionUser`.
+    #[must_use]
+    pub fn with_execution_user(mut self, execution_user: impl Into<String>) -> Self {
+        self.execution_user = Some(execution_user.into());
+        self
+    }
+    /// Sets `flow`.
+    #[must_use]
+    pub fn with_flow(mut self, flow: impl Into<String>) -> Self {
+        self.flow = Some(flow.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `resourceName`.
+    #[must_use]
+    pub fn with_resource_name(mut self, resource_name: impl Into<String>) -> Self {
+        self.resource_name = Some(resource_name.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: TxnSecurityPolicyType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
 }
 /// The descriptor of [`TransactionSecurityPolicy`].
 pub(crate) static TRANSACTION_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =

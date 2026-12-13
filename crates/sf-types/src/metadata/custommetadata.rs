@@ -56,6 +56,92 @@ pub struct CustomApplicationComponent {
     )]
     pub width: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl CustomApplicationComponent {
+    /// Returns a `CustomApplicationComponent` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(visualforce_page: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            button_icon_url: None,
+            button_style: None,
+            button_text: None,
+            button_width: None,
+            height: None,
+            is_height_fixed: false,
+            is_hidden: false,
+            is_width_fixed: false,
+            visualforce_page: visualforce_page.into(),
+            width: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `buttonIconUrl`.
+    #[must_use]
+    pub fn with_button_icon_url(mut self, button_icon_url: impl Into<String>) -> Self {
+        self.button_icon_url = Some(button_icon_url.into());
+        self
+    }
+    /// Sets `buttonStyle`.
+    #[must_use]
+    pub fn with_button_style(mut self, button_style: impl Into<String>) -> Self {
+        self.button_style = Some(button_style.into());
+        self
+    }
+    /// Sets `buttonText`.
+    #[must_use]
+    pub fn with_button_text(mut self, button_text: impl Into<String>) -> Self {
+        self.button_text = Some(button_text.into());
+        self
+    }
+    /// Sets `buttonWidth`.
+    #[must_use]
+    pub fn with_button_width(mut self, button_width: i32) -> Self {
+        self.button_width = Some(button_width);
+        self
+    }
+    /// Sets `height`.
+    #[must_use]
+    pub fn with_height(mut self, height: i32) -> Self {
+        self.height = Some(height);
+        self
+    }
+    /// Sets `isHeightFixed`.
+    #[must_use]
+    pub fn with_is_height_fixed(mut self, is_height_fixed: bool) -> Self {
+        self.is_height_fixed = is_height_fixed;
+        self
+    }
+    /// Sets `isHidden`.
+    #[must_use]
+    pub fn with_is_hidden(mut self, is_hidden: bool) -> Self {
+        self.is_hidden = is_hidden;
+        self
+    }
+    /// Sets `isWidthFixed`.
+    #[must_use]
+    pub fn with_is_width_fixed(mut self, is_width_fixed: bool) -> Self {
+        self.is_width_fixed = is_width_fixed;
+        self
+    }
+    /// Sets `visualforcePage`.
+    #[must_use]
+    pub fn with_visualforce_page(mut self, visualforce_page: impl Into<String>) -> Self {
+        self.visualforce_page = visualforce_page.into();
+        self
+    }
+    /// Sets `width`.
+    #[must_use]
+    pub fn with_width(mut self, width: i32) -> Self {
+        self.width = Some(width);
+        self
+    }
+}
 /// The descriptor of [`CustomApplicationComponent`].
 pub(crate) static CUSTOM_APPLICATION_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -208,6 +294,40 @@ pub struct CustomHelpMenuItem {
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,
 }
+#[cfg(feature = "builders")]
+impl CustomHelpMenuItem {
+    /// Returns a `CustomHelpMenuItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        link_url: impl Into<String>,
+        master_label: impl Into<String>,
+        sort_order: i32,
+    ) -> Self {
+        Self {
+            link_url: link_url.into(),
+            master_label: master_label.into(),
+            sort_order,
+        }
+    }
+    /// Sets `linkUrl`.
+    #[must_use]
+    pub fn with_link_url(mut self, link_url: impl Into<String>) -> Self {
+        self.link_url = link_url.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
+}
 /// The descriptor of [`CustomHelpMenuItem`].
 pub(crate) static CUSTOM_HELP_MENU_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -270,6 +390,39 @@ pub struct CustomHelpMenuSection {
     pub custom_help_menu_items: Vec<CustomHelpMenuItem>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl CustomHelpMenuSection {
+    /// Returns a `CustomHelpMenuSection` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            custom_help_menu_items: Vec::new(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `customHelpMenuItems`.
+    #[must_use]
+    pub fn with_custom_help_menu_items(
+        mut self,
+        custom_help_menu_items: impl IntoIterator<Item = CustomHelpMenuItem>,
+    ) -> Self {
+        self.custom_help_menu_items.extend(custom_help_menu_items);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`CustomHelpMenuSection`].
 pub(crate) static CUSTOM_HELP_MENU_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -350,6 +503,61 @@ pub struct CustomLabel {
     pub short_description: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl CustomLabel {
+    /// Returns a `CustomLabel` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        language: impl Into<String>,
+        short_description: impl Into<String>,
+        value: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            categories: None,
+            language: language.into(),
+            protected: false,
+            short_description: short_description.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `categories`.
+    #[must_use]
+    pub fn with_categories(mut self, categories: impl Into<String>) -> Self {
+        self.categories = Some(categories.into());
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = language.into();
+        self
+    }
+    /// Sets `protected`.
+    #[must_use]
+    pub fn with_protected(mut self, protected: bool) -> Self {
+        self.protected = protected;
+        self
+    }
+    /// Sets `shortDescription`.
+    #[must_use]
+    pub fn with_short_description(mut self, short_description: impl Into<String>) -> Self {
+        self.short_description = short_description.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`CustomLabel`].
 pub(crate) static CUSTOM_LABEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -454,6 +662,26 @@ pub struct CustomLabels {
     #[serde(rename = "labels", default)]
     pub labels: Vec<CustomLabel>,
 }
+#[cfg(feature = "builders")]
+impl CustomLabels {
+    /// Returns a `CustomLabels` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `labels`.
+    #[must_use]
+    pub fn with_labels(mut self, labels: impl IntoIterator<Item = CustomLabel>) -> Self {
+        self.labels.extend(labels);
+        self
+    }
+}
 /// The descriptor of [`CustomLabels`].
 pub(crate) static CUSTOM_LABELS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -529,6 +757,44 @@ pub struct CustomMetadata {
     pub protected: Option<bool>,
     #[serde(rename = "values", default)]
     pub values: Vec<CustomMetadataValue>,
+}
+#[cfg(feature = "builders")]
+impl CustomMetadata {
+    /// Returns a `CustomMetadata` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `protected`.
+    #[must_use]
+    pub fn with_protected(mut self, protected: bool) -> Self {
+        self.protected = Some(protected);
+        self
+    }
+    /// Adds to `values`.
+    #[must_use]
+    pub fn with_values(mut self, values: impl IntoIterator<Item = CustomMetadataValue>) -> Self {
+        self.values.extend(values);
+        self
+    }
 }
 /// The descriptor of [`CustomMetadata`].
 pub(crate) static CUSTOM_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -626,6 +892,29 @@ pub struct CustomMetadataValue {
     )]
     pub value: Option<crate::xsi_value::XsiValue>,
 }
+#[cfg(feature = "builders")]
+impl CustomMetadataValue {
+    /// Returns a `CustomMetadataValue` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field: impl Into<String>) -> Self {
+        Self {
+            field: field.into(),
+            value: None,
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: crate::xsi_value::XsiValue) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`CustomMetadataValue`].
 pub(crate) static CUSTOM_METADATA_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -682,6 +971,47 @@ pub struct CustomNotificationActionDefinition {
     pub action_target: Option<String>,
     #[serde(rename = "actionType")]
     pub action_type: NotificationActionType,
+}
+#[cfg(feature = "builders")]
+impl CustomNotificationActionDefinition {
+    /// Returns a `CustomNotificationActionDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        action_label: impl Into<String>,
+        action_name: impl Into<String>,
+        action_type: NotificationActionType,
+    ) -> Self {
+        Self {
+            action_label: action_label.into(),
+            action_name: action_name.into(),
+            action_target: None,
+            action_type,
+        }
+    }
+    /// Sets `actionLabel`.
+    #[must_use]
+    pub fn with_action_label(mut self, action_label: impl Into<String>) -> Self {
+        self.action_label = action_label.into();
+        self
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: impl Into<String>) -> Self {
+        self.action_name = action_name.into();
+        self
+    }
+    /// Sets `actionTarget`.
+    #[must_use]
+    pub fn with_action_target(mut self, action_target: impl Into<String>) -> Self {
+        self.action_target = Some(action_target.into());
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: NotificationActionType) -> Self {
+        self.action_type = action_type;
+        self
+    }
 }
 /// The descriptor of [`CustomNotificationActionDefinition`].
 pub(crate) static CUSTOM_NOTIFICATION_ACTION_DEFINITION_DESCRIPTOR:
@@ -747,6 +1077,32 @@ pub struct CustomNotificationActionGroup {
     pub actions: Vec<CustomNotificationActionDefinition>,
     #[serde(rename = "groupName", default)]
     pub group_name: String,
+}
+#[cfg(feature = "builders")]
+impl CustomNotificationActionGroup {
+    /// Returns a `CustomNotificationActionGroup` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(group_name: impl Into<String>) -> Self {
+        Self {
+            actions: Vec::new(),
+            group_name: group_name.into(),
+        }
+    }
+    /// Adds to `actions`.
+    #[must_use]
+    pub fn with_actions(
+        mut self,
+        actions: impl IntoIterator<Item = CustomNotificationActionDefinition>,
+    ) -> Self {
+        self.actions.extend(actions);
+        self
+    }
+    /// Sets `groupName`.
+    #[must_use]
+    pub fn with_group_name(mut self, group_name: impl Into<String>) -> Self {
+        self.group_name = group_name.into();
+        self
+    }
 }
 /// The descriptor of [`CustomNotificationActionGroup`].
 pub(crate) static CUSTOM_NOTIFICATION_ACTION_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -820,6 +1176,77 @@ pub struct CustomNotificationType {
         skip_serializing_if = "Option::is_none"
     )]
     pub slack: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl CustomNotificationType {
+    /// Returns a `CustomNotificationType` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(custom_notif_type_name: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            action_groups: Vec::new(),
+            custom_notif_type_name: custom_notif_type_name.into(),
+            description: None,
+            desktop: false,
+            master_label: master_label.into(),
+            mobile: false,
+            slack: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `actionGroups`.
+    #[must_use]
+    pub fn with_action_groups(
+        mut self,
+        action_groups: impl IntoIterator<Item = CustomNotificationActionGroup>,
+    ) -> Self {
+        self.action_groups.extend(action_groups);
+        self
+    }
+    /// Sets `customNotifTypeName`.
+    #[must_use]
+    pub fn with_custom_notif_type_name(
+        mut self,
+        custom_notif_type_name: impl Into<String>,
+    ) -> Self {
+        self.custom_notif_type_name = custom_notif_type_name.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `desktop`.
+    #[must_use]
+    pub fn with_desktop(mut self, desktop: bool) -> Self {
+        self.desktop = desktop;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `mobile`.
+    #[must_use]
+    pub fn with_mobile(mut self, mobile: bool) -> Self {
+        self.mobile = mobile;
+        self
+    }
+    /// Sets `slack`.
+    #[must_use]
+    pub fn with_slack(mut self, slack: bool) -> Self {
+        self.slack = Some(slack);
+        self
+    }
 }
 /// The descriptor of [`CustomNotificationType`].
 pub(crate) static CUSTOM_NOTIFICATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1049,6 +1476,174 @@ pub struct CustomPageWebLink {
         skip_serializing_if = "Option::is_none"
     )]
     pub width: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl CustomPageWebLink {
+    /// Returns a `CustomPageWebLink` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        availability: crate::common::WebLinkAvailability,
+        display_type: crate::common::WebLinkDisplayType,
+        link_type: crate::common::WebLinkType,
+        open_type: crate::common::WebLinkWindowType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            availability,
+            description: None,
+            display_type,
+            encoding_key: None,
+            has_menubar: None,
+            has_scrollbars: None,
+            has_toolbar: None,
+            height: None,
+            is_resizable: None,
+            link_type,
+            master_label: None,
+            open_type,
+            page: None,
+            position: None,
+            protected: false,
+            require_row_selection: None,
+            scontrol: None,
+            shows_location: None,
+            shows_status: None,
+            url: None,
+            width: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `availability`.
+    #[must_use]
+    pub fn with_availability(mut self, availability: crate::common::WebLinkAvailability) -> Self {
+        self.availability = availability;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `displayType`.
+    #[must_use]
+    pub fn with_display_type(mut self, display_type: crate::common::WebLinkDisplayType) -> Self {
+        self.display_type = display_type;
+        self
+    }
+    /// Sets `encodingKey`.
+    #[must_use]
+    pub fn with_encoding_key(mut self, encoding_key: crate::common::Encoding) -> Self {
+        self.encoding_key = Some(encoding_key);
+        self
+    }
+    /// Sets `hasMenubar`.
+    #[must_use]
+    pub fn with_has_menubar(mut self, has_menubar: bool) -> Self {
+        self.has_menubar = Some(has_menubar);
+        self
+    }
+    /// Sets `hasScrollbars`.
+    #[must_use]
+    pub fn with_has_scrollbars(mut self, has_scrollbars: bool) -> Self {
+        self.has_scrollbars = Some(has_scrollbars);
+        self
+    }
+    /// Sets `hasToolbar`.
+    #[must_use]
+    pub fn with_has_toolbar(mut self, has_toolbar: bool) -> Self {
+        self.has_toolbar = Some(has_toolbar);
+        self
+    }
+    /// Sets `height`.
+    #[must_use]
+    pub fn with_height(mut self, height: i32) -> Self {
+        self.height = Some(height);
+        self
+    }
+    /// Sets `isResizable`.
+    #[must_use]
+    pub fn with_is_resizable(mut self, is_resizable: bool) -> Self {
+        self.is_resizable = Some(is_resizable);
+        self
+    }
+    /// Sets `linkType`.
+    #[must_use]
+    pub fn with_link_type(mut self, link_type: crate::common::WebLinkType) -> Self {
+        self.link_type = link_type;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `openType`.
+    #[must_use]
+    pub fn with_open_type(mut self, open_type: crate::common::WebLinkWindowType) -> Self {
+        self.open_type = open_type;
+        self
+    }
+    /// Sets `page`.
+    #[must_use]
+    pub fn with_page(mut self, page: impl Into<String>) -> Self {
+        self.page = Some(page.into());
+        self
+    }
+    /// Sets `position`.
+    #[must_use]
+    pub fn with_position(mut self, position: crate::common::WebLinkPosition) -> Self {
+        self.position = Some(position);
+        self
+    }
+    /// Sets `protected`.
+    #[must_use]
+    pub fn with_protected(mut self, protected: bool) -> Self {
+        self.protected = protected;
+        self
+    }
+    /// Sets `requireRowSelection`.
+    #[must_use]
+    pub fn with_require_row_selection(mut self, require_row_selection: bool) -> Self {
+        self.require_row_selection = Some(require_row_selection);
+        self
+    }
+    /// Sets `scontrol`.
+    #[must_use]
+    pub fn with_scontrol(mut self, scontrol: impl Into<String>) -> Self {
+        self.scontrol = Some(scontrol.into());
+        self
+    }
+    /// Sets `showsLocation`.
+    #[must_use]
+    pub fn with_shows_location(mut self, shows_location: bool) -> Self {
+        self.shows_location = Some(shows_location);
+        self
+    }
+    /// Sets `showsStatus`.
+    #[must_use]
+    pub fn with_shows_status(mut self, shows_status: bool) -> Self {
+        self.shows_status = Some(shows_status);
+        self
+    }
+    /// Sets `url`.
+    #[must_use]
+    pub fn with_url(mut self, url: impl Into<String>) -> Self {
+        self.url = Some(url.into());
+        self
+    }
+    /// Sets `width`.
+    #[must_use]
+    pub fn with_width(mut self, width: i32) -> Self {
+        self.width = Some(width);
+        self
+    }
 }
 /// The descriptor of [`CustomPageWebLink`].
 pub(crate) static CUSTOM_PAGE_WEB_LINK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1347,6 +1942,70 @@ pub struct CustomPermission {
     #[serde(rename = "requiredPermission", default)]
     pub required_permission: Vec<CustomPermissionDependencyRequired>,
 }
+#[cfg(feature = "builders")]
+impl CustomPermission {
+    /// Returns a `CustomPermission` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            connected_app: None,
+            description: None,
+            external_client_application: None,
+            is_licensed: false,
+            label: label.into(),
+            required_permission: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `connectedApp`.
+    #[must_use]
+    pub fn with_connected_app(mut self, connected_app: impl Into<String>) -> Self {
+        self.connected_app = Some(connected_app.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `externalClientApplication`.
+    #[must_use]
+    pub fn with_external_client_application(
+        mut self,
+        external_client_application: impl Into<String>,
+    ) -> Self {
+        self.external_client_application = Some(external_client_application.into());
+        self
+    }
+    /// Sets `isLicensed`.
+    #[must_use]
+    pub fn with_is_licensed(mut self, is_licensed: bool) -> Self {
+        self.is_licensed = is_licensed;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `requiredPermission`.
+    #[must_use]
+    pub fn with_required_permission(
+        mut self,
+        required_permission: impl IntoIterator<Item = CustomPermissionDependencyRequired>,
+    ) -> Self {
+        self.required_permission.extend(required_permission);
+        self
+    }
+}
 /// The descriptor of [`CustomPermission`].
 pub(crate) static CUSTOM_PERMISSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1457,6 +2116,29 @@ pub struct CustomPermissionDependencyRequired {
     pub custom_permission: String,
     #[serde(rename = "dependency", default)]
     pub dependency: bool,
+}
+#[cfg(feature = "builders")]
+impl CustomPermissionDependencyRequired {
+    /// Returns a `CustomPermissionDependencyRequired` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(custom_permission: impl Into<String>) -> Self {
+        Self {
+            custom_permission: custom_permission.into(),
+            dependency: false,
+        }
+    }
+    /// Sets `customPermission`.
+    #[must_use]
+    pub fn with_custom_permission(mut self, custom_permission: impl Into<String>) -> Self {
+        self.custom_permission = custom_permission.into();
+        self
+    }
+    /// Sets `dependency`.
+    #[must_use]
+    pub fn with_dependency(mut self, dependency: bool) -> Self {
+        self.dependency = dependency;
+        self
+    }
 }
 /// The descriptor of [`CustomPermissionDependencyRequired`].
 pub(crate) static CUSTOM_PERMISSION_DEPENDENCY_REQUIRED_DESCRIPTOR:
@@ -1571,6 +2253,119 @@ pub struct CustomTab {
         skip_serializing_if = "Option::is_none"
     )]
     pub url_encoding_key: Option<crate::common::Encoding>,
+}
+#[cfg(feature = "builders")]
+impl CustomTab {
+    /// Returns a `CustomTab` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `actionOverrides`.
+    #[must_use]
+    pub fn with_action_overrides(
+        mut self,
+        action_overrides: impl IntoIterator<Item = crate::common::ActionOverride>,
+    ) -> Self {
+        self.action_overrides.extend(action_overrides);
+        self
+    }
+    /// Sets `auraComponent`.
+    #[must_use]
+    pub fn with_aura_component(mut self, aura_component: impl Into<String>) -> Self {
+        self.aura_component = Some(aura_component.into());
+        self
+    }
+    /// Sets `customObject`.
+    #[must_use]
+    pub fn with_custom_object(mut self, custom_object: bool) -> Self {
+        self.custom_object = Some(custom_object);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `flexiPage`.
+    #[must_use]
+    pub fn with_flexi_page(mut self, flexi_page: impl Into<String>) -> Self {
+        self.flexi_page = Some(flexi_page.into());
+        self
+    }
+    /// Sets `frameHeight`.
+    #[must_use]
+    pub fn with_frame_height(mut self, frame_height: i32) -> Self {
+        self.frame_height = Some(frame_height);
+        self
+    }
+    /// Sets `hasSidebar`.
+    #[must_use]
+    pub fn with_has_sidebar(mut self, has_sidebar: bool) -> Self {
+        self.has_sidebar = Some(has_sidebar);
+        self
+    }
+    /// Sets `icon`.
+    #[must_use]
+    pub fn with_icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = Some(icon.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `lwcComponent`.
+    #[must_use]
+    pub fn with_lwc_component(mut self, lwc_component: impl Into<String>) -> Self {
+        self.lwc_component = Some(lwc_component.into());
+        self
+    }
+    /// Sets `motif`.
+    #[must_use]
+    pub fn with_motif(mut self, motif: impl Into<String>) -> Self {
+        self.motif = Some(motif.into());
+        self
+    }
+    /// Sets `page`.
+    #[must_use]
+    pub fn with_page(mut self, page: impl Into<String>) -> Self {
+        self.page = Some(page.into());
+        self
+    }
+    /// Sets `scontrol`.
+    #[must_use]
+    pub fn with_scontrol(mut self, scontrol: impl Into<String>) -> Self {
+        self.scontrol = Some(scontrol.into());
+        self
+    }
+    /// Sets `splashPageLink`.
+    #[must_use]
+    pub fn with_splash_page_link(mut self, splash_page_link: impl Into<String>) -> Self {
+        self.splash_page_link = Some(splash_page_link.into());
+        self
+    }
+    /// Sets `url`.
+    #[must_use]
+    pub fn with_url(mut self, url: impl Into<String>) -> Self {
+        self.url = Some(url.into());
+        self
+    }
+    /// Sets `urlEncodingKey`.
+    #[must_use]
+    pub fn with_url_encoding_key(mut self, url_encoding_key: crate::common::Encoding) -> Self {
+        self.url_encoding_key = Some(url_encoding_key);
+        self
+    }
 }
 /// The descriptor of [`CustomTab`].
 pub(crate) static CUSTOM_TAB_DESCRIPTOR: crate::descriptor::TypeDescriptor =

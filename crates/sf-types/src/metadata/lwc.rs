@@ -79,6 +79,29 @@ pub struct AuraDefinition {
     #[serde(rename = "source", default)]
     pub source: String,
 }
+#[cfg(feature = "builders")]
+impl AuraDefinition {
+    /// Returns a `AuraDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(def_type: impl Into<String>, source: impl Into<String>) -> Self {
+        Self {
+            def_type: def_type.into(),
+            source: source.into(),
+        }
+    }
+    /// Sets `defType`.
+    #[must_use]
+    pub fn with_def_type(mut self, def_type: impl Into<String>) -> Self {
+        self.def_type = def_type.into();
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = source.into();
+        self
+    }
+}
 /// The descriptor of [`AuraDefinition`].
 pub(crate) static AURA_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -218,6 +241,113 @@ pub struct AuraDefinitionBundle {
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<AuraBundleType>,
+}
+#[cfg(feature = "builders")]
+impl AuraDefinitionBundle {
+    /// Returns a `AuraDefinitionBundle` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `SVGContent`.
+    #[must_use]
+    pub fn with_svg_content(mut self, svg_content: impl Into<String>) -> Self {
+        self.svg_content = Some(svg_content.into());
+        self
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: crate::Decimal) -> Self {
+        self.api_version = Some(api_version);
+        self
+    }
+    /// Sets `auraDefinitions`.
+    #[must_use]
+    pub fn with_aura_definitions(mut self, aura_definitions: AuraDefinitions) -> Self {
+        self.aura_definitions = Some(aura_definitions);
+        self
+    }
+    /// Sets `controllerContent`.
+    #[must_use]
+    pub fn with_controller_content(mut self, controller_content: impl Into<String>) -> Self {
+        self.controller_content = Some(controller_content.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `designContent`.
+    #[must_use]
+    pub fn with_design_content(mut self, design_content: impl Into<String>) -> Self {
+        self.design_content = Some(design_content.into());
+        self
+    }
+    /// Sets `documentationContent`.
+    #[must_use]
+    pub fn with_documentation_content(mut self, documentation_content: impl Into<String>) -> Self {
+        self.documentation_content = Some(documentation_content.into());
+        self
+    }
+    /// Sets `helperContent`.
+    #[must_use]
+    pub fn with_helper_content(mut self, helper_content: impl Into<String>) -> Self {
+        self.helper_content = Some(helper_content.into());
+        self
+    }
+    /// Sets `markup`.
+    #[must_use]
+    pub fn with_markup(mut self, markup: impl Into<String>) -> Self {
+        self.markup = Some(markup.into());
+        self
+    }
+    /// Sets `modelContent`.
+    #[must_use]
+    pub fn with_model_content(mut self, model_content: impl Into<String>) -> Self {
+        self.model_content = Some(model_content.into());
+        self
+    }
+    /// Adds to `packageVersions`.
+    #[must_use]
+    pub fn with_package_versions(
+        mut self,
+        package_versions: impl IntoIterator<Item = crate::packaging::packages::PackageVersion>,
+    ) -> Self {
+        self.package_versions.extend(package_versions);
+        self
+    }
+    /// Sets `rendererContent`.
+    #[must_use]
+    pub fn with_renderer_content(mut self, renderer_content: impl Into<String>) -> Self {
+        self.renderer_content = Some(renderer_content.into());
+        self
+    }
+    /// Sets `styleContent`.
+    #[must_use]
+    pub fn with_style_content(mut self, style_content: impl Into<String>) -> Self {
+        self.style_content = Some(style_content.into());
+        self
+    }
+    /// Sets `testsuiteContent`.
+    #[must_use]
+    pub fn with_testsuite_content(mut self, testsuite_content: impl Into<String>) -> Self {
+        self.testsuite_content = Some(testsuite_content.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: AuraBundleType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
 }
 /// The descriptor of [`AuraDefinitionBundle`].
 pub(crate) static AURA_DEFINITION_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -428,6 +558,23 @@ pub struct AuraDefinitions {
     #[serde(rename = "auraDefinition", default)]
     pub aura_definition: Vec<AuraDefinition>,
 }
+#[cfg(feature = "builders")]
+impl AuraDefinitions {
+    /// Returns a `AuraDefinitions` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `auraDefinition`.
+    #[must_use]
+    pub fn with_aura_definition(
+        mut self,
+        aura_definition: impl IntoIterator<Item = AuraDefinition>,
+    ) -> Self {
+        self.aura_definition.extend(aura_definition);
+        self
+    }
+}
 /// The descriptor of [`AuraDefinitions`].
 pub(crate) static AURA_DEFINITIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -460,6 +607,24 @@ impl crate::descriptor::Described for AuraDefinitions {
 pub struct Capabilities {
     #[serde(rename = "capability", default)]
     pub capability: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl Capabilities {
+    /// Returns a `Capabilities` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `capability`.
+    #[must_use]
+    pub fn with_capability(
+        mut self,
+        capability: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.capability
+            .extend(capability.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`Capabilities`].
 pub(crate) static CAPABILITIES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -565,6 +730,92 @@ pub struct LightningComponentBundle {
     pub target_configs: Option<TargetConfigs>,
     #[serde(rename = "targets", default, skip_serializing_if = "Option::is_none")]
     pub targets: Option<Targets>,
+}
+#[cfg(feature = "builders")]
+impl LightningComponentBundle {
+    /// Returns a `LightningComponentBundle` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fqn`.
+    #[must_use]
+    pub fn with_fqn(mut self, fqn: impl Into<String>) -> Self {
+        self.fqn = Some(fqn.into());
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `ai`.
+    #[must_use]
+    pub fn with_ai(mut self, ai: impl Into<String>) -> Self {
+        self.ai = Some(ai.into());
+        self
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: crate::Decimal) -> Self {
+        self.api_version = Some(api_version);
+        self
+    }
+    /// Sets `capabilities`.
+    #[must_use]
+    pub fn with_capabilities(mut self, capabilities: Capabilities) -> Self {
+        self.capabilities = Some(capabilities);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isExplicitImport`.
+    #[must_use]
+    pub fn with_is_explicit_import(mut self, is_explicit_import: bool) -> Self {
+        self.is_explicit_import = Some(is_explicit_import);
+        self
+    }
+    /// Sets `isExposed`.
+    #[must_use]
+    pub fn with_is_exposed(mut self, is_exposed: bool) -> Self {
+        self.is_exposed = Some(is_exposed);
+        self
+    }
+    /// Sets `lwcResources`.
+    #[must_use]
+    pub fn with_lwc_resources(mut self, lwc_resources: LwcResources) -> Self {
+        self.lwc_resources = Some(lwc_resources);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `runtimeNamespace`.
+    #[must_use]
+    pub fn with_runtime_namespace(mut self, runtime_namespace: impl Into<String>) -> Self {
+        self.runtime_namespace = Some(runtime_namespace.into());
+        self
+    }
+    /// Sets `targetConfigs`.
+    #[must_use]
+    pub fn with_target_configs(mut self, target_configs: TargetConfigs) -> Self {
+        self.target_configs = Some(target_configs);
+        self
+    }
+    /// Sets `targets`.
+    #[must_use]
+    pub fn with_targets(mut self, targets: Targets) -> Self {
+        self.targets = Some(targets);
+        self
+    }
 }
 /// The descriptor of [`LightningComponentBundle`].
 pub(crate) static LIGHTNING_COMPONENT_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -775,6 +1026,67 @@ pub struct LightningExperienceTheme {
     )]
     pub should_override_loading_image: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl LightningExperienceTheme {
+    /// Returns a `LightningExperienceTheme` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(default_branding_set: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            default_branding_set: default_branding_set.into(),
+            description: None,
+            design_system_version: None,
+            is_dark_mode_enabled: None,
+            master_label: master_label.into(),
+            should_override_loading_image: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `defaultBrandingSet`.
+    #[must_use]
+    pub fn with_default_branding_set(mut self, default_branding_set: impl Into<String>) -> Self {
+        self.default_branding_set = default_branding_set.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `designSystemVersion`.
+    #[must_use]
+    pub fn with_design_system_version(mut self, design_system_version: impl Into<String>) -> Self {
+        self.design_system_version = Some(design_system_version.into());
+        self
+    }
+    /// Sets `isDarkModeEnabled`.
+    #[must_use]
+    pub fn with_is_dark_mode_enabled(mut self, is_dark_mode_enabled: bool) -> Self {
+        self.is_dark_mode_enabled = Some(is_dark_mode_enabled);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `shouldOverrideLoadingImage`.
+    #[must_use]
+    pub fn with_should_override_loading_image(
+        mut self,
+        should_override_loading_image: bool,
+    ) -> Self {
+        self.should_override_loading_image = Some(should_override_loading_image);
+        self
+    }
+}
 /// The descriptor of [`LightningExperienceTheme`].
 pub(crate) static LIGHTNING_EXPERIENCE_THEME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -905,6 +1217,54 @@ pub struct LightningMessageChannel {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl LightningMessageChannel {
+    /// Returns a `LightningMessageChannel` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_exposed: None,
+            lightning_message_fields: Vec::new(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isExposed`.
+    #[must_use]
+    pub fn with_is_exposed(mut self, is_exposed: bool) -> Self {
+        self.is_exposed = Some(is_exposed);
+        self
+    }
+    /// Adds to `lightningMessageFields`.
+    #[must_use]
+    pub fn with_lightning_message_fields(
+        mut self,
+        lightning_message_fields: impl IntoIterator<Item = LightningMessageField>,
+    ) -> Self {
+        self.lightning_message_fields
+            .extend(lightning_message_fields);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`LightningMessageChannel`].
 pub(crate) static LIGHTNING_MESSAGE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -999,6 +1359,29 @@ pub struct LightningMessageField {
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
 }
+#[cfg(feature = "builders")]
+impl LightningMessageField {
+    /// Returns a `LightningMessageField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field_name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            field_name: field_name.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+}
 /// The descriptor of [`LightningMessageField`].
 pub(crate) static LIGHTNING_MESSAGE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1080,6 +1463,71 @@ pub struct LightningOnboardingConfig {
     pub prompt_delay_time: Option<i32>,
     #[serde(rename = "sendFeedbackToSalesforce", default)]
     pub send_feedback_to_salesforce: bool,
+}
+#[cfg(feature = "builders")]
+impl LightningOnboardingConfig {
+    /// Returns a `LightningOnboardingConfig` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            collaboration_group: None,
+            custom_question: None,
+            feedback_form_days_frequency: None,
+            is_custom: false,
+            master_label: master_label.into(),
+            prompt_delay_time: None,
+            send_feedback_to_salesforce: false,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `collaborationGroup`.
+    #[must_use]
+    pub fn with_collaboration_group(mut self, collaboration_group: impl Into<String>) -> Self {
+        self.collaboration_group = Some(collaboration_group.into());
+        self
+    }
+    /// Sets `customQuestion`.
+    #[must_use]
+    pub fn with_custom_question(mut self, custom_question: impl Into<String>) -> Self {
+        self.custom_question = Some(custom_question.into());
+        self
+    }
+    /// Sets `feedbackFormDaysFrequency`.
+    #[must_use]
+    pub fn with_feedback_form_days_frequency(mut self, feedback_form_days_frequency: i32) -> Self {
+        self.feedback_form_days_frequency = Some(feedback_form_days_frequency);
+        self
+    }
+    /// Sets `isCustom`.
+    #[must_use]
+    pub fn with_is_custom(mut self, is_custom: bool) -> Self {
+        self.is_custom = is_custom;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `promptDelayTime`.
+    #[must_use]
+    pub fn with_prompt_delay_time(mut self, prompt_delay_time: i32) -> Self {
+        self.prompt_delay_time = Some(prompt_delay_time);
+        self
+    }
+    /// Sets `sendFeedbackToSalesforce`.
+    #[must_use]
+    pub fn with_send_feedback_to_salesforce(mut self, send_feedback_to_salesforce: bool) -> Self {
+        self.send_feedback_to_salesforce = send_feedback_to_salesforce;
+        self
+    }
 }
 /// The descriptor of [`LightningOnboardingConfig`].
 pub(crate) static LIGHTNING_ONBOARDING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1200,6 +1648,29 @@ pub struct LwcResource {
     #[serde(rename = "source", default)]
     pub source: String,
 }
+#[cfg(feature = "builders")]
+impl LwcResource {
+    /// Returns a `LwcResource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(file_path: impl Into<String>, source: impl Into<String>) -> Self {
+        Self {
+            file_path: file_path.into(),
+            source: source.into(),
+        }
+    }
+    /// Sets `filePath`.
+    #[must_use]
+    pub fn with_file_path(mut self, file_path: impl Into<String>) -> Self {
+        self.file_path = file_path.into();
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = source.into();
+        self
+    }
+}
 /// The descriptor of [`LwcResource`].
 pub(crate) static LWC_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1246,6 +1717,23 @@ pub struct LwcResources {
     #[serde(rename = "lwcResource", default)]
     pub lwc_resource: Vec<LwcResource>,
 }
+#[cfg(feature = "builders")]
+impl LwcResources {
+    /// Returns a `LwcResources` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `lwcResource`.
+    #[must_use]
+    pub fn with_lwc_resource(
+        mut self,
+        lwc_resource: impl IntoIterator<Item = LwcResource>,
+    ) -> Self {
+        self.lwc_resource.extend(lwc_resource);
+        self
+    }
+}
 /// The descriptor of [`LwcResources`].
 pub(crate) static LWC_RESOURCES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1289,6 +1777,46 @@ pub struct TargetConfig {
     pub objects: Option<TargetConfigObjects>,
     #[serde(rename = "property", default, skip_serializing_if = "Option::is_none")]
     pub property: Option<Vec<TargetConfigProperty>>,
+}
+#[cfg(feature = "builders")]
+impl TargetConfig {
+    /// Returns a `TargetConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(targets: impl Into<String>) -> Self {
+        Self {
+            targets: targets.into(),
+            action_type: None,
+            objects: None,
+            property: None,
+        }
+    }
+    /// Sets `targets`.
+    #[must_use]
+    pub fn with_targets(mut self, targets: impl Into<String>) -> Self {
+        self.targets = targets.into();
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: impl Into<String>) -> Self {
+        self.action_type = Some(action_type.into());
+        self
+    }
+    /// Sets `objects`.
+    #[must_use]
+    pub fn with_objects(mut self, objects: TargetConfigObjects) -> Self {
+        self.objects = Some(objects);
+        self
+    }
+    /// Adds to `property`.
+    #[must_use]
+    pub fn with_property(
+        mut self,
+        property: impl IntoIterator<Item = TargetConfigProperty>,
+    ) -> Self {
+        self.property.get_or_insert_with(Vec::new).extend(property);
+        self
+    }
 }
 /// The descriptor of [`TargetConfig`].
 pub(crate) static TARGET_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1358,6 +1886,20 @@ pub struct TargetConfigObjects {
     #[serde(rename = "object", default)]
     pub object: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl TargetConfigObjects {
+    /// Returns a `TargetConfigObjects` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.object.extend(object.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`TargetConfigObjects`].
 pub(crate) static TARGET_CONFIG_OBJECTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1410,6 +1952,68 @@ pub struct TargetConfigProperty {
     pub name: String,
     #[serde(rename = "@type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl TargetConfigProperty {
+    /// Returns a `TargetConfigProperty` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            datasource: None,
+            default: None,
+            description: None,
+            label: label.into(),
+            min: None,
+            name: name.into(),
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `datasource`.
+    #[must_use]
+    pub fn with_datasource(mut self, datasource: impl Into<String>) -> Self {
+        self.datasource = Some(datasource.into());
+        self
+    }
+    /// Sets `default`.
+    #[must_use]
+    pub fn with_default(mut self, default: impl Into<String>) -> Self {
+        self.default = Some(default.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `min`.
+    #[must_use]
+    pub fn with_min(mut self, min: impl Into<String>) -> Self {
+        self.min = Some(min.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`TargetConfigProperty`].
 pub(crate) static TARGET_CONFIG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1513,6 +2117,23 @@ pub struct TargetConfigs {
     #[serde(rename = "targetConfig", default)]
     pub target_config: Vec<TargetConfig>,
 }
+#[cfg(feature = "builders")]
+impl TargetConfigs {
+    /// Returns a `TargetConfigs` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `targetConfig`.
+    #[must_use]
+    pub fn with_target_config(
+        mut self,
+        target_config: impl IntoIterator<Item = TargetConfig>,
+    ) -> Self {
+        self.target_config.extend(target_config);
+        self
+    }
+}
 /// The descriptor of [`TargetConfigs`].
 pub(crate) static TARGET_CONFIGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1545,6 +2166,20 @@ impl crate::descriptor::Described for TargetConfigs {
 pub struct Targets {
     #[serde(rename = "target", default)]
     pub target: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl Targets {
+    /// Returns a `Targets` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `target`.
+    #[must_use]
+    pub fn with_target(mut self, target: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.target.extend(target.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`Targets`].
 pub(crate) static TARGETS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

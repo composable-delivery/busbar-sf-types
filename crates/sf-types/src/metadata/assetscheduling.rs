@@ -17,6 +17,58 @@ pub struct AppointmentAssignmentPolicy {
     #[serde(rename = "utilizationFactor")]
     pub utilization_factor: UtilizationFactor,
 }
+#[cfg(feature = "builders")]
+impl AppointmentAssignmentPolicy {
+    /// Returns a `AppointmentAssignmentPolicy` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        policy_applicable_duration: PolicyApplicableDuration,
+        policy_type: AssignmentPolicyType,
+        utilization_factor: UtilizationFactor,
+    ) -> Self {
+        Self {
+            full_name: None,
+            master_label: master_label.into(),
+            policy_applicable_duration,
+            policy_type,
+            utilization_factor,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `policyApplicableDuration`.
+    #[must_use]
+    pub fn with_policy_applicable_duration(
+        mut self,
+        policy_applicable_duration: PolicyApplicableDuration,
+    ) -> Self {
+        self.policy_applicable_duration = policy_applicable_duration;
+        self
+    }
+    /// Sets `policyType`.
+    #[must_use]
+    pub fn with_policy_type(mut self, policy_type: AssignmentPolicyType) -> Self {
+        self.policy_type = policy_type;
+        self
+    }
+    /// Sets `utilizationFactor`.
+    #[must_use]
+    pub fn with_utilization_factor(mut self, utilization_factor: UtilizationFactor) -> Self {
+        self.utilization_factor = utilization_factor;
+        self
+    }
+}
 /// The descriptor of [`AppointmentAssignmentPolicy`].
 pub(crate) static APPOINTMENT_ASSIGNMENT_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -162,6 +214,167 @@ pub struct AppointmentSchedulingPolicy {
     pub should_use_primary_members: bool,
     #[serde(rename = "shouldUseSecondaryMembers", default)]
     pub should_use_secondary_members: bool,
+}
+#[cfg(feature = "builders")]
+impl AppointmentSchedulingPolicy {
+    /// Returns a `AppointmentSchedulingPolicy` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        appointment_start_time_interval: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            appointment_assignment_policy: None,
+            appointment_start_time_interval: appointment_start_time_interval.into(),
+            ext_cal_event_handler: None,
+            is_extl_calendar_integ_enabled: None,
+            is_svc_terr_op_hours_with_shifts_used: None,
+            is_svc_territory_member_shift_used: None,
+            master_label: master_label.into(),
+            should_check_external_calendar: false,
+            should_consider_calendar_events: false,
+            should_enforce_excluded_resource: false,
+            should_enforce_required_resource: false,
+            should_match_skill: false,
+            should_match_skill_level: false,
+            should_respect_visiting_hours: false,
+            should_use_primary_members: false,
+            should_use_secondary_members: false,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `appointmentAssignmentPolicy`.
+    #[must_use]
+    pub fn with_appointment_assignment_policy(
+        mut self,
+        appointment_assignment_policy: impl Into<String>,
+    ) -> Self {
+        self.appointment_assignment_policy = Some(appointment_assignment_policy.into());
+        self
+    }
+    /// Sets `appointmentStartTimeInterval`.
+    #[must_use]
+    pub fn with_appointment_start_time_interval(
+        mut self,
+        appointment_start_time_interval: impl Into<String>,
+    ) -> Self {
+        self.appointment_start_time_interval = appointment_start_time_interval.into();
+        self
+    }
+    /// Sets `extCalEventHandler`.
+    #[must_use]
+    pub fn with_ext_cal_event_handler(mut self, ext_cal_event_handler: impl Into<String>) -> Self {
+        self.ext_cal_event_handler = Some(ext_cal_event_handler.into());
+        self
+    }
+    /// Sets `isExtlCalendarIntegEnabled`.
+    #[must_use]
+    pub fn with_is_extl_calendar_integ_enabled(
+        mut self,
+        is_extl_calendar_integ_enabled: bool,
+    ) -> Self {
+        self.is_extl_calendar_integ_enabled = Some(is_extl_calendar_integ_enabled);
+        self
+    }
+    /// Sets `isSvcTerrOpHoursWithShiftsUsed`.
+    #[must_use]
+    pub fn with_is_svc_terr_op_hours_with_shifts_used(
+        mut self,
+        is_svc_terr_op_hours_with_shifts_used: bool,
+    ) -> Self {
+        self.is_svc_terr_op_hours_with_shifts_used = Some(is_svc_terr_op_hours_with_shifts_used);
+        self
+    }
+    /// Sets `isSvcTerritoryMemberShiftUsed`.
+    #[must_use]
+    pub fn with_is_svc_territory_member_shift_used(
+        mut self,
+        is_svc_territory_member_shift_used: bool,
+    ) -> Self {
+        self.is_svc_territory_member_shift_used = Some(is_svc_territory_member_shift_used);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `shouldCheckExternalCalendar`.
+    #[must_use]
+    pub fn with_should_check_external_calendar(
+        mut self,
+        should_check_external_calendar: bool,
+    ) -> Self {
+        self.should_check_external_calendar = should_check_external_calendar;
+        self
+    }
+    /// Sets `shouldConsiderCalendarEvents`.
+    #[must_use]
+    pub fn with_should_consider_calendar_events(
+        mut self,
+        should_consider_calendar_events: bool,
+    ) -> Self {
+        self.should_consider_calendar_events = should_consider_calendar_events;
+        self
+    }
+    /// Sets `shouldEnforceExcludedResource`.
+    #[must_use]
+    pub fn with_should_enforce_excluded_resource(
+        mut self,
+        should_enforce_excluded_resource: bool,
+    ) -> Self {
+        self.should_enforce_excluded_resource = should_enforce_excluded_resource;
+        self
+    }
+    /// Sets `shouldEnforceRequiredResource`.
+    #[must_use]
+    pub fn with_should_enforce_required_resource(
+        mut self,
+        should_enforce_required_resource: bool,
+    ) -> Self {
+        self.should_enforce_required_resource = should_enforce_required_resource;
+        self
+    }
+    /// Sets `shouldMatchSkill`.
+    #[must_use]
+    pub fn with_should_match_skill(mut self, should_match_skill: bool) -> Self {
+        self.should_match_skill = should_match_skill;
+        self
+    }
+    /// Sets `shouldMatchSkillLevel`.
+    #[must_use]
+    pub fn with_should_match_skill_level(mut self, should_match_skill_level: bool) -> Self {
+        self.should_match_skill_level = should_match_skill_level;
+        self
+    }
+    /// Sets `shouldRespectVisitingHours`.
+    #[must_use]
+    pub fn with_should_respect_visiting_hours(
+        mut self,
+        should_respect_visiting_hours: bool,
+    ) -> Self {
+        self.should_respect_visiting_hours = should_respect_visiting_hours;
+        self
+    }
+    /// Sets `shouldUsePrimaryMembers`.
+    #[must_use]
+    pub fn with_should_use_primary_members(mut self, should_use_primary_members: bool) -> Self {
+        self.should_use_primary_members = should_use_primary_members;
+        self
+    }
+    /// Sets `shouldUseSecondaryMembers`.
+    #[must_use]
+    pub fn with_should_use_secondary_members(mut self, should_use_secondary_members: bool) -> Self {
+        self.should_use_secondary_members = should_use_secondary_members;
+        self
+    }
 }
 /// The descriptor of [`AppointmentSchedulingPolicy`].
 pub(crate) static APPOINTMENT_SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =

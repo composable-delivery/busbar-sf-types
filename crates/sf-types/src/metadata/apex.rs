@@ -29,6 +29,53 @@ pub struct ApexClass {
     )]
     pub status: Option<ApexCodeUnitStatus>,
 }
+#[cfg(feature = "builders")]
+impl ApexClass {
+    /// Returns a `ApexClass` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(api_version: crate::Decimal) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            api_version,
+            package_versions: Vec::new(),
+            status: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: crate::Decimal) -> Self {
+        self.api_version = api_version;
+        self
+    }
+    /// Adds to `packageVersions`.
+    #[must_use]
+    pub fn with_package_versions(
+        mut self,
+        package_versions: impl IntoIterator<Item = crate::packaging::packages::PackageVersion>,
+    ) -> Self {
+        self.package_versions.extend(package_versions);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: ApexCodeUnitStatus) -> Self {
+        self.status = Some(status);
+        self
+    }
+}
 /// The descriptor of [`ApexClass`].
 pub(crate) static APEX_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -215,6 +262,60 @@ pub struct ApexComponent {
     #[serde(rename = "packageVersions", default)]
     pub package_versions: Vec<crate::packaging::packages::PackageVersion>,
 }
+#[cfg(feature = "builders")]
+impl ApexComponent {
+    /// Returns a `ApexComponent` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            api_version: None,
+            description: None,
+            label: label.into(),
+            package_versions: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: crate::Decimal) -> Self {
+        self.api_version = Some(api_version);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `packageVersions`.
+    #[must_use]
+    pub fn with_package_versions(
+        mut self,
+        package_versions: impl IntoIterator<Item = crate::packaging::packages::PackageVersion>,
+    ) -> Self {
+        self.package_versions.extend(package_versions);
+        self
+    }
+}
 /// The descriptor of [`ApexComponent`].
 pub(crate) static APEX_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -320,6 +421,26 @@ pub struct ApexEmailNotification {
     #[serde(rename = "user", default, skip_serializing_if = "Option::is_none")]
     pub user: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ApexEmailNotification {
+    /// Returns a `ApexEmailNotification` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `email`.
+    #[must_use]
+    pub fn with_email(mut self, email: impl Into<String>) -> Self {
+        self.email = Some(email.into());
+        self
+    }
+    /// Sets `user`.
+    #[must_use]
+    pub fn with_user(mut self, user: impl Into<String>) -> Self {
+        self.user = Some(user.into());
+        self
+    }
+}
 /// The descriptor of [`ApexEmailNotification`].
 pub(crate) static APEX_EMAIL_NOTIFICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -371,6 +492,29 @@ pub struct ApexEmailNotifications {
     pub full_name: Option<String>,
     #[serde(rename = "apexEmailNotification", default)]
     pub apex_email_notification: Vec<ApexEmailNotification>,
+}
+#[cfg(feature = "builders")]
+impl ApexEmailNotifications {
+    /// Returns a `ApexEmailNotifications` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `apexEmailNotification`.
+    #[must_use]
+    pub fn with_apex_email_notification(
+        mut self,
+        apex_email_notification: impl IntoIterator<Item = ApexEmailNotification>,
+    ) -> Self {
+        self.apex_email_notification.extend(apex_email_notification);
+        self
+    }
 }
 /// The descriptor of [`ApexEmailNotifications`].
 pub(crate) static APEX_EMAIL_NOTIFICATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -549,6 +693,74 @@ pub struct ApexPage {
     #[serde(rename = "packageVersions", default)]
     pub package_versions: Vec<crate::packaging::packages::PackageVersion>,
 }
+#[cfg(feature = "builders")]
+impl ApexPage {
+    /// Returns a `ApexPage` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(api_version: crate::Decimal, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            api_version,
+            available_in_touch: None,
+            confirmation_token_required: None,
+            description: None,
+            label: label.into(),
+            package_versions: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: crate::Decimal) -> Self {
+        self.api_version = api_version;
+        self
+    }
+    /// Sets `availableInTouch`.
+    #[must_use]
+    pub fn with_available_in_touch(mut self, available_in_touch: bool) -> Self {
+        self.available_in_touch = Some(available_in_touch);
+        self
+    }
+    /// Sets `confirmationTokenRequired`.
+    #[must_use]
+    pub fn with_confirmation_token_required(mut self, confirmation_token_required: bool) -> Self {
+        self.confirmation_token_required = Some(confirmation_token_required);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `packageVersions`.
+    #[must_use]
+    pub fn with_package_versions(
+        mut self,
+        package_versions: impl IntoIterator<Item = crate::packaging::packages::PackageVersion>,
+    ) -> Self {
+        self.package_versions.extend(package_versions);
+        self
+    }
+}
 /// The descriptor of [`ApexPage`].
 pub(crate) static APEX_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -679,6 +891,30 @@ pub struct ApexTestSuite {
     #[serde(rename = "testClassName", default)]
     pub test_class_name: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl ApexTestSuite {
+    /// Returns a `ApexTestSuite` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `testClassName`.
+    #[must_use]
+    pub fn with_test_class_name(
+        mut self,
+        test_class_name: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.test_class_name
+            .extend(test_class_name.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`ApexTestSuite`].
 pub(crate) static APEX_TEST_SUITE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -750,6 +986,53 @@ pub struct ApexTrigger {
     pub package_versions: Vec<crate::packaging::packages::PackageVersion>,
     #[serde(rename = "status")]
     pub status: ApexCodeUnitStatus,
+}
+#[cfg(feature = "builders")]
+impl ApexTrigger {
+    /// Returns a `ApexTrigger` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(api_version: crate::Decimal, status: ApexCodeUnitStatus) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            api_version,
+            package_versions: Vec::new(),
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: crate::Decimal) -> Self {
+        self.api_version = api_version;
+        self
+    }
+    /// Adds to `packageVersions`.
+    #[must_use]
+    pub fn with_package_versions(
+        mut self,
+        package_versions: impl IntoIterator<Item = crate::packaging::packages::PackageVersion>,
+    ) -> Self {
+        self.package_versions.extend(package_versions);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: ApexCodeUnitStatus) -> Self {
+        self.status = status;
+        self
+    }
 }
 /// The descriptor of [`ApexTrigger`].
 pub(crate) static APEX_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -879,6 +1162,87 @@ pub struct DebugLevel {
     pub wave: ApexLogLevel,
     #[serde(rename = "workflow")]
     pub workflow: ApexLogLevel,
+}
+#[cfg(feature = "builders")]
+impl DebugLevel {
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `apexCode`.
+    #[must_use]
+    pub fn with_apex_code(mut self, apex_code: ApexLogLevel) -> Self {
+        self.apex_code = apex_code;
+        self
+    }
+    /// Sets `apexProfiling`.
+    #[must_use]
+    pub fn with_apex_profiling(mut self, apex_profiling: ApexLogLevel) -> Self {
+        self.apex_profiling = apex_profiling;
+        self
+    }
+    /// Sets `callout`.
+    #[must_use]
+    pub fn with_callout(mut self, callout: ApexLogLevel) -> Self {
+        self.callout = callout;
+        self
+    }
+    /// Sets `dataAccess`.
+    #[must_use]
+    pub fn with_data_access(mut self, data_access: ApexLogLevel) -> Self {
+        self.data_access = Some(data_access);
+        self
+    }
+    /// Sets `database`.
+    #[must_use]
+    pub fn with_database(mut self, database: ApexLogLevel) -> Self {
+        self.database = database;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `nba`.
+    #[must_use]
+    pub fn with_nba(mut self, nba: ApexLogLevel) -> Self {
+        self.nba = Some(nba);
+        self
+    }
+    /// Sets `system`.
+    #[must_use]
+    pub fn with_system(mut self, system: ApexLogLevel) -> Self {
+        self.system = system;
+        self
+    }
+    /// Sets `validation`.
+    #[must_use]
+    pub fn with_validation(mut self, validation: ApexLogLevel) -> Self {
+        self.validation = validation;
+        self
+    }
+    /// Sets `visualforce`.
+    #[must_use]
+    pub fn with_visualforce(mut self, visualforce: ApexLogLevel) -> Self {
+        self.visualforce = visualforce;
+        self
+    }
+    /// Sets `wave`.
+    #[must_use]
+    pub fn with_wave(mut self, wave: ApexLogLevel) -> Self {
+        self.wave = wave;
+        self
+    }
+    /// Sets `workflow`.
+    #[must_use]
+    pub fn with_workflow(mut self, workflow: ApexLogLevel) -> Self {
+        self.workflow = workflow;
+        self
+    }
 }
 /// The descriptor of [`DebugLevel`].
 pub(crate) static DEBUG_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1221,6 +1585,82 @@ pub struct Scontrol {
     #[serde(rename = "supportsCaching", default)]
     pub supports_caching: bool,
 }
+#[cfg(feature = "builders")]
+impl Scontrol {
+    /// Returns a `Scontrol` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        content_source: SControlContentSource,
+        encoding_key: crate::common::Encoding,
+        name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            content_source,
+            description: None,
+            encoding_key,
+            file_content: None,
+            file_name: None,
+            name: name.into(),
+            supports_caching: false,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `contentSource`.
+    #[must_use]
+    pub fn with_content_source(mut self, content_source: SControlContentSource) -> Self {
+        self.content_source = content_source;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `encodingKey`.
+    #[must_use]
+    pub fn with_encoding_key(mut self, encoding_key: crate::common::Encoding) -> Self {
+        self.encoding_key = encoding_key;
+        self
+    }
+    /// Sets `fileContent`.
+    #[must_use]
+    pub fn with_file_content(mut self, file_content: impl Into<String>) -> Self {
+        self.file_content = Some(file_content.into());
+        self
+    }
+    /// Sets `fileName`.
+    #[must_use]
+    pub fn with_file_name(mut self, file_name: impl Into<String>) -> Self {
+        self.file_name = Some(file_name.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `supportsCaching`.
+    #[must_use]
+    pub fn with_supports_caching(mut self, supports_caching: bool) -> Self {
+        self.supports_caching = supports_caching;
+        self
+    }
+}
 /// The descriptor of [`Scontrol`].
 pub(crate) static SCONTROL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1371,6 +1811,50 @@ pub struct StaticResource {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl StaticResource {
+    /// Returns a `StaticResource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(cache_control: StaticResourceCacheControl, content_type: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            cache_control,
+            content_type: content_type.into(),
+            description: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `cacheControl`.
+    #[must_use]
+    pub fn with_cache_control(mut self, cache_control: StaticResourceCacheControl) -> Self {
+        self.cache_control = cache_control;
+        self
+    }
+    /// Sets `contentType`.
+    #[must_use]
+    pub fn with_content_type(mut self, content_type: impl Into<String>) -> Self {
+        self.content_type = content_type.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
 }
 /// The descriptor of [`StaticResource`].
 pub(crate) static STATIC_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

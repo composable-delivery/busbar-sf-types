@@ -1307,6 +1307,1445 @@ pub struct OmniScriptElementPropertySetConfig {
     )]
     pub xml_pre_transform_bundle: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl OmniScriptElementPropertySetConfig {
+    /// Returns a `OmniScriptElementPropertySetConfig` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `BStandalone`.
+    #[must_use]
+    pub fn with_b_standalone(mut self, b_standalone: bool) -> Self {
+        self.b_standalone = Some(b_standalone);
+        self
+    }
+    /// Sets `accessibleInFutureSteps`.
+    #[must_use]
+    pub fn with_accessible_in_future_steps(mut self, accessible_in_future_steps: bool) -> Self {
+        self.accessible_in_future_steps = Some(accessible_in_future_steps);
+        self
+    }
+    /// Sets `allOrNone`.
+    #[must_use]
+    pub fn with_all_or_none(mut self, all_or_none: bool) -> Self {
+        self.all_or_none = Some(all_or_none);
+        self
+    }
+    /// Sets `allowClear`.
+    #[must_use]
+    pub fn with_allow_clear(mut self, allow_clear: bool) -> Self {
+        self.allow_clear = Some(allow_clear);
+        self
+    }
+    /// Sets `allowDelete`.
+    #[must_use]
+    pub fn with_allow_delete(mut self, allow_delete: bool) -> Self {
+        self.allow_delete = Some(allow_delete);
+        self
+    }
+    /// Sets `allowEdit`.
+    #[must_use]
+    pub fn with_allow_edit(mut self, allow_edit: bool) -> Self {
+        self.allow_edit = Some(allow_edit);
+        self
+    }
+    /// Sets `allowNegative`.
+    #[must_use]
+    pub fn with_allow_negative(mut self, allow_negative: bool) -> Self {
+        self.allow_negative = Some(allow_negative);
+        self
+    }
+    /// Sets `allowNew`.
+    #[must_use]
+    pub fn with_allow_new(mut self, allow_new: bool) -> Self {
+        self.allow_new = Some(allow_new);
+        self
+    }
+    /// Sets `allowSaveChanges`.
+    #[must_use]
+    pub fn with_allow_save_changes(mut self, allow_save_changes: bool) -> Self {
+        self.allow_save_changes = Some(allow_save_changes);
+        self
+    }
+    /// Sets `allowSaveForLater`.
+    #[must_use]
+    pub fn with_allow_save_for_later(mut self, allow_save_for_later: bool) -> Self {
+        self.allow_save_for_later = Some(allow_save_for_later);
+        self
+    }
+    /// Sets `applyIfError`.
+    #[must_use]
+    pub fn with_apply_if_error(mut self, apply_if_error: bool) -> Self {
+        self.apply_if_error = Some(apply_if_error);
+        self
+    }
+    /// Sets `ariaLevel`.
+    #[must_use]
+    pub fn with_aria_level(mut self, aria_level: i32) -> Self {
+        self.aria_level = Some(aria_level);
+        self
+    }
+    /// Sets `attachmentList`.
+    #[must_use]
+    pub fn with_attachment_list(mut self, attachment_list: impl Into<String>) -> Self {
+        self.attachment_list = Some(attachment_list.into());
+        self
+    }
+    /// Sets `attachmentName`.
+    #[must_use]
+    pub fn with_attachment_name(mut self, attachment_name: impl Into<String>) -> Self {
+        self.attachment_name = Some(attachment_name.into());
+        self
+    }
+    /// Sets `attachmentParentId`.
+    #[must_use]
+    pub fn with_attachment_parent_id(mut self, attachment_parent_id: impl Into<String>) -> Self {
+        self.attachment_parent_id = Some(attachment_parent_id.into());
+        self
+    }
+    /// Sets `autoSaveChanges`.
+    #[must_use]
+    pub fn with_auto_save_changes(mut self, auto_save_changes: bool) -> Self {
+        self.auto_save_changes = Some(auto_save_changes);
+        self
+    }
+    /// Sets `autoSaveLabel`.
+    #[must_use]
+    pub fn with_auto_save_label(mut self, auto_save_label: impl Into<String>) -> Self {
+        self.auto_save_label = Some(auto_save_label.into());
+        self
+    }
+    /// Sets `bundle`.
+    #[must_use]
+    pub fn with_bundle(mut self, bundle: impl Into<String>) -> Self {
+        self.bundle = Some(bundle.into());
+        self
+    }
+    /// Sets `businessCategory`.
+    #[must_use]
+    pub fn with_business_category(mut self, business_category: impl Into<String>) -> Self {
+        self.business_category = Some(business_category.into());
+        self
+    }
+    /// Sets `businessEvent`.
+    #[must_use]
+    pub fn with_business_event(mut self, business_event: impl Into<String>) -> Self {
+        self.business_event = Some(business_event.into());
+        self
+    }
+    /// Sets `callFrequency`.
+    #[must_use]
+    pub fn with_call_frequency(mut self, call_frequency: i32) -> Self {
+        self.call_frequency = Some(call_frequency);
+        self
+    }
+    /// Sets `cancelLabel`.
+    #[must_use]
+    pub fn with_cancel_label(mut self, cancel_label: impl Into<String>) -> Self {
+        self.cancel_label = Some(cancel_label.into());
+        self
+    }
+    /// Sets `cancelMessage`.
+    #[must_use]
+    pub fn with_cancel_message(mut self, cancel_message: impl Into<String>) -> Self {
+        self.cancel_message = Some(cancel_message.into());
+        self
+    }
+    /// Sets `chartLabel`.
+    #[must_use]
+    pub fn with_chart_label(mut self, chart_label: impl Into<String>) -> Self {
+        self.chart_label = Some(chart_label.into());
+        self
+    }
+    /// Sets `checkLabel`.
+    #[must_use]
+    pub fn with_check_label(mut self, check_label: impl Into<String>) -> Self {
+        self.check_label = Some(check_label.into());
+        self
+    }
+    /// Sets `clearValue`.
+    #[must_use]
+    pub fn with_clear_value(mut self, clear_value: bool) -> Self {
+        self.clear_value = Some(clear_value);
+        self
+    }
+    /// Sets `collapse`.
+    #[must_use]
+    pub fn with_collapse(mut self, collapse: bool) -> Self {
+        self.collapse = Some(collapse);
+        self
+    }
+    /// Sets `completeLabel`.
+    #[must_use]
+    pub fn with_complete_label(mut self, complete_label: impl Into<String>) -> Self {
+        self.complete_label = Some(complete_label.into());
+        self
+    }
+    /// Sets `completeMessage`.
+    #[must_use]
+    pub fn with_complete_message(mut self, complete_message: impl Into<String>) -> Self {
+        self.complete_message = Some(complete_message.into());
+        self
+    }
+    /// Sets `conditionType`.
+    #[must_use]
+    pub fn with_condition_type(mut self, condition_type: impl Into<String>) -> Self {
+        self.condition_type = Some(condition_type.into());
+        self
+    }
+    /// Sets `configurationErrorMessage`.
+    #[must_use]
+    pub fn with_configuration_error_message(
+        mut self,
+        configuration_error_message: impl Into<String>,
+    ) -> Self {
+        self.configuration_error_message = Some(configuration_error_message.into());
+        self
+    }
+    /// Sets `confirm`.
+    #[must_use]
+    pub fn with_confirm(mut self, confirm: bool) -> Self {
+        self.confirm = Some(confirm);
+        self
+    }
+    /// Sets `confirmationOnDelete`.
+    #[must_use]
+    pub fn with_confirmation_on_delete(mut self, confirmation_on_delete: bool) -> Self {
+        self.confirmation_on_delete = Some(confirmation_on_delete);
+        self
+    }
+    /// Sets `contentParentId`.
+    #[must_use]
+    pub fn with_content_parent_id(mut self, content_parent_id: impl Into<String>) -> Self {
+        self.content_parent_id = Some(content_parent_id.into());
+        self
+    }
+    /// Sets `contentVersionList`.
+    #[must_use]
+    pub fn with_content_version_list(mut self, content_version_list: impl Into<String>) -> Self {
+        self.content_version_list = Some(content_version_list.into());
+        self
+    }
+    /// Sets `controlWidth`.
+    #[must_use]
+    pub fn with_control_width(mut self, control_width: i32) -> Self {
+        self.control_width = Some(control_width);
+        self
+    }
+    /// Sets `controllingField`.
+    #[must_use]
+    pub fn with_controlling_field(mut self, controlling_field: impl Into<String>) -> Self {
+        self.controlling_field = Some(controlling_field.into());
+        self
+    }
+    /// Sets `customAttributes`.
+    #[must_use]
+    pub fn with_custom_attributes(mut self, custom_attributes: impl Into<String>) -> Self {
+        self.custom_attributes = Some(custom_attributes.into());
+        self
+    }
+    /// Sets `dataJSON`.
+    #[must_use]
+    pub fn with_data_json(mut self, data_json: bool) -> Self {
+        self.data_json = Some(data_json);
+        self
+    }
+    /// Sets `dataJsonPath`.
+    #[must_use]
+    pub fn with_data_json_path(mut self, data_json_path: impl Into<String>) -> Self {
+        self.data_json_path = Some(data_json_path.into());
+        self
+    }
+    /// Sets `dataProcessorFunction`.
+    #[must_use]
+    pub fn with_data_processor_function(
+        mut self,
+        data_processor_function: impl Into<String>,
+    ) -> Self {
+        self.data_processor_function = Some(data_processor_function.into());
+        self
+    }
+    /// Sets `dataRaptorInputParameters`.
+    #[must_use]
+    pub fn with_data_raptor_input_parameters(
+        mut self,
+        data_raptor_input_parameters: impl Into<String>,
+    ) -> Self {
+        self.data_raptor_input_parameters = Some(data_raptor_input_parameters.into());
+        self
+    }
+    /// Sets `dataSource`.
+    #[must_use]
+    pub fn with_data_source(mut self, data_source: impl Into<String>) -> Self {
+        self.data_source = Some(data_source.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: impl Into<String>) -> Self {
+        self.data_type = Some(data_type.into());
+        self
+    }
+    /// Sets `dateFormat`.
+    #[must_use]
+    pub fn with_date_format(mut self, date_format: impl Into<String>) -> Self {
+        self.date_format = Some(date_format.into());
+        self
+    }
+    /// Sets `dateTimeFormat`.
+    #[must_use]
+    pub fn with_date_time_format(mut self, date_time_format: impl Into<String>) -> Self {
+        self.date_time_format = Some(date_time_format.into());
+        self
+    }
+    /// Sets `dateType`.
+    #[must_use]
+    pub fn with_date_type(mut self, date_type: impl Into<String>) -> Self {
+        self.date_type = Some(date_type.into());
+        self
+    }
+    /// Sets `debounceValue`.
+    #[must_use]
+    pub fn with_debounce_value(mut self, debounce_value: i32) -> Self {
+        self.debounce_value = Some(debounce_value);
+        self
+    }
+    /// Sets `defaultMatrixResult`.
+    #[must_use]
+    pub fn with_default_matrix_result(mut self, default_matrix_result: impl Into<String>) -> Self {
+        self.default_matrix_result = Some(default_matrix_result.into());
+        self
+    }
+    /// Sets `defaultValue`.
+    #[must_use]
+    pub fn with_default_value(mut self, default_value: impl Into<String>) -> Self {
+        self.default_value = Some(default_value.into());
+        self
+    }
+    /// Sets `deleteFailedMessage`.
+    #[must_use]
+    pub fn with_delete_failed_message(mut self, delete_failed_message: impl Into<String>) -> Self {
+        self.delete_failed_message = Some(delete_failed_message.into());
+        self
+    }
+    /// Sets `deleteLabel`.
+    #[must_use]
+    pub fn with_delete_label(mut self, delete_label: impl Into<String>) -> Self {
+        self.delete_label = Some(delete_label.into());
+        self
+    }
+    /// Sets `deleteSObject`.
+    #[must_use]
+    pub fn with_delete_s_object(mut self, delete_s_object: impl Into<String>) -> Self {
+        self.delete_s_object = Some(delete_s_object.into());
+        self
+    }
+    /// Sets `disOnTplt`.
+    #[must_use]
+    pub fn with_dis_on_tplt(mut self, dis_on_tplt: bool) -> Self {
+        self.dis_on_tplt = Some(dis_on_tplt);
+        self
+    }
+    /// Sets `disableDataFilter`.
+    #[must_use]
+    pub fn with_disable_data_filter(mut self, disable_data_filter: bool) -> Self {
+        self.disable_data_filter = Some(disable_data_filter);
+        self
+    }
+    /// Sets `displayCurrencyCode`.
+    #[must_use]
+    pub fn with_display_currency_code(mut self, display_currency_code: bool) -> Self {
+        self.display_currency_code = Some(display_currency_code);
+        self
+    }
+    /// Sets `displayHeight`.
+    #[must_use]
+    pub fn with_display_height(mut self, display_height: i32) -> Self {
+        self.display_height = Some(display_height);
+        self
+    }
+    /// Sets `displayWidth`.
+    #[must_use]
+    pub fn with_display_width(mut self, display_width: i32) -> Self {
+        self.display_width = Some(display_width);
+        self
+    }
+    /// Sets `docList`.
+    #[must_use]
+    pub fn with_doc_list(mut self, doc_list: impl Into<String>) -> Self {
+        self.doc_list = Some(doc_list.into());
+        self
+    }
+    /// Sets `docuSignReturnUrl`.
+    #[must_use]
+    pub fn with_docu_sign_return_url(mut self, docu_sign_return_url: impl Into<String>) -> Self {
+        self.docu_sign_return_url = Some(docu_sign_return_url.into());
+        self
+    }
+    /// Sets `docuSignTemplatesGroup`.
+    #[must_use]
+    pub fn with_docu_sign_templates_group(
+        mut self,
+        docu_sign_templates_group: impl Into<String>,
+    ) -> Self {
+        self.docu_sign_templates_group = Some(docu_sign_templates_group.into());
+        self
+    }
+    /// Sets `docuSignTemplatesGroupSig`.
+    #[must_use]
+    pub fn with_docu_sign_templates_group_sig(
+        mut self,
+        docu_sign_templates_group_sig: impl Into<String>,
+    ) -> Self {
+        self.docu_sign_templates_group_sig = Some(docu_sign_templates_group_sig.into());
+        self
+    }
+    /// Sets `dynamicProperties`.
+    #[must_use]
+    pub fn with_dynamic_properties(mut self, dynamic_properties: impl Into<String>) -> Self {
+        self.dynamic_properties = Some(dynamic_properties.into());
+        self
+    }
+    /// Sets `editLabel`.
+    #[must_use]
+    pub fn with_edit_label(mut self, edit_label: impl Into<String>) -> Self {
+        self.edit_label = Some(edit_label.into());
+        self
+    }
+    /// Sets `editMode`.
+    #[must_use]
+    pub fn with_edit_mode(mut self, edit_mode: bool) -> Self {
+        self.edit_mode = Some(edit_mode);
+        self
+    }
+    /// Sets `elementErrorMap`.
+    #[must_use]
+    pub fn with_element_error_map(mut self, element_error_map: impl Into<String>) -> Self {
+        self.element_error_map = Some(element_error_map.into());
+        self
+    }
+    /// Sets `elementName`.
+    #[must_use]
+    pub fn with_element_name(mut self, element_name: impl Into<String>) -> Self {
+        self.element_name = Some(element_name.into());
+        self
+    }
+    /// Sets `elementValueMap`.
+    #[must_use]
+    pub fn with_element_value_map(mut self, element_value_map: impl Into<String>) -> Self {
+        self.element_value_map = Some(element_value_map.into());
+        self
+    }
+    /// Sets `emailBody`.
+    #[must_use]
+    pub fn with_email_body(mut self, email_body: impl Into<String>) -> Self {
+        self.email_body = Some(email_body.into());
+        self
+    }
+    /// Sets `emailInformation`.
+    #[must_use]
+    pub fn with_email_information(mut self, email_information: impl Into<String>) -> Self {
+        self.email_information = Some(email_information.into());
+        self
+    }
+    /// Sets `emailSubject`.
+    #[must_use]
+    pub fn with_email_subject(mut self, email_subject: impl Into<String>) -> Self {
+        self.email_subject = Some(email_subject.into());
+        self
+    }
+    /// Sets `emailTemplateInformation`.
+    #[must_use]
+    pub fn with_email_template_information(
+        mut self,
+        email_template_information: impl Into<String>,
+    ) -> Self {
+        self.email_template_information = Some(email_template_information.into());
+        self
+    }
+    /// Sets `enableActionMessage`.
+    #[must_use]
+    pub fn with_enable_action_message(mut self, enable_action_message: bool) -> Self {
+        self.enable_action_message = Some(enable_action_message);
+        self
+    }
+    /// Sets `enableCaption`.
+    #[must_use]
+    pub fn with_enable_caption(mut self, enable_caption: bool) -> Self {
+        self.enable_caption = Some(enable_caption);
+        self
+    }
+    /// Sets `enableDefaultAbort`.
+    #[must_use]
+    pub fn with_enable_default_abort(mut self, enable_default_abort: bool) -> Self {
+        self.enable_default_abort = Some(enable_default_abort);
+        self
+    }
+    /// Sets `enableGoogleMapsAutocomplete`.
+    #[must_use]
+    pub fn with_enable_google_maps_autocomplete(
+        mut self,
+        enable_google_maps_autocomplete: bool,
+    ) -> Self {
+        self.enable_google_maps_autocomplete = Some(enable_google_maps_autocomplete);
+        self
+    }
+    /// Sets `enableLookup`.
+    #[must_use]
+    pub fn with_enable_lookup(mut self, enable_lookup: bool) -> Self {
+        self.enable_lookup = Some(enable_lookup);
+        self
+    }
+    /// Sets `entityIsDeletedMessage`.
+    #[must_use]
+    pub fn with_entity_is_deleted_message(
+        mut self,
+        entity_is_deleted_message: impl Into<String>,
+    ) -> Self {
+        self.entity_is_deleted_message = Some(entity_is_deleted_message.into());
+        self
+    }
+    /// Sets `errorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = Some(error_message.into());
+        self
+    }
+    /// Sets `expression`.
+    #[must_use]
+    pub fn with_expression(mut self, expression: impl Into<String>) -> Self {
+        self.expression = Some(expression.into());
+        self
+    }
+    /// Sets `extraPayload`.
+    #[must_use]
+    pub fn with_extra_payload(mut self, extra_payload: impl Into<String>) -> Self {
+        self.extra_payload = Some(extra_payload.into());
+        self
+    }
+    /// Sets `failureAbortLabel`.
+    #[must_use]
+    pub fn with_failure_abort_label(mut self, failure_abort_label: impl Into<String>) -> Self {
+        self.failure_abort_label = Some(failure_abort_label.into());
+        self
+    }
+    /// Sets `failureAbortMessage`.
+    #[must_use]
+    pub fn with_failure_abort_message(mut self, failure_abort_message: impl Into<String>) -> Self {
+        self.failure_abort_message = Some(failure_abort_message.into());
+        self
+    }
+    /// Sets `failureGoBackLabel`.
+    #[must_use]
+    pub fn with_failure_go_back_label(mut self, failure_go_back_label: impl Into<String>) -> Self {
+        self.failure_go_back_label = Some(failure_go_back_label.into());
+        self
+    }
+    /// Sets `failureNextLabel`.
+    #[must_use]
+    pub fn with_failure_next_label(mut self, failure_next_label: impl Into<String>) -> Self {
+        self.failure_next_label = Some(failure_next_label.into());
+        self
+    }
+    /// Sets `fileAttachments`.
+    #[must_use]
+    pub fn with_file_attachments(mut self, file_attachments: impl Into<String>) -> Self {
+        self.file_attachments = Some(file_attachments.into());
+        self
+    }
+    /// Sets `googleAddressCountry`.
+    #[must_use]
+    pub fn with_google_address_country(
+        mut self,
+        google_address_country: impl Into<String>,
+    ) -> Self {
+        self.google_address_country = Some(google_address_country.into());
+        self
+    }
+    /// Sets `googleMapsAPIKey`.
+    #[must_use]
+    pub fn with_google_maps_api_key(mut self, google_maps_api_key: impl Into<String>) -> Self {
+        self.google_maps_api_key = Some(google_maps_api_key.into());
+        self
+    }
+    /// Sets `googleTransformation`.
+    #[must_use]
+    pub fn with_google_transformation(mut self, google_transformation: impl Into<String>) -> Self {
+        self.google_transformation = Some(google_transformation.into());
+        self
+    }
+    /// Sets `headingLevel`.
+    #[must_use]
+    pub fn with_heading_level(mut self, heading_level: i32) -> Self {
+        self.heading_level = Some(heading_level);
+        self
+    }
+    /// Sets `help`.
+    #[must_use]
+    pub fn with_help(mut self, help: bool) -> Self {
+        self.help = Some(help);
+        self
+    }
+    /// Sets `helpText`.
+    #[must_use]
+    pub fn with_help_text(mut self, help_text: impl Into<String>) -> Self {
+        self.help_text = Some(help_text.into());
+        self
+    }
+    /// Sets `hide`.
+    #[must_use]
+    pub fn with_hide(mut self, hide: bool) -> Self {
+        self.hide = Some(hide);
+        self
+    }
+    /// Sets `hideEditButton`.
+    #[must_use]
+    pub fn with_hide_edit_button(mut self, hide_edit_button: bool) -> Self {
+        self.hide_edit_button = Some(hide_edit_button);
+        self
+    }
+    /// Sets `hideGroupSep`.
+    #[must_use]
+    pub fn with_hide_group_sep(mut self, hide_group_sep: bool) -> Self {
+        self.hide_group_sep = Some(hide_group_sep);
+        self
+    }
+    /// Sets `hideLabel`.
+    #[must_use]
+    pub fn with_hide_label(mut self, hide_label: bool) -> Self {
+        self.hide_label = Some(hide_label);
+        self
+    }
+    /// Sets `hideMap`.
+    #[must_use]
+    pub fn with_hide_map(mut self, hide_map: bool) -> Self {
+        self.hide_map = Some(hide_map);
+        self
+    }
+    /// Sets `horizontalMode`.
+    #[must_use]
+    pub fn with_horizontal_mode(mut self, horizontal_mode: bool) -> Self {
+        self.horizontal_mode = Some(horizontal_mode);
+        self
+    }
+    /// Sets `htmlTemplateId`.
+    #[must_use]
+    pub fn with_html_template_id(mut self, html_template_id: impl Into<String>) -> Self {
+        self.html_template_id = Some(html_template_id.into());
+        self
+    }
+    /// Sets `iconName`.
+    #[must_use]
+    pub fn with_icon_name(mut self, icon_name: impl Into<String>) -> Self {
+        self.icon_name = Some(icon_name.into());
+        self
+    }
+    /// Sets `iconPosition`.
+    #[must_use]
+    pub fn with_icon_position(mut self, icon_position: impl Into<String>) -> Self {
+        self.icon_position = Some(icon_position.into());
+        self
+    }
+    /// Sets `iconVariant`.
+    #[must_use]
+    pub fn with_icon_variant(mut self, icon_variant: impl Into<String>) -> Self {
+        self.icon_variant = Some(icon_variant.into());
+        self
+    }
+    /// Sets `ignoreCache`.
+    #[must_use]
+    pub fn with_ignore_cache(mut self, ignore_cache: bool) -> Self {
+        self.ignore_cache = Some(ignore_cache);
+        self
+    }
+    /// Sets `imageCountInRow`.
+    #[must_use]
+    pub fn with_image_count_in_row(mut self, image_count_in_row: i32) -> Self {
+        self.image_count_in_row = Some(image_count_in_row);
+        self
+    }
+    /// Sets `inProgressMessage`.
+    #[must_use]
+    pub fn with_in_progress_message(mut self, in_progress_message: impl Into<String>) -> Self {
+        self.in_progress_message = Some(in_progress_message.into());
+        self
+    }
+    /// Sets `inputWidth`.
+    #[must_use]
+    pub fn with_input_width(mut self, input_width: i32) -> Self {
+        self.input_width = Some(input_width);
+        self
+    }
+    /// Sets `instruction`.
+    #[must_use]
+    pub fn with_instruction(mut self, instruction: impl Into<String>) -> Self {
+        self.instruction = Some(instruction.into());
+        self
+    }
+    /// Sets `instructionKey`.
+    #[must_use]
+    pub fn with_instruction_key(mut self, instruction_key: impl Into<String>) -> Self {
+        self.instruction_key = Some(instruction_key.into());
+        self
+    }
+    /// Sets `integrationProcedureKey`.
+    #[must_use]
+    pub fn with_integration_procedure_key(
+        mut self,
+        integration_procedure_key: impl Into<String>,
+    ) -> Self {
+        self.integration_procedure_key = Some(integration_procedure_key.into());
+        self
+    }
+    /// Sets `invalidIdMessage`.
+    #[must_use]
+    pub fn with_invalid_id_message(mut self, invalid_id_message: impl Into<String>) -> Self {
+        self.invalid_id_message = Some(invalid_id_message.into());
+        self
+    }
+    /// Sets `invokeMode`.
+    #[must_use]
+    pub fn with_invoke_mode(mut self, invoke_mode: impl Into<String>) -> Self {
+        self.invoke_mode = Some(invoke_mode.into());
+        self
+    }
+    /// Sets `knowledgeOptions`.
+    #[must_use]
+    pub fn with_knowledge_options(mut self, knowledge_options: impl Into<String>) -> Self {
+        self.knowledge_options = Some(knowledge_options.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `loginAction`.
+    #[must_use]
+    pub fn with_login_action(mut self, login_action: impl Into<String>) -> Self {
+        self.login_action = Some(login_action.into());
+        self
+    }
+    /// Sets `lwcComponentOverride`.
+    #[must_use]
+    pub fn with_lwc_component_override(
+        mut self,
+        lwc_component_override: impl Into<String>,
+    ) -> Self {
+        self.lwc_component_override = Some(lwc_component_override.into());
+        self
+    }
+    /// Sets `lwcName`.
+    #[must_use]
+    pub fn with_lwc_name(mut self, lwc_name: impl Into<String>) -> Self {
+        self.lwc_name = Some(lwc_name.into());
+        self
+    }
+    /// Sets `mask`.
+    #[must_use]
+    pub fn with_mask(mut self, mask: impl Into<String>) -> Self {
+        self.mask = Some(mask.into());
+        self
+    }
+    /// Sets `matrixInputParameters`.
+    #[must_use]
+    pub fn with_matrix_input_parameters(
+        mut self,
+        matrix_input_parameters: impl Into<String>,
+    ) -> Self {
+        self.matrix_input_parameters = Some(matrix_input_parameters.into());
+        self
+    }
+    /// Sets `max`.
+    #[must_use]
+    pub fn with_max(mut self, max: impl Into<String>) -> Self {
+        self.max = Some(max.into());
+        self
+    }
+    /// Sets `maxDate`.
+    #[must_use]
+    pub fn with_max_date(mut self, max_date: impl Into<String>) -> Self {
+        self.max_date = Some(max_date.into());
+        self
+    }
+    /// Sets `maxDisplay`.
+    #[must_use]
+    pub fn with_max_display(mut self, max_display: i32) -> Self {
+        self.max_display = Some(max_display);
+        self
+    }
+    /// Sets `maxLength`.
+    #[must_use]
+    pub fn with_max_length(mut self, max_length: i32) -> Self {
+        self.max_length = Some(max_length);
+        self
+    }
+    /// Sets `maxTime`.
+    #[must_use]
+    pub fn with_max_time(mut self, max_time: impl Into<String>) -> Self {
+        self.max_time = Some(max_time.into());
+        self
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = Some(message.into());
+        self
+    }
+    /// Sets `messages`.
+    #[must_use]
+    pub fn with_messages(mut self, messages: impl Into<String>) -> Self {
+        self.messages = Some(messages.into());
+        self
+    }
+    /// Sets `min`.
+    #[must_use]
+    pub fn with_min(mut self, min: impl Into<String>) -> Self {
+        self.min = Some(min.into());
+        self
+    }
+    /// Sets `minDate`.
+    #[must_use]
+    pub fn with_min_date(mut self, min_date: impl Into<String>) -> Self {
+        self.min_date = Some(min_date.into());
+        self
+    }
+    /// Sets `minLength`.
+    #[must_use]
+    pub fn with_min_length(mut self, min_length: i32) -> Self {
+        self.min_length = Some(min_length);
+        self
+    }
+    /// Sets `minTime`.
+    #[must_use]
+    pub fn with_min_time(mut self, min_time: impl Into<String>) -> Self {
+        self.min_time = Some(min_time.into());
+        self
+    }
+    /// Sets `mode`.
+    #[must_use]
+    pub fn with_mode(mut self, mode: impl Into<String>) -> Self {
+        self.mode = Some(mode.into());
+        self
+    }
+    /// Sets `modelDateFormat`.
+    #[must_use]
+    pub fn with_model_date_format(mut self, model_date_format: impl Into<String>) -> Self {
+        self.model_date_format = Some(model_date_format.into());
+        self
+    }
+    /// Sets `modelTimeFormat`.
+    #[must_use]
+    pub fn with_model_time_format(mut self, model_time_format: impl Into<String>) -> Self {
+        self.model_time_format = Some(model_time_format.into());
+        self
+    }
+    /// Sets `multiple`.
+    #[must_use]
+    pub fn with_multiple(mut self, multiple: bool) -> Self {
+        self.multiple = Some(multiple);
+        self
+    }
+    /// Sets `namedCredential`.
+    #[must_use]
+    pub fn with_named_credential(mut self, named_credential: impl Into<String>) -> Self {
+        self.named_credential = Some(named_credential.into());
+        self
+    }
+    /// Sets `newItemLabel`.
+    #[must_use]
+    pub fn with_new_item_label(mut self, new_item_label: impl Into<String>) -> Self {
+        self.new_item_label = Some(new_item_label.into());
+        self
+    }
+    /// Sets `newLabel`.
+    #[must_use]
+    pub fn with_new_label(mut self, new_label: impl Into<String>) -> Self {
+        self.new_label = Some(new_label.into());
+        self
+    }
+    /// Sets `nextLabel`.
+    #[must_use]
+    pub fn with_next_label(mut self, next_label: impl Into<String>) -> Self {
+        self.next_label = Some(next_label.into());
+        self
+    }
+    /// Sets `nextWidth`.
+    #[must_use]
+    pub fn with_next_width(mut self, next_width: i32) -> Self {
+        self.next_width = Some(next_width);
+        self
+    }
+    /// Sets `objectAction`.
+    #[must_use]
+    pub fn with_object_action(mut self, object_action: impl Into<String>) -> Self {
+        self.object_action = Some(object_action.into());
+        self
+    }
+    /// Sets `omniScriptRootConfig`.
+    #[must_use]
+    pub fn with_omni_script_root_config(
+        mut self,
+        omni_script_root_config: crate::common::OmniScriptPropertySetConfig,
+    ) -> Self {
+        self.omni_script_root_config = Some(omni_script_root_config);
+        self
+    }
+    /// Sets `optionHeight`.
+    #[must_use]
+    pub fn with_option_height(mut self, option_height: i32) -> Self {
+        self.option_height = Some(option_height);
+        self
+    }
+    /// Sets `optionSource`.
+    #[must_use]
+    pub fn with_option_source(mut self, option_source: impl Into<String>) -> Self {
+        self.option_source = Some(option_source.into());
+        self
+    }
+    /// Sets `optionWidth`.
+    #[must_use]
+    pub fn with_option_width(mut self, option_width: i32) -> Self {
+        self.option_width = Some(option_width);
+        self
+    }
+    /// Sets `options`.
+    #[must_use]
+    pub fn with_options(mut self, options: impl Into<String>) -> Self {
+        self.options = Some(options.into());
+        self
+    }
+    /// Sets `orgWideEmailAddress`.
+    #[must_use]
+    pub fn with_org_wide_email_address(
+        mut self,
+        org_wide_email_address: impl Into<String>,
+    ) -> Self {
+        self.org_wide_email_address = Some(org_wide_email_address.into());
+        self
+    }
+    /// Sets `padding`.
+    #[must_use]
+    pub fn with_padding(mut self, padding: i32) -> Self {
+        self.padding = Some(padding);
+        self
+    }
+    /// Sets `pattern`.
+    #[must_use]
+    pub fn with_pattern(mut self, pattern: impl Into<String>) -> Self {
+        self.pattern = Some(pattern.into());
+        self
+    }
+    /// Sets `placeholder`.
+    #[must_use]
+    pub fn with_placeholder(mut self, placeholder: impl Into<String>) -> Self {
+        self.placeholder = Some(placeholder.into());
+        self
+    }
+    /// Sets `postMessage`.
+    #[must_use]
+    pub fn with_post_message(mut self, post_message: impl Into<String>) -> Self {
+        self.post_message = Some(post_message.into());
+        self
+    }
+    /// Sets `postTransformBundle`.
+    #[must_use]
+    pub fn with_post_transform_bundle(mut self, post_transform_bundle: impl Into<String>) -> Self {
+        self.post_transform_bundle = Some(post_transform_bundle.into());
+        self
+    }
+    /// Sets `preTransformBundle`.
+    #[must_use]
+    pub fn with_pre_transform_bundle(mut self, pre_transform_bundle: impl Into<String>) -> Self {
+        self.pre_transform_bundle = Some(pre_transform_bundle.into());
+        self
+    }
+    /// Sets `previousLabel`.
+    #[must_use]
+    pub fn with_previous_label(mut self, previous_label: impl Into<String>) -> Self {
+        self.previous_label = Some(previous_label.into());
+        self
+    }
+    /// Sets `previousWidth`.
+    #[must_use]
+    pub fn with_previous_width(mut self, previous_width: i32) -> Self {
+        self.previous_width = Some(previous_width);
+        self
+    }
+    /// Sets `ptrnErrText`.
+    #[must_use]
+    pub fn with_ptrn_err_text(mut self, ptrn_err_text: impl Into<String>) -> Self {
+        self.ptrn_err_text = Some(ptrn_err_text.into());
+        self
+    }
+    /// Sets `pubsub`.
+    #[must_use]
+    pub fn with_pubsub(mut self, pubsub: bool) -> Self {
+        self.pubsub = Some(pubsub);
+        self
+    }
+    /// Sets `radioLabels`.
+    #[must_use]
+    pub fn with_radio_labels(mut self, radio_labels: impl Into<String>) -> Self {
+        self.radio_labels = Some(radio_labels.into());
+        self
+    }
+    /// Sets `radioLabelsWidth`.
+    #[must_use]
+    pub fn with_radio_labels_width(mut self, radio_labels_width: i32) -> Self {
+        self.radio_labels_width = Some(radio_labels_width);
+        self
+    }
+    /// Sets `rangeHigh`.
+    #[must_use]
+    pub fn with_range_high(mut self, range_high: i32) -> Self {
+        self.range_high = Some(range_high);
+        self
+    }
+    /// Sets `rangeLow`.
+    #[must_use]
+    pub fn with_range_low(mut self, range_low: i32) -> Self {
+        self.range_low = Some(range_low);
+        self
+    }
+    /// Sets `readOnly`.
+    #[must_use]
+    pub fn with_read_only(mut self, read_only: bool) -> Self {
+        self.read_only = Some(read_only);
+        self
+    }
+    /// Sets `recordAction`.
+    #[must_use]
+    pub fn with_record_action(mut self, record_action: impl Into<String>) -> Self {
+        self.record_action = Some(record_action.into());
+        self
+    }
+    /// Sets `redirectNextLabel`.
+    #[must_use]
+    pub fn with_redirect_next_label(mut self, redirect_next_label: impl Into<String>) -> Self {
+        self.redirect_next_label = Some(redirect_next_label.into());
+        self
+    }
+    /// Sets `redirectNextWidth`.
+    #[must_use]
+    pub fn with_redirect_next_width(mut self, redirect_next_width: i32) -> Self {
+        self.redirect_next_width = Some(redirect_next_width);
+        self
+    }
+    /// Sets `redirectPageName`.
+    #[must_use]
+    pub fn with_redirect_page_name(mut self, redirect_page_name: impl Into<String>) -> Self {
+        self.redirect_page_name = Some(redirect_page_name.into());
+        self
+    }
+    /// Sets `redirectPreviousLabel`.
+    #[must_use]
+    pub fn with_redirect_previous_label(
+        mut self,
+        redirect_previous_label: impl Into<String>,
+    ) -> Self {
+        self.redirect_previous_label = Some(redirect_previous_label.into());
+        self
+    }
+    /// Sets `redirectPreviousWidth`.
+    #[must_use]
+    pub fn with_redirect_previous_width(mut self, redirect_previous_width: i32) -> Self {
+        self.redirect_previous_width = Some(redirect_previous_width);
+        self
+    }
+    /// Sets `redirectTemplateUrl`.
+    #[must_use]
+    pub fn with_redirect_template_url(mut self, redirect_template_url: impl Into<String>) -> Self {
+        self.redirect_template_url = Some(redirect_template_url.into());
+        self
+    }
+    /// Sets `remoteClass`.
+    #[must_use]
+    pub fn with_remote_class(mut self, remote_class: impl Into<String>) -> Self {
+        self.remote_class = Some(remote_class.into());
+        self
+    }
+    /// Sets `remoteConfirmMsg`.
+    #[must_use]
+    pub fn with_remote_confirm_msg(mut self, remote_confirm_msg: impl Into<String>) -> Self {
+        self.remote_confirm_msg = Some(remote_confirm_msg.into());
+        self
+    }
+    /// Sets `remoteMethod`.
+    #[must_use]
+    pub fn with_remote_method(mut self, remote_method: impl Into<String>) -> Self {
+        self.remote_method = Some(remote_method.into());
+        self
+    }
+    /// Sets `remoteOptions`.
+    #[must_use]
+    pub fn with_remote_options(mut self, remote_options: impl Into<String>) -> Self {
+        self.remote_options = Some(remote_options.into());
+        self
+    }
+    /// Sets `remoteTimeout`.
+    #[must_use]
+    pub fn with_remote_timeout(mut self, remote_timeout: i32) -> Self {
+        self.remote_timeout = Some(remote_timeout);
+        self
+    }
+    /// Sets `repeat`.
+    #[must_use]
+    pub fn with_repeat(mut self, repeat: bool) -> Self {
+        self.repeat = Some(repeat);
+        self
+    }
+    /// Sets `repeatClone`.
+    #[must_use]
+    pub fn with_repeat_clone(mut self, repeat_clone: bool) -> Self {
+        self.repeat_clone = Some(repeat_clone);
+        self
+    }
+    /// Sets `repeatLimit`.
+    #[must_use]
+    pub fn with_repeat_limit(mut self, repeat_limit: i32) -> Self {
+        self.repeat_limit = Some(repeat_limit);
+        self
+    }
+    /// Sets `replace`.
+    #[must_use]
+    pub fn with_replace(mut self, replace: bool) -> Self {
+        self.replace = Some(replace);
+        self
+    }
+    /// Sets `required`.
+    #[must_use]
+    pub fn with_required(mut self, required: bool) -> Self {
+        self.required = Some(required);
+        self
+    }
+    /// Sets `responseJSONNode`.
+    #[must_use]
+    pub fn with_response_json_node(mut self, response_json_node: impl Into<String>) -> Self {
+        self.response_json_node = Some(response_json_node.into());
+        self
+    }
+    /// Sets `responseJSONPath`.
+    #[must_use]
+    pub fn with_response_json_path(mut self, response_json_path: impl Into<String>) -> Self {
+        self.response_json_path = Some(response_json_path.into());
+        self
+    }
+    /// Sets `restMethod`.
+    #[must_use]
+    pub fn with_rest_method(mut self, rest_method: impl Into<String>) -> Self {
+        self.rest_method = Some(rest_method.into());
+        self
+    }
+    /// Sets `restOptions`.
+    #[must_use]
+    pub fn with_rest_options(mut self, rest_options: impl Into<String>) -> Self {
+        self.rest_options = Some(rest_options.into());
+        self
+    }
+    /// Sets `restPath`.
+    #[must_use]
+    pub fn with_rest_path(mut self, rest_path: impl Into<String>) -> Self {
+        self.rest_path = Some(rest_path.into());
+        self
+    }
+    /// Sets `restoreDefaultValuesOnCancel`.
+    #[must_use]
+    pub fn with_restore_default_values_on_cancel(
+        mut self,
+        restore_default_values_on_cancel: bool,
+    ) -> Self {
+        self.restore_default_values_on_cancel = Some(restore_default_values_on_cancel);
+        self
+    }
+    /// Sets `sanitize`.
+    #[must_use]
+    pub fn with_sanitize(mut self, sanitize: bool) -> Self {
+        self.sanitize = Some(sanitize);
+        self
+    }
+    /// Sets `saveChangesLabel`.
+    #[must_use]
+    pub fn with_save_changes_label(mut self, save_changes_label: impl Into<String>) -> Self {
+        self.save_changes_label = Some(save_changes_label.into());
+        self
+    }
+    /// Sets `saveLabel`.
+    #[must_use]
+    pub fn with_save_label(mut self, save_label: impl Into<String>) -> Self {
+        self.save_label = Some(save_label.into());
+        self
+    }
+    /// Sets `saveMessage`.
+    #[must_use]
+    pub fn with_save_message(mut self, save_message: impl Into<String>) -> Self {
+        self.save_message = Some(save_message.into());
+        self
+    }
+    /// Sets `selectCheckBox`.
+    #[must_use]
+    pub fn with_select_check_box(mut self, select_check_box: impl Into<String>) -> Self {
+        self.select_check_box = Some(select_check_box.into());
+        self
+    }
+    /// Sets `selectMode`.
+    #[must_use]
+    pub fn with_select_mode(mut self, select_mode: impl Into<String>) -> Self {
+        self.select_mode = Some(select_mode.into());
+        self
+    }
+    /// Sets `selectSobject`.
+    #[must_use]
+    pub fn with_select_sobject(mut self, select_sobject: impl Into<String>) -> Self {
+        self.select_sobject = Some(select_sobject.into());
+        self
+    }
+    /// Sets `sendJSONNode`.
+    #[must_use]
+    pub fn with_send_json_node(mut self, send_json_node: impl Into<String>) -> Self {
+        self.send_json_node = Some(send_json_node.into());
+        self
+    }
+    /// Sets `sendJSONPath`.
+    #[must_use]
+    pub fn with_send_json_path(mut self, send_json_path: impl Into<String>) -> Self {
+        self.send_json_path = Some(send_json_path.into());
+        self
+    }
+    /// Sets `show`.
+    #[must_use]
+    pub fn with_show(mut self, show: impl Into<String>) -> Self {
+        self.show = Some(show.into());
+        self
+    }
+    /// Sets `showInputWidth`.
+    #[must_use]
+    pub fn with_show_input_width(mut self, show_input_width: bool) -> Self {
+        self.show_input_width = Some(show_input_width);
+        self
+    }
+    /// Sets `showPersistentComponent`.
+    #[must_use]
+    pub fn with_show_persistent_component(
+        mut self,
+        show_persistent_component: impl Into<String>,
+    ) -> Self {
+        self.show_persistent_component = Some(show_persistent_component.into());
+        self
+    }
+    /// Sets `showPopup`.
+    #[must_use]
+    pub fn with_show_popup(mut self, show_popup: bool) -> Self {
+        self.show_popup = Some(show_popup);
+        self
+    }
+    /// Sets `signerInformation`.
+    #[must_use]
+    pub fn with_signer_information(mut self, signer_information: impl Into<String>) -> Self {
+        self.signer_information = Some(signer_information.into());
+        self
+    }
+    /// Sets `sobjectMapping`.
+    #[must_use]
+    pub fn with_sobject_mapping(mut self, sobject_mapping: impl Into<String>) -> Self {
+        self.sobject_mapping = Some(sobject_mapping.into());
+        self
+    }
+    /// Sets `ssm`.
+    #[must_use]
+    pub fn with_ssm(mut self, ssm: bool) -> Self {
+        self.ssm = Some(ssm);
+        self
+    }
+    /// Sets `staticDocList`.
+    #[must_use]
+    pub fn with_static_doc_list(mut self, static_doc_list: impl Into<String>) -> Self {
+        self.static_doc_list = Some(static_doc_list.into());
+        self
+    }
+    /// Sets `step`.
+    #[must_use]
+    pub fn with_step(mut self, step: i32) -> Self {
+        self.step = Some(step);
+        self
+    }
+    /// Sets `subLabel`.
+    #[must_use]
+    pub fn with_sub_label(mut self, sub_label: impl Into<String>) -> Self {
+        self.sub_label = Some(sub_label.into());
+        self
+    }
+    /// Sets `sumElement`.
+    #[must_use]
+    pub fn with_sum_element(mut self, sum_element: impl Into<String>) -> Self {
+        self.sum_element = Some(sum_element.into());
+        self
+    }
+    /// Sets `svgIcon`.
+    #[must_use]
+    pub fn with_svg_icon(mut self, svg_icon: impl Into<String>) -> Self {
+        self.svg_icon = Some(svg_icon.into());
+        self
+    }
+    /// Sets `svgSprite`.
+    #[must_use]
+    pub fn with_svg_sprite(mut self, svg_sprite: impl Into<String>) -> Self {
+        self.svg_sprite = Some(svg_sprite.into());
+        self
+    }
+    /// Sets `targetFilter`.
+    #[must_use]
+    pub fn with_target_filter(mut self, target_filter: impl Into<String>) -> Self {
+        self.target_filter = Some(target_filter.into());
+        self
+    }
+    /// Sets `targetId`.
+    #[must_use]
+    pub fn with_target_id(mut self, target_id: impl Into<String>) -> Self {
+        self.target_id = Some(target_id.into());
+        self
+    }
+    /// Sets `targetLWCLayout`.
+    #[must_use]
+    pub fn with_target_lwc_layout(mut self, target_lwc_layout: impl Into<String>) -> Self {
+        self.target_lwc_layout = Some(target_lwc_layout.into());
+        self
+    }
+    /// Sets `targetType`.
+    #[must_use]
+    pub fn with_target_type(mut self, target_type: impl Into<String>) -> Self {
+        self.target_type = Some(target_type.into());
+        self
+    }
+    /// Sets `templateName`.
+    #[must_use]
+    pub fn with_template_name(mut self, template_name: impl Into<String>) -> Self {
+        self.template_name = Some(template_name.into());
+        self
+    }
+    /// Sets `text`.
+    #[must_use]
+    pub fn with_text(mut self, text: impl Into<String>) -> Self {
+        self.text = Some(text.into());
+        self
+    }
+    /// Sets `textKey`.
+    #[must_use]
+    pub fn with_text_key(mut self, text_key: impl Into<String>) -> Self {
+        self.text_key = Some(text_key.into());
+        self
+    }
+    /// Sets `timeFormat`.
+    #[must_use]
+    pub fn with_time_format(mut self, time_format: impl Into<String>) -> Self {
+        self.time_format = Some(time_format.into());
+        self
+    }
+    /// Sets `timeInterval`.
+    #[must_use]
+    pub fn with_time_interval(mut self, time_interval: i32) -> Self {
+        self.time_interval = Some(time_interval);
+        self
+    }
+    /// Sets `timeType`.
+    #[must_use]
+    pub fn with_time_type(mut self, time_type: impl Into<String>) -> Self {
+        self.time_type = Some(time_type.into());
+        self
+    }
+    /// Sets `timezone`.
+    #[must_use]
+    pub fn with_timezone(mut self, timezone: impl Into<String>) -> Self {
+        self.timezone = Some(timezone.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = Some(r#type.into());
+        self
+    }
+    /// Sets `typeAheadKey`.
+    #[must_use]
+    pub fn with_type_ahead_key(mut self, type_ahead_key: impl Into<String>) -> Self {
+        self.type_ahead_key = Some(type_ahead_key.into());
+        self
+    }
+    /// Sets `uploadContDoc`.
+    #[must_use]
+    pub fn with_upload_cont_doc(mut self, upload_cont_doc: bool) -> Self {
+        self.upload_cont_doc = Some(upload_cont_doc);
+        self
+    }
+    /// Sets `useContinuation`.
+    #[must_use]
+    pub fn with_use_continuation(mut self, use_continuation: bool) -> Self {
+        self.use_continuation = Some(use_continuation);
+        self
+    }
+    /// Sets `useDataJson`.
+    #[must_use]
+    pub fn with_use_data_json(mut self, use_data_json: bool) -> Self {
+        self.use_data_json = Some(use_data_json);
+        self
+    }
+    /// Sets `useTemplate`.
+    #[must_use]
+    pub fn with_use_template(mut self, use_template: bool) -> Self {
+        self.use_template = Some(use_template);
+        self
+    }
+    /// Sets `validateExpression`.
+    #[must_use]
+    pub fn with_validate_expression(mut self, validate_expression: impl Into<String>) -> Self {
+        self.validate_expression = Some(validate_expression.into());
+        self
+    }
+    /// Sets `validationRequired`.
+    #[must_use]
+    pub fn with_validation_required(mut self, validation_required: impl Into<String>) -> Self {
+        self.validation_required = Some(validation_required.into());
+        self
+    }
+    /// Sets `valueSvgMap`.
+    #[must_use]
+    pub fn with_value_svg_map(mut self, value_svg_map: impl Into<String>) -> Self {
+        self.value_svg_map = Some(value_svg_map.into());
+        self
+    }
+    /// Sets `variant`.
+    #[must_use]
+    pub fn with_variant(mut self, variant: impl Into<String>) -> Self {
+        self.variant = Some(variant.into());
+        self
+    }
+    /// Sets `wpm`.
+    #[must_use]
+    pub fn with_wpm(mut self, wpm: bool) -> Self {
+        self.wpm = Some(wpm);
+        self
+    }
+    /// Sets `xmlPostTransformBundle`.
+    #[must_use]
+    pub fn with_xml_post_transform_bundle(
+        mut self,
+        xml_post_transform_bundle: impl Into<String>,
+    ) -> Self {
+        self.xml_post_transform_bundle = Some(xml_post_transform_bundle.into());
+        self
+    }
+    /// Sets `xmlPreTransformBundle`.
+    #[must_use]
+    pub fn with_xml_pre_transform_bundle(
+        mut self,
+        xml_pre_transform_bundle: impl Into<String>,
+    ) -> Self {
+        self.xml_pre_transform_bundle = Some(xml_pre_transform_bundle.into());
+        self
+    }
+}
 /// The descriptor of [`OmniScriptElementPropertySetConfig`].
 pub(crate) static OMNI_SCRIPT_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -3482,6 +4921,150 @@ pub struct OmniscriptDefinition {
     )]
     pub property_set_config_raw: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl OmniscriptDefinition {
+    /// Returns a `OmniscriptDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            designer_customization_type: None,
+            is_active: None,
+            is_managed_using_std_designer: None,
+            is_omniscript_reusable: None,
+            master_label: master_label.into(),
+            omniscript_definition_element: Vec::new(),
+            omniscript_language: None,
+            omniscript_name: None,
+            override_key: None,
+            property_set_config: None,
+            references: None,
+            sub_type: None,
+            r#type: None,
+            usage_type: None,
+            property_set_config_raw: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `designerCustomizationType`.
+    #[must_use]
+    pub fn with_designer_customization_type(
+        mut self,
+        designer_customization_type: impl Into<String>,
+    ) -> Self {
+        self.designer_customization_type = Some(designer_customization_type.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isManagedUsingStdDesigner`.
+    #[must_use]
+    pub fn with_is_managed_using_std_designer(
+        mut self,
+        is_managed_using_std_designer: bool,
+    ) -> Self {
+        self.is_managed_using_std_designer = Some(is_managed_using_std_designer);
+        self
+    }
+    /// Sets `isOmniscriptReusable`.
+    #[must_use]
+    pub fn with_is_omniscript_reusable(mut self, is_omniscript_reusable: bool) -> Self {
+        self.is_omniscript_reusable = Some(is_omniscript_reusable);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `omniscriptDefinitionElement`.
+    #[must_use]
+    pub fn with_omniscript_definition_element(
+        mut self,
+        omniscript_definition_element: impl IntoIterator<Item = OmniscriptDefinitionElement>,
+    ) -> Self {
+        self.omniscript_definition_element
+            .extend(omniscript_definition_element);
+        self
+    }
+    /// Sets `omniscriptLanguage`.
+    #[must_use]
+    pub fn with_omniscript_language(mut self, omniscript_language: impl Into<String>) -> Self {
+        self.omniscript_language = Some(omniscript_language.into());
+        self
+    }
+    /// Sets `omniscriptName`.
+    #[must_use]
+    pub fn with_omniscript_name(mut self, omniscript_name: impl Into<String>) -> Self {
+        self.omniscript_name = Some(omniscript_name.into());
+        self
+    }
+    /// Sets `overrideKey`.
+    #[must_use]
+    pub fn with_override_key(mut self, override_key: impl Into<String>) -> Self {
+        self.override_key = Some(override_key.into());
+        self
+    }
+    /// Sets `propertySetConfig`.
+    #[must_use]
+    pub fn with_property_set_config(
+        mut self,
+        property_set_config: crate::common::OmniScriptPropertySetConfig,
+    ) -> Self {
+        self.property_set_config = Some(property_set_config);
+        self
+    }
+    /// Sets `references`.
+    #[must_use]
+    pub fn with_references(mut self, references: impl Into<String>) -> Self {
+        self.references = Some(references.into());
+        self
+    }
+    /// Sets `subType`.
+    #[must_use]
+    pub fn with_sub_type(mut self, sub_type: impl Into<String>) -> Self {
+        self.sub_type = Some(sub_type.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = Some(r#type.into());
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: OmniscriptUsageType) -> Self {
+        self.usage_type = Some(usage_type);
+        self
+    }
+    /// Sets `propertySetConfigRaw`.
+    #[must_use]
+    pub fn with_property_set_config_raw(
+        mut self,
+        property_set_config_raw: impl Into<String>,
+    ) -> Self {
+        self.property_set_config_raw = Some(property_set_config_raw.into());
+        self
+    }
+}
 /// The descriptor of [`OmniscriptDefinition`].
 pub(crate) static OMNISCRIPT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3788,6 +5371,124 @@ pub struct OmniscriptDefinitionElement {
         skip_serializing_if = "Option::is_none"
     )]
     pub property_set_config_raw: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl OmniscriptDefinitionElement {
+    /// Returns a `OmniscriptDefinitionElement` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        omni_script_def_element_name: impl Into<String>,
+        r#type: OmniscriptElementType,
+    ) -> Self {
+        Self {
+            description: None,
+            designer_customization_type: None,
+            embedded_omniscript_key: None,
+            is_active: None,
+            is_omniscript_reusable: None,
+            level: None,
+            omni_script_def_element_name: omni_script_def_element_name.into(),
+            parent_element_name: None,
+            parent_element_type: None,
+            property_set_config: None,
+            sequence_number: None,
+            r#type,
+            property_set_config_raw: None,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `designerCustomizationType`.
+    #[must_use]
+    pub fn with_designer_customization_type(
+        mut self,
+        designer_customization_type: impl Into<String>,
+    ) -> Self {
+        self.designer_customization_type = Some(designer_customization_type.into());
+        self
+    }
+    /// Sets `embeddedOmniscriptKey`.
+    #[must_use]
+    pub fn with_embedded_omniscript_key(
+        mut self,
+        embedded_omniscript_key: impl Into<String>,
+    ) -> Self {
+        self.embedded_omniscript_key = Some(embedded_omniscript_key.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isOmniscriptReusable`.
+    #[must_use]
+    pub fn with_is_omniscript_reusable(mut self, is_omniscript_reusable: bool) -> Self {
+        self.is_omniscript_reusable = Some(is_omniscript_reusable);
+        self
+    }
+    /// Sets `level`.
+    #[must_use]
+    pub fn with_level(mut self, level: crate::Decimal) -> Self {
+        self.level = Some(level);
+        self
+    }
+    /// Sets `omniScriptDefElementName`.
+    #[must_use]
+    pub fn with_omni_script_def_element_name(
+        mut self,
+        omni_script_def_element_name: impl Into<String>,
+    ) -> Self {
+        self.omni_script_def_element_name = omni_script_def_element_name.into();
+        self
+    }
+    /// Sets `parentElementName`.
+    #[must_use]
+    pub fn with_parent_element_name(mut self, parent_element_name: impl Into<String>) -> Self {
+        self.parent_element_name = Some(parent_element_name.into());
+        self
+    }
+    /// Sets `parentElementType`.
+    #[must_use]
+    pub fn with_parent_element_type(mut self, parent_element_type: OmniscriptElementType) -> Self {
+        self.parent_element_type = Some(parent_element_type);
+        self
+    }
+    /// Sets `propertySetConfig`.
+    #[must_use]
+    pub fn with_property_set_config(
+        mut self,
+        property_set_config: OmniScriptElementPropertySetConfig,
+    ) -> Self {
+        self.property_set_config = Some(property_set_config);
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: crate::Decimal) -> Self {
+        self.sequence_number = Some(sequence_number);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: OmniscriptElementType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `propertySetConfigRaw`.
+    #[must_use]
+    pub fn with_property_set_config_raw(
+        mut self,
+        property_set_config_raw: impl Into<String>,
+    ) -> Self {
+        self.property_set_config_raw = Some(property_set_config_raw.into());
+        self
+    }
 }
 /// The descriptor of [`OmniscriptDefinitionElement`].
 pub(crate) static OMNISCRIPT_DEFINITION_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -34,6 +34,64 @@ pub struct CampaignInfluenceModel {
     )]
     pub record_preference: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl CampaignInfluenceModel {
+    /// Returns a `CampaignInfluenceModel` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            is_active: None,
+            is_default_model: false,
+            is_model_locked: false,
+            model_description: None,
+            name: name.into(),
+            record_preference: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isDefaultModel`.
+    #[must_use]
+    pub fn with_is_default_model(mut self, is_default_model: bool) -> Self {
+        self.is_default_model = is_default_model;
+        self
+    }
+    /// Sets `isModelLocked`.
+    #[must_use]
+    pub fn with_is_model_locked(mut self, is_model_locked: bool) -> Self {
+        self.is_model_locked = is_model_locked;
+        self
+    }
+    /// Sets `modelDescription`.
+    #[must_use]
+    pub fn with_model_description(mut self, model_description: impl Into<String>) -> Self {
+        self.model_description = Some(model_description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `recordPreference`.
+    #[must_use]
+    pub fn with_record_preference(mut self, record_preference: impl Into<String>) -> Self {
+        self.record_preference = Some(record_preference.into());
+        self
+    }
+}
 /// The descriptor of [`CampaignInfluenceModel`].
 pub(crate) static CAMPAIGN_INFLUENCE_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -147,6 +205,20 @@ pub struct MarketSegment {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl MarketSegment {
+    /// Returns a `MarketSegment` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+}
 /// The descriptor of [`MarketSegment`].
 pub(crate) static MARKET_SEGMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -188,6 +260,20 @@ impl crate::component::MetadataType for MarketSegment {
 pub struct MarketSegmentActivation {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl MarketSegmentActivation {
+    /// Returns a `MarketSegmentActivation` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
 }
 /// The descriptor of [`MarketSegmentActivation`].
 pub(crate) static MARKET_SEGMENT_ACTIVATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -255,6 +341,64 @@ pub struct MarketSegmentDefinition {
     pub segment_on: Option<String>,
     #[serde(rename = "segmentType")]
     pub segment_type: MarketSegmentType,
+}
+#[cfg(feature = "builders")]
+impl MarketSegmentDefinition {
+    /// Returns a `MarketSegmentDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, segment_type: MarketSegmentType) -> Self {
+        Self {
+            full_name: None,
+            additional_metadata: None,
+            exclude_criteria: None,
+            include_criteria: None,
+            master_label: master_label.into(),
+            segment_on: None,
+            segment_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `additionalMetadata`.
+    #[must_use]
+    pub fn with_additional_metadata(mut self, additional_metadata: impl Into<String>) -> Self {
+        self.additional_metadata = Some(additional_metadata.into());
+        self
+    }
+    /// Sets `excludeCriteria`.
+    #[must_use]
+    pub fn with_exclude_criteria(mut self, exclude_criteria: impl Into<String>) -> Self {
+        self.exclude_criteria = Some(exclude_criteria.into());
+        self
+    }
+    /// Sets `includeCriteria`.
+    #[must_use]
+    pub fn with_include_criteria(mut self, include_criteria: impl Into<String>) -> Self {
+        self.include_criteria = Some(include_criteria.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `segmentOn`.
+    #[must_use]
+    pub fn with_segment_on(mut self, segment_on: impl Into<String>) -> Self {
+        self.segment_on = Some(segment_on.into());
+        self
+    }
+    /// Sets `segmentType`.
+    #[must_use]
+    pub fn with_segment_type(mut self, segment_type: MarketSegmentType) -> Self {
+        self.segment_type = segment_type;
+        self
+    }
 }
 /// The descriptor of [`MarketSegmentDefinition`].
 pub(crate) static MARKET_SEGMENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -470,6 +614,50 @@ pub struct MarketingHierarchyGroupDef {
     #[serde(rename = "usageType")]
     pub usage_type: MktHierarchyGroupUsageType,
 }
+#[cfg(feature = "builders")]
+impl MarketingHierarchyGroupDef {
+    /// Returns a `MarketingHierarchyGroupDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, usage_type: MktHierarchyGroupUsageType) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_active: None,
+            label: label.into(),
+            usage_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: MktHierarchyGroupUsageType) -> Self {
+        self.usage_type = usage_type;
+        self
+    }
+}
 /// The descriptor of [`MarketingHierarchyGroupDef`].
 pub(crate) static MARKETING_HIERARCHY_GROUP_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -574,6 +762,70 @@ pub struct MarketingHierarchyGroupNodeDef {
     pub marketing_hier_node_def: String,
     #[serde(rename = "parentRules", default)]
     pub parent_rules: Vec<MktHierGrpNodeRuleDef>,
+}
+#[cfg(feature = "builders")]
+impl MarketingHierarchyGroupNodeDef {
+    /// Returns a `MarketingHierarchyGroupNodeDef` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        marketing_hier_group_def: impl Into<String>,
+        marketing_hier_node_def: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            label: label.into(),
+            marketing_hier_group_def: marketing_hier_group_def.into(),
+            marketing_hier_node_def: marketing_hier_node_def.into(),
+            parent_rules: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `marketingHierGroupDef`.
+    #[must_use]
+    pub fn with_marketing_hier_group_def(
+        mut self,
+        marketing_hier_group_def: impl Into<String>,
+    ) -> Self {
+        self.marketing_hier_group_def = marketing_hier_group_def.into();
+        self
+    }
+    /// Sets `marketingHierNodeDef`.
+    #[must_use]
+    pub fn with_marketing_hier_node_def(
+        mut self,
+        marketing_hier_node_def: impl Into<String>,
+    ) -> Self {
+        self.marketing_hier_node_def = marketing_hier_node_def.into();
+        self
+    }
+    /// Adds to `parentRules`.
+    #[must_use]
+    pub fn with_parent_rules(
+        mut self,
+        parent_rules: impl IntoIterator<Item = MktHierGrpNodeRuleDef>,
+    ) -> Self {
+        self.parent_rules.extend(parent_rules);
+        self
+    }
 }
 /// The descriptor of [`MarketingHierarchyGroupNodeDef`].
 pub(crate) static MARKETING_HIERARCHY_GROUP_NODE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -694,6 +946,60 @@ pub struct MarketingHierarchyNodeDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub associated_object_type: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl MarketingHierarchyNodeDef {
+    /// Returns a `MarketingHierarchyNodeDef` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, sequence: i32) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_active: false,
+            label: label.into(),
+            sequence,
+            associated_object_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
+    /// Sets `associatedObjectType`.
+    #[must_use]
+    pub fn with_associated_object_type(
+        mut self,
+        associated_object_type: impl Into<String>,
+    ) -> Self {
+        self.associated_object_type = Some(associated_object_type.into());
+        self
+    }
 }
 /// The descriptor of [`MarketingHierarchyNodeDef`].
 pub(crate) static MARKETING_HIERARCHY_NODE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -816,6 +1122,63 @@ pub struct MktCalcInsightObjectDef {
     pub expression: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl MktCalcInsightObjectDef {
+    /// Returns a `MktCalcInsightObjectDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        creation_type: crate::common::CalculatedInsightCreationType,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            builder_expression: None,
+            creation_type,
+            description: None,
+            expression: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `builderExpression`.
+    #[must_use]
+    pub fn with_builder_expression(mut self, builder_expression: impl Into<String>) -> Self {
+        self.builder_expression = Some(builder_expression.into());
+        self
+    }
+    /// Sets `creationType`.
+    #[must_use]
+    pub fn with_creation_type(
+        mut self,
+        creation_type: crate::common::CalculatedInsightCreationType,
+    ) -> Self {
+        self.creation_type = creation_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `expression`.
+    #[must_use]
+    pub fn with_expression(mut self, expression: impl Into<String>) -> Self {
+        self.expression = Some(expression.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`MktCalcInsightObjectDef`].
 pub(crate) static MKT_CALC_INSIGHT_OBJECT_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -957,6 +1320,119 @@ pub struct MktDataConnection {
     pub parameters: Vec<MktDataConnectionParam>,
     #[serde(rename = "shouldAutoCreatePolicies", default)]
     pub should_auto_create_policies: bool,
+}
+#[cfg(feature = "builders")]
+impl MktDataConnection {
+    /// Returns a `MktDataConnection` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        connection_method: MktDataConnectionMethod,
+        connector_name: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            access_type: None,
+            base_connection: None,
+            connection_method,
+            connection_status: None,
+            connector_name: connector_name.into(),
+            credentials: Vec::new(),
+            external_record_identifier: None,
+            is_activity_enabled: false,
+            is_sentos_enabled: false,
+            master_label: master_label.into(),
+            parameters: Vec::new(),
+            should_auto_create_policies: false,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessType`.
+    #[must_use]
+    pub fn with_access_type(mut self, access_type: MktDataConnectionAccessType) -> Self {
+        self.access_type = Some(access_type);
+        self
+    }
+    /// Sets `baseConnection`.
+    #[must_use]
+    pub fn with_base_connection(mut self, base_connection: impl Into<String>) -> Self {
+        self.base_connection = Some(base_connection.into());
+        self
+    }
+    /// Sets `connectionMethod`.
+    #[must_use]
+    pub fn with_connection_method(mut self, connection_method: MktDataConnectionMethod) -> Self {
+        self.connection_method = connection_method;
+        self
+    }
+    /// Sets `connectionStatus`.
+    #[must_use]
+    pub fn with_connection_status(mut self, connection_status: MktDataConnectionStatus) -> Self {
+        self.connection_status = Some(connection_status);
+        self
+    }
+    /// Sets `connectorName`.
+    #[must_use]
+    pub fn with_connector_name(mut self, connector_name: impl Into<String>) -> Self {
+        self.connector_name = connector_name.into();
+        self
+    }
+    /// Adds to `credentials`.
+    #[must_use]
+    pub fn with_credentials(
+        mut self,
+        credentials: impl IntoIterator<Item = MktDataConnectionCred>,
+    ) -> Self {
+        self.credentials.extend(credentials);
+        self
+    }
+    /// Sets `externalRecordIdentifier`.
+    #[must_use]
+    pub fn with_external_record_identifier(
+        mut self,
+        external_record_identifier: impl Into<String>,
+    ) -> Self {
+        self.external_record_identifier = Some(external_record_identifier.into());
+        self
+    }
+    /// Sets `isActivityEnabled`.
+    #[must_use]
+    pub fn with_is_activity_enabled(mut self, is_activity_enabled: bool) -> Self {
+        self.is_activity_enabled = is_activity_enabled;
+        self
+    }
+    /// Sets `isSentosEnabled`.
+    #[must_use]
+    pub fn with_is_sentos_enabled(mut self, is_sentos_enabled: bool) -> Self {
+        self.is_sentos_enabled = is_sentos_enabled;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `parameters`.
+    #[must_use]
+    pub fn with_parameters(
+        mut self,
+        parameters: impl IntoIterator<Item = MktDataConnectionParam>,
+    ) -> Self {
+        self.parameters.extend(parameters);
+        self
+    }
+    /// Sets `shouldAutoCreatePolicies`.
+    #[must_use]
+    pub fn with_should_auto_create_policies(mut self, should_auto_create_policies: bool) -> Self {
+        self.should_auto_create_policies = should_auto_create_policies;
+        self
+    }
 }
 /// The descriptor of [`MktDataConnection`].
 pub(crate) static MKT_DATA_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1203,6 +1679,36 @@ pub struct MktDataConnectionCred {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl MktDataConnectionCred {
+    /// Returns a `MktDataConnectionCred` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(credential_name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            credential_name: credential_name.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `credentialName`.
+    #[must_use]
+    pub fn with_credential_name(mut self, credential_name: impl Into<String>) -> Self {
+        self.credential_name = credential_name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`MktDataConnectionCred`].
 pub(crate) static MKT_DATA_CONNECTION_CRED_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1335,6 +1841,36 @@ pub struct MktDataConnectionParam {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl MktDataConnectionParam {
+    /// Returns a `MktDataConnectionParam` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(param_name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            param_name: param_name.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `paramName`.
+    #[must_use]
+    pub fn with_param_name(mut self, param_name: impl Into<String>) -> Self {
+        self.param_name = param_name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`MktDataConnectionParam`].
 pub(crate) static MKT_DATA_CONNECTION_PARAM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1404,6 +1940,36 @@ pub struct MktDataConnectionSrcParam {
     pub param_name: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl MktDataConnectionSrcParam {
+    /// Returns a `MktDataConnectionSrcParam` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(param_name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            param_name: param_name.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `paramName`.
+    #[must_use]
+    pub fn with_param_name(mut self, param_name: impl Into<String>) -> Self {
+        self.param_name = param_name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`MktDataConnectionSrcParam`].
 pub(crate) static MKT_DATA_CONNECTION_SRC_PARAM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1615,6 +2181,108 @@ pub struct MktDataTranField {
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
 }
+#[cfg(feature = "builders")]
+impl MktDataTranField {
+    /// Returns a `MktDataTranField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        creation_type: crate::common::DefinitionCreationType,
+        datatype: impl Into<String>,
+        external_name: impl Into<String>,
+        master_label: impl Into<String>,
+        sequence: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            creation_type,
+            datatype: datatype.into(),
+            date_format: None,
+            external_name: external_name.into(),
+            is_data_required: None,
+            length: None,
+            master_label: master_label.into(),
+            precision: None,
+            primary_index_order: None,
+            scale: None,
+            sequence,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `creationType`.
+    #[must_use]
+    pub fn with_creation_type(
+        mut self,
+        creation_type: crate::common::DefinitionCreationType,
+    ) -> Self {
+        self.creation_type = creation_type;
+        self
+    }
+    /// Sets `datatype`.
+    #[must_use]
+    pub fn with_datatype(mut self, datatype: impl Into<String>) -> Self {
+        self.datatype = datatype.into();
+        self
+    }
+    /// Sets `dateFormat`.
+    #[must_use]
+    pub fn with_date_format(mut self, date_format: impl Into<String>) -> Self {
+        self.date_format = Some(date_format.into());
+        self
+    }
+    /// Sets `externalName`.
+    #[must_use]
+    pub fn with_external_name(mut self, external_name: impl Into<String>) -> Self {
+        self.external_name = external_name.into();
+        self
+    }
+    /// Sets `isDataRequired`.
+    #[must_use]
+    pub fn with_is_data_required(mut self, is_data_required: bool) -> Self {
+        self.is_data_required = Some(is_data_required);
+        self
+    }
+    /// Sets `length`.
+    #[must_use]
+    pub fn with_length(mut self, length: i32) -> Self {
+        self.length = Some(length);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `precision`.
+    #[must_use]
+    pub fn with_precision(mut self, precision: i32) -> Self {
+        self.precision = Some(precision);
+        self
+    }
+    /// Sets `primaryIndexOrder`.
+    #[must_use]
+    pub fn with_primary_index_order(mut self, primary_index_order: i32) -> Self {
+        self.primary_index_order = Some(primary_index_order);
+        self
+    }
+    /// Sets `scale`.
+    #[must_use]
+    pub fn with_scale(mut self, scale: i32) -> Self {
+        self.scale = Some(scale);
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
+}
 /// The descriptor of [`MktDataTranField`].
 pub(crate) static MKT_DATA_TRAN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1786,6 +2454,84 @@ pub struct MktDataTranObject {
     #[serde(rename = "objectCategory", default)]
     pub object_category: String,
 }
+#[cfg(feature = "builders")]
+impl MktDataTranObject {
+    /// Returns a `MktDataTranObject` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        connector: impl Into<String>,
+        creation_type: crate::common::DefinitionCreationType,
+        data_source: impl Into<String>,
+        data_source_object: impl Into<String>,
+        master_label: impl Into<String>,
+        object_category: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            connector: connector.into(),
+            creation_type,
+            data_source: data_source.into(),
+            data_source_object: data_source_object.into(),
+            master_label: master_label.into(),
+            mkt_data_tran_fields: Vec::new(),
+            object_category: object_category.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: impl Into<String>) -> Self {
+        self.connector = connector.into();
+        self
+    }
+    /// Sets `creationType`.
+    #[must_use]
+    pub fn with_creation_type(
+        mut self,
+        creation_type: crate::common::DefinitionCreationType,
+    ) -> Self {
+        self.creation_type = creation_type;
+        self
+    }
+    /// Sets `dataSource`.
+    #[must_use]
+    pub fn with_data_source(mut self, data_source: impl Into<String>) -> Self {
+        self.data_source = data_source.into();
+        self
+    }
+    /// Sets `dataSourceObject`.
+    #[must_use]
+    pub fn with_data_source_object(mut self, data_source_object: impl Into<String>) -> Self {
+        self.data_source_object = data_source_object.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `mktDataTranFields`.
+    #[must_use]
+    pub fn with_mkt_data_tran_fields(
+        mut self,
+        mkt_data_tran_fields: impl IntoIterator<Item = MktDataTranField>,
+    ) -> Self {
+        self.mkt_data_tran_fields.extend(mkt_data_tran_fields);
+        self
+    }
+    /// Sets `objectCategory`.
+    #[must_use]
+    pub fn with_object_category(mut self, object_category: impl Into<String>) -> Self {
+        self.object_category = object_category.into();
+        self
+    }
+}
 /// The descriptor of [`MktDataTranObject`].
 pub(crate) static MKT_DATA_TRAN_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1914,6 +2660,36 @@ pub struct MktDatalakeSrcKeyQualifier {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl MktDatalakeSrcKeyQualifier {
+    /// Returns a `MktDatalakeSrcKeyQualifier` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`MktDatalakeSrcKeyQualifier`].
 pub(crate) static MKT_DATALAKE_SRC_KEY_QUALIFIER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1998,6 +2774,52 @@ pub struct MktHierGrpNodeRuleDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub validation_error_message: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl MktHierGrpNodeRuleDef {
+    /// Returns a `MktHierGrpNodeRuleDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(related_hier_group_node: impl Into<String>) -> Self {
+        Self {
+            eligible_parent_hier_grp_nd: None,
+            is_active: None,
+            related_hier_group_node: related_hier_group_node.into(),
+            validation_error_message: None,
+        }
+    }
+    /// Sets `eligibleParentHierGrpNd`.
+    #[must_use]
+    pub fn with_eligible_parent_hier_grp_nd(
+        mut self,
+        eligible_parent_hier_grp_nd: impl Into<String>,
+    ) -> Self {
+        self.eligible_parent_hier_grp_nd = Some(eligible_parent_hier_grp_nd.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `relatedHierGroupNode`.
+    #[must_use]
+    pub fn with_related_hier_group_node(
+        mut self,
+        related_hier_group_node: impl Into<String>,
+    ) -> Self {
+        self.related_hier_group_node = related_hier_group_node.into();
+        self
+    }
+    /// Sets `validationErrorMessage`.
+    #[must_use]
+    pub fn with_validation_error_message(
+        mut self,
+        validation_error_message: impl Into<String>,
+    ) -> Self {
+        self.validation_error_message = Some(validation_error_message.into());
+        self
+    }
 }
 /// The descriptor of [`MktHierGrpNodeRuleDef`].
 pub(crate) static MKT_HIER_GRP_NODE_RULE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -37,6 +37,79 @@ pub struct MarketingAppExtAction {
     #[serde(rename = "marketingAppExtension", default)]
     pub marketing_app_extension: String,
 }
+#[cfg(feature = "builders")]
+impl MarketingAppExtAction {
+    /// Returns a `MarketingAppExtAction` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        action_name: impl Into<String>,
+        action_selector: impl Into<String>,
+        api_name: impl Into<String>,
+        marketing_app_extension: impl Into<String>,
+    ) -> Self {
+        Self {
+            action_name: action_name.into(),
+            action_params: None,
+            action_schema: None,
+            action_selector: action_selector.into(),
+            api_name: api_name.into(),
+            description: None,
+            is_active: None,
+            marketing_app_extension: marketing_app_extension.into(),
+        }
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: impl Into<String>) -> Self {
+        self.action_name = action_name.into();
+        self
+    }
+    /// Sets `actionParams`.
+    #[must_use]
+    pub fn with_action_params(mut self, action_params: impl Into<String>) -> Self {
+        self.action_params = Some(action_params.into());
+        self
+    }
+    /// Sets `actionSchema`.
+    #[must_use]
+    pub fn with_action_schema(mut self, action_schema: impl Into<String>) -> Self {
+        self.action_schema = Some(action_schema.into());
+        self
+    }
+    /// Sets `actionSelector`.
+    #[must_use]
+    pub fn with_action_selector(mut self, action_selector: impl Into<String>) -> Self {
+        self.action_selector = action_selector.into();
+        self
+    }
+    /// Sets `apiName`.
+    #[must_use]
+    pub fn with_api_name(mut self, api_name: impl Into<String>) -> Self {
+        self.api_name = api_name.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `marketingAppExtension`.
+    #[must_use]
+    pub fn with_marketing_app_extension(
+        mut self,
+        marketing_app_extension: impl Into<String>,
+    ) -> Self {
+        self.marketing_app_extension = marketing_app_extension.into();
+        self
+    }
+}
 /// The descriptor of [`MarketingAppExtAction`].
 pub(crate) static MARKETING_APP_EXT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -187,6 +260,76 @@ pub struct MarketingAppExtension {
         Option<Vec<crate::metadata::pardotadvanced::MarketingAppExtActivity>>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl MarketingAppExtension {
+    /// Returns a `MarketingAppExtension` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_active: None,
+            is_protected: None,
+            marketing_app_ext_actions: None,
+            marketing_app_ext_activities: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Adds to `marketingAppExtActions`.
+    #[must_use]
+    pub fn with_marketing_app_ext_actions(
+        mut self,
+        marketing_app_ext_actions: impl IntoIterator<Item = MarketingAppExtAction>,
+    ) -> Self {
+        self.marketing_app_ext_actions
+            .get_or_insert_with(Vec::new)
+            .extend(marketing_app_ext_actions);
+        self
+    }
+    /// Adds to `marketingAppExtActivities`.
+    #[must_use]
+    pub fn with_marketing_app_ext_activities(
+        mut self,
+        marketing_app_ext_activities: impl IntoIterator<
+            Item = crate::metadata::pardotadvanced::MarketingAppExtActivity,
+        >,
+    ) -> Self {
+        self.marketing_app_ext_activities
+            .get_or_insert_with(Vec::new)
+            .extend(marketing_app_ext_activities);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`MarketingAppExtension`].
 pub(crate) static MARKETING_APP_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

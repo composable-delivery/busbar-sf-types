@@ -32,6 +32,80 @@ pub struct ProcedurePlanCriterion {
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
 }
+#[cfg(feature = "builders")]
+impl ProcedurePlanCriterion {
+    /// Returns a `ProcedurePlanCriterion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_type: impl Into<String>,
+        field_path: impl Into<String>,
+        object_field: impl Into<String>,
+        operator: impl Into<String>,
+        sequence: i32,
+    ) -> Self {
+        Self {
+            actual_value: None,
+            data_type: data_type.into(),
+            decision_table_parameter: None,
+            field_path: field_path.into(),
+            object_field: object_field.into(),
+            operator: operator.into(),
+            procedure_plan_option: None,
+            sequence,
+        }
+    }
+    /// Sets `actualValue`.
+    #[must_use]
+    pub fn with_actual_value(mut self, actual_value: impl Into<String>) -> Self {
+        self.actual_value = Some(actual_value.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: impl Into<String>) -> Self {
+        self.data_type = data_type.into();
+        self
+    }
+    /// Sets `decisionTableParameter`.
+    #[must_use]
+    pub fn with_decision_table_parameter(
+        mut self,
+        decision_table_parameter: impl Into<String>,
+    ) -> Self {
+        self.decision_table_parameter = Some(decision_table_parameter.into());
+        self
+    }
+    /// Sets `fieldPath`.
+    #[must_use]
+    pub fn with_field_path(mut self, field_path: impl Into<String>) -> Self {
+        self.field_path = field_path.into();
+        self
+    }
+    /// Sets `objectField`.
+    #[must_use]
+    pub fn with_object_field(mut self, object_field: impl Into<String>) -> Self {
+        self.object_field = object_field.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: impl Into<String>) -> Self {
+        self.operator = operator.into();
+        self
+    }
+    /// Sets `procedurePlanOption`.
+    #[must_use]
+    pub fn with_procedure_plan_option(mut self, procedure_plan_option: impl Into<String>) -> Self {
+        self.procedure_plan_option = Some(procedure_plan_option.into());
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
+}
 /// The descriptor of [`ProcedurePlanCriterion`].
 pub(crate) static PROCEDURE_PLAN_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -166,6 +240,73 @@ pub struct ProcedurePlanDefinition {
     pub procedure_plan_definition_version: Option<Vec<ProcedurePlanDefinitionVersion>>,
     #[serde(rename = "processType", default)]
     pub process_type: String,
+}
+#[cfg(feature = "builders")]
+impl ProcedurePlanDefinition {
+    /// Returns a `ProcedurePlanDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        process_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            primary_object: None,
+            procedure_plan_definition_version: None,
+            process_type: process_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `primaryObject`.
+    #[must_use]
+    pub fn with_primary_object(mut self, primary_object: impl Into<String>) -> Self {
+        self.primary_object = Some(primary_object.into());
+        self
+    }
+    /// Adds to `procedurePlanDefinitionVersion`.
+    #[must_use]
+    pub fn with_procedure_plan_definition_version(
+        mut self,
+        procedure_plan_definition_version: impl IntoIterator<Item = ProcedurePlanDefinitionVersion>,
+    ) -> Self {
+        self.procedure_plan_definition_version
+            .get_or_insert_with(Vec::new)
+            .extend(procedure_plan_definition_version);
+        self
+    }
+    /// Sets `processType`.
+    #[must_use]
+    pub fn with_process_type(mut self, process_type: impl Into<String>) -> Self {
+        self.process_type = process_type.into();
+        self
+    }
 }
 /// The descriptor of [`ProcedurePlanDefinition`].
 pub(crate) static PROCEDURE_PLAN_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -316,6 +457,112 @@ pub struct ProcedurePlanDefinitionVersion {
     pub procedure_plan_section: Option<Vec<ProcedurePlanSection>>,
     #[serde(rename = "rank", default)]
     pub rank: i32,
+}
+#[cfg(feature = "builders")]
+impl ProcedurePlanDefinitionVersion {
+    /// Returns a `ProcedurePlanDefinitionVersion` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        context_definition: impl Into<String>,
+        developer_name: impl Into<String>,
+        effective_from: impl Into<String>,
+        procedure_plan_definition: impl Into<String>,
+        rank: i32,
+    ) -> Self {
+        Self {
+            context_definition: context_definition.into(),
+            default_read_context_mapping: None,
+            default_save_context_mapping: None,
+            developer_name: developer_name.into(),
+            effective_from: effective_from.into(),
+            effective_to: None,
+            inherited_from: None,
+            is_active: false,
+            procedure_plan_definition: procedure_plan_definition.into(),
+            procedure_plan_section: None,
+            rank,
+        }
+    }
+    /// Sets `contextDefinition`.
+    #[must_use]
+    pub fn with_context_definition(mut self, context_definition: impl Into<String>) -> Self {
+        self.context_definition = context_definition.into();
+        self
+    }
+    /// Sets `defaultReadContextMapping`.
+    #[must_use]
+    pub fn with_default_read_context_mapping(
+        mut self,
+        default_read_context_mapping: impl Into<String>,
+    ) -> Self {
+        self.default_read_context_mapping = Some(default_read_context_mapping.into());
+        self
+    }
+    /// Sets `defaultSaveContextMapping`.
+    #[must_use]
+    pub fn with_default_save_context_mapping(
+        mut self,
+        default_save_context_mapping: impl Into<String>,
+    ) -> Self {
+        self.default_save_context_mapping = Some(default_save_context_mapping.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `effectiveFrom`.
+    #[must_use]
+    pub fn with_effective_from(mut self, effective_from: impl Into<String>) -> Self {
+        self.effective_from = effective_from.into();
+        self
+    }
+    /// Sets `effectiveTo`.
+    #[must_use]
+    pub fn with_effective_to(mut self, effective_to: impl Into<String>) -> Self {
+        self.effective_to = Some(effective_to.into());
+        self
+    }
+    /// Sets `inheritedFrom`.
+    #[must_use]
+    pub fn with_inherited_from(mut self, inherited_from: impl Into<String>) -> Self {
+        self.inherited_from = Some(inherited_from.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `procedurePlanDefinition`.
+    #[must_use]
+    pub fn with_procedure_plan_definition(
+        mut self,
+        procedure_plan_definition: impl Into<String>,
+    ) -> Self {
+        self.procedure_plan_definition = procedure_plan_definition.into();
+        self
+    }
+    /// Adds to `procedurePlanSection`.
+    #[must_use]
+    pub fn with_procedure_plan_section(
+        mut self,
+        procedure_plan_section: impl IntoIterator<Item = ProcedurePlanSection>,
+    ) -> Self {
+        self.procedure_plan_section
+            .get_or_insert_with(Vec::new)
+            .extend(procedure_plan_section);
+        self
+    }
+    /// Sets `rank`.
+    #[must_use]
+    pub fn with_rank(mut self, rank: i32) -> Self {
+        self.rank = rank;
+        self
+    }
 }
 /// The descriptor of [`ProcedurePlanDefinitionVersion`].
 pub(crate) static PROCEDURE_PLAN_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -547,6 +794,150 @@ pub struct ProcedurePlanOption {
     )]
     pub save_context_mapping: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ProcedurePlanOption {
+    /// Returns a `ProcedurePlanOption` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(priority: i32) -> Self {
+        Self {
+            apex_class: None,
+            apex_class_name: None,
+            criteria_logic: None,
+            ctx_definition_output_field: None,
+            ctx_mapping_output_field: None,
+            decision_table: None,
+            expression_set_api_name: None,
+            expression_set_definition: None,
+            expression_set_label: None,
+            expression_set_output_field: None,
+            primary_object: None,
+            priority,
+            procedure_plan_criterion: None,
+            procedure_plan_section: None,
+            read_context_mapping: None,
+            save_context_mapping: None,
+        }
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = Some(apex_class.into());
+        self
+    }
+    /// Sets `apexClassName`.
+    #[must_use]
+    pub fn with_apex_class_name(mut self, apex_class_name: impl Into<String>) -> Self {
+        self.apex_class_name = Some(apex_class_name.into());
+        self
+    }
+    /// Sets `criteriaLogic`.
+    #[must_use]
+    pub fn with_criteria_logic(mut self, criteria_logic: impl Into<String>) -> Self {
+        self.criteria_logic = Some(criteria_logic.into());
+        self
+    }
+    /// Sets `ctxDefinitionOutputField`.
+    #[must_use]
+    pub fn with_ctx_definition_output_field(
+        mut self,
+        ctx_definition_output_field: impl Into<String>,
+    ) -> Self {
+        self.ctx_definition_output_field = Some(ctx_definition_output_field.into());
+        self
+    }
+    /// Sets `ctxMappingOutputField`.
+    #[must_use]
+    pub fn with_ctx_mapping_output_field(
+        mut self,
+        ctx_mapping_output_field: impl Into<String>,
+    ) -> Self {
+        self.ctx_mapping_output_field = Some(ctx_mapping_output_field.into());
+        self
+    }
+    /// Sets `decisionTable`.
+    #[must_use]
+    pub fn with_decision_table(mut self, decision_table: impl Into<String>) -> Self {
+        self.decision_table = Some(decision_table.into());
+        self
+    }
+    /// Sets `expressionSetApiName`.
+    #[must_use]
+    pub fn with_expression_set_api_name(
+        mut self,
+        expression_set_api_name: impl Into<String>,
+    ) -> Self {
+        self.expression_set_api_name = Some(expression_set_api_name.into());
+        self
+    }
+    /// Sets `expressionSetDefinition`.
+    #[must_use]
+    pub fn with_expression_set_definition(
+        mut self,
+        expression_set_definition: impl Into<String>,
+    ) -> Self {
+        self.expression_set_definition = Some(expression_set_definition.into());
+        self
+    }
+    /// Sets `expressionSetLabel`.
+    #[must_use]
+    pub fn with_expression_set_label(mut self, expression_set_label: impl Into<String>) -> Self {
+        self.expression_set_label = Some(expression_set_label.into());
+        self
+    }
+    /// Sets `expressionSetOutputField`.
+    #[must_use]
+    pub fn with_expression_set_output_field(
+        mut self,
+        expression_set_output_field: impl Into<String>,
+    ) -> Self {
+        self.expression_set_output_field = Some(expression_set_output_field.into());
+        self
+    }
+    /// Sets `primaryObject`.
+    #[must_use]
+    pub fn with_primary_object(mut self, primary_object: impl Into<String>) -> Self {
+        self.primary_object = Some(primary_object.into());
+        self
+    }
+    /// Sets `priority`.
+    #[must_use]
+    pub fn with_priority(mut self, priority: i32) -> Self {
+        self.priority = priority;
+        self
+    }
+    /// Adds to `procedurePlanCriterion`.
+    #[must_use]
+    pub fn with_procedure_plan_criterion(
+        mut self,
+        procedure_plan_criterion: impl IntoIterator<Item = ProcedurePlanCriterion>,
+    ) -> Self {
+        self.procedure_plan_criterion
+            .get_or_insert_with(Vec::new)
+            .extend(procedure_plan_criterion);
+        self
+    }
+    /// Sets `procedurePlanSection`.
+    #[must_use]
+    pub fn with_procedure_plan_section(
+        mut self,
+        procedure_plan_section: impl Into<String>,
+    ) -> Self {
+        self.procedure_plan_section = Some(procedure_plan_section.into());
+        self
+    }
+    /// Sets `readContextMapping`.
+    #[must_use]
+    pub fn with_read_context_mapping(mut self, read_context_mapping: impl Into<String>) -> Self {
+        self.read_context_mapping = Some(read_context_mapping.into());
+        self
+    }
+    /// Sets `saveContextMapping`.
+    #[must_use]
+    pub fn with_save_context_mapping(mut self, save_context_mapping: impl Into<String>) -> Self {
+        self.save_context_mapping = Some(save_context_mapping.into());
+        self
+    }
+}
 /// The descriptor of [`ProcedurePlanOption`].
 pub(crate) static PROCEDURE_PLAN_OPTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -769,6 +1160,92 @@ pub struct ProcedurePlanSection {
     pub sequence: i32,
     #[serde(rename = "subSectionType", default)]
     pub sub_section_type: String,
+}
+#[cfg(feature = "builders")]
+impl ProcedurePlanSection {
+    /// Returns a `ProcedurePlanSection` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        procedure_plan_version: impl Into<String>,
+        resolution_type: impl Into<String>,
+        section_type: impl Into<String>,
+        sequence: i32,
+        sub_section_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            description: None,
+            is_inherited: false,
+            phase: None,
+            procedure_plan_option: None,
+            procedure_plan_version: procedure_plan_version.into(),
+            resolution_type: resolution_type.into(),
+            section_type: section_type.into(),
+            sequence,
+            sub_section_type: sub_section_type.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isInherited`.
+    #[must_use]
+    pub fn with_is_inherited(mut self, is_inherited: bool) -> Self {
+        self.is_inherited = is_inherited;
+        self
+    }
+    /// Sets `phase`.
+    #[must_use]
+    pub fn with_phase(mut self, phase: impl Into<String>) -> Self {
+        self.phase = Some(phase.into());
+        self
+    }
+    /// Adds to `procedurePlanOption`.
+    #[must_use]
+    pub fn with_procedure_plan_option(
+        mut self,
+        procedure_plan_option: impl IntoIterator<Item = ProcedurePlanOption>,
+    ) -> Self {
+        self.procedure_plan_option
+            .get_or_insert_with(Vec::new)
+            .extend(procedure_plan_option);
+        self
+    }
+    /// Sets `procedurePlanVersion`.
+    #[must_use]
+    pub fn with_procedure_plan_version(
+        mut self,
+        procedure_plan_version: impl Into<String>,
+    ) -> Self {
+        self.procedure_plan_version = procedure_plan_version.into();
+        self
+    }
+    /// Sets `resolutionType`.
+    #[must_use]
+    pub fn with_resolution_type(mut self, resolution_type: impl Into<String>) -> Self {
+        self.resolution_type = resolution_type.into();
+        self
+    }
+    /// Sets `sectionType`.
+    #[must_use]
+    pub fn with_section_type(mut self, section_type: impl Into<String>) -> Self {
+        self.section_type = section_type.into();
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
+    /// Sets `subSectionType`.
+    #[must_use]
+    pub fn with_sub_section_type(mut self, sub_section_type: impl Into<String>) -> Self {
+        self.sub_section_type = sub_section_type.into();
+        self
+    }
 }
 /// The descriptor of [`ProcedurePlanSection`].
 pub(crate) static PROCEDURE_PLAN_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

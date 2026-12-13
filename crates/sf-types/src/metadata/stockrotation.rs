@@ -13,6 +13,26 @@ pub struct StockRotationSettings {
     )]
     pub enable_stock_rotation: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl StockRotationSettings {
+    /// Returns a `StockRotationSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableStockRotation`.
+    #[must_use]
+    pub fn with_enable_stock_rotation(mut self, enable_stock_rotation: bool) -> Self {
+        self.enable_stock_rotation = Some(enable_stock_rotation);
+        self
+    }
+}
 /// The descriptor of [`StockRotationSettings`].
 pub(crate) static STOCK_ROTATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

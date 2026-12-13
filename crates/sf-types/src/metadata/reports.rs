@@ -467,6 +467,36 @@ pub struct ChartSummary {
     #[serde(rename = "column", default)]
     pub column: String,
 }
+#[cfg(feature = "builders")]
+impl ChartSummary {
+    /// Returns a `ChartSummary` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(column: impl Into<String>) -> Self {
+        Self {
+            aggregate: None,
+            axis_binding: None,
+            column: column.into(),
+        }
+    }
+    /// Sets `aggregate`.
+    #[must_use]
+    pub fn with_aggregate(mut self, aggregate: crate::common::ReportSummaryType) -> Self {
+        self.aggregate = Some(aggregate);
+        self
+    }
+    /// Sets `axisBinding`.
+    #[must_use]
+    pub fn with_axis_binding(mut self, axis_binding: ChartAxis) -> Self {
+        self.axis_binding = Some(axis_binding);
+        self
+    }
+    /// Sets `column`.
+    #[must_use]
+    pub fn with_column(mut self, column: impl Into<String>) -> Self {
+        self.column = column.into();
+        self
+    }
+}
 /// The descriptor of [`ChartSummary`].
 pub(crate) static CHART_SUMMARY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -944,6 +974,226 @@ pub struct Dashboard {
     pub title_color: String,
     #[serde(rename = "titleSize", default)]
     pub title_size: i32,
+}
+#[cfg(feature = "builders")]
+impl Dashboard {
+    /// Returns a `Dashboard` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        background_end_color: impl Into<String>,
+        background_fade_direction: ChartBackgroundDirection,
+        background_start_color: impl Into<String>,
+        text_color: impl Into<String>,
+        title: impl Into<String>,
+        title_color: impl Into<String>,
+        title_size: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            background_end_color: background_end_color.into(),
+            background_fade_direction,
+            background_start_color: background_start_color.into(),
+            chart_theme: None,
+            color_palette: None,
+            dashboard_chart_theme: None,
+            dashboard_color_palette: None,
+            dashboard_filters: Vec::new(),
+            dashboard_grid_layout: None,
+            dashboard_result_refreshed_date: None,
+            dashboard_result_running_user: None,
+            dashboard_type: None,
+            description: None,
+            folder_name: None,
+            is_grid_layout: None,
+            left_section: None,
+            middle_section: None,
+            num_subscriptions: None,
+            owner: None,
+            right_section: None,
+            running_user: None,
+            text_color: text_color.into(),
+            title: title.into(),
+            title_color: title_color.into(),
+            title_size,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `backgroundEndColor`.
+    #[must_use]
+    pub fn with_background_end_color(mut self, background_end_color: impl Into<String>) -> Self {
+        self.background_end_color = background_end_color.into();
+        self
+    }
+    /// Sets `backgroundFadeDirection`.
+    #[must_use]
+    pub fn with_background_fade_direction(
+        mut self,
+        background_fade_direction: ChartBackgroundDirection,
+    ) -> Self {
+        self.background_fade_direction = background_fade_direction;
+        self
+    }
+    /// Sets `backgroundStartColor`.
+    #[must_use]
+    pub fn with_background_start_color(
+        mut self,
+        background_start_color: impl Into<String>,
+    ) -> Self {
+        self.background_start_color = background_start_color.into();
+        self
+    }
+    /// Sets `chartTheme`.
+    #[must_use]
+    pub fn with_chart_theme(mut self, chart_theme: ChartTheme) -> Self {
+        self.chart_theme = Some(chart_theme);
+        self
+    }
+    /// Sets `colorPalette`.
+    #[must_use]
+    pub fn with_color_palette(mut self, color_palette: ChartColorPalettes) -> Self {
+        self.color_palette = Some(color_palette);
+        self
+    }
+    /// Sets `dashboardChartTheme`.
+    #[must_use]
+    pub fn with_dashboard_chart_theme(mut self, dashboard_chart_theme: ChartTheme) -> Self {
+        self.dashboard_chart_theme = Some(dashboard_chart_theme);
+        self
+    }
+    /// Sets `dashboardColorPalette`.
+    #[must_use]
+    pub fn with_dashboard_color_palette(
+        mut self,
+        dashboard_color_palette: ChartColorPalettes,
+    ) -> Self {
+        self.dashboard_color_palette = Some(dashboard_color_palette);
+        self
+    }
+    /// Adds to `dashboardFilters`.
+    #[must_use]
+    pub fn with_dashboard_filters(
+        mut self,
+        dashboard_filters: impl IntoIterator<Item = DashboardFilter>,
+    ) -> Self {
+        self.dashboard_filters.extend(dashboard_filters);
+        self
+    }
+    /// Sets `dashboardGridLayout`.
+    #[must_use]
+    pub fn with_dashboard_grid_layout(
+        mut self,
+        dashboard_grid_layout: DashboardGridLayout,
+    ) -> Self {
+        self.dashboard_grid_layout = Some(dashboard_grid_layout);
+        self
+    }
+    /// Sets `dashboardResultRefreshedDate`.
+    #[must_use]
+    pub fn with_dashboard_result_refreshed_date(
+        mut self,
+        dashboard_result_refreshed_date: impl Into<String>,
+    ) -> Self {
+        self.dashboard_result_refreshed_date = Some(dashboard_result_refreshed_date.into());
+        self
+    }
+    /// Sets `dashboardResultRunningUser`.
+    #[must_use]
+    pub fn with_dashboard_result_running_user(
+        mut self,
+        dashboard_result_running_user: impl Into<String>,
+    ) -> Self {
+        self.dashboard_result_running_user = Some(dashboard_result_running_user.into());
+        self
+    }
+    /// Sets `dashboardType`.
+    #[must_use]
+    pub fn with_dashboard_type(mut self, dashboard_type: DashboardType) -> Self {
+        self.dashboard_type = Some(dashboard_type);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `folderName`.
+    #[must_use]
+    pub fn with_folder_name(mut self, folder_name: impl Into<String>) -> Self {
+        self.folder_name = Some(folder_name.into());
+        self
+    }
+    /// Sets `isGridLayout`.
+    #[must_use]
+    pub fn with_is_grid_layout(mut self, is_grid_layout: bool) -> Self {
+        self.is_grid_layout = Some(is_grid_layout);
+        self
+    }
+    /// Sets `leftSection`.
+    #[must_use]
+    pub fn with_left_section(mut self, left_section: DashboardComponentSection) -> Self {
+        self.left_section = Some(left_section);
+        self
+    }
+    /// Sets `middleSection`.
+    #[must_use]
+    pub fn with_middle_section(mut self, middle_section: DashboardComponentSection) -> Self {
+        self.middle_section = Some(middle_section);
+        self
+    }
+    /// Sets `numSubscriptions`.
+    #[must_use]
+    pub fn with_num_subscriptions(mut self, num_subscriptions: i32) -> Self {
+        self.num_subscriptions = Some(num_subscriptions);
+        self
+    }
+    /// Sets `owner`.
+    #[must_use]
+    pub fn with_owner(mut self, owner: impl Into<String>) -> Self {
+        self.owner = Some(owner.into());
+        self
+    }
+    /// Sets `rightSection`.
+    #[must_use]
+    pub fn with_right_section(mut self, right_section: DashboardComponentSection) -> Self {
+        self.right_section = Some(right_section);
+        self
+    }
+    /// Sets `runningUser`.
+    #[must_use]
+    pub fn with_running_user(mut self, running_user: impl Into<String>) -> Self {
+        self.running_user = Some(running_user.into());
+        self
+    }
+    /// Sets `textColor`.
+    #[must_use]
+    pub fn with_text_color(mut self, text_color: impl Into<String>) -> Self {
+        self.text_color = text_color.into();
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = title.into();
+        self
+    }
+    /// Sets `titleColor`.
+    #[must_use]
+    pub fn with_title_color(mut self, title_color: impl Into<String>) -> Self {
+        self.title_color = title_color.into();
+        self
+    }
+    /// Sets `titleSize`.
+    #[must_use]
+    pub fn with_title_size(mut self, title_size: i32) -> Self {
+        self.title_size = title_size;
+        self
+    }
 }
 /// The descriptor of [`Dashboard`].
 pub(crate) static DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1563,6 +1813,385 @@ pub struct DashboardComponent {
     )]
     pub use_report_chart: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl DashboardComponent {
+    /// Returns a `DashboardComponent` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(component_type: DashboardComponentType) -> Self {
+        Self {
+            autoselect_columns_from_report: None,
+            chart_axis_range: None,
+            chart_axis_range_max: None,
+            chart_axis_range_min: None,
+            chart_summary: Vec::new(),
+            component_chart_theme: None,
+            component_type,
+            dashboard_component_contents: Vec::new(),
+            dashboard_dynamic_values: Vec::new(),
+            dashboard_filter_columns: Vec::new(),
+            dashboard_table_column: Vec::new(),
+            decimal_precision: None,
+            display_units: None,
+            drill_down_url: None,
+            drill_enabled: None,
+            drill_to_detail_enabled: None,
+            enable_hover: None,
+            expand_others: None,
+            flex_component_properties: None,
+            footer: None,
+            gauge_max: None,
+            gauge_min: None,
+            grouping_column: Vec::new(),
+            grouping_sort_properties: None,
+            header: None,
+            indicator_breakpoint_1: None,
+            indicator_breakpoint_2: None,
+            indicator_high_color: None,
+            indicator_low_color: None,
+            indicator_middle_color: None,
+            legend_position: None,
+            max_values_displayed: None,
+            metric_label: None,
+            page: None,
+            page_height_in_pixels: None,
+            report: None,
+            scontrol: None,
+            scontrol_height_in_pixels: None,
+            show_percentage: None,
+            show_pictures_on_charts: None,
+            show_pictures_on_tables: None,
+            show_range: None,
+            show_total: None,
+            show_values: None,
+            sort_by: None,
+            sort_legend_values: None,
+            title: None,
+            use_report_chart: None,
+        }
+    }
+    /// Sets `autoselectColumnsFromReport`.
+    #[must_use]
+    pub fn with_autoselect_columns_from_report(
+        mut self,
+        autoselect_columns_from_report: bool,
+    ) -> Self {
+        self.autoselect_columns_from_report = Some(autoselect_columns_from_report);
+        self
+    }
+    /// Sets `chartAxisRange`.
+    #[must_use]
+    pub fn with_chart_axis_range(mut self, chart_axis_range: ChartRangeType) -> Self {
+        self.chart_axis_range = Some(chart_axis_range);
+        self
+    }
+    /// Sets `chartAxisRangeMax`.
+    #[must_use]
+    pub fn with_chart_axis_range_max(mut self, chart_axis_range_max: crate::Decimal) -> Self {
+        self.chart_axis_range_max = Some(chart_axis_range_max);
+        self
+    }
+    /// Sets `chartAxisRangeMin`.
+    #[must_use]
+    pub fn with_chart_axis_range_min(mut self, chart_axis_range_min: crate::Decimal) -> Self {
+        self.chart_axis_range_min = Some(chart_axis_range_min);
+        self
+    }
+    /// Adds to `chartSummary`.
+    #[must_use]
+    pub fn with_chart_summary(
+        mut self,
+        chart_summary: impl IntoIterator<Item = ChartSummary>,
+    ) -> Self {
+        self.chart_summary.extend(chart_summary);
+        self
+    }
+    /// Sets `componentChartTheme`.
+    #[must_use]
+    pub fn with_component_chart_theme(mut self, component_chart_theme: ChartTheme) -> Self {
+        self.component_chart_theme = Some(component_chart_theme);
+        self
+    }
+    /// Sets `componentType`.
+    #[must_use]
+    pub fn with_component_type(mut self, component_type: DashboardComponentType) -> Self {
+        self.component_type = component_type;
+        self
+    }
+    /// Adds to `dashboardComponentContents`.
+    #[must_use]
+    pub fn with_dashboard_component_contents(
+        mut self,
+        dashboard_component_contents: impl IntoIterator<Item = DashboardComponentContent>,
+    ) -> Self {
+        self.dashboard_component_contents
+            .extend(dashboard_component_contents);
+        self
+    }
+    /// Adds to `dashboardDynamicValues`.
+    #[must_use]
+    pub fn with_dashboard_dynamic_values(
+        mut self,
+        dashboard_dynamic_values: impl IntoIterator<Item = DashboardDynamicValue>,
+    ) -> Self {
+        self.dashboard_dynamic_values
+            .extend(dashboard_dynamic_values);
+        self
+    }
+    /// Adds to `dashboardFilterColumns`.
+    #[must_use]
+    pub fn with_dashboard_filter_columns(
+        mut self,
+        dashboard_filter_columns: impl IntoIterator<Item = DashboardFilterColumn>,
+    ) -> Self {
+        self.dashboard_filter_columns
+            .extend(dashboard_filter_columns);
+        self
+    }
+    /// Adds to `dashboardTableColumn`.
+    #[must_use]
+    pub fn with_dashboard_table_column(
+        mut self,
+        dashboard_table_column: impl IntoIterator<Item = DashboardTableColumn>,
+    ) -> Self {
+        self.dashboard_table_column.extend(dashboard_table_column);
+        self
+    }
+    /// Sets `decimalPrecision`.
+    #[must_use]
+    pub fn with_decimal_precision(mut self, decimal_precision: i32) -> Self {
+        self.decimal_precision = Some(decimal_precision);
+        self
+    }
+    /// Sets `displayUnits`.
+    #[must_use]
+    pub fn with_display_units(mut self, display_units: ChartUnits) -> Self {
+        self.display_units = Some(display_units);
+        self
+    }
+    /// Sets `drillDownUrl`.
+    #[must_use]
+    pub fn with_drill_down_url(mut self, drill_down_url: impl Into<String>) -> Self {
+        self.drill_down_url = Some(drill_down_url.into());
+        self
+    }
+    /// Sets `drillEnabled`.
+    #[must_use]
+    pub fn with_drill_enabled(mut self, drill_enabled: bool) -> Self {
+        self.drill_enabled = Some(drill_enabled);
+        self
+    }
+    /// Sets `drillToDetailEnabled`.
+    #[must_use]
+    pub fn with_drill_to_detail_enabled(mut self, drill_to_detail_enabled: bool) -> Self {
+        self.drill_to_detail_enabled = Some(drill_to_detail_enabled);
+        self
+    }
+    /// Sets `enableHover`.
+    #[must_use]
+    pub fn with_enable_hover(mut self, enable_hover: bool) -> Self {
+        self.enable_hover = Some(enable_hover);
+        self
+    }
+    /// Sets `expandOthers`.
+    #[must_use]
+    pub fn with_expand_others(mut self, expand_others: bool) -> Self {
+        self.expand_others = Some(expand_others);
+        self
+    }
+    /// Sets `flexComponentProperties`.
+    #[must_use]
+    pub fn with_flex_component_properties(
+        mut self,
+        flex_component_properties: DashboardFlexTableComponentProperties,
+    ) -> Self {
+        self.flex_component_properties = Some(flex_component_properties);
+        self
+    }
+    /// Sets `footer`.
+    #[must_use]
+    pub fn with_footer(mut self, footer: impl Into<String>) -> Self {
+        self.footer = Some(footer.into());
+        self
+    }
+    /// Sets `gaugeMax`.
+    #[must_use]
+    pub fn with_gauge_max(mut self, gauge_max: crate::Decimal) -> Self {
+        self.gauge_max = Some(gauge_max);
+        self
+    }
+    /// Sets `gaugeMin`.
+    #[must_use]
+    pub fn with_gauge_min(mut self, gauge_min: crate::Decimal) -> Self {
+        self.gauge_min = Some(gauge_min);
+        self
+    }
+    /// Adds to `groupingColumn`.
+    #[must_use]
+    pub fn with_grouping_column(
+        mut self,
+        grouping_column: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.grouping_column
+            .extend(grouping_column.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `groupingSortProperties`.
+    #[must_use]
+    pub fn with_grouping_sort_properties(
+        mut self,
+        grouping_sort_properties: DashboardComponentGroupingSortProperties,
+    ) -> Self {
+        self.grouping_sort_properties = Some(grouping_sort_properties);
+        self
+    }
+    /// Sets `header`.
+    #[must_use]
+    pub fn with_header(mut self, header: impl Into<String>) -> Self {
+        self.header = Some(header.into());
+        self
+    }
+    /// Sets `indicatorBreakpoint1`.
+    #[must_use]
+    pub fn with_indicator_breakpoint_1(mut self, indicator_breakpoint_1: crate::Decimal) -> Self {
+        self.indicator_breakpoint_1 = Some(indicator_breakpoint_1);
+        self
+    }
+    /// Sets `indicatorBreakpoint2`.
+    #[must_use]
+    pub fn with_indicator_breakpoint_2(mut self, indicator_breakpoint_2: crate::Decimal) -> Self {
+        self.indicator_breakpoint_2 = Some(indicator_breakpoint_2);
+        self
+    }
+    /// Sets `indicatorHighColor`.
+    #[must_use]
+    pub fn with_indicator_high_color(mut self, indicator_high_color: impl Into<String>) -> Self {
+        self.indicator_high_color = Some(indicator_high_color.into());
+        self
+    }
+    /// Sets `indicatorLowColor`.
+    #[must_use]
+    pub fn with_indicator_low_color(mut self, indicator_low_color: impl Into<String>) -> Self {
+        self.indicator_low_color = Some(indicator_low_color.into());
+        self
+    }
+    /// Sets `indicatorMiddleColor`.
+    #[must_use]
+    pub fn with_indicator_middle_color(
+        mut self,
+        indicator_middle_color: impl Into<String>,
+    ) -> Self {
+        self.indicator_middle_color = Some(indicator_middle_color.into());
+        self
+    }
+    /// Sets `legendPosition`.
+    #[must_use]
+    pub fn with_legend_position(mut self, legend_position: ChartLegendPosition) -> Self {
+        self.legend_position = Some(legend_position);
+        self
+    }
+    /// Sets `maxValuesDisplayed`.
+    #[must_use]
+    pub fn with_max_values_displayed(mut self, max_values_displayed: i32) -> Self {
+        self.max_values_displayed = Some(max_values_displayed);
+        self
+    }
+    /// Sets `metricLabel`.
+    #[must_use]
+    pub fn with_metric_label(mut self, metric_label: impl Into<String>) -> Self {
+        self.metric_label = Some(metric_label.into());
+        self
+    }
+    /// Sets `page`.
+    #[must_use]
+    pub fn with_page(mut self, page: impl Into<String>) -> Self {
+        self.page = Some(page.into());
+        self
+    }
+    /// Sets `pageHeightInPixels`.
+    #[must_use]
+    pub fn with_page_height_in_pixels(mut self, page_height_in_pixels: i32) -> Self {
+        self.page_height_in_pixels = Some(page_height_in_pixels);
+        self
+    }
+    /// Sets `report`.
+    #[must_use]
+    pub fn with_report(mut self, report: impl Into<String>) -> Self {
+        self.report = Some(report.into());
+        self
+    }
+    /// Sets `scontrol`.
+    #[must_use]
+    pub fn with_scontrol(mut self, scontrol: impl Into<String>) -> Self {
+        self.scontrol = Some(scontrol.into());
+        self
+    }
+    /// Sets `scontrolHeightInPixels`.
+    #[must_use]
+    pub fn with_scontrol_height_in_pixels(mut self, scontrol_height_in_pixels: i32) -> Self {
+        self.scontrol_height_in_pixels = Some(scontrol_height_in_pixels);
+        self
+    }
+    /// Sets `showPercentage`.
+    #[must_use]
+    pub fn with_show_percentage(mut self, show_percentage: bool) -> Self {
+        self.show_percentage = Some(show_percentage);
+        self
+    }
+    /// Sets `showPicturesOnCharts`.
+    #[must_use]
+    pub fn with_show_pictures_on_charts(mut self, show_pictures_on_charts: bool) -> Self {
+        self.show_pictures_on_charts = Some(show_pictures_on_charts);
+        self
+    }
+    /// Sets `showPicturesOnTables`.
+    #[must_use]
+    pub fn with_show_pictures_on_tables(mut self, show_pictures_on_tables: bool) -> Self {
+        self.show_pictures_on_tables = Some(show_pictures_on_tables);
+        self
+    }
+    /// Sets `showRange`.
+    #[must_use]
+    pub fn with_show_range(mut self, show_range: bool) -> Self {
+        self.show_range = Some(show_range);
+        self
+    }
+    /// Sets `showTotal`.
+    #[must_use]
+    pub fn with_show_total(mut self, show_total: bool) -> Self {
+        self.show_total = Some(show_total);
+        self
+    }
+    /// Sets `showValues`.
+    #[must_use]
+    pub fn with_show_values(mut self, show_values: bool) -> Self {
+        self.show_values = Some(show_values);
+        self
+    }
+    /// Sets `sortBy`.
+    #[must_use]
+    pub fn with_sort_by(mut self, sort_by: DashboardComponentFilter) -> Self {
+        self.sort_by = Some(sort_by);
+        self
+    }
+    /// Sets `sortLegendValues`.
+    #[must_use]
+    pub fn with_sort_legend_values(mut self, sort_legend_values: bool) -> Self {
+        self.sort_legend_values = Some(sort_legend_values);
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = Some(title.into());
+        self
+    }
+    /// Sets `useReportChart`.
+    #[must_use]
+    pub fn with_use_report_chart(mut self, use_report_chart: bool) -> Self {
+        self.use_report_chart = Some(use_report_chart);
+        self
+    }
+}
 /// The descriptor of [`DashboardComponent`].
 pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2179,6 +2808,85 @@ pub struct DashboardComponentColumn {
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
+#[cfg(feature = "builders")]
+impl DashboardComponentColumn {
+    /// Returns a `DashboardComponentColumn` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(report_column: impl Into<String>, r#type: impl Into<String>) -> Self {
+        Self {
+            break_point_1: None,
+            break_point_2: None,
+            break_point_order: None,
+            high_range_color: None,
+            low_range_color: None,
+            mid_range_color: None,
+            report_column: report_column.into(),
+            show_sub_total: None,
+            show_total: None,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `breakPoint1`.
+    #[must_use]
+    pub fn with_break_point_1(mut self, break_point_1: crate::Decimal) -> Self {
+        self.break_point_1 = Some(break_point_1);
+        self
+    }
+    /// Sets `breakPoint2`.
+    #[must_use]
+    pub fn with_break_point_2(mut self, break_point_2: crate::Decimal) -> Self {
+        self.break_point_2 = Some(break_point_2);
+        self
+    }
+    /// Sets `breakPointOrder`.
+    #[must_use]
+    pub fn with_break_point_order(mut self, break_point_order: i32) -> Self {
+        self.break_point_order = Some(break_point_order);
+        self
+    }
+    /// Sets `highRangeColor`.
+    #[must_use]
+    pub fn with_high_range_color(mut self, high_range_color: i32) -> Self {
+        self.high_range_color = Some(high_range_color);
+        self
+    }
+    /// Sets `lowRangeColor`.
+    #[must_use]
+    pub fn with_low_range_color(mut self, low_range_color: i32) -> Self {
+        self.low_range_color = Some(low_range_color);
+        self
+    }
+    /// Sets `midRangeColor`.
+    #[must_use]
+    pub fn with_mid_range_color(mut self, mid_range_color: i32) -> Self {
+        self.mid_range_color = Some(mid_range_color);
+        self
+    }
+    /// Sets `reportColumn`.
+    #[must_use]
+    pub fn with_report_column(mut self, report_column: impl Into<String>) -> Self {
+        self.report_column = report_column.into();
+        self
+    }
+    /// Sets `showSubTotal`.
+    #[must_use]
+    pub fn with_show_sub_total(mut self, show_sub_total: bool) -> Self {
+        self.show_sub_total = Some(show_sub_total);
+        self
+    }
+    /// Sets `showTotal`.
+    #[must_use]
+    pub fn with_show_total(mut self, show_total: bool) -> Self {
+        self.show_total = Some(show_total);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+}
 /// The descriptor of [`DashboardComponentColumn`].
 pub(crate) static DASHBOARD_COMPONENT_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2341,6 +3049,68 @@ pub struct DashboardComponentContent {
         skip_serializing_if = "Option::is_none"
     )]
     pub vertical_alignment: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl DashboardComponentContent {
+    /// Returns a `DashboardComponentContent` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `additionalInfo`.
+    #[must_use]
+    pub fn with_additional_info(mut self, additional_info: impl Into<String>) -> Self {
+        self.additional_info = Some(additional_info.into());
+        self
+    }
+    /// Sets `altText`.
+    #[must_use]
+    pub fn with_alt_text(mut self, alt_text: impl Into<String>) -> Self {
+        self.alt_text = Some(alt_text.into());
+        self
+    }
+    /// Sets `componentParameters`.
+    #[must_use]
+    pub fn with_component_parameters(mut self, component_parameters: impl Into<String>) -> Self {
+        self.component_parameters = Some(component_parameters.into());
+        self
+    }
+    /// Sets `fileName`.
+    #[must_use]
+    pub fn with_file_name(mut self, file_name: impl Into<String>) -> Self {
+        self.file_name = Some(file_name.into());
+        self
+    }
+    /// Sets `fit`.
+    #[must_use]
+    pub fn with_fit(mut self, fit: impl Into<String>) -> Self {
+        self.fit = Some(fit.into());
+        self
+    }
+    /// Sets `horizontalAlignment`.
+    #[must_use]
+    pub fn with_horizontal_alignment(mut self, horizontal_alignment: impl Into<String>) -> Self {
+        self.horizontal_alignment = Some(horizontal_alignment.into());
+        self
+    }
+    /// Sets `richTextContent`.
+    #[must_use]
+    pub fn with_rich_text_content(mut self, rich_text_content: impl Into<String>) -> Self {
+        self.rich_text_content = Some(rich_text_content.into());
+        self
+    }
+    /// Sets `tooltip`.
+    #[must_use]
+    pub fn with_tooltip(mut self, tooltip: impl Into<String>) -> Self {
+        self.tooltip = Some(tooltip.into());
+        self
+    }
+    /// Sets `verticalAlignment`.
+    #[must_use]
+    pub fn with_vertical_alignment(mut self, vertical_alignment: impl Into<String>) -> Self {
+        self.vertical_alignment = Some(vertical_alignment.into());
+        self
+    }
 }
 /// The descriptor of [`DashboardComponentContent`].
 pub(crate) static DASHBOARD_COMPONENT_CONTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2553,6 +3323,46 @@ pub struct DashboardComponentGroupingSort {
     #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
     pub sort_order: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl DashboardComponentGroupingSort {
+    /// Returns a `DashboardComponentGroupingSort` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(grouping_level: impl Into<String>) -> Self {
+        Self {
+            grouping_level: grouping_level.into(),
+            inherited_report_grouping_sort: None,
+            sort_column: None,
+            sort_order: None,
+        }
+    }
+    /// Sets `groupingLevel`.
+    #[must_use]
+    pub fn with_grouping_level(mut self, grouping_level: impl Into<String>) -> Self {
+        self.grouping_level = grouping_level.into();
+        self
+    }
+    /// Sets `inheritedReportGroupingSort`.
+    #[must_use]
+    pub fn with_inherited_report_grouping_sort(
+        mut self,
+        inherited_report_grouping_sort: impl Into<String>,
+    ) -> Self {
+        self.inherited_report_grouping_sort = Some(inherited_report_grouping_sort.into());
+        self
+    }
+    /// Sets `sortColumn`.
+    #[must_use]
+    pub fn with_sort_column(mut self, sort_column: impl Into<String>) -> Self {
+        self.sort_column = Some(sort_column.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: impl Into<String>) -> Self {
+        self.sort_order = Some(sort_order.into());
+        self
+    }
+}
 /// The descriptor of [`DashboardComponentGroupingSort`].
 pub(crate) static DASHBOARD_COMPONENT_GROUPING_SORT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2622,6 +3432,23 @@ pub struct DashboardComponentGroupingSortProperties {
     #[serde(rename = "groupingSorts", default)]
     pub grouping_sorts: Vec<DashboardComponentGroupingSort>,
 }
+#[cfg(feature = "builders")]
+impl DashboardComponentGroupingSortProperties {
+    /// Returns a `DashboardComponentGroupingSortProperties` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `groupingSorts`.
+    #[must_use]
+    pub fn with_grouping_sorts(
+        mut self,
+        grouping_sorts: impl IntoIterator<Item = DashboardComponentGroupingSort>,
+    ) -> Self {
+        self.grouping_sorts.extend(grouping_sorts);
+        self
+    }
+}
 /// The descriptor of [`DashboardComponentGroupingSortProperties`].
 pub(crate) static DASHBOARD_COMPONENT_GROUPING_SORT_PROPERTIES_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -2657,6 +3484,32 @@ pub struct DashboardComponentSection {
     pub column_size: DashboardComponentSize,
     #[serde(rename = "components", default)]
     pub components: Vec<DashboardComponent>,
+}
+#[cfg(feature = "builders")]
+impl DashboardComponentSection {
+    /// Returns a `DashboardComponentSection` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(column_size: DashboardComponentSize) -> Self {
+        Self {
+            column_size,
+            components: Vec::new(),
+        }
+    }
+    /// Sets `columnSize`.
+    #[must_use]
+    pub fn with_column_size(mut self, column_size: DashboardComponentSize) -> Self {
+        self.column_size = column_size;
+        self
+    }
+    /// Adds to `components`.
+    #[must_use]
+    pub fn with_components(
+        mut self,
+        components: impl IntoIterator<Item = DashboardComponent>,
+    ) -> Self {
+        self.components.extend(components);
+        self
+    }
 }
 /// The descriptor of [`DashboardComponentSection`].
 pub(crate) static DASHBOARD_COMPONENT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2775,6 +3628,26 @@ pub struct DashboardComponentSortInfo {
     pub sort_column: Option<String>,
     #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
     pub sort_order: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl DashboardComponentSortInfo {
+    /// Returns a `DashboardComponentSortInfo` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `sortColumn`.
+    #[must_use]
+    pub fn with_sort_column(mut self, sort_column: impl Into<String>) -> Self {
+        self.sort_column = Some(sort_column.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: impl Into<String>) -> Self {
+        self.sort_order = Some(sort_order.into());
+        self
+    }
 }
 /// The descriptor of [`DashboardComponentSortInfo`].
 pub(crate) static DASHBOARD_COMPONENT_SORT_INFO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3017,6 +3890,36 @@ pub struct DashboardDynamicValue {
     )]
     pub is_dynamic_user: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl DashboardDynamicValue {
+    /// Returns a `DashboardDynamicValue` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field_name: impl Into<String>) -> Self {
+        Self {
+            additional_info: None,
+            field_name: field_name.into(),
+            is_dynamic_user: None,
+        }
+    }
+    /// Sets `additionalInfo`.
+    #[must_use]
+    pub fn with_additional_info(mut self, additional_info: impl Into<String>) -> Self {
+        self.additional_info = Some(additional_info.into());
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+    /// Sets `isDynamicUser`.
+    #[must_use]
+    pub fn with_is_dynamic_user(mut self, is_dynamic_user: bool) -> Self {
+        self.is_dynamic_user = Some(is_dynamic_user);
+        self
+    }
+}
 /// The descriptor of [`DashboardDynamicValue`].
 pub(crate) static DASHBOARD_DYNAMIC_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3077,6 +3980,33 @@ pub struct DashboardFilter {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl DashboardFilter {
+    /// Returns a `DashboardFilter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            dashboard_filter_options: Vec::new(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `dashboardFilterOptions`.
+    #[must_use]
+    pub fn with_dashboard_filter_options(
+        mut self,
+        dashboard_filter_options: impl IntoIterator<Item = DashboardFilterOption>,
+    ) -> Self {
+        self.dashboard_filter_options
+            .extend(dashboard_filter_options);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`DashboardFilter`].
 pub(crate) static DASHBOARD_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3122,6 +4052,22 @@ impl crate::descriptor::Described for DashboardFilter {
 pub struct DashboardFilterColumn {
     #[serde(rename = "column", default)]
     pub column: String,
+}
+#[cfg(feature = "builders")]
+impl DashboardFilterColumn {
+    /// Returns a `DashboardFilterColumn` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(column: impl Into<String>) -> Self {
+        Self {
+            column: column.into(),
+        }
+    }
+    /// Sets `column`.
+    #[must_use]
+    pub fn with_column(mut self, column: impl Into<String>) -> Self {
+        self.column = column.into();
+        self
+    }
 }
 /// The descriptor of [`DashboardFilterColumn`].
 pub(crate) static DASHBOARD_FILTER_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3262,6 +4208,29 @@ pub struct DashboardFilterOption {
     #[serde(rename = "values", default)]
     pub values: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl DashboardFilterOption {
+    /// Returns a `DashboardFilterOption` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(operator: DashboardFilterOperation) -> Self {
+        Self {
+            operator,
+            values: Vec::new(),
+        }
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: DashboardFilterOperation) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Adds to `values`.
+    #[must_use]
+    pub fn with_values(mut self, values: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.values.extend(values.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`DashboardFilterOption`].
 pub(crate) static DASHBOARD_FILTER_OPTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3335,6 +4304,50 @@ pub struct DashboardFlexTableComponentProperties {
         skip_serializing_if = "Option::is_none"
     )]
     pub use_report_table_setting: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl DashboardFlexTableComponentProperties {
+    /// Returns a `DashboardFlexTableComponentProperties` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `decimalPrecision`.
+    #[must_use]
+    pub fn with_decimal_precision(mut self, decimal_precision: i32) -> Self {
+        self.decimal_precision = Some(decimal_precision);
+        self
+    }
+    /// Adds to `flexTableColumn`.
+    #[must_use]
+    pub fn with_flex_table_column(
+        mut self,
+        flex_table_column: impl IntoIterator<Item = DashboardComponentColumn>,
+    ) -> Self {
+        self.flex_table_column.extend(flex_table_column);
+        self
+    }
+    /// Sets `flexTableSortInfo`.
+    #[must_use]
+    pub fn with_flex_table_sort_info(
+        mut self,
+        flex_table_sort_info: DashboardComponentSortInfo,
+    ) -> Self {
+        self.flex_table_sort_info = Some(flex_table_sort_info);
+        self
+    }
+    /// Sets `hideChatterPhotos`.
+    #[must_use]
+    pub fn with_hide_chatter_photos(mut self, hide_chatter_photos: bool) -> Self {
+        self.hide_chatter_photos = Some(hide_chatter_photos);
+        self
+    }
+    /// Sets `useReportTableSetting`.
+    #[must_use]
+    pub fn with_use_report_table_setting(mut self, use_report_table_setting: bool) -> Self {
+        self.use_report_table_setting = Some(use_report_table_setting);
+        self
+    }
 }
 /// The descriptor of [`DashboardFlexTableComponentProperties`].
 pub(crate) static DASHBOARD_FLEX_TABLE_COMPONENT_PROPERTIES_DESCRIPTOR:
@@ -3429,6 +4442,63 @@ pub struct DashboardFolder {
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
     #[serde(rename = "sharedTo", default, skip_serializing_if = "Option::is_none")]
     pub shared_to: Option<crate::common::SharedTo>,
+}
+#[cfg(feature = "builders")]
+impl DashboardFolder {
+    /// Returns a `DashboardFolder` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            access_type: None,
+            folder_shares: Vec::new(),
+            name: name.into(),
+            public_folder_access: None,
+            shared_to: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessType`.
+    #[must_use]
+    pub fn with_access_type(mut self, access_type: crate::common::FolderAccessTypes) -> Self {
+        self.access_type = Some(access_type);
+        self
+    }
+    /// Adds to `folderShares`.
+    #[must_use]
+    pub fn with_folder_shares(
+        mut self,
+        folder_shares: impl IntoIterator<Item = crate::common::FolderShare>,
+    ) -> Self {
+        self.folder_shares.extend(folder_shares);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `publicFolderAccess`.
+    #[must_use]
+    pub fn with_public_folder_access(
+        mut self,
+        public_folder_access: crate::common::PublicFolderAccess,
+    ) -> Self {
+        self.public_folder_access = Some(public_folder_access);
+        self
+    }
+    /// Sets `sharedTo`.
+    #[must_use]
+    pub fn with_shared_to(mut self, shared_to: crate::common::SharedTo) -> Self {
+        self.shared_to = Some(shared_to);
+        self
+    }
 }
 /// The descriptor of [`DashboardFolder`].
 pub(crate) static DASHBOARD_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3536,6 +4606,56 @@ pub struct DashboardGridComponent {
     #[serde(rename = "rowSpan", default)]
     pub row_span: i32,
 }
+#[cfg(feature = "builders")]
+impl DashboardGridComponent {
+    /// Returns a `DashboardGridComponent` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        col_span: i32,
+        column_index: i32,
+        dashboard_component: DashboardComponent,
+        row_index: i32,
+        row_span: i32,
+    ) -> Self {
+        Self {
+            col_span,
+            column_index,
+            dashboard_component,
+            row_index,
+            row_span,
+        }
+    }
+    /// Sets `colSpan`.
+    #[must_use]
+    pub fn with_col_span(mut self, col_span: i32) -> Self {
+        self.col_span = col_span;
+        self
+    }
+    /// Sets `columnIndex`.
+    #[must_use]
+    pub fn with_column_index(mut self, column_index: i32) -> Self {
+        self.column_index = column_index;
+        self
+    }
+    /// Sets `dashboardComponent`.
+    #[must_use]
+    pub fn with_dashboard_component(mut self, dashboard_component: DashboardComponent) -> Self {
+        self.dashboard_component = dashboard_component;
+        self
+    }
+    /// Sets `rowIndex`.
+    #[must_use]
+    pub fn with_row_index(mut self, row_index: i32) -> Self {
+        self.row_index = row_index;
+        self
+    }
+    /// Sets `rowSpan`.
+    #[must_use]
+    pub fn with_row_span(mut self, row_span: i32) -> Self {
+        self.row_span = row_span;
+        self
+    }
+}
 /// The descriptor of [`DashboardGridComponent`].
 pub(crate) static DASHBOARD_GRID_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3611,6 +4731,40 @@ pub struct DashboardGridLayout {
     pub number_of_columns: i32,
     #[serde(rename = "rowHeight", default)]
     pub row_height: i32,
+}
+#[cfg(feature = "builders")]
+impl DashboardGridLayout {
+    /// Returns a `DashboardGridLayout` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(number_of_columns: i32, row_height: i32) -> Self {
+        Self {
+            dashboard_grid_components: Vec::new(),
+            number_of_columns,
+            row_height,
+        }
+    }
+    /// Adds to `dashboardGridComponents`.
+    #[must_use]
+    pub fn with_dashboard_grid_components(
+        mut self,
+        dashboard_grid_components: impl IntoIterator<Item = DashboardGridComponent>,
+    ) -> Self {
+        self.dashboard_grid_components
+            .extend(dashboard_grid_components);
+        self
+    }
+    /// Sets `numberOfColumns`.
+    #[must_use]
+    pub fn with_number_of_columns(mut self, number_of_columns: i32) -> Self {
+        self.number_of_columns = number_of_columns;
+        self
+    }
+    /// Sets `rowHeight`.
+    #[must_use]
+    pub fn with_row_height(mut self, row_height: i32) -> Self {
+        self.row_height = row_height;
+        self
+    }
 }
 /// The descriptor of [`DashboardGridLayout`].
 pub(crate) static DASHBOARD_GRID_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3707,6 +4861,64 @@ pub struct DashboardTableColumn {
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_by: Option<DashboardComponentFilter>,
+}
+#[cfg(feature = "builders")]
+impl DashboardTableColumn {
+    /// Returns a `DashboardTableColumn` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(column: impl Into<String>) -> Self {
+        Self {
+            aggregate_type: None,
+            calculate_percent: None,
+            column: column.into(),
+            decimal_places: None,
+            show_sub_total: None,
+            show_total: None,
+            sort_by: None,
+        }
+    }
+    /// Sets `aggregateType`.
+    #[must_use]
+    pub fn with_aggregate_type(mut self, aggregate_type: crate::common::ReportSummaryType) -> Self {
+        self.aggregate_type = Some(aggregate_type);
+        self
+    }
+    /// Sets `calculatePercent`.
+    #[must_use]
+    pub fn with_calculate_percent(mut self, calculate_percent: bool) -> Self {
+        self.calculate_percent = Some(calculate_percent);
+        self
+    }
+    /// Sets `column`.
+    #[must_use]
+    pub fn with_column(mut self, column: impl Into<String>) -> Self {
+        self.column = column.into();
+        self
+    }
+    /// Sets `decimalPlaces`.
+    #[must_use]
+    pub fn with_decimal_places(mut self, decimal_places: i32) -> Self {
+        self.decimal_places = Some(decimal_places);
+        self
+    }
+    /// Sets `showSubTotal`.
+    #[must_use]
+    pub fn with_show_sub_total(mut self, show_sub_total: bool) -> Self {
+        self.show_sub_total = Some(show_sub_total);
+        self
+    }
+    /// Sets `showTotal`.
+    #[must_use]
+    pub fn with_show_total(mut self, show_total: bool) -> Self {
+        self.show_total = Some(show_total);
+        self
+    }
+    /// Sets `sortBy`.
+    #[must_use]
+    pub fn with_sort_by(mut self, sort_by: DashboardComponentFilter) -> Self {
+        self.sort_by = Some(sort_by);
+        self
+    }
 }
 /// The descriptor of [`DashboardTableColumn`].
 pub(crate) static DASHBOARD_TABLE_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4007,6 +5219,36 @@ pub struct ObjectRelationship {
     #[serde(rename = "relationship", default)]
     pub relationship: String,
 }
+#[cfg(feature = "builders")]
+impl ObjectRelationship {
+    /// Returns a `ObjectRelationship` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(relationship: impl Into<String>) -> Self {
+        Self {
+            join: None,
+            outer_join: false,
+            relationship: relationship.into(),
+        }
+    }
+    /// Sets `join`.
+    #[must_use]
+    pub fn with_join(mut self, join: ObjectRelationship) -> Self {
+        self.join = Some(Box::new(join));
+        self
+    }
+    /// Sets `outerJoin`.
+    #[must_use]
+    pub fn with_outer_join(mut self, outer_join: bool) -> Self {
+        self.outer_join = outer_join;
+        self
+    }
+    /// Sets `relationship`.
+    #[must_use]
+    pub fn with_relationship(mut self, relationship: impl Into<String>) -> Self {
+        self.relationship = relationship.into();
+        self
+    }
+}
 /// The descriptor of [`ObjectRelationship`].
 pub(crate) static OBJECT_RELATIONSHIP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4234,6 +5476,350 @@ pub struct Report {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_filter: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl Report {
+    /// Returns a `Report` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        format: ReportFormat,
+        name: impl Into<String>,
+        report_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            aggregate_filters: Vec::new(),
+            aggregates: Vec::new(),
+            block: Vec::new(),
+            block_info: None,
+            buckets: Vec::new(),
+            chart: None,
+            color_ranges: Vec::new(),
+            columns: Vec::new(),
+            cross_filters: Vec::new(),
+            currency: None,
+            custom_detail_formulas: Vec::new(),
+            data_category_filters: Vec::new(),
+            description: None,
+            division: None,
+            filter: None,
+            folder_name: None,
+            format,
+            formatting_rules: Vec::new(),
+            groupings_across: Vec::new(),
+            groupings_down: Vec::new(),
+            hierarchy_scope_bindings: Vec::new(),
+            historical_selector: None,
+            is_smart_total_disabled: None,
+            name: name.into(),
+            num_subscriptions: None,
+            params: Vec::new(),
+            report_type: report_type.into(),
+            report_type_api_name: None,
+            role_hierarchy_filter: None,
+            row_limit: None,
+            scope: None,
+            show_common_rows_only: None,
+            show_current_date: None,
+            show_details: None,
+            show_grand_total: None,
+            show_sub_totals: None,
+            sort_column: None,
+            sort_order: None,
+            territory_hierarchy_filter: None,
+            time_frame_filter: None,
+            user_filter: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `aggregateFilters`.
+    #[must_use]
+    pub fn with_aggregate_filters(
+        mut self,
+        aggregate_filters: impl IntoIterator<Item = ReportAggregateFilter>,
+    ) -> Self {
+        self.aggregate_filters.extend(aggregate_filters);
+        self
+    }
+    /// Adds to `aggregates`.
+    #[must_use]
+    pub fn with_aggregates(
+        mut self,
+        aggregates: impl IntoIterator<Item = ReportAggregate>,
+    ) -> Self {
+        self.aggregates.extend(aggregates);
+        self
+    }
+    /// Adds to `block`.
+    #[must_use]
+    pub fn with_block(mut self, block: impl IntoIterator<Item = Report>) -> Self {
+        self.block.extend(block);
+        self
+    }
+    /// Sets `blockInfo`.
+    #[must_use]
+    pub fn with_block_info(mut self, block_info: ReportBlockInfo) -> Self {
+        self.block_info = Some(block_info);
+        self
+    }
+    /// Adds to `buckets`.
+    #[must_use]
+    pub fn with_buckets(mut self, buckets: impl IntoIterator<Item = ReportBucketField>) -> Self {
+        self.buckets.extend(buckets);
+        self
+    }
+    /// Sets `chart`.
+    #[must_use]
+    pub fn with_chart(mut self, chart: ReportChart) -> Self {
+        self.chart = Some(chart);
+        self
+    }
+    /// Adds to `colorRanges`.
+    #[must_use]
+    pub fn with_color_ranges(
+        mut self,
+        color_ranges: impl IntoIterator<Item = ReportColorRange>,
+    ) -> Self {
+        self.color_ranges.extend(color_ranges);
+        self
+    }
+    /// Adds to `columns`.
+    #[must_use]
+    pub fn with_columns(mut self, columns: impl IntoIterator<Item = ReportColumn>) -> Self {
+        self.columns.extend(columns);
+        self
+    }
+    /// Adds to `crossFilters`.
+    #[must_use]
+    pub fn with_cross_filters(
+        mut self,
+        cross_filters: impl IntoIterator<Item = ReportCrossFilter>,
+    ) -> Self {
+        self.cross_filters.extend(cross_filters);
+        self
+    }
+    /// Sets `currency`.
+    #[must_use]
+    pub fn with_currency(mut self, currency: crate::common::CurrencyIsoCode) -> Self {
+        self.currency = Some(currency);
+        self
+    }
+    /// Adds to `customDetailFormulas`.
+    #[must_use]
+    pub fn with_custom_detail_formulas(
+        mut self,
+        custom_detail_formulas: impl IntoIterator<Item = ReportCustomDetailFormula>,
+    ) -> Self {
+        self.custom_detail_formulas.extend(custom_detail_formulas);
+        self
+    }
+    /// Adds to `dataCategoryFilters`.
+    #[must_use]
+    pub fn with_data_category_filters(
+        mut self,
+        data_category_filters: impl IntoIterator<Item = ReportDataCategoryFilter>,
+    ) -> Self {
+        self.data_category_filters.extend(data_category_filters);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `division`.
+    #[must_use]
+    pub fn with_division(mut self, division: impl Into<String>) -> Self {
+        self.division = Some(division.into());
+        self
+    }
+    /// Sets `filter`.
+    #[must_use]
+    pub fn with_filter(mut self, filter: ReportFilter) -> Self {
+        self.filter = Some(filter);
+        self
+    }
+    /// Sets `folderName`.
+    #[must_use]
+    pub fn with_folder_name(mut self, folder_name: impl Into<String>) -> Self {
+        self.folder_name = Some(folder_name.into());
+        self
+    }
+    /// Sets `format`.
+    #[must_use]
+    pub fn with_format(mut self, format: ReportFormat) -> Self {
+        self.format = format;
+        self
+    }
+    /// Adds to `formattingRules`.
+    #[must_use]
+    pub fn with_formatting_rules(
+        mut self,
+        formatting_rules: impl IntoIterator<Item = ReportFormattingRule>,
+    ) -> Self {
+        self.formatting_rules.extend(formatting_rules);
+        self
+    }
+    /// Adds to `groupingsAcross`.
+    #[must_use]
+    pub fn with_groupings_across(
+        mut self,
+        groupings_across: impl IntoIterator<Item = ReportGrouping>,
+    ) -> Self {
+        self.groupings_across.extend(groupings_across);
+        self
+    }
+    /// Adds to `groupingsDown`.
+    #[must_use]
+    pub fn with_groupings_down(
+        mut self,
+        groupings_down: impl IntoIterator<Item = ReportGrouping>,
+    ) -> Self {
+        self.groupings_down.extend(groupings_down);
+        self
+    }
+    /// Adds to `hierarchyScopeBindings`.
+    #[must_use]
+    pub fn with_hierarchy_scope_bindings(
+        mut self,
+        hierarchy_scope_bindings: impl IntoIterator<Item = ReportHierarchyScopeBinding>,
+    ) -> Self {
+        self.hierarchy_scope_bindings
+            .extend(hierarchy_scope_bindings);
+        self
+    }
+    /// Sets `historicalSelector`.
+    #[must_use]
+    pub fn with_historical_selector(
+        mut self,
+        historical_selector: ReportHistoricalSelector,
+    ) -> Self {
+        self.historical_selector = Some(historical_selector);
+        self
+    }
+    /// Sets `isSmartTotalDisabled`.
+    #[must_use]
+    pub fn with_is_smart_total_disabled(mut self, is_smart_total_disabled: bool) -> Self {
+        self.is_smart_total_disabled = Some(is_smart_total_disabled);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `numSubscriptions`.
+    #[must_use]
+    pub fn with_num_subscriptions(mut self, num_subscriptions: i32) -> Self {
+        self.num_subscriptions = Some(num_subscriptions);
+        self
+    }
+    /// Adds to `params`.
+    #[must_use]
+    pub fn with_params(mut self, params: impl IntoIterator<Item = ReportParam>) -> Self {
+        self.params.extend(params);
+        self
+    }
+    /// Sets `reportType`.
+    #[must_use]
+    pub fn with_report_type(mut self, report_type: impl Into<String>) -> Self {
+        self.report_type = report_type.into();
+        self
+    }
+    /// Sets `reportTypeApiName`.
+    #[must_use]
+    pub fn with_report_type_api_name(mut self, report_type_api_name: impl Into<String>) -> Self {
+        self.report_type_api_name = Some(report_type_api_name.into());
+        self
+    }
+    /// Sets `roleHierarchyFilter`.
+    #[must_use]
+    pub fn with_role_hierarchy_filter(mut self, role_hierarchy_filter: impl Into<String>) -> Self {
+        self.role_hierarchy_filter = Some(role_hierarchy_filter.into());
+        self
+    }
+    /// Sets `rowLimit`.
+    #[must_use]
+    pub fn with_row_limit(mut self, row_limit: i32) -> Self {
+        self.row_limit = Some(row_limit);
+        self
+    }
+    /// Sets `scope`.
+    #[must_use]
+    pub fn with_scope(mut self, scope: impl Into<String>) -> Self {
+        self.scope = Some(scope.into());
+        self
+    }
+    /// Sets `showCommonRowsOnly`.
+    #[must_use]
+    pub fn with_show_common_rows_only(mut self, show_common_rows_only: bool) -> Self {
+        self.show_common_rows_only = Some(show_common_rows_only);
+        self
+    }
+    /// Sets `showCurrentDate`.
+    #[must_use]
+    pub fn with_show_current_date(mut self, show_current_date: bool) -> Self {
+        self.show_current_date = Some(show_current_date);
+        self
+    }
+    /// Sets `showDetails`.
+    #[must_use]
+    pub fn with_show_details(mut self, show_details: bool) -> Self {
+        self.show_details = Some(show_details);
+        self
+    }
+    /// Sets `showGrandTotal`.
+    #[must_use]
+    pub fn with_show_grand_total(mut self, show_grand_total: bool) -> Self {
+        self.show_grand_total = Some(show_grand_total);
+        self
+    }
+    /// Sets `showSubTotals`.
+    #[must_use]
+    pub fn with_show_sub_totals(mut self, show_sub_totals: bool) -> Self {
+        self.show_sub_totals = Some(show_sub_totals);
+        self
+    }
+    /// Sets `sortColumn`.
+    #[must_use]
+    pub fn with_sort_column(mut self, sort_column: impl Into<String>) -> Self {
+        self.sort_column = Some(sort_column.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: crate::common::SortOrder) -> Self {
+        self.sort_order = Some(sort_order);
+        self
+    }
+    /// Sets `territoryHierarchyFilter`.
+    #[must_use]
+    pub fn with_territory_hierarchy_filter(
+        mut self,
+        territory_hierarchy_filter: impl Into<String>,
+    ) -> Self {
+        self.territory_hierarchy_filter = Some(territory_hierarchy_filter.into());
+        self
+    }
+    /// Sets `timeFrameFilter`.
+    #[must_use]
+    pub fn with_time_frame_filter(mut self, time_frame_filter: ReportTimeFrameFilter) -> Self {
+        self.time_frame_filter = Some(time_frame_filter);
+        self
+    }
+    /// Sets `userFilter`.
+    #[must_use]
+    pub fn with_user_filter(mut self, user_filter: impl Into<String>) -> Self {
+        self.user_filter = Some(user_filter.into());
+        self
+    }
 }
 /// The descriptor of [`Report`].
 pub(crate) static REPORT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4854,6 +6440,100 @@ pub struct ReportAggregate {
     )]
     pub scale: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl ReportAggregate {
+    /// Returns a `ReportAggregate` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        calculated_formula: impl Into<String>,
+        datatype: ReportAggregateDatatype,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            across_grouping_context: None,
+            calculated_formula: calculated_formula.into(),
+            datatype,
+            description: None,
+            developer_name: developer_name.into(),
+            down_grouping_context: None,
+            is_active: false,
+            is_cross_block: None,
+            master_label: master_label.into(),
+            report_type: None,
+            scale: None,
+        }
+    }
+    /// Sets `acrossGroupingContext`.
+    #[must_use]
+    pub fn with_across_grouping_context(
+        mut self,
+        across_grouping_context: impl Into<String>,
+    ) -> Self {
+        self.across_grouping_context = Some(across_grouping_context.into());
+        self
+    }
+    /// Sets `calculatedFormula`.
+    #[must_use]
+    pub fn with_calculated_formula(mut self, calculated_formula: impl Into<String>) -> Self {
+        self.calculated_formula = calculated_formula.into();
+        self
+    }
+    /// Sets `datatype`.
+    #[must_use]
+    pub fn with_datatype(mut self, datatype: ReportAggregateDatatype) -> Self {
+        self.datatype = datatype;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `downGroupingContext`.
+    #[must_use]
+    pub fn with_down_grouping_context(mut self, down_grouping_context: impl Into<String>) -> Self {
+        self.down_grouping_context = Some(down_grouping_context.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isCrossBlock`.
+    #[must_use]
+    pub fn with_is_cross_block(mut self, is_cross_block: bool) -> Self {
+        self.is_cross_block = Some(is_cross_block);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `reportType`.
+    #[must_use]
+    pub fn with_report_type(mut self, report_type: impl Into<String>) -> Self {
+        self.report_type = Some(report_type.into());
+        self
+    }
+    /// Sets `scale`.
+    #[must_use]
+    pub fn with_scale(mut self, scale: i32) -> Self {
+        self.scale = Some(scale);
+        self
+    }
+}
 /// The descriptor of [`ReportAggregate`].
 pub(crate) static REPORT_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5066,6 +6746,40 @@ pub struct ReportAggregateFilter {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl ReportAggregateFilter {
+    /// Returns a `ReportAggregateFilter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        aggregate: impl Into<String>,
+        operator: impl Into<String>,
+        value: impl Into<String>,
+    ) -> Self {
+        Self {
+            aggregate: aggregate.into(),
+            operator: operator.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `aggregate`.
+    #[must_use]
+    pub fn with_aggregate(mut self, aggregate: impl Into<String>) -> Self {
+        self.aggregate = aggregate.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: impl Into<String>) -> Self {
+        self.operator = operator.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`ReportAggregateFilter`].
 pub(crate) static REPORT_AGGREGATE_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5124,6 +6838,22 @@ pub struct ReportAggregateReference {
     #[serde(rename = "aggregate", default)]
     pub aggregate: String,
 }
+#[cfg(feature = "builders")]
+impl ReportAggregateReference {
+    /// Returns a `ReportAggregateReference` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(aggregate: impl Into<String>) -> Self {
+        Self {
+            aggregate: aggregate.into(),
+        }
+    }
+    /// Sets `aggregate`.
+    #[must_use]
+    pub fn with_aggregate(mut self, aggregate: impl Into<String>) -> Self {
+        self.aggregate = aggregate.into();
+        self
+    }
+}
 /// The descriptor of [`ReportAggregateReference`].
 pub(crate) static REPORT_AGGREGATE_REFERENCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5159,6 +6889,39 @@ pub struct ReportBlockInfo {
     pub block_id: crate::xsi_value::XsiValue,
     #[serde(rename = "joinTable", default)]
     pub join_table: String,
+}
+#[cfg(feature = "builders")]
+impl ReportBlockInfo {
+    /// Returns a `ReportBlockInfo` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(block_id: crate::xsi_value::XsiValue, join_table: impl Into<String>) -> Self {
+        Self {
+            aggregate_references: Vec::new(),
+            block_id,
+            join_table: join_table.into(),
+        }
+    }
+    /// Adds to `aggregateReferences`.
+    #[must_use]
+    pub fn with_aggregate_references(
+        mut self,
+        aggregate_references: impl IntoIterator<Item = ReportAggregateReference>,
+    ) -> Self {
+        self.aggregate_references.extend(aggregate_references);
+        self
+    }
+    /// Sets `blockId`.
+    #[must_use]
+    pub fn with_block_id(mut self, block_id: crate::xsi_value::XsiValue) -> Self {
+        self.block_id = block_id;
+        self
+    }
+    /// Sets `joinTable`.
+    #[must_use]
+    pub fn with_join_table(mut self, join_table: impl Into<String>) -> Self {
+        self.join_table = join_table.into();
+        self
+    }
 }
 /// The descriptor of [`ReportBlockInfo`].
 pub(crate) static REPORT_BLOCK_INFO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5244,6 +7007,76 @@ pub struct ReportBucketField {
     pub use_other: Option<bool>,
     #[serde(rename = "values", default)]
     pub values: Vec<ReportBucketFieldValue>,
+}
+#[cfg(feature = "builders")]
+impl ReportBucketField {
+    /// Returns a `ReportBucketField` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        bucket_type: ReportBucketFieldType,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        source_column_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            bucket_type,
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            null_treatment: None,
+            other_bucket_label: None,
+            source_column_name: source_column_name.into(),
+            use_other: None,
+            values: Vec::new(),
+        }
+    }
+    /// Sets `bucketType`.
+    #[must_use]
+    pub fn with_bucket_type(mut self, bucket_type: ReportBucketFieldType) -> Self {
+        self.bucket_type = bucket_type;
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `nullTreatment`.
+    #[must_use]
+    pub fn with_null_treatment(mut self, null_treatment: ReportFormulaNullTreatment) -> Self {
+        self.null_treatment = Some(null_treatment);
+        self
+    }
+    /// Sets `otherBucketLabel`.
+    #[must_use]
+    pub fn with_other_bucket_label(mut self, other_bucket_label: impl Into<String>) -> Self {
+        self.other_bucket_label = Some(other_bucket_label.into());
+        self
+    }
+    /// Sets `sourceColumnName`.
+    #[must_use]
+    pub fn with_source_column_name(mut self, source_column_name: impl Into<String>) -> Self {
+        self.source_column_name = source_column_name.into();
+        self
+    }
+    /// Sets `useOther`.
+    #[must_use]
+    pub fn with_use_other(mut self, use_other: bool) -> Self {
+        self.use_other = Some(use_other);
+        self
+    }
+    /// Adds to `values`.
+    #[must_use]
+    pub fn with_values(mut self, values: impl IntoIterator<Item = ReportBucketFieldValue>) -> Self {
+        self.values.extend(values);
+        self
+    }
 }
 /// The descriptor of [`ReportBucketField`].
 pub(crate) static REPORT_BUCKET_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5364,6 +7197,32 @@ pub struct ReportBucketFieldSourceValue {
     pub source_value: Option<String>,
     #[serde(rename = "to", default, skip_serializing_if = "Option::is_none")]
     pub to: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ReportBucketFieldSourceValue {
+    /// Returns a `ReportBucketFieldSourceValue` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `from`.
+    #[must_use]
+    pub fn with_from(mut self, from: impl Into<String>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+    /// Sets `sourceValue`.
+    #[must_use]
+    pub fn with_source_value(mut self, source_value: impl Into<String>) -> Self {
+        self.source_value = Some(source_value.into());
+        self
+    }
+    /// Sets `to`.
+    #[must_use]
+    pub fn with_to(mut self, to: impl Into<String>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
 }
 /// The descriptor of [`ReportBucketFieldSourceValue`].
 pub(crate) static REPORT_BUCKET_FIELD_SOURCE_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5489,6 +7348,32 @@ pub struct ReportBucketFieldValue {
     pub source_values: Vec<ReportBucketFieldSourceValue>,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl ReportBucketFieldValue {
+    /// Returns a `ReportBucketFieldValue` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(value: impl Into<String>) -> Self {
+        Self {
+            source_values: Vec::new(),
+            value: value.into(),
+        }
+    }
+    /// Adds to `sourceValues`.
+    #[must_use]
+    pub fn with_source_values(
+        mut self,
+        source_values: impl IntoIterator<Item = ReportBucketFieldSourceValue>,
+    ) -> Self {
+        self.source_values.extend(source_values);
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`ReportBucketFieldValue`].
 pub(crate) static REPORT_BUCKET_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5691,6 +7576,198 @@ pub struct ReportChart {
         skip_serializing_if = "Option::is_none"
     )]
     pub title_size: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl ReportChart {
+    /// Returns a `ReportChart` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(chart_type: ChartType) -> Self {
+        Self {
+            background_color_1: None,
+            background_color_2: None,
+            background_fade_dir: None,
+            chart_summaries: Vec::new(),
+            chart_type,
+            enable_hover_labels: None,
+            expand_others: None,
+            grouping_column: None,
+            legend_position: None,
+            location: None,
+            secondary_grouping_column: None,
+            show_axis_labels: None,
+            show_percentage: None,
+            show_total: None,
+            show_values: None,
+            size: None,
+            summary_axis_manual_range_end: None,
+            summary_axis_manual_range_start: None,
+            summary_axis_range: None,
+            text_color: None,
+            text_size: None,
+            title: None,
+            title_color: None,
+            title_size: None,
+        }
+    }
+    /// Sets `backgroundColor1`.
+    #[must_use]
+    pub fn with_background_color_1(mut self, background_color_1: impl Into<String>) -> Self {
+        self.background_color_1 = Some(background_color_1.into());
+        self
+    }
+    /// Sets `backgroundColor2`.
+    #[must_use]
+    pub fn with_background_color_2(mut self, background_color_2: impl Into<String>) -> Self {
+        self.background_color_2 = Some(background_color_2.into());
+        self
+    }
+    /// Sets `backgroundFadeDir`.
+    #[must_use]
+    pub fn with_background_fade_dir(
+        mut self,
+        background_fade_dir: ChartBackgroundDirection,
+    ) -> Self {
+        self.background_fade_dir = Some(background_fade_dir);
+        self
+    }
+    /// Adds to `chartSummaries`.
+    #[must_use]
+    pub fn with_chart_summaries(
+        mut self,
+        chart_summaries: impl IntoIterator<Item = ChartSummary>,
+    ) -> Self {
+        self.chart_summaries.extend(chart_summaries);
+        self
+    }
+    /// Sets `chartType`.
+    #[must_use]
+    pub fn with_chart_type(mut self, chart_type: ChartType) -> Self {
+        self.chart_type = chart_type;
+        self
+    }
+    /// Sets `enableHoverLabels`.
+    #[must_use]
+    pub fn with_enable_hover_labels(mut self, enable_hover_labels: bool) -> Self {
+        self.enable_hover_labels = Some(enable_hover_labels);
+        self
+    }
+    /// Sets `expandOthers`.
+    #[must_use]
+    pub fn with_expand_others(mut self, expand_others: bool) -> Self {
+        self.expand_others = Some(expand_others);
+        self
+    }
+    /// Sets `groupingColumn`.
+    #[must_use]
+    pub fn with_grouping_column(mut self, grouping_column: impl Into<String>) -> Self {
+        self.grouping_column = Some(grouping_column.into());
+        self
+    }
+    /// Sets `legendPosition`.
+    #[must_use]
+    pub fn with_legend_position(mut self, legend_position: ChartLegendPosition) -> Self {
+        self.legend_position = Some(legend_position);
+        self
+    }
+    /// Sets `location`.
+    #[must_use]
+    pub fn with_location(mut self, location: ChartPosition) -> Self {
+        self.location = Some(location);
+        self
+    }
+    /// Sets `secondaryGroupingColumn`.
+    #[must_use]
+    pub fn with_secondary_grouping_column(
+        mut self,
+        secondary_grouping_column: impl Into<String>,
+    ) -> Self {
+        self.secondary_grouping_column = Some(secondary_grouping_column.into());
+        self
+    }
+    /// Sets `showAxisLabels`.
+    #[must_use]
+    pub fn with_show_axis_labels(mut self, show_axis_labels: bool) -> Self {
+        self.show_axis_labels = Some(show_axis_labels);
+        self
+    }
+    /// Sets `showPercentage`.
+    #[must_use]
+    pub fn with_show_percentage(mut self, show_percentage: bool) -> Self {
+        self.show_percentage = Some(show_percentage);
+        self
+    }
+    /// Sets `showTotal`.
+    #[must_use]
+    pub fn with_show_total(mut self, show_total: bool) -> Self {
+        self.show_total = Some(show_total);
+        self
+    }
+    /// Sets `showValues`.
+    #[must_use]
+    pub fn with_show_values(mut self, show_values: bool) -> Self {
+        self.show_values = Some(show_values);
+        self
+    }
+    /// Sets `size`.
+    #[must_use]
+    pub fn with_size(mut self, size: ReportChartSize) -> Self {
+        self.size = Some(size);
+        self
+    }
+    /// Sets `summaryAxisManualRangeEnd`.
+    #[must_use]
+    pub fn with_summary_axis_manual_range_end(
+        mut self,
+        summary_axis_manual_range_end: crate::Decimal,
+    ) -> Self {
+        self.summary_axis_manual_range_end = Some(summary_axis_manual_range_end);
+        self
+    }
+    /// Sets `summaryAxisManualRangeStart`.
+    #[must_use]
+    pub fn with_summary_axis_manual_range_start(
+        mut self,
+        summary_axis_manual_range_start: crate::Decimal,
+    ) -> Self {
+        self.summary_axis_manual_range_start = Some(summary_axis_manual_range_start);
+        self
+    }
+    /// Sets `summaryAxisRange`.
+    #[must_use]
+    pub fn with_summary_axis_range(mut self, summary_axis_range: ChartRangeType) -> Self {
+        self.summary_axis_range = Some(summary_axis_range);
+        self
+    }
+    /// Sets `textColor`.
+    #[must_use]
+    pub fn with_text_color(mut self, text_color: impl Into<String>) -> Self {
+        self.text_color = Some(text_color.into());
+        self
+    }
+    /// Sets `textSize`.
+    #[must_use]
+    pub fn with_text_size(mut self, text_size: i32) -> Self {
+        self.text_size = Some(text_size);
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = Some(title.into());
+        self
+    }
+    /// Sets `titleColor`.
+    #[must_use]
+    pub fn with_title_color(mut self, title_color: impl Into<String>) -> Self {
+        self.title_color = Some(title_color.into());
+        self
+    }
+    /// Sets `titleSize`.
+    #[must_use]
+    pub fn with_title_size(mut self, title_size: i32) -> Self {
+        self.title_size = Some(title_size);
+        self
+    }
 }
 /// The descriptor of [`ReportChart`].
 pub(crate) static REPORT_CHART_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6087,6 +8164,69 @@ pub struct ReportColorRange {
     #[serde(rename = "midColor", default)]
     pub mid_color: String,
 }
+#[cfg(feature = "builders")]
+impl ReportColorRange {
+    /// Returns a `ReportColorRange` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        column_name: impl Into<String>,
+        high_color: impl Into<String>,
+        low_color: impl Into<String>,
+        mid_color: impl Into<String>,
+    ) -> Self {
+        Self {
+            aggregate: None,
+            column_name: column_name.into(),
+            high_breakpoint: None,
+            high_color: high_color.into(),
+            low_breakpoint: None,
+            low_color: low_color.into(),
+            mid_color: mid_color.into(),
+        }
+    }
+    /// Sets `aggregate`.
+    #[must_use]
+    pub fn with_aggregate(mut self, aggregate: crate::common::ReportSummaryType) -> Self {
+        self.aggregate = Some(aggregate);
+        self
+    }
+    /// Sets `columnName`.
+    #[must_use]
+    pub fn with_column_name(mut self, column_name: impl Into<String>) -> Self {
+        self.column_name = column_name.into();
+        self
+    }
+    /// Sets `highBreakpoint`.
+    #[must_use]
+    pub fn with_high_breakpoint(mut self, high_breakpoint: crate::Decimal) -> Self {
+        self.high_breakpoint = Some(high_breakpoint);
+        self
+    }
+    /// Sets `highColor`.
+    #[must_use]
+    pub fn with_high_color(mut self, high_color: impl Into<String>) -> Self {
+        self.high_color = high_color.into();
+        self
+    }
+    /// Sets `lowBreakpoint`.
+    #[must_use]
+    pub fn with_low_breakpoint(mut self, low_breakpoint: crate::Decimal) -> Self {
+        self.low_breakpoint = Some(low_breakpoint);
+        self
+    }
+    /// Sets `lowColor`.
+    #[must_use]
+    pub fn with_low_color(mut self, low_color: impl Into<String>) -> Self {
+        self.low_color = low_color.into();
+        self
+    }
+    /// Sets `midColor`.
+    #[must_use]
+    pub fn with_mid_color(mut self, mid_color: impl Into<String>) -> Self {
+        self.mid_color = mid_color.into();
+        self
+    }
+}
 /// The descriptor of [`ReportColorRange`].
 pub(crate) static REPORT_COLOR_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6215,6 +8355,53 @@ pub struct ReportColumn {
     )]
     pub show_changes: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ReportColumn {
+    /// Returns a `ReportColumn` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(field: impl Into<String>) -> Self {
+        Self {
+            aggregate_types: Vec::new(),
+            field: field.into(),
+            is_extended_column: None,
+            reverse_colors: None,
+            show_changes: None,
+        }
+    }
+    /// Adds to `aggregateTypes`.
+    #[must_use]
+    pub fn with_aggregate_types(
+        mut self,
+        aggregate_types: impl IntoIterator<Item = crate::common::ReportSummaryType>,
+    ) -> Self {
+        self.aggregate_types.extend(aggregate_types);
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `isExtendedColumn`.
+    #[must_use]
+    pub fn with_is_extended_column(mut self, is_extended_column: bool) -> Self {
+        self.is_extended_column = Some(is_extended_column);
+        self
+    }
+    /// Sets `reverseColors`.
+    #[must_use]
+    pub fn with_reverse_colors(mut self, reverse_colors: bool) -> Self {
+        self.reverse_colors = Some(reverse_colors);
+        self
+    }
+    /// Sets `showChanges`.
+    #[must_use]
+    pub fn with_show_changes(mut self, show_changes: bool) -> Self {
+        self.show_changes = Some(show_changes);
+        self
+    }
+}
 /// The descriptor of [`ReportColumn`].
 pub(crate) static REPORT_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6301,6 +8488,61 @@ pub struct ReportCrossFilter {
     pub related_table: String,
     #[serde(rename = "relatedTableJoinColumn", default)]
     pub related_table_join_column: String,
+}
+#[cfg(feature = "builders")]
+impl ReportCrossFilter {
+    /// Returns a `ReportCrossFilter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        operation: ObjectFilterOperator,
+        primary_table_column: impl Into<String>,
+        related_table: impl Into<String>,
+        related_table_join_column: impl Into<String>,
+    ) -> Self {
+        Self {
+            criteria_items: Vec::new(),
+            operation,
+            primary_table_column: primary_table_column.into(),
+            related_table: related_table.into(),
+            related_table_join_column: related_table_join_column.into(),
+        }
+    }
+    /// Adds to `criteriaItems`.
+    #[must_use]
+    pub fn with_criteria_items(
+        mut self,
+        criteria_items: impl IntoIterator<Item = ReportFilterItem>,
+    ) -> Self {
+        self.criteria_items.extend(criteria_items);
+        self
+    }
+    /// Sets `operation`.
+    #[must_use]
+    pub fn with_operation(mut self, operation: ObjectFilterOperator) -> Self {
+        self.operation = operation;
+        self
+    }
+    /// Sets `primaryTableColumn`.
+    #[must_use]
+    pub fn with_primary_table_column(mut self, primary_table_column: impl Into<String>) -> Self {
+        self.primary_table_column = primary_table_column.into();
+        self
+    }
+    /// Sets `relatedTable`.
+    #[must_use]
+    pub fn with_related_table(mut self, related_table: impl Into<String>) -> Self {
+        self.related_table = related_table.into();
+        self
+    }
+    /// Sets `relatedTableJoinColumn`.
+    #[must_use]
+    pub fn with_related_table_join_column(
+        mut self,
+        related_table_join_column: impl Into<String>,
+    ) -> Self {
+        self.related_table_join_column = related_table_join_column.into();
+        self
+    }
 }
 /// The descriptor of [`ReportCrossFilter`].
 pub(crate) static REPORT_CROSS_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6395,6 +8637,63 @@ pub struct ReportCustomDetailFormula {
     #[serde(rename = "scale", default)]
     pub scale: i32,
 }
+#[cfg(feature = "builders")]
+impl ReportCustomDetailFormula {
+    /// Returns a `ReportCustomDetailFormula` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        calculated_formula: impl Into<String>,
+        data_type: impl Into<String>,
+        developer_name: impl Into<String>,
+        label: impl Into<String>,
+        scale: i32,
+    ) -> Self {
+        Self {
+            calculated_formula: calculated_formula.into(),
+            data_type: data_type.into(),
+            description: None,
+            developer_name: developer_name.into(),
+            label: label.into(),
+            scale,
+        }
+    }
+    /// Sets `calculatedFormula`.
+    #[must_use]
+    pub fn with_calculated_formula(mut self, calculated_formula: impl Into<String>) -> Self {
+        self.calculated_formula = calculated_formula.into();
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: impl Into<String>) -> Self {
+        self.data_type = data_type.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `scale`.
+    #[must_use]
+    pub fn with_scale(mut self, scale: i32) -> Self {
+        self.scale = scale;
+        self
+    }
+}
 /// The descriptor of [`ReportCustomDetailFormula`].
 pub(crate) static REPORT_CUSTOM_DETAIL_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6488,6 +8787,40 @@ pub struct ReportDataCategoryFilter {
     #[serde(rename = "operator")]
     pub operator: DataCategoryFilterOperation,
 }
+#[cfg(feature = "builders")]
+impl ReportDataCategoryFilter {
+    /// Returns a `ReportDataCategoryFilter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_category: impl Into<String>,
+        data_category_group: impl Into<String>,
+        operator: DataCategoryFilterOperation,
+    ) -> Self {
+        Self {
+            data_category: data_category.into(),
+            data_category_group: data_category_group.into(),
+            operator,
+        }
+    }
+    /// Sets `dataCategory`.
+    #[must_use]
+    pub fn with_data_category(mut self, data_category: impl Into<String>) -> Self {
+        self.data_category = data_category.into();
+        self
+    }
+    /// Sets `dataCategoryGroup`.
+    #[must_use]
+    pub fn with_data_category_group(mut self, data_category_group: impl Into<String>) -> Self {
+        self.data_category_group = data_category_group.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: DataCategoryFilterOperation) -> Self {
+        self.operator = operator;
+        self
+    }
+}
 /// The descriptor of [`ReportDataCategoryFilter`].
 pub(crate) static REPORT_DATA_CATEGORY_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6558,6 +8891,35 @@ pub struct ReportFilter {
         skip_serializing_if = "Option::is_none"
     )]
     pub language: Option<crate::common::Language>,
+}
+#[cfg(feature = "builders")]
+impl ReportFilter {
+    /// Returns a `ReportFilter` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `booleanFilter`.
+    #[must_use]
+    pub fn with_boolean_filter(mut self, boolean_filter: impl Into<String>) -> Self {
+        self.boolean_filter = Some(boolean_filter.into());
+        self
+    }
+    /// Adds to `criteriaItems`.
+    #[must_use]
+    pub fn with_criteria_items(
+        mut self,
+        criteria_items: impl IntoIterator<Item = ReportFilterItem>,
+    ) -> Self {
+        self.criteria_items.extend(criteria_items);
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: crate::common::Language) -> Self {
+        self.language = Some(language);
+        self
+    }
 }
 /// The descriptor of [`ReportFilter`].
 pub(crate) static REPORT_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6635,6 +8997,57 @@ pub struct ReportFilterItem {
     pub snapshot: Option<String>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ReportFilterItem {
+    /// Returns a `ReportFilterItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(column: impl Into<String>, operator: crate::common::FilterOperation) -> Self {
+        Self {
+            column: column.into(),
+            column_to_column: None,
+            is_unlocked: None,
+            operator,
+            snapshot: None,
+            value: None,
+        }
+    }
+    /// Sets `column`.
+    #[must_use]
+    pub fn with_column(mut self, column: impl Into<String>) -> Self {
+        self.column = column.into();
+        self
+    }
+    /// Sets `columnToColumn`.
+    #[must_use]
+    pub fn with_column_to_column(mut self, column_to_column: bool) -> Self {
+        self.column_to_column = Some(column_to_column);
+        self
+    }
+    /// Sets `isUnlocked`.
+    #[must_use]
+    pub fn with_is_unlocked(mut self, is_unlocked: bool) -> Self {
+        self.is_unlocked = Some(is_unlocked);
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: crate::common::FilterOperation) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `snapshot`.
+    #[must_use]
+    pub fn with_snapshot(mut self, snapshot: impl Into<String>) -> Self {
+        self.snapshot = Some(snapshot.into());
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`ReportFilterItem`].
 pub(crate) static REPORT_FILTER_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6745,6 +9158,63 @@ pub struct ReportFolder {
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
     #[serde(rename = "sharedTo", default, skip_serializing_if = "Option::is_none")]
     pub shared_to: Option<crate::common::SharedTo>,
+}
+#[cfg(feature = "builders")]
+impl ReportFolder {
+    /// Returns a `ReportFolder` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            access_type: None,
+            folder_shares: Vec::new(),
+            name: name.into(),
+            public_folder_access: None,
+            shared_to: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessType`.
+    #[must_use]
+    pub fn with_access_type(mut self, access_type: crate::common::FolderAccessTypes) -> Self {
+        self.access_type = Some(access_type);
+        self
+    }
+    /// Adds to `folderShares`.
+    #[must_use]
+    pub fn with_folder_shares(
+        mut self,
+        folder_shares: impl IntoIterator<Item = crate::common::FolderShare>,
+    ) -> Self {
+        self.folder_shares.extend(folder_shares);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `publicFolderAccess`.
+    #[must_use]
+    pub fn with_public_folder_access(
+        mut self,
+        public_folder_access: crate::common::PublicFolderAccess,
+    ) -> Self {
+        self.public_folder_access = Some(public_folder_access);
+        self
+    }
+    /// Sets `sharedTo`.
+    #[must_use]
+    pub fn with_shared_to(mut self, shared_to: crate::common::SharedTo) -> Self {
+        self.shared_to = Some(shared_to);
+        self
+    }
 }
 /// The descriptor of [`ReportFolder`].
 pub(crate) static REPORT_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6920,6 +9390,39 @@ pub struct ReportFormattingRule {
     #[serde(rename = "values", default)]
     pub values: Vec<ReportFormattingRuleValue>,
 }
+#[cfg(feature = "builders")]
+impl ReportFormattingRule {
+    /// Returns a `ReportFormattingRule` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(column_name: impl Into<String>) -> Self {
+        Self {
+            aggregate: None,
+            column_name: column_name.into(),
+            values: Vec::new(),
+        }
+    }
+    /// Sets `aggregate`.
+    #[must_use]
+    pub fn with_aggregate(mut self, aggregate: crate::common::ReportSummaryType) -> Self {
+        self.aggregate = Some(aggregate);
+        self
+    }
+    /// Sets `columnName`.
+    #[must_use]
+    pub fn with_column_name(mut self, column_name: impl Into<String>) -> Self {
+        self.column_name = column_name.into();
+        self
+    }
+    /// Adds to `values`.
+    #[must_use]
+    pub fn with_values(
+        mut self,
+        values: impl IntoIterator<Item = ReportFormattingRuleValue>,
+    ) -> Self {
+        self.values.extend(values);
+        self
+    }
+}
 /// The descriptor of [`ReportFormattingRule`].
 pub(crate) static REPORT_FORMATTING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6995,6 +9498,26 @@ pub struct ReportFormattingRuleValue {
         )
     )]
     pub range_upper_bound: Option<crate::Decimal>,
+}
+#[cfg(feature = "builders")]
+impl ReportFormattingRuleValue {
+    /// Returns a `ReportFormattingRuleValue` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `backgroundColor`.
+    #[must_use]
+    pub fn with_background_color(mut self, background_color: impl Into<String>) -> Self {
+        self.background_color = Some(background_color.into());
+        self
+    }
+    /// Sets `rangeUpperBound`.
+    #[must_use]
+    pub fn with_range_upper_bound(mut self, range_upper_bound: crate::Decimal) -> Self {
+        self.range_upper_bound = Some(range_upper_bound);
+        self
+    }
 }
 /// The descriptor of [`ReportFormattingRuleValue`].
 pub(crate) static REPORT_FORMATTING_RULE_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7141,6 +9664,64 @@ pub struct ReportGrouping {
     )]
     pub sort_type: Option<ReportSortType>,
 }
+#[cfg(feature = "builders")]
+impl ReportGrouping {
+    /// Returns a `ReportGrouping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field: impl Into<String>, sort_order: crate::common::SortOrder) -> Self {
+        Self {
+            aggregate_type: None,
+            date_granularity: None,
+            field: field.into(),
+            hierarchy_api_name: None,
+            sort_by_name: None,
+            sort_order,
+            sort_type: None,
+        }
+    }
+    /// Sets `aggregateType`.
+    #[must_use]
+    pub fn with_aggregate_type(mut self, aggregate_type: ReportAggrType) -> Self {
+        self.aggregate_type = Some(aggregate_type);
+        self
+    }
+    /// Sets `dateGranularity`.
+    #[must_use]
+    pub fn with_date_granularity(mut self, date_granularity: UserDateGranularity) -> Self {
+        self.date_granularity = Some(date_granularity);
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `hierarchyApiName`.
+    #[must_use]
+    pub fn with_hierarchy_api_name(mut self, hierarchy_api_name: impl Into<String>) -> Self {
+        self.hierarchy_api_name = Some(hierarchy_api_name.into());
+        self
+    }
+    /// Sets `sortByName`.
+    #[must_use]
+    pub fn with_sort_by_name(mut self, sort_by_name: impl Into<String>) -> Self {
+        self.sort_by_name = Some(sort_by_name.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: crate::common::SortOrder) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
+    /// Sets `sortType`.
+    #[must_use]
+    pub fn with_sort_type(mut self, sort_type: ReportSortType) -> Self {
+        self.sort_type = Some(sort_type);
+        self
+    }
+}
 /// The descriptor of [`ReportGrouping`].
 pub(crate) static REPORT_GROUPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7249,6 +9830,42 @@ pub struct ReportHierarchyScopeBinding {
     pub hierarchy_node_api_name: Option<String>,
     #[serde(rename = "scopeType")]
     pub scope_type: ReportHierarchyScopeType,
+}
+#[cfg(feature = "builders")]
+impl ReportHierarchyScopeBinding {
+    /// Returns a `ReportHierarchyScopeBinding` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        hierarchy_api_name: impl Into<String>,
+        scope_type: ReportHierarchyScopeType,
+    ) -> Self {
+        Self {
+            hierarchy_api_name: hierarchy_api_name.into(),
+            hierarchy_node_api_name: None,
+            scope_type,
+        }
+    }
+    /// Sets `hierarchyApiName`.
+    #[must_use]
+    pub fn with_hierarchy_api_name(mut self, hierarchy_api_name: impl Into<String>) -> Self {
+        self.hierarchy_api_name = hierarchy_api_name.into();
+        self
+    }
+    /// Sets `hierarchyNodeApiName`.
+    #[must_use]
+    pub fn with_hierarchy_node_api_name(
+        mut self,
+        hierarchy_node_api_name: impl Into<String>,
+    ) -> Self {
+        self.hierarchy_node_api_name = Some(hierarchy_node_api_name.into());
+        self
+    }
+    /// Sets `scopeType`.
+    #[must_use]
+    pub fn with_scope_type(mut self, scope_type: ReportHierarchyScopeType) -> Self {
+        self.scope_type = scope_type;
+        self
+    }
 }
 /// The descriptor of [`ReportHierarchyScopeBinding`].
 pub(crate) static REPORT_HIERARCHY_SCOPE_BINDING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7373,6 +9990,20 @@ pub struct ReportHistoricalSelector {
     #[serde(rename = "snapshot", default)]
     pub snapshot: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl ReportHistoricalSelector {
+    /// Returns a `ReportHistoricalSelector` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `snapshot`.
+    #[must_use]
+    pub fn with_snapshot(mut self, snapshot: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.snapshot.extend(snapshot.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`ReportHistoricalSelector`].
 pub(crate) static REPORT_HISTORICAL_SELECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7406,6 +10037,29 @@ pub struct ReportLayoutSection {
     pub columns: Vec<ReportTypeColumn>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl ReportLayoutSection {
+    /// Returns a `ReportLayoutSection` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            columns: Vec::new(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Adds to `columns`.
+    #[must_use]
+    pub fn with_columns(mut self, columns: impl IntoIterator<Item = ReportTypeColumn>) -> Self {
+        self.columns.extend(columns);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`ReportLayoutSection`].
 pub(crate) static REPORT_LAYOUT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7455,6 +10109,29 @@ pub struct ReportParam {
     pub name: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl ReportParam {
+    /// Returns a `ReportParam` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`ReportParam`].
 pub(crate) static REPORT_PARAM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7572,6 +10249,43 @@ pub struct ReportTimeFrameFilter {
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
     pub start_date: Option<crate::temporal_value::TemporalValue>,
 }
+#[cfg(feature = "builders")]
+impl ReportTimeFrameFilter {
+    /// Returns a `ReportTimeFrameFilter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(date_column: impl Into<String>, interval: UserDateInterval) -> Self {
+        Self {
+            date_column: date_column.into(),
+            end_date: None,
+            interval,
+            start_date: None,
+        }
+    }
+    /// Sets `dateColumn`.
+    #[must_use]
+    pub fn with_date_column(mut self, date_column: impl Into<String>) -> Self {
+        self.date_column = date_column.into();
+        self
+    }
+    /// Sets `endDate`.
+    #[must_use]
+    pub fn with_end_date(mut self, end_date: crate::temporal_value::TemporalValue) -> Self {
+        self.end_date = Some(end_date);
+        self
+    }
+    /// Sets `interval`.
+    #[must_use]
+    pub fn with_interval(mut self, interval: UserDateInterval) -> Self {
+        self.interval = interval;
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: crate::temporal_value::TemporalValue) -> Self {
+        self.start_date = Some(start_date);
+        self
+    }
+}
 /// The descriptor of [`ReportTimeFrameFilter`].
 pub(crate) static REPORT_TIME_FRAME_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7678,6 +10392,81 @@ pub struct ReportType {
     pub label: String,
     #[serde(rename = "sections", default)]
     pub sections: Vec<ReportLayoutSection>,
+}
+#[cfg(feature = "builders")]
+impl ReportType {
+    /// Returns a `ReportType` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            autogenerated: None,
+            base_object: None,
+            category: None,
+            deployed: false,
+            description: None,
+            join: None,
+            label: label.into(),
+            sections: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `autogenerated`.
+    #[must_use]
+    pub fn with_autogenerated(mut self, autogenerated: bool) -> Self {
+        self.autogenerated = Some(autogenerated);
+        self
+    }
+    /// Sets `baseObject`.
+    #[must_use]
+    pub fn with_base_object(mut self, base_object: crate::text::ObjectName) -> Self {
+        self.base_object = Some(base_object);
+        self
+    }
+    /// Sets `category`.
+    #[must_use]
+    pub fn with_category(mut self, category: ReportTypeCategory) -> Self {
+        self.category = Some(category);
+        self
+    }
+    /// Sets `deployed`.
+    #[must_use]
+    pub fn with_deployed(mut self, deployed: bool) -> Self {
+        self.deployed = deployed;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `join`.
+    #[must_use]
+    pub fn with_join(mut self, join: ObjectRelationship) -> Self {
+        self.join = Some(join);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `sections`.
+    #[must_use]
+    pub fn with_sections(
+        mut self,
+        sections: impl IntoIterator<Item = ReportLayoutSection>,
+    ) -> Self {
+        self.sections.extend(sections);
+        self
+    }
 }
 /// The descriptor of [`ReportType`].
 pub(crate) static REPORT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7971,6 +10760,43 @@ pub struct ReportTypeColumn {
     pub field: String,
     #[serde(rename = "table", default)]
     pub table: String,
+}
+#[cfg(feature = "builders")]
+impl ReportTypeColumn {
+    /// Returns a `ReportTypeColumn` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(field: impl Into<String>, table: impl Into<String>) -> Self {
+        Self {
+            checked_by_default: false,
+            display_name_override: None,
+            field: field.into(),
+            table: table.into(),
+        }
+    }
+    /// Sets `checkedByDefault`.
+    #[must_use]
+    pub fn with_checked_by_default(mut self, checked_by_default: bool) -> Self {
+        self.checked_by_default = checked_by_default;
+        self
+    }
+    /// Sets `displayNameOverride`.
+    #[must_use]
+    pub fn with_display_name_override(mut self, display_name_override: impl Into<String>) -> Self {
+        self.display_name_override = Some(display_name_override.into());
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `table`.
+    #[must_use]
+    pub fn with_table(mut self, table: impl Into<String>) -> Self {
+        self.table = table.into();
+        self
+    }
 }
 /// The descriptor of [`ReportTypeColumn`].
 pub(crate) static REPORT_TYPE_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =

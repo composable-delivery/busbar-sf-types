@@ -15,6 +15,47 @@ pub struct DgtAssetMgmtProvider {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl DgtAssetMgmtProvider {
+    /// Returns a `DgtAssetMgmtProvider` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        icon: impl Into<String>,
+        label: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            icon: icon.into(),
+            label: label.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `icon`.
+    #[must_use]
+    pub fn with_icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = icon.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`DgtAssetMgmtProvider`].
 pub(crate) static DGT_ASSET_MGMT_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -106,6 +147,60 @@ pub struct DgtAssetMgmtPrvdLghtCpnt {
     pub master_label: String,
     #[serde(rename = "type")]
     pub r#type: DgtAssetMgmtPrvdLghtCpntType,
+}
+#[cfg(feature = "builders")]
+impl DgtAssetMgmtPrvdLghtCpnt {
+    /// Returns a `DgtAssetMgmtPrvdLghtCpnt` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        dgt_asset_mgmt_provider: impl Into<String>,
+        master_label: impl Into<String>,
+        r#type: DgtAssetMgmtPrvdLghtCpntType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            dgt_asset_mgmt_provider: dgt_asset_mgmt_provider.into(),
+            lightning_component_bundle: None,
+            master_label: master_label.into(),
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dgtAssetMgmtProvider`.
+    #[must_use]
+    pub fn with_dgt_asset_mgmt_provider(
+        mut self,
+        dgt_asset_mgmt_provider: impl Into<String>,
+    ) -> Self {
+        self.dgt_asset_mgmt_provider = dgt_asset_mgmt_provider.into();
+        self
+    }
+    /// Sets `lightningComponentBundle`.
+    #[must_use]
+    pub fn with_lightning_component_bundle(
+        mut self,
+        lightning_component_bundle: impl Into<String>,
+    ) -> Self {
+        self.lightning_component_bundle = Some(lightning_component_bundle.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DgtAssetMgmtPrvdLghtCpntType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`DgtAssetMgmtPrvdLghtCpnt`].
 pub(crate) static DGT_ASSET_MGMT_PRVD_LGHT_CPNT_DESCRIPTOR: crate::descriptor::TypeDescriptor =

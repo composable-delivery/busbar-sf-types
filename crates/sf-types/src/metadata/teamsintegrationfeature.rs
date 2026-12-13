@@ -181,6 +181,89 @@ pub struct SrvcMgmtObjCollabAppCnfg {
     #[serde(rename = "targetApplication", default)]
     pub target_application: String,
 }
+#[cfg(feature = "builders")]
+impl SrvcMgmtObjCollabAppCnfg {
+    /// Returns a `SrvcMgmtObjCollabAppCnfg` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        collab_application: SrvcMgmtCollabAppChannelType,
+        master_label: impl Into<String>,
+        reference_object: SrvcMgmtCollabAppRefObjType,
+        target_application: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            collab_application,
+            is_active: false,
+            is_protected: None,
+            master_label: master_label.into(),
+            ref_obj_rec_page_layout: None,
+            ref_obj_record_type: None,
+            reference_object,
+            target_application: target_application.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `collabApplication`.
+    #[must_use]
+    pub fn with_collab_application(
+        mut self,
+        collab_application: SrvcMgmtCollabAppChannelType,
+    ) -> Self {
+        self.collab_application = collab_application;
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `refObjRecPageLayout`.
+    #[must_use]
+    pub fn with_ref_obj_rec_page_layout(
+        mut self,
+        ref_obj_rec_page_layout: impl Into<String>,
+    ) -> Self {
+        self.ref_obj_rec_page_layout = Some(ref_obj_rec_page_layout.into());
+        self
+    }
+    /// Sets `refObjRecordType`.
+    #[must_use]
+    pub fn with_ref_obj_record_type(mut self, ref_obj_record_type: impl Into<String>) -> Self {
+        self.ref_obj_record_type = Some(ref_obj_record_type.into());
+        self
+    }
+    /// Sets `referenceObject`.
+    #[must_use]
+    pub fn with_reference_object(mut self, reference_object: SrvcMgmtCollabAppRefObjType) -> Self {
+        self.reference_object = reference_object;
+        self
+    }
+    /// Sets `targetApplication`.
+    #[must_use]
+    pub fn with_target_application(mut self, target_application: impl Into<String>) -> Self {
+        self.target_application = target_application.into();
+        self
+    }
+}
 /// The descriptor of [`SrvcMgmtObjCollabAppCnfg`].
 pub(crate) static SRVC_MGMT_OBJ_COLLAB_APP_CNFG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

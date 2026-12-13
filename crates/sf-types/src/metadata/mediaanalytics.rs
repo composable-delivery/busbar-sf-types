@@ -16,6 +16,26 @@ pub struct OpportunityScoreSettings {
     )]
     pub enable_opportunity_scoring: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl OpportunityScoreSettings {
+    /// Returns a `OpportunityScoreSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableOpportunityScoring`.
+    #[must_use]
+    pub fn with_enable_opportunity_scoring(mut self, enable_opportunity_scoring: bool) -> Self {
+        self.enable_opportunity_scoring = Some(enable_opportunity_scoring);
+        self
+    }
+}
 /// The descriptor of [`OpportunityScoreSettings`].
 pub(crate) static OPPORTUNITY_SCORE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -91,6 +111,50 @@ pub struct PipelineInspMetricConfig {
     pub master_label: String,
     #[serde(rename = "metric")]
     pub metric: PipelineInspectionMetric,
+}
+#[cfg(feature = "builders")]
+impl PipelineInspMetricConfig {
+    /// Returns a `PipelineInspMetricConfig` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, metric: PipelineInspectionMetric) -> Self {
+        Self {
+            full_name: None,
+            is_cumulative: false,
+            is_protected: None,
+            master_label: master_label.into(),
+            metric,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isCumulative`.
+    #[must_use]
+    pub fn with_is_cumulative(mut self, is_cumulative: bool) -> Self {
+        self.is_cumulative = is_cumulative;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `metric`.
+    #[must_use]
+    pub fn with_metric(mut self, metric: PipelineInspectionMetric) -> Self {
+        self.metric = metric;
+        self
+    }
 }
 /// The descriptor of [`PipelineInspMetricConfig`].
 pub(crate) static PIPELINE_INSP_METRIC_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =

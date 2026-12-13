@@ -21,6 +21,53 @@ pub struct BrandingSet {
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl BrandingSet {
+    /// Returns a `BrandingSet` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            branding_set_property: Vec::new(),
+            description: None,
+            master_label: master_label.into(),
+            r#type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `brandingSetProperty`.
+    #[must_use]
+    pub fn with_branding_set_property(
+        mut self,
+        branding_set_property: impl IntoIterator<Item = BrandingSetProperty>,
+    ) -> Self {
+        self.branding_set_property.extend(branding_set_property);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = Some(r#type.into());
+        self
+    }
+}
 /// The descriptor of [`BrandingSet`].
 pub(crate) static BRANDING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -114,6 +161,29 @@ pub struct BrandingSetProperty {
     )]
     pub property_value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl BrandingSetProperty {
+    /// Returns a `BrandingSetProperty` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(property_name: impl Into<String>) -> Self {
+        Self {
+            property_name: property_name.into(),
+            property_value: None,
+        }
+    }
+    /// Sets `propertyName`.
+    #[must_use]
+    pub fn with_property_name(mut self, property_name: impl Into<String>) -> Self {
+        self.property_name = property_name.into();
+        self
+    }
+    /// Sets `propertyValue`.
+    #[must_use]
+    pub fn with_property_value(mut self, property_value: impl Into<String>) -> Self {
+        self.property_value = Some(property_value.into());
+        self
+    }
+}
 /// The descriptor of [`BrandingSetProperty`].
 pub(crate) static BRANDING_SET_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -162,6 +232,29 @@ pub struct ChatterAnswersReputationLevel {
     pub name: String,
     #[serde(rename = "value", default)]
     pub value: i32,
+}
+#[cfg(feature = "builders")]
+impl ChatterAnswersReputationLevel {
+    /// Returns a `ChatterAnswersReputationLevel` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, value: i32) -> Self {
+        Self {
+            name: name.into(),
+            value,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: i32) -> Self {
+        self.value = value;
+        self
+    }
 }
 /// The descriptor of [`ChatterAnswersReputationLevel`].
 pub(crate) static CHATTER_ANSWERS_REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -293,6 +386,116 @@ pub struct Community {
     pub show_in_portal: Option<bool>,
     #[serde(rename = "site", default, skip_serializing_if = "Option::is_none")]
     pub site: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl Community {
+    /// Returns a `Community` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = Some(active);
+        self
+    }
+    /// Sets `chatterAnswersFacebookSsoUrl`.
+    #[must_use]
+    pub fn with_chatter_answers_facebook_sso_url(
+        mut self,
+        chatter_answers_facebook_sso_url: impl Into<String>,
+    ) -> Self {
+        self.chatter_answers_facebook_sso_url = Some(chatter_answers_facebook_sso_url.into());
+        self
+    }
+    /// Sets `communityFeedPage`.
+    #[must_use]
+    pub fn with_community_feed_page(mut self, community_feed_page: impl Into<String>) -> Self {
+        self.community_feed_page = Some(community_feed_page.into());
+        self
+    }
+    /// Sets `dataCategoryName`.
+    #[must_use]
+    pub fn with_data_category_name(mut self, data_category_name: impl Into<String>) -> Self {
+        self.data_category_name = Some(data_category_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `emailFooterDocument`.
+    #[must_use]
+    pub fn with_email_footer_document(mut self, email_footer_document: impl Into<String>) -> Self {
+        self.email_footer_document = Some(email_footer_document.into());
+        self
+    }
+    /// Sets `emailHeaderDocument`.
+    #[must_use]
+    pub fn with_email_header_document(mut self, email_header_document: impl Into<String>) -> Self {
+        self.email_header_document = Some(email_header_document.into());
+        self
+    }
+    /// Sets `emailNotificationUrl`.
+    #[must_use]
+    pub fn with_email_notification_url(
+        mut self,
+        email_notification_url: impl Into<String>,
+    ) -> Self {
+        self.email_notification_url = Some(email_notification_url.into());
+        self
+    }
+    /// Sets `enableChatterAnswers`.
+    #[must_use]
+    pub fn with_enable_chatter_answers(mut self, enable_chatter_answers: bool) -> Self {
+        self.enable_chatter_answers = Some(enable_chatter_answers);
+        self
+    }
+    /// Sets `enablePrivateQuestions`.
+    #[must_use]
+    pub fn with_enable_private_questions(mut self, enable_private_questions: bool) -> Self {
+        self.enable_private_questions = Some(enable_private_questions);
+        self
+    }
+    /// Sets `expertsGroup`.
+    #[must_use]
+    pub fn with_experts_group(mut self, experts_group: impl Into<String>) -> Self {
+        self.experts_group = Some(experts_group.into());
+        self
+    }
+    /// Sets `portal`.
+    #[must_use]
+    pub fn with_portal(mut self, portal: impl Into<String>) -> Self {
+        self.portal = Some(portal.into());
+        self
+    }
+    /// Sets `reputationLevels`.
+    #[must_use]
+    pub fn with_reputation_levels(mut self, reputation_levels: ReputationLevels) -> Self {
+        self.reputation_levels = Some(reputation_levels);
+        self
+    }
+    /// Sets `showInPortal`.
+    #[must_use]
+    pub fn with_show_in_portal(mut self, show_in_portal: bool) -> Self {
+        self.show_in_portal = Some(show_in_portal);
+        self
+    }
+    /// Sets `site`.
+    #[must_use]
+    pub fn with_site(mut self, site: impl Into<String>) -> Self {
+        self.site = Some(site.into());
+        self
+    }
 }
 /// The descriptor of [`Community`].
 pub(crate) static COMMUNITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -726,6 +929,411 @@ pub struct CustomSite {
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_guest_payments_api: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl CustomSite {
+    /// Returns a `CustomSite` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        index_page: impl Into<String>,
+        master_label: impl Into<String>,
+        site_type: crate::common::SiteType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            active: false,
+            allow_home_page: false,
+            allow_standard_answers_pages: None,
+            allow_standard_ideas_pages: false,
+            allow_standard_lookups: false,
+            allow_standard_portal_pages: false,
+            allow_standard_search: false,
+            analytics_tracking_code: None,
+            authorization_required_page: None,
+            bandwidth_exceeded_page: None,
+            browser_xss_protection: false,
+            cache_public_visualforce_pages_in_proxy_servers: None,
+            change_password_page: None,
+            chatter_answers_forgot_password_confirm_page: None,
+            chatter_answers_forgot_password_page: None,
+            chatter_answers_help_page: None,
+            chatter_answers_login_page: None,
+            chatter_answers_registration_page: None,
+            clickjack_protection_level: None,
+            content_sniffing_protection: false,
+            custom_web_addresses: Vec::new(),
+            description: None,
+            enable_aura_requests: None,
+            favorite_icon: None,
+            file_not_found_page: None,
+            forgot_password_page: None,
+            generic_error_page: None,
+            guest_profile: None,
+            in_maintenance_page: None,
+            inactive_index_page: None,
+            index_page: index_page.into(),
+            master_label: master_label.into(),
+            my_profile_page: None,
+            portal: None,
+            redirect_to_custom_domain: None,
+            referrer_policy_origin_when_cross_origin: false,
+            robots_txt_page: None,
+            self_reg_page: None,
+            server_is_down: None,
+            site_admin: None,
+            site_guest_record_default_owner: None,
+            site_iframe_white_list_urls: Vec::new(),
+            site_redirect_mappings: Vec::new(),
+            site_template: None,
+            site_type,
+            subdomain: None,
+            url_path_prefix: None,
+            allow_guest_payments_api: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `allowHomePage`.
+    #[must_use]
+    pub fn with_allow_home_page(mut self, allow_home_page: bool) -> Self {
+        self.allow_home_page = allow_home_page;
+        self
+    }
+    /// Sets `allowStandardAnswersPages`.
+    #[must_use]
+    pub fn with_allow_standard_answers_pages(mut self, allow_standard_answers_pages: bool) -> Self {
+        self.allow_standard_answers_pages = Some(allow_standard_answers_pages);
+        self
+    }
+    /// Sets `allowStandardIdeasPages`.
+    #[must_use]
+    pub fn with_allow_standard_ideas_pages(mut self, allow_standard_ideas_pages: bool) -> Self {
+        self.allow_standard_ideas_pages = allow_standard_ideas_pages;
+        self
+    }
+    /// Sets `allowStandardLookups`.
+    #[must_use]
+    pub fn with_allow_standard_lookups(mut self, allow_standard_lookups: bool) -> Self {
+        self.allow_standard_lookups = allow_standard_lookups;
+        self
+    }
+    /// Sets `allowStandardPortalPages`.
+    #[must_use]
+    pub fn with_allow_standard_portal_pages(mut self, allow_standard_portal_pages: bool) -> Self {
+        self.allow_standard_portal_pages = allow_standard_portal_pages;
+        self
+    }
+    /// Sets `allowStandardSearch`.
+    #[must_use]
+    pub fn with_allow_standard_search(mut self, allow_standard_search: bool) -> Self {
+        self.allow_standard_search = allow_standard_search;
+        self
+    }
+    /// Sets `analyticsTrackingCode`.
+    #[must_use]
+    pub fn with_analytics_tracking_code(
+        mut self,
+        analytics_tracking_code: impl Into<String>,
+    ) -> Self {
+        self.analytics_tracking_code = Some(analytics_tracking_code.into());
+        self
+    }
+    /// Sets `authorizationRequiredPage`.
+    #[must_use]
+    pub fn with_authorization_required_page(
+        mut self,
+        authorization_required_page: impl Into<String>,
+    ) -> Self {
+        self.authorization_required_page = Some(authorization_required_page.into());
+        self
+    }
+    /// Sets `bandwidthExceededPage`.
+    #[must_use]
+    pub fn with_bandwidth_exceeded_page(
+        mut self,
+        bandwidth_exceeded_page: impl Into<String>,
+    ) -> Self {
+        self.bandwidth_exceeded_page = Some(bandwidth_exceeded_page.into());
+        self
+    }
+    /// Sets `browserXssProtection`.
+    #[must_use]
+    pub fn with_browser_xss_protection(mut self, browser_xss_protection: bool) -> Self {
+        self.browser_xss_protection = browser_xss_protection;
+        self
+    }
+    /// Sets `cachePublicVisualforcePagesInProxyServers`.
+    #[must_use]
+    pub fn with_cache_public_visualforce_pages_in_proxy_servers(
+        mut self,
+        cache_public_visualforce_pages_in_proxy_servers: bool,
+    ) -> Self {
+        self.cache_public_visualforce_pages_in_proxy_servers =
+            Some(cache_public_visualforce_pages_in_proxy_servers);
+        self
+    }
+    /// Sets `changePasswordPage`.
+    #[must_use]
+    pub fn with_change_password_page(mut self, change_password_page: impl Into<String>) -> Self {
+        self.change_password_page = Some(change_password_page.into());
+        self
+    }
+    /// Sets `chatterAnswersForgotPasswordConfirmPage`.
+    #[must_use]
+    pub fn with_chatter_answers_forgot_password_confirm_page(
+        mut self,
+        chatter_answers_forgot_password_confirm_page: impl Into<String>,
+    ) -> Self {
+        self.chatter_answers_forgot_password_confirm_page =
+            Some(chatter_answers_forgot_password_confirm_page.into());
+        self
+    }
+    /// Sets `chatterAnswersForgotPasswordPage`.
+    #[must_use]
+    pub fn with_chatter_answers_forgot_password_page(
+        mut self,
+        chatter_answers_forgot_password_page: impl Into<String>,
+    ) -> Self {
+        self.chatter_answers_forgot_password_page =
+            Some(chatter_answers_forgot_password_page.into());
+        self
+    }
+    /// Sets `chatterAnswersHelpPage`.
+    #[must_use]
+    pub fn with_chatter_answers_help_page(
+        mut self,
+        chatter_answers_help_page: impl Into<String>,
+    ) -> Self {
+        self.chatter_answers_help_page = Some(chatter_answers_help_page.into());
+        self
+    }
+    /// Sets `chatterAnswersLoginPage`.
+    #[must_use]
+    pub fn with_chatter_answers_login_page(
+        mut self,
+        chatter_answers_login_page: impl Into<String>,
+    ) -> Self {
+        self.chatter_answers_login_page = Some(chatter_answers_login_page.into());
+        self
+    }
+    /// Sets `chatterAnswersRegistrationPage`.
+    #[must_use]
+    pub fn with_chatter_answers_registration_page(
+        mut self,
+        chatter_answers_registration_page: impl Into<String>,
+    ) -> Self {
+        self.chatter_answers_registration_page = Some(chatter_answers_registration_page.into());
+        self
+    }
+    /// Sets `clickjackProtectionLevel`.
+    #[must_use]
+    pub fn with_clickjack_protection_level(
+        mut self,
+        clickjack_protection_level: SiteClickjackProtectionLevel,
+    ) -> Self {
+        self.clickjack_protection_level = Some(clickjack_protection_level);
+        self
+    }
+    /// Sets `contentSniffingProtection`.
+    #[must_use]
+    pub fn with_content_sniffing_protection(mut self, content_sniffing_protection: bool) -> Self {
+        self.content_sniffing_protection = content_sniffing_protection;
+        self
+    }
+    /// Adds to `customWebAddresses`.
+    #[must_use]
+    pub fn with_custom_web_addresses(
+        mut self,
+        custom_web_addresses: impl IntoIterator<Item = SiteWebAddress>,
+    ) -> Self {
+        self.custom_web_addresses.extend(custom_web_addresses);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `enableAuraRequests`.
+    #[must_use]
+    pub fn with_enable_aura_requests(mut self, enable_aura_requests: bool) -> Self {
+        self.enable_aura_requests = Some(enable_aura_requests);
+        self
+    }
+    /// Sets `favoriteIcon`.
+    #[must_use]
+    pub fn with_favorite_icon(mut self, favorite_icon: impl Into<String>) -> Self {
+        self.favorite_icon = Some(favorite_icon.into());
+        self
+    }
+    /// Sets `fileNotFoundPage`.
+    #[must_use]
+    pub fn with_file_not_found_page(mut self, file_not_found_page: impl Into<String>) -> Self {
+        self.file_not_found_page = Some(file_not_found_page.into());
+        self
+    }
+    /// Sets `forgotPasswordPage`.
+    #[must_use]
+    pub fn with_forgot_password_page(mut self, forgot_password_page: impl Into<String>) -> Self {
+        self.forgot_password_page = Some(forgot_password_page.into());
+        self
+    }
+    /// Sets `genericErrorPage`.
+    #[must_use]
+    pub fn with_generic_error_page(mut self, generic_error_page: impl Into<String>) -> Self {
+        self.generic_error_page = Some(generic_error_page.into());
+        self
+    }
+    /// Sets `guestProfile`.
+    #[must_use]
+    pub fn with_guest_profile(mut self, guest_profile: impl Into<String>) -> Self {
+        self.guest_profile = Some(guest_profile.into());
+        self
+    }
+    /// Sets `inMaintenancePage`.
+    #[must_use]
+    pub fn with_in_maintenance_page(mut self, in_maintenance_page: impl Into<String>) -> Self {
+        self.in_maintenance_page = Some(in_maintenance_page.into());
+        self
+    }
+    /// Sets `inactiveIndexPage`.
+    #[must_use]
+    pub fn with_inactive_index_page(mut self, inactive_index_page: impl Into<String>) -> Self {
+        self.inactive_index_page = Some(inactive_index_page.into());
+        self
+    }
+    /// Sets `indexPage`.
+    #[must_use]
+    pub fn with_index_page(mut self, index_page: impl Into<String>) -> Self {
+        self.index_page = index_page.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `myProfilePage`.
+    #[must_use]
+    pub fn with_my_profile_page(mut self, my_profile_page: impl Into<String>) -> Self {
+        self.my_profile_page = Some(my_profile_page.into());
+        self
+    }
+    /// Sets `portal`.
+    #[must_use]
+    pub fn with_portal(mut self, portal: impl Into<String>) -> Self {
+        self.portal = Some(portal.into());
+        self
+    }
+    /// Sets `redirectToCustomDomain`.
+    #[must_use]
+    pub fn with_redirect_to_custom_domain(mut self, redirect_to_custom_domain: bool) -> Self {
+        self.redirect_to_custom_domain = Some(redirect_to_custom_domain);
+        self
+    }
+    /// Sets `referrerPolicyOriginWhenCrossOrigin`.
+    #[must_use]
+    pub fn with_referrer_policy_origin_when_cross_origin(
+        mut self,
+        referrer_policy_origin_when_cross_origin: bool,
+    ) -> Self {
+        self.referrer_policy_origin_when_cross_origin = referrer_policy_origin_when_cross_origin;
+        self
+    }
+    /// Sets `robotsTxtPage`.
+    #[must_use]
+    pub fn with_robots_txt_page(mut self, robots_txt_page: impl Into<String>) -> Self {
+        self.robots_txt_page = Some(robots_txt_page.into());
+        self
+    }
+    /// Sets `selfRegPage`.
+    #[must_use]
+    pub fn with_self_reg_page(mut self, self_reg_page: impl Into<String>) -> Self {
+        self.self_reg_page = Some(self_reg_page.into());
+        self
+    }
+    /// Sets `serverIsDown`.
+    #[must_use]
+    pub fn with_server_is_down(mut self, server_is_down: impl Into<String>) -> Self {
+        self.server_is_down = Some(server_is_down.into());
+        self
+    }
+    /// Sets `siteAdmin`.
+    #[must_use]
+    pub fn with_site_admin(mut self, site_admin: impl Into<String>) -> Self {
+        self.site_admin = Some(site_admin.into());
+        self
+    }
+    /// Sets `siteGuestRecordDefaultOwner`.
+    #[must_use]
+    pub fn with_site_guest_record_default_owner(
+        mut self,
+        site_guest_record_default_owner: impl Into<String>,
+    ) -> Self {
+        self.site_guest_record_default_owner = Some(site_guest_record_default_owner.into());
+        self
+    }
+    /// Adds to `siteIframeWhiteListUrls`.
+    #[must_use]
+    pub fn with_site_iframe_white_list_urls(
+        mut self,
+        site_iframe_white_list_urls: impl IntoIterator<Item = SiteIframeWhiteListUrl>,
+    ) -> Self {
+        self.site_iframe_white_list_urls
+            .extend(site_iframe_white_list_urls);
+        self
+    }
+    /// Adds to `siteRedirectMappings`.
+    #[must_use]
+    pub fn with_site_redirect_mappings(
+        mut self,
+        site_redirect_mappings: impl IntoIterator<Item = SiteRedirectMapping>,
+    ) -> Self {
+        self.site_redirect_mappings.extend(site_redirect_mappings);
+        self
+    }
+    /// Sets `siteTemplate`.
+    #[must_use]
+    pub fn with_site_template(mut self, site_template: impl Into<String>) -> Self {
+        self.site_template = Some(site_template.into());
+        self
+    }
+    /// Sets `siteType`.
+    #[must_use]
+    pub fn with_site_type(mut self, site_type: crate::common::SiteType) -> Self {
+        self.site_type = site_type;
+        self
+    }
+    /// Sets `subdomain`.
+    #[must_use]
+    pub fn with_subdomain(mut self, subdomain: impl Into<String>) -> Self {
+        self.subdomain = Some(subdomain.into());
+        self
+    }
+    /// Sets `urlPathPrefix`.
+    #[must_use]
+    pub fn with_url_path_prefix(mut self, url_path_prefix: impl Into<String>) -> Self {
+        self.url_path_prefix = Some(url_path_prefix.into());
+        self
+    }
+    /// Sets `allowGuestPaymentsApi`.
+    #[must_use]
+    pub fn with_allow_guest_payments_api(mut self, allow_guest_payments_api: bool) -> Self {
+        self.allow_guest_payments_api = Some(allow_guest_payments_api);
+        self
+    }
 }
 /// The descriptor of [`CustomSite`].
 pub(crate) static CUSTOM_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1304,6 +1912,47 @@ pub struct ExperienceContainer {
     #[serde(rename = "type")]
     pub r#type: ExperienceContainerType,
 }
+#[cfg(feature = "builders")]
+impl ExperienceContainer {
+    /// Returns a `ExperienceContainer` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        space: impl Into<String>,
+        r#type: ExperienceContainerType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            master_label: master_label.into(),
+            space: space.into(),
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `space`.
+    #[must_use]
+    pub fn with_space(mut self, space: impl Into<String>) -> Self {
+        self.space = space.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ExperienceContainerType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`ExperienceContainer`].
 pub(crate) static EXPERIENCE_CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1482,6 +2131,46 @@ pub struct ExperiencePropertyTypeBundle {
     #[serde(rename = "resources", default)]
     pub resources: Vec<ExperiencePropertyTypeBundleResource>,
 }
+#[cfg(feature = "builders")]
+impl ExperiencePropertyTypeBundle {
+    /// Returns a `ExperiencePropertyTypeBundle` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            master_label: master_label.into(),
+            resources: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `resources`.
+    #[must_use]
+    pub fn with_resources(
+        mut self,
+        resources: impl IntoIterator<Item = ExperiencePropertyTypeBundleResource>,
+    ) -> Self {
+        self.resources.extend(resources);
+        self
+    }
+}
 /// The descriptor of [`ExperiencePropertyTypeBundle`].
 pub(crate) static EXPERIENCE_PROPERTY_TYPE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1563,6 +2252,40 @@ pub struct ExperiencePropertyTypeBundleResource {
     #[serde(rename = "source", default)]
     pub source: String,
 }
+#[cfg(feature = "builders")]
+impl ExperiencePropertyTypeBundleResource {
+    /// Returns a `ExperiencePropertyTypeBundleResource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        file_name: impl Into<String>,
+        file_path: impl Into<String>,
+        source: impl Into<String>,
+    ) -> Self {
+        Self {
+            file_name: file_name.into(),
+            file_path: file_path.into(),
+            source: source.into(),
+        }
+    }
+    /// Sets `fileName`.
+    #[must_use]
+    pub fn with_file_name(mut self, file_name: impl Into<String>) -> Self {
+        self.file_name = file_name.into();
+        self
+    }
+    /// Sets `filePath`.
+    #[must_use]
+    pub fn with_file_path(mut self, file_path: impl Into<String>) -> Self {
+        self.file_path = file_path.into();
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = source.into();
+        self
+    }
+}
 /// The descriptor of [`ExperiencePropertyTypeBundleResource`].
 pub(crate) static EXPERIENCE_PROPERTY_TYPE_BUNDLE_RESOURCE_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1616,6 +2339,29 @@ pub struct IdeaReputationLevel {
     pub name: String,
     #[serde(rename = "value", default)]
     pub value: i32,
+}
+#[cfg(feature = "builders")]
+impl IdeaReputationLevel {
+    /// Returns a `IdeaReputationLevel` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, value: i32) -> Self {
+        Self {
+            name: name.into(),
+            value,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: i32) -> Self {
+        self.value = value;
+        self
+    }
 }
 /// The descriptor of [`IdeaReputationLevel`].
 pub(crate) static IDEA_REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1742,6 +2488,159 @@ pub struct NetworkBranding {
     pub zeronary_color: String,
     #[serde(rename = "zeronaryComplementColor", default)]
     pub zeronary_complement_color: String,
+}
+#[cfg(feature = "builders")]
+impl NetworkBranding {
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `loginBackgroundImageUrl`.
+    #[must_use]
+    pub fn with_login_background_image_url(
+        mut self,
+        login_background_image_url: impl Into<String>,
+    ) -> Self {
+        self.login_background_image_url = Some(login_background_image_url.into());
+        self
+    }
+    /// Sets `loginFooterText`.
+    #[must_use]
+    pub fn with_login_footer_text(mut self, login_footer_text: impl Into<String>) -> Self {
+        self.login_footer_text = Some(login_footer_text.into());
+        self
+    }
+    /// Sets `loginLogo`.
+    #[must_use]
+    pub fn with_login_logo(mut self, login_logo: impl Into<String>) -> Self {
+        self.login_logo = Some(login_logo.into());
+        self
+    }
+    /// Sets `loginLogoName`.
+    #[must_use]
+    pub fn with_login_logo_name(mut self, login_logo_name: impl Into<String>) -> Self {
+        self.login_logo_name = Some(login_logo_name.into());
+        self
+    }
+    /// Sets `loginPrimaryColor`.
+    #[must_use]
+    pub fn with_login_primary_color(mut self, login_primary_color: impl Into<String>) -> Self {
+        self.login_primary_color = Some(login_primary_color.into());
+        self
+    }
+    /// Sets `loginQuaternaryColor`.
+    #[must_use]
+    pub fn with_login_quaternary_color(
+        mut self,
+        login_quaternary_color: impl Into<String>,
+    ) -> Self {
+        self.login_quaternary_color = Some(login_quaternary_color.into());
+        self
+    }
+    /// Sets `loginRightFrameUrl`.
+    #[must_use]
+    pub fn with_login_right_frame_url(mut self, login_right_frame_url: impl Into<String>) -> Self {
+        self.login_right_frame_url = Some(login_right_frame_url.into());
+        self
+    }
+    /// Sets `network`.
+    #[must_use]
+    pub fn with_network(mut self, network: impl Into<String>) -> Self {
+        self.network = Some(network.into());
+        self
+    }
+    /// Sets `pageFooter`.
+    #[must_use]
+    pub fn with_page_footer(mut self, page_footer: impl Into<String>) -> Self {
+        self.page_footer = Some(page_footer.into());
+        self
+    }
+    /// Sets `pageHeader`.
+    #[must_use]
+    pub fn with_page_header(mut self, page_header: impl Into<String>) -> Self {
+        self.page_header = Some(page_header.into());
+        self
+    }
+    /// Sets `primaryColor`.
+    #[must_use]
+    pub fn with_primary_color(mut self, primary_color: impl Into<String>) -> Self {
+        self.primary_color = primary_color.into();
+        self
+    }
+    /// Sets `primaryComplementColor`.
+    #[must_use]
+    pub fn with_primary_complement_color(
+        mut self,
+        primary_complement_color: impl Into<String>,
+    ) -> Self {
+        self.primary_complement_color = primary_complement_color.into();
+        self
+    }
+    /// Sets `quaternaryColor`.
+    #[must_use]
+    pub fn with_quaternary_color(mut self, quaternary_color: impl Into<String>) -> Self {
+        self.quaternary_color = quaternary_color.into();
+        self
+    }
+    /// Sets `quaternaryComplementColor`.
+    #[must_use]
+    pub fn with_quaternary_complement_color(
+        mut self,
+        quaternary_complement_color: impl Into<String>,
+    ) -> Self {
+        self.quaternary_complement_color = quaternary_complement_color.into();
+        self
+    }
+    /// Sets `secondaryColor`.
+    #[must_use]
+    pub fn with_secondary_color(mut self, secondary_color: impl Into<String>) -> Self {
+        self.secondary_color = secondary_color.into();
+        self
+    }
+    /// Sets `staticLogoImageUrl`.
+    #[must_use]
+    pub fn with_static_logo_image_url(mut self, static_logo_image_url: impl Into<String>) -> Self {
+        self.static_logo_image_url = Some(static_logo_image_url.into());
+        self
+    }
+    /// Sets `tertiaryColor`.
+    #[must_use]
+    pub fn with_tertiary_color(mut self, tertiary_color: impl Into<String>) -> Self {
+        self.tertiary_color = tertiary_color.into();
+        self
+    }
+    /// Sets `tertiaryComplementColor`.
+    #[must_use]
+    pub fn with_tertiary_complement_color(
+        mut self,
+        tertiary_complement_color: impl Into<String>,
+    ) -> Self {
+        self.tertiary_complement_color = tertiary_complement_color.into();
+        self
+    }
+    /// Sets `zeronaryColor`.
+    #[must_use]
+    pub fn with_zeronary_color(mut self, zeronary_color: impl Into<String>) -> Self {
+        self.zeronary_color = zeronary_color.into();
+        self
+    }
+    /// Sets `zeronaryComplementColor`.
+    #[must_use]
+    pub fn with_zeronary_complement_color(
+        mut self,
+        zeronary_complement_color: impl Into<String>,
+    ) -> Self {
+        self.zeronary_complement_color = zeronary_complement_color.into();
+        self
+    }
 }
 /// The descriptor of [`NetworkBranding`].
 pub(crate) static NETWORK_BRANDING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2024,6 +2923,33 @@ pub struct ReputationLevels {
     #[serde(rename = "ideaReputationLevels", default)]
     pub idea_reputation_levels: Vec<IdeaReputationLevel>,
 }
+#[cfg(feature = "builders")]
+impl ReputationLevels {
+    /// Returns a `ReputationLevels` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `chatterAnswersReputationLevels`.
+    #[must_use]
+    pub fn with_chatter_answers_reputation_levels(
+        mut self,
+        chatter_answers_reputation_levels: impl IntoIterator<Item = ChatterAnswersReputationLevel>,
+    ) -> Self {
+        self.chatter_answers_reputation_levels
+            .extend(chatter_answers_reputation_levels);
+        self
+    }
+    /// Adds to `ideaReputationLevels`.
+    #[must_use]
+    pub fn with_idea_reputation_levels(
+        mut self,
+        idea_reputation_levels: impl IntoIterator<Item = IdeaReputationLevel>,
+    ) -> Self {
+        self.idea_reputation_levels.extend(idea_reputation_levels);
+        self
+    }
+}
 /// The descriptor of [`ReputationLevels`].
 pub(crate) static REPUTATION_LEVELS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2149,6 +3075,43 @@ pub struct SiteDotCom {
     #[serde(rename = "siteType")]
     pub site_type: crate::common::SiteType,
 }
+#[cfg(feature = "builders")]
+impl SiteDotCom {
+    /// Returns a `SiteDotCom` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, site_type: crate::common::SiteType) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            label: label.into(),
+            site_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `siteType`.
+    #[must_use]
+    pub fn with_site_type(mut self, site_type: crate::common::SiteType) -> Self {
+        self.site_type = site_type;
+        self
+    }
+}
 /// The descriptor of [`SiteDotCom`].
 pub(crate) static SITE_DOT_COM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2229,6 +3192,20 @@ impl crate::component::WithContent for SiteDotCom {
 pub struct SiteIframeWhiteListUrl {
     #[serde(rename = "url", default)]
     pub url: String,
+}
+#[cfg(feature = "builders")]
+impl SiteIframeWhiteListUrl {
+    /// Returns a `SiteIframeWhiteListUrl` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(url: impl Into<String>) -> Self {
+        Self { url: url.into() }
+    }
+    /// Sets `url`.
+    #[must_use]
+    pub fn with_url(mut self, url: impl Into<String>) -> Self {
+        self.url = url.into();
+        self
+    }
 }
 /// The descriptor of [`SiteIframeWhiteListUrl`].
 pub(crate) static SITE_IFRAME_WHITE_LIST_URL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2341,6 +3318,50 @@ pub struct SiteRedirectMapping {
     #[serde(rename = "target", default)]
     pub target: String,
 }
+#[cfg(feature = "builders")]
+impl SiteRedirectMapping {
+    /// Returns a `SiteRedirectMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(action: SiteRedirect, source: impl Into<String>, target: impl Into<String>) -> Self {
+        Self {
+            action,
+            is_active: None,
+            is_dynamic: None,
+            source: source.into(),
+            target: target.into(),
+        }
+    }
+    /// Sets `action`.
+    #[must_use]
+    pub fn with_action(mut self, action: SiteRedirect) -> Self {
+        self.action = action;
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isDynamic`.
+    #[must_use]
+    pub fn with_is_dynamic(mut self, is_dynamic: bool) -> Self {
+        self.is_dynamic = Some(is_dynamic);
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = source.into();
+        self
+    }
+    /// Sets `target`.
+    #[must_use]
+    pub fn with_target(mut self, target: impl Into<String>) -> Self {
+        self.target = target.into();
+        self
+    }
+}
 /// The descriptor of [`SiteRedirectMapping`].
 pub(crate) static SITE_REDIRECT_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2428,6 +3449,36 @@ pub struct SiteWebAddress {
     pub domain_name: String,
     #[serde(rename = "primary", default)]
     pub primary: bool,
+}
+#[cfg(feature = "builders")]
+impl SiteWebAddress {
+    /// Returns a `SiteWebAddress` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(domain_name: impl Into<String>) -> Self {
+        Self {
+            certificate: None,
+            domain_name: domain_name.into(),
+            primary: false,
+        }
+    }
+    /// Sets `certificate`.
+    #[must_use]
+    pub fn with_certificate(mut self, certificate: impl Into<String>) -> Self {
+        self.certificate = Some(certificate.into());
+        self
+    }
+    /// Sets `domainName`.
+    #[must_use]
+    pub fn with_domain_name(mut self, domain_name: impl Into<String>) -> Self {
+        self.domain_name = domain_name.into();
+        self
+    }
+    /// Sets `primary`.
+    #[must_use]
+    pub fn with_primary(mut self, primary: bool) -> Self {
+        self.primary = primary;
+        self
+    }
 }
 /// The descriptor of [`SiteWebAddress`].
 pub(crate) static SITE_WEB_ADDRESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

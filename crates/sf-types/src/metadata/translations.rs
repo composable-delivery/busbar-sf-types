@@ -20,6 +20,43 @@ pub struct AiCoachAgentScnrDefTranslation {
     )]
     pub user_guidance: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AiCoachAgentScnrDefTranslation {
+    /// Returns a `AiCoachAgentScnrDefTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            label: None,
+            name: name.into(),
+            user_guidance: None,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `userGuidance`.
+    #[must_use]
+    pub fn with_user_guidance(mut self, user_guidance: impl Into<String>) -> Self {
+        self.user_guidance = Some(user_guidance.into());
+        self
+    }
+}
 /// The descriptor of [`AiCoachAgentScnrDefTranslation`].
 pub(crate) static AI_COACH_AGENT_SCNR_DEF_TRANSLATION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -83,6 +120,32 @@ pub struct BotBlockTranslation {
     #[serde(rename = "fullName", default)]
     pub full_name: String,
 }
+#[cfg(feature = "builders")]
+impl BotBlockTranslation {
+    /// Returns a `BotBlockTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(full_name: impl Into<String>) -> Self {
+        Self {
+            bot_block_versions: Vec::new(),
+            full_name: full_name.into(),
+        }
+    }
+    /// Adds to `botBlockVersions`.
+    #[must_use]
+    pub fn with_bot_block_versions(
+        mut self,
+        bot_block_versions: impl IntoIterator<Item = BotBlockVersionTranslation>,
+    ) -> Self {
+        self.bot_block_versions.extend(bot_block_versions);
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = full_name.into();
+        self
+    }
+}
 /// The descriptor of [`BotBlockTranslation`].
 pub(crate) static BOT_BLOCK_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -131,6 +194,32 @@ pub struct BotBlockVersionTranslation {
     pub bot_dialogs: Vec<BotDialogTranslation>,
     #[serde(rename = "fullName", default)]
     pub full_name: String,
+}
+#[cfg(feature = "builders")]
+impl BotBlockVersionTranslation {
+    /// Returns a `BotBlockVersionTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(full_name: impl Into<String>) -> Self {
+        Self {
+            bot_dialogs: Vec::new(),
+            full_name: full_name.into(),
+        }
+    }
+    /// Adds to `botDialogs`.
+    #[must_use]
+    pub fn with_bot_dialogs(
+        mut self,
+        bot_dialogs: impl IntoIterator<Item = BotDialogTranslation>,
+    ) -> Self {
+        self.bot_dialogs.extend(bot_dialogs);
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = full_name.into();
+        self
+    }
 }
 /// The descriptor of [`BotBlockVersionTranslation`].
 pub(crate) static BOT_BLOCK_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -182,6 +271,39 @@ pub struct BotDialogTranslation {
     pub developer_name: String,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl BotDialogTranslation {
+    /// Returns a `BotDialogTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(developer_name: impl Into<String>) -> Self {
+        Self {
+            bot_steps: Vec::new(),
+            developer_name: developer_name.into(),
+            label: None,
+        }
+    }
+    /// Adds to `botSteps`.
+    #[must_use]
+    pub fn with_bot_steps(
+        mut self,
+        bot_steps: impl IntoIterator<Item = BotStepTranslation>,
+    ) -> Self {
+        self.bot_steps.extend(bot_steps);
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
 }
 /// The descriptor of [`BotDialogTranslation`].
 pub(crate) static BOT_DIALOG_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -243,6 +365,29 @@ pub struct BotMessageTranslation {
     #[serde(rename = "messageIdentifier", default)]
     pub message_identifier: String,
 }
+#[cfg(feature = "builders")]
+impl BotMessageTranslation {
+    /// Returns a `BotMessageTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(message_identifier: impl Into<String>) -> Self {
+        Self {
+            message: None,
+            message_identifier: message_identifier.into(),
+        }
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = Some(message.into());
+        self
+    }
+    /// Sets `messageIdentifier`.
+    #[must_use]
+    pub fn with_message_identifier(mut self, message_identifier: impl Into<String>) -> Self {
+        self.message_identifier = message_identifier.into();
+        self
+    }
+}
 /// The descriptor of [`BotMessageTranslation`].
 pub(crate) static BOT_MESSAGE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -295,6 +440,32 @@ pub struct BotQuickReplyOptionTranslation {
     pub literal_value: Option<String>,
     #[serde(rename = "quickReplyOptionIdentifier", default)]
     pub quick_reply_option_identifier: String,
+}
+#[cfg(feature = "builders")]
+impl BotQuickReplyOptionTranslation {
+    /// Returns a `BotQuickReplyOptionTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(quick_reply_option_identifier: impl Into<String>) -> Self {
+        Self {
+            literal_value: None,
+            quick_reply_option_identifier: quick_reply_option_identifier.into(),
+        }
+    }
+    /// Sets `literalValue`.
+    #[must_use]
+    pub fn with_literal_value(mut self, literal_value: impl Into<String>) -> Self {
+        self.literal_value = Some(literal_value.into());
+        self
+    }
+    /// Sets `quickReplyOptionIdentifier`.
+    #[must_use]
+    pub fn with_quick_reply_option_identifier(
+        mut self,
+        quick_reply_option_identifier: impl Into<String>,
+    ) -> Self {
+        self.quick_reply_option_identifier = quick_reply_option_identifier.into();
+        self
+    }
 }
 /// The descriptor of [`BotQuickReplyOptionTranslation`].
 pub(crate) static BOT_QUICK_REPLY_OPTION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -354,6 +525,59 @@ pub struct BotStepTranslation {
     pub step_identifier: String,
     #[serde(rename = "type")]
     pub r#type: crate::common::BotStepType,
+}
+#[cfg(feature = "builders")]
+impl BotStepTranslation {
+    /// Returns a `BotStepTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(step_identifier: impl Into<String>, r#type: crate::common::BotStepType) -> Self {
+        Self {
+            bot_messages: Vec::new(),
+            bot_steps: Vec::new(),
+            bot_variable_operation: None,
+            step_identifier: step_identifier.into(),
+            r#type,
+        }
+    }
+    /// Adds to `botMessages`.
+    #[must_use]
+    pub fn with_bot_messages(
+        mut self,
+        bot_messages: impl IntoIterator<Item = BotMessageTranslation>,
+    ) -> Self {
+        self.bot_messages.extend(bot_messages);
+        self
+    }
+    /// Adds to `botSteps`.
+    #[must_use]
+    pub fn with_bot_steps(
+        mut self,
+        bot_steps: impl IntoIterator<Item = BotStepTranslation>,
+    ) -> Self {
+        self.bot_steps.extend(bot_steps);
+        self
+    }
+    /// Sets `botVariableOperation`.
+    #[must_use]
+    pub fn with_bot_variable_operation(
+        mut self,
+        bot_variable_operation: BotVariableOperationTranslation,
+    ) -> Self {
+        self.bot_variable_operation = Some(bot_variable_operation);
+        self
+    }
+    /// Sets `stepIdentifier`.
+    #[must_use]
+    pub fn with_step_identifier(mut self, step_identifier: impl Into<String>) -> Self {
+        self.step_identifier = step_identifier.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: crate::common::BotStepType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`BotStepTranslation`].
 pub(crate) static BOT_STEP_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -436,6 +660,32 @@ pub struct BotTemplateTranslation {
     #[serde(rename = "fullName", default)]
     pub full_name: String,
 }
+#[cfg(feature = "builders")]
+impl BotTemplateTranslation {
+    /// Returns a `BotTemplateTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(full_name: impl Into<String>) -> Self {
+        Self {
+            bot_dialogs: Vec::new(),
+            full_name: full_name.into(),
+        }
+    }
+    /// Adds to `botDialogs`.
+    #[must_use]
+    pub fn with_bot_dialogs(
+        mut self,
+        bot_dialogs: impl IntoIterator<Item = BotDialogTranslation>,
+    ) -> Self {
+        self.bot_dialogs.extend(bot_dialogs);
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = full_name.into();
+        self
+    }
+}
 /// The descriptor of [`BotTemplateTranslation`].
 pub(crate) static BOT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -484,6 +734,32 @@ pub struct BotTranslation {
     pub bot_versions: Vec<BotVersionTranslation>,
     #[serde(rename = "fullName", default)]
     pub full_name: String,
+}
+#[cfg(feature = "builders")]
+impl BotTranslation {
+    /// Returns a `BotTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(full_name: impl Into<String>) -> Self {
+        Self {
+            bot_versions: Vec::new(),
+            full_name: full_name.into(),
+        }
+    }
+    /// Adds to `botVersions`.
+    #[must_use]
+    pub fn with_bot_versions(
+        mut self,
+        bot_versions: impl IntoIterator<Item = BotVersionTranslation>,
+    ) -> Self {
+        self.bot_versions.extend(bot_versions);
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = full_name.into();
+        self
+    }
 }
 /// The descriptor of [`BotTranslation`].
 pub(crate) static BOT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -546,6 +822,85 @@ pub struct BotVariableOperationTranslation {
     pub r#type: crate::common::BotVariableOperationType,
     #[serde(rename = "variableOperationIdentifier", default)]
     pub variable_operation_identifier: String,
+}
+#[cfg(feature = "builders")]
+impl BotVariableOperationTranslation {
+    /// Returns a `BotVariableOperationTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        r#type: crate::common::BotVariableOperationType,
+        variable_operation_identifier: impl Into<String>,
+    ) -> Self {
+        Self {
+            bot_messages: Vec::new(),
+            bot_quick_reply_options: Vec::new(),
+            quick_reply_option_template: None,
+            retry_messages: Vec::new(),
+            success_messages: Vec::new(),
+            r#type,
+            variable_operation_identifier: variable_operation_identifier.into(),
+        }
+    }
+    /// Adds to `botMessages`.
+    #[must_use]
+    pub fn with_bot_messages(
+        mut self,
+        bot_messages: impl IntoIterator<Item = BotMessageTranslation>,
+    ) -> Self {
+        self.bot_messages.extend(bot_messages);
+        self
+    }
+    /// Adds to `botQuickReplyOptions`.
+    #[must_use]
+    pub fn with_bot_quick_reply_options(
+        mut self,
+        bot_quick_reply_options: impl IntoIterator<Item = BotQuickReplyOptionTranslation>,
+    ) -> Self {
+        self.bot_quick_reply_options.extend(bot_quick_reply_options);
+        self
+    }
+    /// Sets `quickReplyOptionTemplate`.
+    #[must_use]
+    pub fn with_quick_reply_option_template(
+        mut self,
+        quick_reply_option_template: impl Into<String>,
+    ) -> Self {
+        self.quick_reply_option_template = Some(quick_reply_option_template.into());
+        self
+    }
+    /// Adds to `retryMessages`.
+    #[must_use]
+    pub fn with_retry_messages(
+        mut self,
+        retry_messages: impl IntoIterator<Item = BotMessageTranslation>,
+    ) -> Self {
+        self.retry_messages.extend(retry_messages);
+        self
+    }
+    /// Adds to `successMessages`.
+    #[must_use]
+    pub fn with_success_messages(
+        mut self,
+        success_messages: impl IntoIterator<Item = BotMessageTranslation>,
+    ) -> Self {
+        self.success_messages.extend(success_messages);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: crate::common::BotVariableOperationType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `variableOperationIdentifier`.
+    #[must_use]
+    pub fn with_variable_operation_identifier(
+        mut self,
+        variable_operation_identifier: impl Into<String>,
+    ) -> Self {
+        self.variable_operation_identifier = variable_operation_identifier.into();
+        self
+    }
 }
 /// The descriptor of [`BotVariableOperationTranslation`].
 pub(crate) static BOT_VARIABLE_OPERATION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -651,6 +1006,32 @@ pub struct BotVersionTranslation {
     #[serde(rename = "fullName", default)]
     pub full_name: String,
 }
+#[cfg(feature = "builders")]
+impl BotVersionTranslation {
+    /// Returns a `BotVersionTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(full_name: impl Into<String>) -> Self {
+        Self {
+            bot_dialogs: Vec::new(),
+            full_name: full_name.into(),
+        }
+    }
+    /// Adds to `botDialogs`.
+    #[must_use]
+    pub fn with_bot_dialogs(
+        mut self,
+        bot_dialogs: impl IntoIterator<Item = BotDialogTranslation>,
+    ) -> Self {
+        self.bot_dialogs.extend(bot_dialogs);
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = full_name.into();
+        self
+    }
+}
 /// The descriptor of [`BotVersionTranslation`].
 pub(crate) static BOT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -705,6 +1086,36 @@ pub struct ContextDefinitionTranslation {
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl ContextDefinitionTranslation {
+    /// Returns a `ContextDefinitionTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`ContextDefinitionTranslation`].
 pub(crate) static CONTEXT_DEFINITION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -766,6 +1177,29 @@ pub struct ConversationMessageConstantValueTranslation {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl ConversationMessageConstantValueTranslation {
+    /// Returns a `ConversationMessageConstantValueTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`ConversationMessageConstantValueTranslation`].
 pub(crate) static CONVERSATION_MESSAGE_CONSTANT_VALUE_TRANSLATION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -815,6 +1249,42 @@ pub struct ConversationMessageDefinitionTranslation {
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl ConversationMessageDefinitionTranslation {
+    /// Returns a `ConversationMessageDefinitionTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            constant_value_translations: Vec::new(),
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `constantValueTranslations`.
+    #[must_use]
+    pub fn with_constant_value_translations(
+        mut self,
+        constant_value_translations: impl IntoIterator<
+            Item = ConversationMessageConstantValueTranslation,
+        >,
+    ) -> Self {
+        self.constant_value_translations
+            .extend(constant_value_translations);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`ConversationMessageDefinitionTranslation`].
 pub(crate) static CONVERSATION_MESSAGE_DEFINITION_TRANSLATION_DESCRIPTOR:
@@ -878,6 +1348,36 @@ pub struct CustomApplicationTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl CustomApplicationTranslation {
+    /// Returns a `CustomApplicationTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            label: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`CustomApplicationTranslation`].
 pub(crate) static CUSTOM_APPLICATION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -938,6 +1438,29 @@ pub struct CustomLabelTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl CustomLabelTranslation {
+    /// Returns a `CustomLabelTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`CustomLabelTranslation`].
 pub(crate) static CUSTOM_LABEL_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -987,6 +1510,29 @@ pub struct CustomPageWebLinkTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl CustomPageWebLinkTranslation {
+    /// Returns a `CustomPageWebLinkTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`CustomPageWebLinkTranslation`].
 pub(crate) static CUSTOM_PAGE_WEB_LINK_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1035,6 +1581,29 @@ pub struct CustomTabTranslation {
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl CustomTabTranslation {
+    /// Returns a `CustomTabTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`CustomTabTranslation`].
 pub(crate) static CUSTOM_TAB_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1092,6 +1661,43 @@ pub struct DashboardComponentTranslation {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl DashboardComponentTranslation {
+    /// Returns a `DashboardComponentTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            footer: None,
+            label: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `footer`.
+    #[must_use]
+    pub fn with_footer(mut self, footer: impl Into<String>) -> Self {
+        self.footer = Some(footer.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`DashboardComponentTranslation`].
 pub(crate) static DASHBOARD_COMPONENT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1170,6 +1776,36 @@ pub struct DashboardTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl DashboardTranslation {
+    /// Returns a `DashboardTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            label: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`DashboardTranslation`].
 pub(crate) static DASHBOARD_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1229,6 +1865,29 @@ pub struct DataConnectorAttributeOptTranslation {
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl DataConnectorAttributeOptTranslation {
+    /// Returns a `DataConnectorAttributeOptTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`DataConnectorAttributeOptTranslation`].
 pub(crate) static DATA_CONNECTOR_ATTRIBUTE_OPT_TRANSLATION_DESCRIPTOR:
@@ -1294,6 +1953,60 @@ pub struct DataConnectorAttributeTranslation {
     pub name: String,
     #[serde(rename = "options", default)]
     pub options: Vec<DataConnectorAttributeOptTranslation>,
+}
+#[cfg(feature = "builders")]
+impl DataConnectorAttributeTranslation {
+    /// Returns a `DataConnectorAttributeTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            error_message: None,
+            info_message: None,
+            input_label: None,
+            label: label.into(),
+            name: name.into(),
+            options: Vec::new(),
+        }
+    }
+    /// Sets `errorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = Some(error_message.into());
+        self
+    }
+    /// Sets `infoMessage`.
+    #[must_use]
+    pub fn with_info_message(mut self, info_message: impl Into<String>) -> Self {
+        self.info_message = Some(info_message.into());
+        self
+    }
+    /// Sets `inputLabel`.
+    #[must_use]
+    pub fn with_input_label(mut self, input_label: impl Into<String>) -> Self {
+        self.input_label = Some(input_label.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `options`.
+    #[must_use]
+    pub fn with_options(
+        mut self,
+        options: impl IntoIterator<Item = DataConnectorAttributeOptTranslation>,
+    ) -> Self {
+        self.options.extend(options);
+        self
+    }
 }
 /// The descriptor of [`DataConnectorAttributeTranslation`].
 pub(crate) static DATA_CONNECTOR_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
@@ -1378,6 +2091,29 @@ pub struct DataConnectorErrorTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl DataConnectorErrorTranslation {
+    /// Returns a `DataConnectorErrorTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`DataConnectorErrorTranslation`].
 pub(crate) static DATA_CONNECTOR_ERROR_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1440,6 +2176,62 @@ pub struct DataConnectorTranslation {
     pub language: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl DataConnectorTranslation {
+    /// Returns a `DataConnectorTranslation` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `attributes`.
+    #[must_use]
+    pub fn with_attributes(
+        mut self,
+        attributes: impl IntoIterator<Item = DataConnectorAttributeTranslation>,
+    ) -> Self {
+        self.attributes.extend(attributes);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `errors`.
+    #[must_use]
+    pub fn with_errors(
+        mut self,
+        errors: impl IntoIterator<Item = DataConnectorErrorTranslation>,
+    ) -> Self {
+        self.errors.extend(errors);
+        self
+    }
+    /// Sets `help`.
+    #[must_use]
+    pub fn with_help(mut self, help: impl Into<String>) -> Self {
+        self.help = Some(help.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = Some(language.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
 }
 /// The descriptor of [`DataConnectorTranslation`].
 pub(crate) static DATA_CONNECTOR_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1557,6 +2349,43 @@ pub struct ExplainabilityMsgTemplateFieldTranslation {
     )]
     pub template_message: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ExplainabilityMsgTemplateFieldTranslation {
+    /// Returns a `ExplainabilityMsgTemplateFieldTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            label: None,
+            name: name.into(),
+            template_message: None,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `templateMessage`.
+    #[must_use]
+    pub fn with_template_message(mut self, template_message: impl Into<String>) -> Self {
+        self.template_message = Some(template_message.into());
+        self
+    }
+}
 /// The descriptor of [`ExplainabilityMsgTemplateFieldTranslation`].
 pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_FIELD_TRANSLATION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1626,6 +2455,36 @@ pub struct FlowChoiceTranslation {
     #[serde(rename = "userInput", default, skip_serializing_if = "Option::is_none")]
     pub user_input: Option<FlowChoiceUserInputTranslation>,
 }
+#[cfg(feature = "builders")]
+impl FlowChoiceTranslation {
+    /// Returns a `FlowChoiceTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            choice_text: None,
+            name: name.into(),
+            user_input: None,
+        }
+    }
+    /// Sets `choiceText`.
+    #[must_use]
+    pub fn with_choice_text(mut self, choice_text: impl Into<String>) -> Self {
+        self.choice_text = Some(choice_text.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `userInput`.
+    #[must_use]
+    pub fn with_user_input(mut self, user_input: FlowChoiceUserInputTranslation) -> Self {
+        self.user_input = Some(user_input);
+        self
+    }
+}
 /// The descriptor of [`FlowChoiceTranslation`].
 pub(crate) static FLOW_CHOICE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1694,6 +2553,29 @@ pub struct FlowChoiceUserInputTranslation {
     )]
     pub validation_rule: Option<FlowInputValidationRuleTranslation>,
 }
+#[cfg(feature = "builders")]
+impl FlowChoiceUserInputTranslation {
+    /// Returns a `FlowChoiceUserInputTranslation` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `promptText`.
+    #[must_use]
+    pub fn with_prompt_text(mut self, prompt_text: impl Into<String>) -> Self {
+        self.prompt_text = Some(prompt_text.into());
+        self
+    }
+    /// Sets `validationRule`.
+    #[must_use]
+    pub fn with_validation_rule(
+        mut self,
+        validation_rule: FlowInputValidationRuleTranslation,
+    ) -> Self {
+        self.validation_rule = Some(validation_rule);
+        self
+    }
+}
 /// The descriptor of [`FlowChoiceUserInputTranslation`].
 pub(crate) static FLOW_CHOICE_USER_INPUT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1746,6 +2628,26 @@ pub struct FlowComplexLiteralTranslation {
     pub custom_aspect_key: Option<String>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlowComplexLiteralTranslation {
+    /// Returns a `FlowComplexLiteralTranslation` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `customAspectKey`.
+    #[must_use]
+    pub fn with_custom_aspect_key(mut self, custom_aspect_key: impl Into<String>) -> Self {
+        self.custom_aspect_key = Some(custom_aspect_key.into());
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`FlowComplexLiteralTranslation`].
 pub(crate) static FLOW_COMPLEX_LITERAL_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1802,6 +2704,36 @@ pub struct FlowCustomErrorMessageTranslation {
     #[serde(rename = "field", default, skip_serializing_if = "Option::is_none")]
     pub field: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowCustomErrorMessageTranslation {
+    /// Returns a `FlowCustomErrorMessageTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(developer_name: impl Into<String>) -> Self {
+        Self {
+            developer_name: developer_name.into(),
+            error_message: None,
+            field: None,
+        }
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `errorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = Some(error_message.into());
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = Some(field.into());
+        self
+    }
+}
 /// The descriptor of [`FlowCustomErrorMessageTranslation`].
 pub(crate) static FLOW_CUSTOM_ERROR_MESSAGE_TRANSLATION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1857,6 +2789,36 @@ pub struct FlowDefinitionTranslation {
     pub full_name: String,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlowDefinitionTranslation {
+    /// Returns a `FlowDefinitionTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(full_name: impl Into<String>) -> Self {
+        Self {
+            flows: Vec::new(),
+            full_name: full_name.into(),
+            label: None,
+        }
+    }
+    /// Adds to `flows`.
+    #[must_use]
+    pub fn with_flows(mut self, flows: impl IntoIterator<Item = FlowTranslation>) -> Self {
+        self.flows.extend(flows);
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = full_name.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
 }
 /// The descriptor of [`FlowDefinitionTranslation`].
 pub(crate) static FLOW_DEFINITION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1922,6 +2884,29 @@ pub struct FlowFerovTranslation {
     )]
     pub string_value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowFerovTranslation {
+    /// Returns a `FlowFerovTranslation` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `complexValues`.
+    #[must_use]
+    pub fn with_complex_values(
+        mut self,
+        complex_values: impl IntoIterator<Item = FlowComplexLiteralTranslation>,
+    ) -> Self {
+        self.complex_values.extend(complex_values);
+        self
+    }
+    /// Sets `stringValue`.
+    #[must_use]
+    pub fn with_string_value(mut self, string_value: impl Into<String>) -> Self {
+        self.string_value = Some(string_value.into());
+        self
+    }
+}
 /// The descriptor of [`FlowFerovTranslation`].
 pub(crate) static FLOW_FEROV_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1970,6 +2955,29 @@ pub struct FlowInputParameterTranslation {
     pub name: String,
     #[serde(rename = "value", default)]
     pub value: FlowFerovTranslation,
+}
+#[cfg(feature = "builders")]
+impl FlowInputParameterTranslation {
+    /// Returns a `FlowInputParameterTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, value: FlowFerovTranslation) -> Self {
+        Self {
+            name: name.into(),
+            value,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowFerovTranslation) -> Self {
+        self.value = value;
+        self
+    }
 }
 /// The descriptor of [`FlowInputParameterTranslation`].
 pub(crate) static FLOW_INPUT_PARAMETER_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2022,6 +3030,20 @@ pub struct FlowInputValidationRuleTranslation {
     )]
     pub error_message: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowInputValidationRuleTranslation {
+    /// Returns a `FlowInputValidationRuleTranslation` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `errorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = Some(error_message.into());
+        self
+    }
+}
 /// The descriptor of [`FlowInputValidationRuleTranslation`].
 pub(crate) static FLOW_INPUT_VALIDATION_RULE_TRANSLATION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -2059,6 +3081,29 @@ pub struct FlowOrchestrationStageTranslation {
         skip_serializing_if = "Option::is_none"
     )]
     pub stage_label: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlowOrchestrationStageTranslation {
+    /// Returns a `FlowOrchestrationStageTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            stage_label: None,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `stageLabel`.
+    #[must_use]
+    pub fn with_stage_label(mut self, stage_label: impl Into<String>) -> Self {
+        self.stage_label = Some(stage_label.into());
+        self
+    }
 }
 /// The descriptor of [`FlowOrchestrationStageTranslation`].
 pub(crate) static FLOW_ORCHESTRATION_STAGE_TRANSLATION_DESCRIPTOR:
@@ -2104,6 +3149,29 @@ pub struct FlowOrchestrationStepTranslation {
     pub name: String,
     #[serde(rename = "stepLabel", default, skip_serializing_if = "Option::is_none")]
     pub step_label: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlowOrchestrationStepTranslation {
+    /// Returns a `FlowOrchestrationStepTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            step_label: None,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `stepLabel`.
+    #[must_use]
+    pub fn with_step_label(mut self, step_label: impl Into<String>) -> Self {
+        self.step_label = Some(step_label.into());
+        self
+    }
 }
 /// The descriptor of [`FlowOrchestrationStepTranslation`].
 pub(crate) static FLOW_ORCHESTRATION_STEP_TRANSLATION_DESCRIPTOR:
@@ -2159,6 +3227,56 @@ pub struct FlowScreenFieldTranslation {
         skip_serializing_if = "Option::is_none"
     )]
     pub validation_rule: Option<FlowInputValidationRuleTranslation>,
+}
+#[cfg(feature = "builders")]
+impl FlowScreenFieldTranslation {
+    /// Returns a `FlowScreenFieldTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            field_text: None,
+            help_text: None,
+            input_parameters: Vec::new(),
+            name: name.into(),
+            validation_rule: None,
+        }
+    }
+    /// Sets `fieldText`.
+    #[must_use]
+    pub fn with_field_text(mut self, field_text: impl Into<String>) -> Self {
+        self.field_text = Some(field_text.into());
+        self
+    }
+    /// Sets `helpText`.
+    #[must_use]
+    pub fn with_help_text(mut self, help_text: impl Into<String>) -> Self {
+        self.help_text = Some(help_text.into());
+        self
+    }
+    /// Adds to `inputParameters`.
+    #[must_use]
+    pub fn with_input_parameters(
+        mut self,
+        input_parameters: impl IntoIterator<Item = FlowInputParameterTranslation>,
+    ) -> Self {
+        self.input_parameters.extend(input_parameters);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `validationRule`.
+    #[must_use]
+    pub fn with_validation_rule(
+        mut self,
+        validation_rule: FlowInputValidationRuleTranslation,
+    ) -> Self {
+        self.validation_rule = Some(validation_rule);
+        self
+    }
 }
 /// The descriptor of [`FlowScreenFieldTranslation`].
 pub(crate) static FLOW_SCREEN_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2268,6 +3386,70 @@ pub struct FlowScreenTranslation {
     )]
     pub paused_text: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowScreenTranslation {
+    /// Returns a `FlowScreenTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            back_button_label: None,
+            fields: Vec::new(),
+            help_text: None,
+            name: name.into(),
+            next_or_finish_button_label: None,
+            pause_button_label: None,
+            paused_text: None,
+        }
+    }
+    /// Sets `backButtonLabel`.
+    #[must_use]
+    pub fn with_back_button_label(mut self, back_button_label: impl Into<String>) -> Self {
+        self.back_button_label = Some(back_button_label.into());
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(
+        mut self,
+        fields: impl IntoIterator<Item = FlowScreenFieldTranslation>,
+    ) -> Self {
+        self.fields.extend(fields);
+        self
+    }
+    /// Sets `helpText`.
+    #[must_use]
+    pub fn with_help_text(mut self, help_text: impl Into<String>) -> Self {
+        self.help_text = Some(help_text.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `nextOrFinishButtonLabel`.
+    #[must_use]
+    pub fn with_next_or_finish_button_label(
+        mut self,
+        next_or_finish_button_label: impl Into<String>,
+    ) -> Self {
+        self.next_or_finish_button_label = Some(next_or_finish_button_label.into());
+        self
+    }
+    /// Sets `pauseButtonLabel`.
+    #[must_use]
+    pub fn with_pause_button_label(mut self, pause_button_label: impl Into<String>) -> Self {
+        self.pause_button_label = Some(pause_button_label.into());
+        self
+    }
+    /// Sets `pausedText`.
+    #[must_use]
+    pub fn with_paused_text(mut self, paused_text: impl Into<String>) -> Self {
+        self.paused_text = Some(paused_text.into());
+        self
+    }
+}
 /// The descriptor of [`FlowScreenTranslation`].
 pub(crate) static FLOW_SCREEN_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2372,6 +3554,29 @@ pub struct FlowStageTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl FlowStageTranslation {
+    /// Returns a `FlowStageTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            label: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`FlowStageTranslation`].
 pub(crate) static FLOW_STAGE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2420,6 +3625,29 @@ pub struct FlowTextTemplateTranslation {
     pub name: String,
     #[serde(rename = "text", default, skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlowTextTemplateTranslation {
+    /// Returns a `FlowTextTemplateTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            text: None,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `text`.
+    #[must_use]
+    pub fn with_text(mut self, text: impl Into<String>) -> Self {
+        self.text = Some(text.into());
+        self
+    }
 }
 /// The descriptor of [`FlowTextTemplateTranslation`].
 pub(crate) static FLOW_TEXT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2483,6 +3711,86 @@ pub struct FlowTranslation {
     pub stages: Vec<FlowStageTranslation>,
     #[serde(rename = "textTemplates", default)]
     pub text_templates: Vec<FlowTextTemplateTranslation>,
+}
+#[cfg(feature = "builders")]
+impl FlowTranslation {
+    /// Returns a `FlowTranslation` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `choices`.
+    #[must_use]
+    pub fn with_choices(
+        mut self,
+        choices: impl IntoIterator<Item = FlowChoiceTranslation>,
+    ) -> Self {
+        self.choices.extend(choices);
+        self
+    }
+    /// Adds to `customErrorMessages`.
+    #[must_use]
+    pub fn with_custom_error_messages(
+        mut self,
+        custom_error_messages: impl IntoIterator<Item = FlowCustomErrorMessageTranslation>,
+    ) -> Self {
+        self.custom_error_messages.extend(custom_error_messages);
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Adds to `orchestrationStages`.
+    #[must_use]
+    pub fn with_orchestration_stages(
+        mut self,
+        orchestration_stages: impl IntoIterator<Item = FlowOrchestrationStageTranslation>,
+    ) -> Self {
+        self.orchestration_stages.extend(orchestration_stages);
+        self
+    }
+    /// Adds to `orchestrationSteps`.
+    #[must_use]
+    pub fn with_orchestration_steps(
+        mut self,
+        orchestration_steps: impl IntoIterator<Item = FlowOrchestrationStepTranslation>,
+    ) -> Self {
+        self.orchestration_steps.extend(orchestration_steps);
+        self
+    }
+    /// Adds to `screens`.
+    #[must_use]
+    pub fn with_screens(
+        mut self,
+        screens: impl IntoIterator<Item = FlowScreenTranslation>,
+    ) -> Self {
+        self.screens.extend(screens);
+        self
+    }
+    /// Adds to `stages`.
+    #[must_use]
+    pub fn with_stages(mut self, stages: impl IntoIterator<Item = FlowStageTranslation>) -> Self {
+        self.stages.extend(stages);
+        self
+    }
+    /// Adds to `textTemplates`.
+    #[must_use]
+    pub fn with_text_templates(
+        mut self,
+        text_templates: impl IntoIterator<Item = FlowTextTemplateTranslation>,
+    ) -> Self {
+        self.text_templates.extend(text_templates);
+        self
+    }
 }
 /// The descriptor of [`FlowTranslation`].
 pub(crate) static FLOW_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2611,6 +3919,36 @@ pub struct GlobalQuickActionTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl GlobalQuickActionTranslation {
+    /// Returns a `GlobalQuickActionTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            aspect: None,
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `aspect`.
+    #[must_use]
+    pub fn with_aspect(mut self, aspect: impl Into<String>) -> Self {
+        self.aspect = Some(aspect.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`GlobalQuickActionTranslation`].
 pub(crate) static GLOBAL_QUICK_ACTION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2683,6 +4021,43 @@ pub struct IdentityVerificationFieldTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl IdentityVerificationFieldTranslation {
+    /// Returns a `IdentityVerificationFieldTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            custom_field_label: None,
+            description: None,
+            label: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `customFieldLabel`.
+    #[must_use]
+    pub fn with_custom_field_label(mut self, custom_field_label: impl Into<String>) -> Self {
+        self.custom_field_label = Some(custom_field_label.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`IdentityVerificationFieldTranslation`].
 pub(crate) static IDENTITY_VERIFICATION_FIELD_TRANSLATION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -2746,6 +4121,29 @@ pub struct LifeSciConfigCategoryTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl LifeSciConfigCategoryTranslation {
+    /// Returns a `LifeSciConfigCategoryTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`LifeSciConfigCategoryTranslation`].
 pub(crate) static LIFE_SCI_CONFIG_CATEGORY_TRANSLATION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -2790,6 +4188,29 @@ pub struct LifeSciConfigRecordTranslation {
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl LifeSciConfigRecordTranslation {
+    /// Returns a `LifeSciConfigRecordTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`LifeSciConfigRecordTranslation`].
 pub(crate) static LIFE_SCI_CONFIG_RECORD_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2839,6 +4260,29 @@ pub struct PipelineInspMetricConfigTranslation {
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl PipelineInspMetricConfigTranslation {
+    /// Returns a `PipelineInspMetricConfigTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`PipelineInspMetricConfigTranslation`].
 pub(crate) static PIPELINE_INSP_METRIC_CONFIG_TRANSLATION_DESCRIPTOR:
@@ -2890,6 +4334,36 @@ pub struct ProductSpecificationTypeTranslation {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl ProductSpecificationTypeTranslation {
+    /// Returns a `ProductSpecificationTypeTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            label: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`ProductSpecificationTypeTranslation`].
 pub(crate) static PRODUCT_SPECIFICATION_TYPE_TRANSLATION_DESCRIPTOR:
@@ -2952,6 +4426,46 @@ pub struct PromptTranslation {
     pub name: String,
     #[serde(rename = "promptVersions", default)]
     pub prompt_versions: Vec<PromptVersionTranslation>,
+}
+#[cfg(feature = "builders")]
+impl PromptTranslation {
+    /// Returns a `PromptTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            label: None,
+            name: name.into(),
+            prompt_versions: Vec::new(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `promptVersions`.
+    #[must_use]
+    pub fn with_prompt_versions(
+        mut self,
+        prompt_versions: impl IntoIterator<Item = PromptVersionTranslation>,
+    ) -> Self {
+        self.prompt_versions.extend(prompt_versions);
+        self
+    }
 }
 /// The descriptor of [`PromptTranslation`].
 pub(crate) static PROMPT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3069,6 +4583,106 @@ pub struct PromptVersionTranslation {
     pub title: Option<String>,
     #[serde(rename = "videoLink", default, skip_serializing_if = "Option::is_none")]
     pub video_link: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PromptVersionTranslation {
+    /// Returns a `PromptVersionTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            action_button_label: None,
+            action_button_link: None,
+            body: None,
+            description: None,
+            dismiss_button_label: None,
+            header: None,
+            image_alt_text: None,
+            image_link: None,
+            label: None,
+            name: name.into(),
+            step_number: None,
+            title: None,
+            video_link: None,
+        }
+    }
+    /// Sets `actionButtonLabel`.
+    #[must_use]
+    pub fn with_action_button_label(mut self, action_button_label: impl Into<String>) -> Self {
+        self.action_button_label = Some(action_button_label.into());
+        self
+    }
+    /// Sets `actionButtonLink`.
+    #[must_use]
+    pub fn with_action_button_link(mut self, action_button_link: impl Into<String>) -> Self {
+        self.action_button_link = Some(action_button_link.into());
+        self
+    }
+    /// Sets `body`.
+    #[must_use]
+    pub fn with_body(mut self, body: impl Into<String>) -> Self {
+        self.body = Some(body.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `dismissButtonLabel`.
+    #[must_use]
+    pub fn with_dismiss_button_label(mut self, dismiss_button_label: impl Into<String>) -> Self {
+        self.dismiss_button_label = Some(dismiss_button_label.into());
+        self
+    }
+    /// Sets `header`.
+    #[must_use]
+    pub fn with_header(mut self, header: impl Into<String>) -> Self {
+        self.header = Some(header.into());
+        self
+    }
+    /// Sets `imageAltText`.
+    #[must_use]
+    pub fn with_image_alt_text(mut self, image_alt_text: impl Into<String>) -> Self {
+        self.image_alt_text = Some(image_alt_text.into());
+        self
+    }
+    /// Sets `imageLink`.
+    #[must_use]
+    pub fn with_image_link(mut self, image_link: impl Into<String>) -> Self {
+        self.image_link = Some(image_link.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `stepNumber`.
+    #[must_use]
+    pub fn with_step_number(mut self, step_number: i32) -> Self {
+        self.step_number = Some(step_number);
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = Some(title.into());
+        self
+    }
+    /// Sets `videoLink`.
+    #[must_use]
+    pub fn with_video_link(mut self, video_link: impl Into<String>) -> Self {
+        self.video_link = Some(video_link.into());
+        self
+    }
 }
 /// The descriptor of [`PromptVersionTranslation`].
 pub(crate) static PROMPT_VERSION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3244,6 +4858,36 @@ pub struct RecordAlertCategoryTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl RecordAlertCategoryTranslation {
+    /// Returns a `RecordAlertCategoryTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`RecordAlertCategoryTranslation`].
 pub(crate) static RECORD_ALERT_CATEGORY_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3311,6 +4955,43 @@ pub struct RecordAlertTemplateTranslation {
     pub name: String,
     #[serde(rename = "subject", default, skip_serializing_if = "Option::is_none")]
     pub subject: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl RecordAlertTemplateTranslation {
+    /// Returns a `RecordAlertTemplateTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            label: None,
+            name: name.into(),
+            subject: None,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `subject`.
+    #[must_use]
+    pub fn with_subject(mut self, subject: impl Into<String>) -> Self {
+        self.subject = Some(subject.into());
+        self
+    }
 }
 /// The descriptor of [`RecordAlertTemplateTranslation`].
 pub(crate) static RECORD_ALERT_TEMPLATE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3385,6 +5066,36 @@ pub struct ReportAggregateTranslation {
     #[serde(rename = "reportName", default)]
     pub report_name: String,
 }
+#[cfg(feature = "builders")]
+impl ReportAggregateTranslation {
+    /// Returns a `ReportAggregateTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, report_name: impl Into<String>) -> Self {
+        Self {
+            label: None,
+            name: name.into(),
+            report_name: report_name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `reportName`.
+    #[must_use]
+    pub fn with_report_name(mut self, report_name: impl Into<String>) -> Self {
+        self.report_name = report_name.into();
+        self
+    }
+}
 /// The descriptor of [`ReportAggregateTranslation`].
 pub(crate) static REPORT_AGGREGATE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3447,6 +5158,36 @@ pub struct ReportBucketFieldTranslation {
     #[serde(rename = "reportName", default)]
     pub report_name: String,
 }
+#[cfg(feature = "builders")]
+impl ReportBucketFieldTranslation {
+    /// Returns a `ReportBucketFieldTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, report_name: impl Into<String>) -> Self {
+        Self {
+            label: None,
+            name: name.into(),
+            report_name: report_name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `reportName`.
+    #[must_use]
+    pub fn with_report_name(mut self, report_name: impl Into<String>) -> Self {
+        self.report_name = report_name.into();
+        self
+    }
+}
 /// The descriptor of [`ReportBucketFieldTranslation`].
 pub(crate) static REPORT_BUCKET_FIELD_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3507,6 +5248,29 @@ pub struct ReportChartTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl ReportChartTranslation {
+    /// Returns a `ReportChartTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            label: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`ReportChartTranslation`].
 pub(crate) static REPORT_CHART_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3561,6 +5325,36 @@ pub struct ReportTranslation {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl ReportTranslation {
+    /// Returns a `ReportTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            label: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`ReportTranslation`].
 pub(crate) static REPORT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3621,6 +5415,29 @@ pub struct ReportTypeColumnTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl ReportTypeColumnTranslation {
+    /// Returns a `ReportTypeColumnTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`ReportTypeColumnTranslation`].
 pub(crate) static REPORT_TYPE_COLUMN_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3671,6 +5488,39 @@ pub struct ReportTypeSectionTranslation {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl ReportTypeSectionTranslation {
+    /// Returns a `ReportTypeSectionTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            columns: Vec::new(),
+            label: None,
+            name: name.into(),
+        }
+    }
+    /// Adds to `columns`.
+    #[must_use]
+    pub fn with_columns(
+        mut self,
+        columns: impl IntoIterator<Item = ReportTypeColumnTranslation>,
+    ) -> Self {
+        self.columns.extend(columns);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`ReportTypeSectionTranslation`].
 pub(crate) static REPORT_TYPE_SECTION_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3739,6 +5589,46 @@ pub struct ReportTypeTranslation {
     pub name: String,
     #[serde(rename = "sections", default)]
     pub sections: Vec<ReportTypeSectionTranslation>,
+}
+#[cfg(feature = "builders")]
+impl ReportTypeTranslation {
+    /// Returns a `ReportTypeTranslation` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            label: None,
+            name: name.into(),
+            sections: Vec::new(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `sections`.
+    #[must_use]
+    pub fn with_sections(
+        mut self,
+        sections: impl IntoIterator<Item = ReportTypeSectionTranslation>,
+    ) -> Self {
+        self.sections.extend(sections);
+        self
+    }
 }
 /// The descriptor of [`ReportTypeTranslation`].
 pub(crate) static REPORT_TYPE_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3811,6 +5701,29 @@ pub struct ScontrolTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl ScontrolTranslation {
+    /// Returns a `ScontrolTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`ScontrolTranslation`].
 pub(crate) static SCONTROL_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3860,6 +5773,40 @@ pub struct ServiceProcessAttributeTranslation {
     pub name: String,
     #[serde(rename = "serviceProcessName", default)]
     pub service_process_name: String,
+}
+#[cfg(feature = "builders")]
+impl ServiceProcessAttributeTranslation {
+    /// Returns a `ServiceProcessAttributeTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        service_process_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            label: label.into(),
+            name: name.into(),
+            service_process_name: service_process_name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `serviceProcessName`.
+    #[must_use]
+    pub fn with_service_process_name(mut self, service_process_name: impl Into<String>) -> Self {
+        self.service_process_name = service_process_name.into();
+        self
+    }
 }
 /// The descriptor of [`ServiceProcessAttributeTranslation`].
 pub(crate) static SERVICE_PROCESS_ATTRIBUTE_TRANSLATION_DESCRIPTOR:
@@ -3917,6 +5864,40 @@ pub struct ServiceProcessItemGroupTranslation {
     #[serde(rename = "serviceProcessName", default)]
     pub service_process_name: String,
 }
+#[cfg(feature = "builders")]
+impl ServiceProcessItemGroupTranslation {
+    /// Returns a `ServiceProcessItemGroupTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        group_name: impl Into<String>,
+        name: impl Into<String>,
+        service_process_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            group_name: group_name.into(),
+            name: name.into(),
+            service_process_name: service_process_name.into(),
+        }
+    }
+    /// Sets `groupName`.
+    #[must_use]
+    pub fn with_group_name(mut self, group_name: impl Into<String>) -> Self {
+        self.group_name = group_name.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `serviceProcessName`.
+    #[must_use]
+    pub fn with_service_process_name(mut self, service_process_name: impl Into<String>) -> Self {
+        self.service_process_name = service_process_name.into();
+        self
+    }
+}
 /// The descriptor of [`ServiceProcessItemGroupTranslation`].
 pub(crate) static SERVICE_PROCESS_ITEM_GROUP_TRANSLATION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -3970,6 +5951,29 @@ pub struct TimelineObjectDefinitionTranslation {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl TimelineObjectDefinitionTranslation {
+    /// Returns a `TimelineObjectDefinitionTranslation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            label: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`TimelineObjectDefinitionTranslation`].
 pub(crate) static TIMELINE_OBJECT_DEFINITION_TRANSLATION_DESCRIPTOR:
@@ -4082,6 +6086,324 @@ pub struct Translations {
     pub svc_catalog_item_groups: Vec<ServiceProcessItemGroupTranslation>,
     #[serde(rename = "timelineObjectDefinitions", default)]
     pub timeline_object_definitions: Vec<TimelineObjectDefinitionTranslation>,
+}
+#[cfg(feature = "builders")]
+impl Translations {
+    /// Returns a `Translations` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `aiCoachAgentScnrDefs`.
+    #[must_use]
+    pub fn with_ai_coach_agent_scnr_defs(
+        mut self,
+        ai_coach_agent_scnr_defs: impl IntoIterator<Item = AiCoachAgentScnrDefTranslation>,
+    ) -> Self {
+        self.ai_coach_agent_scnr_defs
+            .extend(ai_coach_agent_scnr_defs);
+        self
+    }
+    /// Adds to `botBlocks`.
+    #[must_use]
+    pub fn with_bot_blocks(
+        mut self,
+        bot_blocks: impl IntoIterator<Item = BotBlockTranslation>,
+    ) -> Self {
+        self.bot_blocks.extend(bot_blocks);
+        self
+    }
+    /// Adds to `botTemplates`.
+    #[must_use]
+    pub fn with_bot_templates(
+        mut self,
+        bot_templates: impl IntoIterator<Item = BotTemplateTranslation>,
+    ) -> Self {
+        self.bot_templates.extend(bot_templates);
+        self
+    }
+    /// Adds to `bots`.
+    #[must_use]
+    pub fn with_bots(mut self, bots: impl IntoIterator<Item = BotTranslation>) -> Self {
+        self.bots.extend(bots);
+        self
+    }
+    /// Adds to `contextDefinitions`.
+    #[must_use]
+    pub fn with_context_definitions(
+        mut self,
+        context_definitions: impl IntoIterator<Item = ContextDefinitionTranslation>,
+    ) -> Self {
+        self.context_definitions.extend(context_definitions);
+        self
+    }
+    /// Adds to `conversationMessageDefinitions`.
+    #[must_use]
+    pub fn with_conversation_message_definitions(
+        mut self,
+        conversation_message_definitions: impl IntoIterator<
+            Item = ConversationMessageDefinitionTranslation,
+        >,
+    ) -> Self {
+        self.conversation_message_definitions
+            .extend(conversation_message_definitions);
+        self
+    }
+    /// Adds to `customApplications`.
+    #[must_use]
+    pub fn with_custom_applications(
+        mut self,
+        custom_applications: impl IntoIterator<Item = CustomApplicationTranslation>,
+    ) -> Self {
+        self.custom_applications.extend(custom_applications);
+        self
+    }
+    /// Adds to `customLabels`.
+    #[must_use]
+    pub fn with_custom_labels(
+        mut self,
+        custom_labels: impl IntoIterator<Item = CustomLabelTranslation>,
+    ) -> Self {
+        self.custom_labels.extend(custom_labels);
+        self
+    }
+    /// Adds to `customPageWebLinks`.
+    #[must_use]
+    pub fn with_custom_page_web_links(
+        mut self,
+        custom_page_web_links: impl IntoIterator<Item = CustomPageWebLinkTranslation>,
+    ) -> Self {
+        self.custom_page_web_links.extend(custom_page_web_links);
+        self
+    }
+    /// Adds to `customTabs`.
+    #[must_use]
+    pub fn with_custom_tabs(
+        mut self,
+        custom_tabs: impl IntoIterator<Item = CustomTabTranslation>,
+    ) -> Self {
+        self.custom_tabs.extend(custom_tabs);
+        self
+    }
+    /// Adds to `dashboardComponents`.
+    #[must_use]
+    pub fn with_dashboard_components(
+        mut self,
+        dashboard_components: impl IntoIterator<Item = DashboardComponentTranslation>,
+    ) -> Self {
+        self.dashboard_components.extend(dashboard_components);
+        self
+    }
+    /// Adds to `dashboards`.
+    #[must_use]
+    pub fn with_dashboards(
+        mut self,
+        dashboards: impl IntoIterator<Item = DashboardTranslation>,
+    ) -> Self {
+        self.dashboards.extend(dashboards);
+        self
+    }
+    /// Adds to `dataConnectors`.
+    #[must_use]
+    pub fn with_data_connectors(
+        mut self,
+        data_connectors: impl IntoIterator<Item = DataConnectorTranslation>,
+    ) -> Self {
+        self.data_connectors.extend(data_connectors);
+        self
+    }
+    /// Adds to `desFieldTemplateMessages`.
+    #[must_use]
+    pub fn with_des_field_template_messages(
+        mut self,
+        des_field_template_messages: impl IntoIterator<Item = ExplainabilityMsgTemplateFieldTranslation>,
+    ) -> Self {
+        self.des_field_template_messages
+            .extend(des_field_template_messages);
+        self
+    }
+    /// Adds to `flowDefinitions`.
+    #[must_use]
+    pub fn with_flow_definitions(
+        mut self,
+        flow_definitions: impl IntoIterator<Item = FlowDefinitionTranslation>,
+    ) -> Self {
+        self.flow_definitions.extend(flow_definitions);
+        self
+    }
+    /// Adds to `identityVerificationCustomFieldLabels`.
+    #[must_use]
+    pub fn with_identity_verification_custom_field_labels(
+        mut self,
+        identity_verification_custom_field_labels: impl IntoIterator<
+            Item = IdentityVerificationFieldTranslation,
+        >,
+    ) -> Self {
+        self.identity_verification_custom_field_labels
+            .extend(identity_verification_custom_field_labels);
+        self
+    }
+    /// Adds to `lifeSciConfigCategories`.
+    #[must_use]
+    pub fn with_life_sci_config_categories(
+        mut self,
+        life_sci_config_categories: impl IntoIterator<Item = LifeSciConfigCategoryTranslation>,
+    ) -> Self {
+        self.life_sci_config_categories
+            .extend(life_sci_config_categories);
+        self
+    }
+    /// Adds to `lifeSciConfigRecords`.
+    #[must_use]
+    pub fn with_life_sci_config_records(
+        mut self,
+        life_sci_config_records: impl IntoIterator<Item = LifeSciConfigRecordTranslation>,
+    ) -> Self {
+        self.life_sci_config_records.extend(life_sci_config_records);
+        self
+    }
+    /// Adds to `pipelineInspMetricConfigs`.
+    #[must_use]
+    pub fn with_pipeline_insp_metric_configs(
+        mut self,
+        pipeline_insp_metric_configs: impl IntoIterator<Item = PipelineInspMetricConfigTranslation>,
+    ) -> Self {
+        self.pipeline_insp_metric_configs
+            .extend(pipeline_insp_metric_configs);
+        self
+    }
+    /// Adds to `productSpecificationTypes`.
+    #[must_use]
+    pub fn with_product_specification_types(
+        mut self,
+        product_specification_types: impl IntoIterator<Item = ProductSpecificationTypeTranslation>,
+    ) -> Self {
+        self.product_specification_types
+            .extend(product_specification_types);
+        self
+    }
+    /// Adds to `prompts`.
+    #[must_use]
+    pub fn with_prompts(mut self, prompts: impl IntoIterator<Item = PromptTranslation>) -> Self {
+        self.prompts.extend(prompts);
+        self
+    }
+    /// Adds to `quickActions`.
+    #[must_use]
+    pub fn with_quick_actions(
+        mut self,
+        quick_actions: impl IntoIterator<Item = GlobalQuickActionTranslation>,
+    ) -> Self {
+        self.quick_actions.extend(quick_actions);
+        self
+    }
+    /// Adds to `recordAlertCategories`.
+    #[must_use]
+    pub fn with_record_alert_categories(
+        mut self,
+        record_alert_categories: impl IntoIterator<Item = RecordAlertCategoryTranslation>,
+    ) -> Self {
+        self.record_alert_categories.extend(record_alert_categories);
+        self
+    }
+    /// Adds to `recordAlertTemplates`.
+    #[must_use]
+    pub fn with_record_alert_templates(
+        mut self,
+        record_alert_templates: impl IntoIterator<Item = RecordAlertTemplateTranslation>,
+    ) -> Self {
+        self.record_alert_templates.extend(record_alert_templates);
+        self
+    }
+    /// Adds to `reportAggregateTranslations`.
+    #[must_use]
+    pub fn with_report_aggregate_translations(
+        mut self,
+        report_aggregate_translations: impl IntoIterator<Item = ReportAggregateTranslation>,
+    ) -> Self {
+        self.report_aggregate_translations
+            .extend(report_aggregate_translations);
+        self
+    }
+    /// Adds to `reportBucketFieldTranslations`.
+    #[must_use]
+    pub fn with_report_bucket_field_translations(
+        mut self,
+        report_bucket_field_translations: impl IntoIterator<Item = ReportBucketFieldTranslation>,
+    ) -> Self {
+        self.report_bucket_field_translations
+            .extend(report_bucket_field_translations);
+        self
+    }
+    /// Adds to `reportChartTranslations`.
+    #[must_use]
+    pub fn with_report_chart_translations(
+        mut self,
+        report_chart_translations: impl IntoIterator<Item = ReportChartTranslation>,
+    ) -> Self {
+        self.report_chart_translations
+            .extend(report_chart_translations);
+        self
+    }
+    /// Adds to `reportTypes`.
+    #[must_use]
+    pub fn with_report_types(
+        mut self,
+        report_types: impl IntoIterator<Item = ReportTypeTranslation>,
+    ) -> Self {
+        self.report_types.extend(report_types);
+        self
+    }
+    /// Adds to `reports`.
+    #[must_use]
+    pub fn with_reports(mut self, reports: impl IntoIterator<Item = ReportTranslation>) -> Self {
+        self.reports.extend(reports);
+        self
+    }
+    /// Adds to `scontrols`.
+    #[must_use]
+    pub fn with_scontrols(
+        mut self,
+        scontrols: impl IntoIterator<Item = ScontrolTranslation>,
+    ) -> Self {
+        self.scontrols.extend(scontrols);
+        self
+    }
+    /// Adds to `svcCatalogItemAttributes`.
+    #[must_use]
+    pub fn with_svc_catalog_item_attributes(
+        mut self,
+        svc_catalog_item_attributes: impl IntoIterator<Item = ServiceProcessAttributeTranslation>,
+    ) -> Self {
+        self.svc_catalog_item_attributes
+            .extend(svc_catalog_item_attributes);
+        self
+    }
+    /// Adds to `svcCatalogItemGroups`.
+    #[must_use]
+    pub fn with_svc_catalog_item_groups(
+        mut self,
+        svc_catalog_item_groups: impl IntoIterator<Item = ServiceProcessItemGroupTranslation>,
+    ) -> Self {
+        self.svc_catalog_item_groups.extend(svc_catalog_item_groups);
+        self
+    }
+    /// Adds to `timelineObjectDefinitions`.
+    #[must_use]
+    pub fn with_timeline_object_definitions(
+        mut self,
+        timeline_object_definitions: impl IntoIterator<Item = TimelineObjectDefinitionTranslation>,
+    ) -> Self {
+        self.timeline_object_definitions
+            .extend(timeline_object_definitions);
+        self
+    }
 }
 /// The descriptor of [`Translations`].
 pub(crate) static TRANSLATIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

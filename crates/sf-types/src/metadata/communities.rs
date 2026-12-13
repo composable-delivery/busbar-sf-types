@@ -39,6 +39,82 @@ pub struct Audience {
     #[serde(rename = "targets", default, skip_serializing_if = "Option::is_none")]
     pub targets: Option<PersonalizationTargetInfos>,
 }
+#[cfg(feature = "builders")]
+impl Audience {
+    /// Returns a `Audience` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        audience_name: impl Into<String>,
+        container: impl Into<String>,
+        criteria: AudienceCriteria,
+    ) -> Self {
+        Self {
+            full_name: None,
+            audience_name: audience_name.into(),
+            container: container.into(),
+            criteria,
+            description: None,
+            formula: None,
+            formula_filter_type: None,
+            is_default_audience: None,
+            targets: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `audienceName`.
+    #[must_use]
+    pub fn with_audience_name(mut self, audience_name: impl Into<String>) -> Self {
+        self.audience_name = audience_name.into();
+        self
+    }
+    /// Sets `container`.
+    #[must_use]
+    pub fn with_container(mut self, container: impl Into<String>) -> Self {
+        self.container = container.into();
+        self
+    }
+    /// Sets `criteria`.
+    #[must_use]
+    pub fn with_criteria(mut self, criteria: AudienceCriteria) -> Self {
+        self.criteria = criteria;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `formula`.
+    #[must_use]
+    pub fn with_formula(mut self, formula: impl Into<String>) -> Self {
+        self.formula = Some(formula.into());
+        self
+    }
+    /// Sets `formulaFilterType`.
+    #[must_use]
+    pub fn with_formula_filter_type(mut self, formula_filter_type: FormulaFilterType) -> Self {
+        self.formula_filter_type = Some(formula_filter_type);
+        self
+    }
+    /// Sets `isDefaultAudience`.
+    #[must_use]
+    pub fn with_is_default_audience(mut self, is_default_audience: bool) -> Self {
+        self.is_default_audience = Some(is_default_audience);
+        self
+    }
+    /// Sets `targets`.
+    #[must_use]
+    pub fn with_targets(mut self, targets: PersonalizationTargetInfos) -> Self {
+        self.targets = Some(targets);
+        self
+    }
+}
 /// The descriptor of [`Audience`].
 pub(crate) static AUDIENCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -169,6 +245,23 @@ impl crate::component::MetadataType for Audience {
 pub struct AudienceCriteria {
     #[serde(rename = "criterion", default)]
     pub criterion: Vec<AudienceCriterion>,
+}
+#[cfg(feature = "builders")]
+impl AudienceCriteria {
+    /// Returns a `AudienceCriteria` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `criterion`.
+    #[must_use]
+    pub fn with_criterion(
+        mut self,
+        criterion: impl IntoIterator<Item = AudienceCriterion>,
+    ) -> Self {
+        self.criterion.extend(criterion);
+        self
+    }
 }
 /// The descriptor of [`AudienceCriteria`].
 pub(crate) static AUDIENCE_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -314,6 +407,89 @@ pub struct AudienceCriteriaValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub subdivision: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AudienceCriteriaValue {
+    /// Returns a `AudienceCriteriaValue` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `audienceDeveloperName`.
+    #[must_use]
+    pub fn with_audience_developer_name(
+        mut self,
+        audience_developer_name: impl Into<String>,
+    ) -> Self {
+        self.audience_developer_name = Some(audience_developer_name.into());
+        self
+    }
+    /// Sets `city`.
+    #[must_use]
+    pub fn with_city(mut self, city: impl Into<String>) -> Self {
+        self.city = Some(city.into());
+        self
+    }
+    /// Sets `country`.
+    #[must_use]
+    pub fn with_country(mut self, country: impl Into<String>) -> Self {
+        self.country = Some(country.into());
+        self
+    }
+    /// Sets `domain`.
+    #[must_use]
+    pub fn with_domain(mut self, domain: impl Into<String>) -> Self {
+        self.domain = Some(domain.into());
+        self
+    }
+    /// Sets `entityField`.
+    #[must_use]
+    pub fn with_entity_field(mut self, entity_field: impl Into<String>) -> Self {
+        self.entity_field = Some(entity_field.into());
+        self
+    }
+    /// Sets `entityType`.
+    #[must_use]
+    pub fn with_entity_type(mut self, entity_type: impl Into<String>) -> Self {
+        self.entity_type = Some(entity_type.into());
+        self
+    }
+    /// Sets `fieldValue`.
+    #[must_use]
+    pub fn with_field_value(mut self, field_value: impl Into<String>) -> Self {
+        self.field_value = Some(field_value.into());
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: impl Into<String>) -> Self {
+        self.is_enabled = Some(is_enabled.into());
+        self
+    }
+    /// Sets `permissionName`.
+    #[must_use]
+    pub fn with_permission_name(mut self, permission_name: impl Into<String>) -> Self {
+        self.permission_name = Some(permission_name.into());
+        self
+    }
+    /// Sets `permissionType`.
+    #[must_use]
+    pub fn with_permission_type(mut self, permission_type: impl Into<String>) -> Self {
+        self.permission_type = Some(permission_type.into());
+        self
+    }
+    /// Sets `profile`.
+    #[must_use]
+    pub fn with_profile(mut self, profile: impl Into<String>) -> Self {
+        self.profile = Some(profile.into());
+        self
+    }
+    /// Sets `subdivision`.
+    #[must_use]
+    pub fn with_subdivision(mut self, subdivision: impl Into<String>) -> Self {
+        self.subdivision = Some(subdivision.into());
+        self
+    }
 }
 /// The descriptor of [`AudienceCriteriaValue`].
 pub(crate) static AUDIENCE_CRITERIA_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -491,6 +667,43 @@ pub struct AudienceCriterion {
     pub operator: Option<AudienceCriterionOperator>,
     #[serde(rename = "type")]
     pub r#type: AudienceCriterionType,
+}
+#[cfg(feature = "builders")]
+impl AudienceCriterion {
+    /// Returns a `AudienceCriterion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: AudienceCriterionType) -> Self {
+        Self {
+            criteria_number: None,
+            criterion_value: None,
+            operator: None,
+            r#type,
+        }
+    }
+    /// Sets `criteriaNumber`.
+    #[must_use]
+    pub fn with_criteria_number(mut self, criteria_number: i32) -> Self {
+        self.criteria_number = Some(criteria_number);
+        self
+    }
+    /// Sets `criterionValue`.
+    #[must_use]
+    pub fn with_criterion_value(mut self, criterion_value: AudienceCriteriaValue) -> Self {
+        self.criterion_value = Some(criterion_value);
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: AudienceCriterionOperator) -> Self {
+        self.operator = Some(operator);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: AudienceCriterionType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`AudienceCriterion`].
 pub(crate) static AUDIENCE_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -745,6 +958,40 @@ pub struct CMSConnectAsset {
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,
 }
+#[cfg(feature = "builders")]
+impl CMSConnectAsset {
+    /// Returns a `CMSConnectAsset` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        asset_path: impl Into<String>,
+        asset_type: impl Into<String>,
+        sort_order: i32,
+    ) -> Self {
+        Self {
+            asset_path: asset_path.into(),
+            asset_type: asset_type.into(),
+            sort_order,
+        }
+    }
+    /// Sets `assetPath`.
+    #[must_use]
+    pub fn with_asset_path(mut self, asset_path: impl Into<String>) -> Self {
+        self.asset_path = asset_path.into();
+        self
+    }
+    /// Sets `assetType`.
+    #[must_use]
+    pub fn with_asset_type(mut self, asset_type: impl Into<String>) -> Self {
+        self.asset_type = asset_type.into();
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
+}
 /// The descriptor of [`CMSConnectAsset`].
 pub(crate) static CMS_CONNECT_ASSET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -802,6 +1049,29 @@ pub struct CMSConnectLanguage {
     #[serde(rename = "language", default)]
     pub language: String,
 }
+#[cfg(feature = "builders")]
+impl CMSConnectLanguage {
+    /// Returns a `CMSConnectLanguage` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(cms_language: impl Into<String>, language: impl Into<String>) -> Self {
+        Self {
+            cms_language: cms_language.into(),
+            language: language.into(),
+        }
+    }
+    /// Sets `cmsLanguage`.
+    #[must_use]
+    pub fn with_cms_language(mut self, cms_language: impl Into<String>) -> Self {
+        self.cms_language = cms_language.into();
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = language.into();
+        self
+    }
+}
 /// The descriptor of [`CMSConnectLanguage`].
 pub(crate) static CMS_CONNECT_LANGUAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -849,6 +1119,29 @@ pub struct CMSConnectPersonalization {
     pub connector_page: String,
     #[serde(rename = "connectorPageAsset", default)]
     pub connector_page_asset: String,
+}
+#[cfg(feature = "builders")]
+impl CMSConnectPersonalization {
+    /// Returns a `CMSConnectPersonalization` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(connector_page: impl Into<String>, connector_page_asset: impl Into<String>) -> Self {
+        Self {
+            connector_page: connector_page.into(),
+            connector_page_asset: connector_page_asset.into(),
+        }
+    }
+    /// Sets `connectorPage`.
+    #[must_use]
+    pub fn with_connector_page(mut self, connector_page: impl Into<String>) -> Self {
+        self.connector_page = connector_page.into();
+        self
+    }
+    /// Sets `connectorPageAsset`.
+    #[must_use]
+    pub fn with_connector_page_asset(mut self, connector_page_asset: impl Into<String>) -> Self {
+        self.connector_page_asset = connector_page_asset.into();
+        self
+    }
 }
 /// The descriptor of [`CMSConnectPersonalization`].
 pub(crate) static CMS_CONNECT_PERSONALIZATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -922,6 +1215,77 @@ pub struct CMSConnectResourceDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub root_node_path: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl CMSConnectResourceDefinition {
+    /// Returns a `CMSConnectResourceDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        options: i32,
+        payload_type: impl Into<String>,
+        resource_path: impl Into<String>,
+    ) -> Self {
+        Self {
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            options,
+            payload_type: payload_type.into(),
+            resource_id_path: None,
+            resource_name_path: None,
+            resource_path: resource_path.into(),
+            root_node_path: None,
+        }
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `options`.
+    #[must_use]
+    pub fn with_options(mut self, options: i32) -> Self {
+        self.options = options;
+        self
+    }
+    /// Sets `payloadType`.
+    #[must_use]
+    pub fn with_payload_type(mut self, payload_type: impl Into<String>) -> Self {
+        self.payload_type = payload_type.into();
+        self
+    }
+    /// Sets `resourceIdPath`.
+    #[must_use]
+    pub fn with_resource_id_path(mut self, resource_id_path: impl Into<String>) -> Self {
+        self.resource_id_path = Some(resource_id_path.into());
+        self
+    }
+    /// Sets `resourceNamePath`.
+    #[must_use]
+    pub fn with_resource_name_path(mut self, resource_name_path: impl Into<String>) -> Self {
+        self.resource_name_path = Some(resource_name_path.into());
+        self
+    }
+    /// Sets `resourcePath`.
+    #[must_use]
+    pub fn with_resource_path(mut self, resource_path: impl Into<String>) -> Self {
+        self.resource_path = resource_path.into();
+        self
+    }
+    /// Sets `rootNodePath`.
+    #[must_use]
+    pub fn with_root_node_path(mut self, root_node_path: impl Into<String>) -> Self {
+        self.root_node_path = Some(root_node_path.into());
+        self
+    }
 }
 /// The descriptor of [`CMSConnectResourceDefinition`].
 pub(crate) static CMS_CONNECT_RESOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1039,6 +1403,51 @@ pub struct CMSConnectResourceType {
     pub master_label: String,
     #[serde(rename = "resourceType", default)]
     pub resource_type: String,
+}
+#[cfg(feature = "builders")]
+impl CMSConnectResourceType {
+    /// Returns a `CMSConnectResourceType` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        resource_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            cms_connect_resource_definition: Vec::new(),
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            resource_type: resource_type.into(),
+        }
+    }
+    /// Adds to `cmsConnectResourceDefinition`.
+    #[must_use]
+    pub fn with_cms_connect_resource_definition(
+        mut self,
+        cms_connect_resource_definition: impl IntoIterator<Item = CMSConnectResourceDefinition>,
+    ) -> Self {
+        self.cms_connect_resource_definition
+            .extend(cms_connect_resource_definition);
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `resourceType`.
+    #[must_use]
+    pub fn with_resource_type(mut self, resource_type: impl Into<String>) -> Self {
+        self.resource_type = resource_type.into();
+        self
+    }
 }
 /// The descriptor of [`CMSConnectResourceType`].
 pub(crate) static CMS_CONNECT_RESOURCE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1163,6 +1572,157 @@ pub struct CMSConnectSource {
         skip_serializing_if = "Option::is_none"
     )]
     pub website_url: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl CMSConnectSource {
+    /// Returns a `CMSConnectSource` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        connection_type: CMSSourceConnectionType,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        sort_order: i32,
+        status: CMSConnectionStatus,
+        r#type: CMSConnectionSourceType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cms_connect_asset: Vec::new(),
+            cms_connect_language: Vec::new(),
+            cms_connect_personalization: None,
+            cms_connect_resource_type: Vec::new(),
+            connection_type,
+            css_scope: None,
+            developer_name: developer_name.into(),
+            language_enabled: None,
+            master_label: master_label.into(),
+            named_credential: None,
+            personalization_enabled: None,
+            root_path: None,
+            sort_order,
+            status,
+            r#type,
+            website_url: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `cmsConnectAsset`.
+    #[must_use]
+    pub fn with_cms_connect_asset(
+        mut self,
+        cms_connect_asset: impl IntoIterator<Item = CMSConnectAsset>,
+    ) -> Self {
+        self.cms_connect_asset.extend(cms_connect_asset);
+        self
+    }
+    /// Adds to `cmsConnectLanguage`.
+    #[must_use]
+    pub fn with_cms_connect_language(
+        mut self,
+        cms_connect_language: impl IntoIterator<Item = CMSConnectLanguage>,
+    ) -> Self {
+        self.cms_connect_language.extend(cms_connect_language);
+        self
+    }
+    /// Sets `cmsConnectPersonalization`.
+    #[must_use]
+    pub fn with_cms_connect_personalization(
+        mut self,
+        cms_connect_personalization: CMSConnectPersonalization,
+    ) -> Self {
+        self.cms_connect_personalization = Some(cms_connect_personalization);
+        self
+    }
+    /// Adds to `cmsConnectResourceType`.
+    #[must_use]
+    pub fn with_cms_connect_resource_type(
+        mut self,
+        cms_connect_resource_type: impl IntoIterator<Item = CMSConnectResourceType>,
+    ) -> Self {
+        self.cms_connect_resource_type
+            .extend(cms_connect_resource_type);
+        self
+    }
+    /// Sets `connectionType`.
+    #[must_use]
+    pub fn with_connection_type(mut self, connection_type: CMSSourceConnectionType) -> Self {
+        self.connection_type = connection_type;
+        self
+    }
+    /// Sets `cssScope`.
+    #[must_use]
+    pub fn with_css_scope(mut self, css_scope: impl Into<String>) -> Self {
+        self.css_scope = Some(css_scope.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `languageEnabled`.
+    #[must_use]
+    pub fn with_language_enabled(mut self, language_enabled: impl Into<String>) -> Self {
+        self.language_enabled = Some(language_enabled.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `namedCredential`.
+    #[must_use]
+    pub fn with_named_credential(mut self, named_credential: impl Into<String>) -> Self {
+        self.named_credential = Some(named_credential.into());
+        self
+    }
+    /// Sets `personalizationEnabled`.
+    #[must_use]
+    pub fn with_personalization_enabled(
+        mut self,
+        personalization_enabled: impl Into<String>,
+    ) -> Self {
+        self.personalization_enabled = Some(personalization_enabled.into());
+        self
+    }
+    /// Sets `rootPath`.
+    #[must_use]
+    pub fn with_root_path(mut self, root_path: impl Into<String>) -> Self {
+        self.root_path = Some(root_path.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: CMSConnectionStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: CMSConnectionSourceType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `websiteUrl`.
+    #[must_use]
+    pub fn with_website_url(mut self, website_url: impl Into<String>) -> Self {
+        self.website_url = Some(website_url.into());
+        self
+    }
 }
 /// The descriptor of [`CMSConnectSource`].
 pub(crate) static CMS_CONNECT_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1645,6 +2205,29 @@ pub struct CommunityCustomThemeLayoutType {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl CommunityCustomThemeLayoutType {
+    /// Returns a `CommunityCustomThemeLayoutType` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`CommunityCustomThemeLayoutType`].
 pub(crate) static COMMUNITY_CUSTOM_THEME_LAYOUT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1707,6 +2290,32 @@ pub struct CommunityRoles {
         skip_serializing_if = "Option::is_none"
     )]
     pub partner_user_role: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl CommunityRoles {
+    /// Returns a `CommunityRoles` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `customerUserRole`.
+    #[must_use]
+    pub fn with_customer_user_role(mut self, customer_user_role: impl Into<String>) -> Self {
+        self.customer_user_role = Some(customer_user_role.into());
+        self
+    }
+    /// Sets `employeeUserRole`.
+    #[must_use]
+    pub fn with_employee_user_role(mut self, employee_user_role: impl Into<String>) -> Self {
+        self.employee_user_role = Some(employee_user_role.into());
+        self
+    }
+    /// Sets `partnerUserRole`.
+    #[must_use]
+    pub fn with_partner_user_role(mut self, partner_user_role: impl Into<String>) -> Self {
+        self.partner_user_role = Some(partner_user_role.into());
+        self
+    }
 }
 /// The descriptor of [`CommunityRoles`].
 pub(crate) static COMMUNITY_ROLES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1776,6 +2385,54 @@ pub struct CommunityTemplateBundleInfo {
     pub title: String,
     #[serde(rename = "type")]
     pub r#type: CommunityTemplateBundleInfoType,
+}
+#[cfg(feature = "builders")]
+impl CommunityTemplateBundleInfo {
+    /// Returns a `CommunityTemplateBundleInfo` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        order: i32,
+        title: impl Into<String>,
+        r#type: CommunityTemplateBundleInfoType,
+    ) -> Self {
+        Self {
+            description: None,
+            image: None,
+            order,
+            title: title.into(),
+            r#type,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `image`.
+    #[must_use]
+    pub fn with_image(mut self, image: impl Into<String>) -> Self {
+        self.image = Some(image.into());
+        self
+    }
+    /// Sets `order`.
+    #[must_use]
+    pub fn with_order(mut self, order: i32) -> Self {
+        self.order = order;
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = title.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: CommunityTemplateBundleInfoType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`CommunityTemplateBundleInfo`].
 pub(crate) static COMMUNITY_TEMPLATE_BUNDLE_INFO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2033,6 +2690,118 @@ pub struct CommunityTemplateDefinition {
     #[serde(rename = "publisher", default, skip_serializing_if = "Option::is_none")]
     pub publisher: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl CommunityTemplateDefinition {
+    /// Returns a `CommunityTemplateDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        category: CommunityTemplateCategory,
+        default_theme_definition: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            base_template: None,
+            bundles_info: Vec::new(),
+            category,
+            default_branding_set: None,
+            default_theme_definition: default_theme_definition.into(),
+            description: None,
+            enable_extended_clean_up_on_delete: None,
+            master_label: master_label.into(),
+            navigation_link_set: Vec::new(),
+            page_setting: Vec::new(),
+            publisher: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `baseTemplate`.
+    #[must_use]
+    pub fn with_base_template(mut self, base_template: CommunityBaseTemplate) -> Self {
+        self.base_template = Some(base_template);
+        self
+    }
+    /// Adds to `bundlesInfo`.
+    #[must_use]
+    pub fn with_bundles_info(
+        mut self,
+        bundles_info: impl IntoIterator<Item = CommunityTemplateBundleInfo>,
+    ) -> Self {
+        self.bundles_info.extend(bundles_info);
+        self
+    }
+    /// Sets `category`.
+    #[must_use]
+    pub fn with_category(mut self, category: CommunityTemplateCategory) -> Self {
+        self.category = category;
+        self
+    }
+    /// Sets `defaultBrandingSet`.
+    #[must_use]
+    pub fn with_default_branding_set(mut self, default_branding_set: impl Into<String>) -> Self {
+        self.default_branding_set = Some(default_branding_set.into());
+        self
+    }
+    /// Sets `defaultThemeDefinition`.
+    #[must_use]
+    pub fn with_default_theme_definition(
+        mut self,
+        default_theme_definition: impl Into<String>,
+    ) -> Self {
+        self.default_theme_definition = default_theme_definition.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `enableExtendedCleanUpOnDelete`.
+    #[must_use]
+    pub fn with_enable_extended_clean_up_on_delete(
+        mut self,
+        enable_extended_clean_up_on_delete: bool,
+    ) -> Self {
+        self.enable_extended_clean_up_on_delete = Some(enable_extended_clean_up_on_delete);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `navigationLinkSet`.
+    #[must_use]
+    pub fn with_navigation_link_set(
+        mut self,
+        navigation_link_set: impl IntoIterator<Item = NavigationLinkSet>,
+    ) -> Self {
+        self.navigation_link_set.extend(navigation_link_set);
+        self
+    }
+    /// Adds to `pageSetting`.
+    #[must_use]
+    pub fn with_page_setting(
+        mut self,
+        page_setting: impl IntoIterator<Item = CommunityTemplatePageSetting>,
+    ) -> Self {
+        self.page_setting.extend(page_setting);
+        self
+    }
+    /// Sets `publisher`.
+    #[must_use]
+    pub fn with_publisher(mut self, publisher: impl Into<String>) -> Self {
+        self.publisher = Some(publisher.into());
+        self
+    }
+}
 /// The descriptor of [`CommunityTemplateDefinition`].
 pub(crate) static COMMUNITY_TEMPLATE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2200,6 +2969,29 @@ pub struct CommunityTemplatePageSetting {
     #[serde(rename = "themeLayout", default)]
     pub theme_layout: String,
 }
+#[cfg(feature = "builders")]
+impl CommunityTemplatePageSetting {
+    /// Returns a `CommunityTemplatePageSetting` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(page: impl Into<String>, theme_layout: impl Into<String>) -> Self {
+        Self {
+            page: page.into(),
+            theme_layout: theme_layout.into(),
+        }
+    }
+    /// Sets `page`.
+    #[must_use]
+    pub fn with_page(mut self, page: impl Into<String>) -> Self {
+        self.page = page.into();
+        self
+    }
+    /// Sets `themeLayout`.
+    #[must_use]
+    pub fn with_theme_layout(mut self, theme_layout: impl Into<String>) -> Self {
+        self.theme_layout = theme_layout.into();
+        self
+    }
+}
 /// The descriptor of [`CommunityTemplatePageSetting`].
 pub(crate) static COMMUNITY_TEMPLATE_PAGE_SETTING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2258,6 +3050,54 @@ pub struct CommunityThemeBundleInfo {
     pub title: String,
     #[serde(rename = "type")]
     pub r#type: CommunityTemplateBundleInfoType,
+}
+#[cfg(feature = "builders")]
+impl CommunityThemeBundleInfo {
+    /// Returns a `CommunityThemeBundleInfo` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        order: i32,
+        title: impl Into<String>,
+        r#type: CommunityTemplateBundleInfoType,
+    ) -> Self {
+        Self {
+            description: None,
+            image: None,
+            order,
+            title: title.into(),
+            r#type,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `image`.
+    #[must_use]
+    pub fn with_image(mut self, image: impl Into<String>) -> Self {
+        self.image = Some(image.into());
+        self
+    }
+    /// Sets `order`.
+    #[must_use]
+    pub fn with_order(mut self, order: i32) -> Self {
+        self.order = order;
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = title.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: CommunityTemplateBundleInfoType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`CommunityThemeBundleInfo`].
 pub(crate) static COMMUNITY_THEME_BUNDLE_INFO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2372,6 +3212,101 @@ pub struct CommunityThemeDefinition {
     pub theme_route_override: Vec<CommunityThemeRouteOverride>,
     #[serde(rename = "themeSetting", default)]
     pub theme_setting: Vec<CommunityThemeSetting>,
+}
+#[cfg(feature = "builders")]
+impl CommunityThemeDefinition {
+    /// Returns a `CommunityThemeDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            bundles_info: Vec::new(),
+            custom_theme_layout_type: Vec::new(),
+            default_branding_set: None,
+            description: None,
+            enable_extended_clean_up_on_delete: None,
+            master_label: master_label.into(),
+            publisher: None,
+            theme_route_override: Vec::new(),
+            theme_setting: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `bundlesInfo`.
+    #[must_use]
+    pub fn with_bundles_info(
+        mut self,
+        bundles_info: impl IntoIterator<Item = CommunityThemeBundleInfo>,
+    ) -> Self {
+        self.bundles_info.extend(bundles_info);
+        self
+    }
+    /// Adds to `customThemeLayoutType`.
+    #[must_use]
+    pub fn with_custom_theme_layout_type(
+        mut self,
+        custom_theme_layout_type: impl IntoIterator<Item = CommunityCustomThemeLayoutType>,
+    ) -> Self {
+        self.custom_theme_layout_type
+            .extend(custom_theme_layout_type);
+        self
+    }
+    /// Sets `defaultBrandingSet`.
+    #[must_use]
+    pub fn with_default_branding_set(mut self, default_branding_set: impl Into<String>) -> Self {
+        self.default_branding_set = Some(default_branding_set.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `enableExtendedCleanUpOnDelete`.
+    #[must_use]
+    pub fn with_enable_extended_clean_up_on_delete(
+        mut self,
+        enable_extended_clean_up_on_delete: bool,
+    ) -> Self {
+        self.enable_extended_clean_up_on_delete = Some(enable_extended_clean_up_on_delete);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `publisher`.
+    #[must_use]
+    pub fn with_publisher(mut self, publisher: impl Into<String>) -> Self {
+        self.publisher = Some(publisher.into());
+        self
+    }
+    /// Adds to `themeRouteOverride`.
+    #[must_use]
+    pub fn with_theme_route_override(
+        mut self,
+        theme_route_override: impl IntoIterator<Item = CommunityThemeRouteOverride>,
+    ) -> Self {
+        self.theme_route_override.extend(theme_route_override);
+        self
+    }
+    /// Adds to `themeSetting`.
+    #[must_use]
+    pub fn with_theme_setting(
+        mut self,
+        theme_setting: impl IntoIterator<Item = CommunityThemeSetting>,
+    ) -> Self {
+        self.theme_setting.extend(theme_setting);
+        self
+    }
 }
 /// The descriptor of [`CommunityThemeDefinition`].
 pub(crate) static COMMUNITY_THEME_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2599,6 +3534,46 @@ pub struct CommunityThemeRouteOverride {
     )]
     pub theme_layout_type: Option<CommunityThemeLayoutType>,
 }
+#[cfg(feature = "builders")]
+impl CommunityThemeRouteOverride {
+    /// Returns a `CommunityThemeRouteOverride` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(page_attributes: impl Into<String>, page_type: impl Into<String>) -> Self {
+        Self {
+            custom_theme_layout_type: None,
+            page_attributes: page_attributes.into(),
+            page_type: page_type.into(),
+            theme_layout_type: None,
+        }
+    }
+    /// Sets `customThemeLayoutType`.
+    #[must_use]
+    pub fn with_custom_theme_layout_type(
+        mut self,
+        custom_theme_layout_type: impl Into<String>,
+    ) -> Self {
+        self.custom_theme_layout_type = Some(custom_theme_layout_type.into());
+        self
+    }
+    /// Sets `pageAttributes`.
+    #[must_use]
+    pub fn with_page_attributes(mut self, page_attributes: impl Into<String>) -> Self {
+        self.page_attributes = page_attributes.into();
+        self
+    }
+    /// Sets `pageType`.
+    #[must_use]
+    pub fn with_page_type(mut self, page_type: impl Into<String>) -> Self {
+        self.page_type = page_type.into();
+        self
+    }
+    /// Sets `themeLayoutType`.
+    #[must_use]
+    pub fn with_theme_layout_type(mut self, theme_layout_type: CommunityThemeLayoutType) -> Self {
+        self.theme_layout_type = Some(theme_layout_type);
+        self
+    }
+}
 /// The descriptor of [`CommunityThemeRouteOverride`].
 pub(crate) static COMMUNITY_THEME_ROUTE_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2681,6 +3656,39 @@ pub struct CommunityThemeSetting {
     )]
     pub theme_layout_type: Option<CommunityThemeLayoutType>,
 }
+#[cfg(feature = "builders")]
+impl CommunityThemeSetting {
+    /// Returns a `CommunityThemeSetting` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(theme_layout: impl Into<String>) -> Self {
+        Self {
+            custom_theme_layout_type: None,
+            theme_layout: theme_layout.into(),
+            theme_layout_type: None,
+        }
+    }
+    /// Sets `customThemeLayoutType`.
+    #[must_use]
+    pub fn with_custom_theme_layout_type(
+        mut self,
+        custom_theme_layout_type: impl Into<String>,
+    ) -> Self {
+        self.custom_theme_layout_type = Some(custom_theme_layout_type.into());
+        self
+    }
+    /// Sets `themeLayout`.
+    #[must_use]
+    pub fn with_theme_layout(mut self, theme_layout: impl Into<String>) -> Self {
+        self.theme_layout = theme_layout.into();
+        self
+    }
+    /// Sets `themeLayoutType`.
+    #[must_use]
+    pub fn with_theme_layout_type(mut self, theme_layout_type: CommunityThemeLayoutType) -> Self {
+        self.theme_layout_type = Some(theme_layout_type);
+        self
+    }
+}
 /// The descriptor of [`CommunityThemeSetting`].
 pub(crate) static COMMUNITY_THEME_SETTING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2747,6 +3755,43 @@ pub struct DigitalExperienceConfig {
     pub site: Site,
     #[serde(rename = "space", default)]
     pub space: String,
+}
+#[cfg(feature = "builders")]
+impl DigitalExperienceConfig {
+    /// Returns a `DigitalExperienceConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, site: Site, space: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            label: label.into(),
+            site,
+            space: space.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `site`.
+    #[must_use]
+    pub fn with_site(mut self, site: Site) -> Self {
+        self.site = site;
+        self
+    }
+    /// Sets `space`.
+    #[must_use]
+    pub fn with_space(mut self, space: impl Into<String>) -> Self {
+        self.space = space.into();
+        self
+    }
 }
 /// The descriptor of [`DigitalExperienceConfig`].
 pub(crate) static DIGITAL_EXPERIENCE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2844,6 +3889,50 @@ pub struct ExperienceBundle {
     )]
     pub url_path_prefix: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ExperienceBundle {
+    /// Returns a `ExperienceBundle` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, r#type: crate::common::SiteType) -> Self {
+        Self {
+            full_name: None,
+            experience_resources: None,
+            label: label.into(),
+            r#type,
+            url_path_prefix: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `experienceResources`.
+    #[must_use]
+    pub fn with_experience_resources(mut self, experience_resources: ExperienceResources) -> Self {
+        self.experience_resources = Some(experience_resources);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: crate::common::SiteType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `urlPathPrefix`.
+    #[must_use]
+    pub fn with_url_path_prefix(mut self, url_path_prefix: impl Into<String>) -> Self {
+        self.url_path_prefix = Some(url_path_prefix.into());
+        self
+    }
+}
 /// The descriptor of [`ExperienceBundle`].
 pub(crate) static EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2937,6 +4026,47 @@ pub struct ExperienceResource {
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
+#[cfg(feature = "builders")]
+impl ExperienceResource {
+    /// Returns a `ExperienceResource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        file_name: impl Into<String>,
+        format: impl Into<String>,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            file_name: file_name.into(),
+            format: format.into(),
+            source: None,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `fileName`.
+    #[must_use]
+    pub fn with_file_name(mut self, file_name: impl Into<String>) -> Self {
+        self.file_name = file_name.into();
+        self
+    }
+    /// Sets `format`.
+    #[must_use]
+    pub fn with_format(mut self, format: impl Into<String>) -> Self {
+        self.format = format.into();
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+}
 /// The descriptor of [`ExperienceResource`].
 pub(crate) static EXPERIENCE_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3004,6 +4134,23 @@ impl crate::descriptor::Described for ExperienceResource {
 pub struct ExperienceResources {
     #[serde(rename = "experienceResource", default)]
     pub experience_resource: Vec<ExperienceResource>,
+}
+#[cfg(feature = "builders")]
+impl ExperienceResources {
+    /// Returns a `ExperienceResources` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `experienceResource`.
+    #[must_use]
+    pub fn with_experience_resource(
+        mut self,
+        experience_resource: impl IntoIterator<Item = ExperienceResource>,
+    ) -> Self {
+        self.experience_resource.extend(experience_resource);
+        self
+    }
 }
 /// The descriptor of [`ExperienceResources`].
 pub(crate) static EXPERIENCE_RESOURCES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3106,6 +4253,22 @@ pub struct Keyword {
     #[serde(rename = "keyword", default)]
     pub keyword: String,
 }
+#[cfg(feature = "builders")]
+impl Keyword {
+    /// Returns a `Keyword` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(keyword: impl Into<String>) -> Self {
+        Self {
+            keyword: keyword.into(),
+        }
+    }
+    /// Sets `keyword`.
+    #[must_use]
+    pub fn with_keyword(mut self, keyword: impl Into<String>) -> Self {
+        self.keyword = keyword.into();
+        self
+    }
+}
 /// The descriptor of [`Keyword`].
 pub(crate) static KEYWORD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3149,6 +4312,43 @@ pub struct KeywordList {
     pub keywords: Vec<Keyword>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl KeywordList {
+    /// Returns a `KeywordList` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            keywords: Vec::new(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `keywords`.
+    #[must_use]
+    pub fn with_keywords(mut self, keywords: impl IntoIterator<Item = Keyword>) -> Self {
+        self.keywords.extend(keywords);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`KeywordList`].
 pub(crate) static KEYWORD_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3231,6 +4431,29 @@ pub struct ManagedTopics {
     #[serde(rename = "managedTopic", default)]
     pub managed_topic: Vec<crate::metadata::managedcontent::ManagedTopic>,
 }
+#[cfg(feature = "builders")]
+impl ManagedTopics {
+    /// Returns a `ManagedTopics` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `managedTopic`.
+    #[must_use]
+    pub fn with_managed_topic(
+        mut self,
+        managed_topic: impl IntoIterator<Item = crate::metadata::managedcontent::ManagedTopic>,
+    ) -> Self {
+        self.managed_topic.extend(managed_topic);
+        self
+    }
+}
 /// The descriptor of [`ManagedTopics`].
 pub(crate) static MANAGED_TOPICS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3292,6 +4515,36 @@ pub struct ModeratedEntityField {
         skip_serializing_if = "Option::is_none"
     )]
     pub keyword_list: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ModeratedEntityField {
+    /// Returns a `ModeratedEntityField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(entity_name: impl Into<String>) -> Self {
+        Self {
+            entity_name: entity_name.into(),
+            field_name: None,
+            keyword_list: None,
+        }
+    }
+    /// Sets `entityName`.
+    #[must_use]
+    pub fn with_entity_name(mut self, entity_name: impl Into<String>) -> Self {
+        self.entity_name = entity_name.into();
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = Some(field_name.into());
+        self
+    }
+    /// Sets `keywordList`.
+    #[must_use]
+    pub fn with_keyword_list(mut self, keyword_list: impl Into<String>) -> Self {
+        self.keyword_list = Some(keyword_list.into());
+        self
+    }
 }
 /// The descriptor of [`ModeratedEntityField`].
 pub(crate) static MODERATED_ENTITY_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3403,6 +4656,106 @@ pub struct ModerationRule {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_message: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ModerationRule {
+    /// Returns a `ModerationRule` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(action: ModerationRuleAction, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            action,
+            action_limit: None,
+            active: false,
+            description: None,
+            entities_and_fields: Vec::new(),
+            master_label: master_label.into(),
+            notify_limit: None,
+            time_period: None,
+            r#type: None,
+            user_criteria: Vec::new(),
+            user_message: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `action`.
+    #[must_use]
+    pub fn with_action(mut self, action: ModerationRuleAction) -> Self {
+        self.action = action;
+        self
+    }
+    /// Sets `actionLimit`.
+    #[must_use]
+    pub fn with_action_limit(mut self, action_limit: i32) -> Self {
+        self.action_limit = Some(action_limit);
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `entitiesAndFields`.
+    #[must_use]
+    pub fn with_entities_and_fields(
+        mut self,
+        entities_and_fields: impl IntoIterator<Item = ModeratedEntityField>,
+    ) -> Self {
+        self.entities_and_fields.extend(entities_and_fields);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `notifyLimit`.
+    #[must_use]
+    pub fn with_notify_limit(mut self, notify_limit: i32) -> Self {
+        self.notify_limit = Some(notify_limit);
+        self
+    }
+    /// Sets `timePeriod`.
+    #[must_use]
+    pub fn with_time_period(mut self, time_period: RateLimitTimePeriod) -> Self {
+        self.time_period = Some(time_period);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ModerationRuleType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+    /// Adds to `userCriteria`.
+    #[must_use]
+    pub fn with_user_criteria(
+        mut self,
+        user_criteria: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.user_criteria
+            .extend(user_criteria.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `userMessage`.
+    #[must_use]
+    pub fn with_user_message(mut self, user_message: impl Into<String>) -> Self {
+        self.user_message = Some(user_message.into());
+        self
+    }
 }
 /// The descriptor of [`ModerationRule`].
 pub(crate) static MODERATION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3697,6 +5050,23 @@ pub struct NavigationLinkSet {
     #[serde(rename = "navigationMenuItem", default)]
     pub navigation_menu_item: Vec<NavigationMenuItem>,
 }
+#[cfg(feature = "builders")]
+impl NavigationLinkSet {
+    /// Returns a `NavigationLinkSet` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `navigationMenuItem`.
+    #[must_use]
+    pub fn with_navigation_menu_item(
+        mut self,
+        navigation_menu_item: impl IntoIterator<Item = NavigationMenuItem>,
+    ) -> Self {
+        self.navigation_menu_item.extend(navigation_menu_item);
+        self
+    }
+}
 /// The descriptor of [`NavigationLinkSet`].
 pub(crate) static NAVIGATION_LINK_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3740,6 +5110,57 @@ pub struct NavigationMenu {
     pub label: String,
     #[serde(rename = "navigationMenuItem", default)]
     pub navigation_menu_item: Vec<NavigationMenuItem>,
+}
+#[cfg(feature = "builders")]
+impl NavigationMenu {
+    /// Returns a `NavigationMenu` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        container: impl Into<String>,
+        container_type: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            container: container.into(),
+            container_type: container_type.into(),
+            label: label.into(),
+            navigation_menu_item: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `container`.
+    #[must_use]
+    pub fn with_container(mut self, container: impl Into<String>) -> Self {
+        self.container = container.into();
+        self
+    }
+    /// Sets `containerType`.
+    #[must_use]
+    pub fn with_container_type(mut self, container_type: impl Into<String>) -> Self {
+        self.container_type = container_type.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `navigationMenuItem`.
+    #[must_use]
+    pub fn with_navigation_menu_item(
+        mut self,
+        navigation_menu_item: impl IntoIterator<Item = NavigationMenuItem>,
+    ) -> Self {
+        self.navigation_menu_item.extend(navigation_menu_item);
+        self
+    }
 }
 /// The descriptor of [`NavigationMenu`].
 pub(crate) static NAVIGATION_MENU_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3860,6 +5281,81 @@ pub struct NavigationMenuItem {
     pub target_preference: Option<String>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl NavigationMenuItem {
+    /// Returns a `NavigationMenuItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, position: i32, r#type: impl Into<String>) -> Self {
+        Self {
+            default_list_view_id: None,
+            label: label.into(),
+            menu_item_branding: None,
+            position,
+            publicly_available: None,
+            sub_menu: None,
+            target: None,
+            target_preference: None,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `defaultListViewId`.
+    #[must_use]
+    pub fn with_default_list_view_id(mut self, default_list_view_id: impl Into<String>) -> Self {
+        self.default_list_view_id = Some(default_list_view_id.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `menuItemBranding`.
+    #[must_use]
+    pub fn with_menu_item_branding(
+        mut self,
+        menu_item_branding: NavigationMenuItemBranding,
+    ) -> Self {
+        self.menu_item_branding = Some(menu_item_branding);
+        self
+    }
+    /// Sets `position`.
+    #[must_use]
+    pub fn with_position(mut self, position: i32) -> Self {
+        self.position = position;
+        self
+    }
+    /// Sets `publiclyAvailable`.
+    #[must_use]
+    pub fn with_publicly_available(mut self, publicly_available: bool) -> Self {
+        self.publicly_available = Some(publicly_available);
+        self
+    }
+    /// Sets `subMenu`.
+    #[must_use]
+    pub fn with_sub_menu(mut self, sub_menu: NavigationSubMenu) -> Self {
+        self.sub_menu = Some(sub_menu);
+        self
+    }
+    /// Sets `target`.
+    #[must_use]
+    pub fn with_target(mut self, target: impl Into<String>) -> Self {
+        self.target = Some(target.into());
+        self
+    }
+    /// Sets `targetPreference`.
+    #[must_use]
+    pub fn with_target_preference(mut self, target_preference: impl Into<String>) -> Self {
+        self.target_preference = Some(target_preference.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`NavigationMenuItem`].
 pub(crate) static NAVIGATION_MENU_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3982,6 +5478,20 @@ pub struct NavigationMenuItemBranding {
     #[serde(rename = "tileImage", default, skip_serializing_if = "Option::is_none")]
     pub tile_image: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl NavigationMenuItemBranding {
+    /// Returns a `NavigationMenuItemBranding` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `tileImage`.
+    #[must_use]
+    pub fn with_tile_image(mut self, tile_image: impl Into<String>) -> Self {
+        self.tile_image = Some(tile_image.into());
+        self
+    }
+}
 /// The descriptor of [`NavigationMenuItemBranding`].
 pub(crate) static NAVIGATION_MENU_ITEM_BRANDING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4013,6 +5523,23 @@ impl crate::descriptor::Described for NavigationMenuItemBranding {
 pub struct NavigationSubMenu {
     #[serde(rename = "navigationMenuItem", default)]
     pub navigation_menu_item: Vec<NavigationMenuItem>,
+}
+#[cfg(feature = "builders")]
+impl NavigationSubMenu {
+    /// Returns a `NavigationSubMenu` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `navigationMenuItem`.
+    #[must_use]
+    pub fn with_navigation_menu_item(
+        mut self,
+        navigation_menu_item: impl IntoIterator<Item = NavigationMenuItem>,
+    ) -> Self {
+        self.navigation_menu_item.extend(navigation_menu_item);
+        self
+    }
 }
 /// The descriptor of [`NavigationSubMenu`].
 pub(crate) static NAVIGATION_SUB_MENU_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4479,6 +6006,537 @@ pub struct Network {
     pub verification_template: Option<String>,
     #[serde(rename = "welcomeTemplate", default)]
     pub welcome_template: String,
+}
+#[cfg(feature = "builders")]
+impl Network {
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `allowInternalUserLogin`.
+    #[must_use]
+    pub fn with_allow_internal_user_login(mut self, allow_internal_user_login: bool) -> Self {
+        self.allow_internal_user_login = Some(allow_internal_user_login);
+        self
+    }
+    /// Sets `allowMembersToFlag`.
+    #[must_use]
+    pub fn with_allow_members_to_flag(mut self, allow_members_to_flag: bool) -> Self {
+        self.allow_members_to_flag = Some(allow_members_to_flag);
+        self
+    }
+    /// Sets `allowedExtensions`.
+    #[must_use]
+    pub fn with_allowed_extensions(mut self, allowed_extensions: impl Into<String>) -> Self {
+        self.allowed_extensions = Some(allowed_extensions.into());
+        self
+    }
+    /// Sets `caseCommentEmailTemplate`.
+    #[must_use]
+    pub fn with_case_comment_email_template(
+        mut self,
+        case_comment_email_template: impl Into<String>,
+    ) -> Self {
+        self.case_comment_email_template = Some(case_comment_email_template.into());
+        self
+    }
+    /// Sets `changePasswordTemplate`.
+    #[must_use]
+    pub fn with_change_password_template(
+        mut self,
+        change_password_template: impl Into<String>,
+    ) -> Self {
+        self.change_password_template = change_password_template.into();
+        self
+    }
+    /// Sets `chgEmailVerNewTemplate`.
+    #[must_use]
+    pub fn with_chg_email_ver_new_template(
+        mut self,
+        chg_email_ver_new_template: impl Into<String>,
+    ) -> Self {
+        self.chg_email_ver_new_template = Some(chg_email_ver_new_template.into());
+        self
+    }
+    /// Sets `chgEmailVerOldTemplate`.
+    #[must_use]
+    pub fn with_chg_email_ver_old_template(
+        mut self,
+        chg_email_ver_old_template: impl Into<String>,
+    ) -> Self {
+        self.chg_email_ver_old_template = Some(chg_email_ver_old_template.into());
+        self
+    }
+    /// Sets `communityRoles`.
+    #[must_use]
+    pub fn with_community_roles(mut self, community_roles: CommunityRoles) -> Self {
+        self.community_roles = Some(community_roles);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `deviceActEmailTemplate`.
+    #[must_use]
+    pub fn with_device_act_email_template(
+        mut self,
+        device_act_email_template: impl Into<String>,
+    ) -> Self {
+        self.device_act_email_template = Some(device_act_email_template.into());
+        self
+    }
+    /// Sets `disablePvtPagesForPwdResetInLWR`.
+    #[must_use]
+    pub fn with_disable_pvt_pages_for_pwd_reset_in_lwr(
+        mut self,
+        disable_pvt_pages_for_pwd_reset_in_lwr: bool,
+    ) -> Self {
+        self.disable_pvt_pages_for_pwd_reset_in_lwr = Some(disable_pvt_pages_for_pwd_reset_in_lwr);
+        self
+    }
+    /// Sets `disableReputationRecordConversations`.
+    #[must_use]
+    pub fn with_disable_reputation_record_conversations(
+        mut self,
+        disable_reputation_record_conversations: bool,
+    ) -> Self {
+        self.disable_reputation_record_conversations =
+            Some(disable_reputation_record_conversations);
+        self
+    }
+    /// Sets `emailDomainSubstitutionEnabled`.
+    #[must_use]
+    pub fn with_email_domain_substitution_enabled(
+        mut self,
+        email_domain_substitution_enabled: bool,
+    ) -> Self {
+        self.email_domain_substitution_enabled = Some(email_domain_substitution_enabled);
+        self
+    }
+    /// Sets `emailFooterLogo`.
+    #[must_use]
+    pub fn with_email_footer_logo(mut self, email_footer_logo: impl Into<String>) -> Self {
+        self.email_footer_logo = Some(email_footer_logo.into());
+        self
+    }
+    /// Sets `emailFooterText`.
+    #[must_use]
+    pub fn with_email_footer_text(mut self, email_footer_text: impl Into<String>) -> Self {
+        self.email_footer_text = Some(email_footer_text.into());
+        self
+    }
+    /// Sets `emailSenderAddress`.
+    #[must_use]
+    pub fn with_email_sender_address(mut self, email_sender_address: impl Into<String>) -> Self {
+        self.email_sender_address = email_sender_address.into();
+        self
+    }
+    /// Sets `emailSenderName`.
+    #[must_use]
+    pub fn with_email_sender_name(mut self, email_sender_name: impl Into<String>) -> Self {
+        self.email_sender_name = email_sender_name.into();
+        self
+    }
+    /// Sets `embeddedLoginEnabled`.
+    #[must_use]
+    pub fn with_embedded_login_enabled(mut self, embedded_login_enabled: bool) -> Self {
+        self.embedded_login_enabled = Some(embedded_login_enabled);
+        self
+    }
+    /// Sets `enableApexCDNCaching`.
+    #[must_use]
+    pub fn with_enable_apex_cdn_caching(mut self, enable_apex_cdn_caching: bool) -> Self {
+        self.enable_apex_cdn_caching = Some(enable_apex_cdn_caching);
+        self
+    }
+    /// Sets `enableCustomVFErrorPageOverrides`.
+    #[must_use]
+    pub fn with_enable_custom_vf_error_page_overrides(
+        mut self,
+        enable_custom_vf_error_page_overrides: bool,
+    ) -> Self {
+        self.enable_custom_vf_error_page_overrides = Some(enable_custom_vf_error_page_overrides);
+        self
+    }
+    /// Sets `enableDirectMessages`.
+    #[must_use]
+    pub fn with_enable_direct_messages(mut self, enable_direct_messages: bool) -> Self {
+        self.enable_direct_messages = Some(enable_direct_messages);
+        self
+    }
+    /// Sets `enableExpFriendlyUrlsAsDefault`.
+    #[must_use]
+    pub fn with_enable_exp_friendly_urls_as_default(
+        mut self,
+        enable_exp_friendly_urls_as_default: bool,
+    ) -> Self {
+        self.enable_exp_friendly_urls_as_default = Some(enable_exp_friendly_urls_as_default);
+        self
+    }
+    /// Sets `enableExperienceBundleBasedSnaOverrideEnabled`.
+    #[must_use]
+    pub fn with_enable_experience_bundle_based_sna_override_enabled(
+        mut self,
+        enable_experience_bundle_based_sna_override_enabled: bool,
+    ) -> Self {
+        self.enable_experience_bundle_based_sna_override_enabled =
+            Some(enable_experience_bundle_based_sna_override_enabled);
+        self
+    }
+    /// Sets `enableGuestChatter`.
+    #[must_use]
+    pub fn with_enable_guest_chatter(mut self, enable_guest_chatter: bool) -> Self {
+        self.enable_guest_chatter = Some(enable_guest_chatter);
+        self
+    }
+    /// Sets `enableGuestFileAccess`.
+    #[must_use]
+    pub fn with_enable_guest_file_access(mut self, enable_guest_file_access: bool) -> Self {
+        self.enable_guest_file_access = Some(enable_guest_file_access);
+        self
+    }
+    /// Sets `enableGuestMemberVisibility`.
+    #[must_use]
+    pub fn with_enable_guest_member_visibility(
+        mut self,
+        enable_guest_member_visibility: bool,
+    ) -> Self {
+        self.enable_guest_member_visibility = Some(enable_guest_member_visibility);
+        self
+    }
+    /// Sets `enableImageOptimizationCDN`.
+    #[must_use]
+    pub fn with_enable_image_optimization_cdn(
+        mut self,
+        enable_image_optimization_cdn: bool,
+    ) -> Self {
+        self.enable_image_optimization_cdn = Some(enable_image_optimization_cdn);
+        self
+    }
+    /// Sets `enableInvitation`.
+    #[must_use]
+    pub fn with_enable_invitation(mut self, enable_invitation: bool) -> Self {
+        self.enable_invitation = Some(enable_invitation);
+        self
+    }
+    /// Sets `enableKnowledgeable`.
+    #[must_use]
+    pub fn with_enable_knowledgeable(mut self, enable_knowledgeable: bool) -> Self {
+        self.enable_knowledgeable = Some(enable_knowledgeable);
+        self
+    }
+    /// Sets `enableLWRExperienceConnectedApp`.
+    #[must_use]
+    pub fn with_enable_lwr_experience_connected_app(
+        mut self,
+        enable_lwr_experience_connected_app: bool,
+    ) -> Self {
+        self.enable_lwr_experience_connected_app = Some(enable_lwr_experience_connected_app);
+        self
+    }
+    /// Sets `enableMemberVisibility`.
+    #[must_use]
+    pub fn with_enable_member_visibility(mut self, enable_member_visibility: bool) -> Self {
+        self.enable_member_visibility = Some(enable_member_visibility);
+        self
+    }
+    /// Sets `enableNicknameDisplay`.
+    #[must_use]
+    pub fn with_enable_nickname_display(mut self, enable_nickname_display: bool) -> Self {
+        self.enable_nickname_display = Some(enable_nickname_display);
+        self
+    }
+    /// Sets `enablePrivateMessages`.
+    #[must_use]
+    pub fn with_enable_private_messages(mut self, enable_private_messages: bool) -> Self {
+        self.enable_private_messages = Some(enable_private_messages);
+        self
+    }
+    /// Sets `enableReputation`.
+    #[must_use]
+    pub fn with_enable_reputation(mut self, enable_reputation: bool) -> Self {
+        self.enable_reputation = Some(enable_reputation);
+        self
+    }
+    /// Sets `enableShowAllNetworkSettings`.
+    #[must_use]
+    pub fn with_enable_show_all_network_settings(
+        mut self,
+        enable_show_all_network_settings: bool,
+    ) -> Self {
+        self.enable_show_all_network_settings = Some(enable_show_all_network_settings);
+        self
+    }
+    /// Sets `enableSiteAsContainer`.
+    #[must_use]
+    pub fn with_enable_site_as_container(mut self, enable_site_as_container: bool) -> Self {
+        self.enable_site_as_container = Some(enable_site_as_container);
+        self
+    }
+    /// Sets `enableTalkingAboutStats`.
+    #[must_use]
+    pub fn with_enable_talking_about_stats(mut self, enable_talking_about_stats: bool) -> Self {
+        self.enable_talking_about_stats = Some(enable_talking_about_stats);
+        self
+    }
+    /// Sets `enableTopicAssignmentRules`.
+    #[must_use]
+    pub fn with_enable_topic_assignment_rules(
+        mut self,
+        enable_topic_assignment_rules: bool,
+    ) -> Self {
+        self.enable_topic_assignment_rules = Some(enable_topic_assignment_rules);
+        self
+    }
+    /// Sets `enableTopicSuggestions`.
+    #[must_use]
+    pub fn with_enable_topic_suggestions(mut self, enable_topic_suggestions: bool) -> Self {
+        self.enable_topic_suggestions = Some(enable_topic_suggestions);
+        self
+    }
+    /// Sets `enableUpDownVote`.
+    #[must_use]
+    pub fn with_enable_up_down_vote(mut self, enable_up_down_vote: bool) -> Self {
+        self.enable_up_down_vote = Some(enable_up_down_vote);
+        self
+    }
+    /// Sets `feedChannel`.
+    #[must_use]
+    pub fn with_feed_channel(mut self, feed_channel: impl Into<String>) -> Self {
+        self.feed_channel = Some(feed_channel.into());
+        self
+    }
+    /// Sets `forgotPasswordTemplate`.
+    #[must_use]
+    pub fn with_forgot_password_template(
+        mut self,
+        forgot_password_template: impl Into<String>,
+    ) -> Self {
+        self.forgot_password_template = forgot_password_template.into();
+        self
+    }
+    /// Sets `gatherCustomerSentimentData`.
+    #[must_use]
+    pub fn with_gather_customer_sentiment_data(
+        mut self,
+        gather_customer_sentiment_data: bool,
+    ) -> Self {
+        self.gather_customer_sentiment_data = Some(gather_customer_sentiment_data);
+        self
+    }
+    /// Sets `headlessForgotPasswordTemplate`.
+    #[must_use]
+    pub fn with_headless_forgot_password_template(
+        mut self,
+        headless_forgot_password_template: impl Into<String>,
+    ) -> Self {
+        self.headless_forgot_password_template = Some(headless_forgot_password_template.into());
+        self
+    }
+    /// Sets `headlessRegistrationTemplate`.
+    #[must_use]
+    pub fn with_headless_registration_template(
+        mut self,
+        headless_registration_template: impl Into<String>,
+    ) -> Self {
+        self.headless_registration_template = Some(headless_registration_template.into());
+        self
+    }
+    /// Sets `lockoutTemplate`.
+    #[must_use]
+    pub fn with_lockout_template(mut self, lockout_template: impl Into<String>) -> Self {
+        self.lockout_template = Some(lockout_template.into());
+        self
+    }
+    /// Sets `logoutUrl`.
+    #[must_use]
+    pub fn with_logout_url(mut self, logout_url: impl Into<String>) -> Self {
+        self.logout_url = Some(logout_url.into());
+        self
+    }
+    /// Sets `maxFileSizeKb`.
+    #[must_use]
+    pub fn with_max_file_size_kb(mut self, max_file_size_kb: i32) -> Self {
+        self.max_file_size_kb = Some(max_file_size_kb);
+        self
+    }
+    /// Sets `navigationLinkSet`.
+    #[must_use]
+    pub fn with_navigation_link_set(mut self, navigation_link_set: NavigationLinkSet) -> Self {
+        self.navigation_link_set = Some(navigation_link_set);
+        self
+    }
+    /// Sets `networkAuthApiSettings`.
+    #[must_use]
+    pub fn with_network_auth_api_settings(
+        mut self,
+        network_auth_api_settings: NetworkAuthApiSettings,
+    ) -> Self {
+        self.network_auth_api_settings = Some(network_auth_api_settings);
+        self
+    }
+    /// Sets `networkMemberGroups`.
+    #[must_use]
+    pub fn with_network_member_groups(mut self, network_member_groups: NetworkMemberGroup) -> Self {
+        self.network_member_groups = Some(network_member_groups);
+        self
+    }
+    /// Sets `networkPageOverrides`.
+    #[must_use]
+    pub fn with_network_page_overrides(
+        mut self,
+        network_page_overrides: NetworkPageOverride,
+    ) -> Self {
+        self.network_page_overrides = Some(network_page_overrides);
+        self
+    }
+    /// Sets `newSenderAddress`.
+    #[must_use]
+    pub fn with_new_sender_address(mut self, new_sender_address: impl Into<String>) -> Self {
+        self.new_sender_address = Some(new_sender_address.into());
+        self
+    }
+    /// Sets `pendingSecondaryEmailAddress`.
+    #[must_use]
+    pub fn with_pending_secondary_email_address(
+        mut self,
+        pending_secondary_email_address: impl Into<String>,
+    ) -> Self {
+        self.pending_secondary_email_address = Some(pending_secondary_email_address.into());
+        self
+    }
+    /// Sets `picassoSite`.
+    #[must_use]
+    pub fn with_picasso_site(mut self, picasso_site: impl Into<String>) -> Self {
+        self.picasso_site = Some(picasso_site.into());
+        self
+    }
+    /// Sets `pwdlessRegEmailTemplate`.
+    #[must_use]
+    pub fn with_pwdless_reg_email_template(
+        mut self,
+        pwdless_reg_email_template: impl Into<String>,
+    ) -> Self {
+        self.pwdless_reg_email_template = Some(pwdless_reg_email_template.into());
+        self
+    }
+    /// Sets `recommendationAudience`.
+    #[must_use]
+    pub fn with_recommendation_audience(
+        mut self,
+        recommendation_audience: RecommendationAudience,
+    ) -> Self {
+        self.recommendation_audience = Some(recommendation_audience);
+        self
+    }
+    /// Sets `recommendationDefinition`.
+    #[must_use]
+    pub fn with_recommendation_definition(
+        mut self,
+        recommendation_definition: RecommendationDefinition,
+    ) -> Self {
+        self.recommendation_definition = Some(recommendation_definition);
+        self
+    }
+    /// Sets `reputationLevels`.
+    #[must_use]
+    pub fn with_reputation_levels(mut self, reputation_levels: ReputationLevelDefinitions) -> Self {
+        self.reputation_levels = Some(reputation_levels);
+        self
+    }
+    /// Sets `reputationPointsRules`.
+    #[must_use]
+    pub fn with_reputation_points_rules(
+        mut self,
+        reputation_points_rules: ReputationPointsRules,
+    ) -> Self {
+        self.reputation_points_rules = Some(reputation_points_rules);
+        self
+    }
+    /// Sets `secondaryEmailSenderEnabled`.
+    #[must_use]
+    pub fn with_secondary_email_sender_enabled(
+        mut self,
+        secondary_email_sender_enabled: bool,
+    ) -> Self {
+        self.secondary_email_sender_enabled = Some(secondary_email_sender_enabled);
+        self
+    }
+    /// Sets `selfRegMicroBatchSubErrorEmailTemplate`.
+    #[must_use]
+    pub fn with_self_reg_micro_batch_sub_error_email_template(
+        mut self,
+        self_reg_micro_batch_sub_error_email_template: impl Into<String>,
+    ) -> Self {
+        self.self_reg_micro_batch_sub_error_email_template =
+            Some(self_reg_micro_batch_sub_error_email_template.into());
+        self
+    }
+    /// Sets `selfRegProfile`.
+    #[must_use]
+    pub fn with_self_reg_profile(mut self, self_reg_profile: impl Into<String>) -> Self {
+        self.self_reg_profile = Some(self_reg_profile.into());
+        self
+    }
+    /// Sets `selfRegistration`.
+    #[must_use]
+    pub fn with_self_registration(mut self, self_registration: bool) -> Self {
+        self.self_registration = Some(self_registration);
+        self
+    }
+    /// Sets `sendWelcomeEmail`.
+    #[must_use]
+    pub fn with_send_welcome_email(mut self, send_welcome_email: bool) -> Self {
+        self.send_welcome_email = Some(send_welcome_email);
+        self
+    }
+    /// Sets `site`.
+    #[must_use]
+    pub fn with_site(mut self, site: impl Into<String>) -> Self {
+        self.site = site.into();
+        self
+    }
+    /// Sets `siteArchiveStatus`.
+    #[must_use]
+    pub fn with_site_archive_status(mut self, site_archive_status: SitesArchiveStatus) -> Self {
+        self.site_archive_status = Some(site_archive_status);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: NetworkStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `tabs`.
+    #[must_use]
+    pub fn with_tabs(mut self, tabs: NetworkTabSet) -> Self {
+        self.tabs = tabs;
+        self
+    }
+    /// Sets `urlPathPrefix`.
+    #[must_use]
+    pub fn with_url_path_prefix(mut self, url_path_prefix: impl Into<String>) -> Self {
+        self.url_path_prefix = Some(url_path_prefix.into());
+        self
+    }
+    /// Sets `verificationTemplate`.
+    #[must_use]
+    pub fn with_verification_template(mut self, verification_template: impl Into<String>) -> Self {
+        self.verification_template = Some(verification_template.into());
+        self
+    }
+    /// Sets `welcomeTemplate`.
+    #[must_use]
+    pub fn with_welcome_template(mut self, welcome_template: impl Into<String>) -> Self {
+        self.welcome_template = welcome_template.into();
+        self
+    }
 }
 /// The descriptor of [`Network`].
 pub(crate) static NETWORK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5475,6 +7533,212 @@ pub struct NetworkAuthApiSettings {
     )]
     pub registration_user_default_profile: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl NetworkAuthApiSettings {
+    /// Returns a `NetworkAuthApiSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `doesForgotPasswordRequireAuth`.
+    #[must_use]
+    pub fn with_does_forgot_password_require_auth(
+        mut self,
+        does_forgot_password_require_auth: bool,
+    ) -> Self {
+        self.does_forgot_password_require_auth = Some(does_forgot_password_require_auth);
+        self
+    }
+    /// Sets `doesPasswordLoginRequireAuth`.
+    #[must_use]
+    pub fn with_does_password_login_require_auth(
+        mut self,
+        does_password_login_require_auth: bool,
+    ) -> Self {
+        self.does_password_login_require_auth = Some(does_password_login_require_auth);
+        self
+    }
+    /// Sets `doesPwdlessLoginRequireAuth`.
+    #[must_use]
+    pub fn with_does_pwdless_login_require_auth(
+        mut self,
+        does_pwdless_login_require_auth: bool,
+    ) -> Self {
+        self.does_pwdless_login_require_auth = Some(does_pwdless_login_require_auth);
+        self
+    }
+    /// Sets `doesRegistrationRequireAuth`.
+    #[must_use]
+    pub fn with_does_registration_require_auth(
+        mut self,
+        does_registration_require_auth: bool,
+    ) -> Self {
+        self.does_registration_require_auth = Some(does_registration_require_auth);
+        self
+    }
+    /// Adds to `emailTmplsAllowlist`.
+    #[must_use]
+    pub fn with_email_tmpls_allowlist(
+        mut self,
+        email_tmpls_allowlist: impl IntoIterator<Item = NetworkEmailTmplAllowlist>,
+    ) -> Self {
+        self.email_tmpls_allowlist.extend(email_tmpls_allowlist);
+        self
+    }
+    /// Sets `headlessDiscoveryExecutionUser`.
+    #[must_use]
+    pub fn with_headless_discovery_execution_user(
+        mut self,
+        headless_discovery_execution_user: impl Into<String>,
+    ) -> Self {
+        self.headless_discovery_execution_user = Some(headless_discovery_execution_user.into());
+        self
+    }
+    /// Sets `headlessDiscoveryHandler`.
+    #[must_use]
+    pub fn with_headless_discovery_handler(
+        mut self,
+        headless_discovery_handler: impl Into<String>,
+    ) -> Self {
+        self.headless_discovery_handler = Some(headless_discovery_handler.into());
+        self
+    }
+    /// Sets `isFirstPartyAppsAllowed`.
+    #[must_use]
+    pub fn with_is_first_party_apps_allowed(mut self, is_first_party_apps_allowed: bool) -> Self {
+        self.is_first_party_apps_allowed = Some(is_first_party_apps_allowed);
+        self
+    }
+    /// Sets `isForgotPwdAllowed`.
+    #[must_use]
+    pub fn with_is_forgot_pwd_allowed(mut self, is_forgot_pwd_allowed: bool) -> Self {
+        self.is_forgot_pwd_allowed = Some(is_forgot_pwd_allowed);
+        self
+    }
+    /// Sets `isForgotPwdEmailTemplateAllowlistingEnabled`.
+    #[must_use]
+    pub fn with_is_forgot_pwd_email_template_allowlisting_enabled(
+        mut self,
+        is_forgot_pwd_email_template_allowlisting_enabled: bool,
+    ) -> Self {
+        self.is_forgot_pwd_email_template_allowlisting_enabled =
+            Some(is_forgot_pwd_email_template_allowlisting_enabled);
+        self
+    }
+    /// Sets `isHeadlessUserRegistrationAllowed`.
+    #[must_use]
+    pub fn with_is_headless_user_registration_allowed(
+        mut self,
+        is_headless_user_registration_allowed: bool,
+    ) -> Self {
+        self.is_headless_user_registration_allowed = Some(is_headless_user_registration_allowed);
+        self
+    }
+    /// Sets `isPwdlessLoginAllowed`.
+    #[must_use]
+    pub fn with_is_pwdless_login_allowed(mut self, is_pwdless_login_allowed: bool) -> Self {
+        self.is_pwdless_login_allowed = Some(is_pwdless_login_allowed);
+        self
+    }
+    /// Sets `isRecaptchaRequiredForgotPwd`.
+    #[must_use]
+    pub fn with_is_recaptcha_required_forgot_pwd(
+        mut self,
+        is_recaptcha_required_forgot_pwd: bool,
+    ) -> Self {
+        self.is_recaptcha_required_forgot_pwd = Some(is_recaptcha_required_forgot_pwd);
+        self
+    }
+    /// Sets `isRecaptchaRequiredPwdlessLogin`.
+    #[must_use]
+    pub fn with_is_recaptcha_required_pwdless_login(
+        mut self,
+        is_recaptcha_required_pwdless_login: bool,
+    ) -> Self {
+        self.is_recaptcha_required_pwdless_login = Some(is_recaptcha_required_pwdless_login);
+        self
+    }
+    /// Sets `isRecaptchaRequiredRgstr`.
+    #[must_use]
+    pub fn with_is_recaptcha_required_rgstr(mut self, is_recaptcha_required_rgstr: bool) -> Self {
+        self.is_recaptcha_required_rgstr = Some(is_recaptcha_required_rgstr);
+        self
+    }
+    /// Sets `isUniversalClientRgstrAllowed`.
+    #[must_use]
+    pub fn with_is_universal_client_rgstr_allowed(
+        mut self,
+        is_universal_client_rgstr_allowed: bool,
+    ) -> Self {
+        self.is_universal_client_rgstr_allowed = Some(is_universal_client_rgstr_allowed);
+        self
+    }
+    /// Sets `isUserDisambiguationAllowedForgotPwd`.
+    #[must_use]
+    pub fn with_is_user_disambiguation_allowed_forgot_pwd(
+        mut self,
+        is_user_disambiguation_allowed_forgot_pwd: bool,
+    ) -> Self {
+        self.is_user_disambiguation_allowed_forgot_pwd =
+            Some(is_user_disambiguation_allowed_forgot_pwd);
+        self
+    }
+    /// Sets `isUserDisambiguationAllowedUsernamePwd`.
+    #[must_use]
+    pub fn with_is_user_disambiguation_allowed_username_pwd(
+        mut self,
+        is_user_disambiguation_allowed_username_pwd: bool,
+    ) -> Self {
+        self.is_user_disambiguation_allowed_username_pwd =
+            Some(is_user_disambiguation_allowed_username_pwd);
+        self
+    }
+    /// Sets `maxPasswordResetAttempts`.
+    #[must_use]
+    pub fn with_max_password_reset_attempts(mut self, max_password_reset_attempts: i32) -> Self {
+        self.max_password_reset_attempts = Some(max_password_reset_attempts);
+        self
+    }
+    /// Sets `recaptchaScoreThreshold`.
+    #[must_use]
+    pub fn with_recaptcha_score_threshold(
+        mut self,
+        recaptcha_score_threshold: crate::Decimal,
+    ) -> Self {
+        self.recaptcha_score_threshold = Some(recaptcha_score_threshold);
+        self
+    }
+    /// Sets `recaptchaSecretKey`.
+    #[must_use]
+    pub fn with_recaptcha_secret_key(mut self, recaptcha_secret_key: impl Into<String>) -> Self {
+        self.recaptcha_secret_key = Some(recaptcha_secret_key.into());
+        self
+    }
+    /// Sets `registrationExecutionUser`.
+    #[must_use]
+    pub fn with_registration_execution_user(
+        mut self,
+        registration_execution_user: impl Into<String>,
+    ) -> Self {
+        self.registration_execution_user = Some(registration_execution_user.into());
+        self
+    }
+    /// Sets `registrationHandler`.
+    #[must_use]
+    pub fn with_registration_handler(mut self, registration_handler: impl Into<String>) -> Self {
+        self.registration_handler = Some(registration_handler.into());
+        self
+    }
+    /// Sets `registrationUserDefaultProfile`.
+    #[must_use]
+    pub fn with_registration_user_default_profile(
+        mut self,
+        registration_user_default_profile: impl Into<String>,
+    ) -> Self {
+        self.registration_user_default_profile = Some(registration_user_default_profile.into());
+        self
+    }
+}
 /// The descriptor of [`NetworkAuthApiSettings`].
 pub(crate) static NETWORK_AUTH_API_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5762,6 +8026,22 @@ pub struct NetworkEmailTmplAllowlist {
     #[serde(rename = "emailTemplate", default)]
     pub email_template: String,
 }
+#[cfg(feature = "builders")]
+impl NetworkEmailTmplAllowlist {
+    /// Returns a `NetworkEmailTmplAllowlist` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(email_template: impl Into<String>) -> Self {
+        Self {
+            email_template: email_template.into(),
+        }
+    }
+    /// Sets `emailTemplate`.
+    #[must_use]
+    pub fn with_email_template(mut self, email_template: impl Into<String>) -> Self {
+        self.email_template = email_template.into();
+        self
+    }
+}
 /// The descriptor of [`NetworkEmailTmplAllowlist`].
 pub(crate) static NETWORK_EMAIL_TMPL_ALLOWLIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5795,6 +8075,30 @@ pub struct NetworkMemberGroup {
     pub permission_set: Vec<String>,
     #[serde(rename = "profile", default)]
     pub profile: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl NetworkMemberGroup {
+    /// Returns a `NetworkMemberGroup` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `permissionSet`.
+    #[must_use]
+    pub fn with_permission_set(
+        mut self,
+        permission_set: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.permission_set
+            .extend(permission_set.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `profile`.
+    #[must_use]
+    pub fn with_profile(mut self, profile: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.profile.extend(profile.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`NetworkMemberGroup`].
 pub(crate) static NETWORK_MEMBER_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5874,6 +8178,59 @@ pub struct NetworkPageOverride {
         skip_serializing_if = "Option::is_none"
     )]
     pub self_reg_profile_page_override_setting: Option<NetworkPageOverrideSetting>,
+}
+#[cfg(feature = "builders")]
+impl NetworkPageOverride {
+    /// Returns a `NetworkPageOverride` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `changePasswordPageOverrideSetting`.
+    #[must_use]
+    pub fn with_change_password_page_override_setting(
+        mut self,
+        change_password_page_override_setting: NetworkPageOverrideSetting,
+    ) -> Self {
+        self.change_password_page_override_setting = Some(change_password_page_override_setting);
+        self
+    }
+    /// Sets `forgotPasswordPageOverrideSetting`.
+    #[must_use]
+    pub fn with_forgot_password_page_override_setting(
+        mut self,
+        forgot_password_page_override_setting: NetworkPageOverrideSetting,
+    ) -> Self {
+        self.forgot_password_page_override_setting = Some(forgot_password_page_override_setting);
+        self
+    }
+    /// Sets `homePageOverrideSetting`.
+    #[must_use]
+    pub fn with_home_page_override_setting(
+        mut self,
+        home_page_override_setting: NetworkPageOverrideSetting,
+    ) -> Self {
+        self.home_page_override_setting = Some(home_page_override_setting);
+        self
+    }
+    /// Sets `loginPageOverrideSetting`.
+    #[must_use]
+    pub fn with_login_page_override_setting(
+        mut self,
+        login_page_override_setting: NetworkPageOverrideSetting,
+    ) -> Self {
+        self.login_page_override_setting = Some(login_page_override_setting);
+        self
+    }
+    /// Sets `selfRegProfilePageOverrideSetting`.
+    #[must_use]
+    pub fn with_self_reg_profile_page_override_setting(
+        mut self,
+        self_reg_profile_page_override_setting: NetworkPageOverrideSetting,
+    ) -> Self {
+        self.self_reg_profile_page_override_setting = Some(self_reg_profile_page_override_setting);
+        self
+    }
 }
 /// The descriptor of [`NetworkPageOverride`].
 pub(crate) static NETWORK_PAGE_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6093,6 +8450,44 @@ pub struct NetworkTabSet {
     #[serde(rename = "standardTab", default)]
     pub standard_tab: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl NetworkTabSet {
+    /// Returns a `NetworkTabSet` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(default_tab: impl Into<String>) -> Self {
+        Self {
+            custom_tab: Vec::new(),
+            default_tab: default_tab.into(),
+            standard_tab: Vec::new(),
+        }
+    }
+    /// Adds to `customTab`.
+    #[must_use]
+    pub fn with_custom_tab(
+        mut self,
+        custom_tab: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.custom_tab
+            .extend(custom_tab.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `defaultTab`.
+    #[must_use]
+    pub fn with_default_tab(mut self, default_tab: impl Into<String>) -> Self {
+        self.default_tab = default_tab.into();
+        self
+    }
+    /// Adds to `standardTab`.
+    #[must_use]
+    pub fn with_standard_tab(
+        mut self,
+        standard_tab: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.standard_tab
+            .extend(standard_tab.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`NetworkTabSet`].
 pub(crate) static NETWORK_TAB_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6225,6 +8620,47 @@ pub struct PersonalizationTargetInfo {
     #[serde(rename = "targetValue", default)]
     pub target_value: String,
 }
+#[cfg(feature = "builders")]
+impl PersonalizationTargetInfo {
+    /// Returns a `PersonalizationTargetInfo` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        group_name: impl Into<String>,
+        target_type: impl Into<String>,
+        target_value: impl Into<String>,
+    ) -> Self {
+        Self {
+            group_name: group_name.into(),
+            priority: None,
+            target_type: target_type.into(),
+            target_value: target_value.into(),
+        }
+    }
+    /// Sets `groupName`.
+    #[must_use]
+    pub fn with_group_name(mut self, group_name: impl Into<String>) -> Self {
+        self.group_name = group_name.into();
+        self
+    }
+    /// Sets `priority`.
+    #[must_use]
+    pub fn with_priority(mut self, priority: i32) -> Self {
+        self.priority = Some(priority);
+        self
+    }
+    /// Sets `targetType`.
+    #[must_use]
+    pub fn with_target_type(mut self, target_type: impl Into<String>) -> Self {
+        self.target_type = target_type.into();
+        self
+    }
+    /// Sets `targetValue`.
+    #[must_use]
+    pub fn with_target_value(mut self, target_value: impl Into<String>) -> Self {
+        self.target_value = target_value.into();
+        self
+    }
+}
 /// The descriptor of [`PersonalizationTargetInfo`].
 pub(crate) static PERSONALIZATION_TARGET_INFO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6291,6 +8727,23 @@ impl crate::descriptor::Described for PersonalizationTargetInfo {
 pub struct PersonalizationTargetInfos {
     #[serde(rename = "target", default, skip_serializing_if = "Option::is_none")]
     pub target: Option<Vec<PersonalizationTargetInfo>>,
+}
+#[cfg(feature = "builders")]
+impl PersonalizationTargetInfos {
+    /// Returns a `PersonalizationTargetInfos` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `target`.
+    #[must_use]
+    pub fn with_target(
+        mut self,
+        target: impl IntoIterator<Item = PersonalizationTargetInfo>,
+    ) -> Self {
+        self.target.get_or_insert_with(Vec::new).extend(target);
+        self
+    }
 }
 /// The descriptor of [`PersonalizationTargetInfos`].
 pub(crate) static PERSONALIZATION_TARGET_INFOS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6388,6 +8841,24 @@ pub struct RecommendationAudience {
     #[serde(rename = "recommendationAudienceDetails", default)]
     pub recommendation_audience_details: Vec<RecommendationAudienceDetail>,
 }
+#[cfg(feature = "builders")]
+impl RecommendationAudience {
+    /// Returns a `RecommendationAudience` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `recommendationAudienceDetails`.
+    #[must_use]
+    pub fn with_recommendation_audience_details(
+        mut self,
+        recommendation_audience_details: impl IntoIterator<Item = RecommendationAudienceDetail>,
+    ) -> Self {
+        self.recommendation_audience_details
+            .extend(recommendation_audience_details);
+        self
+    }
+}
 /// The descriptor of [`RecommendationAudience`].
 pub(crate) static RECOMMENDATION_AUDIENCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6434,6 +8905,38 @@ pub struct RecommendationAudienceDetail {
     pub audience_criteria_value: Option<String>,
     #[serde(rename = "setupName", default, skip_serializing_if = "Option::is_none")]
     pub setup_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl RecommendationAudienceDetail {
+    /// Returns a `RecommendationAudienceDetail` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `audienceCriteriaType`.
+    #[must_use]
+    pub fn with_audience_criteria_type(
+        mut self,
+        audience_criteria_type: AudienceCriteriaType,
+    ) -> Self {
+        self.audience_criteria_type = Some(audience_criteria_type);
+        self
+    }
+    /// Sets `audienceCriteriaValue`.
+    #[must_use]
+    pub fn with_audience_criteria_value(
+        mut self,
+        audience_criteria_value: impl Into<String>,
+    ) -> Self {
+        self.audience_criteria_value = Some(audience_criteria_value.into());
+        self
+    }
+    /// Sets `setupName`.
+    #[must_use]
+    pub fn with_setup_name(mut self, setup_name: impl Into<String>) -> Self {
+        self.setup_name = Some(setup_name.into());
+        self
+    }
 }
 /// The descriptor of [`RecommendationAudienceDetail`].
 pub(crate) static RECOMMENDATION_AUDIENCE_DETAIL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6574,6 +9077,24 @@ pub struct RecommendationDefinition {
     #[serde(rename = "recommendationDefinitionDetails", default)]
     pub recommendation_definition_details: Vec<RecommendationDefinitionDetail>,
 }
+#[cfg(feature = "builders")]
+impl RecommendationDefinition {
+    /// Returns a `RecommendationDefinition` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `recommendationDefinitionDetails`.
+    #[must_use]
+    pub fn with_recommendation_definition_details(
+        mut self,
+        recommendation_definition_details: impl IntoIterator<Item = RecommendationDefinitionDetail>,
+    ) -> Self {
+        self.recommendation_definition_details
+            .extend(recommendation_definition_details);
+        self
+    }
+}
 /// The descriptor of [`RecommendationDefinition`].
 pub(crate) static RECOMMENDATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6625,6 +9146,53 @@ pub struct RecommendationDefinitionDetail {
     pub setup_name: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl RecommendationDefinitionDetail {
+    /// Returns a `RecommendationDefinitionDetail` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `actionUrl`.
+    #[must_use]
+    pub fn with_action_url(mut self, action_url: impl Into<String>) -> Self {
+        self.action_url = Some(action_url.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `linkText`.
+    #[must_use]
+    pub fn with_link_text(mut self, link_text: impl Into<String>) -> Self {
+        self.link_text = Some(link_text.into());
+        self
+    }
+    /// Sets `scheduledRecommendations`.
+    #[must_use]
+    pub fn with_scheduled_recommendations(
+        mut self,
+        scheduled_recommendations: ScheduledRecommendation,
+    ) -> Self {
+        self.scheduled_recommendations = Some(scheduled_recommendations);
+        self
+    }
+    /// Sets `setupName`.
+    #[must_use]
+    pub fn with_setup_name(mut self, setup_name: impl Into<String>) -> Self {
+        self.setup_name = Some(setup_name.into());
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = Some(title.into());
+        self
+    }
 }
 /// The descriptor of [`RecommendationDefinitionDetail`].
 pub(crate) static RECOMMENDATION_DEFINITION_DETAIL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6721,6 +9289,20 @@ pub struct ReputationBranding {
     )]
     pub small_image: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ReputationBranding {
+    /// Returns a `ReputationBranding` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `smallImage`.
+    #[must_use]
+    pub fn with_small_image(mut self, small_image: impl Into<String>) -> Self {
+        self.small_image = Some(small_image.into());
+        self
+    }
+}
 /// The descriptor of [`ReputationBranding`].
 pub(crate) static REPUTATION_BRANDING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6762,6 +9344,36 @@ pub struct ReputationLevel {
         )
     )]
     pub lower_threshold: crate::Decimal,
+}
+#[cfg(feature = "builders")]
+impl ReputationLevel {
+    /// Returns a `ReputationLevel` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(lower_threshold: crate::Decimal) -> Self {
+        Self {
+            branding: None,
+            label: None,
+            lower_threshold,
+        }
+    }
+    /// Sets `branding`.
+    #[must_use]
+    pub fn with_branding(mut self, branding: ReputationBranding) -> Self {
+        self.branding = Some(branding);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `lowerThreshold`.
+    #[must_use]
+    pub fn with_lower_threshold(mut self, lower_threshold: crate::Decimal) -> Self {
+        self.lower_threshold = lower_threshold;
+        self
+    }
 }
 /// The descriptor of [`ReputationLevel`].
 pub(crate) static REPUTATION_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6820,6 +9432,20 @@ pub struct ReputationLevelDefinitions {
     #[serde(rename = "level", default)]
     pub level: Vec<ReputationLevel>,
 }
+#[cfg(feature = "builders")]
+impl ReputationLevelDefinitions {
+    /// Returns a `ReputationLevelDefinitions` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `level`.
+    #[must_use]
+    pub fn with_level(mut self, level: impl IntoIterator<Item = ReputationLevel>) -> Self {
+        self.level.extend(level);
+        self
+    }
+}
 /// The descriptor of [`ReputationLevelDefinitions`].
 pub(crate) static REPUTATION_LEVEL_DEFINITIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6855,6 +9481,29 @@ pub struct ReputationPointsRule {
     pub event_type: String,
     #[serde(rename = "points", default)]
     pub points: i32,
+}
+#[cfg(feature = "builders")]
+impl ReputationPointsRule {
+    /// Returns a `ReputationPointsRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(event_type: impl Into<String>, points: i32) -> Self {
+        Self {
+            event_type: event_type.into(),
+            points,
+        }
+    }
+    /// Sets `eventType`.
+    #[must_use]
+    pub fn with_event_type(mut self, event_type: impl Into<String>) -> Self {
+        self.event_type = event_type.into();
+        self
+    }
+    /// Sets `points`.
+    #[must_use]
+    pub fn with_points(mut self, points: i32) -> Self {
+        self.points = points;
+        self
+    }
 }
 /// The descriptor of [`ReputationPointsRule`].
 pub(crate) static REPUTATION_POINTS_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6901,6 +9550,23 @@ pub struct ReputationPointsRules {
     #[serde(rename = "pointsRule", default)]
     pub points_rule: Vec<ReputationPointsRule>,
 }
+#[cfg(feature = "builders")]
+impl ReputationPointsRules {
+    /// Returns a `ReputationPointsRules` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `pointsRule`.
+    #[must_use]
+    pub fn with_points_rule(
+        mut self,
+        points_rule: impl IntoIterator<Item = ReputationPointsRule>,
+    ) -> Self {
+        self.points_rule.extend(points_rule);
+        self
+    }
+}
 /// The descriptor of [`ReputationPointsRules`].
 pub(crate) static REPUTATION_POINTS_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6934,6 +9600,24 @@ impl crate::descriptor::Described for ReputationPointsRules {
 pub struct ScheduledRecommendation {
     #[serde(rename = "scheduledRecommendationDetails", default)]
     pub scheduled_recommendation_details: Vec<ScheduledRecommendationDetail>,
+}
+#[cfg(feature = "builders")]
+impl ScheduledRecommendation {
+    /// Returns a `ScheduledRecommendation` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `scheduledRecommendationDetails`.
+    #[must_use]
+    pub fn with_scheduled_recommendation_details(
+        mut self,
+        scheduled_recommendation_details: impl IntoIterator<Item = ScheduledRecommendationDetail>,
+    ) -> Self {
+        self.scheduled_recommendation_details
+            .extend(scheduled_recommendation_details);
+        self
+    }
 }
 /// The descriptor of [`ScheduledRecommendation`].
 pub(crate) static SCHEDULED_RECOMMENDATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6993,6 +9677,41 @@ pub struct ScheduledRecommendationDetail {
         skip_serializing_if = "Option::is_none"
     )]
     pub recommendation_audience: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ScheduledRecommendationDetail {
+    /// Returns a `ScheduledRecommendationDetail` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `channel`.
+    #[must_use]
+    pub fn with_channel(mut self, channel: RecommendationChannel) -> Self {
+        self.channel = Some(channel);
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = Some(enabled);
+        self
+    }
+    /// Sets `rank`.
+    #[must_use]
+    pub fn with_rank(mut self, rank: i32) -> Self {
+        self.rank = Some(rank);
+        self
+    }
+    /// Sets `recommendationAudience`.
+    #[must_use]
+    pub fn with_recommendation_audience(
+        mut self,
+        recommendation_audience: impl Into<String>,
+    ) -> Self {
+        self.recommendation_audience = Some(recommendation_audience.into());
+        self
+    }
 }
 /// The descriptor of [`ScheduledRecommendationDetail`].
 pub(crate) static SCHEDULED_RECOMMENDATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7064,6 +9783,20 @@ pub struct Site {
         skip_serializing_if = "Option::is_none"
     )]
     pub url_path_prefix: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl Site {
+    /// Returns a `Site` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `urlPathPrefix`.
+    #[must_use]
+    pub fn with_url_path_prefix(mut self, url_path_prefix: impl Into<String>) -> Self {
+        self.url_path_prefix = Some(url_path_prefix.into());
+        self
+    }
 }
 /// The descriptor of [`Site`].
 pub(crate) static SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7189,6 +9922,70 @@ pub struct UserCriteria {
         deserialize_with = "crate::enum_list::from_text"
     )]
     pub user_types: Vec<NetworkUserType>,
+}
+#[cfg(feature = "builders")]
+impl UserCriteria {
+    /// Returns a `UserCriteria` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            creation_age_in_seconds: None,
+            description: None,
+            last_chatter_activity_age_in_seconds: None,
+            master_label: master_label.into(),
+            profiles: Vec::new(),
+            user_types: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `creationAgeInSeconds`.
+    #[must_use]
+    pub fn with_creation_age_in_seconds(mut self, creation_age_in_seconds: i32) -> Self {
+        self.creation_age_in_seconds = Some(creation_age_in_seconds);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `lastChatterActivityAgeInSeconds`.
+    #[must_use]
+    pub fn with_last_chatter_activity_age_in_seconds(
+        mut self,
+        last_chatter_activity_age_in_seconds: i32,
+    ) -> Self {
+        self.last_chatter_activity_age_in_seconds = Some(last_chatter_activity_age_in_seconds);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `profiles`.
+    #[must_use]
+    pub fn with_profiles(mut self, profiles: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.profiles.extend(profiles.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `userTypes`.
+    #[must_use]
+    pub fn with_user_types(
+        mut self,
+        user_types: impl IntoIterator<Item = NetworkUserType>,
+    ) -> Self {
+        self.user_types.extend(user_types);
+        self
+    }
 }
 /// The descriptor of [`UserCriteria`].
 pub(crate) static USER_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =

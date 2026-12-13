@@ -31,6 +31,83 @@ pub struct AccountRelationshipShareRule {
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
+#[cfg(feature = "builders")]
+impl AccountRelationshipShareRule {
+    /// Returns a `AccountRelationshipShareRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        access_level: impl Into<String>,
+        account_to_criteria_field: impl Into<String>,
+        entity_type: impl Into<String>,
+        master_label: impl Into<String>,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            access_level: access_level.into(),
+            account_to_criteria_field: account_to_criteria_field.into(),
+            description: None,
+            entity_type: entity_type.into(),
+            master_label: master_label.into(),
+            static_formula_criteria: None,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessLevel`.
+    #[must_use]
+    pub fn with_access_level(mut self, access_level: impl Into<String>) -> Self {
+        self.access_level = access_level.into();
+        self
+    }
+    /// Sets `accountToCriteriaField`.
+    #[must_use]
+    pub fn with_account_to_criteria_field(
+        mut self,
+        account_to_criteria_field: impl Into<String>,
+    ) -> Self {
+        self.account_to_criteria_field = account_to_criteria_field.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `entityType`.
+    #[must_use]
+    pub fn with_entity_type(mut self, entity_type: impl Into<String>) -> Self {
+        self.entity_type = entity_type.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `staticFormulaCriteria`.
+    #[must_use]
+    pub fn with_static_formula_criteria(
+        mut self,
+        static_formula_criteria: impl Into<String>,
+    ) -> Self {
+        self.static_formula_criteria = Some(static_formula_criteria.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+}
 /// The descriptor of [`AccountRelationshipShareRule`].
 pub(crate) static ACCOUNT_RELATIONSHIP_SHARE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -163,6 +240,55 @@ pub struct PersonAccountOwnerPowerUser {
     #[serde(rename = "user", default)]
     pub user: String,
 }
+#[cfg(feature = "builders")]
+impl PersonAccountOwnerPowerUser {
+    /// Returns a `PersonAccountOwnerPowerUser` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        portal_type: impl Into<String>,
+        user: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            portal_type: portal_type.into(),
+            user: user.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `portalType`.
+    #[must_use]
+    pub fn with_portal_type(mut self, portal_type: impl Into<String>) -> Self {
+        self.portal_type = portal_type.into();
+        self
+    }
+    /// Sets `user`.
+    #[must_use]
+    pub fn with_user(mut self, user: impl Into<String>) -> Self {
+        self.user = user.into();
+        self
+    }
+}
 /// The descriptor of [`PersonAccountOwnerPowerUser`].
 pub(crate) static PERSON_ACCOUNT_OWNER_POWER_USER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -266,6 +392,54 @@ pub struct PortalDelegablePermissionSet {
     pub permission_set: String,
     #[serde(rename = "profile", default)]
     pub profile: String,
+}
+#[cfg(feature = "builders")]
+impl PortalDelegablePermissionSet {
+    /// Returns a `PortalDelegablePermissionSet` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        permission_set: impl Into<String>,
+        profile: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            permission_set: permission_set.into(),
+            profile: profile.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `permissionSet`.
+    #[must_use]
+    pub fn with_permission_set(mut self, permission_set: impl Into<String>) -> Self {
+        self.permission_set = permission_set.into();
+        self
+    }
+    /// Sets `profile`.
+    #[must_use]
+    pub fn with_profile(mut self, profile: impl Into<String>) -> Self {
+        self.profile = profile.into();
+        self
+    }
 }
 /// The descriptor of [`PortalDelegablePermissionSet`].
 pub(crate) static PORTAL_DELEGABLE_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -285,6 +285,382 @@ pub struct BillingSettings {
     )]
     pub unrealised_loss_gl_account: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl BillingSettings {
+    /// Returns a `BillingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `acctRecGlAccount`.
+    #[must_use]
+    pub fn with_acct_rec_gl_account(mut self, acct_rec_gl_account: impl Into<String>) -> Self {
+        self.acct_rec_gl_account = Some(acct_rec_gl_account.into());
+        self
+    }
+    /// Sets `billingContextDefinition`.
+    #[must_use]
+    pub fn with_billing_context_definition(
+        mut self,
+        billing_context_definition: impl Into<String>,
+    ) -> Self {
+        self.billing_context_definition = Some(billing_context_definition.into());
+        self
+    }
+    /// Sets `billingContextSourceMapping`.
+    #[must_use]
+    pub fn with_billing_context_source_mapping(
+        mut self,
+        billing_context_source_mapping: impl Into<String>,
+    ) -> Self {
+        self.billing_context_source_mapping = Some(billing_context_source_mapping.into());
+        self
+    }
+    /// Sets `billingIntraCtxtSrcMapping`.
+    #[must_use]
+    pub fn with_billing_intra_ctxt_src_mapping(
+        mut self,
+        billing_intra_ctxt_src_mapping: impl Into<String>,
+    ) -> Self {
+        self.billing_intra_ctxt_src_mapping = Some(billing_intra_ctxt_src_mapping.into());
+        self
+    }
+    /// Sets `defaultAPClosureDPEDefnName`.
+    #[must_use]
+    pub fn with_default_ap_closure_dpe_defn_name(
+        mut self,
+        default_ap_closure_dpe_defn_name: impl Into<String>,
+    ) -> Self {
+        self.default_ap_closure_dpe_defn_name = Some(default_ap_closure_dpe_defn_name.into());
+        self
+    }
+    /// Sets `defaultApplyCreditMemoFlow`.
+    #[must_use]
+    pub fn with_default_apply_credit_memo_flow(
+        mut self,
+        default_apply_credit_memo_flow: impl Into<String>,
+    ) -> Self {
+        self.default_apply_credit_memo_flow = Some(default_apply_credit_memo_flow.into());
+        self
+    }
+    /// Sets `defaultBillingTreatment`.
+    #[must_use]
+    pub fn with_default_billing_treatment(
+        mut self,
+        default_billing_treatment: impl Into<String>,
+    ) -> Self {
+        self.default_billing_treatment = Some(default_billing_treatment.into());
+        self
+    }
+    /// Sets `defaultEmailTemplate`.
+    #[must_use]
+    pub fn with_default_email_template(
+        mut self,
+        default_email_template: impl Into<String>,
+    ) -> Self {
+        self.default_email_template = Some(default_email_template.into());
+        self
+    }
+    /// Sets `defaultFxGLDPEDefnName`.
+    #[must_use]
+    pub fn with_default_fx_gldpe_defn_name(
+        mut self,
+        default_fx_gldpe_defn_name: impl Into<String>,
+    ) -> Self {
+        self.default_fx_gldpe_defn_name = Some(default_fx_gldpe_defn_name.into());
+        self
+    }
+    /// Sets `defaultInvPreviewTemplate`.
+    #[must_use]
+    pub fn with_default_inv_preview_template(
+        mut self,
+        default_inv_preview_template: impl Into<String>,
+    ) -> Self {
+        self.default_inv_preview_template = Some(default_inv_preview_template.into());
+        self
+    }
+    /// Sets `defaultInvoiceDocTemplate`.
+    #[must_use]
+    pub fn with_default_invoice_doc_template(
+        mut self,
+        default_invoice_doc_template: impl Into<String>,
+    ) -> Self {
+        self.default_invoice_doc_template = Some(default_invoice_doc_template.into());
+        self
+    }
+    /// Sets `defaultLeapReopDPEDefnName`.
+    #[must_use]
+    pub fn with_default_leap_reop_dpe_defn_name(
+        mut self,
+        default_leap_reop_dpe_defn_name: impl Into<String>,
+    ) -> Self {
+        self.default_leap_reop_dpe_defn_name = Some(default_leap_reop_dpe_defn_name.into());
+        self
+    }
+    /// Sets `defaultLeapSumDPEDefnName`.
+    #[must_use]
+    pub fn with_default_leap_sum_dpe_defn_name(
+        mut self,
+        default_leap_sum_dpe_defn_name: impl Into<String>,
+    ) -> Self {
+        self.default_leap_sum_dpe_defn_name = Some(default_leap_sum_dpe_defn_name.into());
+        self
+    }
+    /// Sets `defaultLegalEntity`.
+    #[must_use]
+    pub fn with_default_legal_entity(mut self, default_legal_entity: impl Into<String>) -> Self {
+        self.default_legal_entity = Some(default_legal_entity.into());
+        self
+    }
+    /// Sets `defaultTaxTreatment`.
+    #[must_use]
+    pub fn with_default_tax_treatment(mut self, default_tax_treatment: impl Into<String>) -> Self {
+        self.default_tax_treatment = Some(default_tax_treatment.into());
+        self
+    }
+    /// Sets `enableAutomaticRefunds`.
+    #[must_use]
+    pub fn with_enable_automatic_refunds(mut self, enable_automatic_refunds: bool) -> Self {
+        self.enable_automatic_refunds = Some(enable_automatic_refunds);
+        self
+    }
+    /// Sets `enableBillingDisputeManagement`.
+    #[must_use]
+    pub fn with_enable_billing_dispute_management(
+        mut self,
+        enable_billing_dispute_management: bool,
+    ) -> Self {
+        self.enable_billing_dispute_management = Some(enable_billing_dispute_management);
+        self
+    }
+    /// Sets `enableBillingForecast`.
+    #[must_use]
+    pub fn with_enable_billing_forecast(mut self, enable_billing_forecast: bool) -> Self {
+        self.enable_billing_forecast = Some(enable_billing_forecast);
+        self
+    }
+    /// Sets `enableBillingSetup`.
+    #[must_use]
+    pub fn with_enable_billing_setup(mut self, enable_billing_setup: bool) -> Self {
+        self.enable_billing_setup = Some(enable_billing_setup);
+        self
+    }
+    /// Sets `enableConvertedCrMemoCrMemoLnAppln`.
+    #[must_use]
+    pub fn with_enable_converted_cr_memo_cr_memo_ln_appln(
+        mut self,
+        enable_converted_cr_memo_cr_memo_ln_appln: bool,
+    ) -> Self {
+        self.enable_converted_cr_memo_cr_memo_ln_appln =
+            Some(enable_converted_cr_memo_cr_memo_ln_appln);
+        self
+    }
+    /// Sets `enableCrMemoApplicationToPostedInvoices`.
+    #[must_use]
+    pub fn with_enable_cr_memo_application_to_posted_invoices(
+        mut self,
+        enable_cr_memo_application_to_posted_invoices: bool,
+    ) -> Self {
+        self.enable_cr_memo_application_to_posted_invoices =
+            Some(enable_cr_memo_application_to_posted_invoices);
+        self
+    }
+    /// Sets `enableCreditMemoSequenceService`.
+    #[must_use]
+    pub fn with_enable_credit_memo_sequence_service(
+        mut self,
+        enable_credit_memo_sequence_service: bool,
+    ) -> Self {
+        self.enable_credit_memo_sequence_service = Some(enable_credit_memo_sequence_service);
+        self
+    }
+    /// Sets `enableDunningOrchestration`.
+    #[must_use]
+    pub fn with_enable_dunning_orchestration(mut self, enable_dunning_orchestration: bool) -> Self {
+        self.enable_dunning_orchestration = Some(enable_dunning_orchestration);
+        self
+    }
+    /// Sets `enableEnhancedPaymentData`.
+    #[must_use]
+    pub fn with_enable_enhanced_payment_data(mut self, enable_enhanced_payment_data: bool) -> Self {
+        self.enable_enhanced_payment_data = Some(enable_enhanced_payment_data);
+        self
+    }
+    /// Sets `enableFailedPaymentsRetry`.
+    #[must_use]
+    pub fn with_enable_failed_payments_retry(mut self, enable_failed_payments_retry: bool) -> Self {
+        self.enable_failed_payments_retry = Some(enable_failed_payments_retry);
+        self
+    }
+    /// Sets `enableForeignExchangeTrxnJrnlCreation`.
+    #[must_use]
+    pub fn with_enable_foreign_exchange_trxn_jrnl_creation(
+        mut self,
+        enable_foreign_exchange_trxn_jrnl_creation: bool,
+    ) -> Self {
+        self.enable_foreign_exchange_trxn_jrnl_creation =
+            Some(enable_foreign_exchange_trxn_jrnl_creation);
+        self
+    }
+    /// Sets `enableInvoiceEmailDelivery`.
+    #[must_use]
+    pub fn with_enable_invoice_email_delivery(
+        mut self,
+        enable_invoice_email_delivery: bool,
+    ) -> Self {
+        self.enable_invoice_email_delivery = Some(enable_invoice_email_delivery);
+        self
+    }
+    /// Sets `enableInvoicePdfGeneration`.
+    #[must_use]
+    pub fn with_enable_invoice_pdf_generation(
+        mut self,
+        enable_invoice_pdf_generation: bool,
+    ) -> Self {
+        self.enable_invoice_pdf_generation = Some(enable_invoice_pdf_generation);
+        self
+    }
+    /// Sets `enableInvoiceRiskScoring`.
+    #[must_use]
+    pub fn with_enable_invoice_risk_scoring(mut self, enable_invoice_risk_scoring: bool) -> Self {
+        self.enable_invoice_risk_scoring = Some(enable_invoice_risk_scoring);
+        self
+    }
+    /// Sets `enableInvoiceSequenceService`.
+    #[must_use]
+    pub fn with_enable_invoice_sequence_service(
+        mut self,
+        enable_invoice_sequence_service: bool,
+    ) -> Self {
+        self.enable_invoice_sequence_service = Some(enable_invoice_sequence_service);
+        self
+    }
+    /// Sets `enableMilestoneBillingForAmend`.
+    #[must_use]
+    pub fn with_enable_milestone_billing_for_amend(
+        mut self,
+        enable_milestone_billing_for_amend: bool,
+    ) -> Self {
+        self.enable_milestone_billing_for_amend = Some(enable_milestone_billing_for_amend);
+        self
+    }
+    /// Sets `enableNegInvoiceLnConversionToCrMemoLn`.
+    #[must_use]
+    pub fn with_enable_neg_invoice_ln_conversion_to_cr_memo_ln(
+        mut self,
+        enable_neg_invoice_ln_conversion_to_cr_memo_ln: bool,
+    ) -> Self {
+        self.enable_neg_invoice_ln_conversion_to_cr_memo_ln =
+            Some(enable_neg_invoice_ln_conversion_to_cr_memo_ln);
+        self
+    }
+    /// Sets `enablePaymentApplicationToPostedInvoices`.
+    #[must_use]
+    pub fn with_enable_payment_application_to_posted_invoices(
+        mut self,
+        enable_payment_application_to_posted_invoices: bool,
+    ) -> Self {
+        self.enable_payment_application_to_posted_invoices =
+            Some(enable_payment_application_to_posted_invoices);
+        self
+    }
+    /// Sets `enablePaymentSchedulesAndItemsCreation`.
+    #[must_use]
+    pub fn with_enable_payment_schedules_and_items_creation(
+        mut self,
+        enable_payment_schedules_and_items_creation: bool,
+    ) -> Self {
+        self.enable_payment_schedules_and_items_creation =
+            Some(enable_payment_schedules_and_items_creation);
+        self
+    }
+    /// Sets `enableTransactionJournalCreation`.
+    #[must_use]
+    pub fn with_enable_transaction_journal_creation(
+        mut self,
+        enable_transaction_journal_creation: bool,
+    ) -> Self {
+        self.enable_transaction_journal_creation = Some(enable_transaction_journal_creation);
+        self
+    }
+    /// Sets `enableTransactionsApplicationToInvoices`.
+    #[must_use]
+    pub fn with_enable_transactions_application_to_invoices(
+        mut self,
+        enable_transactions_application_to_invoices: bool,
+    ) -> Self {
+        self.enable_transactions_application_to_invoices =
+            Some(enable_transactions_application_to_invoices);
+        self
+    }
+    /// Sets `enableTrxnAmountsStorageInCorpCurrency`.
+    #[must_use]
+    pub fn with_enable_trxn_amounts_storage_in_corp_currency(
+        mut self,
+        enable_trxn_amounts_storage_in_corp_currency: bool,
+    ) -> Self {
+        self.enable_trxn_amounts_storage_in_corp_currency =
+            Some(enable_trxn_amounts_storage_in_corp_currency);
+        self
+    }
+    /// Sets `realisedGainGlAccount`.
+    #[must_use]
+    pub fn with_realised_gain_gl_account(
+        mut self,
+        realised_gain_gl_account: impl Into<String>,
+    ) -> Self {
+        self.realised_gain_gl_account = Some(realised_gain_gl_account.into());
+        self
+    }
+    /// Sets `realisedLossGlAccount`.
+    #[must_use]
+    pub fn with_realised_loss_gl_account(
+        mut self,
+        realised_loss_gl_account: impl Into<String>,
+    ) -> Self {
+        self.realised_loss_gl_account = Some(realised_loss_gl_account.into());
+        self
+    }
+    /// Sets `ruleBasedCrAndPymtAppln`.
+    #[must_use]
+    pub fn with_rule_based_cr_and_pymt_appln(
+        mut self,
+        rule_based_cr_and_pymt_appln: impl Into<String>,
+    ) -> Self {
+        self.rule_based_cr_and_pymt_appln = Some(rule_based_cr_and_pymt_appln.into());
+        self
+    }
+    /// Sets `sendTo`.
+    #[must_use]
+    pub fn with_send_to(mut self, send_to: impl Into<String>) -> Self {
+        self.send_to = Some(send_to.into());
+        self
+    }
+    /// Sets `unrealisedGainGlAccount`.
+    #[must_use]
+    pub fn with_unrealised_gain_gl_account(
+        mut self,
+        unrealised_gain_gl_account: impl Into<String>,
+    ) -> Self {
+        self.unrealised_gain_gl_account = Some(unrealised_gain_gl_account.into());
+        self
+    }
+    /// Sets `unrealisedLossGlAccount`.
+    #[must_use]
+    pub fn with_unrealised_loss_gl_account(
+        mut self,
+        unrealised_loss_gl_account: impl Into<String>,
+    ) -> Self {
+        self.unrealised_loss_gl_account = Some(unrealised_loss_gl_account.into());
+        self
+    }
+}
 /// The descriptor of [`BillingSettings`].
 pub(crate) static BILLING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -827,6 +1203,78 @@ pub struct OrchestrationPlanCtxMapping {
     #[serde(rename = "orchestrationType")]
     pub orchestration_type: PlanUsageType,
 }
+#[cfg(feature = "builders")]
+impl OrchestrationPlanCtxMapping {
+    /// Returns a `OrchestrationPlanCtxMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        context_definition: impl Into<String>,
+        context_mapping: impl Into<String>,
+        context_root_node: impl Into<String>,
+        label: impl Into<String>,
+        object_name: impl Into<String>,
+        orchestration_type: PlanUsageType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            context_definition: context_definition.into(),
+            context_item_node: None,
+            context_mapping: context_mapping.into(),
+            context_root_node: context_root_node.into(),
+            label: label.into(),
+            object_name: object_name.into(),
+            orchestration_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `contextDefinition`.
+    #[must_use]
+    pub fn with_context_definition(mut self, context_definition: impl Into<String>) -> Self {
+        self.context_definition = context_definition.into();
+        self
+    }
+    /// Sets `contextItemNode`.
+    #[must_use]
+    pub fn with_context_item_node(mut self, context_item_node: impl Into<String>) -> Self {
+        self.context_item_node = Some(context_item_node.into());
+        self
+    }
+    /// Sets `contextMapping`.
+    #[must_use]
+    pub fn with_context_mapping(mut self, context_mapping: impl Into<String>) -> Self {
+        self.context_mapping = context_mapping.into();
+        self
+    }
+    /// Sets `contextRootNode`.
+    #[must_use]
+    pub fn with_context_root_node(mut self, context_root_node: impl Into<String>) -> Self {
+        self.context_root_node = context_root_node.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = object_name.into();
+        self
+    }
+    /// Sets `orchestrationType`.
+    #[must_use]
+    pub fn with_orchestration_type(mut self, orchestration_type: PlanUsageType) -> Self {
+        self.orchestration_type = orchestration_type;
+        self
+    }
+}
 /// The descriptor of [`OrchestrationPlanCtxMapping`].
 pub(crate) static ORCHESTRATION_PLAN_CTX_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -954,6 +1402,29 @@ pub struct PaymentsSharingSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub delegate_payment_sharing_to_account: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PaymentsSharingSettings {
+    /// Returns a `PaymentsSharingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `delegatePaymentSharingToAccount`.
+    #[must_use]
+    pub fn with_delegate_payment_sharing_to_account(
+        mut self,
+        delegate_payment_sharing_to_account: bool,
+    ) -> Self {
+        self.delegate_payment_sharing_to_account = Some(delegate_payment_sharing_to_account);
+        self
+    }
 }
 /// The descriptor of [`PaymentsSharingSettings`].
 pub(crate) static PAYMENTS_SHARING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1086,6 +1557,26 @@ pub struct SequenceServiceSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sequence_service: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SequenceServiceSettings {
+    /// Returns a `SequenceServiceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableSequenceService`.
+    #[must_use]
+    pub fn with_enable_sequence_service(mut self, enable_sequence_service: bool) -> Self {
+        self.enable_sequence_service = Some(enable_sequence_service);
+        self
+    }
 }
 /// The descriptor of [`SequenceServiceSettings`].
 pub(crate) static SEQUENCE_SERVICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

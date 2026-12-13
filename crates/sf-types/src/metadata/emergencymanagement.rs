@@ -21,6 +21,65 @@ pub struct ServiceMgmtKnwlgArtclConfig {
     #[serde(rename = "workAroundField", default)]
     pub work_around_field: String,
 }
+#[cfg(feature = "builders")]
+impl ServiceMgmtKnwlgArtclConfig {
+    /// Returns a `ServiceMgmtKnwlgArtclConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        knowledge_article_record_type: impl Into<String>,
+        master_label: impl Into<String>,
+        root_cause_field: impl Into<String>,
+        work_around_field: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            is_protected: None,
+            knowledge_article_record_type: knowledge_article_record_type.into(),
+            master_label: master_label.into(),
+            root_cause_field: root_cause_field.into(),
+            work_around_field: work_around_field.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `knowledgeArticleRecordType`.
+    #[must_use]
+    pub fn with_knowledge_article_record_type(
+        mut self,
+        knowledge_article_record_type: impl Into<String>,
+    ) -> Self {
+        self.knowledge_article_record_type = knowledge_article_record_type.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `rootCauseField`.
+    #[must_use]
+    pub fn with_root_cause_field(mut self, root_cause_field: impl Into<String>) -> Self {
+        self.root_cause_field = root_cause_field.into();
+        self
+    }
+    /// Sets `workAroundField`.
+    #[must_use]
+    pub fn with_work_around_field(mut self, work_around_field: impl Into<String>) -> Self {
+        self.work_around_field = work_around_field.into();
+        self
+    }
+}
 /// The descriptor of [`ServiceMgmtKnwlgArtclConfig`].
 pub(crate) static SERVICE_MGMT_KNWLG_ARTCL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -119,6 +178,20 @@ impl crate::component::MetadataType for ServiceMgmtKnwlgArtclConfig {
 pub struct ServiceMgmtKnwlgArtclConfigSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ServiceMgmtKnwlgArtclConfigSettings {
+    /// Returns a `ServiceMgmtKnwlgArtclConfigSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
 }
 /// The descriptor of [`ServiceMgmtKnwlgArtclConfigSettings`].
 pub(crate) static SERVICE_MGMT_KNWLG_ARTCL_CONFIG_SETTINGS_DESCRIPTOR:

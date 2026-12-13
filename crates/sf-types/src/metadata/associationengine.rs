@@ -17,6 +17,64 @@ pub struct ClaimFinancialSettings {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl ClaimFinancialSettings {
+    /// Returns a `ClaimFinancialSettings` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        claim_cov_pending_auth_status: impl Into<String>,
+        claim_pending_authority_status: impl Into<String>,
+        clm_cov_pymt_dtl_pend_auth_sts: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            claim_cov_pending_auth_status: claim_cov_pending_auth_status.into(),
+            claim_pending_authority_status: claim_pending_authority_status.into(),
+            clm_cov_pymt_dtl_pend_auth_sts: clm_cov_pymt_dtl_pend_auth_sts.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `claimCovPendingAuthStatus`.
+    #[must_use]
+    pub fn with_claim_cov_pending_auth_status(
+        mut self,
+        claim_cov_pending_auth_status: impl Into<String>,
+    ) -> Self {
+        self.claim_cov_pending_auth_status = claim_cov_pending_auth_status.into();
+        self
+    }
+    /// Sets `claimPendingAuthorityStatus`.
+    #[must_use]
+    pub fn with_claim_pending_authority_status(
+        mut self,
+        claim_pending_authority_status: impl Into<String>,
+    ) -> Self {
+        self.claim_pending_authority_status = claim_pending_authority_status.into();
+        self
+    }
+    /// Sets `clmCovPymtDtlPendAuthSts`.
+    #[must_use]
+    pub fn with_clm_cov_pymt_dtl_pend_auth_sts(
+        mut self,
+        clm_cov_pymt_dtl_pend_auth_sts: impl Into<String>,
+    ) -> Self {
+        self.clm_cov_pymt_dtl_pend_auth_sts = clm_cov_pymt_dtl_pend_auth_sts.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`ClaimFinancialSettings`].
 pub(crate) static CLAIM_FINANCIAL_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -124,6 +182,43 @@ pub struct InsBillingConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub record_source_type: Option<RecordSourceType>,
+}
+#[cfg(feature = "builders")]
+impl InsBillingConfig {
+    /// Returns a `InsBillingConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            eligible_billing_type: None,
+            label: label.into(),
+            record_source_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `eligibleBillingType`.
+    #[must_use]
+    pub fn with_eligible_billing_type(mut self, eligible_billing_type: impl Into<String>) -> Self {
+        self.eligible_billing_type = Some(eligible_billing_type.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `recordSourceType`.
+    #[must_use]
+    pub fn with_record_source_type(mut self, record_source_type: RecordSourceType) -> Self {
+        self.record_source_type = Some(record_source_type);
+        self
+    }
 }
 /// The descriptor of [`InsBillingConfig`].
 pub(crate) static INS_BILLING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -419,6 +514,60 @@ pub struct OnboardingDataObjGrpVer {
     #[serde(rename = "status")]
     pub status: OnboardingDataObjVerGrpStatus,
 }
+#[cfg(feature = "builders")]
+impl OnboardingDataObjGrpVer {
+    /// Returns a `OnboardingDataObjGrpVer` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(status: OnboardingDataObjVerGrpStatus) -> Self {
+        Self {
+            computation_source: None,
+            computation_type: None,
+            object_detail: None,
+            onbrd_data_obj_grp_doc_catg_map: None,
+            status,
+        }
+    }
+    /// Sets `computationSource`.
+    #[must_use]
+    pub fn with_computation_source(mut self, computation_source: impl Into<String>) -> Self {
+        self.computation_source = Some(computation_source.into());
+        self
+    }
+    /// Sets `computationType`.
+    #[must_use]
+    pub fn with_computation_type(mut self, computation_type: OnboardingDataObjGrpCompType) -> Self {
+        self.computation_type = Some(computation_type);
+        self
+    }
+    /// Adds to `objectDetail`.
+    #[must_use]
+    pub fn with_object_detail(
+        mut self,
+        object_detail: impl IntoIterator<Item = OnboardingDataObject>,
+    ) -> Self {
+        self.object_detail
+            .get_or_insert_with(Vec::new)
+            .extend(object_detail);
+        self
+    }
+    /// Adds to `onbrdDataObjGrpDocCatgMap`.
+    #[must_use]
+    pub fn with_onbrd_data_obj_grp_doc_catg_map(
+        mut self,
+        onbrd_data_obj_grp_doc_catg_map: impl IntoIterator<Item = OnbrdDataObjGrpDocCatgMap>,
+    ) -> Self {
+        self.onbrd_data_obj_grp_doc_catg_map
+            .get_or_insert_with(Vec::new)
+            .extend(onbrd_data_obj_grp_doc_catg_map);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: OnboardingDataObjVerGrpStatus) -> Self {
+        self.status = status;
+        self
+    }
+}
 /// The descriptor of [`OnboardingDataObjGrpVer`].
 pub(crate) static ONBOARDING_DATA_OBJ_GRP_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -601,6 +750,89 @@ pub struct OnboardingDataObject {
     )]
     pub target_object_relationship_field: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl OnboardingDataObject {
+    /// Returns a `OnboardingDataObject` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(business_context: OnboardingDataObjBusContext, name: impl Into<String>) -> Self {
+        Self {
+            business_context,
+            field_detail: None,
+            name: name.into(),
+            party_profile_data_object_validity_definition: None,
+            path_to_root: None,
+            related_object_role: None,
+            related_onboarding_data_obj_record: None,
+            target_object_relationship_field: None,
+        }
+    }
+    /// Sets `businessContext`.
+    #[must_use]
+    pub fn with_business_context(mut self, business_context: OnboardingDataObjBusContext) -> Self {
+        self.business_context = business_context;
+        self
+    }
+    /// Adds to `fieldDetail`.
+    #[must_use]
+    pub fn with_field_detail(
+        mut self,
+        field_detail: impl IntoIterator<Item = OnboardingDataObjectField>,
+    ) -> Self {
+        self.field_detail
+            .get_or_insert_with(Vec::new)
+            .extend(field_detail);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `partyProfileDataObjectValidityDefinition`.
+    #[must_use]
+    pub fn with_party_profile_data_object_validity_definition(
+        mut self,
+        party_profile_data_object_validity_definition: impl Into<String>,
+    ) -> Self {
+        self.party_profile_data_object_validity_definition =
+            Some(party_profile_data_object_validity_definition.into());
+        self
+    }
+    /// Sets `pathToRoot`.
+    #[must_use]
+    pub fn with_path_to_root(mut self, path_to_root: impl Into<String>) -> Self {
+        self.path_to_root = Some(path_to_root.into());
+        self
+    }
+    /// Sets `relatedObjectRole`.
+    #[must_use]
+    pub fn with_related_object_role(
+        mut self,
+        related_object_role: RelatedOnboardingDataObjRole,
+    ) -> Self {
+        self.related_object_role = Some(related_object_role);
+        self
+    }
+    /// Sets `relatedOnboardingDataObjRecord`.
+    #[must_use]
+    pub fn with_related_onboarding_data_obj_record(
+        mut self,
+        related_onboarding_data_obj_record: impl Into<String>,
+    ) -> Self {
+        self.related_onboarding_data_obj_record = Some(related_onboarding_data_obj_record.into());
+        self
+    }
+    /// Sets `targetObjectRelationshipField`.
+    #[must_use]
+    pub fn with_target_object_relationship_field(
+        mut self,
+        target_object_relationship_field: impl Into<String>,
+    ) -> Self {
+        self.target_object_relationship_field = Some(target_object_relationship_field.into());
+        self
+    }
+}
 /// The descriptor of [`OnboardingDataObject`].
 pub(crate) static ONBOARDING_DATA_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -714,6 +946,20 @@ pub struct OnboardingDataObjectField {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl OnboardingDataObjectField {
+    /// Returns a `OnboardingDataObjectField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self { name: name.into() }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`OnboardingDataObjectField`].
 pub(crate) static ONBOARDING_DATA_OBJECT_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -764,6 +1010,55 @@ pub struct OnboardingDataObjectGroup {
         skip_serializing_if = "Option::is_none"
     )]
     pub version_detail: Option<Vec<OnboardingDataObjGrpVer>>,
+}
+#[cfg(feature = "builders")]
+impl OnboardingDataObjectGroup {
+    /// Returns a `OnboardingDataObjectGroup` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, usage_type: OnboardingDataObjGrpUsageType) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            master_label: master_label.into(),
+            usage_type,
+            version_detail: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: OnboardingDataObjGrpUsageType) -> Self {
+        self.usage_type = usage_type;
+        self
+    }
+    /// Adds to `versionDetail`.
+    #[must_use]
+    pub fn with_version_detail(
+        mut self,
+        version_detail: impl IntoIterator<Item = OnboardingDataObjGrpVer>,
+    ) -> Self {
+        self.version_detail
+            .get_or_insert_with(Vec::new)
+            .extend(version_detail);
+        self
+    }
 }
 /// The descriptor of [`OnboardingDataObjectGroup`].
 pub(crate) static ONBOARDING_DATA_OBJECT_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -863,6 +1158,26 @@ pub struct OnbrdDataObjGrpDocCatgMap {
     )]
     pub document_type: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl OnbrdDataObjGrpDocCatgMap {
+    /// Returns a `OnbrdDataObjGrpDocCatgMap` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `documentCategory`.
+    #[must_use]
+    pub fn with_document_category(mut self, document_category: impl Into<String>) -> Self {
+        self.document_category = Some(document_category.into());
+        self
+    }
+    /// Sets `documentType`.
+    #[must_use]
+    pub fn with_document_type(mut self, document_type: impl Into<String>) -> Self {
+        self.document_type = Some(document_type.into());
+        self
+    }
+}
 /// The descriptor of [`OnbrdDataObjGrpDocCatgMap`].
 pub(crate) static ONBRD_DATA_OBJ_GRP_DOC_CATG_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -926,6 +1241,75 @@ pub struct RecAlrtDataSrcExpSetDef {
     pub master_label: String,
     #[serde(rename = "recordAlertDataSource", default)]
     pub record_alert_data_source: String,
+}
+#[cfg(feature = "builders")]
+impl RecAlrtDataSrcExpSetDef {
+    /// Returns a `RecAlrtDataSrcExpSetDef` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        expression_set_definition: impl Into<String>,
+        expression_set_object: impl Into<String>,
+        master_label: impl Into<String>,
+        record_alert_data_source: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            expression_set_definition: expression_set_definition.into(),
+            expression_set_object: expression_set_object.into(),
+            is_active: false,
+            is_protected: None,
+            master_label: master_label.into(),
+            record_alert_data_source: record_alert_data_source.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `expressionSetDefinition`.
+    #[must_use]
+    pub fn with_expression_set_definition(
+        mut self,
+        expression_set_definition: impl Into<String>,
+    ) -> Self {
+        self.expression_set_definition = expression_set_definition.into();
+        self
+    }
+    /// Sets `expressionSetObject`.
+    #[must_use]
+    pub fn with_expression_set_object(mut self, expression_set_object: impl Into<String>) -> Self {
+        self.expression_set_object = expression_set_object.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `recordAlertDataSource`.
+    #[must_use]
+    pub fn with_record_alert_data_source(
+        mut self,
+        record_alert_data_source: impl Into<String>,
+    ) -> Self {
+        self.record_alert_data_source = record_alert_data_source.into();
+        self
+    }
 }
 /// The descriptor of [`RecAlrtDataSrcExpSetDef`].
 pub(crate) static REC_ALRT_DATA_SRC_EXP_SET_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1073,6 +1457,105 @@ pub struct RecordAggregationDefinition {
     pub record_aggregation_object: Option<Vec<RecordAggregationObject>>,
     #[serde(rename = "status")]
     pub status: RecordAggregationDefinitionStatus,
+}
+#[cfg(feature = "builders")]
+impl RecordAggregationDefinition {
+    /// Returns a `RecordAggregationDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        aggregate_from_object: impl Into<String>,
+        aggregate_to_object: impl Into<String>,
+        aggregation_type: RecordAggregationDefinitionAggregationType,
+        display_name: impl Into<String>,
+        status: RecordAggregationDefinitionStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            aggregate_from_object: aggregate_from_object.into(),
+            aggregate_to_object: aggregate_to_object.into(),
+            aggregation_type,
+            batch_processing_definition: None,
+            description: None,
+            display_name: display_name.into(),
+            on_demand_proc_definition: None,
+            record_aggregation_object: None,
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aggregateFromObject`.
+    #[must_use]
+    pub fn with_aggregate_from_object(mut self, aggregate_from_object: impl Into<String>) -> Self {
+        self.aggregate_from_object = aggregate_from_object.into();
+        self
+    }
+    /// Sets `aggregateToObject`.
+    #[must_use]
+    pub fn with_aggregate_to_object(mut self, aggregate_to_object: impl Into<String>) -> Self {
+        self.aggregate_to_object = aggregate_to_object.into();
+        self
+    }
+    /// Sets `aggregationType`.
+    #[must_use]
+    pub fn with_aggregation_type(
+        mut self,
+        aggregation_type: RecordAggregationDefinitionAggregationType,
+    ) -> Self {
+        self.aggregation_type = aggregation_type;
+        self
+    }
+    /// Sets `batchProcessingDefinition`.
+    #[must_use]
+    pub fn with_batch_processing_definition(
+        mut self,
+        batch_processing_definition: impl Into<String>,
+    ) -> Self {
+        self.batch_processing_definition = Some(batch_processing_definition.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = display_name.into();
+        self
+    }
+    /// Sets `onDemandProcDefinition`.
+    #[must_use]
+    pub fn with_on_demand_proc_definition(
+        mut self,
+        on_demand_proc_definition: impl Into<String>,
+    ) -> Self {
+        self.on_demand_proc_definition = Some(on_demand_proc_definition.into());
+        self
+    }
+    /// Adds to `recordAggregationObject`.
+    #[must_use]
+    pub fn with_record_aggregation_object(
+        mut self,
+        record_aggregation_object: impl IntoIterator<Item = RecordAggregationObject>,
+    ) -> Self {
+        self.record_aggregation_object
+            .get_or_insert_with(Vec::new)
+            .extend(record_aggregation_object);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: RecordAggregationDefinitionStatus) -> Self {
+        self.status = status;
+        self
+    }
 }
 /// The descriptor of [`RecordAggregationDefinition`].
 pub(crate) static RECORD_AGGREGATION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1355,6 +1838,59 @@ pub struct RecordAggregationJoinCondition {
     #[serde(rename = "type")]
     pub r#type: RecordAggregationJoinConditionType,
 }
+#[cfg(feature = "builders")]
+impl RecordAggregationJoinCondition {
+    /// Returns a `RecordAggregationJoinCondition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        join_field: impl Into<String>,
+        navigation_sequence_number: i32,
+        related_join_field: impl Into<String>,
+        related_record_aggregation_object: impl Into<String>,
+        r#type: RecordAggregationJoinConditionType,
+    ) -> Self {
+        Self {
+            join_field: join_field.into(),
+            navigation_sequence_number,
+            related_join_field: related_join_field.into(),
+            related_record_aggregation_object: related_record_aggregation_object.into(),
+            r#type,
+        }
+    }
+    /// Sets `joinField`.
+    #[must_use]
+    pub fn with_join_field(mut self, join_field: impl Into<String>) -> Self {
+        self.join_field = join_field.into();
+        self
+    }
+    /// Sets `navigationSequenceNumber`.
+    #[must_use]
+    pub fn with_navigation_sequence_number(mut self, navigation_sequence_number: i32) -> Self {
+        self.navigation_sequence_number = navigation_sequence_number;
+        self
+    }
+    /// Sets `relatedJoinField`.
+    #[must_use]
+    pub fn with_related_join_field(mut self, related_join_field: impl Into<String>) -> Self {
+        self.related_join_field = related_join_field.into();
+        self
+    }
+    /// Sets `relatedRecordAggregationObject`.
+    #[must_use]
+    pub fn with_related_record_aggregation_object(
+        mut self,
+        related_record_aggregation_object: impl Into<String>,
+    ) -> Self {
+        self.related_record_aggregation_object = related_record_aggregation_object.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: RecordAggregationJoinConditionType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`RecordAggregationJoinCondition`].
 pub(crate) static RECORD_AGGREGATION_JOIN_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1525,6 +2061,65 @@ pub struct RecordAggregationObject {
     )]
     pub record_aggregation_object_filter: Option<serde_json::Value>,
 }
+#[cfg(feature = "builders")]
+impl RecordAggregationObject {
+    /// Returns a `RecordAggregationObject` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(associated_object: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            associated_object: associated_object.into(),
+            developer_name: None,
+            filter_logic: None,
+            master_label: master_label.into(),
+            record_aggregation_join_condition: None,
+            record_aggregation_object_filter: None,
+        }
+    }
+    /// Sets `associatedObject`.
+    #[must_use]
+    pub fn with_associated_object(mut self, associated_object: impl Into<String>) -> Self {
+        self.associated_object = associated_object.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = Some(developer_name.into());
+        self
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `recordAggregationJoinCondition`.
+    #[must_use]
+    pub fn with_record_aggregation_join_condition(
+        mut self,
+        record_aggregation_join_condition: impl IntoIterator<Item = RecordAggregationJoinCondition>,
+    ) -> Self {
+        self.record_aggregation_join_condition
+            .get_or_insert_with(Vec::new)
+            .extend(record_aggregation_join_condition);
+        self
+    }
+    /// Sets `recordAggregationObjectFilter`.
+    #[must_use]
+    pub fn with_record_aggregation_object_filter(
+        mut self,
+        record_aggregation_object_filter: serde_json::Value,
+    ) -> Self {
+        self.record_aggregation_object_filter = Some(record_aggregation_object_filter);
+        self
+    }
+}
 /// The descriptor of [`RecordAggregationObject`].
 pub(crate) static RECORD_AGGREGATION_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1627,6 +2222,43 @@ pub struct RecordAlertCategory {
     #[serde(rename = "severity", default, skip_serializing_if = "Option::is_none")]
     pub severity: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl RecordAlertCategory {
+    /// Returns a `RecordAlertCategory` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            master_label: master_label.into(),
+            severity: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `severity`.
+    #[must_use]
+    pub fn with_severity(mut self, severity: impl Into<String>) -> Self {
+        self.severity = Some(severity.into());
+        self
+    }
+}
 /// The descriptor of [`RecordAlertCategory`].
 pub(crate) static RECORD_ALERT_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1723,6 +2355,57 @@ pub struct RecordAlertDataSource {
     pub master_label: String,
     #[serde(rename = "type")]
     pub r#type: RecordAlertDataSourceType,
+}
+#[cfg(feature = "builders")]
+impl RecordAlertDataSource {
+    /// Returns a `RecordAlertDataSource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, r#type: RecordAlertDataSourceType) -> Self {
+        Self {
+            full_name: None,
+            apex_class: None,
+            is_active: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = Some(apex_class.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: RecordAlertDataSourceType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`RecordAlertDataSource`].
 pub(crate) static RECORD_ALERT_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1908,6 +2591,57 @@ pub struct RecordAlertTemplate {
     pub record_alert_category: Option<String>,
     #[serde(rename = "subject", default, skip_serializing_if = "Option::is_none")]
     pub subject: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl RecordAlertTemplate {
+    /// Returns a `RecordAlertTemplate` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            record_alert_category: None,
+            subject: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `recordAlertCategory`.
+    #[must_use]
+    pub fn with_record_alert_category(mut self, record_alert_category: impl Into<String>) -> Self {
+        self.record_alert_category = Some(record_alert_category.into());
+        self
+    }
+    /// Sets `subject`.
+    #[must_use]
+    pub fn with_subject(mut self, subject: impl Into<String>) -> Self {
+        self.subject = Some(subject.into());
+        self
+    }
 }
 /// The descriptor of [`RecordAlertTemplate`].
 pub(crate) static RECORD_ALERT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2134,6 +2868,29 @@ pub struct RetrievalSummaryDefField {
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
 }
+#[cfg(feature = "builders")]
+impl RetrievalSummaryDefField {
+    /// Returns a `RetrievalSummaryDefField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field: impl Into<String>, sequence_number: i32) -> Self {
+        Self {
+            field: field.into(),
+            sequence_number,
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+}
 /// The descriptor of [`RetrievalSummaryDefField`].
 pub(crate) static RETRIEVAL_SUMMARY_DEF_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2186,6 +2943,44 @@ pub struct RetrievalSummaryDefObject {
     pub retrieval_summary_def_fields: Option<Vec<RetrievalSummaryDefField>>,
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
+}
+#[cfg(feature = "builders")]
+impl RetrievalSummaryDefObject {
+    /// Returns a `RetrievalSummaryDefObject` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(record_aggregation_definition: impl Into<String>, sequence_number: i32) -> Self {
+        Self {
+            record_aggregation_definition: record_aggregation_definition.into(),
+            retrieval_summary_def_fields: None,
+            sequence_number,
+        }
+    }
+    /// Sets `recordAggregationDefinition`.
+    #[must_use]
+    pub fn with_record_aggregation_definition(
+        mut self,
+        record_aggregation_definition: impl Into<String>,
+    ) -> Self {
+        self.record_aggregation_definition = record_aggregation_definition.into();
+        self
+    }
+    /// Adds to `retrievalSummaryDefFields`.
+    #[must_use]
+    pub fn with_retrieval_summary_def_fields(
+        mut self,
+        retrieval_summary_def_fields: impl IntoIterator<Item = RetrievalSummaryDefField>,
+    ) -> Self {
+        self.retrieval_summary_def_fields
+            .get_or_insert_with(Vec::new)
+            .extend(retrieval_summary_def_fields);
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
 }
 /// The descriptor of [`RetrievalSummaryDefObject`].
 pub(crate) static RETRIEVAL_SUMMARY_DEF_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2261,6 +3056,60 @@ pub struct RetrievalSummaryDefinition {
     pub retrieval_summary_def_objects: Option<Vec<RetrievalSummaryDefObject>>,
     #[serde(rename = "rootObject", default)]
     pub root_object: String,
+}
+#[cfg(feature = "builders")]
+impl RetrievalSummaryDefinition {
+    /// Returns a `RetrievalSummaryDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, root_object: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            master_label: master_label.into(),
+            retrieval_summary_def_fields: None,
+            retrieval_summary_def_objects: None,
+            root_object: root_object.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `retrievalSummaryDefFields`.
+    #[must_use]
+    pub fn with_retrieval_summary_def_fields(
+        mut self,
+        retrieval_summary_def_fields: impl IntoIterator<Item = RetrievalSummaryDefField>,
+    ) -> Self {
+        self.retrieval_summary_def_fields
+            .get_or_insert_with(Vec::new)
+            .extend(retrieval_summary_def_fields);
+        self
+    }
+    /// Adds to `retrievalSummaryDefObjects`.
+    #[must_use]
+    pub fn with_retrieval_summary_def_objects(
+        mut self,
+        retrieval_summary_def_objects: impl IntoIterator<Item = RetrievalSummaryDefObject>,
+    ) -> Self {
+        self.retrieval_summary_def_objects
+            .get_or_insert_with(Vec::new)
+            .extend(retrieval_summary_def_objects);
+        self
+    }
+    /// Sets `rootObject`.
+    #[must_use]
+    pub fn with_root_object(mut self, root_object: impl Into<String>) -> Self {
+        self.root_object = root_object.into();
+        self
+    }
 }
 /// The descriptor of [`RetrievalSummaryDefinition`].
 pub(crate) static RETRIEVAL_SUMMARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

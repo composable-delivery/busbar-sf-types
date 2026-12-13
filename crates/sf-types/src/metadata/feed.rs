@@ -26,6 +26,53 @@ pub struct CustomFeedFilter {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl CustomFeedFilter {
+    /// Returns a `CustomFeedFilter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            criteria: Vec::new(),
+            description: None,
+            is_protected: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `criteria`.
+    #[must_use]
+    pub fn with_criteria(
+        mut self,
+        criteria: impl IntoIterator<Item = FeedFilterCriterion>,
+    ) -> Self {
+        self.criteria.extend(criteria);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`CustomFeedFilter`].
 pub(crate) static CUSTOM_FEED_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -125,6 +172,36 @@ pub struct FeedFilterCriterion {
         skip_serializing_if = "Option::is_none"
     )]
     pub related_s_object_type: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FeedFilterCriterion {
+    /// Returns a `FeedFilterCriterion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(feed_item_type: crate::common::FeedItemType) -> Self {
+        Self {
+            feed_item_type,
+            feed_item_visibility: None,
+            related_s_object_type: None,
+        }
+    }
+    /// Sets `feedItemType`.
+    #[must_use]
+    pub fn with_feed_item_type(mut self, feed_item_type: crate::common::FeedItemType) -> Self {
+        self.feed_item_type = feed_item_type;
+        self
+    }
+    /// Sets `feedItemVisibility`.
+    #[must_use]
+    pub fn with_feed_item_visibility(mut self, feed_item_visibility: FeedItemVisibility) -> Self {
+        self.feed_item_visibility = Some(feed_item_visibility);
+        self
+    }
+    /// Sets `relatedSObjectType`.
+    #[must_use]
+    pub fn with_related_s_object_type(mut self, related_s_object_type: impl Into<String>) -> Self {
+        self.related_s_object_type = Some(related_s_object_type.into());
+        self
+    }
 }
 /// The descriptor of [`FeedFilterCriterion`].
 pub(crate) static FEED_FILTER_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -264,6 +341,50 @@ pub struct PostTemplate {
     pub fields: Vec<String>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl PostTemplate {
+    /// Returns a `PostTemplate` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            default: None,
+            description: None,
+            fields: Vec::new(),
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `default`.
+    #[must_use]
+    pub fn with_default(mut self, default: bool) -> Self {
+        self.default = Some(default);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(mut self, fields: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.fields.extend(fields.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`PostTemplate`].
 pub(crate) static POST_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

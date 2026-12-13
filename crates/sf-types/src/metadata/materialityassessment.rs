@@ -10,6 +10,42 @@ pub struct BldgEnrgyIntensityCnfg {
     #[serde(rename = "recordType", default)]
     pub record_type: String,
 }
+#[cfg(feature = "builders")]
+impl BldgEnrgyIntensityCnfg {
+    /// Returns a `BldgEnrgyIntensityCnfg` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        building_energy_intensity_type: BuildingEnergyIntensityType,
+        record_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            building_energy_intensity_type,
+            record_type: record_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `buildingEnergyIntensityType`.
+    #[must_use]
+    pub fn with_building_energy_intensity_type(
+        mut self,
+        building_energy_intensity_type: BuildingEnergyIntensityType,
+    ) -> Self {
+        self.building_energy_intensity_type = building_energy_intensity_type;
+        self
+    }
+    /// Sets `recordType`.
+    #[must_use]
+    pub fn with_record_type(mut self, record_type: impl Into<String>) -> Self {
+        self.record_type = record_type.into();
+        self
+    }
+}
 /// The descriptor of [`BldgEnrgyIntensityCnfg`].
 pub(crate) static BLDG_ENRGY_INTENSITY_CNFG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -179,6 +215,64 @@ pub struct FuelType {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl FuelType {
+    /// Returns a `FuelType` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_active: None,
+            is_protected: None,
+            is_stationary_asset_fuel: None,
+            is_vehicle_asset_fuel: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `isStationaryAssetFuel`.
+    #[must_use]
+    pub fn with_is_stationary_asset_fuel(mut self, is_stationary_asset_fuel: bool) -> Self {
+        self.is_stationary_asset_fuel = Some(is_stationary_asset_fuel);
+        self
+    }
+    /// Sets `isVehicleAssetFuel`.
+    #[must_use]
+    pub fn with_is_vehicle_asset_fuel(mut self, is_vehicle_asset_fuel: bool) -> Self {
+        self.is_vehicle_asset_fuel = Some(is_vehicle_asset_fuel);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`FuelType`].
 pub(crate) static FUEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -307,6 +401,50 @@ pub struct FuelTypeSustnUom {
     pub master_label: Option<String>,
     #[serde(rename = "unitOfMeasure", default)]
     pub unit_of_measure: String,
+}
+#[cfg(feature = "builders")]
+impl FuelTypeSustnUom {
+    /// Returns a `FuelTypeSustnUom` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(fuel_type: impl Into<String>, unit_of_measure: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            fuel_type: fuel_type.into(),
+            is_protected: None,
+            master_label: None,
+            unit_of_measure: unit_of_measure.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `fuelType`.
+    #[must_use]
+    pub fn with_fuel_type(mut self, fuel_type: impl Into<String>) -> Self {
+        self.fuel_type = fuel_type.into();
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `unitOfMeasure`.
+    #[must_use]
+    pub fn with_unit_of_measure(mut self, unit_of_measure: impl Into<String>) -> Self {
+        self.unit_of_measure = unit_of_measure.into();
+        self
+    }
 }
 /// The descriptor of [`FuelTypeSustnUom`].
 pub(crate) static FUEL_TYPE_SUSTN_UOM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -461,6 +599,39 @@ pub struct StnryAssetEnvSrcCnfg {
     #[serde(rename = "stationaryAssetType")]
     pub stationary_asset_type: StationaryAssetType,
 }
+#[cfg(feature = "builders")]
+impl StnryAssetEnvSrcCnfg {
+    /// Returns a `StnryAssetEnvSrcCnfg` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(record_type: impl Into<String>, stationary_asset_type: StationaryAssetType) -> Self {
+        Self {
+            full_name: None,
+            record_type: record_type.into(),
+            stationary_asset_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `recordType`.
+    #[must_use]
+    pub fn with_record_type(mut self, record_type: impl Into<String>) -> Self {
+        self.record_type = record_type.into();
+        self
+    }
+    /// Sets `stationaryAssetType`.
+    #[must_use]
+    pub fn with_stationary_asset_type(
+        mut self,
+        stationary_asset_type: StationaryAssetType,
+    ) -> Self {
+        self.stationary_asset_type = stationary_asset_type;
+        self
+    }
+}
 /// The descriptor of [`StnryAssetEnvSrcCnfg`].
 pub(crate) static STNRY_ASSET_ENV_SRC_CNFG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -574,6 +745,78 @@ pub struct SustainabilityUom {
     pub master_label: String,
     #[serde(rename = "unitType")]
     pub unit_type: UnitType,
+}
+#[cfg(feature = "builders")]
+impl SustainabilityUom {
+    /// Returns a `SustainabilityUom` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, unit_type: UnitType) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_product_uom: None,
+            is_protected: None,
+            is_stationary_asset_uom: None,
+            is_vehicle_asset_uom: None,
+            is_waste_uom: None,
+            master_label: master_label.into(),
+            unit_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isProductUom`.
+    #[must_use]
+    pub fn with_is_product_uom(mut self, is_product_uom: bool) -> Self {
+        self.is_product_uom = Some(is_product_uom);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `isStationaryAssetUom`.
+    #[must_use]
+    pub fn with_is_stationary_asset_uom(mut self, is_stationary_asset_uom: bool) -> Self {
+        self.is_stationary_asset_uom = Some(is_stationary_asset_uom);
+        self
+    }
+    /// Sets `isVehicleAssetUom`.
+    #[must_use]
+    pub fn with_is_vehicle_asset_uom(mut self, is_vehicle_asset_uom: bool) -> Self {
+        self.is_vehicle_asset_uom = Some(is_vehicle_asset_uom);
+        self
+    }
+    /// Sets `isWasteUom`.
+    #[must_use]
+    pub fn with_is_waste_uom(mut self, is_waste_uom: bool) -> Self {
+        self.is_waste_uom = Some(is_waste_uom);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `unitType`.
+    #[must_use]
+    pub fn with_unit_type(mut self, unit_type: UnitType) -> Self {
+        self.unit_type = unit_type;
+        self
+    }
 }
 /// The descriptor of [`SustainabilityUom`].
 pub(crate) static SUSTAINABILITY_UOM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -738,6 +981,75 @@ pub struct SustnUomConversion {
     pub target_uom: String,
     #[serde(rename = "uomsKey", default, skip_serializing_if = "Option::is_none")]
     pub uoms_key: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl SustnUomConversion {
+    /// Returns a `SustnUomConversion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        conversion_factor: crate::Decimal,
+        source_uom: impl Into<String>,
+        target_uom: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            conversion_factor,
+            fuel_type: None,
+            is_protected: None,
+            master_label: None,
+            source_uom: source_uom.into(),
+            target_uom: target_uom.into(),
+            uoms_key: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `conversionFactor`.
+    #[must_use]
+    pub fn with_conversion_factor(mut self, conversion_factor: crate::Decimal) -> Self {
+        self.conversion_factor = conversion_factor;
+        self
+    }
+    /// Sets `fuelType`.
+    #[must_use]
+    pub fn with_fuel_type(mut self, fuel_type: impl Into<String>) -> Self {
+        self.fuel_type = Some(fuel_type.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `sourceUom`.
+    #[must_use]
+    pub fn with_source_uom(mut self, source_uom: impl Into<String>) -> Self {
+        self.source_uom = source_uom.into();
+        self
+    }
+    /// Sets `targetUom`.
+    #[must_use]
+    pub fn with_target_uom(mut self, target_uom: impl Into<String>) -> Self {
+        self.target_uom = target_uom.into();
+        self
+    }
+    /// Sets `uomsKey`.
+    #[must_use]
+    pub fn with_uoms_key(mut self, uoms_key: impl Into<String>) -> Self {
+        self.uoms_key = Some(uoms_key.into());
+        self
+    }
 }
 /// The descriptor of [`SustnUomConversion`].
 pub(crate) static SUSTN_UOM_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -929,6 +1241,36 @@ pub struct VehicleAssetEmssnSrcCnfg {
     pub record_type: String,
     #[serde(rename = "vehicleAssetType")]
     pub vehicle_asset_type: VehicleAssetType,
+}
+#[cfg(feature = "builders")]
+impl VehicleAssetEmssnSrcCnfg {
+    /// Returns a `VehicleAssetEmssnSrcCnfg` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(record_type: impl Into<String>, vehicle_asset_type: VehicleAssetType) -> Self {
+        Self {
+            full_name: None,
+            record_type: record_type.into(),
+            vehicle_asset_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `recordType`.
+    #[must_use]
+    pub fn with_record_type(mut self, record_type: impl Into<String>) -> Self {
+        self.record_type = record_type.into();
+        self
+    }
+    /// Sets `vehicleAssetType`.
+    #[must_use]
+    pub fn with_vehicle_asset_type(mut self, vehicle_asset_type: VehicleAssetType) -> Self {
+        self.vehicle_asset_type = vehicle_asset_type;
+        self
+    }
 }
 /// The descriptor of [`VehicleAssetEmssnSrcCnfg`].
 pub(crate) static VEHICLE_ASSET_EMSSN_SRC_CNFG_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -37,6 +37,64 @@ pub struct AppActionOverride {
     #[serde(rename = "pageOrSobjectType", default)]
     pub page_or_sobject_type: String,
 }
+#[cfg(feature = "builders")]
+impl AppActionOverride {
+    /// Returns a `AppActionOverride` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(page_or_sobject_type: impl Into<String>) -> Self {
+        Self {
+            action_name: None,
+            comment: None,
+            content: None,
+            form_factor: None,
+            skip_record_type_select: None,
+            r#type: None,
+            page_or_sobject_type: page_or_sobject_type.into(),
+        }
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: impl Into<String>) -> Self {
+        self.action_name = Some(action_name.into());
+        self
+    }
+    /// Sets `comment`.
+    #[must_use]
+    pub fn with_comment(mut self, comment: impl Into<String>) -> Self {
+        self.comment = Some(comment.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `formFactor`.
+    #[must_use]
+    pub fn with_form_factor(mut self, form_factor: crate::common::FormFactor) -> Self {
+        self.form_factor = Some(form_factor);
+        self
+    }
+    /// Sets `skipRecordTypeSelect`.
+    #[must_use]
+    pub fn with_skip_record_type_select(mut self, skip_record_type_select: bool) -> Self {
+        self.skip_record_type_select = Some(skip_record_type_select);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: crate::common::ActionOverrideType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+    /// Sets `pageOrSobjectType`.
+    #[must_use]
+    pub fn with_page_or_sobject_type(mut self, page_or_sobject_type: impl Into<String>) -> Self {
+        self.page_or_sobject_type = page_or_sobject_type.into();
+        self
+    }
+}
 /// The descriptor of [`AppActionOverride`].
 pub(crate) static APP_ACTION_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -166,6 +224,44 @@ pub struct AppBrand {
     )]
     pub should_override_org_theme: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl AppBrand {
+    /// Returns a `AppBrand` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `footerColor`.
+    #[must_use]
+    pub fn with_footer_color(mut self, footer_color: impl Into<String>) -> Self {
+        self.footer_color = Some(footer_color.into());
+        self
+    }
+    /// Sets `headerColor`.
+    #[must_use]
+    pub fn with_header_color(mut self, header_color: impl Into<String>) -> Self {
+        self.header_color = Some(header_color.into());
+        self
+    }
+    /// Sets `logo`.
+    #[must_use]
+    pub fn with_logo(mut self, logo: impl Into<String>) -> Self {
+        self.logo = Some(logo.into());
+        self
+    }
+    /// Sets `logoVersion`.
+    #[must_use]
+    pub fn with_logo_version(mut self, logo_version: i32) -> Self {
+        self.logo_version = Some(logo_version);
+        self
+    }
+    /// Sets `shouldOverrideOrgTheme`.
+    #[must_use]
+    pub fn with_should_override_org_theme(mut self, should_override_org_theme: bool) -> Self {
+        self.should_override_org_theme = Some(should_override_org_theme);
+        self
+    }
+}
 /// The descriptor of [`AppBrand`].
 pub(crate) static APP_BRAND_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -244,6 +340,33 @@ pub struct AppComponentList {
     pub alignment: String,
     #[serde(rename = "components", default)]
     pub components: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl AppComponentList {
+    /// Returns a `AppComponentList` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(alignment: impl Into<String>) -> Self {
+        Self {
+            alignment: alignment.into(),
+            components: Vec::new(),
+        }
+    }
+    /// Sets `alignment`.
+    #[must_use]
+    pub fn with_alignment(mut self, alignment: impl Into<String>) -> Self {
+        self.alignment = alignment.into();
+        self
+    }
+    /// Adds to `components`.
+    #[must_use]
+    pub fn with_components(
+        mut self,
+        components: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.components
+            .extend(components.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`AppComponentList`].
 pub(crate) static APP_COMPONENT_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -341,6 +464,81 @@ pub struct AppFrameworkApp {
         skip_serializing_if = "Option::is_none"
     )]
     pub template_version: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AppFrameworkApp {
+    /// Returns a `AppFrameworkApp` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            app_asset_version: None,
+            app_template: None,
+            description: None,
+            installed_assets: Vec::new(),
+            label: label.into(),
+            template_subtype: None,
+            template_type: None,
+            template_version: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `appAssetVersion`.
+    #[must_use]
+    pub fn with_app_asset_version(mut self, app_asset_version: crate::Decimal) -> Self {
+        self.app_asset_version = Some(app_asset_version);
+        self
+    }
+    /// Sets `appTemplate`.
+    #[must_use]
+    pub fn with_app_template(mut self, app_template: impl Into<String>) -> Self {
+        self.app_template = Some(app_template.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `installedAssets`.
+    #[must_use]
+    pub fn with_installed_assets(
+        mut self,
+        installed_assets: impl IntoIterator<Item = AppFrameworkInstalledAsset>,
+    ) -> Self {
+        self.installed_assets.extend(installed_assets);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `templateSubtype`.
+    #[must_use]
+    pub fn with_template_subtype(mut self, template_subtype: impl Into<String>) -> Self {
+        self.template_subtype = Some(template_subtype.into());
+        self
+    }
+    /// Sets `templateType`.
+    #[must_use]
+    pub fn with_template_type(mut self, template_type: impl Into<String>) -> Self {
+        self.template_type = Some(template_type.into());
+        self
+    }
+    /// Sets `templateVersion`.
+    #[must_use]
+    pub fn with_template_version(mut self, template_version: impl Into<String>) -> Self {
+        self.template_version = Some(template_version.into());
+        self
+    }
 }
 /// The descriptor of [`AppFrameworkApp`].
 pub(crate) static APP_FRAMEWORK_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -493,6 +691,57 @@ pub struct AppFrameworkInstalledAsset {
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
+#[cfg(feature = "builders")]
+impl AppFrameworkInstalledAsset {
+    /// Returns a `AppFrameworkInstalledAsset` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        asset: impl Into<String>,
+        template_asset_source_name: impl Into<String>,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            app_asset_version: None,
+            asset: asset.into(),
+            tags: None,
+            template_asset_source_name: template_asset_source_name.into(),
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `appAssetVersion`.
+    #[must_use]
+    pub fn with_app_asset_version(mut self, app_asset_version: crate::Decimal) -> Self {
+        self.app_asset_version = Some(app_asset_version);
+        self
+    }
+    /// Sets `asset`.
+    #[must_use]
+    pub fn with_asset(mut self, asset: impl Into<String>) -> Self {
+        self.asset = asset.into();
+        self
+    }
+    /// Sets `tags`.
+    #[must_use]
+    pub fn with_tags(mut self, tags: impl Into<String>) -> Self {
+        self.tags = Some(tags.into());
+        self
+    }
+    /// Sets `templateAssetSourceName`.
+    #[must_use]
+    pub fn with_template_asset_source_name(
+        mut self,
+        template_asset_source_name: impl Into<String>,
+    ) -> Self {
+        self.template_asset_source_name = template_asset_source_name.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+}
 /// The descriptor of [`AppFrameworkInstalledAsset`].
 pub(crate) static APP_FRAMEWORK_INSTALLED_ASSET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -624,6 +873,78 @@ pub struct AppFrameworkTemplateBundle {
     pub template_subtype: Option<String>,
     #[serde(rename = "templateType", default)]
     pub template_type: String,
+}
+#[cfg(feature = "builders")]
+impl AppFrameworkTemplateBundle {
+    /// Returns a `AppFrameworkTemplateBundle` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, template_type: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            asset_version: None,
+            description: None,
+            label: label.into(),
+            max_app_count: None,
+            template_badge_icon: None,
+            template_status: None,
+            template_subtype: None,
+            template_type: template_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `assetVersion`.
+    #[must_use]
+    pub fn with_asset_version(mut self, asset_version: crate::Decimal) -> Self {
+        self.asset_version = Some(asset_version);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `maxAppCount`.
+    #[must_use]
+    pub fn with_max_app_count(mut self, max_app_count: i32) -> Self {
+        self.max_app_count = Some(max_app_count);
+        self
+    }
+    /// Sets `templateBadgeIcon`.
+    #[must_use]
+    pub fn with_template_badge_icon(mut self, template_badge_icon: impl Into<String>) -> Self {
+        self.template_badge_icon = Some(template_badge_icon.into());
+        self
+    }
+    /// Sets `templateStatus`.
+    #[must_use]
+    pub fn with_template_status(mut self, template_status: impl Into<String>) -> Self {
+        self.template_status = Some(template_status.into());
+        self
+    }
+    /// Sets `templateSubtype`.
+    #[must_use]
+    pub fn with_template_subtype(mut self, template_subtype: impl Into<String>) -> Self {
+        self.template_subtype = Some(template_subtype.into());
+        self
+    }
+    /// Sets `templateType`.
+    #[must_use]
+    pub fn with_template_type(mut self, template_type: impl Into<String>) -> Self {
+        self.template_type = template_type.into();
+        self
+    }
 }
 /// The descriptor of [`AppFrameworkTemplateBundle`].
 pub(crate) static APP_FRAMEWORK_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -760,6 +1081,29 @@ pub struct AppMenu {
     #[serde(rename = "appMenuItems", default)]
     pub app_menu_items: Vec<AppMenuItem>,
 }
+#[cfg(feature = "builders")]
+impl AppMenu {
+    /// Returns a `AppMenu` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `appMenuItems`.
+    #[must_use]
+    pub fn with_app_menu_items(
+        mut self,
+        app_menu_items: impl IntoIterator<Item = AppMenuItem>,
+    ) -> Self {
+        self.app_menu_items.extend(app_menu_items);
+        self
+    }
+}
 /// The descriptor of [`AppMenu`].
 pub(crate) static APP_MENU_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -815,6 +1159,29 @@ pub struct AppMenuItem {
     pub name: String,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl AppMenuItem {
+    /// Returns a `AppMenuItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, r#type: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`AppMenuItem`].
 pub(crate) static APP_MENU_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -877,6 +1244,71 @@ pub struct AppPreferences {
     pub enable_tab_limits: bool,
     #[serde(rename = "saveUserSessions", default)]
     pub save_user_sessions: bool,
+}
+#[cfg(feature = "builders")]
+impl AppPreferences {
+    /// Returns a `AppPreferences` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `enableCustomizeMyTabs`.
+    #[must_use]
+    pub fn with_enable_customize_my_tabs(mut self, enable_customize_my_tabs: bool) -> Self {
+        self.enable_customize_my_tabs = enable_customize_my_tabs;
+        self
+    }
+    /// Sets `enableKeyboardShortcuts`.
+    #[must_use]
+    pub fn with_enable_keyboard_shortcuts(mut self, enable_keyboard_shortcuts: bool) -> Self {
+        self.enable_keyboard_shortcuts = enable_keyboard_shortcuts;
+        self
+    }
+    /// Sets `enableListViewHover`.
+    #[must_use]
+    pub fn with_enable_list_view_hover(mut self, enable_list_view_hover: bool) -> Self {
+        self.enable_list_view_hover = enable_list_view_hover;
+        self
+    }
+    /// Sets `enableListViewReskin`.
+    #[must_use]
+    pub fn with_enable_list_view_reskin(mut self, enable_list_view_reskin: bool) -> Self {
+        self.enable_list_view_reskin = enable_list_view_reskin;
+        self
+    }
+    /// Sets `enableMultiMonitorComponents`.
+    #[must_use]
+    pub fn with_enable_multi_monitor_components(
+        mut self,
+        enable_multi_monitor_components: bool,
+    ) -> Self {
+        self.enable_multi_monitor_components = enable_multi_monitor_components;
+        self
+    }
+    /// Sets `enablePinTabs`.
+    #[must_use]
+    pub fn with_enable_pin_tabs(mut self, enable_pin_tabs: bool) -> Self {
+        self.enable_pin_tabs = enable_pin_tabs;
+        self
+    }
+    /// Sets `enableTabHover`.
+    #[must_use]
+    pub fn with_enable_tab_hover(mut self, enable_tab_hover: bool) -> Self {
+        self.enable_tab_hover = enable_tab_hover;
+        self
+    }
+    /// Sets `enableTabLimits`.
+    #[must_use]
+    pub fn with_enable_tab_limits(mut self, enable_tab_limits: bool) -> Self {
+        self.enable_tab_limits = enable_tab_limits;
+        self
+    }
+    /// Sets `saveUserSessions`.
+    #[must_use]
+    pub fn with_save_user_sessions(mut self, save_user_sessions: bool) -> Self {
+        self.save_user_sessions = save_user_sessions;
+        self
+    }
 }
 /// The descriptor of [`AppPreferences`].
 pub(crate) static APP_PREFERENCES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1017,6 +1449,70 @@ pub struct AppProfileActionOverride {
     #[serde(rename = "profile", default)]
     pub profile: String,
 }
+#[cfg(feature = "builders")]
+impl AppProfileActionOverride {
+    /// Returns a `AppProfileActionOverride` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        action_name: impl Into<String>,
+        form_factor: crate::common::FormFactor,
+        page_or_sobject_type: impl Into<String>,
+        r#type: crate::common::ActionOverrideType,
+        profile: impl Into<String>,
+    ) -> Self {
+        Self {
+            action_name: action_name.into(),
+            content: None,
+            form_factor,
+            page_or_sobject_type: page_or_sobject_type.into(),
+            record_type: None,
+            r#type,
+            profile: profile.into(),
+        }
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: impl Into<String>) -> Self {
+        self.action_name = action_name.into();
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `formFactor`.
+    #[must_use]
+    pub fn with_form_factor(mut self, form_factor: crate::common::FormFactor) -> Self {
+        self.form_factor = form_factor;
+        self
+    }
+    /// Sets `pageOrSobjectType`.
+    #[must_use]
+    pub fn with_page_or_sobject_type(mut self, page_or_sobject_type: impl Into<String>) -> Self {
+        self.page_or_sobject_type = page_or_sobject_type.into();
+        self
+    }
+    /// Sets `recordType`.
+    #[must_use]
+    pub fn with_record_type(mut self, record_type: impl Into<String>) -> Self {
+        self.record_type = Some(record_type.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: crate::common::ActionOverrideType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `profile`.
+    #[must_use]
+    pub fn with_profile(mut self, profile: impl Into<String>) -> Self {
+        self.profile = profile.into();
+        self
+    }
+}
 /// The descriptor of [`AppProfileActionOverride`].
 pub(crate) static APP_PROFILE_ACTION_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1120,6 +1616,20 @@ impl crate::descriptor::Described for AppProfileActionOverride {
 pub struct AppWorkspaceConfig {
     #[serde(rename = "mappings", default)]
     pub mappings: Vec<WorkspaceMapping>,
+}
+#[cfg(feature = "builders")]
+impl AppWorkspaceConfig {
+    /// Returns a `AppWorkspaceConfig` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `mappings`.
+    #[must_use]
+    pub fn with_mappings(mut self, mappings: impl IntoIterator<Item = WorkspaceMapping>) -> Self {
+        self.mappings.extend(mappings);
+        self
+    }
 }
 /// The descriptor of [`AppWorkspaceConfig`].
 pub(crate) static APP_WORKSPACE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1310,6 +1820,118 @@ pub struct ApptBookingConfig {
     )]
     pub service_appt_record_type_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ApptBookingConfig {
+    /// Returns a `ApptBookingConfig` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            apex_class: None,
+            assigned_provider_role: None,
+            attendance_days_count: None,
+            attendance_threshold_pct: None,
+            best_time_slots_definition: None,
+            can_create_duplicate_record: false,
+            get_slot_status_timeout: None,
+            is_active: None,
+            is_single_source_system: None,
+            label: label.into(),
+            named_credential: None,
+            service_appt_record_type_name: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = Some(apex_class.into());
+        self
+    }
+    /// Sets `assignedProviderRole`.
+    #[must_use]
+    pub fn with_assigned_provider_role(
+        mut self,
+        assigned_provider_role: impl Into<String>,
+    ) -> Self {
+        self.assigned_provider_role = Some(assigned_provider_role.into());
+        self
+    }
+    /// Sets `attendanceDaysCount`.
+    #[must_use]
+    pub fn with_attendance_days_count(mut self, attendance_days_count: i32) -> Self {
+        self.attendance_days_count = Some(attendance_days_count);
+        self
+    }
+    /// Sets `attendanceThresholdPct`.
+    #[must_use]
+    pub fn with_attendance_threshold_pct(
+        mut self,
+        attendance_threshold_pct: crate::Decimal,
+    ) -> Self {
+        self.attendance_threshold_pct = Some(attendance_threshold_pct);
+        self
+    }
+    /// Sets `bestTimeSlotsDefinition`.
+    #[must_use]
+    pub fn with_best_time_slots_definition(
+        mut self,
+        best_time_slots_definition: impl Into<String>,
+    ) -> Self {
+        self.best_time_slots_definition = Some(best_time_slots_definition.into());
+        self
+    }
+    /// Sets `canCreateDuplicateRecord`.
+    #[must_use]
+    pub fn with_can_create_duplicate_record(mut self, can_create_duplicate_record: bool) -> Self {
+        self.can_create_duplicate_record = can_create_duplicate_record;
+        self
+    }
+    /// Sets `getSlotStatusTimeout`.
+    #[must_use]
+    pub fn with_get_slot_status_timeout(mut self, get_slot_status_timeout: i32) -> Self {
+        self.get_slot_status_timeout = Some(get_slot_status_timeout);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isSingleSourceSystem`.
+    #[must_use]
+    pub fn with_is_single_source_system(mut self, is_single_source_system: bool) -> Self {
+        self.is_single_source_system = Some(is_single_source_system);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `namedCredential`.
+    #[must_use]
+    pub fn with_named_credential(mut self, named_credential: impl Into<String>) -> Self {
+        self.named_credential = Some(named_credential.into());
+        self
+    }
+    /// Sets `serviceApptRecordTypeName`.
+    #[must_use]
+    pub fn with_service_appt_record_type_name(
+        mut self,
+        service_appt_record_type_name: impl Into<String>,
+    ) -> Self {
+        self.service_appt_record_type_name = Some(service_appt_record_type_name.into());
+        self
+    }
+}
 /// The descriptor of [`ApptBookingConfig`].
 pub(crate) static APPT_BOOKING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1497,6 +2119,61 @@ pub struct ApptBookingUrlConfig {
     pub label: String,
     #[serde(rename = "urlPath", default, skip_serializing_if = "Option::is_none")]
     pub url_path: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ApptBookingUrlConfig {
+    /// Returns a `ApptBookingUrlConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        appt_booking_config: impl Into<String>,
+        endpoint_name: AppointmentEndpointName,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            additional_headers: None,
+            appt_booking_config: appt_booking_config.into(),
+            endpoint_name,
+            label: label.into(),
+            url_path: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `additionalHeaders`.
+    #[must_use]
+    pub fn with_additional_headers(mut self, additional_headers: impl Into<String>) -> Self {
+        self.additional_headers = Some(additional_headers.into());
+        self
+    }
+    /// Sets `apptBookingConfig`.
+    #[must_use]
+    pub fn with_appt_booking_config(mut self, appt_booking_config: impl Into<String>) -> Self {
+        self.appt_booking_config = appt_booking_config.into();
+        self
+    }
+    /// Sets `endpointName`.
+    #[must_use]
+    pub fn with_endpoint_name(mut self, endpoint_name: AppointmentEndpointName) -> Self {
+        self.endpoint_name = endpoint_name;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `urlPath`.
+    #[must_use]
+    pub fn with_url_path(mut self, url_path: impl Into<String>) -> Self {
+        self.url_path = Some(url_path.into());
+        self
+    }
 }
 /// The descriptor of [`ApptBookingUrlConfig`].
 pub(crate) static APPT_BOOKING_URL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1712,6 +2389,181 @@ pub struct CustomApplication {
         skip_serializing_if = "Option::is_none"
     )]
     pub workspace_config: Option<AppWorkspaceConfig>,
+}
+#[cfg(feature = "builders")]
+impl CustomApplication {
+    /// Returns a `CustomApplication` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `actionOverrides`.
+    #[must_use]
+    pub fn with_action_overrides(
+        mut self,
+        action_overrides: impl IntoIterator<Item = AppActionOverride>,
+    ) -> Self {
+        self.action_overrides.extend(action_overrides);
+        self
+    }
+    /// Sets `brand`.
+    #[must_use]
+    pub fn with_brand(mut self, brand: AppBrand) -> Self {
+        self.brand = Some(brand);
+        self
+    }
+    /// Sets `consoleConfig`.
+    #[must_use]
+    pub fn with_console_config(mut self, console_config: ServiceCloudConsoleConfig) -> Self {
+        self.console_config = Some(console_config);
+        self
+    }
+    /// Sets `defaultLandingTab`.
+    #[must_use]
+    pub fn with_default_landing_tab(mut self, default_landing_tab: impl Into<String>) -> Self {
+        self.default_landing_tab = Some(default_landing_tab.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `formFactors`.
+    #[must_use]
+    pub fn with_form_factors(
+        mut self,
+        form_factors: impl IntoIterator<Item = crate::common::FormFactor>,
+    ) -> Self {
+        self.form_factors.extend(form_factors);
+        self
+    }
+    /// Sets `isNavAutoTempTabsDisabled`.
+    #[must_use]
+    pub fn with_is_nav_auto_temp_tabs_disabled(
+        mut self,
+        is_nav_auto_temp_tabs_disabled: bool,
+    ) -> Self {
+        self.is_nav_auto_temp_tabs_disabled = Some(is_nav_auto_temp_tabs_disabled);
+        self
+    }
+    /// Sets `isNavPersonalizationDisabled`.
+    #[must_use]
+    pub fn with_is_nav_personalization_disabled(
+        mut self,
+        is_nav_personalization_disabled: bool,
+    ) -> Self {
+        self.is_nav_personalization_disabled = Some(is_nav_personalization_disabled);
+        self
+    }
+    /// Sets `isNavTabPersistenceDisabled`.
+    #[must_use]
+    pub fn with_is_nav_tab_persistence_disabled(
+        mut self,
+        is_nav_tab_persistence_disabled: bool,
+    ) -> Self {
+        self.is_nav_tab_persistence_disabled = Some(is_nav_tab_persistence_disabled);
+        self
+    }
+    /// Sets `isOmniPinnedViewEnabled`.
+    #[must_use]
+    pub fn with_is_omni_pinned_view_enabled(mut self, is_omni_pinned_view_enabled: bool) -> Self {
+        self.is_omni_pinned_view_enabled = Some(is_omni_pinned_view_enabled);
+        self
+    }
+    /// Sets `isServiceCloudConsole`.
+    #[must_use]
+    pub fn with_is_service_cloud_console(mut self, is_service_cloud_console: bool) -> Self {
+        self.is_service_cloud_console = Some(is_service_cloud_console);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `logo`.
+    #[must_use]
+    pub fn with_logo(mut self, logo: impl Into<String>) -> Self {
+        self.logo = Some(logo.into());
+        self
+    }
+    /// Sets `navType`.
+    #[must_use]
+    pub fn with_nav_type(mut self, nav_type: NavType) -> Self {
+        self.nav_type = Some(nav_type);
+        self
+    }
+    /// Sets `preferences`.
+    #[must_use]
+    pub fn with_preferences(mut self, preferences: AppPreferences) -> Self {
+        self.preferences = Some(preferences);
+        self
+    }
+    /// Adds to `profileActionOverrides`.
+    #[must_use]
+    pub fn with_profile_action_overrides(
+        mut self,
+        profile_action_overrides: impl IntoIterator<Item = AppProfileActionOverride>,
+    ) -> Self {
+        self.profile_action_overrides
+            .extend(profile_action_overrides);
+        self
+    }
+    /// Sets `setupExperience`.
+    #[must_use]
+    pub fn with_setup_experience(mut self, setup_experience: impl Into<String>) -> Self {
+        self.setup_experience = Some(setup_experience.into());
+        self
+    }
+    /// Adds to `subscriberTabs`.
+    #[must_use]
+    pub fn with_subscriber_tabs(
+        mut self,
+        subscriber_tabs: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.subscriber_tabs
+            .extend(subscriber_tabs.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `tabs`.
+    #[must_use]
+    pub fn with_tabs(mut self, tabs: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.tabs.extend(tabs.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `uiBundle`.
+    #[must_use]
+    pub fn with_ui_bundle(mut self, ui_bundle: impl Into<String>) -> Self {
+        self.ui_bundle = Some(ui_bundle.into());
+        self
+    }
+    /// Sets `uiType`.
+    #[must_use]
+    pub fn with_ui_type(mut self, ui_type: UiType) -> Self {
+        self.ui_type = Some(ui_type);
+        self
+    }
+    /// Sets `utilityBar`.
+    #[must_use]
+    pub fn with_utility_bar(mut self, utility_bar: impl Into<String>) -> Self {
+        self.utility_bar = Some(utility_bar.into());
+        self
+    }
+    /// Sets `workspaceConfig`.
+    #[must_use]
+    pub fn with_workspace_config(mut self, workspace_config: AppWorkspaceConfig) -> Self {
+        self.workspace_config = Some(workspace_config);
+        self
+    }
 }
 /// The descriptor of [`CustomApplication`].
 pub(crate) static CUSTOM_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2021,6 +2873,54 @@ pub struct CustomShortcut {
     #[serde(rename = "eventName", default)]
     pub event_name: String,
 }
+#[cfg(feature = "builders")]
+impl CustomShortcut {
+    /// Returns a `CustomShortcut` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        action: impl Into<String>,
+        key_command: impl Into<String>,
+        event_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            action: action.into(),
+            active: false,
+            key_command: key_command.into(),
+            description: None,
+            event_name: event_name.into(),
+        }
+    }
+    /// Sets `action`.
+    #[must_use]
+    pub fn with_action(mut self, action: impl Into<String>) -> Self {
+        self.action = action.into();
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `keyCommand`.
+    #[must_use]
+    pub fn with_key_command(mut self, key_command: impl Into<String>) -> Self {
+        self.key_command = key_command.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `eventName`.
+    #[must_use]
+    pub fn with_event_name(mut self, event_name: impl Into<String>) -> Self {
+        self.event_name = event_name.into();
+        self
+    }
+}
 /// The descriptor of [`CustomShortcut`].
 pub(crate) static CUSTOM_SHORTCUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2106,6 +3006,36 @@ pub struct DefaultShortcut {
     #[serde(rename = "keyCommand", default)]
     pub key_command: String,
 }
+#[cfg(feature = "builders")]
+impl DefaultShortcut {
+    /// Returns a `DefaultShortcut` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(action: impl Into<String>, key_command: impl Into<String>) -> Self {
+        Self {
+            action: action.into(),
+            active: false,
+            key_command: key_command.into(),
+        }
+    }
+    /// Sets `action`.
+    #[must_use]
+    pub fn with_action(mut self, action: impl Into<String>) -> Self {
+        self.action = action.into();
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `keyCommand`.
+    #[must_use]
+    pub fn with_key_command(mut self, key_command: impl Into<String>) -> Self {
+        self.key_command = key_command.into();
+        self
+    }
+}
 /// The descriptor of [`DefaultShortcut`].
 pub(crate) static DEFAULT_SHORTCUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2164,6 +3094,32 @@ pub struct KeyboardShortcuts {
     pub custom_shortcuts: Vec<CustomShortcut>,
     #[serde(rename = "defaultShortcuts", default)]
     pub default_shortcuts: Vec<DefaultShortcut>,
+}
+#[cfg(feature = "builders")]
+impl KeyboardShortcuts {
+    /// Returns a `KeyboardShortcuts` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `customShortcuts`.
+    #[must_use]
+    pub fn with_custom_shortcuts(
+        mut self,
+        custom_shortcuts: impl IntoIterator<Item = CustomShortcut>,
+    ) -> Self {
+        self.custom_shortcuts.extend(custom_shortcuts);
+        self
+    }
+    /// Adds to `defaultShortcuts`.
+    #[must_use]
+    pub fn with_default_shortcuts(
+        mut self,
+        default_shortcuts: impl IntoIterator<Item = DefaultShortcut>,
+    ) -> Self {
+        self.default_shortcuts.extend(default_shortcuts);
+        self
+    }
 }
 /// The descriptor of [`KeyboardShortcuts`].
 pub(crate) static KEYBOARD_SHORTCUTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2226,6 +3182,43 @@ pub struct ListPlacement {
         skip_serializing_if = "Option::is_none"
     )]
     pub width: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl ListPlacement {
+    /// Returns a `ListPlacement` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(location: impl Into<String>) -> Self {
+        Self {
+            height: None,
+            location: location.into(),
+            units: None,
+            width: None,
+        }
+    }
+    /// Sets `height`.
+    #[must_use]
+    pub fn with_height(mut self, height: i32) -> Self {
+        self.height = Some(height);
+        self
+    }
+    /// Sets `location`.
+    #[must_use]
+    pub fn with_location(mut self, location: impl Into<String>) -> Self {
+        self.location = location.into();
+        self
+    }
+    /// Sets `units`.
+    #[must_use]
+    pub fn with_units(mut self, units: impl Into<String>) -> Self {
+        self.units = Some(units.into());
+        self
+    }
+    /// Sets `width`.
+    #[must_use]
+    pub fn with_width(mut self, width: i32) -> Self {
+        self.width = Some(width);
+        self
+    }
 }
 /// The descriptor of [`ListPlacement`].
 pub(crate) static LIST_PLACEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2339,6 +3332,66 @@ pub struct LiveAgentConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub show_knowledge_articles: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl LiveAgentConfig {
+    /// Returns a `LiveAgentConfig` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `enableLiveChat`.
+    #[must_use]
+    pub fn with_enable_live_chat(mut self, enable_live_chat: bool) -> Self {
+        self.enable_live_chat = Some(enable_live_chat);
+        self
+    }
+    /// Sets `openNewAccountSubtab`.
+    #[must_use]
+    pub fn with_open_new_account_subtab(mut self, open_new_account_subtab: bool) -> Self {
+        self.open_new_account_subtab = Some(open_new_account_subtab);
+        self
+    }
+    /// Sets `openNewCaseSubtab`.
+    #[must_use]
+    pub fn with_open_new_case_subtab(mut self, open_new_case_subtab: bool) -> Self {
+        self.open_new_case_subtab = Some(open_new_case_subtab);
+        self
+    }
+    /// Sets `openNewContactSubtab`.
+    #[must_use]
+    pub fn with_open_new_contact_subtab(mut self, open_new_contact_subtab: bool) -> Self {
+        self.open_new_contact_subtab = Some(open_new_contact_subtab);
+        self
+    }
+    /// Sets `openNewLeadSubtab`.
+    #[must_use]
+    pub fn with_open_new_lead_subtab(mut self, open_new_lead_subtab: bool) -> Self {
+        self.open_new_lead_subtab = Some(open_new_lead_subtab);
+        self
+    }
+    /// Sets `openNewVFPageSubtab`.
+    #[must_use]
+    pub fn with_open_new_vf_page_subtab(mut self, open_new_vf_page_subtab: bool) -> Self {
+        self.open_new_vf_page_subtab = Some(open_new_vf_page_subtab);
+        self
+    }
+    /// Adds to `pageNamesToOpen`.
+    #[must_use]
+    pub fn with_page_names_to_open(
+        mut self,
+        page_names_to_open: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.page_names_to_open
+            .extend(page_names_to_open.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `showKnowledgeArticles`.
+    #[must_use]
+    pub fn with_show_knowledge_articles(mut self, show_knowledge_articles: bool) -> Self {
+        self.show_knowledge_articles = Some(show_knowledge_articles);
+        self
+    }
 }
 /// The descriptor of [`LiveAgentConfig`].
 pub(crate) static LIVE_AGENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2515,6 +3568,33 @@ pub struct PushNotification {
     #[serde(rename = "objectName", default)]
     pub object_name: String,
 }
+#[cfg(feature = "builders")]
+impl PushNotification {
+    /// Returns a `PushNotification` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(object_name: impl Into<String>) -> Self {
+        Self {
+            field_names: Vec::new(),
+            object_name: object_name.into(),
+        }
+    }
+    /// Adds to `fieldNames`.
+    #[must_use]
+    pub fn with_field_names(
+        mut self,
+        field_names: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.field_names
+            .extend(field_names.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = object_name.into();
+        self
+    }
+}
 /// The descriptor of [`PushNotification`].
 pub(crate) static PUSH_NOTIFICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2606,6 +3686,114 @@ pub struct ServiceCloudConsoleConfig {
     pub tab_limit_config: Option<TabLimitConfig>,
     #[serde(rename = "whitelistedDomains", default)]
     pub whitelisted_domains: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl ServiceCloudConsoleConfig {
+    /// Returns a `ServiceCloudConsoleConfig` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        detail_page_refresh_method: impl Into<String>,
+        keyboard_shortcuts: KeyboardShortcuts,
+        list_placement: ListPlacement,
+        list_refresh_method: impl Into<String>,
+    ) -> Self {
+        Self {
+            component_list: None,
+            detail_page_refresh_method: detail_page_refresh_method.into(),
+            footer_color: None,
+            header_color: None,
+            keyboard_shortcuts,
+            list_placement,
+            list_refresh_method: list_refresh_method.into(),
+            live_agent_config: None,
+            primary_tab_color: None,
+            push_notifications: Vec::new(),
+            tab_limit_config: None,
+            whitelisted_domains: Vec::new(),
+        }
+    }
+    /// Sets `componentList`.
+    #[must_use]
+    pub fn with_component_list(mut self, component_list: AppComponentList) -> Self {
+        self.component_list = Some(component_list);
+        self
+    }
+    /// Sets `detailPageRefreshMethod`.
+    #[must_use]
+    pub fn with_detail_page_refresh_method(
+        mut self,
+        detail_page_refresh_method: impl Into<String>,
+    ) -> Self {
+        self.detail_page_refresh_method = detail_page_refresh_method.into();
+        self
+    }
+    /// Sets `footerColor`.
+    #[must_use]
+    pub fn with_footer_color(mut self, footer_color: impl Into<String>) -> Self {
+        self.footer_color = Some(footer_color.into());
+        self
+    }
+    /// Sets `headerColor`.
+    #[must_use]
+    pub fn with_header_color(mut self, header_color: impl Into<String>) -> Self {
+        self.header_color = Some(header_color.into());
+        self
+    }
+    /// Sets `keyboardShortcuts`.
+    #[must_use]
+    pub fn with_keyboard_shortcuts(mut self, keyboard_shortcuts: KeyboardShortcuts) -> Self {
+        self.keyboard_shortcuts = keyboard_shortcuts;
+        self
+    }
+    /// Sets `listPlacement`.
+    #[must_use]
+    pub fn with_list_placement(mut self, list_placement: ListPlacement) -> Self {
+        self.list_placement = list_placement;
+        self
+    }
+    /// Sets `listRefreshMethod`.
+    #[must_use]
+    pub fn with_list_refresh_method(mut self, list_refresh_method: impl Into<String>) -> Self {
+        self.list_refresh_method = list_refresh_method.into();
+        self
+    }
+    /// Sets `liveAgentConfig`.
+    #[must_use]
+    pub fn with_live_agent_config(mut self, live_agent_config: LiveAgentConfig) -> Self {
+        self.live_agent_config = Some(live_agent_config);
+        self
+    }
+    /// Sets `primaryTabColor`.
+    #[must_use]
+    pub fn with_primary_tab_color(mut self, primary_tab_color: impl Into<String>) -> Self {
+        self.primary_tab_color = Some(primary_tab_color.into());
+        self
+    }
+    /// Adds to `pushNotifications`.
+    #[must_use]
+    pub fn with_push_notifications(
+        mut self,
+        push_notifications: impl IntoIterator<Item = PushNotification>,
+    ) -> Self {
+        self.push_notifications.extend(push_notifications);
+        self
+    }
+    /// Sets `tabLimitConfig`.
+    #[must_use]
+    pub fn with_tab_limit_config(mut self, tab_limit_config: TabLimitConfig) -> Self {
+        self.tab_limit_config = Some(tab_limit_config);
+        self
+    }
+    /// Adds to `whitelistedDomains`.
+    #[must_use]
+    pub fn with_whitelisted_domains(
+        mut self,
+        whitelisted_domains: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.whitelisted_domains
+            .extend(whitelisted_domains.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`ServiceCloudConsoleConfig`].
 pub(crate) static SERVICE_CLOUD_CONSOLE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2774,6 +3962,32 @@ pub struct TabLimitConfig {
     )]
     pub max_number_of_sub_tabs: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl TabLimitConfig {
+    /// Returns a `TabLimitConfig` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `maxNumberOfPrimaryTabs`.
+    #[must_use]
+    pub fn with_max_number_of_primary_tabs(
+        mut self,
+        max_number_of_primary_tabs: impl Into<String>,
+    ) -> Self {
+        self.max_number_of_primary_tabs = Some(max_number_of_primary_tabs.into());
+        self
+    }
+    /// Sets `maxNumberOfSubTabs`.
+    #[must_use]
+    pub fn with_max_number_of_sub_tabs(
+        mut self,
+        max_number_of_sub_tabs: impl Into<String>,
+    ) -> Self {
+        self.max_number_of_sub_tabs = Some(max_number_of_sub_tabs.into());
+        self
+    }
+}
 /// The descriptor of [`TabLimitConfig`].
 pub(crate) static TAB_LIMIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2882,6 +4096,29 @@ pub struct WorkspaceMapping {
     pub field_name: Option<String>,
     #[serde(rename = "tab", default)]
     pub tab: String,
+}
+#[cfg(feature = "builders")]
+impl WorkspaceMapping {
+    /// Returns a `WorkspaceMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(tab: impl Into<String>) -> Self {
+        Self {
+            field_name: None,
+            tab: tab.into(),
+        }
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = Some(field_name.into());
+        self
+    }
+    /// Sets `tab`.
+    #[must_use]
+    pub fn with_tab(mut self, tab: impl Into<String>) -> Self {
+        self.tab = tab.into();
+        self
+    }
 }
 /// The descriptor of [`WorkspaceMapping`].
 pub(crate) static WORKSPACE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =

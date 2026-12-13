@@ -137,6 +137,49 @@ pub struct ApplicationSubtypeDefinition {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl ApplicationSubtypeDefinition {
+    /// Returns a `ApplicationSubtypeDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        application_usage_type: AppDomainUsageType,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            application_usage_type,
+            description: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `applicationUsageType`.
+    #[must_use]
+    pub fn with_application_usage_type(
+        mut self,
+        application_usage_type: AppDomainUsageType,
+    ) -> Self {
+        self.application_usage_type = application_usage_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`ApplicationSubtypeDefinition`].
 pub(crate) static APPLICATION_SUBTYPE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -307,6 +350,49 @@ pub struct BusinessProcessTypeDefinition {
     pub description: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl BusinessProcessTypeDefinition {
+    /// Returns a `BusinessProcessTypeDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        application_usage_type: AppDomainUsageType,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            application_usage_type,
+            description: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `applicationUsageType`.
+    #[must_use]
+    pub fn with_application_usage_type(
+        mut self,
+        application_usage_type: AppDomainUsageType,
+    ) -> Self {
+        self.application_usage_type = application_usage_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`BusinessProcessTypeDefinition`].
 pub(crate) static BUSINESS_PROCESS_TYPE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -631,6 +717,80 @@ pub struct ExplainabilityActionDefinition {
     #[serde(rename = "processType", default)]
     pub process_type: String,
 }
+#[cfg(feature = "builders")]
+impl ExplainabilityActionDefinition {
+    /// Returns a `ExplainabilityActionDefinition` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        action_log_schema_type: ActionLogSchemaType,
+        application_subtype: impl Into<String>,
+        application_type: EASAppType,
+        master_label: impl Into<String>,
+        process_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            action_log_schema_type,
+            application_subtype: application_subtype.into(),
+            application_type,
+            description: None,
+            internal: false,
+            master_label: master_label.into(),
+            process_type: process_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `actionLogSchemaType`.
+    #[must_use]
+    pub fn with_action_log_schema_type(
+        mut self,
+        action_log_schema_type: ActionLogSchemaType,
+    ) -> Self {
+        self.action_log_schema_type = action_log_schema_type;
+        self
+    }
+    /// Sets `applicationSubtype`.
+    #[must_use]
+    pub fn with_application_subtype(mut self, application_subtype: impl Into<String>) -> Self {
+        self.application_subtype = application_subtype.into();
+        self
+    }
+    /// Sets `applicationType`.
+    #[must_use]
+    pub fn with_application_type(mut self, application_type: EASAppType) -> Self {
+        self.application_type = application_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `internal`.
+    #[must_use]
+    pub fn with_internal(mut self, internal: bool) -> Self {
+        self.internal = internal;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `processType`.
+    #[must_use]
+    pub fn with_process_type(mut self, process_type: impl Into<String>) -> Self {
+        self.process_type = process_type.into();
+        self
+    }
+}
 /// The descriptor of [`ExplainabilityActionDefinition`].
 pub(crate) static EXPLAINABILITY_ACTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -774,6 +934,82 @@ pub struct ExplainabilityActionVersion {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl ExplainabilityActionVersion {
+    /// Returns a `ExplainabilityActionVersion` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        action_specification: impl Into<String>,
+        definition_version: i32,
+        explainability_action_def: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            action_log_message_template: None,
+            action_specification: action_specification.into(),
+            active: false,
+            definition_version,
+            description: None,
+            explainability_action_def: explainability_action_def.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `actionLogMessageTemplate`.
+    #[must_use]
+    pub fn with_action_log_message_template(
+        mut self,
+        action_log_message_template: impl Into<String>,
+    ) -> Self {
+        self.action_log_message_template = Some(action_log_message_template.into());
+        self
+    }
+    /// Sets `actionSpecification`.
+    #[must_use]
+    pub fn with_action_specification(mut self, action_specification: impl Into<String>) -> Self {
+        self.action_specification = action_specification.into();
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `definitionVersion`.
+    #[must_use]
+    pub fn with_definition_version(mut self, definition_version: i32) -> Self {
+        self.definition_version = definition_version;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `explainabilityActionDef`.
+    #[must_use]
+    pub fn with_explainability_action_def(
+        mut self,
+        explainability_action_def: impl Into<String>,
+    ) -> Self {
+        self.explainability_action_def = explainability_action_def.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`ExplainabilityActionVersion`].
 pub(crate) static EXPLAINABILITY_ACTION_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -913,6 +1149,76 @@ pub struct ExplainabilityMsgTemplate {
     #[serde(rename = "message", default)]
     pub message: String,
 }
+#[cfg(feature = "builders")]
+impl ExplainabilityMsgTemplate {
+    /// Returns a `ExplainabilityMsgTemplate` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        evaluation_result: EvaluationResult,
+        expression_set_step_type: ExpressionSetStepType,
+        exps_set_process_type: crate::common::ExpsSetProcessType,
+        master_label: impl Into<String>,
+        message: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            evaluation_result,
+            expression_set_step_type,
+            exps_set_process_type,
+            is_default: None,
+            master_label: master_label.into(),
+            message: message.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `evaluationResult`.
+    #[must_use]
+    pub fn with_evaluation_result(mut self, evaluation_result: EvaluationResult) -> Self {
+        self.evaluation_result = evaluation_result;
+        self
+    }
+    /// Sets `expressionSetStepType`.
+    #[must_use]
+    pub fn with_expression_set_step_type(
+        mut self,
+        expression_set_step_type: ExpressionSetStepType,
+    ) -> Self {
+        self.expression_set_step_type = expression_set_step_type;
+        self
+    }
+    /// Sets `expsSetProcessType`.
+    #[must_use]
+    pub fn with_exps_set_process_type(
+        mut self,
+        exps_set_process_type: crate::common::ExpsSetProcessType,
+    ) -> Self {
+        self.exps_set_process_type = exps_set_process_type;
+        self
+    }
+    /// Sets `isDefault`.
+    #[must_use]
+    pub fn with_is_default(mut self, is_default: bool) -> Self {
+        self.is_default = Some(is_default);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = message.into();
+        self
+    }
+}
 /// The descriptor of [`ExplainabilityMsgTemplate`].
 pub(crate) static EXPLAINABILITY_MSG_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1035,6 +1341,43 @@ pub struct ExpressionSetMessageToken {
     pub developer_name: String,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl ExpressionSetMessageToken {
+    /// Returns a `ExpressionSetMessageToken` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(developer_name: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`ExpressionSetMessageToken`].
 pub(crate) static EXPRESSION_SET_MESSAGE_TOKEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1223,6 +1566,55 @@ pub struct IdentityVerificationProcDef {
     pub master_label: String,
     #[serde(rename = "searchLayoutType")]
     pub search_layout_type: IdentityVerificationSearchLayoutType,
+}
+#[cfg(feature = "builders")]
+impl IdentityVerificationProcDef {
+    /// Returns a `IdentityVerificationProcDef` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        search_layout_type: IdentityVerificationSearchLayoutType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            identity_verification_proc_dtls: Vec::new(),
+            master_label: master_label.into(),
+            search_layout_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `identityVerificationProcDtls`.
+    #[must_use]
+    pub fn with_identity_verification_proc_dtls(
+        mut self,
+        identity_verification_proc_dtls: impl IntoIterator<
+            Item = crate::metadata::identity::IdentityVerificationProcDtl,
+        >,
+    ) -> Self {
+        self.identity_verification_proc_dtls
+            .extend(identity_verification_proc_dtls);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `searchLayoutType`.
+    #[must_use]
+    pub fn with_search_layout_type(
+        mut self,
+        search_layout_type: IdentityVerificationSearchLayoutType,
+    ) -> Self {
+        self.search_layout_type = search_layout_type;
+        self
+    }
 }
 /// The descriptor of [`IdentityVerificationProcDef`].
 pub(crate) static IDENTITY_VERIFICATION_PROC_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1431,6 +1823,103 @@ pub struct IntegrationProviderAttr {
         skip_serializing_if = "Option::is_none"
     )]
     pub true_or_false_value: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl IntegrationProviderAttr {
+    /// Returns a `IntegrationProviderAttr` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_type: AttrDataType,
+        developer_name: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            data_type,
+            date_time_value: None,
+            date_value: None,
+            description: None,
+            developer_name: developer_name.into(),
+            double_value: None,
+            integer_value: None,
+            label: label.into(),
+            percentage_value: None,
+            required: false,
+            string_value: None,
+            true_or_false_value: None,
+        }
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: AttrDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `dateTimeValue`.
+    #[must_use]
+    pub fn with_date_time_value(mut self, date_time_value: impl Into<String>) -> Self {
+        self.date_time_value = Some(date_time_value.into());
+        self
+    }
+    /// Sets `dateValue`.
+    #[must_use]
+    pub fn with_date_value(mut self, date_value: impl Into<String>) -> Self {
+        self.date_value = Some(date_value.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `doubleValue`.
+    #[must_use]
+    pub fn with_double_value(mut self, double_value: crate::Decimal) -> Self {
+        self.double_value = Some(double_value);
+        self
+    }
+    /// Sets `integerValue`.
+    #[must_use]
+    pub fn with_integer_value(mut self, integer_value: i32) -> Self {
+        self.integer_value = Some(integer_value);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `percentageValue`.
+    #[must_use]
+    pub fn with_percentage_value(mut self, percentage_value: crate::Decimal) -> Self {
+        self.percentage_value = Some(percentage_value);
+        self
+    }
+    /// Sets `required`.
+    #[must_use]
+    pub fn with_required(mut self, required: bool) -> Self {
+        self.required = required;
+        self
+    }
+    /// Sets `stringValue`.
+    #[must_use]
+    pub fn with_string_value(mut self, string_value: impl Into<String>) -> Self {
+        self.string_value = Some(string_value.into());
+        self
+    }
+    /// Sets `trueOrFalseValue`.
+    #[must_use]
+    pub fn with_true_or_false_value(mut self, true_or_false_value: bool) -> Self {
+        self.true_or_false_value = Some(true_or_false_value);
+        self
+    }
 }
 /// The descriptor of [`IntegrationProviderAttr`].
 pub(crate) static INTEGRATION_PROVIDER_ATTR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1676,6 +2165,168 @@ pub struct IntegrationProviderDef {
     pub provider_label: String,
     #[serde(rename = "type")]
     pub r#type: DefinitionType,
+}
+#[cfg(feature = "builders")]
+impl IntegrationProviderDef {
+    /// Returns a `IntegrationProviderDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        provider_label: impl Into<String>,
+        r#type: DefinitionType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            active: None,
+            apex_class: None,
+            description: None,
+            developer_name: developer_name.into(),
+            external_service_operation_name: None,
+            external_service_registration: None,
+            file_based_apex_class: None,
+            file_based_external_service: None,
+            file_based_input_data_processor: None,
+            file_based_omni_ui_card: None,
+            file_based_output_data_processor: None,
+            input_data_processor: None,
+            integration_provider_attributes: None,
+            java_class_name: None,
+            output_data_processor: None,
+            provider_label: provider_label.into(),
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = Some(active);
+        self
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = Some(apex_class.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `externalServiceOperationName`.
+    #[must_use]
+    pub fn with_external_service_operation_name(
+        mut self,
+        external_service_operation_name: impl Into<String>,
+    ) -> Self {
+        self.external_service_operation_name = Some(external_service_operation_name.into());
+        self
+    }
+    /// Sets `externalServiceRegistration`.
+    #[must_use]
+    pub fn with_external_service_registration(
+        mut self,
+        external_service_registration: impl Into<String>,
+    ) -> Self {
+        self.external_service_registration = Some(external_service_registration.into());
+        self
+    }
+    /// Sets `fileBasedApexClass`.
+    #[must_use]
+    pub fn with_file_based_apex_class(mut self, file_based_apex_class: impl Into<String>) -> Self {
+        self.file_based_apex_class = Some(file_based_apex_class.into());
+        self
+    }
+    /// Sets `fileBasedExternalService`.
+    #[must_use]
+    pub fn with_file_based_external_service(
+        mut self,
+        file_based_external_service: impl Into<String>,
+    ) -> Self {
+        self.file_based_external_service = Some(file_based_external_service.into());
+        self
+    }
+    /// Sets `fileBasedInputDataProcessor`.
+    #[must_use]
+    pub fn with_file_based_input_data_processor(
+        mut self,
+        file_based_input_data_processor: impl Into<String>,
+    ) -> Self {
+        self.file_based_input_data_processor = Some(file_based_input_data_processor.into());
+        self
+    }
+    /// Sets `fileBasedOmniUiCard`.
+    #[must_use]
+    pub fn with_file_based_omni_ui_card(
+        mut self,
+        file_based_omni_ui_card: impl Into<String>,
+    ) -> Self {
+        self.file_based_omni_ui_card = Some(file_based_omni_ui_card.into());
+        self
+    }
+    /// Sets `fileBasedOutputDataProcessor`.
+    #[must_use]
+    pub fn with_file_based_output_data_processor(
+        mut self,
+        file_based_output_data_processor: impl Into<String>,
+    ) -> Self {
+        self.file_based_output_data_processor = Some(file_based_output_data_processor.into());
+        self
+    }
+    /// Sets `inputDataProcessor`.
+    #[must_use]
+    pub fn with_input_data_processor(mut self, input_data_processor: impl Into<String>) -> Self {
+        self.input_data_processor = Some(input_data_processor.into());
+        self
+    }
+    /// Adds to `integrationProviderAttributes`.
+    #[must_use]
+    pub fn with_integration_provider_attributes(
+        mut self,
+        integration_provider_attributes: impl IntoIterator<Item = IntegrationProviderAttr>,
+    ) -> Self {
+        self.integration_provider_attributes
+            .get_or_insert_with(Vec::new)
+            .extend(integration_provider_attributes);
+        self
+    }
+    /// Sets `javaClassName`.
+    #[must_use]
+    pub fn with_java_class_name(mut self, java_class_name: impl Into<String>) -> Self {
+        self.java_class_name = Some(java_class_name.into());
+        self
+    }
+    /// Sets `outputDataProcessor`.
+    #[must_use]
+    pub fn with_output_data_processor(mut self, output_data_processor: impl Into<String>) -> Self {
+        self.output_data_processor = Some(output_data_processor.into());
+        self
+    }
+    /// Sets `providerLabel`.
+    #[must_use]
+    pub fn with_provider_label(mut self, provider_label: impl Into<String>) -> Self {
+        self.provider_label = provider_label.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DefinitionType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`IntegrationProviderDef`].
 pub(crate) static INTEGRATION_PROVIDER_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1952,6 +2603,93 @@ pub struct ServiceProcess {
     #[serde(rename = "usageType")]
     pub usage_type: SvcCatalogItemUsageType,
 }
+#[cfg(feature = "builders")]
+impl ServiceProcess {
+    /// Returns a `ServiceProcess` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(process_label: impl Into<String>, usage_type: SvcCatalogItemUsageType) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            process_label: process_label.into(),
+            service_process_attributes: None,
+            service_process_dependencies: None,
+            service_process_item_groups: None,
+            short_description: None,
+            should_hide_empty_attributes: None,
+            usage_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `processLabel`.
+    #[must_use]
+    pub fn with_process_label(mut self, process_label: impl Into<String>) -> Self {
+        self.process_label = process_label.into();
+        self
+    }
+    /// Adds to `serviceProcessAttributes`.
+    #[must_use]
+    pub fn with_service_process_attributes(
+        mut self,
+        service_process_attributes: impl IntoIterator<Item = ServiceProcessAttribute>,
+    ) -> Self {
+        self.service_process_attributes
+            .get_or_insert_with(Vec::new)
+            .extend(service_process_attributes);
+        self
+    }
+    /// Adds to `serviceProcessDependencies`.
+    #[must_use]
+    pub fn with_service_process_dependencies(
+        mut self,
+        service_process_dependencies: impl IntoIterator<Item = ServiceProcessDependency>,
+    ) -> Self {
+        self.service_process_dependencies
+            .get_or_insert_with(Vec::new)
+            .extend(service_process_dependencies);
+        self
+    }
+    /// Adds to `serviceProcessItemGroups`.
+    #[must_use]
+    pub fn with_service_process_item_groups(
+        mut self,
+        service_process_item_groups: impl IntoIterator<Item = ServiceProcessItemGroup>,
+    ) -> Self {
+        self.service_process_item_groups
+            .get_or_insert_with(Vec::new)
+            .extend(service_process_item_groups);
+        self
+    }
+    /// Sets `shortDescription`.
+    #[must_use]
+    pub fn with_short_description(mut self, short_description: impl Into<String>) -> Self {
+        self.short_description = Some(short_description.into());
+        self
+    }
+    /// Sets `shouldHideEmptyAttributes`.
+    #[must_use]
+    pub fn with_should_hide_empty_attributes(mut self, should_hide_empty_attributes: bool) -> Self {
+        self.should_hide_empty_attributes = Some(should_hide_empty_attributes);
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: SvcCatalogItemUsageType) -> Self {
+        self.usage_type = usage_type;
+        self
+    }
+}
 /// The descriptor of [`ServiceProcess`].
 pub(crate) static SERVICE_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2158,6 +2896,123 @@ pub struct ServiceProcessAttribute {
     )]
     pub sort_order: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl ServiceProcessAttribute {
+    /// Returns a `ServiceProcessAttribute` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        group_api_name: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            attribute_type: None,
+            base_object_api_name: None,
+            data_type: None,
+            description: None,
+            developer_name: developer_name.into(),
+            field_identifier: None,
+            group_api_name: group_api_name.into(),
+            input_variable_value: None,
+            is_attr_value_deriv_at_runtime: None,
+            is_required: None,
+            label: label.into(),
+            parent_attribute: None,
+            reference_object_api_name: None,
+            sort_order: None,
+        }
+    }
+    /// Sets `attributeType`.
+    #[must_use]
+    pub fn with_attribute_type(mut self, attribute_type: SvcCtlgItemAttrAttributeType) -> Self {
+        self.attribute_type = Some(attribute_type);
+        self
+    }
+    /// Sets `baseObjectApiName`.
+    #[must_use]
+    pub fn with_base_object_api_name(mut self, base_object_api_name: impl Into<String>) -> Self {
+        self.base_object_api_name = Some(base_object_api_name.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: SvcCatalogItemAttrDataType) -> Self {
+        self.data_type = Some(data_type);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `fieldIdentifier`.
+    #[must_use]
+    pub fn with_field_identifier(mut self, field_identifier: impl Into<String>) -> Self {
+        self.field_identifier = Some(field_identifier.into());
+        self
+    }
+    /// Sets `groupApiName`.
+    #[must_use]
+    pub fn with_group_api_name(mut self, group_api_name: impl Into<String>) -> Self {
+        self.group_api_name = group_api_name.into();
+        self
+    }
+    /// Sets `inputVariableValue`.
+    #[must_use]
+    pub fn with_input_variable_value(mut self, input_variable_value: impl Into<String>) -> Self {
+        self.input_variable_value = Some(input_variable_value.into());
+        self
+    }
+    /// Sets `isAttrValueDerivAtRuntime`.
+    #[must_use]
+    pub fn with_is_attr_value_deriv_at_runtime(
+        mut self,
+        is_attr_value_deriv_at_runtime: bool,
+    ) -> Self {
+        self.is_attr_value_deriv_at_runtime = Some(is_attr_value_deriv_at_runtime);
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = Some(is_required);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `parentAttribute`.
+    #[must_use]
+    pub fn with_parent_attribute(mut self, parent_attribute: impl Into<String>) -> Self {
+        self.parent_attribute = Some(parent_attribute.into());
+        self
+    }
+    /// Sets `referenceObjectApiName`.
+    #[must_use]
+    pub fn with_reference_object_api_name(
+        mut self,
+        reference_object_api_name: impl Into<String>,
+    ) -> Self {
+        self.reference_object_api_name = Some(reference_object_api_name.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = Some(sort_order);
+        self
+    }
+}
 /// The descriptor of [`ServiceProcessAttribute`].
 pub(crate) static SERVICE_PROCESS_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2344,6 +3199,39 @@ pub struct ServiceProcessDependency {
     #[serde(rename = "type")]
     pub r#type: SvcCatalogItemDependencyType,
 }
+#[cfg(feature = "builders")]
+impl ServiceProcessDependency {
+    /// Returns a `ServiceProcessDependency` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        dependency_reference: impl Into<String>,
+        r#type: SvcCatalogItemDependencyType,
+    ) -> Self {
+        Self {
+            dependency_reference: dependency_reference.into(),
+            process_step_name: None,
+            r#type,
+        }
+    }
+    /// Sets `dependencyReference`.
+    #[must_use]
+    pub fn with_dependency_reference(mut self, dependency_reference: impl Into<String>) -> Self {
+        self.dependency_reference = dependency_reference.into();
+        self
+    }
+    /// Sets `processStepName`.
+    #[must_use]
+    pub fn with_process_step_name(mut self, process_step_name: SvcCtlgItemDpndProcType) -> Self {
+        self.process_step_name = Some(process_step_name);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: SvcCatalogItemDependencyType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`ServiceProcessDependency`].
 pub(crate) static SERVICE_PROCESS_DEPENDENCY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2405,6 +3293,40 @@ pub struct ServiceProcessItemGroup {
     pub group_name: String,
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,
+}
+#[cfg(feature = "builders")]
+impl ServiceProcessItemGroup {
+    /// Returns a `ServiceProcessItemGroup` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        api_name: impl Into<String>,
+        group_name: impl Into<String>,
+        sort_order: i32,
+    ) -> Self {
+        Self {
+            api_name: api_name.into(),
+            group_name: group_name.into(),
+            sort_order,
+        }
+    }
+    /// Sets `apiName`.
+    #[must_use]
+    pub fn with_api_name(mut self, api_name: impl Into<String>) -> Self {
+        self.api_name = api_name.into();
+        self
+    }
+    /// Sets `groupName`.
+    #[must_use]
+    pub fn with_group_name(mut self, group_name: impl Into<String>) -> Self {
+        self.group_name = group_name.into();
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
 }
 /// The descriptor of [`ServiceProcessItemGroup`].
 pub(crate) static SERVICE_PROCESS_ITEM_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2492,6 +3414,53 @@ pub struct ServiceProcessSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_standard_service_process: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ServiceProcessSettings {
+    /// Returns a `ServiceProcessSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableBankingServiceAgent`.
+    #[must_use]
+    pub fn with_enable_banking_service_agent(mut self, enable_banking_service_agent: bool) -> Self {
+        self.enable_banking_service_agent = Some(enable_banking_service_agent);
+        self
+    }
+    /// Sets `enableBankingServiceAgentExternal`.
+    #[must_use]
+    pub fn with_enable_banking_service_agent_external(
+        mut self,
+        enable_banking_service_agent_external: bool,
+    ) -> Self {
+        self.enable_banking_service_agent_external = Some(enable_banking_service_agent_external);
+        self
+    }
+    /// Sets `enableExposeSvcPrcArtifactsPref`.
+    #[must_use]
+    pub fn with_enable_expose_svc_prc_artifacts_pref(
+        mut self,
+        enable_expose_svc_prc_artifacts_pref: bool,
+    ) -> Self {
+        self.enable_expose_svc_prc_artifacts_pref = Some(enable_expose_svc_prc_artifacts_pref);
+        self
+    }
+    /// Sets `enableStandardServiceProcess`.
+    #[must_use]
+    pub fn with_enable_standard_service_process(
+        mut self,
+        enable_standard_service_process: bool,
+    ) -> Self {
+        self.enable_standard_service_process = Some(enable_standard_service_process);
+        self
+    }
 }
 /// The descriptor of [`ServiceProcessSettings`].
 pub(crate) static SERVICE_PROCESS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -259,6 +259,119 @@ pub struct DataMaskPolicy {
     )]
     pub scheduled_start: Option<crate::temporal_value::TemporalValue>,
 }
+#[cfg(feature = "builders")]
+impl DataMaskPolicy {
+    /// Returns a `DataMaskPolicy` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, policy_type: DataMaskPolicyType) -> Self {
+        Self {
+            full_name: None,
+            active_revision: None,
+            default_records_per_object: None,
+            description: None,
+            is_protected: None,
+            is_snapshot_copy: None,
+            label: label.into(),
+            last_run_date: None,
+            locale: None,
+            policy_snapshot: None,
+            policy_type,
+            run_frequency: None,
+            run_on_refresh: None,
+            scheduled_start: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `activeRevision`.
+    #[must_use]
+    pub fn with_active_revision(mut self, active_revision: impl Into<String>) -> Self {
+        self.active_revision = Some(active_revision.into());
+        self
+    }
+    /// Sets `defaultRecordsPerObject`.
+    #[must_use]
+    pub fn with_default_records_per_object(mut self, default_records_per_object: i32) -> Self {
+        self.default_records_per_object = Some(default_records_per_object);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `isSnapshotCopy`.
+    #[must_use]
+    pub fn with_is_snapshot_copy(mut self, is_snapshot_copy: bool) -> Self {
+        self.is_snapshot_copy = Some(is_snapshot_copy);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `lastRunDate`.
+    #[must_use]
+    pub fn with_last_run_date(
+        mut self,
+        last_run_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.last_run_date = Some(last_run_date);
+        self
+    }
+    /// Sets `locale`.
+    #[must_use]
+    pub fn with_locale(mut self, locale: DataMaskLocale) -> Self {
+        self.locale = Some(locale);
+        self
+    }
+    /// Sets `policySnapshot`.
+    #[must_use]
+    pub fn with_policy_snapshot(mut self, policy_snapshot: impl Into<String>) -> Self {
+        self.policy_snapshot = Some(policy_snapshot.into());
+        self
+    }
+    /// Sets `policyType`.
+    #[must_use]
+    pub fn with_policy_type(mut self, policy_type: DataMaskPolicyType) -> Self {
+        self.policy_type = policy_type;
+        self
+    }
+    /// Sets `runFrequency`.
+    #[must_use]
+    pub fn with_run_frequency(mut self, run_frequency: DataMaskRunFrequency) -> Self {
+        self.run_frequency = Some(run_frequency);
+        self
+    }
+    /// Sets `runOnRefresh`.
+    #[must_use]
+    pub fn with_run_on_refresh(mut self, run_on_refresh: bool) -> Self {
+        self.run_on_refresh = Some(run_on_refresh);
+        self
+    }
+    /// Sets `scheduledStart`.
+    #[must_use]
+    pub fn with_scheduled_start(
+        mut self,
+        scheduled_start: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.scheduled_start = Some(scheduled_start);
+        self
+    }
+}
 /// The descriptor of [`DataMaskPolicy`].
 pub(crate) static DATA_MASK_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

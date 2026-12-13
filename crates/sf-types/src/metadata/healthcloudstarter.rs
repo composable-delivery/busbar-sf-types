@@ -31,6 +31,74 @@ pub struct CareRequestConfiguration {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl CareRequestConfiguration {
+    /// Returns a `CareRequestConfiguration` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        care_request_record_type: impl Into<String>,
+        care_request_type: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            care_request_record_type: care_request_record_type.into(),
+            care_request_records: Vec::new(),
+            care_request_type: care_request_type.into(),
+            is_active: None,
+            is_default_record_type: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `careRequestRecordType`.
+    #[must_use]
+    pub fn with_care_request_record_type(
+        mut self,
+        care_request_record_type: impl Into<String>,
+    ) -> Self {
+        self.care_request_record_type = care_request_record_type.into();
+        self
+    }
+    /// Adds to `careRequestRecords`.
+    #[must_use]
+    pub fn with_care_request_records(
+        mut self,
+        care_request_records: impl IntoIterator<Item = CareRequestRecords>,
+    ) -> Self {
+        self.care_request_records.extend(care_request_records);
+        self
+    }
+    /// Sets `careRequestType`.
+    #[must_use]
+    pub fn with_care_request_type(mut self, care_request_type: impl Into<String>) -> Self {
+        self.care_request_type = care_request_type.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isDefaultRecordType`.
+    #[must_use]
+    pub fn with_is_default_record_type(mut self, is_default_record_type: bool) -> Self {
+        self.is_default_record_type = Some(is_default_record_type);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`CareRequestConfiguration`].
 pub(crate) static CARE_REQUEST_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -140,6 +208,22 @@ impl crate::component::MetadataType for CareRequestConfiguration {
 pub struct CareRequestRecords {
     #[serde(rename = "careRequestRecord", default)]
     pub care_request_record: String,
+}
+#[cfg(feature = "builders")]
+impl CareRequestRecords {
+    /// Returns a `CareRequestRecords` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(care_request_record: impl Into<String>) -> Self {
+        Self {
+            care_request_record: care_request_record.into(),
+        }
+    }
+    /// Sets `careRequestRecord`.
+    #[must_use]
+    pub fn with_care_request_record(mut self, care_request_record: impl Into<String>) -> Self {
+        self.care_request_record = care_request_record.into();
+        self
+    }
 }
 /// The descriptor of [`CareRequestRecords`].
 pub(crate) static CARE_REQUEST_RECORDS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

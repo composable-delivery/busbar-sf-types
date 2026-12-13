@@ -222,6 +222,62 @@ pub struct RecordActionDefaultItem {
     #[serde(rename = "type")]
     pub r#type: RecordActionType,
 }
+#[cfg(feature = "builders")]
+impl RecordActionDefaultItem {
+    /// Returns a `RecordActionDefaultItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        action: impl Into<String>,
+        pinned: PinnedAction,
+        position: i32,
+        r#type: RecordActionType,
+    ) -> Self {
+        Self {
+            action: action.into(),
+            is_mandatory: None,
+            is_ui_remove_hidden: None,
+            pinned,
+            position,
+            r#type,
+        }
+    }
+    /// Sets `action`.
+    #[must_use]
+    pub fn with_action(mut self, action: impl Into<String>) -> Self {
+        self.action = action.into();
+        self
+    }
+    /// Sets `isMandatory`.
+    #[must_use]
+    pub fn with_is_mandatory(mut self, is_mandatory: bool) -> Self {
+        self.is_mandatory = Some(is_mandatory);
+        self
+    }
+    /// Sets `isUiRemoveHidden`.
+    #[must_use]
+    pub fn with_is_ui_remove_hidden(mut self, is_ui_remove_hidden: bool) -> Self {
+        self.is_ui_remove_hidden = Some(is_ui_remove_hidden);
+        self
+    }
+    /// Sets `pinned`.
+    #[must_use]
+    pub fn with_pinned(mut self, pinned: PinnedAction) -> Self {
+        self.pinned = pinned;
+        self
+    }
+    /// Sets `position`.
+    #[must_use]
+    pub fn with_position(mut self, position: i32) -> Self {
+        self.position = position;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: RecordActionType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`RecordActionDefaultItem`].
 pub(crate) static RECORD_ACTION_DEFAULT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -362,6 +418,101 @@ pub struct RecordActionDeployment {
     pub recommendation: Option<RecordActionRecommendation>,
     #[serde(rename = "selectableItems", default)]
     pub selectable_items: Vec<RecordActionSelectableItem>,
+}
+#[cfg(feature = "builders")]
+impl RecordActionDeployment {
+    /// Returns a `RecordActionDeployment` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            channel_configurations: Vec::new(),
+            component_name: None,
+            deployment_contexts: Vec::new(),
+            has_components: None,
+            has_guided_actions: None,
+            has_omniscripts: None,
+            has_recommendations: None,
+            master_label: master_label.into(),
+            recommendation: None,
+            selectable_items: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `channelConfigurations`.
+    #[must_use]
+    pub fn with_channel_configurations(
+        mut self,
+        channel_configurations: impl IntoIterator<Item = RecordActionDeploymentChannel>,
+    ) -> Self {
+        self.channel_configurations.extend(channel_configurations);
+        self
+    }
+    /// Sets `componentName`.
+    #[must_use]
+    pub fn with_component_name(mut self, component_name: ComponentName) -> Self {
+        self.component_name = Some(component_name);
+        self
+    }
+    /// Adds to `deploymentContexts`.
+    #[must_use]
+    pub fn with_deployment_contexts(
+        mut self,
+        deployment_contexts: impl IntoIterator<Item = RecordActionDeploymentContext>,
+    ) -> Self {
+        self.deployment_contexts.extend(deployment_contexts);
+        self
+    }
+    /// Sets `hasComponents`.
+    #[must_use]
+    pub fn with_has_components(mut self, has_components: bool) -> Self {
+        self.has_components = Some(has_components);
+        self
+    }
+    /// Sets `hasGuidedActions`.
+    #[must_use]
+    pub fn with_has_guided_actions(mut self, has_guided_actions: bool) -> Self {
+        self.has_guided_actions = Some(has_guided_actions);
+        self
+    }
+    /// Sets `hasOmniscripts`.
+    #[must_use]
+    pub fn with_has_omniscripts(mut self, has_omniscripts: bool) -> Self {
+        self.has_omniscripts = Some(has_omniscripts);
+        self
+    }
+    /// Sets `hasRecommendations`.
+    #[must_use]
+    pub fn with_has_recommendations(mut self, has_recommendations: bool) -> Self {
+        self.has_recommendations = Some(has_recommendations);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `recommendation`.
+    #[must_use]
+    pub fn with_recommendation(mut self, recommendation: RecordActionRecommendation) -> Self {
+        self.recommendation = Some(recommendation);
+        self
+    }
+    /// Adds to `selectableItems`.
+    #[must_use]
+    pub fn with_selectable_items(
+        mut self,
+        selectable_items: impl IntoIterator<Item = RecordActionSelectableItem>,
+    ) -> Self {
+        self.selectable_items.extend(selectable_items);
+        self
+    }
 }
 /// The descriptor of [`RecordActionDeployment`].
 pub(crate) static RECORD_ACTION_DEPLOYMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -526,6 +677,39 @@ pub struct RecordActionDeploymentChannel {
     )]
     pub is_autopop_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl RecordActionDeploymentChannel {
+    /// Returns a `RecordActionDeploymentChannel` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(channel: ChannelSource) -> Self {
+        Self {
+            channel,
+            channel_items: Vec::new(),
+            is_autopop_enabled: None,
+        }
+    }
+    /// Sets `channel`.
+    #[must_use]
+    pub fn with_channel(mut self, channel: ChannelSource) -> Self {
+        self.channel = channel;
+        self
+    }
+    /// Adds to `channelItems`.
+    #[must_use]
+    pub fn with_channel_items(
+        mut self,
+        channel_items: impl IntoIterator<Item = RecordActionDefaultItem>,
+    ) -> Self {
+        self.channel_items.extend(channel_items);
+        self
+    }
+    /// Sets `isAutopopEnabled`.
+    #[must_use]
+    pub fn with_is_autopop_enabled(mut self, is_autopop_enabled: bool) -> Self {
+        self.is_autopop_enabled = Some(is_autopop_enabled);
+        self
+    }
+}
 /// The descriptor of [`RecordActionDeploymentChannel`].
 pub(crate) static RECORD_ACTION_DEPLOYMENT_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -590,6 +774,32 @@ pub struct RecordActionDeploymentContext {
     )]
     pub recommendation_strategy: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl RecordActionDeploymentContext {
+    /// Returns a `RecordActionDeploymentContext` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(entity_name: impl Into<String>) -> Self {
+        Self {
+            entity_name: entity_name.into(),
+            recommendation_strategy: None,
+        }
+    }
+    /// Sets `entityName`.
+    #[must_use]
+    pub fn with_entity_name(mut self, entity_name: impl Into<String>) -> Self {
+        self.entity_name = entity_name.into();
+        self
+    }
+    /// Sets `recommendationStrategy`.
+    #[must_use]
+    pub fn with_recommendation_strategy(
+        mut self,
+        recommendation_strategy: impl Into<String>,
+    ) -> Self {
+        self.recommendation_strategy = Some(recommendation_strategy.into());
+        self
+    }
+}
 /// The descriptor of [`RecordActionDeploymentContext`].
 pub(crate) static RECORD_ACTION_DEPLOYMENT_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -652,6 +862,67 @@ pub struct RecordActionRecommendation {
     pub max_display_recommendations: i32,
     #[serde(rename = "shouldLaunchActionOnReject", default)]
     pub should_launch_action_on_reject: bool,
+}
+#[cfg(feature = "builders")]
+impl RecordActionRecommendation {
+    /// Returns a `RecordActionRecommendation` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(max_display_recommendations: i32) -> Self {
+        Self {
+            default_strategy: None,
+            has_description: false,
+            has_image: false,
+            has_reject_action: false,
+            has_title: false,
+            max_display_recommendations,
+            should_launch_action_on_reject: false,
+        }
+    }
+    /// Sets `defaultStrategy`.
+    #[must_use]
+    pub fn with_default_strategy(mut self, default_strategy: impl Into<String>) -> Self {
+        self.default_strategy = Some(default_strategy.into());
+        self
+    }
+    /// Sets `hasDescription`.
+    #[must_use]
+    pub fn with_has_description(mut self, has_description: bool) -> Self {
+        self.has_description = has_description;
+        self
+    }
+    /// Sets `hasImage`.
+    #[must_use]
+    pub fn with_has_image(mut self, has_image: bool) -> Self {
+        self.has_image = has_image;
+        self
+    }
+    /// Sets `hasRejectAction`.
+    #[must_use]
+    pub fn with_has_reject_action(mut self, has_reject_action: bool) -> Self {
+        self.has_reject_action = has_reject_action;
+        self
+    }
+    /// Sets `hasTitle`.
+    #[must_use]
+    pub fn with_has_title(mut self, has_title: bool) -> Self {
+        self.has_title = has_title;
+        self
+    }
+    /// Sets `maxDisplayRecommendations`.
+    #[must_use]
+    pub fn with_max_display_recommendations(mut self, max_display_recommendations: i32) -> Self {
+        self.max_display_recommendations = max_display_recommendations;
+        self
+    }
+    /// Sets `shouldLaunchActionOnReject`.
+    #[must_use]
+    pub fn with_should_launch_action_on_reject(
+        mut self,
+        should_launch_action_on_reject: bool,
+    ) -> Self {
+        self.should_launch_action_on_reject = should_launch_action_on_reject;
+        self
+    }
 }
 /// The descriptor of [`RecordActionRecommendation`].
 pub(crate) static RECORD_ACTION_RECOMMENDATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -768,6 +1039,43 @@ pub struct RecordActionSelectableItem {
     pub is_frequent_action: Option<bool>,
     #[serde(rename = "type")]
     pub r#type: RecordActionType,
+}
+#[cfg(feature = "builders")]
+impl RecordActionSelectableItem {
+    /// Returns a `RecordActionSelectableItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(action: impl Into<String>, r#type: RecordActionType) -> Self {
+        Self {
+            action: action.into(),
+            frequent_action_sequence_nbr: None,
+            is_frequent_action: None,
+            r#type,
+        }
+    }
+    /// Sets `action`.
+    #[must_use]
+    pub fn with_action(mut self, action: impl Into<String>) -> Self {
+        self.action = action.into();
+        self
+    }
+    /// Sets `frequentActionSequenceNbr`.
+    #[must_use]
+    pub fn with_frequent_action_sequence_nbr(mut self, frequent_action_sequence_nbr: i32) -> Self {
+        self.frequent_action_sequence_nbr = Some(frequent_action_sequence_nbr);
+        self
+    }
+    /// Sets `isFrequentAction`.
+    #[must_use]
+    pub fn with_is_frequent_action(mut self, is_frequent_action: bool) -> Self {
+        self.is_frequent_action = Some(is_frequent_action);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: RecordActionType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`RecordActionSelectableItem`].
 pub(crate) static RECORD_ACTION_SELECTABLE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =

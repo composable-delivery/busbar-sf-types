@@ -13,6 +13,26 @@ pub struct Web3Settings {
     )]
     pub enable_multisig: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl Web3Settings {
+    /// Returns a `Web3Settings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableMultisig`.
+    #[must_use]
+    pub fn with_enable_multisig(mut self, enable_multisig: bool) -> Self {
+        self.enable_multisig = Some(enable_multisig);
+        self
+    }
+}
 /// The descriptor of [`Web3Settings`].
 pub(crate) static WEB_3_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

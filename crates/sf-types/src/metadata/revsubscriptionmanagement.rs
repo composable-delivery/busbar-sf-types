@@ -16,6 +16,26 @@ pub struct CollectionsDashboardSettings {
     )]
     pub enable_collections_dashboard: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl CollectionsDashboardSettings {
+    /// Returns a `CollectionsDashboardSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCollectionsDashboard`.
+    #[must_use]
+    pub fn with_enable_collections_dashboard(mut self, enable_collections_dashboard: bool) -> Self {
+        self.enable_collections_dashboard = Some(enable_collections_dashboard);
+        self
+    }
+}
 /// The descriptor of [`CollectionsDashboardSettings`].
 pub(crate) static COLLECTIONS_DASHBOARD_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -82,6 +102,26 @@ pub struct IncludeEstTaxInQuoteSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_quote_estimated_tax: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl IncludeEstTaxInQuoteSettings {
+    /// Returns a `IncludeEstTaxInQuoteSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableQuoteEstimatedTax`.
+    #[must_use]
+    pub fn with_enable_quote_estimated_tax(mut self, enable_quote_estimated_tax: bool) -> Self {
+        self.enable_quote_estimated_tax = Some(enable_quote_estimated_tax);
+        self
+    }
 }
 /// The descriptor of [`IncludeEstTaxInQuoteSettings`].
 pub(crate) static INCLUDE_EST_TAX_IN_QUOTE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -152,6 +192,29 @@ pub struct InvLatePymntRiskCalcSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_inv_late_pymnt_risk_calc: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl InvLatePymntRiskCalcSettings {
+    /// Returns a `InvLatePymntRiskCalcSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableInvLatePymntRiskCalc`.
+    #[must_use]
+    pub fn with_enable_inv_late_pymnt_risk_calc(
+        mut self,
+        enable_inv_late_pymnt_risk_calc: bool,
+    ) -> Self {
+        self.enable_inv_late_pymnt_risk_calc = Some(enable_inv_late_pymnt_risk_calc);
+        self
+    }
 }
 /// The descriptor of [`InvLatePymntRiskCalcSettings`].
 pub(crate) static INV_LATE_PYMNT_RISK_CALC_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

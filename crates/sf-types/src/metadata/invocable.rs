@@ -48,6 +48,78 @@ pub struct EmpSvcInvocableActionDef {
     )]
     pub status: Option<EmployeeUseCaseStatus>,
 }
+#[cfg(feature = "builders")]
+impl EmpSvcInvocableActionDef {
+    /// Returns a `EmpSvcInvocableActionDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            apex_input: None,
+            apex_output: None,
+            description: None,
+            developer_name: None,
+            master_label: master_label.into(),
+            relative_endpoint_url: None,
+            request_method: None,
+            status: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `apexInput`.
+    #[must_use]
+    pub fn with_apex_input(mut self, apex_input: impl Into<String>) -> Self {
+        self.apex_input = Some(apex_input.into());
+        self
+    }
+    /// Sets `apexOutput`.
+    #[must_use]
+    pub fn with_apex_output(mut self, apex_output: impl Into<String>) -> Self {
+        self.apex_output = Some(apex_output.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = Some(developer_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `relativeEndpointUrl`.
+    #[must_use]
+    pub fn with_relative_endpoint_url(mut self, relative_endpoint_url: impl Into<String>) -> Self {
+        self.relative_endpoint_url = Some(relative_endpoint_url.into());
+        self
+    }
+    /// Sets `requestMethod`.
+    #[must_use]
+    pub fn with_request_method(mut self, request_method: EmployeeUseCaseMethod) -> Self {
+        self.request_method = Some(request_method);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: EmployeeUseCaseStatus) -> Self {
+        self.status = Some(status);
+        self
+    }
+}
 /// The descriptor of [`EmpSvcInvocableActionDef`].
 pub(crate) static EMP_SVC_INVOCABLE_ACTION_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -471,6 +543,29 @@ pub struct InvocableActionExtension {
     #[serde(rename = "targets", default)]
     pub targets: Vec<InvocableActionExtensionTarget>,
 }
+#[cfg(feature = "builders")]
+impl InvocableActionExtension {
+    /// Returns a `InvocableActionExtension` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `targets`.
+    #[must_use]
+    pub fn with_targets(
+        mut self,
+        targets: impl IntoIterator<Item = InvocableActionExtensionTarget>,
+    ) -> Self {
+        self.targets.extend(targets);
+        self
+    }
+}
 /// The descriptor of [`InvocableActionExtension`].
 pub(crate) static INVOCABLE_ACTION_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -529,6 +624,39 @@ pub struct InvocableActionExtensionTarget {
     pub target_name: String,
     #[serde(rename = "targetType")]
     pub target_type: InvocableActionExtTargetType,
+}
+#[cfg(feature = "builders")]
+impl InvocableActionExtensionTarget {
+    /// Returns a `InvocableActionExtensionTarget` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(target_name: impl Into<String>, target_type: InvocableActionExtTargetType) -> Self {
+        Self {
+            attributes: Vec::new(),
+            target_name: target_name.into(),
+            target_type,
+        }
+    }
+    /// Adds to `attributes`.
+    #[must_use]
+    pub fn with_attributes(
+        mut self,
+        attributes: impl IntoIterator<Item = InvocableActionExtensionTargetAttribute>,
+    ) -> Self {
+        self.attributes.extend(attributes);
+        self
+    }
+    /// Sets `targetName`.
+    #[must_use]
+    pub fn with_target_name(mut self, target_name: impl Into<String>) -> Self {
+        self.target_name = target_name.into();
+        self
+    }
+    /// Sets `targetType`.
+    #[must_use]
+    pub fn with_target_type(mut self, target_type: InvocableActionExtTargetType) -> Self {
+        self.target_type = target_type;
+        self
+    }
 }
 /// The descriptor of [`InvocableActionExtensionTarget`].
 pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -591,6 +719,40 @@ pub struct InvocableActionExtensionTargetAttribute {
     pub key: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl InvocableActionExtensionTargetAttribute {
+    /// Returns a `InvocableActionExtensionTargetAttribute` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_type: InvocableActionExtAttributeDataType,
+        key: impl Into<String>,
+        value: impl Into<String>,
+    ) -> Self {
+        Self {
+            data_type,
+            key: key.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: InvocableActionExtAttributeDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `key`.
+    #[must_use]
+    pub fn with_key(mut self, key: impl Into<String>) -> Self {
+        self.key = key.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`InvocableActionExtensionTargetAttribute`].
 pub(crate) static INVOCABLE_ACTION_EXTENSION_TARGET_ATTRIBUTE_DESCRIPTOR:

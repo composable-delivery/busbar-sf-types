@@ -266,6 +266,36 @@ pub struct TenantSecurityPlaybookDef {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl TenantSecurityPlaybookDef {
+    /// Returns a `TenantSecurityPlaybookDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(finding_category: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            finding_category: finding_category.into(),
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `findingCategory`.
+    #[must_use]
+    pub fn with_finding_category(mut self, finding_category: impl Into<String>) -> Self {
+        self.finding_category = finding_category.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`TenantSecurityPlaybookDef`].
 pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -349,6 +379,55 @@ pub struct TenantSecurityPlaybookDefStep {
         )
     )]
     pub step_ordinal: crate::Decimal,
+}
+#[cfg(feature = "builders")]
+impl TenantSecurityPlaybookDefStep {
+    /// Returns a `TenantSecurityPlaybookDefStep` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        playbook_def_version: impl Into<String>,
+        step_def_version: impl Into<String>,
+        step_ordinal: crate::Decimal,
+    ) -> Self {
+        Self {
+            full_name: None,
+            label: label.into(),
+            playbook_def_version: playbook_def_version.into(),
+            step_def_version: step_def_version.into(),
+            step_ordinal,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `playbookDefVersion`.
+    #[must_use]
+    pub fn with_playbook_def_version(mut self, playbook_def_version: impl Into<String>) -> Self {
+        self.playbook_def_version = playbook_def_version.into();
+        self
+    }
+    /// Sets `stepDefVersion`.
+    #[must_use]
+    pub fn with_step_def_version(mut self, step_def_version: impl Into<String>) -> Self {
+        self.step_def_version = step_def_version.into();
+        self
+    }
+    /// Sets `stepOrdinal`.
+    #[must_use]
+    pub fn with_step_ordinal(mut self, step_ordinal: crate::Decimal) -> Self {
+        self.step_ordinal = step_ordinal;
+        self
+    }
 }
 /// The descriptor of [`TenantSecurityPlaybookDefStep`].
 pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -456,6 +535,55 @@ pub struct TenantSecurityPlaybookDefVer {
     )]
     pub version_number: crate::Decimal,
 }
+#[cfg(feature = "builders")]
+impl TenantSecurityPlaybookDefVer {
+    /// Returns a `TenantSecurityPlaybookDefVer` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        playbook_def: impl Into<String>,
+        status: PlaybookDefVersionStatus,
+        version_number: crate::Decimal,
+    ) -> Self {
+        Self {
+            full_name: None,
+            label: label.into(),
+            playbook_def: playbook_def.into(),
+            status,
+            version_number,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `playbookDef`.
+    #[must_use]
+    pub fn with_playbook_def(mut self, playbook_def: impl Into<String>) -> Self {
+        self.playbook_def = playbook_def.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: PlaybookDefVersionStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: crate::Decimal) -> Self {
+        self.version_number = version_number;
+        self
+    }
+}
 /// The descriptor of [`TenantSecurityPlaybookDefVer`].
 pub(crate) static TENANT_SECURITY_PLAYBOOK_DEF_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -550,6 +678,36 @@ pub struct TenantSecurityStepDef {
     pub label: String,
     #[serde(rename = "type")]
     pub r#type: StepDefType,
+}
+#[cfg(feature = "builders")]
+impl TenantSecurityStepDef {
+    /// Returns a `TenantSecurityStepDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, r#type: StepDefType) -> Self {
+        Self {
+            full_name: None,
+            label: label.into(),
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: StepDefType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`TenantSecurityStepDef`].
 pub(crate) static TENANT_SECURITY_STEP_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -667,6 +825,101 @@ pub struct TenantSecurityStepDefVer {
         )
     )]
     pub version_number: crate::Decimal,
+}
+#[cfg(feature = "builders")]
+impl TenantSecurityStepDefVer {
+    /// Returns a `TenantSecurityStepDefVer` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        action_type: StepDefActionType,
+        label: impl Into<String>,
+        status: PlaybookDefVersionStatus,
+        step_def: impl Into<String>,
+        version_number: crate::Decimal,
+    ) -> Self {
+        Self {
+            full_name: None,
+            action_type,
+            description: None,
+            display_text: None,
+            flow_api_name: None,
+            flow_input_parameters: None,
+            label: label.into(),
+            standard_action_type: None,
+            status,
+            step_def: step_def.into(),
+            version_number,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: StepDefActionType) -> Self {
+        self.action_type = action_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `displayText`.
+    #[must_use]
+    pub fn with_display_text(mut self, display_text: impl Into<String>) -> Self {
+        self.display_text = Some(display_text.into());
+        self
+    }
+    /// Sets `flowApiName`.
+    #[must_use]
+    pub fn with_flow_api_name(mut self, flow_api_name: impl Into<String>) -> Self {
+        self.flow_api_name = Some(flow_api_name.into());
+        self
+    }
+    /// Sets `flowInputParameters`.
+    #[must_use]
+    pub fn with_flow_input_parameters(mut self, flow_input_parameters: impl Into<String>) -> Self {
+        self.flow_input_parameters = Some(flow_input_parameters.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `standardActionType`.
+    #[must_use]
+    pub fn with_standard_action_type(
+        mut self,
+        standard_action_type: StepStandardActionType,
+    ) -> Self {
+        self.standard_action_type = Some(standard_action_type);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: PlaybookDefVersionStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `stepDef`.
+    #[must_use]
+    pub fn with_step_def(mut self, step_def: impl Into<String>) -> Self {
+        self.step_def = step_def.into();
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: crate::Decimal) -> Self {
+        self.version_number = version_number;
+        self
+    }
 }
 /// The descriptor of [`TenantSecurityStepDefVer`].
 pub(crate) static TENANT_SECURITY_STEP_DEF_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =

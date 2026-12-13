@@ -175,6 +175,57 @@ pub struct ServiceAISetupDefinition {
     )]
     pub supported_languages: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ServiceAISetupDefinition {
+    /// Returns a `ServiceAISetupDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        app_source_type: crate::common::ApplicationSourceType,
+        name: impl Into<String>,
+        setup_status: ServiceAISetupDefStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            app_source_type,
+            name: name.into(),
+            setup_status,
+            supported_languages: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `appSourceType`.
+    #[must_use]
+    pub fn with_app_source_type(
+        mut self,
+        app_source_type: crate::common::ApplicationSourceType,
+    ) -> Self {
+        self.app_source_type = app_source_type;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `setupStatus`.
+    #[must_use]
+    pub fn with_setup_status(mut self, setup_status: ServiceAISetupDefStatus) -> Self {
+        self.setup_status = setup_status;
+        self
+    }
+    /// Sets `supportedLanguages`.
+    #[must_use]
+    pub fn with_supported_languages(mut self, supported_languages: impl Into<String>) -> Self {
+        self.supported_languages = Some(supported_languages.into());
+        self
+    }
+}
 /// The descriptor of [`ServiceAISetupDefinition`].
 pub(crate) static SERVICE_AI_SETUP_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -277,6 +328,71 @@ pub struct ServiceAISetupField {
     pub name: String,
     #[serde(rename = "setupDefinition", default)]
     pub setup_definition: String,
+}
+#[cfg(feature = "builders")]
+impl ServiceAISetupField {
+    /// Returns a `ServiceAISetupField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        entity: impl Into<String>,
+        field: impl Into<String>,
+        field_mapping_type: ServiceAISetupFieldType,
+        field_position: i32,
+        name: impl Into<String>,
+        setup_definition: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            entity: entity.into(),
+            field: field.into(),
+            field_mapping_type,
+            field_position,
+            name: name.into(),
+            setup_definition: setup_definition.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `entity`.
+    #[must_use]
+    pub fn with_entity(mut self, entity: impl Into<String>) -> Self {
+        self.entity = entity.into();
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `fieldMappingType`.
+    #[must_use]
+    pub fn with_field_mapping_type(mut self, field_mapping_type: ServiceAISetupFieldType) -> Self {
+        self.field_mapping_type = field_mapping_type;
+        self
+    }
+    /// Sets `fieldPosition`.
+    #[must_use]
+    pub fn with_field_position(mut self, field_position: i32) -> Self {
+        self.field_position = field_position;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `setupDefinition`.
+    #[must_use]
+    pub fn with_setup_definition(mut self, setup_definition: impl Into<String>) -> Self {
+        self.setup_definition = setup_definition.into();
+        self
+    }
 }
 /// The descriptor of [`ServiceAISetupField`].
 pub(crate) static SERVICE_AI_SETUP_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -576,6 +692,170 @@ pub struct ServiceChannel {
     )]
     pub status_field: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ServiceChannel {
+    /// Returns a `ServiceChannel` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, related_entity_type: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            acw_extension_duration: None,
+            after_convo_work_max_time: None,
+            capacity_model: None,
+            does_check_cap_on_owner_change: None,
+            does_check_cap_on_status_change: None,
+            does_minimize_widget_on_accept: None,
+            has_acw_extension_enabled: None,
+            has_after_convo_work_timer: None,
+            has_auto_accept_enabled: None,
+            interaction_component: None,
+            is_interruptible: None,
+            label: label.into(),
+            max_extensions: None,
+            related_entity_type: related_entity_type.into(),
+            secondary_routing_priority_field: None,
+            service_channel_field_priorities: Vec::new(),
+            service_channel_status_field_mappings: Vec::new(),
+            status_field: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `acwExtensionDuration`.
+    #[must_use]
+    pub fn with_acw_extension_duration(mut self, acw_extension_duration: i32) -> Self {
+        self.acw_extension_duration = Some(acw_extension_duration);
+        self
+    }
+    /// Sets `afterConvoWorkMaxTime`.
+    #[must_use]
+    pub fn with_after_convo_work_max_time(mut self, after_convo_work_max_time: i32) -> Self {
+        self.after_convo_work_max_time = Some(after_convo_work_max_time);
+        self
+    }
+    /// Sets `capacityModel`.
+    #[must_use]
+    pub fn with_capacity_model(mut self, capacity_model: CapacityModel) -> Self {
+        self.capacity_model = Some(capacity_model);
+        self
+    }
+    /// Sets `doesCheckCapOnOwnerChange`.
+    #[must_use]
+    pub fn with_does_check_cap_on_owner_change(
+        mut self,
+        does_check_cap_on_owner_change: bool,
+    ) -> Self {
+        self.does_check_cap_on_owner_change = Some(does_check_cap_on_owner_change);
+        self
+    }
+    /// Sets `doesCheckCapOnStatusChange`.
+    #[must_use]
+    pub fn with_does_check_cap_on_status_change(
+        mut self,
+        does_check_cap_on_status_change: bool,
+    ) -> Self {
+        self.does_check_cap_on_status_change = Some(does_check_cap_on_status_change);
+        self
+    }
+    /// Sets `doesMinimizeWidgetOnAccept`.
+    #[must_use]
+    pub fn with_does_minimize_widget_on_accept(
+        mut self,
+        does_minimize_widget_on_accept: bool,
+    ) -> Self {
+        self.does_minimize_widget_on_accept = Some(does_minimize_widget_on_accept);
+        self
+    }
+    /// Sets `hasAcwExtensionEnabled`.
+    #[must_use]
+    pub fn with_has_acw_extension_enabled(mut self, has_acw_extension_enabled: bool) -> Self {
+        self.has_acw_extension_enabled = Some(has_acw_extension_enabled);
+        self
+    }
+    /// Sets `hasAfterConvoWorkTimer`.
+    #[must_use]
+    pub fn with_has_after_convo_work_timer(mut self, has_after_convo_work_timer: bool) -> Self {
+        self.has_after_convo_work_timer = Some(has_after_convo_work_timer);
+        self
+    }
+    /// Sets `hasAutoAcceptEnabled`.
+    #[must_use]
+    pub fn with_has_auto_accept_enabled(mut self, has_auto_accept_enabled: bool) -> Self {
+        self.has_auto_accept_enabled = Some(has_auto_accept_enabled);
+        self
+    }
+    /// Sets `interactionComponent`.
+    #[must_use]
+    pub fn with_interaction_component(mut self, interaction_component: impl Into<String>) -> Self {
+        self.interaction_component = Some(interaction_component.into());
+        self
+    }
+    /// Sets `isInterruptible`.
+    #[must_use]
+    pub fn with_is_interruptible(mut self, is_interruptible: bool) -> Self {
+        self.is_interruptible = Some(is_interruptible);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `maxExtensions`.
+    #[must_use]
+    pub fn with_max_extensions(mut self, max_extensions: impl Into<String>) -> Self {
+        self.max_extensions = Some(max_extensions.into());
+        self
+    }
+    /// Sets `relatedEntityType`.
+    #[must_use]
+    pub fn with_related_entity_type(mut self, related_entity_type: impl Into<String>) -> Self {
+        self.related_entity_type = related_entity_type.into();
+        self
+    }
+    /// Sets `secondaryRoutingPriorityField`.
+    #[must_use]
+    pub fn with_secondary_routing_priority_field(
+        mut self,
+        secondary_routing_priority_field: impl Into<String>,
+    ) -> Self {
+        self.secondary_routing_priority_field = Some(secondary_routing_priority_field.into());
+        self
+    }
+    /// Adds to `serviceChannelFieldPriorities`.
+    #[must_use]
+    pub fn with_service_channel_field_priorities(
+        mut self,
+        service_channel_field_priorities: impl IntoIterator<Item = ServiceChannelFieldPriority>,
+    ) -> Self {
+        self.service_channel_field_priorities
+            .extend(service_channel_field_priorities);
+        self
+    }
+    /// Adds to `serviceChannelStatusFieldMappings`.
+    #[must_use]
+    pub fn with_service_channel_status_field_mappings(
+        mut self,
+        service_channel_status_field_mappings: impl IntoIterator<
+            Item = ServiceChannelStatusFieldMapping,
+        >,
+    ) -> Self {
+        self.service_channel_status_field_mappings
+            .extend(service_channel_status_field_mappings);
+        self
+    }
+    /// Sets `statusField`.
+    #[must_use]
+    pub fn with_status_field(mut self, status_field: impl Into<String>) -> Self {
+        self.status_field = Some(status_field.into());
+        self
+    }
+}
 /// The descriptor of [`ServiceChannel`].
 pub(crate) static SERVICE_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -815,6 +1095,29 @@ pub struct ServiceChannelFieldPriority {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl ServiceChannelFieldPriority {
+    /// Returns a `ServiceChannelFieldPriority` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(priority: i32, value: impl Into<String>) -> Self {
+        Self {
+            priority,
+            value: value.into(),
+        }
+    }
+    /// Sets `priority`.
+    #[must_use]
+    pub fn with_priority(mut self, priority: i32) -> Self {
+        self.priority = priority;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`ServiceChannelFieldPriority`].
 pub(crate) static SERVICE_CHANNEL_FIELD_PRIORITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -860,6 +1163,20 @@ pub struct ServiceChannelStatus {
     #[serde(rename = "channel", default)]
     pub channel: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl ServiceChannelStatus {
+    /// Returns a `ServiceChannelStatus` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `channel`.
+    #[must_use]
+    pub fn with_channel(mut self, channel: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.channel.extend(channel.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`ServiceChannelStatus`].
 pub(crate) static SERVICE_CHANNEL_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -893,6 +1210,29 @@ pub struct ServiceChannelStatusFieldMapping {
     pub r#type: StatusFieldMappingType,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl ServiceChannelStatusFieldMapping {
+    /// Returns a `ServiceChannelStatusFieldMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: StatusFieldMappingType, value: impl Into<String>) -> Self {
+        Self {
+            r#type,
+            value: value.into(),
+        }
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: StatusFieldMappingType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`ServiceChannelStatusFieldMapping`].
 pub(crate) static SERVICE_CHANNEL_STATUS_FIELD_MAPPING_DESCRIPTOR:
@@ -945,6 +1285,36 @@ pub struct ServicePresenceStatus {
     pub channels: Option<ServiceChannelStatus>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl ServicePresenceStatus {
+    /// Returns a `ServicePresenceStatus` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            channels: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `channels`.
+    #[must_use]
+    pub fn with_channels(mut self, channels: ServiceChannelStatus) -> Self {
+        self.channels = Some(channels);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`ServicePresenceStatus`].
 pub(crate) static SERVICE_PRESENCE_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

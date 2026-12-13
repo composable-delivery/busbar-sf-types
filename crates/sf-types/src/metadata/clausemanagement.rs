@@ -26,6 +26,50 @@ pub struct ClauseCatgConfiguration {
     #[serde(rename = "usageType")]
     pub usage_type: ClmCategoryUsageType,
 }
+#[cfg(feature = "builders")]
+impl ClauseCatgConfiguration {
+    /// Returns a `ClauseCatgConfiguration` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, usage_type: ClmCategoryUsageType) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            usage_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: ClmCategoryUsageType) -> Self {
+        self.usage_type = usage_type;
+        self
+    }
+}
 /// The descriptor of [`ClauseCatgConfiguration`].
 pub(crate) static CLAUSE_CATG_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

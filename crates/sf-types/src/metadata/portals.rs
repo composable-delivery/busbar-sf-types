@@ -139,6 +139,213 @@ pub struct Portal {
     #[serde(rename = "type")]
     pub r#type: PortalType,
 }
+#[cfg(feature = "builders")]
+impl Portal {
+    /// Returns a `Portal` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        email_sender_address: impl Into<String>,
+        email_sender_name: impl Into<String>,
+        r#type: PortalType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            active: false,
+            admin: None,
+            default_language: None,
+            description: None,
+            email_sender_address: email_sender_address.into(),
+            email_sender_name: email_sender_name.into(),
+            enable_self_close_case: None,
+            footer_document: None,
+            forgot_pass_template: None,
+            header_document: None,
+            is_self_registration_activated: None,
+            login_header_document: None,
+            logo_document: None,
+            logout_url: None,
+            new_comment_template: None,
+            new_pass_template: None,
+            new_user_template: None,
+            owner_notify_template: None,
+            self_reg_new_user_url: None,
+            self_reg_user_default_profile: None,
+            self_reg_user_default_role: None,
+            self_reg_user_template: None,
+            show_action_confirmation: None,
+            stylesheet_document: None,
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `admin`.
+    #[must_use]
+    pub fn with_admin(mut self, admin: impl Into<String>) -> Self {
+        self.admin = Some(admin.into());
+        self
+    }
+    /// Sets `defaultLanguage`.
+    #[must_use]
+    pub fn with_default_language(mut self, default_language: impl Into<String>) -> Self {
+        self.default_language = Some(default_language.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `emailSenderAddress`.
+    #[must_use]
+    pub fn with_email_sender_address(mut self, email_sender_address: impl Into<String>) -> Self {
+        self.email_sender_address = email_sender_address.into();
+        self
+    }
+    /// Sets `emailSenderName`.
+    #[must_use]
+    pub fn with_email_sender_name(mut self, email_sender_name: impl Into<String>) -> Self {
+        self.email_sender_name = email_sender_name.into();
+        self
+    }
+    /// Sets `enableSelfCloseCase`.
+    #[must_use]
+    pub fn with_enable_self_close_case(mut self, enable_self_close_case: bool) -> Self {
+        self.enable_self_close_case = Some(enable_self_close_case);
+        self
+    }
+    /// Sets `footerDocument`.
+    #[must_use]
+    pub fn with_footer_document(mut self, footer_document: impl Into<String>) -> Self {
+        self.footer_document = Some(footer_document.into());
+        self
+    }
+    /// Sets `forgotPassTemplate`.
+    #[must_use]
+    pub fn with_forgot_pass_template(mut self, forgot_pass_template: impl Into<String>) -> Self {
+        self.forgot_pass_template = Some(forgot_pass_template.into());
+        self
+    }
+    /// Sets `headerDocument`.
+    #[must_use]
+    pub fn with_header_document(mut self, header_document: impl Into<String>) -> Self {
+        self.header_document = Some(header_document.into());
+        self
+    }
+    /// Sets `isSelfRegistrationActivated`.
+    #[must_use]
+    pub fn with_is_self_registration_activated(
+        mut self,
+        is_self_registration_activated: bool,
+    ) -> Self {
+        self.is_self_registration_activated = Some(is_self_registration_activated);
+        self
+    }
+    /// Sets `loginHeaderDocument`.
+    #[must_use]
+    pub fn with_login_header_document(mut self, login_header_document: impl Into<String>) -> Self {
+        self.login_header_document = Some(login_header_document.into());
+        self
+    }
+    /// Sets `logoDocument`.
+    #[must_use]
+    pub fn with_logo_document(mut self, logo_document: impl Into<String>) -> Self {
+        self.logo_document = Some(logo_document.into());
+        self
+    }
+    /// Sets `logoutUrl`.
+    #[must_use]
+    pub fn with_logout_url(mut self, logout_url: impl Into<String>) -> Self {
+        self.logout_url = Some(logout_url.into());
+        self
+    }
+    /// Sets `newCommentTemplate`.
+    #[must_use]
+    pub fn with_new_comment_template(mut self, new_comment_template: impl Into<String>) -> Self {
+        self.new_comment_template = Some(new_comment_template.into());
+        self
+    }
+    /// Sets `newPassTemplate`.
+    #[must_use]
+    pub fn with_new_pass_template(mut self, new_pass_template: impl Into<String>) -> Self {
+        self.new_pass_template = Some(new_pass_template.into());
+        self
+    }
+    /// Sets `newUserTemplate`.
+    #[must_use]
+    pub fn with_new_user_template(mut self, new_user_template: impl Into<String>) -> Self {
+        self.new_user_template = Some(new_user_template.into());
+        self
+    }
+    /// Sets `ownerNotifyTemplate`.
+    #[must_use]
+    pub fn with_owner_notify_template(mut self, owner_notify_template: impl Into<String>) -> Self {
+        self.owner_notify_template = Some(owner_notify_template.into());
+        self
+    }
+    /// Sets `selfRegNewUserUrl`.
+    #[must_use]
+    pub fn with_self_reg_new_user_url(mut self, self_reg_new_user_url: impl Into<String>) -> Self {
+        self.self_reg_new_user_url = Some(self_reg_new_user_url.into());
+        self
+    }
+    /// Sets `selfRegUserDefaultProfile`.
+    #[must_use]
+    pub fn with_self_reg_user_default_profile(
+        mut self,
+        self_reg_user_default_profile: impl Into<String>,
+    ) -> Self {
+        self.self_reg_user_default_profile = Some(self_reg_user_default_profile.into());
+        self
+    }
+    /// Sets `selfRegUserDefaultRole`.
+    #[must_use]
+    pub fn with_self_reg_user_default_role(
+        mut self,
+        self_reg_user_default_role: PortalRoles,
+    ) -> Self {
+        self.self_reg_user_default_role = Some(self_reg_user_default_role);
+        self
+    }
+    /// Sets `selfRegUserTemplate`.
+    #[must_use]
+    pub fn with_self_reg_user_template(
+        mut self,
+        self_reg_user_template: impl Into<String>,
+    ) -> Self {
+        self.self_reg_user_template = Some(self_reg_user_template.into());
+        self
+    }
+    /// Sets `showActionConfirmation`.
+    #[must_use]
+    pub fn with_show_action_confirmation(mut self, show_action_confirmation: bool) -> Self {
+        self.show_action_confirmation = Some(show_action_confirmation);
+        self
+    }
+    /// Sets `stylesheetDocument`.
+    #[must_use]
+    pub fn with_stylesheet_document(mut self, stylesheet_document: impl Into<String>) -> Self {
+        self.stylesheet_document = Some(stylesheet_document.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: PortalType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`Portal`].
 pub(crate) static PORTAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

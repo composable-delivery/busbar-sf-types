@@ -14,6 +14,55 @@ pub struct ProductAttrDisplayConfig {
     #[serde(rename = "status", default)]
     pub status: String,
 }
+#[cfg(feature = "builders")]
+impl ProductAttrDisplayConfig {
+    /// Returns a `ProductAttrDisplayConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_type: impl Into<String>,
+        display_type: impl Into<String>,
+        master_label: impl Into<String>,
+        status: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            data_type: data_type.into(),
+            display_type: display_type.into(),
+            master_label: master_label.into(),
+            status: status.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: impl Into<String>) -> Self {
+        self.data_type = data_type.into();
+        self
+    }
+    /// Sets `displayType`.
+    #[must_use]
+    pub fn with_display_type(mut self, display_type: impl Into<String>) -> Self {
+        self.display_type = display_type.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+}
 /// The descriptor of [`ProductAttrDisplayConfig`].
 pub(crate) static PRODUCT_ATTR_DISPLAY_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

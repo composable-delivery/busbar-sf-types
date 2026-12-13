@@ -63,6 +63,140 @@ pub struct ActionPlanTemplate {
     #[serde(rename = "uniqueName", default)]
     pub unique_name: String,
 }
+#[cfg(feature = "builders")]
+impl ActionPlanTemplate {
+    /// Returns a `ActionPlanTemplate` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        name: impl Into<String>,
+        target_entity_type: impl Into<String>,
+        unique_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            action_plan_template_item: Vec::new(),
+            action_plan_template_item_dependencies: Vec::new(),
+            action_plan_type: None,
+            category: None,
+            description: None,
+            estimated_completion_days: None,
+            file_based_template_path: None,
+            is_ad_hoc_item_creation_enabled: false,
+            name: name.into(),
+            source_type: None,
+            status: None,
+            subcategory: None,
+            target_entity_type: target_entity_type.into(),
+            unique_name: unique_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `actionPlanTemplateItem`.
+    #[must_use]
+    pub fn with_action_plan_template_item(
+        mut self,
+        action_plan_template_item: impl IntoIterator<Item = ActionPlanTemplateItem>,
+    ) -> Self {
+        self.action_plan_template_item
+            .extend(action_plan_template_item);
+        self
+    }
+    /// Adds to `actionPlanTemplateItemDependencies`.
+    #[must_use]
+    pub fn with_action_plan_template_item_dependencies(
+        mut self,
+        action_plan_template_item_dependencies: impl IntoIterator<
+            Item = ActionPlanTemplateItemDependency,
+        >,
+    ) -> Self {
+        self.action_plan_template_item_dependencies
+            .extend(action_plan_template_item_dependencies);
+        self
+    }
+    /// Sets `actionPlanType`.
+    #[must_use]
+    pub fn with_action_plan_type(mut self, action_plan_type: ActionPlanTemplateType) -> Self {
+        self.action_plan_type = Some(action_plan_type);
+        self
+    }
+    /// Sets `category`.
+    #[must_use]
+    pub fn with_category(mut self, category: impl Into<String>) -> Self {
+        self.category = Some(category.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `estimatedCompletionDays`.
+    #[must_use]
+    pub fn with_estimated_completion_days(mut self, estimated_completion_days: i32) -> Self {
+        self.estimated_completion_days = Some(estimated_completion_days);
+        self
+    }
+    /// Sets `fileBasedTemplatePath`.
+    #[must_use]
+    pub fn with_file_based_template_path(
+        mut self,
+        file_based_template_path: impl Into<String>,
+    ) -> Self {
+        self.file_based_template_path = Some(file_based_template_path.into());
+        self
+    }
+    /// Sets `isAdHocItemCreationEnabled`.
+    #[must_use]
+    pub fn with_is_ad_hoc_item_creation_enabled(
+        mut self,
+        is_ad_hoc_item_creation_enabled: bool,
+    ) -> Self {
+        self.is_ad_hoc_item_creation_enabled = is_ad_hoc_item_creation_enabled;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `sourceType`.
+    #[must_use]
+    pub fn with_source_type(mut self, source_type: impl Into<String>) -> Self {
+        self.source_type = Some(source_type.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = Some(status.into());
+        self
+    }
+    /// Sets `subcategory`.
+    #[must_use]
+    pub fn with_subcategory(mut self, subcategory: impl Into<String>) -> Self {
+        self.subcategory = Some(subcategory.into());
+        self
+    }
+    /// Sets `targetEntityType`.
+    #[must_use]
+    pub fn with_target_entity_type(mut self, target_entity_type: impl Into<String>) -> Self {
+        self.target_entity_type = target_entity_type.into();
+        self
+    }
+    /// Sets `uniqueName`.
+    #[must_use]
+    pub fn with_unique_name(mut self, unique_name: impl Into<String>) -> Self {
+        self.unique_name = unique_name.into();
+        self
+    }
+}
 /// The descriptor of [`ActionPlanTemplate`].
 pub(crate) static ACTION_PLAN_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -278,6 +412,65 @@ pub struct ActionPlanTemplateItem {
     #[serde(rename = "uniqueName", default)]
     pub unique_name: String,
 }
+#[cfg(feature = "builders")]
+impl ActionPlanTemplateItem {
+    /// Returns a `ActionPlanTemplateItem` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        item_entity_type: impl Into<String>,
+        name: impl Into<String>,
+        unique_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            action_plan_template_item_value: Vec::new(),
+            display_order: None,
+            is_required: None,
+            item_entity_type: item_entity_type.into(),
+            name: name.into(),
+            unique_name: unique_name.into(),
+        }
+    }
+    /// Adds to `actionPlanTemplateItemValue`.
+    #[must_use]
+    pub fn with_action_plan_template_item_value(
+        mut self,
+        action_plan_template_item_value: impl IntoIterator<Item = ActionPlanTemplateItemValue>,
+    ) -> Self {
+        self.action_plan_template_item_value
+            .extend(action_plan_template_item_value);
+        self
+    }
+    /// Sets `displayOrder`.
+    #[must_use]
+    pub fn with_display_order(mut self, display_order: i32) -> Self {
+        self.display_order = Some(display_order);
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = Some(is_required);
+        self
+    }
+    /// Sets `itemEntityType`.
+    #[must_use]
+    pub fn with_item_entity_type(mut self, item_entity_type: impl Into<String>) -> Self {
+        self.item_entity_type = item_entity_type.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `uniqueName`.
+    #[must_use]
+    pub fn with_unique_name(mut self, unique_name: impl Into<String>) -> Self {
+        self.unique_name = unique_name.into();
+        self
+    }
+}
 /// The descriptor of [`ActionPlanTemplateItem`].
 pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -373,6 +566,51 @@ pub struct ActionPlanTemplateItemDependency {
     #[serde(rename = "templateItem", default)]
     pub template_item: ActionPlanTemplateItem,
 }
+#[cfg(feature = "builders")]
+impl ActionPlanTemplateItemDependency {
+    /// Returns a `ActionPlanTemplateItemDependency` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        creation_type: impl Into<String>,
+        name: impl Into<String>,
+        previous_template_item: ActionPlanTemplateItem,
+        template_item: ActionPlanTemplateItem,
+    ) -> Self {
+        Self {
+            creation_type: creation_type.into(),
+            name: name.into(),
+            previous_template_item,
+            template_item,
+        }
+    }
+    /// Sets `creationType`.
+    #[must_use]
+    pub fn with_creation_type(mut self, creation_type: impl Into<String>) -> Self {
+        self.creation_type = creation_type.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `previousTemplateItem`.
+    #[must_use]
+    pub fn with_previous_template_item(
+        mut self,
+        previous_template_item: ActionPlanTemplateItem,
+    ) -> Self {
+        self.previous_template_item = previous_template_item;
+        self
+    }
+    /// Sets `templateItem`.
+    #[must_use]
+    pub fn with_template_item(mut self, template_item: ActionPlanTemplateItem) -> Self {
+        self.template_item = template_item;
+        self
+    }
+}
 /// The descriptor of [`ActionPlanTemplateItemDependency`].
 pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_DEPENDENCY_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -451,6 +689,43 @@ pub struct ActionPlanTemplateItemValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub value_literal: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ActionPlanTemplateItemValue {
+    /// Returns a `ActionPlanTemplateItemValue` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(item_entity_type: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            item_entity_type: item_entity_type.into(),
+            name: name.into(),
+            value_formula: None,
+            value_literal: None,
+        }
+    }
+    /// Sets `itemEntityType`.
+    #[must_use]
+    pub fn with_item_entity_type(mut self, item_entity_type: impl Into<String>) -> Self {
+        self.item_entity_type = item_entity_type.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `valueFormula`.
+    #[must_use]
+    pub fn with_value_formula(mut self, value_formula: impl Into<String>) -> Self {
+        self.value_formula = Some(value_formula.into());
+        self
+    }
+    /// Sets `valueLiteral`.
+    #[must_use]
+    pub fn with_value_literal(mut self, value_literal: impl Into<String>) -> Self {
+        self.value_literal = Some(value_literal.into());
+        self
+    }
 }
 /// The descriptor of [`ActionPlanTemplateItemValue`].
 pub(crate) static ACTION_PLAN_TEMPLATE_ITEM_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -672,6 +947,98 @@ pub struct OmniExtTrackingDef {
     #[serde(rename = "trackingServiceProvider")]
     pub tracking_service_provider: ExternalTrackingVendor,
 }
+#[cfg(feature = "builders")]
+impl OmniExtTrackingDef {
+    /// Returns a `OmniExtTrackingDef` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        tracking_framework_information: impl Into<String>,
+        tracking_service_provider: ExternalTrackingVendor,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            developer_name: developer_name.into(),
+            is_active: false,
+            master_label: master_label.into(),
+            omni_ext_tracking_def_key: None,
+            omni_ext_tracking_event_defs: Vec::new(),
+            tracking_framework_information: tracking_framework_information.into(),
+            tracking_service_provider,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `omniExtTrackingDefKey`.
+    #[must_use]
+    pub fn with_omni_ext_tracking_def_key(
+        mut self,
+        omni_ext_tracking_def_key: impl Into<String>,
+    ) -> Self {
+        self.omni_ext_tracking_def_key = Some(omni_ext_tracking_def_key.into());
+        self
+    }
+    /// Adds to `omniExtTrackingEventDefs`.
+    #[must_use]
+    pub fn with_omni_ext_tracking_event_defs(
+        mut self,
+        omni_ext_tracking_event_defs: impl IntoIterator<
+            Item = crate::metadata::omnistudio::OmniExtTrackingEventDef,
+        >,
+    ) -> Self {
+        self.omni_ext_tracking_event_defs
+            .extend(omni_ext_tracking_event_defs);
+        self
+    }
+    /// Sets `trackingFrameworkInformation`.
+    #[must_use]
+    pub fn with_tracking_framework_information(
+        mut self,
+        tracking_framework_information: impl Into<String>,
+    ) -> Self {
+        self.tracking_framework_information = tracking_framework_information.into();
+        self
+    }
+    /// Sets `trackingServiceProvider`.
+    #[must_use]
+    pub fn with_tracking_service_provider(
+        mut self,
+        tracking_service_provider: ExternalTrackingVendor,
+    ) -> Self {
+        self.tracking_service_provider = tracking_service_provider;
+        self
+    }
+}
 /// The descriptor of [`OmniExtTrackingDef`].
 pub(crate) static OMNI_EXT_TRACKING_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -837,6 +1204,125 @@ pub struct OmniInteractionAccessConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub setup_owner: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl OmniInteractionAccessConfig {
+    /// Returns a `OmniInteractionAccessConfig` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            config_name: None,
+            is_async_card_caching_enabled: false,
+            is_card_apex_remote_disabled: false,
+            is_card_cache_disabled: false,
+            is_card_data_tfrm_disabled: false,
+            is_card_integration_proc_disabled: false,
+            is_card_rest_api_disabled: false,
+            is_card_soql_disabled: false,
+            is_card_sosl_disabled: false,
+            is_card_streaming_api_disabled: false,
+            is_data_tfrm_encrp_fields_disabled: false,
+            master_label: master_label.into(),
+            setup_owner: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `configName`.
+    #[must_use]
+    pub fn with_config_name(mut self, config_name: impl Into<String>) -> Self {
+        self.config_name = Some(config_name.into());
+        self
+    }
+    /// Sets `isAsyncCardCachingEnabled`.
+    #[must_use]
+    pub fn with_is_async_card_caching_enabled(
+        mut self,
+        is_async_card_caching_enabled: bool,
+    ) -> Self {
+        self.is_async_card_caching_enabled = is_async_card_caching_enabled;
+        self
+    }
+    /// Sets `isCardApexRemoteDisabled`.
+    #[must_use]
+    pub fn with_is_card_apex_remote_disabled(mut self, is_card_apex_remote_disabled: bool) -> Self {
+        self.is_card_apex_remote_disabled = is_card_apex_remote_disabled;
+        self
+    }
+    /// Sets `isCardCacheDisabled`.
+    #[must_use]
+    pub fn with_is_card_cache_disabled(mut self, is_card_cache_disabled: bool) -> Self {
+        self.is_card_cache_disabled = is_card_cache_disabled;
+        self
+    }
+    /// Sets `isCardDataTfrmDisabled`.
+    #[must_use]
+    pub fn with_is_card_data_tfrm_disabled(mut self, is_card_data_tfrm_disabled: bool) -> Self {
+        self.is_card_data_tfrm_disabled = is_card_data_tfrm_disabled;
+        self
+    }
+    /// Sets `isCardIntegrationProcDisabled`.
+    #[must_use]
+    pub fn with_is_card_integration_proc_disabled(
+        mut self,
+        is_card_integration_proc_disabled: bool,
+    ) -> Self {
+        self.is_card_integration_proc_disabled = is_card_integration_proc_disabled;
+        self
+    }
+    /// Sets `isCardRestApiDisabled`.
+    #[must_use]
+    pub fn with_is_card_rest_api_disabled(mut self, is_card_rest_api_disabled: bool) -> Self {
+        self.is_card_rest_api_disabled = is_card_rest_api_disabled;
+        self
+    }
+    /// Sets `isCardSoqlDisabled`.
+    #[must_use]
+    pub fn with_is_card_soql_disabled(mut self, is_card_soql_disabled: bool) -> Self {
+        self.is_card_soql_disabled = is_card_soql_disabled;
+        self
+    }
+    /// Sets `isCardSoslDisabled`.
+    #[must_use]
+    pub fn with_is_card_sosl_disabled(mut self, is_card_sosl_disabled: bool) -> Self {
+        self.is_card_sosl_disabled = is_card_sosl_disabled;
+        self
+    }
+    /// Sets `isCardStreamingApiDisabled`.
+    #[must_use]
+    pub fn with_is_card_streaming_api_disabled(
+        mut self,
+        is_card_streaming_api_disabled: bool,
+    ) -> Self {
+        self.is_card_streaming_api_disabled = is_card_streaming_api_disabled;
+        self
+    }
+    /// Sets `isDataTfrmEncrpFieldsDisabled`.
+    #[must_use]
+    pub fn with_is_data_tfrm_encrp_fields_disabled(
+        mut self,
+        is_data_tfrm_encrp_fields_disabled: bool,
+    ) -> Self {
+        self.is_data_tfrm_encrp_fields_disabled = is_data_tfrm_encrp_fields_disabled;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `setupOwner`.
+    #[must_use]
+    pub fn with_setup_owner(mut self, setup_owner: impl Into<String>) -> Self {
+        self.setup_owner = Some(setup_owner.into());
+        self
+    }
 }
 /// The descriptor of [`OmniInteractionAccessConfig`].
 pub(crate) static OMNI_INTERACTION_ACCESS_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1029,6 +1515,36 @@ pub struct OmniInteractionConfig {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl OmniInteractionConfig {
+    /// Returns a `OmniInteractionConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            master_label: master_label.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`OmniInteractionConfig`].
 pub(crate) static OMNI_INTERACTION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1133,6 +1649,112 @@ pub struct OmniTrackingGroup {
     pub omni_tracking_group_key: Option<String>,
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
     pub start_date: Option<crate::temporal_value::TemporalValue>,
+}
+#[cfg(feature = "builders")]
+impl OmniTrackingGroup {
+    /// Returns a `OmniTrackingGroup` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        group_type: OmniTrackingGroupType,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            developer_name: developer_name.into(),
+            end_date: None,
+            group_type,
+            is_active: false,
+            master_label: master_label.into(),
+            max_age_in_days: None,
+            omni_ext_tracking_def: None,
+            omni_tracking_component_defs: Vec::new(),
+            omni_tracking_group_key: None,
+            start_date: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `endDate`.
+    #[must_use]
+    pub fn with_end_date(mut self, end_date: crate::temporal_value::TemporalValue) -> Self {
+        self.end_date = Some(end_date);
+        self
+    }
+    /// Sets `groupType`.
+    #[must_use]
+    pub fn with_group_type(mut self, group_type: OmniTrackingGroupType) -> Self {
+        self.group_type = group_type;
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `maxAgeInDays`.
+    #[must_use]
+    pub fn with_max_age_in_days(mut self, max_age_in_days: i32) -> Self {
+        self.max_age_in_days = Some(max_age_in_days);
+        self
+    }
+    /// Sets `omniExtTrackingDef`.
+    #[must_use]
+    pub fn with_omni_ext_tracking_def(mut self, omni_ext_tracking_def: impl Into<String>) -> Self {
+        self.omni_ext_tracking_def = Some(omni_ext_tracking_def.into());
+        self
+    }
+    /// Adds to `omniTrackingComponentDefs`.
+    #[must_use]
+    pub fn with_omni_tracking_component_defs(
+        mut self,
+        omni_tracking_component_defs: impl IntoIterator<
+            Item = crate::metadata::omnistudio::OmniTrackingComponentDef,
+        >,
+    ) -> Self {
+        self.omni_tracking_component_defs
+            .extend(omni_tracking_component_defs);
+        self
+    }
+    /// Sets `omniTrackingGroupKey`.
+    #[must_use]
+    pub fn with_omni_tracking_group_key(
+        mut self,
+        omni_tracking_group_key: impl Into<String>,
+    ) -> Self {
+        self.omni_tracking_group_key = Some(omni_tracking_group_key.into());
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: crate::temporal_value::TemporalValue) -> Self {
+        self.start_date = Some(start_date);
+        self
+    }
 }
 /// The descriptor of [`OmniTrackingGroup`].
 pub(crate) static OMNI_TRACKING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =

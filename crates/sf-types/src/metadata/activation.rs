@@ -150,6 +150,178 @@ pub struct ActivationPlatform {
     #[serde(rename = "refreshMode")]
     pub refresh_mode: ActivationPlatformRefreshMode,
 }
+#[cfg(feature = "builders")]
+impl ActivationPlatform {
+    /// Returns a `ActivationPlatform` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        master_label: impl Into<String>,
+        output_format: ActivationPlatformFileOutputFormat,
+        output_grouping: ActivationPlatformFileOutputGrouping,
+        platform_type: ActivationPlatformType,
+        refresh_frequency: ActivationPlatformRefreshFrequency,
+        refresh_mode: ActivationPlatformRefreshMode,
+    ) -> Self {
+        Self {
+            full_name: None,
+            activation_flow_type: None,
+            activation_platform_additional_metadata: None,
+            activation_platform_connector_type: None,
+            activation_platform_creation_type: None,
+            data_connector: None,
+            description: description.into(),
+            enabled: false,
+            include_segment_names: None,
+            logo_url: None,
+            master_label: master_label.into(),
+            notes: None,
+            output_format,
+            output_grouping,
+            periodic_refresh_frequecy: None,
+            platform_processing_type: None,
+            platform_type,
+            refresh_frequency,
+            refresh_mode,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `activationFlowType`.
+    #[must_use]
+    pub fn with_activation_flow_type(mut self, activation_flow_type: ActivationFlowType) -> Self {
+        self.activation_flow_type = Some(activation_flow_type);
+        self
+    }
+    /// Sets `activationPlatformAdditionalMetadata`.
+    #[must_use]
+    pub fn with_activation_platform_additional_metadata(
+        mut self,
+        activation_platform_additional_metadata: impl Into<String>,
+    ) -> Self {
+        self.activation_platform_additional_metadata =
+            Some(activation_platform_additional_metadata.into());
+        self
+    }
+    /// Sets `activationPlatformConnectorType`.
+    #[must_use]
+    pub fn with_activation_platform_connector_type(
+        mut self,
+        activation_platform_connector_type: ActivationPlatformConnectorType,
+    ) -> Self {
+        self.activation_platform_connector_type = Some(activation_platform_connector_type);
+        self
+    }
+    /// Sets `activationPlatformCreationType`.
+    #[must_use]
+    pub fn with_activation_platform_creation_type(
+        mut self,
+        activation_platform_creation_type: ActivationPlatformCreationType,
+    ) -> Self {
+        self.activation_platform_creation_type = Some(activation_platform_creation_type);
+        self
+    }
+    /// Sets `dataConnector`.
+    #[must_use]
+    pub fn with_data_connector(mut self, data_connector: impl Into<String>) -> Self {
+        self.data_connector = Some(data_connector.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `includeSegmentNames`.
+    #[must_use]
+    pub fn with_include_segment_names(mut self, include_segment_names: bool) -> Self {
+        self.include_segment_names = Some(include_segment_names);
+        self
+    }
+    /// Sets `logoUrl`.
+    #[must_use]
+    pub fn with_logo_url(mut self, logo_url: impl Into<String>) -> Self {
+        self.logo_url = Some(logo_url.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `notes`.
+    #[must_use]
+    pub fn with_notes(mut self, notes: impl Into<String>) -> Self {
+        self.notes = Some(notes.into());
+        self
+    }
+    /// Sets `outputFormat`.
+    #[must_use]
+    pub fn with_output_format(mut self, output_format: ActivationPlatformFileOutputFormat) -> Self {
+        self.output_format = output_format;
+        self
+    }
+    /// Sets `outputGrouping`.
+    #[must_use]
+    pub fn with_output_grouping(
+        mut self,
+        output_grouping: ActivationPlatformFileOutputGrouping,
+    ) -> Self {
+        self.output_grouping = output_grouping;
+        self
+    }
+    /// Sets `periodicRefreshFrequecy`.
+    #[must_use]
+    pub fn with_periodic_refresh_frequecy(
+        mut self,
+        periodic_refresh_frequecy: ActivationPlatformPeriodicFullRefresh,
+    ) -> Self {
+        self.periodic_refresh_frequecy = Some(periodic_refresh_frequecy);
+        self
+    }
+    /// Sets `platformProcessingType`.
+    #[must_use]
+    pub fn with_platform_processing_type(
+        mut self,
+        platform_processing_type: ActivationPlatformProcessingType,
+    ) -> Self {
+        self.platform_processing_type = Some(platform_processing_type);
+        self
+    }
+    /// Sets `platformType`.
+    #[must_use]
+    pub fn with_platform_type(mut self, platform_type: ActivationPlatformType) -> Self {
+        self.platform_type = platform_type;
+        self
+    }
+    /// Sets `refreshFrequency`.
+    #[must_use]
+    pub fn with_refresh_frequency(
+        mut self,
+        refresh_frequency: ActivationPlatformRefreshFrequency,
+    ) -> Self {
+        self.refresh_frequency = refresh_frequency;
+        self
+    }
+    /// Sets `refreshMode`.
+    #[must_use]
+    pub fn with_refresh_mode(mut self, refresh_mode: ActivationPlatformRefreshMode) -> Self {
+        self.refresh_mode = refresh_mode;
+        self
+    }
+}
 /// The descriptor of [`ActivationPlatform`].
 pub(crate) static ACTIVATION_PLATFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -446,6 +618,105 @@ pub struct ActivationPlatformActvAttr {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ActivationPlatformActvAttr {
+    /// Returns a `ActivationPlatformActvAttr` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(activation_platform: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            activation_platform: activation_platform.into(),
+            actv_platform_adnc_identifier: None,
+            apply_hash: None,
+            attribute_mapping_schemas: None,
+            destination_name: None,
+            field_name: None,
+            is_from_source_object: None,
+            is_identifier: None,
+            is_required: false,
+            master_label: master_label.into(),
+            object_name: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `activationPlatform`.
+    #[must_use]
+    pub fn with_activation_platform(mut self, activation_platform: impl Into<String>) -> Self {
+        self.activation_platform = activation_platform.into();
+        self
+    }
+    /// Sets `actvPlatformAdncIdentifier`.
+    #[must_use]
+    pub fn with_actv_platform_adnc_identifier(
+        mut self,
+        actv_platform_adnc_identifier: impl Into<String>,
+    ) -> Self {
+        self.actv_platform_adnc_identifier = Some(actv_platform_adnc_identifier.into());
+        self
+    }
+    /// Sets `applyHash`.
+    #[must_use]
+    pub fn with_apply_hash(mut self, apply_hash: bool) -> Self {
+        self.apply_hash = Some(apply_hash);
+        self
+    }
+    /// Sets `attributeMappingSchemas`.
+    #[must_use]
+    pub fn with_attribute_mapping_schemas(
+        mut self,
+        attribute_mapping_schemas: impl Into<String>,
+    ) -> Self {
+        self.attribute_mapping_schemas = Some(attribute_mapping_schemas.into());
+        self
+    }
+    /// Sets `destinationName`.
+    #[must_use]
+    pub fn with_destination_name(mut self, destination_name: impl Into<String>) -> Self {
+        self.destination_name = Some(destination_name.into());
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = Some(field_name.into());
+        self
+    }
+    /// Sets `isFromSourceObject`.
+    #[must_use]
+    pub fn with_is_from_source_object(mut self, is_from_source_object: bool) -> Self {
+        self.is_from_source_object = Some(is_from_source_object);
+        self
+    }
+    /// Sets `isIdentifier`.
+    #[must_use]
+    pub fn with_is_identifier(mut self, is_identifier: bool) -> Self {
+        self.is_identifier = Some(is_identifier);
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = is_required;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = Some(object_name.into());
+        self
+    }
 }
 /// The descriptor of [`ActivationPlatformActvAttr`].
 pub(crate) static ACTIVATION_PLATFORM_ACTV_ATTR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -757,6 +1028,64 @@ pub struct ActivationPlatformField {
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<ActivationPlatformFieldDataType>,
+}
+#[cfg(feature = "builders")]
+impl ActivationPlatformField {
+    /// Returns a `ActivationPlatformField` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(activation_platform: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            activation_platform: activation_platform.into(),
+            help_text: None,
+            is_hidden: false,
+            is_required: false,
+            master_label: master_label.into(),
+            r#type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `activationPlatform`.
+    #[must_use]
+    pub fn with_activation_platform(mut self, activation_platform: impl Into<String>) -> Self {
+        self.activation_platform = activation_platform.into();
+        self
+    }
+    /// Sets `helpText`.
+    #[must_use]
+    pub fn with_help_text(mut self, help_text: impl Into<String>) -> Self {
+        self.help_text = Some(help_text.into());
+        self
+    }
+    /// Sets `isHidden`.
+    #[must_use]
+    pub fn with_is_hidden(mut self, is_hidden: bool) -> Self {
+        self.is_hidden = is_hidden;
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = is_required;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ActivationPlatformFieldDataType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
 }
 /// The descriptor of [`ActivationPlatformField`].
 pub(crate) static ACTIVATION_PLATFORM_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1536,6 +1865,20 @@ pub struct ActivationTarget {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ActivationTarget {
+    /// Returns a `ActivationTarget` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+}
 /// The descriptor of [`ActivationTarget`].
 pub(crate) static ACTIVATION_TARGET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1583,6 +1926,47 @@ pub struct ActvPfrmDataConnectorS3 {
     pub export_directory: String,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl ActvPfrmDataConnectorS3 {
+    /// Returns a `ActvPfrmDataConnectorS3` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        bucket_name: impl Into<String>,
+        export_directory: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            bucket_name: bucket_name.into(),
+            export_directory: export_directory.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `bucketName`.
+    #[must_use]
+    pub fn with_bucket_name(mut self, bucket_name: impl Into<String>) -> Self {
+        self.bucket_name = bucket_name.into();
+        self
+    }
+    /// Sets `exportDirectory`.
+    #[must_use]
+    pub fn with_export_directory(mut self, export_directory: impl Into<String>) -> Self {
+        self.export_directory = export_directory.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`ActvPfrmDataConnectorS3`].
 pub(crate) static ACTV_PFRM_DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1676,6 +2060,60 @@ pub struct ActvPlatformAdncIdentifier {
     pub identifier_type: ActivationPlatformIdentifierType,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl ActvPlatformAdncIdentifier {
+    /// Returns a `ActvPlatformAdncIdentifier` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        activation_platform: impl Into<String>,
+        identifier_type: ActivationPlatformIdentifierType,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            activation_platform: activation_platform.into(),
+            identifier_hash_method: None,
+            identifier_type,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `activationPlatform`.
+    #[must_use]
+    pub fn with_activation_platform(mut self, activation_platform: impl Into<String>) -> Self {
+        self.activation_platform = activation_platform.into();
+        self
+    }
+    /// Sets `identifierHashMethod`.
+    #[must_use]
+    pub fn with_identifier_hash_method(
+        mut self,
+        identifier_hash_method: ActivationPlatformIdentifierHashMethod,
+    ) -> Self {
+        self.identifier_hash_method = Some(identifier_hash_method);
+        self
+    }
+    /// Sets `identifierType`.
+    #[must_use]
+    pub fn with_identifier_type(
+        mut self,
+        identifier_type: ActivationPlatformIdentifierType,
+    ) -> Self {
+        self.identifier_type = identifier_type;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`ActvPlatformAdncIdentifier`].
 pub(crate) static ACTV_PLATFORM_ADNC_IDENTIFIER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1776,6 +2214,56 @@ pub struct ActvPlatformFieldValue {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ActvPlatformFieldValue {
+    /// Returns a `ActvPlatformFieldValue` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        activation_platform_field: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            activation_platform_field: activation_platform_field.into(),
+            is_default: false,
+            master_label: master_label.into(),
+            value: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `activationPlatformField`.
+    #[must_use]
+    pub fn with_activation_platform_field(
+        mut self,
+        activation_platform_field: impl Into<String>,
+    ) -> Self {
+        self.activation_platform_field = activation_platform_field.into();
+        self
+    }
+    /// Sets `isDefault`.
+    #[must_use]
+    pub fn with_is_default(mut self, is_default: bool) -> Self {
+        self.is_default = is_default;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+}
 /// The descriptor of [`ActvPlatformFieldValue`].
 pub(crate) static ACTV_PLATFORM_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1872,6 +2360,47 @@ pub struct ActvPlatformOAuthConnector {
     pub oauth_provider: OAuthProviderType,
     #[serde(rename = "oauthUrl", default)]
     pub oauth_url: String,
+}
+#[cfg(feature = "builders")]
+impl ActvPlatformOAuthConnector {
+    /// Returns a `ActvPlatformOAuthConnector` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        oauth_provider: OAuthProviderType,
+        oauth_url: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            master_label: master_label.into(),
+            oauth_provider,
+            oauth_url: oauth_url.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `oauthProvider`.
+    #[must_use]
+    pub fn with_oauth_provider(mut self, oauth_provider: OAuthProviderType) -> Self {
+        self.oauth_provider = oauth_provider;
+        self
+    }
+    /// Sets `oauthUrl`.
+    #[must_use]
+    pub fn with_oauth_url(mut self, oauth_url: impl Into<String>) -> Self {
+        self.oauth_url = oauth_url.into();
+        self
+    }
 }
 /// The descriptor of [`ActvPlatformOAuthConnector`].
 pub(crate) static ACTV_PLATFORM_O_AUTH_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1978,6 +2507,81 @@ pub struct EnablementCompetencyDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_competency_template: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl EnablementCompetencyDef {
+    /// Returns a `EnablementCompetencyDef` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        evaluation_instructions: impl Into<String>,
+        evaluation_scope: EvaluationScope,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            evaluation_conditions: None,
+            evaluation_instructions: evaluation_instructions.into(),
+            evaluation_scope,
+            is_active: false,
+            label: label.into(),
+            source_competency_template: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `evaluationConditions`.
+    #[must_use]
+    pub fn with_evaluation_conditions(mut self, evaluation_conditions: impl Into<String>) -> Self {
+        self.evaluation_conditions = Some(evaluation_conditions.into());
+        self
+    }
+    /// Sets `evaluationInstructions`.
+    #[must_use]
+    pub fn with_evaluation_instructions(
+        mut self,
+        evaluation_instructions: impl Into<String>,
+    ) -> Self {
+        self.evaluation_instructions = evaluation_instructions.into();
+        self
+    }
+    /// Sets `evaluationScope`.
+    #[must_use]
+    pub fn with_evaluation_scope(mut self, evaluation_scope: EvaluationScope) -> Self {
+        self.evaluation_scope = evaluation_scope;
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `sourceCompetencyTemplate`.
+    #[must_use]
+    pub fn with_source_competency_template(
+        mut self,
+        source_competency_template: impl Into<String>,
+    ) -> Self {
+        self.source_competency_template = Some(source_competency_template.into());
+        self
+    }
 }
 /// The descriptor of [`EnablementCompetencyDef`].
 pub(crate) static ENABLEMENT_COMPETENCY_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
