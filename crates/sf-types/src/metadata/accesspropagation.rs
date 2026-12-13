@@ -510,6 +510,165 @@ pub struct RelatedRecordAccessDef {
     )]
     pub target_object_filter_logic: Option<RRADTargetObjFilterLogic>,
 }
+#[cfg(feature = "builders")]
+impl RelatedRecordAccessDef {
+    /// Returns a `RelatedRecordAccessDef` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        source_object: impl Into<String>,
+        status: RelatedRecordAccessDefStatus,
+        target_object: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_protected: None,
+            jct_object_cstm_filter_exps: None,
+            jct_object_filter_logic: None,
+            junction_object: None,
+            master_label: master_label.into(),
+            related_record_access_fltr: Vec::new(),
+            related_record_access_map: Vec::new(),
+            share_to: None,
+            source_object: source_object.into(),
+            source_object_cstm_filter_exps: None,
+            source_object_filter_logic: None,
+            status,
+            target_object: target_object.into(),
+            target_object_cstm_filter_exps: None,
+            target_object_filter_logic: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `jctObjectCstmFilterExps`.
+    #[must_use]
+    pub fn with_jct_object_cstm_filter_exps(
+        mut self,
+        jct_object_cstm_filter_exps: impl Into<String>,
+    ) -> Self {
+        self.jct_object_cstm_filter_exps = Some(jct_object_cstm_filter_exps.into());
+        self
+    }
+    /// Sets `jctObjectFilterLogic`.
+    #[must_use]
+    pub fn with_jct_object_filter_logic(
+        mut self,
+        jct_object_filter_logic: RRADJctObjFilterLogic,
+    ) -> Self {
+        self.jct_object_filter_logic = Some(jct_object_filter_logic);
+        self
+    }
+    /// Sets `junctionObject`.
+    #[must_use]
+    pub fn with_junction_object(mut self, junction_object: impl Into<String>) -> Self {
+        self.junction_object = Some(junction_object.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `relatedRecordAccessFltr`.
+    #[must_use]
+    pub fn with_related_record_access_fltr(
+        mut self,
+        related_record_access_fltr: impl IntoIterator<Item = RelatedRecordAccessFltr>,
+    ) -> Self {
+        self.related_record_access_fltr
+            .extend(related_record_access_fltr);
+        self
+    }
+    /// Adds to `relatedRecordAccessMap`.
+    #[must_use]
+    pub fn with_related_record_access_map(
+        mut self,
+        related_record_access_map: impl IntoIterator<Item = RelatedRecordAccessMap>,
+    ) -> Self {
+        self.related_record_access_map
+            .extend(related_record_access_map);
+        self
+    }
+    /// Sets `shareTo`.
+    #[must_use]
+    pub fn with_share_to(mut self, share_to: RelatedRecordAccessDefShareTo) -> Self {
+        self.share_to = Some(share_to);
+        self
+    }
+    /// Sets `sourceObject`.
+    #[must_use]
+    pub fn with_source_object(mut self, source_object: impl Into<String>) -> Self {
+        self.source_object = source_object.into();
+        self
+    }
+    /// Sets `sourceObjectCstmFilterExps`.
+    #[must_use]
+    pub fn with_source_object_cstm_filter_exps(
+        mut self,
+        source_object_cstm_filter_exps: impl Into<String>,
+    ) -> Self {
+        self.source_object_cstm_filter_exps = Some(source_object_cstm_filter_exps.into());
+        self
+    }
+    /// Sets `sourceObjectFilterLogic`.
+    #[must_use]
+    pub fn with_source_object_filter_logic(
+        mut self,
+        source_object_filter_logic: RRADSourceObjFilterLogic,
+    ) -> Self {
+        self.source_object_filter_logic = Some(source_object_filter_logic);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: RelatedRecordAccessDefStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `targetObject`.
+    #[must_use]
+    pub fn with_target_object(mut self, target_object: impl Into<String>) -> Self {
+        self.target_object = target_object.into();
+        self
+    }
+    /// Sets `targetObjectCstmFilterExps`.
+    #[must_use]
+    pub fn with_target_object_cstm_filter_exps(
+        mut self,
+        target_object_cstm_filter_exps: impl Into<String>,
+    ) -> Self {
+        self.target_object_cstm_filter_exps = Some(target_object_cstm_filter_exps.into());
+        self
+    }
+    /// Sets `targetObjectFilterLogic`.
+    #[must_use]
+    pub fn with_target_object_filter_logic(
+        mut self,
+        target_object_filter_logic: RRADTargetObjFilterLogic,
+    ) -> Self {
+        self.target_object_filter_logic = Some(target_object_filter_logic);
+        self
+    }
+}
 /// The descriptor of [`RelatedRecordAccessDef`].
 pub(crate) static RELATED_RECORD_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -870,6 +1029,56 @@ pub struct RelatedRecordAccessFltr {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl RelatedRecordAccessFltr {
+    /// Returns a `RelatedRecordAccessFltr` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        field: impl Into<String>,
+        object_type: RRAFObjectType,
+        operator: RRAFOperator,
+        sequence_number: i32,
+        value: impl Into<String>,
+    ) -> Self {
+        Self {
+            field: field.into(),
+            object_type,
+            operator,
+            sequence_number,
+            value: value.into(),
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `objectType`.
+    #[must_use]
+    pub fn with_object_type(mut self, object_type: RRAFObjectType) -> Self {
+        self.object_type = object_type;
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: RRAFOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`RelatedRecordAccessFltr`].
 pub(crate) static RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -961,6 +1170,58 @@ pub struct RelatedRecordAccessMap {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_obj_participant_role: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl RelatedRecordAccessMap {
+    /// Returns a `RelatedRecordAccessMap` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        source_obj_access_level: ObjectAccessLevel,
+        target_obj_access_level: ObjectAccessLevel,
+    ) -> Self {
+        Self {
+            source_obj_access_level,
+            source_obj_participant_role: None,
+            target_obj_access_level,
+            target_obj_participant_role: None,
+        }
+    }
+    /// Sets `sourceObjAccessLevel`.
+    #[must_use]
+    pub fn with_source_obj_access_level(
+        mut self,
+        source_obj_access_level: ObjectAccessLevel,
+    ) -> Self {
+        self.source_obj_access_level = source_obj_access_level;
+        self
+    }
+    /// Sets `sourceObjParticipantRole`.
+    #[must_use]
+    pub fn with_source_obj_participant_role(
+        mut self,
+        source_obj_participant_role: impl Into<String>,
+    ) -> Self {
+        self.source_obj_participant_role = Some(source_obj_participant_role.into());
+        self
+    }
+    /// Sets `targetObjAccessLevel`.
+    #[must_use]
+    pub fn with_target_obj_access_level(
+        mut self,
+        target_obj_access_level: ObjectAccessLevel,
+    ) -> Self {
+        self.target_obj_access_level = target_obj_access_level;
+        self
+    }
+    /// Sets `targetObjParticipantRole`.
+    #[must_use]
+    pub fn with_target_obj_participant_role(
+        mut self,
+        target_obj_participant_role: impl Into<String>,
+    ) -> Self {
+        self.target_obj_participant_role = Some(target_obj_participant_role.into());
+        self
+    }
 }
 /// The descriptor of [`RelatedRecordAccessMap`].
 pub(crate) static RELATED_RECORD_ACCESS_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =

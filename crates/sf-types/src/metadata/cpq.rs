@@ -599,6 +599,113 @@ pub struct PriceRule {
     #[serde(rename = "status")]
     pub status: RuleStatus,
 }
+#[cfg(feature = "builders")]
+impl PriceRule {
+    /// Returns a `PriceRule` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        condition_logic: ConditionLogic,
+        master_label: impl Into<String>,
+        sequence: i32,
+        status: RuleStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            condition_logic,
+            description: None,
+            effective_date: None,
+            expiration_date: None,
+            master_label: master_label.into(),
+            price_rule_actions: Vec::new(),
+            price_rule_conditions: Vec::new(),
+            price_rule_execution_stages: Vec::new(),
+            sequence,
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `conditionLogic`.
+    #[must_use]
+    pub fn with_condition_logic(mut self, condition_logic: ConditionLogic) -> Self {
+        self.condition_logic = condition_logic;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `effectiveDate`.
+    #[must_use]
+    pub fn with_effective_date(
+        mut self,
+        effective_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.effective_date = Some(effective_date);
+        self
+    }
+    /// Sets `expirationDate`.
+    #[must_use]
+    pub fn with_expiration_date(
+        mut self,
+        expiration_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.expiration_date = Some(expiration_date);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `priceRuleActions`.
+    #[must_use]
+    pub fn with_price_rule_actions(
+        mut self,
+        price_rule_actions: impl IntoIterator<Item = PriceRuleAction>,
+    ) -> Self {
+        self.price_rule_actions.extend(price_rule_actions);
+        self
+    }
+    /// Adds to `priceRuleConditions`.
+    #[must_use]
+    pub fn with_price_rule_conditions(
+        mut self,
+        price_rule_conditions: impl IntoIterator<Item = PriceRuleCondition>,
+    ) -> Self {
+        self.price_rule_conditions.extend(price_rule_conditions);
+        self
+    }
+    /// Adds to `priceRuleExecutionStages`.
+    #[must_use]
+    pub fn with_price_rule_execution_stages(
+        mut self,
+        price_rule_execution_stages: impl IntoIterator<Item = PriceRuleExecutionStage>,
+    ) -> Self {
+        self.price_rule_execution_stages
+            .extend(price_rule_execution_stages);
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: RuleStatus) -> Self {
+        self.status = status;
+        self
+    }
+}
 /// The descriptor of [`PriceRule`].
 pub(crate) static PRICE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -766,6 +873,53 @@ pub struct PriceRuleAction {
     #[serde(rename = "type")]
     pub r#type: TypeOfAction,
 }
+#[cfg(feature = "builders")]
+impl PriceRuleAction {
+    /// Returns a `PriceRuleAction` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(sequence: i32, r#type: TypeOfAction) -> Self {
+        Self {
+            condition_variable: None,
+            price_rule_action_items: Vec::new(),
+            sequence,
+            target_object: None,
+            r#type,
+        }
+    }
+    /// Sets `conditionVariable`.
+    #[must_use]
+    pub fn with_condition_variable(mut self, condition_variable: impl Into<String>) -> Self {
+        self.condition_variable = Some(condition_variable.into());
+        self
+    }
+    /// Adds to `priceRuleActionItems`.
+    #[must_use]
+    pub fn with_price_rule_action_items(
+        mut self,
+        price_rule_action_items: impl IntoIterator<Item = PriceRuleActionItem>,
+    ) -> Self {
+        self.price_rule_action_items.extend(price_rule_action_items);
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
+    /// Sets `targetObject`.
+    #[must_use]
+    pub fn with_target_object(mut self, target_object: impl Into<String>) -> Self {
+        self.target_object = Some(target_object.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: TypeOfAction) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`PriceRuleAction`].
 pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -848,6 +1002,48 @@ pub struct PriceRuleActionItem {
     pub field_value_type: InputValueType,
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
+}
+#[cfg(feature = "builders")]
+impl PriceRuleActionItem {
+    /// Returns a `PriceRuleActionItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        field: impl Into<String>,
+        field_value: impl Into<String>,
+        field_value_type: InputValueType,
+        sequence: i32,
+    ) -> Self {
+        Self {
+            field: field.into(),
+            field_value: field_value.into(),
+            field_value_type,
+            sequence,
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `fieldValue`.
+    #[must_use]
+    pub fn with_field_value(mut self, field_value: impl Into<String>) -> Self {
+        self.field_value = field_value.into();
+        self
+    }
+    /// Sets `fieldValueType`.
+    #[must_use]
+    pub fn with_field_value_type(mut self, field_value_type: InputValueType) -> Self {
+        self.field_value_type = field_value_type;
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
 }
 /// The descriptor of [`PriceRuleActionItem`].
 pub(crate) static PRICE_RULE_ACTION_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -962,6 +1158,113 @@ pub struct PriceRuleCondition {
     pub sequence: i32,
     #[serde(rename = "targetObject", default)]
     pub target_object: String,
+}
+#[cfg(feature = "builders")]
+impl PriceRuleCondition {
+    /// Returns a `PriceRuleCondition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        match_type: TargetEntityMatchType,
+        scope: ConditionType,
+        sequence: i32,
+        target_object: impl Into<String>,
+    ) -> Self {
+        Self {
+            accumulate_result_cond_input: None,
+            accumulate_result_cond_input_type: None,
+            accumulate_result_operator: None,
+            aggregated_condition_variable: None,
+            aggregation_type: None,
+            condition_variable: None,
+            match_type,
+            price_rule_condition_filters: Vec::new(),
+            scope,
+            sequence,
+            target_object: target_object.into(),
+        }
+    }
+    /// Sets `accumulateResultCondInput`.
+    #[must_use]
+    pub fn with_accumulate_result_cond_input(
+        mut self,
+        accumulate_result_cond_input: impl Into<String>,
+    ) -> Self {
+        self.accumulate_result_cond_input = Some(accumulate_result_cond_input.into());
+        self
+    }
+    /// Sets `accumulateResultCondInputType`.
+    #[must_use]
+    pub fn with_accumulate_result_cond_input_type(
+        mut self,
+        accumulate_result_cond_input_type: AccumulateResultCondInputType,
+    ) -> Self {
+        self.accumulate_result_cond_input_type = Some(accumulate_result_cond_input_type);
+        self
+    }
+    /// Sets `accumulateResultOperator`.
+    #[must_use]
+    pub fn with_accumulate_result_operator(
+        mut self,
+        accumulate_result_operator: AccumulateResultOperator,
+    ) -> Self {
+        self.accumulate_result_operator = Some(accumulate_result_operator);
+        self
+    }
+    /// Sets `aggregatedConditionVariable`.
+    #[must_use]
+    pub fn with_aggregated_condition_variable(
+        mut self,
+        aggregated_condition_variable: impl Into<String>,
+    ) -> Self {
+        self.aggregated_condition_variable = Some(aggregated_condition_variable.into());
+        self
+    }
+    /// Sets `aggregationType`.
+    #[must_use]
+    pub fn with_aggregation_type(mut self, aggregation_type: ConditionAggregationFunction) -> Self {
+        self.aggregation_type = Some(aggregation_type);
+        self
+    }
+    /// Sets `conditionVariable`.
+    #[must_use]
+    pub fn with_condition_variable(mut self, condition_variable: impl Into<String>) -> Self {
+        self.condition_variable = Some(condition_variable.into());
+        self
+    }
+    /// Sets `matchType`.
+    #[must_use]
+    pub fn with_match_type(mut self, match_type: TargetEntityMatchType) -> Self {
+        self.match_type = match_type;
+        self
+    }
+    /// Adds to `priceRuleConditionFilters`.
+    #[must_use]
+    pub fn with_price_rule_condition_filters(
+        mut self,
+        price_rule_condition_filters: impl IntoIterator<Item = PriceRuleConditionFilter>,
+    ) -> Self {
+        self.price_rule_condition_filters
+            .extend(price_rule_condition_filters);
+        self
+    }
+    /// Sets `scope`.
+    #[must_use]
+    pub fn with_scope(mut self, scope: ConditionType) -> Self {
+        self.scope = scope;
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
+    /// Sets `targetObject`.
+    #[must_use]
+    pub fn with_target_object(mut self, target_object: impl Into<String>) -> Self {
+        self.target_object = target_object.into();
+        self
+    }
 }
 /// The descriptor of [`PriceRuleCondition`].
 pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1125,6 +1428,60 @@ pub struct PriceRuleConditionFilter {
     #[serde(rename = "variable", default, skip_serializing_if = "Option::is_none")]
     pub variable: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl PriceRuleConditionFilter {
+    /// Returns a `PriceRuleConditionFilter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field: impl Into<String>, operator: ConditionFilterOperator, sequence: i32) -> Self {
+        Self {
+            field: field.into(),
+            field_value: None,
+            field_value_type: None,
+            operator,
+            sequence,
+            variable: None,
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `fieldValue`.
+    #[must_use]
+    pub fn with_field_value(mut self, field_value: impl Into<String>) -> Self {
+        self.field_value = Some(field_value.into());
+        self
+    }
+    /// Sets `fieldValueType`.
+    #[must_use]
+    pub fn with_field_value_type(
+        mut self,
+        field_value_type: ConditionFilterInputValueType,
+    ) -> Self {
+        self.field_value_type = Some(field_value_type);
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: ConditionFilterOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
+    /// Sets `variable`.
+    #[must_use]
+    pub fn with_variable(mut self, variable: impl Into<String>) -> Self {
+        self.variable = Some(variable.into());
+        self
+    }
+}
 /// The descriptor of [`PriceRuleConditionFilter`].
 pub(crate) static PRICE_RULE_CONDITION_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1213,6 +1570,22 @@ impl crate::descriptor::Described for PriceRuleConditionFilter {
 pub struct PriceRuleExecutionStage {
     #[serde(rename = "stage", default)]
     pub stage: String,
+}
+#[cfg(feature = "builders")]
+impl PriceRuleExecutionStage {
+    /// Returns a `PriceRuleExecutionStage` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(stage: impl Into<String>) -> Self {
+        Self {
+            stage: stage.into(),
+        }
+    }
+    /// Sets `stage`.
+    #[must_use]
+    pub fn with_stage(mut self, stage: impl Into<String>) -> Self {
+        self.stage = stage.into();
+        self
+    }
 }
 /// The descriptor of [`PriceRuleExecutionStage`].
 pub(crate) static PRICE_RULE_EXECUTION_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

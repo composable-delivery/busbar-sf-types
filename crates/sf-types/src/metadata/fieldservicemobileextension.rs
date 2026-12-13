@@ -38,6 +38,71 @@ pub struct FieldServiceMobileExtension {
     )]
     pub version: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl FieldServiceMobileExtension {
+    /// Returns a `FieldServiceMobileExtension` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(developer_name: impl Into<String>, file_name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            description: None,
+            developer_name: developer_name.into(),
+            file_name: file_name.into(),
+            master_label: None,
+            size: None,
+            version: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `fileName`.
+    #[must_use]
+    pub fn with_file_name(mut self, file_name: impl Into<String>) -> Self {
+        self.file_name = file_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `size`.
+    #[must_use]
+    pub fn with_size(mut self, size: i32) -> Self {
+        self.size = Some(size);
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: i32) -> Self {
+        self.version = Some(version);
+        self
+    }
+}
 /// The descriptor of [`FieldServiceMobileExtension`].
 pub(crate) static FIELD_SERVICE_MOBILE_EXTENSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

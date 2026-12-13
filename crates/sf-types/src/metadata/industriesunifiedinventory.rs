@@ -132,6 +132,29 @@ pub struct LifeSciConfigAssignment {
     #[serde(rename = "assignmentLevel")]
     pub assignment_level: LifeSciAssignmentLevel,
 }
+#[cfg(feature = "builders")]
+impl LifeSciConfigAssignment {
+    /// Returns a `LifeSciConfigAssignment` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(assigned_to: impl Into<String>, assignment_level: LifeSciAssignmentLevel) -> Self {
+        Self {
+            assigned_to: assigned_to.into(),
+            assignment_level,
+        }
+    }
+    /// Sets `assignedTo`.
+    #[must_use]
+    pub fn with_assigned_to(mut self, assigned_to: impl Into<String>) -> Self {
+        self.assigned_to = assigned_to.into();
+        self
+    }
+    /// Sets `assignmentLevel`.
+    #[must_use]
+    pub fn with_assignment_level(mut self, assignment_level: LifeSciAssignmentLevel) -> Self {
+        self.assignment_level = assignment_level;
+        self
+    }
+}
 /// The descriptor of [`LifeSciConfigAssignment`].
 pub(crate) static LIFE_SCI_CONFIG_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -205,6 +228,57 @@ pub struct LifeSciConfigCategory {
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<LifeSciCategoryType>,
+}
+#[cfg(feature = "builders")]
+impl LifeSciConfigCategory {
+    /// Returns a `LifeSciConfigCategory` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(category: LifeSciConfigCategoryType, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            category,
+            category_label: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            r#type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `category`.
+    #[must_use]
+    pub fn with_category(mut self, category: LifeSciConfigCategoryType) -> Self {
+        self.category = category;
+        self
+    }
+    /// Sets `categoryLabel`.
+    #[must_use]
+    pub fn with_category_label(mut self, category_label: impl Into<String>) -> Self {
+        self.category_label = Some(category_label.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: LifeSciCategoryType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
 }
 /// The descriptor of [`LifeSciConfigCategory`].
 pub(crate) static LIFE_SCI_CONFIG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -849,6 +923,113 @@ pub struct LifeSciConfigFieldValue {
     #[serde(rename = "urlValue", default, skip_serializing_if = "Option::is_none")]
     pub url_value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl LifeSciConfigFieldValue {
+    /// Returns a `LifeSciConfigFieldValue` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(data_type: LifeSciConfigFieldDataType, field_name: impl Into<String>) -> Self {
+        Self {
+            data_type,
+            date_time_value: None,
+            date_value: None,
+            field_name: field_name.into(),
+            field_value: None,
+            has_boolean_value: None,
+            integer_value: None,
+            long_text_value: None,
+            number_value: None,
+            object_value: None,
+            phone_value: None,
+            picklist_value: None,
+            text_value: None,
+            url_value: None,
+        }
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: LifeSciConfigFieldDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `dateTimeValue`.
+    #[must_use]
+    pub fn with_date_time_value(mut self, date_time_value: impl Into<String>) -> Self {
+        self.date_time_value = Some(date_time_value.into());
+        self
+    }
+    /// Sets `dateValue`.
+    #[must_use]
+    pub fn with_date_value(mut self, date_value: impl Into<String>) -> Self {
+        self.date_value = Some(date_value.into());
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+    /// Sets `fieldValue`.
+    #[must_use]
+    pub fn with_field_value(mut self, field_value: impl Into<String>) -> Self {
+        self.field_value = Some(field_value.into());
+        self
+    }
+    /// Sets `hasBooleanValue`.
+    #[must_use]
+    pub fn with_has_boolean_value(mut self, has_boolean_value: bool) -> Self {
+        self.has_boolean_value = Some(has_boolean_value);
+        self
+    }
+    /// Sets `integerValue`.
+    #[must_use]
+    pub fn with_integer_value(mut self, integer_value: i32) -> Self {
+        self.integer_value = Some(integer_value);
+        self
+    }
+    /// Sets `longTextValue`.
+    #[must_use]
+    pub fn with_long_text_value(mut self, long_text_value: impl Into<String>) -> Self {
+        self.long_text_value = Some(long_text_value.into());
+        self
+    }
+    /// Sets `numberValue`.
+    #[must_use]
+    pub fn with_number_value(mut self, number_value: crate::Decimal) -> Self {
+        self.number_value = Some(number_value);
+        self
+    }
+    /// Sets `objectValue`.
+    #[must_use]
+    pub fn with_object_value(mut self, object_value: impl Into<String>) -> Self {
+        self.object_value = Some(object_value.into());
+        self
+    }
+    /// Sets `phoneValue`.
+    #[must_use]
+    pub fn with_phone_value(mut self, phone_value: impl Into<String>) -> Self {
+        self.phone_value = Some(phone_value.into());
+        self
+    }
+    /// Sets `picklistValue`.
+    #[must_use]
+    pub fn with_picklist_value(mut self, picklist_value: impl Into<String>) -> Self {
+        self.picklist_value = Some(picklist_value.into());
+        self
+    }
+    /// Sets `textValue`.
+    #[must_use]
+    pub fn with_text_value(mut self, text_value: impl Into<String>) -> Self {
+        self.text_value = Some(text_value.into());
+        self
+    }
+    /// Sets `urlValue`.
+    #[must_use]
+    pub fn with_url_value(mut self, url_value: impl Into<String>) -> Self {
+        self.url_value = Some(url_value.into());
+        self
+    }
+}
 /// The descriptor of [`LifeSciConfigFieldValue`].
 pub(crate) static LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1071,6 +1252,101 @@ pub struct LifeSciConfigRecord {
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl LifeSciConfigRecord {
+    /// Returns a `LifeSciConfigRecord` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        life_sci_config_category: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            assignments: None,
+            field_values: None,
+            is_active: None,
+            is_org_level: None,
+            is_protected: None,
+            life_sci_config_category: life_sci_config_category.into(),
+            master_label: master_label.into(),
+            parent_config_record: None,
+            r#type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `assignments`.
+    #[must_use]
+    pub fn with_assignments(
+        mut self,
+        assignments: impl IntoIterator<Item = LifeSciConfigAssignment>,
+    ) -> Self {
+        self.assignments
+            .get_or_insert_with(Vec::new)
+            .extend(assignments);
+        self
+    }
+    /// Adds to `fieldValues`.
+    #[must_use]
+    pub fn with_field_values(
+        mut self,
+        field_values: impl IntoIterator<Item = LifeSciConfigFieldValue>,
+    ) -> Self {
+        self.field_values
+            .get_or_insert_with(Vec::new)
+            .extend(field_values);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isOrgLevel`.
+    #[must_use]
+    pub fn with_is_org_level(mut self, is_org_level: bool) -> Self {
+        self.is_org_level = Some(is_org_level);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `lifeSciConfigCategory`.
+    #[must_use]
+    pub fn with_life_sci_config_category(
+        mut self,
+        life_sci_config_category: impl Into<String>,
+    ) -> Self {
+        self.life_sci_config_category = life_sci_config_category.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `parentConfigRecord`.
+    #[must_use]
+    pub fn with_parent_config_record(mut self, parent_config_record: impl Into<String>) -> Self {
+        self.parent_config_record = Some(parent_config_record.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = Some(r#type.into());
+        self
+    }
+}
 /// The descriptor of [`LifeSciConfigRecord`].
 pub(crate) static LIFE_SCI_CONFIG_RECORD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1251,6 +1527,93 @@ pub struct ProviderSampleLimitTemplate {
     pub rule_condition: String,
     #[serde(rename = "ruleExpression", default)]
     pub rule_expression: String,
+}
+#[cfg(feature = "builders")]
+impl ProviderSampleLimitTemplate {
+    /// Returns a `ProviderSampleLimitTemplate` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        discrepancy_alert_type: SampleLimitDiscAlertType,
+        label: impl Into<String>,
+        rule_condition: impl Into<String>,
+        rule_expression: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            discrepancy_alert_type,
+            is_active: false,
+            is_advanced: None,
+            is_cloned: None,
+            is_law_based: None,
+            label: label.into(),
+            priority_number: None,
+            rule_condition: rule_condition.into(),
+            rule_expression: rule_expression.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `discrepancyAlertType`.
+    #[must_use]
+    pub fn with_discrepancy_alert_type(
+        mut self,
+        discrepancy_alert_type: SampleLimitDiscAlertType,
+    ) -> Self {
+        self.discrepancy_alert_type = discrepancy_alert_type;
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isAdvanced`.
+    #[must_use]
+    pub fn with_is_advanced(mut self, is_advanced: bool) -> Self {
+        self.is_advanced = Some(is_advanced);
+        self
+    }
+    /// Sets `isCloned`.
+    #[must_use]
+    pub fn with_is_cloned(mut self, is_cloned: bool) -> Self {
+        self.is_cloned = Some(is_cloned);
+        self
+    }
+    /// Sets `isLawBased`.
+    #[must_use]
+    pub fn with_is_law_based(mut self, is_law_based: bool) -> Self {
+        self.is_law_based = Some(is_law_based);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `priorityNumber`.
+    #[must_use]
+    pub fn with_priority_number(mut self, priority_number: i32) -> Self {
+        self.priority_number = Some(priority_number);
+        self
+    }
+    /// Sets `ruleCondition`.
+    #[must_use]
+    pub fn with_rule_condition(mut self, rule_condition: impl Into<String>) -> Self {
+        self.rule_condition = rule_condition.into();
+        self
+    }
+    /// Sets `ruleExpression`.
+    #[must_use]
+    pub fn with_rule_expression(mut self, rule_expression: impl Into<String>) -> Self {
+        self.rule_expression = rule_expression.into();
+        self
+    }
 }
 /// The descriptor of [`ProviderSampleLimitTemplate`].
 pub(crate) static PROVIDER_SAMPLE_LIMIT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

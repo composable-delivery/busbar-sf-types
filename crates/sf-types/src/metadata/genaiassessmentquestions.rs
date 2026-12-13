@@ -62,6 +62,101 @@ pub struct CareBenefitVerifySettings {
     #[serde(rename = "uriPath", default, skip_serializing_if = "Option::is_none")]
     pub uri_path: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl CareBenefitVerifySettings {
+    /// Returns a `CareBenefitVerifySettings` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            code_set_type: None,
+            default_npi: None,
+            general_plan_service_type_code: None,
+            is_default: None,
+            master_label: master_label.into(),
+            organization_name: None,
+            service_apex_class: None,
+            service_named_credential: None,
+            service_type_source_system: None,
+            uri_path: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `codeSetType`.
+    #[must_use]
+    pub fn with_code_set_type(mut self, code_set_type: impl Into<String>) -> Self {
+        self.code_set_type = Some(code_set_type.into());
+        self
+    }
+    /// Sets `defaultNpi`.
+    #[must_use]
+    pub fn with_default_npi(mut self, default_npi: impl Into<String>) -> Self {
+        self.default_npi = Some(default_npi.into());
+        self
+    }
+    /// Sets `generalPlanServiceTypeCode`.
+    #[must_use]
+    pub fn with_general_plan_service_type_code(
+        mut self,
+        general_plan_service_type_code: impl Into<String>,
+    ) -> Self {
+        self.general_plan_service_type_code = Some(general_plan_service_type_code.into());
+        self
+    }
+    /// Sets `isDefault`.
+    #[must_use]
+    pub fn with_is_default(mut self, is_default: bool) -> Self {
+        self.is_default = Some(is_default);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `organizationName`.
+    #[must_use]
+    pub fn with_organization_name(mut self, organization_name: impl Into<String>) -> Self {
+        self.organization_name = Some(organization_name.into());
+        self
+    }
+    /// Sets `serviceApexClass`.
+    #[must_use]
+    pub fn with_service_apex_class(mut self, service_apex_class: impl Into<String>) -> Self {
+        self.service_apex_class = Some(service_apex_class.into());
+        self
+    }
+    /// Sets `serviceNamedCredential`.
+    #[must_use]
+    pub fn with_service_named_credential(
+        mut self,
+        service_named_credential: impl Into<String>,
+    ) -> Self {
+        self.service_named_credential = Some(service_named_credential.into());
+        self
+    }
+    /// Sets `serviceTypeSourceSystem`.
+    #[must_use]
+    pub fn with_service_type_source_system(
+        mut self,
+        service_type_source_system: impl Into<String>,
+    ) -> Self {
+        self.service_type_source_system = Some(service_type_source_system.into());
+        self
+    }
+    /// Sets `uriPath`.
+    #[must_use]
+    pub fn with_uri_path(mut self, uri_path: impl Into<String>) -> Self {
+        self.uri_path = Some(uri_path.into());
+        self
+    }
+}
 /// The descriptor of [`CareBenefitVerifySettings`].
 pub(crate) static CARE_BENEFIT_VERIFY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -236,6 +331,50 @@ pub struct CareLimitType {
         skip_serializing_if = "Option::is_none"
     )]
     pub metric_type: Option<CareLimitTypeMetricType>,
+}
+#[cfg(feature = "builders")]
+impl CareLimitType {
+    /// Returns a `CareLimitType` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            is_protected: None,
+            limit_type: None,
+            master_label: master_label.into(),
+            metric_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `limitType`.
+    #[must_use]
+    pub fn with_limit_type(mut self, limit_type: impl Into<String>) -> Self {
+        self.limit_type = Some(limit_type.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `metricType`.
+    #[must_use]
+    pub fn with_metric_type(mut self, metric_type: CareLimitTypeMetricType) -> Self {
+        self.metric_type = Some(metric_type);
+        self
+    }
 }
 /// The descriptor of [`CareLimitType`].
 pub(crate) static CARE_LIMIT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -413,6 +552,50 @@ pub struct CareProviderAfflRoleConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub provider_role: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl CareProviderAfflRoleConfig {
+    /// Returns a `CareProviderAfflRoleConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            affiliation_type: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            provider_role: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `affiliationType`.
+    #[must_use]
+    pub fn with_affiliation_type(mut self, affiliation_type: CareProviderAfflType) -> Self {
+        self.affiliation_type = Some(affiliation_type);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `providerRole`.
+    #[must_use]
+    pub fn with_provider_role(mut self, provider_role: impl Into<String>) -> Self {
+        self.provider_role = Some(provider_role.into());
+        self
+    }
 }
 /// The descriptor of [`CareProviderAfflRoleConfig`].
 pub(crate) static CARE_PROVIDER_AFFL_ROLE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -594,6 +777,67 @@ pub struct CareProviderSearchConfig {
     )]
     pub target_field: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl CareProviderSearchConfig {
+    /// Returns a `CareProviderSearchConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        mapped_object: ProviderSearchObjectMapping,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            is_active: None,
+            is_protected: None,
+            mapped_object,
+            master_label: master_label.into(),
+            source_field: None,
+            target_field: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `mappedObject`.
+    #[must_use]
+    pub fn with_mapped_object(mut self, mapped_object: ProviderSearchObjectMapping) -> Self {
+        self.mapped_object = mapped_object;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sourceField`.
+    #[must_use]
+    pub fn with_source_field(mut self, source_field: impl Into<String>) -> Self {
+        self.source_field = Some(source_field.into());
+        self
+    }
+    /// Sets `targetField`.
+    #[must_use]
+    pub fn with_target_field(mut self, target_field: impl Into<String>) -> Self {
+        self.target_field = Some(target_field.into());
+        self
+    }
+}
 /// The descriptor of [`CareProviderSearchConfig`].
 pub(crate) static CARE_PROVIDER_SEARCH_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -743,6 +987,71 @@ pub struct CareSystemFieldMapping {
     )]
     pub target_object: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl CareSystemFieldMapping {
+    /// Returns a `CareSystemFieldMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, role: SourceSystemFieldRole) -> Self {
+        Self {
+            full_name: None,
+            external_id_field: None,
+            is_active: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            role,
+            source_system: None,
+            target_object: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `externalIdField`.
+    #[must_use]
+    pub fn with_external_id_field(mut self, external_id_field: impl Into<String>) -> Self {
+        self.external_id_field = Some(external_id_field.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `role`.
+    #[must_use]
+    pub fn with_role(mut self, role: SourceSystemFieldRole) -> Self {
+        self.role = role;
+        self
+    }
+    /// Sets `sourceSystem`.
+    #[must_use]
+    pub fn with_source_system(mut self, source_system: impl Into<String>) -> Self {
+        self.source_system = Some(source_system.into());
+        self
+    }
+    /// Sets `targetObject`.
+    #[must_use]
+    pub fn with_target_object(mut self, target_object: impl Into<String>) -> Self {
+        self.target_object = Some(target_object.into());
+        self
+    }
+}
 /// The descriptor of [`CareSystemFieldMapping`].
 pub(crate) static CARE_SYSTEM_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -882,6 +1191,38 @@ pub struct ExternalStoragePrvdConfig {
     )]
     pub flow_definition: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ExternalStoragePrvdConfig {
+    /// Returns a `ExternalStoragePrvdConfig` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `customConfiguration`.
+    #[must_use]
+    pub fn with_custom_configuration(mut self, custom_configuration: impl Into<String>) -> Self {
+        self.custom_configuration = Some(custom_configuration.into());
+        self
+    }
+    /// Sets `externalDataSource`.
+    #[must_use]
+    pub fn with_external_data_source(mut self, external_data_source: impl Into<String>) -> Self {
+        self.external_data_source = Some(external_data_source.into());
+        self
+    }
+    /// Sets `flowDefinition`.
+    #[must_use]
+    pub fn with_flow_definition(mut self, flow_definition: impl Into<String>) -> Self {
+        self.flow_definition = Some(flow_definition.into());
+        self
+    }
+}
 /// The descriptor of [`ExternalStoragePrvdConfig`].
 pub(crate) static EXTERNAL_STORAGE_PRVD_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -965,6 +1306,29 @@ pub struct IndustriesLsCommercialSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ls_ptnt_supt_pgm_gen_ai_pref: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl IndustriesLsCommercialSettings {
+    /// Returns a `IndustriesLsCommercialSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableLsPtntSuptPgmGenAIPref`.
+    #[must_use]
+    pub fn with_enable_ls_ptnt_supt_pgm_gen_ai_pref(
+        mut self,
+        enable_ls_ptnt_supt_pgm_gen_ai_pref: bool,
+    ) -> Self {
+        self.enable_ls_ptnt_supt_pgm_gen_ai_pref = Some(enable_ls_ptnt_supt_pgm_gen_ai_pref);
+        self
+    }
 }
 /// The descriptor of [`IndustriesLsCommercialSettings`].
 pub(crate) static INDUSTRIES_LS_COMMERCIAL_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1186,6 +1550,94 @@ pub struct ScoreCategory {
     )]
     pub score_range_classifications: Option<Vec<ScoreRangeClassification>>,
 }
+#[cfg(feature = "builders")]
+impl ScoreCategory {
+    /// Returns a `ScoreCategory` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        category_name: impl Into<String>,
+        description: impl Into<String>,
+        developer_name: impl Into<String>,
+        icon_url: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            category_name: category_name.into(),
+            description: description.into(),
+            developer_name: developer_name.into(),
+            icon_url: icon_url.into(),
+            master_label: master_label.into(),
+            parent_category_id: None,
+            score_category_calc_insights: None,
+            score_range_classifications: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `categoryName`.
+    #[must_use]
+    pub fn with_category_name(mut self, category_name: impl Into<String>) -> Self {
+        self.category_name = category_name.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `iconUrl`.
+    #[must_use]
+    pub fn with_icon_url(mut self, icon_url: impl Into<String>) -> Self {
+        self.icon_url = icon_url.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `parentCategoryId`.
+    #[must_use]
+    pub fn with_parent_category_id(mut self, parent_category_id: impl Into<String>) -> Self {
+        self.parent_category_id = Some(parent_category_id.into());
+        self
+    }
+    /// Adds to `scoreCategoryCalcInsights`.
+    #[must_use]
+    pub fn with_score_category_calc_insights(
+        mut self,
+        score_category_calc_insights: impl IntoIterator<Item = ScoreCategoryCalcInsight>,
+    ) -> Self {
+        self.score_category_calc_insights
+            .get_or_insert_with(Vec::new)
+            .extend(score_category_calc_insights);
+        self
+    }
+    /// Adds to `scoreRangeClassifications`.
+    #[must_use]
+    pub fn with_score_range_classifications(
+        mut self,
+        score_range_classifications: impl IntoIterator<Item = ScoreRangeClassification>,
+    ) -> Self {
+        self.score_range_classifications
+            .get_or_insert_with(Vec::new)
+            .extend(score_range_classifications);
+        self
+    }
+}
 /// The descriptor of [`ScoreCategory`].
 pub(crate) static SCORE_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1323,6 +1775,57 @@ pub struct ScoreCategoryCalcInsight {
     #[serde(rename = "insightSubjectFieldName", default)]
     pub insight_subject_field_name: String,
 }
+#[cfg(feature = "builders")]
+impl ScoreCategoryCalcInsight {
+    /// Returns a `ScoreCategoryCalcInsight` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        insight_date_field_name: impl Into<String>,
+        insight_name: impl Into<String>,
+        insight_score_field_name: impl Into<String>,
+        insight_subject_field_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            insight_date_field_name: insight_date_field_name.into(),
+            insight_name: insight_name.into(),
+            insight_score_field_name: insight_score_field_name.into(),
+            insight_subject_field_name: insight_subject_field_name.into(),
+        }
+    }
+    /// Sets `insightDateFieldName`.
+    #[must_use]
+    pub fn with_insight_date_field_name(
+        mut self,
+        insight_date_field_name: impl Into<String>,
+    ) -> Self {
+        self.insight_date_field_name = insight_date_field_name.into();
+        self
+    }
+    /// Sets `insightName`.
+    #[must_use]
+    pub fn with_insight_name(mut self, insight_name: impl Into<String>) -> Self {
+        self.insight_name = insight_name.into();
+        self
+    }
+    /// Sets `insightScoreFieldName`.
+    #[must_use]
+    pub fn with_insight_score_field_name(
+        mut self,
+        insight_score_field_name: impl Into<String>,
+    ) -> Self {
+        self.insight_score_field_name = insight_score_field_name.into();
+        self
+    }
+    /// Sets `insightSubjectFieldName`.
+    #[must_use]
+    pub fn with_insight_subject_field_name(
+        mut self,
+        insight_subject_field_name: impl Into<String>,
+    ) -> Self {
+        self.insight_subject_field_name = insight_subject_field_name.into();
+        self
+    }
+}
 /// The descriptor of [`ScoreCategoryCalcInsight`].
 pub(crate) static SCORE_CATEGORY_CALC_INSIGHT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1411,6 +1914,51 @@ pub struct ScoreRangeClassification {
         )
     )]
     pub range_start_value: crate::Decimal,
+}
+#[cfg(feature = "builders")]
+impl ScoreRangeClassification {
+    /// Returns a `ScoreRangeClassification` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        classification_name: impl Into<String>,
+        color_hexadecimal_code: impl Into<String>,
+        range_end_value: crate::Decimal,
+        range_start_value: crate::Decimal,
+    ) -> Self {
+        Self {
+            classification_name: classification_name.into(),
+            color_hexadecimal_code: color_hexadecimal_code.into(),
+            range_end_value,
+            range_start_value,
+        }
+    }
+    /// Sets `classificationName`.
+    #[must_use]
+    pub fn with_classification_name(mut self, classification_name: impl Into<String>) -> Self {
+        self.classification_name = classification_name.into();
+        self
+    }
+    /// Sets `colorHexadecimalCode`.
+    #[must_use]
+    pub fn with_color_hexadecimal_code(
+        mut self,
+        color_hexadecimal_code: impl Into<String>,
+    ) -> Self {
+        self.color_hexadecimal_code = color_hexadecimal_code.into();
+        self
+    }
+    /// Sets `rangeEndValue`.
+    #[must_use]
+    pub fn with_range_end_value(mut self, range_end_value: crate::Decimal) -> Self {
+        self.range_end_value = range_end_value;
+        self
+    }
+    /// Sets `rangeStartValue`.
+    #[must_use]
+    pub fn with_range_start_value(mut self, range_start_value: crate::Decimal) -> Self {
+        self.range_start_value = range_start_value;
+        self
+    }
 }
 /// The descriptor of [`ScoreRangeClassification`].
 pub(crate) static SCORE_RANGE_CLASSIFICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1614,6 +2162,133 @@ pub struct UIObjectRelationConfig {
     #[serde(rename = "relationshipType")]
     pub relationship_type: ObjectRelationshipType,
 }
+#[cfg(feature = "builders")]
+impl UIObjectRelationConfig {
+    /// Returns a `UIObjectRelationConfig` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        context_object: impl Into<String>,
+        master_label: impl Into<String>,
+        related_object: impl Into<String>,
+        relationship_type: ObjectRelationshipType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            ui_object_relation_field_configs: Vec::new(),
+            context_object: context_object.into(),
+            context_object_record_type: None,
+            direct_relationship_field: None,
+            indirect_object_context_field: None,
+            indirect_object_related_field: None,
+            indirect_relationship_object: None,
+            is_active: None,
+            master_label: master_label.into(),
+            related_object: related_object.into(),
+            related_object_record_type: None,
+            relationship_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `UIObjectRelationFieldConfigs`.
+    #[must_use]
+    pub fn with_ui_object_relation_field_configs(
+        mut self,
+        ui_object_relation_field_configs: impl IntoIterator<Item = UIObjectRelationFieldConfig>,
+    ) -> Self {
+        self.ui_object_relation_field_configs
+            .extend(ui_object_relation_field_configs);
+        self
+    }
+    /// Sets `contextObject`.
+    #[must_use]
+    pub fn with_context_object(mut self, context_object: impl Into<String>) -> Self {
+        self.context_object = context_object.into();
+        self
+    }
+    /// Sets `contextObjectRecordType`.
+    #[must_use]
+    pub fn with_context_object_record_type(
+        mut self,
+        context_object_record_type: impl Into<String>,
+    ) -> Self {
+        self.context_object_record_type = Some(context_object_record_type.into());
+        self
+    }
+    /// Sets `directRelationshipField`.
+    #[must_use]
+    pub fn with_direct_relationship_field(
+        mut self,
+        direct_relationship_field: impl Into<String>,
+    ) -> Self {
+        self.direct_relationship_field = Some(direct_relationship_field.into());
+        self
+    }
+    /// Sets `indirectObjectContextField`.
+    #[must_use]
+    pub fn with_indirect_object_context_field(
+        mut self,
+        indirect_object_context_field: impl Into<String>,
+    ) -> Self {
+        self.indirect_object_context_field = Some(indirect_object_context_field.into());
+        self
+    }
+    /// Sets `indirectObjectRelatedField`.
+    #[must_use]
+    pub fn with_indirect_object_related_field(
+        mut self,
+        indirect_object_related_field: impl Into<String>,
+    ) -> Self {
+        self.indirect_object_related_field = Some(indirect_object_related_field.into());
+        self
+    }
+    /// Sets `indirectRelationshipObject`.
+    #[must_use]
+    pub fn with_indirect_relationship_object(
+        mut self,
+        indirect_relationship_object: impl Into<String>,
+    ) -> Self {
+        self.indirect_relationship_object = Some(indirect_relationship_object.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `relatedObject`.
+    #[must_use]
+    pub fn with_related_object(mut self, related_object: impl Into<String>) -> Self {
+        self.related_object = related_object.into();
+        self
+    }
+    /// Sets `relatedObjectRecordType`.
+    #[must_use]
+    pub fn with_related_object_record_type(
+        mut self,
+        related_object_record_type: impl Into<String>,
+    ) -> Self {
+        self.related_object_record_type = Some(related_object_record_type.into());
+        self
+    }
+    /// Sets `relationshipType`.
+    #[must_use]
+    pub fn with_relationship_type(mut self, relationship_type: ObjectRelationshipType) -> Self {
+        self.relationship_type = relationship_type;
+        self
+    }
+}
 /// The descriptor of [`UIObjectRelationConfig`].
 pub(crate) static UI_OBJECT_RELATION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1793,6 +2468,40 @@ pub struct UIObjectRelationFieldConfig {
     pub query_text: String,
     #[serde(rename = "rowOrder", default)]
     pub row_order: i32,
+}
+#[cfg(feature = "builders")]
+impl UIObjectRelationFieldConfig {
+    /// Returns a `UIObjectRelationFieldConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        display_label: impl Into<String>,
+        query_text: impl Into<String>,
+        row_order: i32,
+    ) -> Self {
+        Self {
+            display_label: display_label.into(),
+            query_text: query_text.into(),
+            row_order,
+        }
+    }
+    /// Sets `displayLabel`.
+    #[must_use]
+    pub fn with_display_label(mut self, display_label: impl Into<String>) -> Self {
+        self.display_label = display_label.into();
+        self
+    }
+    /// Sets `queryText`.
+    #[must_use]
+    pub fn with_query_text(mut self, query_text: impl Into<String>) -> Self {
+        self.query_text = query_text.into();
+        self
+    }
+    /// Sets `rowOrder`.
+    #[must_use]
+    pub fn with_row_order(mut self, row_order: i32) -> Self {
+        self.row_order = row_order;
+        self
+    }
 }
 /// The descriptor of [`UIObjectRelationFieldConfig`].
 pub(crate) static UI_OBJECT_RELATION_FIELD_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =

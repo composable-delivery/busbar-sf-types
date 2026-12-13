@@ -45,6 +45,78 @@ pub struct HomePageComponent {
     )]
     pub width: Option<PageComponentWidth>,
 }
+#[cfg(feature = "builders")]
+impl HomePageComponent {
+    /// Returns a `HomePageComponent` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(page_component_type: PageComponentType) -> Self {
+        Self {
+            full_name: None,
+            body: None,
+            height: None,
+            links: Vec::new(),
+            page: None,
+            page_component_type,
+            show_label: None,
+            show_scrollbars: None,
+            width: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `body`.
+    #[must_use]
+    pub fn with_body(mut self, body: impl Into<String>) -> Self {
+        self.body = Some(body.into());
+        self
+    }
+    /// Sets `height`.
+    #[must_use]
+    pub fn with_height(mut self, height: i32) -> Self {
+        self.height = Some(height);
+        self
+    }
+    /// Adds to `links`.
+    #[must_use]
+    pub fn with_links(mut self, links: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.links.extend(links.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `page`.
+    #[must_use]
+    pub fn with_page(mut self, page: impl Into<String>) -> Self {
+        self.page = Some(page.into());
+        self
+    }
+    /// Sets `pageComponentType`.
+    #[must_use]
+    pub fn with_page_component_type(mut self, page_component_type: PageComponentType) -> Self {
+        self.page_component_type = page_component_type;
+        self
+    }
+    /// Sets `showLabel`.
+    #[must_use]
+    pub fn with_show_label(mut self, show_label: bool) -> Self {
+        self.show_label = Some(show_label);
+        self
+    }
+    /// Sets `showScrollbars`.
+    #[must_use]
+    pub fn with_show_scrollbars(mut self, show_scrollbars: bool) -> Self {
+        self.show_scrollbars = Some(show_scrollbars);
+        self
+    }
+    /// Sets `width`.
+    #[must_use]
+    pub fn with_width(mut self, width: PageComponentWidth) -> Self {
+        self.width = Some(width);
+        self
+    }
+}
 /// The descriptor of [`HomePageComponent`].
 pub(crate) static HOME_PAGE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -180,6 +252,40 @@ pub struct HomePageLayout {
     pub narrow_components: Vec<String>,
     #[serde(rename = "wideComponents", default)]
     pub wide_components: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl HomePageLayout {
+    /// Returns a `HomePageLayout` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `narrowComponents`.
+    #[must_use]
+    pub fn with_narrow_components(
+        mut self,
+        narrow_components: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.narrow_components
+            .extend(narrow_components.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `wideComponents`.
+    #[must_use]
+    pub fn with_wide_components(
+        mut self,
+        wide_components: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.wide_components
+            .extend(wide_components.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`HomePageLayout`].
 pub(crate) static HOME_PAGE_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -13,6 +13,26 @@ pub struct InventoryAllocationSettings {
     )]
     pub enable_inventory_allocation: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl InventoryAllocationSettings {
+    /// Returns a `InventoryAllocationSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableInventoryAllocation`.
+    #[must_use]
+    pub fn with_enable_inventory_allocation(mut self, enable_inventory_allocation: bool) -> Self {
+        self.enable_inventory_allocation = Some(enable_inventory_allocation);
+        self
+    }
+}
 /// The descriptor of [`InventoryAllocationSettings`].
 pub(crate) static INVENTORY_ALLOCATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

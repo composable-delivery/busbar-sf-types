@@ -8,6 +8,29 @@ pub struct IfExpression {
     #[serde(rename = "expression", default)]
     pub expression: String,
 }
+#[cfg(feature = "builders")]
+impl IfExpression {
+    /// Returns a `IfExpression` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(child_name: impl Into<String>, expression: impl Into<String>) -> Self {
+        Self {
+            child_name: child_name.into(),
+            expression: expression.into(),
+        }
+    }
+    /// Sets `childName`.
+    #[must_use]
+    pub fn with_child_name(mut self, child_name: impl Into<String>) -> Self {
+        self.child_name = child_name.into();
+        self
+    }
+    /// Sets `expression`.
+    #[must_use]
+    pub fn with_expression(mut self, expression: impl Into<String>) -> Self {
+        self.expression = expression.into();
+        self
+    }
+}
 /// The descriptor of [`IfExpression`].
 pub(crate) static IF_EXPRESSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -57,6 +80,36 @@ pub struct MapExpression {
     pub name: String,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl MapExpression {
+    /// Returns a `MapExpression` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(expression: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            expression: expression.into(),
+            name: name.into(),
+            r#type: None,
+        }
+    }
+    /// Sets `expression`.
+    #[must_use]
+    pub fn with_expression(mut self, expression: impl Into<String>) -> Self {
+        self.expression = expression.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = Some(r#type.into());
+        self
+    }
 }
 /// The descriptor of [`MapExpression`].
 pub(crate) static MAP_EXPRESSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -215,6 +268,29 @@ pub struct RecommendationConditionValue {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl RecommendationConditionValue {
+    /// Returns a `RecommendationConditionValue` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: RecommendationConditionValueType) -> Self {
+        Self {
+            r#type,
+            value: None,
+        }
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: RecommendationConditionValueType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+}
 /// The descriptor of [`RecommendationConditionValue`].
 pub(crate) static RECOMMENDATION_CONDITION_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -342,6 +418,40 @@ pub struct RecommendationLoadCondition {
     #[serde(rename = "value", default)]
     pub value: RecommendationConditionValue,
 }
+#[cfg(feature = "builders")]
+impl RecommendationLoadCondition {
+    /// Returns a `RecommendationLoadCondition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        field: impl Into<String>,
+        operator: RecommendationConditionOperator,
+        value: RecommendationConditionValue,
+    ) -> Self {
+        Self {
+            field: field.into(),
+            operator,
+            value,
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: RecommendationConditionOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: RecommendationConditionValue) -> Self {
+        self.value = value;
+        self
+    }
+}
 /// The descriptor of [`RecommendationLoadCondition`].
 pub(crate) static RECOMMENDATION_LOAD_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -449,6 +559,145 @@ pub struct RecommendationStrategy {
     pub sort: Vec<StrategyNodeSort>,
     #[serde(rename = "union", default)]
     pub union: Vec<StrategyNodeUnion>,
+}
+#[cfg(feature = "builders")]
+impl RecommendationStrategy {
+    /// Returns a `RecommendationStrategy` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            action_context: Vec::new(),
+            context_record_type: None,
+            description: None,
+            filter: Vec::new(),
+            r#if: Vec::new(),
+            invocable_action: Vec::new(),
+            is_template: None,
+            label: label.into(),
+            map: Vec::new(),
+            mutually_exclusive: Vec::new(),
+            on_behalf_of_expression: None,
+            recommendation_limit: Vec::new(),
+            recommendation_load: Vec::new(),
+            sort: Vec::new(),
+            union: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `actionContext`.
+    #[must_use]
+    pub fn with_action_context(
+        mut self,
+        action_context: impl IntoIterator<Item = StrategyAction>,
+    ) -> Self {
+        self.action_context.extend(action_context);
+        self
+    }
+    /// Sets `contextRecordType`.
+    #[must_use]
+    pub fn with_context_record_type(mut self, context_record_type: impl Into<String>) -> Self {
+        self.context_record_type = Some(context_record_type.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `filter`.
+    #[must_use]
+    pub fn with_filter(mut self, filter: impl IntoIterator<Item = StrategyNodeFilter>) -> Self {
+        self.filter.extend(filter);
+        self
+    }
+    /// Adds to `if`.
+    #[must_use]
+    pub fn with_if(mut self, r#if: impl IntoIterator<Item = StrategyNodeIf>) -> Self {
+        self.r#if.extend(r#if);
+        self
+    }
+    /// Adds to `invocableAction`.
+    #[must_use]
+    pub fn with_invocable_action(
+        mut self,
+        invocable_action: impl IntoIterator<Item = StrategyNodeInvocableAction>,
+    ) -> Self {
+        self.invocable_action.extend(invocable_action);
+        self
+    }
+    /// Sets `isTemplate`.
+    #[must_use]
+    pub fn with_is_template(mut self, is_template: bool) -> Self {
+        self.is_template = Some(is_template);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `map`.
+    #[must_use]
+    pub fn with_map(mut self, map: impl IntoIterator<Item = StrategyNodeMap>) -> Self {
+        self.map.extend(map);
+        self
+    }
+    /// Adds to `mutuallyExclusive`.
+    #[must_use]
+    pub fn with_mutually_exclusive(
+        mut self,
+        mutually_exclusive: impl IntoIterator<Item = StrategyNodeExclusive>,
+    ) -> Self {
+        self.mutually_exclusive.extend(mutually_exclusive);
+        self
+    }
+    /// Sets `onBehalfOfExpression`.
+    #[must_use]
+    pub fn with_on_behalf_of_expression(
+        mut self,
+        on_behalf_of_expression: impl Into<String>,
+    ) -> Self {
+        self.on_behalf_of_expression = Some(on_behalf_of_expression.into());
+        self
+    }
+    /// Adds to `recommendationLimit`.
+    #[must_use]
+    pub fn with_recommendation_limit(
+        mut self,
+        recommendation_limit: impl IntoIterator<Item = StrategyNodeRecommendationLimit>,
+    ) -> Self {
+        self.recommendation_limit.extend(recommendation_limit);
+        self
+    }
+    /// Adds to `recommendationLoad`.
+    #[must_use]
+    pub fn with_recommendation_load(
+        mut self,
+        recommendation_load: impl IntoIterator<Item = StrategyNodeRecommendationLoad>,
+    ) -> Self {
+        self.recommendation_load.extend(recommendation_load);
+        self
+    }
+    /// Adds to `sort`.
+    #[must_use]
+    pub fn with_sort(mut self, sort: impl IntoIterator<Item = StrategyNodeSort>) -> Self {
+        self.sort.extend(sort);
+        self
+    }
+    /// Adds to `union`.
+    #[must_use]
+    pub fn with_union(mut self, union: impl IntoIterator<Item = StrategyNodeUnion>) -> Self {
+        self.union.extend(union);
+        self
+    }
 }
 /// The descriptor of [`RecommendationStrategy`].
 pub(crate) static RECOMMENDATION_STRATEGY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -673,6 +922,61 @@ pub struct StrategyAction {
     #[serde(rename = "type")]
     pub r#type: crate::common::InvocableActionType,
 }
+#[cfg(feature = "builders")]
+impl StrategyAction {
+    /// Returns a `StrategyAction` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        action: impl Into<String>,
+        name: impl Into<String>,
+        r#type: crate::common::InvocableActionType,
+    ) -> Self {
+        Self {
+            action: action.into(),
+            argument: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+            r#type,
+        }
+    }
+    /// Sets `action`.
+    #[must_use]
+    pub fn with_action(mut self, action: impl Into<String>) -> Self {
+        self.action = action.into();
+        self
+    }
+    /// Adds to `argument`.
+    #[must_use]
+    pub fn with_argument(mut self, argument: impl IntoIterator<Item = StrategyActionArg>) -> Self {
+        self.argument.extend(argument);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: crate::common::InvocableActionType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`StrategyAction`].
 pub(crate) static STRATEGY_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -765,6 +1069,29 @@ pub struct StrategyActionArg {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl StrategyActionArg {
+    /// Returns a `StrategyActionArg` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`StrategyActionArg`].
 pub(crate) static STRATEGY_ACTION_ARG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -843,6 +1170,106 @@ pub struct StrategyNodeAiLoad {
     pub rejection_label: Option<String>,
     #[serde(rename = "titleField", default)]
     pub title_field: String,
+}
+#[cfg(feature = "builders")]
+impl StrategyNodeAiLoad {
+    /// Returns a `StrategyNodeAiLoad` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        name: impl Into<String>,
+        acceptance_label: impl Into<String>,
+        action_reference: impl Into<String>,
+        description_field: impl Into<String>,
+        recommendation_definition_dev_name: impl Into<String>,
+        title_field: impl Into<String>,
+    ) -> Self {
+        Self {
+            child_node: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+            limit: None,
+            acceptance_label: acceptance_label.into(),
+            action_reference: action_reference.into(),
+            description_field: description_field.into(),
+            recommendation_definition_dev_name: recommendation_definition_dev_name.into(),
+            rejection_label: None,
+            title_field: title_field.into(),
+        }
+    }
+    /// Adds to `childNode`.
+    #[must_use]
+    pub fn with_child_node(
+        mut self,
+        child_node: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_node
+            .extend(child_node.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+    /// Sets `acceptanceLabel`.
+    #[must_use]
+    pub fn with_acceptance_label(mut self, acceptance_label: impl Into<String>) -> Self {
+        self.acceptance_label = acceptance_label.into();
+        self
+    }
+    /// Sets `actionReference`.
+    #[must_use]
+    pub fn with_action_reference(mut self, action_reference: impl Into<String>) -> Self {
+        self.action_reference = action_reference.into();
+        self
+    }
+    /// Sets `descriptionField`.
+    #[must_use]
+    pub fn with_description_field(mut self, description_field: impl Into<String>) -> Self {
+        self.description_field = description_field.into();
+        self
+    }
+    /// Sets `recommendationDefinitionDevName`.
+    #[must_use]
+    pub fn with_recommendation_definition_dev_name(
+        mut self,
+        recommendation_definition_dev_name: impl Into<String>,
+    ) -> Self {
+        self.recommendation_definition_dev_name = recommendation_definition_dev_name.into();
+        self
+    }
+    /// Sets `rejectionLabel`.
+    #[must_use]
+    pub fn with_rejection_label(mut self, rejection_label: impl Into<String>) -> Self {
+        self.rejection_label = Some(rejection_label.into());
+        self
+    }
+    /// Sets `titleField`.
+    #[must_use]
+    pub fn with_title_field(mut self, title_field: impl Into<String>) -> Self {
+        self.title_field = title_field.into();
+        self
+    }
 }
 /// The descriptor of [`StrategyNodeAiLoad`].
 pub(crate) static STRATEGY_NODE_AI_LOAD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1007,6 +1434,54 @@ pub struct StrategyNodeAiSort {
     )]
     pub limit: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl StrategyNodeAiSort {
+    /// Returns a `StrategyNodeAiSort` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            child_node: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+            limit: None,
+        }
+    }
+    /// Adds to `childNode`.
+    #[must_use]
+    pub fn with_child_node(
+        mut self,
+        child_node: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_node
+            .extend(child_node.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+}
 /// The descriptor of [`StrategyNodeAiSort`].
 pub(crate) static STRATEGY_NODE_AI_SORT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1097,6 +1572,47 @@ pub struct StrategyNodeBase {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl StrategyNodeBase {
+    /// Returns a `StrategyNodeBase` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            child_node: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+        }
+    }
+    /// Adds to `childNode`.
+    #[must_use]
+    pub fn with_child_node(
+        mut self,
+        child_node: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_node
+            .extend(child_node.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`StrategyNodeBase`].
 pub(crate) static STRATEGY_NODE_BASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1181,6 +1697,54 @@ pub struct StrategyNodeExclusive {
         skip_serializing_if = "Option::is_none"
     )]
     pub limit: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl StrategyNodeExclusive {
+    /// Returns a `StrategyNodeExclusive` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            child_node: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+            limit: None,
+        }
+    }
+    /// Adds to `childNode`.
+    #[must_use]
+    pub fn with_child_node(
+        mut self,
+        child_node: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_node
+            .extend(child_node.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
 }
 /// The descriptor of [`StrategyNodeExclusive`].
 pub(crate) static STRATEGY_NODE_EXCLUSIVE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1280,6 +1844,61 @@ pub struct StrategyNodeFilter {
     pub limit: Option<i32>,
     #[serde(rename = "expression", default)]
     pub expression: String,
+}
+#[cfg(feature = "builders")]
+impl StrategyNodeFilter {
+    /// Returns a `StrategyNodeFilter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>, expression: impl Into<String>) -> Self {
+        Self {
+            child_node: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+            limit: None,
+            expression: expression.into(),
+        }
+    }
+    /// Adds to `childNode`.
+    #[must_use]
+    pub fn with_child_node(
+        mut self,
+        child_node: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_node
+            .extend(child_node.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+    /// Sets `expression`.
+    #[must_use]
+    pub fn with_expression(mut self, expression: impl Into<String>) -> Self {
+        self.expression = expression.into();
+        self
+    }
 }
 /// The descriptor of [`StrategyNodeFilter`].
 pub(crate) static STRATEGY_NODE_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1396,6 +2015,71 @@ pub struct StrategyNodeIf {
         skip_serializing_if = "Option::is_none"
     )]
     pub only_first_match: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl StrategyNodeIf {
+    /// Returns a `StrategyNodeIf` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            child_node: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+            limit: None,
+            child_node_expression: Vec::new(),
+            only_first_match: None,
+        }
+    }
+    /// Adds to `childNode`.
+    #[must_use]
+    pub fn with_child_node(
+        mut self,
+        child_node: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_node
+            .extend(child_node.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+    /// Adds to `childNodeExpression`.
+    #[must_use]
+    pub fn with_child_node_expression(
+        mut self,
+        child_node_expression: impl IntoIterator<Item = IfExpression>,
+    ) -> Self {
+        self.child_node_expression.extend(child_node_expression);
+        self
+    }
+    /// Sets `onlyFirstMatch`.
+    #[must_use]
+    pub fn with_only_first_match(mut self, only_first_match: bool) -> Self {
+        self.only_first_match = Some(only_first_match);
+        self
+    }
 }
 /// The descriptor of [`StrategyNodeIf`].
 pub(crate) static STRATEGY_NODE_IF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1523,6 +2207,89 @@ pub struct StrategyNodeInvocableAction {
     #[serde(rename = "type")]
     pub r#type: crate::common::InvocableActionType,
 }
+#[cfg(feature = "builders")]
+impl StrategyNodeInvocableAction {
+    /// Returns a `StrategyNodeInvocableAction` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        name: impl Into<String>,
+        action: impl Into<String>,
+        r#type: crate::common::InvocableActionType,
+    ) -> Self {
+        Self {
+            child_node: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+            limit: None,
+            action: action.into(),
+            argument: Vec::new(),
+            is_generator: false,
+            r#type,
+        }
+    }
+    /// Adds to `childNode`.
+    #[must_use]
+    pub fn with_child_node(
+        mut self,
+        child_node: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_node
+            .extend(child_node.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+    /// Sets `action`.
+    #[must_use]
+    pub fn with_action(mut self, action: impl Into<String>) -> Self {
+        self.action = action.into();
+        self
+    }
+    /// Adds to `argument`.
+    #[must_use]
+    pub fn with_argument(
+        mut self,
+        argument: impl IntoIterator<Item = StrategyNodeInvocableActionArg>,
+    ) -> Self {
+        self.argument.extend(argument);
+        self
+    }
+    /// Sets `isGenerator`.
+    #[must_use]
+    pub fn with_is_generator(mut self, is_generator: bool) -> Self {
+        self.is_generator = is_generator;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: crate::common::InvocableActionType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`StrategyNodeInvocableAction`].
 pub(crate) static STRATEGY_NODE_INVOCABLE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1649,6 +2416,29 @@ pub struct StrategyNodeInvocableActionArg {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl StrategyNodeInvocableActionArg {
+    /// Returns a `StrategyNodeInvocableActionArg` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`StrategyNodeInvocableActionArg`].
 pub(crate) static STRATEGY_NODE_INVOCABLE_ACTION_ARG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1714,6 +2504,64 @@ pub struct StrategyNodeMap {
     pub limit: Option<i32>,
     #[serde(rename = "mapExpression", default)]
     pub map_expression: Vec<MapExpression>,
+}
+#[cfg(feature = "builders")]
+impl StrategyNodeMap {
+    /// Returns a `StrategyNodeMap` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            child_node: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+            limit: None,
+            map_expression: Vec::new(),
+        }
+    }
+    /// Adds to `childNode`.
+    #[must_use]
+    pub fn with_child_node(
+        mut self,
+        child_node: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_node
+            .extend(child_node.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+    /// Adds to `mapExpression`.
+    #[must_use]
+    pub fn with_map_expression(
+        mut self,
+        map_expression: impl IntoIterator<Item = MapExpression>,
+    ) -> Self {
+        self.map_expression.extend(map_expression);
+        self
+    }
 }
 /// The descriptor of [`StrategyNodeMap`].
 pub(crate) static STRATEGY_NODE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1841,6 +2689,78 @@ pub struct StrategyNodeRecommendationLimit {
         skip_serializing_if = "Option::is_none"
     )]
     pub max_recommendation_count: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl StrategyNodeRecommendationLimit {
+    /// Returns a `StrategyNodeRecommendationLimit` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            child_node: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+            limit: None,
+            filter_mode: Vec::new(),
+            lookback_duration: None,
+            max_recommendation_count: None,
+        }
+    }
+    /// Adds to `childNode`.
+    #[must_use]
+    pub fn with_child_node(
+        mut self,
+        child_node: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_node
+            .extend(child_node.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+    /// Adds to `filterMode`.
+    #[must_use]
+    pub fn with_filter_mode(
+        mut self,
+        filter_mode: impl IntoIterator<Item = StrategyReactionType>,
+    ) -> Self {
+        self.filter_mode.extend(filter_mode);
+        self
+    }
+    /// Sets `lookbackDuration`.
+    #[must_use]
+    pub fn with_lookback_duration(mut self, lookback_duration: i32) -> Self {
+        self.lookback_duration = Some(lookback_duration);
+        self
+    }
+    /// Sets `maxRecommendationCount`.
+    #[must_use]
+    pub fn with_max_recommendation_count(mut self, max_recommendation_count: i32) -> Self {
+        self.max_recommendation_count = Some(max_recommendation_count);
+        self
+    }
 }
 /// The descriptor of [`StrategyNodeRecommendationLimit`].
 pub(crate) static STRATEGY_NODE_RECOMMENDATION_LIMIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1979,6 +2899,88 @@ pub struct StrategyNodeRecommendationLoad {
     pub object: String,
     #[serde(rename = "sortField", default)]
     pub sort_field: Vec<StrategyNodeSortField>,
+}
+#[cfg(feature = "builders")]
+impl StrategyNodeRecommendationLoad {
+    /// Returns a `StrategyNodeRecommendationLoad` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>, object: impl Into<String>) -> Self {
+        Self {
+            child_node: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+            limit: None,
+            condition: Vec::new(),
+            condition_logic: None,
+            object: object.into(),
+            sort_field: Vec::new(),
+        }
+    }
+    /// Adds to `childNode`.
+    #[must_use]
+    pub fn with_child_node(
+        mut self,
+        child_node: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_node
+            .extend(child_node.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+    /// Adds to `condition`.
+    #[must_use]
+    pub fn with_condition(
+        mut self,
+        condition: impl IntoIterator<Item = RecommendationLoadCondition>,
+    ) -> Self {
+        self.condition.extend(condition);
+        self
+    }
+    /// Sets `conditionLogic`.
+    #[must_use]
+    pub fn with_condition_logic(mut self, condition_logic: impl Into<String>) -> Self {
+        self.condition_logic = Some(condition_logic.into());
+        self
+    }
+    /// Sets `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: impl Into<String>) -> Self {
+        self.object = object.into();
+        self
+    }
+    /// Adds to `sortField`.
+    #[must_use]
+    pub fn with_sort_field(
+        mut self,
+        sort_field: impl IntoIterator<Item = StrategyNodeSortField>,
+    ) -> Self {
+        self.sort_field.extend(sort_field);
+        self
+    }
 }
 /// The descriptor of [`StrategyNodeRecommendationLoad`].
 pub(crate) static STRATEGY_NODE_RECOMMENDATION_LOAD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2123,6 +3125,61 @@ pub struct StrategyNodeSort {
     #[serde(rename = "field", default)]
     pub field: Vec<StrategyNodeSortField>,
 }
+#[cfg(feature = "builders")]
+impl StrategyNodeSort {
+    /// Returns a `StrategyNodeSort` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            child_node: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+            limit: None,
+            field: Vec::new(),
+        }
+    }
+    /// Adds to `childNode`.
+    #[must_use]
+    pub fn with_child_node(
+        mut self,
+        child_node: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_node
+            .extend(child_node.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+    /// Adds to `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl IntoIterator<Item = StrategyNodeSortField>) -> Self {
+        self.field.extend(field);
+        self
+    }
+}
 /// The descriptor of [`StrategyNodeSort`].
 pub(crate) static STRATEGY_NODE_SORT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2227,6 +3284,36 @@ pub struct StrategyNodeSortField {
     )]
     pub order: Option<crate::common::SortOrder>,
 }
+#[cfg(feature = "builders")]
+impl StrategyNodeSortField {
+    /// Returns a `StrategyNodeSortField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            nulls_first: None,
+            order: None,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `nullsFirst`.
+    #[must_use]
+    pub fn with_nulls_first(mut self, nulls_first: bool) -> Self {
+        self.nulls_first = Some(nulls_first);
+        self
+    }
+    /// Sets `order`.
+    #[must_use]
+    pub fn with_order(mut self, order: crate::common::SortOrder) -> Self {
+        self.order = Some(order);
+        self
+    }
+}
 /// The descriptor of [`StrategyNodeSortField`].
 pub(crate) static STRATEGY_NODE_SORT_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2301,6 +3388,54 @@ pub struct StrategyNodeUnion {
         skip_serializing_if = "Option::is_none"
     )]
     pub limit: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl StrategyNodeUnion {
+    /// Returns a `StrategyNodeUnion` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            child_node: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+            limit: None,
+        }
+    }
+    /// Adds to `childNode`.
+    #[must_use]
+    pub fn with_child_node(
+        mut self,
+        child_node: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_node
+            .extend(child_node.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
 }
 /// The descriptor of [`StrategyNodeUnion`].
 pub(crate) static STRATEGY_NODE_UNION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2397,6 +3532,54 @@ pub struct StrategyNodeUnionBase {
         skip_serializing_if = "Option::is_none"
     )]
     pub limit: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl StrategyNodeUnionBase {
+    /// Returns a `StrategyNodeUnionBase` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            child_node: Vec::new(),
+            description: None,
+            label: None,
+            name: name.into(),
+            limit: None,
+        }
+    }
+    /// Adds to `childNode`.
+    #[must_use]
+    pub fn with_child_node(
+        mut self,
+        child_node: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_node
+            .extend(child_node.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
 }
 /// The descriptor of [`StrategyNodeUnionBase`].
 pub(crate) static STRATEGY_NODE_UNION_BASE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

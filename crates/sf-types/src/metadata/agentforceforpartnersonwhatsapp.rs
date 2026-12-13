@@ -277,6 +277,234 @@ pub struct ConversationChannelDefinition {
     )]
     pub supports_keywords: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ConversationChannelDefinition {
+    /// Returns a `ConversationChannelDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        custom_event_payload_field: impl Into<String>,
+        custom_platform_event: impl Into<String>,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            connected_app_oauth_link: None,
+            connected_app_type: None,
+            consent_owner: None,
+            conversation_vendor_info: None,
+            custom_event_payload_field: custom_event_payload_field.into(),
+            custom_event_type_field: None,
+            custom_icon: None,
+            custom_platform_event: custom_platform_event.into(),
+            customer_connected_app_oauth_link: None,
+            developer_name: developer_name.into(),
+            is_conference_supported: None,
+            is_inbound_acknw_option_exposed: None,
+            is_progress_indicator_opt_exposed: None,
+            is_routing_work_result_supported: None,
+            is_typing_indicator_option_hidden: None,
+            master_label: master_label.into(),
+            max_participants_for_cnfr_override: None,
+            routing_owner: None,
+            supports_custom_channel_parameters: None,
+            supports_double_opt_in_consent: None,
+            supports_explicit_consent: None,
+            supports_implicit_consent: None,
+            supports_iso_country_code: None,
+            supports_keywords: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `connectedAppOauthLink`.
+    #[must_use]
+    pub fn with_connected_app_oauth_link(
+        mut self,
+        connected_app_oauth_link: impl Into<String>,
+    ) -> Self {
+        self.connected_app_oauth_link = Some(connected_app_oauth_link.into());
+        self
+    }
+    /// Sets `connectedAppType`.
+    #[must_use]
+    pub fn with_connected_app_type(
+        mut self,
+        connected_app_type: CustomChannelConnectedAppType,
+    ) -> Self {
+        self.connected_app_type = Some(connected_app_type);
+        self
+    }
+    /// Sets `consentOwner`.
+    #[must_use]
+    pub fn with_consent_owner(mut self, consent_owner: ConsentOwner) -> Self {
+        self.consent_owner = Some(consent_owner);
+        self
+    }
+    /// Sets `conversationVendorInfo`.
+    #[must_use]
+    pub fn with_conversation_vendor_info(
+        mut self,
+        conversation_vendor_info: impl Into<String>,
+    ) -> Self {
+        self.conversation_vendor_info = Some(conversation_vendor_info.into());
+        self
+    }
+    /// Sets `customEventPayloadField`.
+    #[must_use]
+    pub fn with_custom_event_payload_field(
+        mut self,
+        custom_event_payload_field: impl Into<String>,
+    ) -> Self {
+        self.custom_event_payload_field = custom_event_payload_field.into();
+        self
+    }
+    /// Sets `customEventTypeField`.
+    #[must_use]
+    pub fn with_custom_event_type_field(
+        mut self,
+        custom_event_type_field: impl Into<String>,
+    ) -> Self {
+        self.custom_event_type_field = Some(custom_event_type_field.into());
+        self
+    }
+    /// Sets `customIcon`.
+    #[must_use]
+    pub fn with_custom_icon(mut self, custom_icon: impl Into<String>) -> Self {
+        self.custom_icon = Some(custom_icon.into());
+        self
+    }
+    /// Sets `customPlatformEvent`.
+    #[must_use]
+    pub fn with_custom_platform_event(mut self, custom_platform_event: impl Into<String>) -> Self {
+        self.custom_platform_event = custom_platform_event.into();
+        self
+    }
+    /// Sets `customerConnectedAppOauthLink`.
+    #[must_use]
+    pub fn with_customer_connected_app_oauth_link(
+        mut self,
+        customer_connected_app_oauth_link: impl Into<String>,
+    ) -> Self {
+        self.customer_connected_app_oauth_link = Some(customer_connected_app_oauth_link.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `isConferenceSupported`.
+    #[must_use]
+    pub fn with_is_conference_supported(mut self, is_conference_supported: bool) -> Self {
+        self.is_conference_supported = Some(is_conference_supported);
+        self
+    }
+    /// Sets `isInboundAcknwOptionExposed`.
+    #[must_use]
+    pub fn with_is_inbound_acknw_option_exposed(
+        mut self,
+        is_inbound_acknw_option_exposed: bool,
+    ) -> Self {
+        self.is_inbound_acknw_option_exposed = Some(is_inbound_acknw_option_exposed);
+        self
+    }
+    /// Sets `isProgressIndicatorOptExposed`.
+    #[must_use]
+    pub fn with_is_progress_indicator_opt_exposed(
+        mut self,
+        is_progress_indicator_opt_exposed: bool,
+    ) -> Self {
+        self.is_progress_indicator_opt_exposed = Some(is_progress_indicator_opt_exposed);
+        self
+    }
+    /// Sets `isRoutingWorkResultSupported`.
+    #[must_use]
+    pub fn with_is_routing_work_result_supported(
+        mut self,
+        is_routing_work_result_supported: bool,
+    ) -> Self {
+        self.is_routing_work_result_supported = Some(is_routing_work_result_supported);
+        self
+    }
+    /// Sets `isTypingIndicatorOptionHidden`.
+    #[must_use]
+    pub fn with_is_typing_indicator_option_hidden(
+        mut self,
+        is_typing_indicator_option_hidden: bool,
+    ) -> Self {
+        self.is_typing_indicator_option_hidden = Some(is_typing_indicator_option_hidden);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `maxParticipantsForCnfrOverride`.
+    #[must_use]
+    pub fn with_max_participants_for_cnfr_override(
+        mut self,
+        max_participants_for_cnfr_override: i32,
+    ) -> Self {
+        self.max_participants_for_cnfr_override = Some(max_participants_for_cnfr_override);
+        self
+    }
+    /// Sets `routingOwner`.
+    #[must_use]
+    pub fn with_routing_owner(mut self, routing_owner: RoutingOwner) -> Self {
+        self.routing_owner = Some(routing_owner);
+        self
+    }
+    /// Sets `supportsCustomChannelParameters`.
+    #[must_use]
+    pub fn with_supports_custom_channel_parameters(
+        mut self,
+        supports_custom_channel_parameters: bool,
+    ) -> Self {
+        self.supports_custom_channel_parameters = Some(supports_custom_channel_parameters);
+        self
+    }
+    /// Sets `supportsDoubleOptInConsent`.
+    #[must_use]
+    pub fn with_supports_double_opt_in_consent(
+        mut self,
+        supports_double_opt_in_consent: bool,
+    ) -> Self {
+        self.supports_double_opt_in_consent = Some(supports_double_opt_in_consent);
+        self
+    }
+    /// Sets `supportsExplicitConsent`.
+    #[must_use]
+    pub fn with_supports_explicit_consent(mut self, supports_explicit_consent: bool) -> Self {
+        self.supports_explicit_consent = Some(supports_explicit_consent);
+        self
+    }
+    /// Sets `supportsImplicitConsent`.
+    #[must_use]
+    pub fn with_supports_implicit_consent(mut self, supports_implicit_consent: bool) -> Self {
+        self.supports_implicit_consent = Some(supports_implicit_consent);
+        self
+    }
+    /// Sets `supportsIsoCountryCode`.
+    #[must_use]
+    pub fn with_supports_iso_country_code(mut self, supports_iso_country_code: bool) -> Self {
+        self.supports_iso_country_code = Some(supports_iso_country_code);
+        self
+    }
+    /// Sets `supportsKeywords`.
+    #[must_use]
+    pub fn with_supports_keywords(mut self, supports_keywords: bool) -> Self {
+        self.supports_keywords = Some(supports_keywords);
+        self
+    }
+}
 /// The descriptor of [`ConversationChannelDefinition`].
 pub(crate) static CONVERSATION_CHANNEL_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -802,6 +1030,286 @@ pub struct ConversationVendorInfo {
         skip_serializing_if = "Option::is_none"
     )]
     pub voicemail_personalization_supported: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ConversationVendorInfo {
+    /// Returns a `ConversationVendorInfo` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(developer_name: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            agent_sso_supported: None,
+            aws_account_key: None,
+            aws_root_email: None,
+            aws_tenant_version: None,
+            bridge_component: None,
+            client_auth_mode: None,
+            connector_url: None,
+            custom_config: None,
+            custom_icon: None,
+            custom_login_url: None,
+            developer_name: developer_name.into(),
+            einstein_conversation_insights_supported: None,
+            integration_class: None,
+            integration_class_name: None,
+            intelligence_supported: None,
+            is_tax_compliant: None,
+            key_provisioning_supported: None,
+            master_label: master_label.into(),
+            multi_vendor_config_supported: None,
+            named_credential: None,
+            named_credential_supported: None,
+            partner_contact_center_list_supported: None,
+            partner_phone_numbers_supported: None,
+            partner_transfer_destinations_supported: None,
+            phone_number_procurement_supported: None,
+            queue_management_supported: None,
+            server_auth_mode: None,
+            telephony_settings_component: None,
+            unified_routing_supported: None,
+            universal_call_recording_access_supported: None,
+            user_syncing_supported: None,
+            vendor_type: None,
+            voicemail_personalization_supported: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `agentSSOSupported`.
+    #[must_use]
+    pub fn with_agent_sso_supported(mut self, agent_sso_supported: bool) -> Self {
+        self.agent_sso_supported = Some(agent_sso_supported);
+        self
+    }
+    /// Sets `awsAccountKey`.
+    #[must_use]
+    pub fn with_aws_account_key(mut self, aws_account_key: impl Into<String>) -> Self {
+        self.aws_account_key = Some(aws_account_key.into());
+        self
+    }
+    /// Sets `awsRootEmail`.
+    #[must_use]
+    pub fn with_aws_root_email(mut self, aws_root_email: impl Into<String>) -> Self {
+        self.aws_root_email = Some(aws_root_email.into());
+        self
+    }
+    /// Sets `awsTenantVersion`.
+    #[must_use]
+    pub fn with_aws_tenant_version(mut self, aws_tenant_version: crate::Decimal) -> Self {
+        self.aws_tenant_version = Some(aws_tenant_version);
+        self
+    }
+    /// Sets `bridgeComponent`.
+    #[must_use]
+    pub fn with_bridge_component(mut self, bridge_component: impl Into<String>) -> Self {
+        self.bridge_component = Some(bridge_component.into());
+        self
+    }
+    /// Sets `clientAuthMode`.
+    #[must_use]
+    pub fn with_client_auth_mode(mut self, client_auth_mode: ClientAuthMode) -> Self {
+        self.client_auth_mode = Some(client_auth_mode);
+        self
+    }
+    /// Sets `connectorUrl`.
+    #[must_use]
+    pub fn with_connector_url(mut self, connector_url: impl Into<String>) -> Self {
+        self.connector_url = Some(connector_url.into());
+        self
+    }
+    /// Sets `customConfig`.
+    #[must_use]
+    pub fn with_custom_config(mut self, custom_config: impl Into<String>) -> Self {
+        self.custom_config = Some(custom_config.into());
+        self
+    }
+    /// Sets `customIcon`.
+    #[must_use]
+    pub fn with_custom_icon(mut self, custom_icon: impl Into<String>) -> Self {
+        self.custom_icon = Some(custom_icon.into());
+        self
+    }
+    /// Sets `customLoginUrl`.
+    #[must_use]
+    pub fn with_custom_login_url(mut self, custom_login_url: impl Into<String>) -> Self {
+        self.custom_login_url = Some(custom_login_url.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `einsteinConversationInsightsSupported`.
+    #[must_use]
+    pub fn with_einstein_conversation_insights_supported(
+        mut self,
+        einstein_conversation_insights_supported: bool,
+    ) -> Self {
+        self.einstein_conversation_insights_supported =
+            Some(einstein_conversation_insights_supported);
+        self
+    }
+    /// Sets `integrationClass`.
+    #[must_use]
+    pub fn with_integration_class(mut self, integration_class: impl Into<String>) -> Self {
+        self.integration_class = Some(integration_class.into());
+        self
+    }
+    /// Sets `integrationClassName`.
+    #[must_use]
+    pub fn with_integration_class_name(
+        mut self,
+        integration_class_name: impl Into<String>,
+    ) -> Self {
+        self.integration_class_name = Some(integration_class_name.into());
+        self
+    }
+    /// Sets `intelligenceSupported`.
+    #[must_use]
+    pub fn with_intelligence_supported(mut self, intelligence_supported: bool) -> Self {
+        self.intelligence_supported = Some(intelligence_supported);
+        self
+    }
+    /// Sets `isTaxCompliant`.
+    #[must_use]
+    pub fn with_is_tax_compliant(mut self, is_tax_compliant: bool) -> Self {
+        self.is_tax_compliant = Some(is_tax_compliant);
+        self
+    }
+    /// Sets `keyProvisioningSupported`.
+    #[must_use]
+    pub fn with_key_provisioning_supported(mut self, key_provisioning_supported: bool) -> Self {
+        self.key_provisioning_supported = Some(key_provisioning_supported);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `multiVendorConfigSupported`.
+    #[must_use]
+    pub fn with_multi_vendor_config_supported(
+        mut self,
+        multi_vendor_config_supported: bool,
+    ) -> Self {
+        self.multi_vendor_config_supported = Some(multi_vendor_config_supported);
+        self
+    }
+    /// Sets `namedCredential`.
+    #[must_use]
+    pub fn with_named_credential(mut self, named_credential: impl Into<String>) -> Self {
+        self.named_credential = Some(named_credential.into());
+        self
+    }
+    /// Sets `namedCredentialSupported`.
+    #[must_use]
+    pub fn with_named_credential_supported(mut self, named_credential_supported: bool) -> Self {
+        self.named_credential_supported = Some(named_credential_supported);
+        self
+    }
+    /// Sets `partnerContactCenterListSupported`.
+    #[must_use]
+    pub fn with_partner_contact_center_list_supported(
+        mut self,
+        partner_contact_center_list_supported: bool,
+    ) -> Self {
+        self.partner_contact_center_list_supported = Some(partner_contact_center_list_supported);
+        self
+    }
+    /// Sets `partnerPhoneNumbersSupported`.
+    #[must_use]
+    pub fn with_partner_phone_numbers_supported(
+        mut self,
+        partner_phone_numbers_supported: bool,
+    ) -> Self {
+        self.partner_phone_numbers_supported = Some(partner_phone_numbers_supported);
+        self
+    }
+    /// Sets `partnerTransferDestinationsSupported`.
+    #[must_use]
+    pub fn with_partner_transfer_destinations_supported(
+        mut self,
+        partner_transfer_destinations_supported: bool,
+    ) -> Self {
+        self.partner_transfer_destinations_supported =
+            Some(partner_transfer_destinations_supported);
+        self
+    }
+    /// Sets `phoneNumberProcurementSupported`.
+    #[must_use]
+    pub fn with_phone_number_procurement_supported(
+        mut self,
+        phone_number_procurement_supported: bool,
+    ) -> Self {
+        self.phone_number_procurement_supported = Some(phone_number_procurement_supported);
+        self
+    }
+    /// Sets `queueManagementSupported`.
+    #[must_use]
+    pub fn with_queue_management_supported(mut self, queue_management_supported: bool) -> Self {
+        self.queue_management_supported = Some(queue_management_supported);
+        self
+    }
+    /// Sets `serverAuthMode`.
+    #[must_use]
+    pub fn with_server_auth_mode(mut self, server_auth_mode: ServerAuthMode) -> Self {
+        self.server_auth_mode = Some(server_auth_mode);
+        self
+    }
+    /// Sets `telephonySettingsComponent`.
+    #[must_use]
+    pub fn with_telephony_settings_component(
+        mut self,
+        telephony_settings_component: impl Into<String>,
+    ) -> Self {
+        self.telephony_settings_component = Some(telephony_settings_component.into());
+        self
+    }
+    /// Sets `unifiedRoutingSupported`.
+    #[must_use]
+    pub fn with_unified_routing_supported(mut self, unified_routing_supported: bool) -> Self {
+        self.unified_routing_supported = Some(unified_routing_supported);
+        self
+    }
+    /// Sets `universalCallRecordingAccessSupported`.
+    #[must_use]
+    pub fn with_universal_call_recording_access_supported(
+        mut self,
+        universal_call_recording_access_supported: bool,
+    ) -> Self {
+        self.universal_call_recording_access_supported =
+            Some(universal_call_recording_access_supported);
+        self
+    }
+    /// Sets `userSyncingSupported`.
+    #[must_use]
+    pub fn with_user_syncing_supported(mut self, user_syncing_supported: bool) -> Self {
+        self.user_syncing_supported = Some(user_syncing_supported);
+        self
+    }
+    /// Sets `vendorType`.
+    #[must_use]
+    pub fn with_vendor_type(mut self, vendor_type: ConversationVendorType) -> Self {
+        self.vendor_type = Some(vendor_type);
+        self
+    }
+    /// Sets `voicemailPersonalizationSupported`.
+    #[must_use]
+    pub fn with_voicemail_personalization_supported(
+        mut self,
+        voicemail_personalization_supported: bool,
+    ) -> Self {
+        self.voicemail_personalization_supported = Some(voicemail_personalization_supported);
+        self
+    }
 }
 /// The descriptor of [`ConversationVendorInfo`].
 pub(crate) static CONVERSATION_VENDOR_INFO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1362,6 +1870,32 @@ pub struct LiveMessageSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_live_message: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl LiveMessageSettings {
+    /// Returns a `LiveMessageSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCheckCEUserPerm`.
+    #[must_use]
+    pub fn with_enable_check_ce_user_perm(mut self, enable_check_ce_user_perm: bool) -> Self {
+        self.enable_check_ce_user_perm = Some(enable_check_ce_user_perm);
+        self
+    }
+    /// Sets `enableLiveMessage`.
+    #[must_use]
+    pub fn with_enable_live_message(mut self, enable_live_message: bool) -> Self {
+        self.enable_live_message = Some(enable_live_message);
+        self
+    }
 }
 /// The descriptor of [`LiveMessageSettings`].
 pub(crate) static LIVE_MESSAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

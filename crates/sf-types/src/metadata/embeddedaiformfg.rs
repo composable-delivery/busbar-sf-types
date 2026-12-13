@@ -12,6 +12,48 @@ pub struct AccountForecastFormula {
     #[serde(rename = "startingPeriod", default)]
     pub starting_period: i32,
 }
+#[cfg(feature = "builders")]
+impl AccountForecastFormula {
+    /// Returns a `AccountForecastFormula` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        ending_period: i32,
+        formula: impl Into<String>,
+        formula_type: FormulaType,
+        starting_period: i32,
+    ) -> Self {
+        Self {
+            ending_period,
+            formula: formula.into(),
+            formula_type,
+            starting_period,
+        }
+    }
+    /// Sets `endingPeriod`.
+    #[must_use]
+    pub fn with_ending_period(mut self, ending_period: i32) -> Self {
+        self.ending_period = ending_period;
+        self
+    }
+    /// Sets `formula`.
+    #[must_use]
+    pub fn with_formula(mut self, formula: impl Into<String>) -> Self {
+        self.formula = formula.into();
+        self
+    }
+    /// Sets `formulaType`.
+    #[must_use]
+    pub fn with_formula_type(mut self, formula_type: FormulaType) -> Self {
+        self.formula_type = formula_type;
+        self
+    }
+    /// Sets `startingPeriod`.
+    #[must_use]
+    pub fn with_starting_period(mut self, starting_period: i32) -> Self {
+        self.starting_period = starting_period;
+        self
+    }
+}
 /// The descriptor of [`AccountForecastFormula`].
 pub(crate) static ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -169,6 +211,199 @@ pub struct AccountForecastSettings {
     pub secondary_notif_email_address: Option<String>,
     #[serde(rename = "startingPeriod", default)]
     pub starting_period: i32,
+}
+#[cfg(feature = "builders")]
+impl AccountForecastSettings {
+    /// Returns a `AccountForecastSettings` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        calculation_frequency: CalculationFrequency,
+        display_duration: i32,
+        displayed_forecast_metrics: impl Into<String>,
+        displayed_revenue_metrics: impl Into<String>,
+        edits_allowed_for: i32,
+        forecast_frequency: ForecastFrequency,
+        starting_period: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            account_filter_id: None,
+            account_forecast_formulas: None,
+            acct_prdct_prd_frcst_vol_cnt: None,
+            calculation_frequency,
+            display_duration,
+            displayed_forecast_metrics: displayed_forecast_metrics.into(),
+            displayed_revenue_metrics: displayed_revenue_metrics.into(),
+            editable_at_start_of_period: false,
+            edits_allowed_for,
+            forecast_frequency,
+            object_mapping: None,
+            opportunity_item_schedule_enabled: None,
+            opportunity_probability_enabled: None,
+            primary_notif_email_address: None,
+            product_filter_id: None,
+            recalculate_all_frcst_cnt: None,
+            regenerate_forecast_cnt: None,
+            sales_agreement_filter_id: None,
+            secondary_notif_email_address: None,
+            starting_period,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accountFilterId`.
+    #[must_use]
+    pub fn with_account_filter_id(mut self, account_filter_id: impl Into<String>) -> Self {
+        self.account_filter_id = Some(account_filter_id.into());
+        self
+    }
+    /// Adds to `accountForecastFormulas`.
+    #[must_use]
+    pub fn with_account_forecast_formulas(
+        mut self,
+        account_forecast_formulas: impl IntoIterator<Item = AccountForecastFormula>,
+    ) -> Self {
+        self.account_forecast_formulas
+            .get_or_insert_with(Vec::new)
+            .extend(account_forecast_formulas);
+        self
+    }
+    /// Sets `acctPrdctPrdFrcstVolCnt`.
+    #[must_use]
+    pub fn with_acct_prdct_prd_frcst_vol_cnt(mut self, acct_prdct_prd_frcst_vol_cnt: i32) -> Self {
+        self.acct_prdct_prd_frcst_vol_cnt = Some(acct_prdct_prd_frcst_vol_cnt);
+        self
+    }
+    /// Sets `calculationFrequency`.
+    #[must_use]
+    pub fn with_calculation_frequency(
+        mut self,
+        calculation_frequency: CalculationFrequency,
+    ) -> Self {
+        self.calculation_frequency = calculation_frequency;
+        self
+    }
+    /// Sets `displayDuration`.
+    #[must_use]
+    pub fn with_display_duration(mut self, display_duration: i32) -> Self {
+        self.display_duration = display_duration;
+        self
+    }
+    /// Sets `displayedForecastMetrics`.
+    #[must_use]
+    pub fn with_displayed_forecast_metrics(
+        mut self,
+        displayed_forecast_metrics: impl Into<String>,
+    ) -> Self {
+        self.displayed_forecast_metrics = displayed_forecast_metrics.into();
+        self
+    }
+    /// Sets `displayedRevenueMetrics`.
+    #[must_use]
+    pub fn with_displayed_revenue_metrics(
+        mut self,
+        displayed_revenue_metrics: impl Into<String>,
+    ) -> Self {
+        self.displayed_revenue_metrics = displayed_revenue_metrics.into();
+        self
+    }
+    /// Sets `editableAtStartOfPeriod`.
+    #[must_use]
+    pub fn with_editable_at_start_of_period(mut self, editable_at_start_of_period: bool) -> Self {
+        self.editable_at_start_of_period = editable_at_start_of_period;
+        self
+    }
+    /// Sets `editsAllowedFor`.
+    #[must_use]
+    pub fn with_edits_allowed_for(mut self, edits_allowed_for: i32) -> Self {
+        self.edits_allowed_for = edits_allowed_for;
+        self
+    }
+    /// Sets `forecastFrequency`.
+    #[must_use]
+    pub fn with_forecast_frequency(mut self, forecast_frequency: ForecastFrequency) -> Self {
+        self.forecast_frequency = forecast_frequency;
+        self
+    }
+    /// Sets `objectMapping`.
+    #[must_use]
+    pub fn with_object_mapping(mut self, object_mapping: crate::common::ObjectMapping) -> Self {
+        self.object_mapping = Some(object_mapping);
+        self
+    }
+    /// Sets `opportunityItemScheduleEnabled`.
+    #[must_use]
+    pub fn with_opportunity_item_schedule_enabled(
+        mut self,
+        opportunity_item_schedule_enabled: bool,
+    ) -> Self {
+        self.opportunity_item_schedule_enabled = Some(opportunity_item_schedule_enabled);
+        self
+    }
+    /// Sets `opportunityProbabilityEnabled`.
+    #[must_use]
+    pub fn with_opportunity_probability_enabled(
+        mut self,
+        opportunity_probability_enabled: bool,
+    ) -> Self {
+        self.opportunity_probability_enabled = Some(opportunity_probability_enabled);
+        self
+    }
+    /// Sets `primaryNotifEmailAddress`.
+    #[must_use]
+    pub fn with_primary_notif_email_address(
+        mut self,
+        primary_notif_email_address: impl Into<String>,
+    ) -> Self {
+        self.primary_notif_email_address = Some(primary_notif_email_address.into());
+        self
+    }
+    /// Sets `productFilterId`.
+    #[must_use]
+    pub fn with_product_filter_id(mut self, product_filter_id: impl Into<String>) -> Self {
+        self.product_filter_id = Some(product_filter_id.into());
+        self
+    }
+    /// Sets `recalculateAllFrcstCnt`.
+    #[must_use]
+    pub fn with_recalculate_all_frcst_cnt(mut self, recalculate_all_frcst_cnt: i32) -> Self {
+        self.recalculate_all_frcst_cnt = Some(recalculate_all_frcst_cnt);
+        self
+    }
+    /// Sets `regenerateForecastCnt`.
+    #[must_use]
+    pub fn with_regenerate_forecast_cnt(mut self, regenerate_forecast_cnt: i32) -> Self {
+        self.regenerate_forecast_cnt = Some(regenerate_forecast_cnt);
+        self
+    }
+    /// Sets `salesAgreementFilterId`.
+    #[must_use]
+    pub fn with_sales_agreement_filter_id(
+        mut self,
+        sales_agreement_filter_id: impl Into<String>,
+    ) -> Self {
+        self.sales_agreement_filter_id = Some(sales_agreement_filter_id.into());
+        self
+    }
+    /// Sets `secondaryNotifEmailAddress`.
+    #[must_use]
+    pub fn with_secondary_notif_email_address(
+        mut self,
+        secondary_notif_email_address: impl Into<String>,
+    ) -> Self {
+        self.secondary_notif_email_address = Some(secondary_notif_email_address.into());
+        self
+    }
+    /// Sets `startingPeriod`.
+    #[must_use]
+    pub fn with_starting_period(mut self, starting_period: i32) -> Self {
+        self.starting_period = starting_period;
+        self
+    }
 }
 /// The descriptor of [`AccountForecastSettings`].
 pub(crate) static ACCOUNT_FORECAST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -439,6 +674,59 @@ pub struct AcctMgrTargetSettings {
     #[serde(rename = "teamMemberHierarchyType")]
     pub team_member_hierarchy_type: TeamMemberHierarchyType,
 }
+#[cfg(feature = "builders")]
+impl AcctMgrTargetSettings {
+    /// Returns a `AcctMgrTargetSettings` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        period_type: crate::common::PeriodTypes,
+        team_member_hierarchy_type: TeamMemberHierarchyType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            acct_mgr_periodic_target_dstr_cnt: None,
+            period_type,
+            pricebook_id: None,
+            team_member_hierarchy_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `acctMgrPeriodicTargetDstrCnt`.
+    #[must_use]
+    pub fn with_acct_mgr_periodic_target_dstr_cnt(
+        mut self,
+        acct_mgr_periodic_target_dstr_cnt: i32,
+    ) -> Self {
+        self.acct_mgr_periodic_target_dstr_cnt = Some(acct_mgr_periodic_target_dstr_cnt);
+        self
+    }
+    /// Sets `periodType`.
+    #[must_use]
+    pub fn with_period_type(mut self, period_type: crate::common::PeriodTypes) -> Self {
+        self.period_type = period_type;
+        self
+    }
+    /// Sets `pricebookId`.
+    #[must_use]
+    pub fn with_pricebook_id(mut self, pricebook_id: impl Into<String>) -> Self {
+        self.pricebook_id = Some(pricebook_id.into());
+        self
+    }
+    /// Sets `teamMemberHierarchyType`.
+    #[must_use]
+    pub fn with_team_member_hierarchy_type(
+        mut self,
+        team_member_hierarchy_type: TeamMemberHierarchyType,
+    ) -> Self {
+        self.team_member_hierarchy_type = team_member_hierarchy_type;
+        self
+    }
+}
 /// The descriptor of [`AcctMgrTargetSettings`].
 pub(crate) static ACCT_MGR_TARGET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -593,6 +881,48 @@ pub struct AdvAccountForecastFormula {
     #[serde(rename = "startPeriod", default)]
     pub start_period: i32,
 }
+#[cfg(feature = "builders")]
+impl AdvAccountForecastFormula {
+    /// Returns a `AdvAccountForecastFormula` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        end_period: i32,
+        formula_expression: impl Into<String>,
+        formula_type: AdvAcctFcstFormulaType,
+        start_period: i32,
+    ) -> Self {
+        Self {
+            end_period,
+            formula_expression: formula_expression.into(),
+            formula_type,
+            start_period,
+        }
+    }
+    /// Sets `endPeriod`.
+    #[must_use]
+    pub fn with_end_period(mut self, end_period: i32) -> Self {
+        self.end_period = end_period;
+        self
+    }
+    /// Sets `formulaExpression`.
+    #[must_use]
+    pub fn with_formula_expression(mut self, formula_expression: impl Into<String>) -> Self {
+        self.formula_expression = formula_expression.into();
+        self
+    }
+    /// Sets `formulaType`.
+    #[must_use]
+    pub fn with_formula_type(mut self, formula_type: AdvAcctFcstFormulaType) -> Self {
+        self.formula_type = formula_type;
+        self
+    }
+    /// Sets `startPeriod`.
+    #[must_use]
+    pub fn with_start_period(mut self, start_period: i32) -> Self {
+        self.start_period = start_period;
+        self
+    }
+}
 /// The descriptor of [`AdvAccountForecastFormula`].
 pub(crate) static ADV_ACCOUNT_FORECAST_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -661,6 +991,40 @@ pub struct AdvAccountForecastPeriod {
     pub sequence_number: i32,
     #[serde(rename = "type")]
     pub r#type: crate::common::PeriodTypes,
+}
+#[cfg(feature = "builders")]
+impl AdvAccountForecastPeriod {
+    /// Returns a `AdvAccountForecastPeriod` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        display_duration: i32,
+        sequence_number: i32,
+        r#type: crate::common::PeriodTypes,
+    ) -> Self {
+        Self {
+            display_duration,
+            sequence_number,
+            r#type,
+        }
+    }
+    /// Sets `displayDuration`.
+    #[must_use]
+    pub fn with_display_duration(mut self, display_duration: i32) -> Self {
+        self.display_duration = display_duration;
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: crate::common::PeriodTypes) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`AdvAccountForecastPeriod`].
 pub(crate) static ADV_ACCOUNT_FORECAST_PERIOD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -836,6 +1200,236 @@ pub struct AdvAccountForecastSet {
     pub rollover_frequency: Option<AdvAcctFcstCalcFrequency>,
     #[serde(rename = "status")]
     pub status: AdvAccForecastSetStatus,
+}
+#[cfg(feature = "builders")]
+impl AdvAccountForecastSet {
+    /// Returns a `AdvAccountForecastSet` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        forecast_fact_object_name: impl Into<String>,
+        forecast_period_group_name: impl Into<String>,
+        forecast_set_name: impl Into<String>,
+        status: AdvAccForecastSetStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            account_field_name: None,
+            calculation_frequency: None,
+            description: None,
+            dimensions: None,
+            display_groups: None,
+            forecast_adj_periods: None,
+            forecast_fact_object_name: forecast_fact_object_name.into(),
+            forecast_formulas: None,
+            forecast_period_group_name: forecast_period_group_name.into(),
+            forecast_quantity_field_name: None,
+            forecast_revenue_field_name: None,
+            forecast_set_field_name: None,
+            forecast_set_name: forecast_set_name.into(),
+            forecast_status_field_name: None,
+            generation_dpe_def_name: None,
+            measure_definitions: None,
+            period_field_name: None,
+            recalculate_dpe_def_name: None,
+            regeneration_dpe_def_name: None,
+            rollover_dpe_def_name: None,
+            rollover_frequency: None,
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accountFieldName`.
+    #[must_use]
+    pub fn with_account_field_name(mut self, account_field_name: impl Into<String>) -> Self {
+        self.account_field_name = Some(account_field_name.into());
+        self
+    }
+    /// Sets `calculationFrequency`.
+    #[must_use]
+    pub fn with_calculation_frequency(
+        mut self,
+        calculation_frequency: AdvAcctFcstCalcFrequency,
+    ) -> Self {
+        self.calculation_frequency = Some(calculation_frequency);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `dimensions`.
+    #[must_use]
+    pub fn with_dimensions(
+        mut self,
+        dimensions: impl IntoIterator<Item = AdvAcctForecastDimension>,
+    ) -> Self {
+        self.dimensions
+            .get_or_insert_with(Vec::new)
+            .extend(dimensions);
+        self
+    }
+    /// Adds to `displayGroups`.
+    #[must_use]
+    pub fn with_display_groups(
+        mut self,
+        display_groups: impl IntoIterator<Item = crate::common::AdvAcctFrcstDisplayGroup>,
+    ) -> Self {
+        self.display_groups
+            .get_or_insert_with(Vec::new)
+            .extend(display_groups);
+        self
+    }
+    /// Adds to `forecastAdjPeriods`.
+    #[must_use]
+    pub fn with_forecast_adj_periods(
+        mut self,
+        forecast_adj_periods: impl IntoIterator<Item = AdvAcctForecastAdjPeriod>,
+    ) -> Self {
+        self.forecast_adj_periods
+            .get_or_insert_with(Vec::new)
+            .extend(forecast_adj_periods);
+        self
+    }
+    /// Sets `forecastFactObjectName`.
+    #[must_use]
+    pub fn with_forecast_fact_object_name(
+        mut self,
+        forecast_fact_object_name: impl Into<String>,
+    ) -> Self {
+        self.forecast_fact_object_name = forecast_fact_object_name.into();
+        self
+    }
+    /// Adds to `forecastFormulas`.
+    #[must_use]
+    pub fn with_forecast_formulas(
+        mut self,
+        forecast_formulas: impl IntoIterator<Item = AdvAccountForecastFormula>,
+    ) -> Self {
+        self.forecast_formulas
+            .get_or_insert_with(Vec::new)
+            .extend(forecast_formulas);
+        self
+    }
+    /// Sets `forecastPeriodGroupName`.
+    #[must_use]
+    pub fn with_forecast_period_group_name(
+        mut self,
+        forecast_period_group_name: impl Into<String>,
+    ) -> Self {
+        self.forecast_period_group_name = forecast_period_group_name.into();
+        self
+    }
+    /// Sets `forecastQuantityFieldName`.
+    #[must_use]
+    pub fn with_forecast_quantity_field_name(
+        mut self,
+        forecast_quantity_field_name: impl Into<String>,
+    ) -> Self {
+        self.forecast_quantity_field_name = Some(forecast_quantity_field_name.into());
+        self
+    }
+    /// Sets `forecastRevenueFieldName`.
+    #[must_use]
+    pub fn with_forecast_revenue_field_name(
+        mut self,
+        forecast_revenue_field_name: impl Into<String>,
+    ) -> Self {
+        self.forecast_revenue_field_name = Some(forecast_revenue_field_name.into());
+        self
+    }
+    /// Sets `forecastSetFieldName`.
+    #[must_use]
+    pub fn with_forecast_set_field_name(
+        mut self,
+        forecast_set_field_name: impl Into<String>,
+    ) -> Self {
+        self.forecast_set_field_name = Some(forecast_set_field_name.into());
+        self
+    }
+    /// Sets `forecastSetName`.
+    #[must_use]
+    pub fn with_forecast_set_name(mut self, forecast_set_name: impl Into<String>) -> Self {
+        self.forecast_set_name = forecast_set_name.into();
+        self
+    }
+    /// Sets `forecastStatusFieldName`.
+    #[must_use]
+    pub fn with_forecast_status_field_name(
+        mut self,
+        forecast_status_field_name: impl Into<String>,
+    ) -> Self {
+        self.forecast_status_field_name = Some(forecast_status_field_name.into());
+        self
+    }
+    /// Sets `generationDpeDefName`.
+    #[must_use]
+    pub fn with_generation_dpe_def_name(
+        mut self,
+        generation_dpe_def_name: impl Into<String>,
+    ) -> Self {
+        self.generation_dpe_def_name = Some(generation_dpe_def_name.into());
+        self
+    }
+    /// Adds to `measureDefinitions`.
+    #[must_use]
+    pub fn with_measure_definitions(
+        mut self,
+        measure_definitions: impl IntoIterator<Item = crate::common::AdvAcctForecastMeasureDef>,
+    ) -> Self {
+        self.measure_definitions
+            .get_or_insert_with(Vec::new)
+            .extend(measure_definitions);
+        self
+    }
+    /// Sets `periodFieldName`.
+    #[must_use]
+    pub fn with_period_field_name(mut self, period_field_name: impl Into<String>) -> Self {
+        self.period_field_name = Some(period_field_name.into());
+        self
+    }
+    /// Sets `recalculateDpeDefName`.
+    #[must_use]
+    pub fn with_recalculate_dpe_def_name(
+        mut self,
+        recalculate_dpe_def_name: impl Into<String>,
+    ) -> Self {
+        self.recalculate_dpe_def_name = Some(recalculate_dpe_def_name.into());
+        self
+    }
+    /// Sets `regenerationDpeDefName`.
+    #[must_use]
+    pub fn with_regeneration_dpe_def_name(
+        mut self,
+        regeneration_dpe_def_name: impl Into<String>,
+    ) -> Self {
+        self.regeneration_dpe_def_name = Some(regeneration_dpe_def_name.into());
+        self
+    }
+    /// Sets `rolloverDpeDefName`.
+    #[must_use]
+    pub fn with_rollover_dpe_def_name(mut self, rollover_dpe_def_name: impl Into<String>) -> Self {
+        self.rollover_dpe_def_name = Some(rollover_dpe_def_name.into());
+        self
+    }
+    /// Sets `rolloverFrequency`.
+    #[must_use]
+    pub fn with_rollover_frequency(mut self, rollover_frequency: AdvAcctFcstCalcFrequency) -> Self {
+        self.rollover_frequency = Some(rollover_frequency);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: AdvAccForecastSetStatus) -> Self {
+        self.status = status;
+        self
+    }
 }
 /// The descriptor of [`AdvAccountForecastSet`].
 pub(crate) static ADV_ACCOUNT_FORECAST_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1263,6 +1857,47 @@ pub struct AdvAcctForecastAdjPeriod {
     #[serde(rename = "startDay", default)]
     pub start_day: i32,
 }
+#[cfg(feature = "builders")]
+impl AdvAcctForecastAdjPeriod {
+    /// Returns a `AdvAcctForecastAdjPeriod` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        adjustment_day_count: i32,
+        frequency: crate::common::PeriodTypes,
+        start_day: i32,
+    ) -> Self {
+        Self {
+            adjustment_day_count,
+            frequency,
+            profile_name: None,
+            start_day,
+        }
+    }
+    /// Sets `adjustmentDayCount`.
+    #[must_use]
+    pub fn with_adjustment_day_count(mut self, adjustment_day_count: i32) -> Self {
+        self.adjustment_day_count = adjustment_day_count;
+        self
+    }
+    /// Sets `frequency`.
+    #[must_use]
+    pub fn with_frequency(mut self, frequency: crate::common::PeriodTypes) -> Self {
+        self.frequency = frequency;
+        self
+    }
+    /// Sets `profileName`.
+    #[must_use]
+    pub fn with_profile_name(mut self, profile_name: impl Into<String>) -> Self {
+        self.profile_name = Some(profile_name.into());
+        self
+    }
+    /// Sets `startDay`.
+    #[must_use]
+    pub fn with_start_day(mut self, start_day: i32) -> Self {
+        self.start_day = start_day;
+        self
+    }
+}
 /// The descriptor of [`AdvAcctForecastAdjPeriod`].
 pub(crate) static ADV_ACCT_FORECAST_ADJ_PERIOD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1331,6 +1966,42 @@ pub struct AdvAcctForecastDimSource {
     pub adv_acct_forecast_dim_src_name: String,
     #[serde(rename = "sourceObjectName", default)]
     pub source_object_name: String,
+}
+#[cfg(feature = "builders")]
+impl AdvAcctForecastDimSource {
+    /// Returns a `AdvAcctForecastDimSource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        adv_acct_forecast_dim_src_name: impl Into<String>,
+        source_object_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            adv_acct_forecast_dim_src_name: adv_acct_forecast_dim_src_name.into(),
+            source_object_name: source_object_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `advAcctForecastDimSrcName`.
+    #[must_use]
+    pub fn with_adv_acct_forecast_dim_src_name(
+        mut self,
+        adv_acct_forecast_dim_src_name: impl Into<String>,
+    ) -> Self {
+        self.adv_acct_forecast_dim_src_name = adv_acct_forecast_dim_src_name.into();
+        self
+    }
+    /// Sets `sourceObjectName`.
+    #[must_use]
+    pub fn with_source_object_name(mut self, source_object_name: impl Into<String>) -> Self {
+        self.source_object_name = source_object_name.into();
+        self
+    }
 }
 /// The descriptor of [`AdvAcctForecastDimSource`].
 pub(crate) static ADV_ACCT_FORECAST_DIM_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1407,6 +2078,50 @@ pub struct AdvAcctForecastDimension {
     pub dimension_source_name: Option<String>,
     #[serde(rename = "hierarchySequenceNumber", default)]
     pub hierarchy_sequence_number: i32,
+}
+#[cfg(feature = "builders")]
+impl AdvAcctForecastDimension {
+    /// Returns a `AdvAcctForecastDimension` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        adv_acct_forecast_dim_name: impl Into<String>,
+        dimension_field_name: impl Into<String>,
+        hierarchy_sequence_number: i32,
+    ) -> Self {
+        Self {
+            adv_acct_forecast_dim_name: adv_acct_forecast_dim_name.into(),
+            dimension_field_name: dimension_field_name.into(),
+            dimension_source_name: None,
+            hierarchy_sequence_number,
+        }
+    }
+    /// Sets `advAcctForecastDimName`.
+    #[must_use]
+    pub fn with_adv_acct_forecast_dim_name(
+        mut self,
+        adv_acct_forecast_dim_name: impl Into<String>,
+    ) -> Self {
+        self.adv_acct_forecast_dim_name = adv_acct_forecast_dim_name.into();
+        self
+    }
+    /// Sets `dimensionFieldName`.
+    #[must_use]
+    pub fn with_dimension_field_name(mut self, dimension_field_name: impl Into<String>) -> Self {
+        self.dimension_field_name = dimension_field_name.into();
+        self
+    }
+    /// Sets `dimensionSourceName`.
+    #[must_use]
+    pub fn with_dimension_source_name(mut self, dimension_source_name: impl Into<String>) -> Self {
+        self.dimension_source_name = Some(dimension_source_name.into());
+        self
+    }
+    /// Sets `hierarchySequenceNumber`.
+    #[must_use]
+    pub fn with_hierarchy_sequence_number(mut self, hierarchy_sequence_number: i32) -> Self {
+        self.hierarchy_sequence_number = hierarchy_sequence_number;
+        self
+    }
 }
 /// The descriptor of [`AdvAcctForecastDimension`].
 pub(crate) static ADV_ACCT_FORECAST_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1486,6 +2201,62 @@ pub struct AdvAcctForecastPeriodGroup {
     pub start_period: i32,
     #[serde(rename = "status")]
     pub status: ForecastPeriodGroupStatus,
+}
+#[cfg(feature = "builders")]
+impl AdvAcctForecastPeriodGroup {
+    /// Returns a `AdvAcctForecastPeriodGroup` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        forecast_period_group_name: impl Into<String>,
+        start_period: i32,
+        status: ForecastPeriodGroupStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            forecast_period_group_name: forecast_period_group_name.into(),
+            forecast_periods: None,
+            start_period,
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `forecastPeriodGroupName`.
+    #[must_use]
+    pub fn with_forecast_period_group_name(
+        mut self,
+        forecast_period_group_name: impl Into<String>,
+    ) -> Self {
+        self.forecast_period_group_name = forecast_period_group_name.into();
+        self
+    }
+    /// Adds to `forecastPeriods`.
+    #[must_use]
+    pub fn with_forecast_periods(
+        mut self,
+        forecast_periods: impl IntoIterator<Item = AdvAccountForecastPeriod>,
+    ) -> Self {
+        self.forecast_periods
+            .get_or_insert_with(Vec::new)
+            .extend(forecast_periods);
+        self
+    }
+    /// Sets `startPeriod`.
+    #[must_use]
+    pub fn with_start_period(mut self, start_period: i32) -> Self {
+        self.start_period = start_period;
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: ForecastPeriodGroupStatus) -> Self {
+        self.status = status;
+        self
+    }
 }
 /// The descriptor of [`AdvAcctForecastPeriodGroup`].
 pub(crate) static ADV_ACCT_FORECAST_PERIOD_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1915,6 +2686,55 @@ pub struct MfgProgramTemplate {
     #[serde(rename = "status")]
     pub status: MfgProgramTemplateStatus,
 }
+#[cfg(feature = "builders")]
+impl MfgProgramTemplate {
+    /// Returns a `MfgProgramTemplate` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(program_template_name: impl Into<String>, status: MfgProgramTemplateStatus) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            program_template_items: None,
+            program_template_name: program_template_name.into(),
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `programTemplateItems`.
+    #[must_use]
+    pub fn with_program_template_items(
+        mut self,
+        program_template_items: impl IntoIterator<Item = MfgProgramTemplateItem>,
+    ) -> Self {
+        self.program_template_items
+            .get_or_insert_with(Vec::new)
+            .extend(program_template_items);
+        self
+    }
+    /// Sets `programTemplateName`.
+    #[must_use]
+    pub fn with_program_template_name(mut self, program_template_name: impl Into<String>) -> Self {
+        self.program_template_name = program_template_name.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: MfgProgramTemplateStatus) -> Self {
+        self.status = status;
+        self
+    }
+}
 /// The descriptor of [`MfgProgramTemplate`].
 pub(crate) static MFG_PROGRAM_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2035,6 +2855,87 @@ pub struct MfgProgramTemplateItem {
     pub transformation_display_order: i32,
     #[serde(rename = "transformationType")]
     pub transformation_type: MfgProgramTransformationType,
+}
+#[cfg(feature = "builders")]
+impl MfgProgramTemplateItem {
+    /// Returns a `MfgProgramTemplateItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        template_item_name: impl Into<String>,
+        transformation_display_order: i32,
+        transformation_type: MfgProgramTransformationType,
+    ) -> Self {
+        Self {
+            adv_account_forecast_set: None,
+            context_definition: None,
+            description: None,
+            source_context_mapping_name: None,
+            target_context_mapping_name: None,
+            template_item_name: template_item_name.into(),
+            transformation_display_order,
+            transformation_type,
+        }
+    }
+    /// Sets `advAccountForecastSet`.
+    #[must_use]
+    pub fn with_adv_account_forecast_set(
+        mut self,
+        adv_account_forecast_set: impl Into<String>,
+    ) -> Self {
+        self.adv_account_forecast_set = Some(adv_account_forecast_set.into());
+        self
+    }
+    /// Sets `contextDefinition`.
+    #[must_use]
+    pub fn with_context_definition(mut self, context_definition: impl Into<String>) -> Self {
+        self.context_definition = Some(context_definition.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `sourceContextMappingName`.
+    #[must_use]
+    pub fn with_source_context_mapping_name(
+        mut self,
+        source_context_mapping_name: impl Into<String>,
+    ) -> Self {
+        self.source_context_mapping_name = Some(source_context_mapping_name.into());
+        self
+    }
+    /// Sets `targetContextMappingName`.
+    #[must_use]
+    pub fn with_target_context_mapping_name(
+        mut self,
+        target_context_mapping_name: impl Into<String>,
+    ) -> Self {
+        self.target_context_mapping_name = Some(target_context_mapping_name.into());
+        self
+    }
+    /// Sets `templateItemName`.
+    #[must_use]
+    pub fn with_template_item_name(mut self, template_item_name: impl Into<String>) -> Self {
+        self.template_item_name = template_item_name.into();
+        self
+    }
+    /// Sets `transformationDisplayOrder`.
+    #[must_use]
+    pub fn with_transformation_display_order(mut self, transformation_display_order: i32) -> Self {
+        self.transformation_display_order = transformation_display_order;
+        self
+    }
+    /// Sets `transformationType`.
+    #[must_use]
+    pub fn with_transformation_type(
+        mut self,
+        transformation_type: MfgProgramTransformationType,
+    ) -> Self {
+        self.transformation_type = transformation_type;
+        self
+    }
 }
 /// The descriptor of [`MfgProgramTemplateItem`].
 pub(crate) static MFG_PROGRAM_TEMPLATE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2411,6 +3312,133 @@ pub struct ObjectHierarchyRelationship {
     pub source_reference_rela_field_name: Option<String>,
     #[serde(rename = "usageType")]
     pub usage_type: MappingUsageType,
+}
+#[cfg(feature = "builders")]
+impl ObjectHierarchyRelationship {
+    /// Returns a `ObjectHierarchyRelationship` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        parent_object_mapping: crate::common::ObjectMapping,
+        usage_type: MappingUsageType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            child_object_mapping: None,
+            child_object_mapping_id: None,
+            input_obj_records_grp_field_name: None,
+            mapping_type: None,
+            master_label: None,
+            output_pnt_relationship_field_name: None,
+            parent_object_mapping,
+            parent_object_mapping_id: None,
+            parent_record: None,
+            parent_relationship_field_name: None,
+            source_reference_rela_field_name: None,
+            usage_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `childObjectMapping`.
+    #[must_use]
+    pub fn with_child_object_mapping(
+        mut self,
+        child_object_mapping: crate::common::ObjectMapping,
+    ) -> Self {
+        self.child_object_mapping = Some(child_object_mapping);
+        self
+    }
+    /// Sets `childObjectMappingId`.
+    #[must_use]
+    pub fn with_child_object_mapping_id(
+        mut self,
+        child_object_mapping_id: impl Into<String>,
+    ) -> Self {
+        self.child_object_mapping_id = Some(child_object_mapping_id.into());
+        self
+    }
+    /// Sets `inputObjRecordsGrpFieldName`.
+    #[must_use]
+    pub fn with_input_obj_records_grp_field_name(
+        mut self,
+        input_obj_records_grp_field_name: impl Into<String>,
+    ) -> Self {
+        self.input_obj_records_grp_field_name = Some(input_obj_records_grp_field_name.into());
+        self
+    }
+    /// Sets `mappingType`.
+    #[must_use]
+    pub fn with_mapping_type(mut self, mapping_type: ObjHierarchyMappingType) -> Self {
+        self.mapping_type = Some(mapping_type);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `outputPntRelationshipFieldName`.
+    #[must_use]
+    pub fn with_output_pnt_relationship_field_name(
+        mut self,
+        output_pnt_relationship_field_name: impl Into<String>,
+    ) -> Self {
+        self.output_pnt_relationship_field_name = Some(output_pnt_relationship_field_name.into());
+        self
+    }
+    /// Sets `parentObjectMapping`.
+    #[must_use]
+    pub fn with_parent_object_mapping(
+        mut self,
+        parent_object_mapping: crate::common::ObjectMapping,
+    ) -> Self {
+        self.parent_object_mapping = parent_object_mapping;
+        self
+    }
+    /// Sets `parentObjectMappingId`.
+    #[must_use]
+    pub fn with_parent_object_mapping_id(
+        mut self,
+        parent_object_mapping_id: impl Into<String>,
+    ) -> Self {
+        self.parent_object_mapping_id = Some(parent_object_mapping_id.into());
+        self
+    }
+    /// Sets `parentRecord`.
+    #[must_use]
+    pub fn with_parent_record(mut self, parent_record: impl Into<String>) -> Self {
+        self.parent_record = Some(parent_record.into());
+        self
+    }
+    /// Sets `parentRelationshipFieldName`.
+    #[must_use]
+    pub fn with_parent_relationship_field_name(
+        mut self,
+        parent_relationship_field_name: impl Into<String>,
+    ) -> Self {
+        self.parent_relationship_field_name = Some(parent_relationship_field_name.into());
+        self
+    }
+    /// Sets `sourceReferenceRelaFieldName`.
+    #[must_use]
+    pub fn with_source_reference_rela_field_name(
+        mut self,
+        source_reference_rela_field_name: impl Into<String>,
+    ) -> Self {
+        self.source_reference_rela_field_name = Some(source_reference_rela_field_name.into());
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: MappingUsageType) -> Self {
+        self.usage_type = usage_type;
+        self
+    }
 }
 /// The descriptor of [`ObjectHierarchyRelationship`].
 pub(crate) static OBJECT_HIERARCHY_RELATIONSHIP_DESCRIPTOR: crate::descriptor::TypeDescriptor =

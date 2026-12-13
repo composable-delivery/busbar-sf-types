@@ -139,6 +139,20 @@ pub struct CalculatedInsight {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl CalculatedInsight {
+    /// Returns a `CalculatedInsight` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+}
 /// The descriptor of [`CalculatedInsight`].
 pub(crate) static CALCULATED_INSIGHT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -263,6 +277,20 @@ pub struct D360 {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl D360 {
+    /// Returns a `D360` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+}
 /// The descriptor of [`D360`].
 pub(crate) static D_360_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -305,6 +333,20 @@ pub struct DataAction {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl DataAction {
+    /// Returns a `DataAction` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+}
 /// The descriptor of [`DataAction`].
 pub(crate) static DATA_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -346,6 +388,20 @@ impl crate::component::MetadataType for DataAction {
 pub struct DataActionTarget {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl DataActionTarget {
+    /// Returns a `DataActionTarget` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
 }
 /// The descriptor of [`DataActionTarget`].
 pub(crate) static DATA_ACTION_TARGET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -468,6 +524,156 @@ pub struct DataCalcInsightTemplate {
         skip_serializing_if = "Option::is_none"
     )]
     pub tokenization_version: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl DataCalcInsightTemplate {
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `builderExpression`.
+    #[must_use]
+    pub fn with_builder_expression(mut self, builder_expression: impl Into<String>) -> Self {
+        self.builder_expression = builder_expression.into();
+        self
+    }
+    /// Sets `creationType`.
+    #[must_use]
+    pub fn with_creation_type(
+        mut self,
+        creation_type: crate::common::CalculatedInsightCreationType,
+    ) -> Self {
+        self.creation_type = Some(creation_type);
+        self
+    }
+    /// Sets `dataspaceName`.
+    #[must_use]
+    pub fn with_dataspace_name(mut self, dataspace_name: impl Into<String>) -> Self {
+        self.dataspace_name = dataspace_name.into();
+        self
+    }
+    /// Sets `dataspacePrefix`.
+    #[must_use]
+    pub fn with_dataspace_prefix(mut self, dataspace_prefix: impl Into<String>) -> Self {
+        self.dataspace_prefix = dataspace_prefix.into();
+        self
+    }
+    /// Sets `definitionType`.
+    #[must_use]
+    pub fn with_definition_type(
+        mut self,
+        definition_type: CalculatedInsightDefinitionType,
+    ) -> Self {
+        self.definition_type = definition_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `expression`.
+    #[must_use]
+    pub fn with_expression(mut self, expression: impl Into<String>) -> Self {
+        self.expression = expression.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `scheduleEndDate`.
+    #[must_use]
+    pub fn with_schedule_end_date(
+        mut self,
+        schedule_end_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.schedule_end_date = Some(schedule_end_date);
+        self
+    }
+    /// Sets `scheduleInterval`.
+    #[must_use]
+    pub fn with_schedule_interval(mut self, schedule_interval: impl Into<String>) -> Self {
+        self.schedule_interval = Some(schedule_interval.into());
+        self
+    }
+    /// Sets `scheduleStartDateTime`.
+    #[must_use]
+    pub fn with_schedule_start_date_time(
+        mut self,
+        schedule_start_date_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.schedule_start_date_time = Some(schedule_start_date_time);
+        self
+    }
+    /// Sets `sourceDataGraphName`.
+    #[must_use]
+    pub fn with_source_data_graph_name(
+        mut self,
+        source_data_graph_name: impl Into<String>,
+    ) -> Self {
+        self.source_data_graph_name = Some(source_data_graph_name.into());
+        self
+    }
+    /// Sets `sourceObjectDevName`.
+    #[must_use]
+    pub fn with_source_object_dev_name(
+        mut self,
+        source_object_dev_name: impl Into<String>,
+    ) -> Self {
+        self.source_object_dev_name = Some(source_object_dev_name.into());
+        self
+    }
+    /// Sets `templateVersion`.
+    #[must_use]
+    pub fn with_template_version(mut self, template_version: i32) -> Self {
+        self.template_version = Some(template_version);
+        self
+    }
+    /// Sets `dialect`.
+    #[must_use]
+    pub fn with_dialect(mut self, dialect: impl Into<String>) -> Self {
+        self.dialect = Some(dialect.into());
+        self
+    }
+    /// Sets `originalBuilderExpression`.
+    #[must_use]
+    pub fn with_original_builder_expression(
+        mut self,
+        original_builder_expression: impl Into<String>,
+    ) -> Self {
+        self.original_builder_expression = Some(original_builder_expression.into());
+        self
+    }
+    /// Sets `originalExpression`.
+    #[must_use]
+    pub fn with_original_expression(mut self, original_expression: impl Into<String>) -> Self {
+        self.original_expression = Some(original_expression.into());
+        self
+    }
+    /// Sets `tokenMap`.
+    #[must_use]
+    pub fn with_token_map(mut self, token_map: impl Into<String>) -> Self {
+        self.token_map = Some(token_map.into());
+        self
+    }
+    /// Sets `tokenizationVersion`.
+    #[must_use]
+    pub fn with_tokenization_version(mut self, tokenization_version: i32) -> Self {
+        self.tokenization_version = Some(tokenization_version);
+        self
+    }
 }
 /// The descriptor of [`DataCalcInsightTemplate`].
 pub(crate) static DATA_CALC_INSIGHT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -733,6 +939,39 @@ pub struct DataCategory {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl DataCategory {
+    /// Returns a `DataCategory` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            data_category: Vec::new(),
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `dataCategory`.
+    #[must_use]
+    pub fn with_data_category(
+        mut self,
+        data_category: impl IntoIterator<Item = DataCategory>,
+    ) -> Self {
+        self.data_category.extend(data_category);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`DataCategory`].
 pub(crate) static DATA_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -810,6 +1049,57 @@ pub struct DataCategoryGroup {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_usage: Option<ObjectUsage>,
+}
+#[cfg(feature = "builders")]
+impl DataCategoryGroup {
+    /// Returns a `DataCategoryGroup` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(data_category: DataCategory, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            active: false,
+            data_category,
+            description: None,
+            label: label.into(),
+            object_usage: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `dataCategory`.
+    #[must_use]
+    pub fn with_data_category(mut self, data_category: DataCategory) -> Self {
+        self.data_category = data_category;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `objectUsage`.
+    #[must_use]
+    pub fn with_object_usage(mut self, object_usage: ObjectUsage) -> Self {
+        self.object_usage = Some(object_usage);
+        self
+    }
 }
 /// The descriptor of [`DataCategoryGroup`].
 pub(crate) static DATA_CATEGORY_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -937,6 +1227,87 @@ pub struct DataCleanRoomProvider {
     pub source_configuration: String,
     #[serde(rename = "templateNames", default)]
     pub template_names: String,
+}
+#[cfg(feature = "builders")]
+impl DataCleanRoomProvider {
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `creationType`.
+    #[must_use]
+    pub fn with_creation_type(mut self, creation_type: impl Into<String>) -> Self {
+        self.creation_type = creation_type.into();
+        self
+    }
+    /// Sets `creatorOrg`.
+    #[must_use]
+    pub fn with_creator_org(mut self, creator_org: impl Into<String>) -> Self {
+        self.creator_org = creator_org.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `domainUrl`.
+    #[must_use]
+    pub fn with_domain_url(mut self, domain_url: impl Into<String>) -> Self {
+        self.domain_url = domain_url.into();
+        self
+    }
+    /// Sets `isInstalled`.
+    #[must_use]
+    pub fn with_is_installed(mut self, is_installed: bool) -> Self {
+        self.is_installed = Some(is_installed);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `logoUrl`.
+    #[must_use]
+    pub fn with_logo_url(mut self, logo_url: impl Into<String>) -> Self {
+        self.logo_url = logo_url.into();
+        self
+    }
+    /// Sets `offCoreTenant`.
+    #[must_use]
+    pub fn with_off_core_tenant(mut self, off_core_tenant: impl Into<String>) -> Self {
+        self.off_core_tenant = off_core_tenant.into();
+        self
+    }
+    /// Sets `providerName`.
+    #[must_use]
+    pub fn with_provider_name(mut self, provider_name: impl Into<String>) -> Self {
+        self.provider_name = provider_name.into();
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = source.into();
+        self
+    }
+    /// Sets `sourceConfiguration`.
+    #[must_use]
+    pub fn with_source_configuration(mut self, source_configuration: impl Into<String>) -> Self {
+        self.source_configuration = source_configuration.into();
+        self
+    }
+    /// Sets `templateNames`.
+    #[must_use]
+    pub fn with_template_names(mut self, template_names: impl Into<String>) -> Self {
+        self.template_names = template_names.into();
+        self
+    }
 }
 /// The descriptor of [`DataCleanRoomProvider`].
 pub(crate) static DATA_CLEAN_ROOM_PROVIDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1118,6 +1489,36 @@ pub struct DataConnectionParamTmpl {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl DataConnectionParamTmpl {
+    /// Returns a `DataConnectionParamTmpl` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(param_name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            param_name: param_name.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `paramName`.
+    #[must_use]
+    pub fn with_param_name(mut self, param_name: impl Into<String>) -> Self {
+        self.param_name = param_name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`DataConnectionParamTmpl`].
 pub(crate) static DATA_CONNECTION_PARAM_TMPL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1246,6 +1647,147 @@ pub struct DataConnector {
     pub support_phone: Option<String>,
     #[serde(rename = "translations", default)]
     pub translations: Vec<LocalizedValue>,
+}
+#[cfg(feature = "builders")]
+impl DataConnector {
+    /// Returns a `DataConnector` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        master_label: impl Into<String>,
+        release_level: DataConnectorReleaseLevel,
+    ) -> Self {
+        Self {
+            full_name: None,
+            attributes: Vec::new(),
+            description: description.into(),
+            errors: Vec::new(),
+            features: Vec::new(),
+            icon: None,
+            license_agreement: None,
+            master_label: master_label.into(),
+            owner_location: None,
+            owner_logo: None,
+            owner_name: None,
+            parent_connector: None,
+            release_level,
+            support_email: None,
+            support_message: None,
+            support_phone: None,
+            translations: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `attributes`.
+    #[must_use]
+    pub fn with_attributes(
+        mut self,
+        attributes: impl IntoIterator<Item = DataConnectorAttribute>,
+    ) -> Self {
+        self.attributes.extend(attributes);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Adds to `errors`.
+    #[must_use]
+    pub fn with_errors(mut self, errors: impl IntoIterator<Item = DataConnectorError>) -> Self {
+        self.errors.extend(errors);
+        self
+    }
+    /// Adds to `features`.
+    #[must_use]
+    pub fn with_features(
+        mut self,
+        features: impl IntoIterator<Item = DataConnectorFeature>,
+    ) -> Self {
+        self.features.extend(features);
+        self
+    }
+    /// Sets `icon`.
+    #[must_use]
+    pub fn with_icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = Some(icon.into());
+        self
+    }
+    /// Sets `licenseAgreement`.
+    #[must_use]
+    pub fn with_license_agreement(mut self, license_agreement: impl Into<String>) -> Self {
+        self.license_agreement = Some(license_agreement.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `ownerLocation`.
+    #[must_use]
+    pub fn with_owner_location(mut self, owner_location: impl Into<String>) -> Self {
+        self.owner_location = Some(owner_location.into());
+        self
+    }
+    /// Sets `ownerLogo`.
+    #[must_use]
+    pub fn with_owner_logo(mut self, owner_logo: impl Into<String>) -> Self {
+        self.owner_logo = Some(owner_logo.into());
+        self
+    }
+    /// Sets `ownerName`.
+    #[must_use]
+    pub fn with_owner_name(mut self, owner_name: impl Into<String>) -> Self {
+        self.owner_name = Some(owner_name.into());
+        self
+    }
+    /// Sets `parentConnector`.
+    #[must_use]
+    pub fn with_parent_connector(mut self, parent_connector: impl Into<String>) -> Self {
+        self.parent_connector = Some(parent_connector.into());
+        self
+    }
+    /// Sets `releaseLevel`.
+    #[must_use]
+    pub fn with_release_level(mut self, release_level: DataConnectorReleaseLevel) -> Self {
+        self.release_level = release_level;
+        self
+    }
+    /// Sets `supportEmail`.
+    #[must_use]
+    pub fn with_support_email(mut self, support_email: impl Into<String>) -> Self {
+        self.support_email = Some(support_email.into());
+        self
+    }
+    /// Sets `supportMessage`.
+    #[must_use]
+    pub fn with_support_message(mut self, support_message: impl Into<String>) -> Self {
+        self.support_message = Some(support_message.into());
+        self
+    }
+    /// Sets `supportPhone`.
+    #[must_use]
+    pub fn with_support_phone(mut self, support_phone: impl Into<String>) -> Self {
+        self.support_phone = Some(support_phone.into());
+        self
+    }
+    /// Adds to `translations`.
+    #[must_use]
+    pub fn with_translations(
+        mut self,
+        translations: impl IntoIterator<Item = LocalizedValue>,
+    ) -> Self {
+        self.translations.extend(translations);
+        self
+    }
 }
 /// The descriptor of [`DataConnector`].
 pub(crate) static DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1546,6 +2088,179 @@ pub struct DataConnectorAttribute {
     )]
     pub validation_message_error: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl DataConnectorAttribute {
+    /// Returns a `DataConnectorAttribute` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        data_type: DataConnectorDataType,
+        external_name: impl Into<String>,
+        master_label: impl Into<String>,
+        order: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            capabilities: Vec::new(),
+            command: None,
+            command_attributes: None,
+            data_type,
+            default_value: None,
+            editable: None,
+            external_name: external_name.into(),
+            master_label: master_label.into(),
+            max: None,
+            min: None,
+            options: Vec::new(),
+            order,
+            pattern: None,
+            placeholder: None,
+            readonly: None,
+            required: None,
+            secure: None,
+            tooltip: None,
+            translations: Vec::new(),
+            validation_message_error: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `capabilities`.
+    #[must_use]
+    pub fn with_capabilities(
+        mut self,
+        capabilities: impl IntoIterator<Item = DataConnectorCapability>,
+    ) -> Self {
+        self.capabilities.extend(capabilities);
+        self
+    }
+    /// Sets `command`.
+    #[must_use]
+    pub fn with_command(mut self, command: impl Into<String>) -> Self {
+        self.command = Some(command.into());
+        self
+    }
+    /// Sets `commandAttributes`.
+    #[must_use]
+    pub fn with_command_attributes(mut self, command_attributes: impl Into<String>) -> Self {
+        self.command_attributes = Some(command_attributes.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: DataConnectorDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `defaultValue`.
+    #[must_use]
+    pub fn with_default_value(mut self, default_value: impl Into<String>) -> Self {
+        self.default_value = Some(default_value.into());
+        self
+    }
+    /// Sets `editable`.
+    #[must_use]
+    pub fn with_editable(mut self, editable: bool) -> Self {
+        self.editable = Some(editable);
+        self
+    }
+    /// Sets `externalName`.
+    #[must_use]
+    pub fn with_external_name(mut self, external_name: impl Into<String>) -> Self {
+        self.external_name = external_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `max`.
+    #[must_use]
+    pub fn with_max(mut self, max: impl Into<String>) -> Self {
+        self.max = Some(max.into());
+        self
+    }
+    /// Sets `min`.
+    #[must_use]
+    pub fn with_min(mut self, min: impl Into<String>) -> Self {
+        self.min = Some(min.into());
+        self
+    }
+    /// Adds to `options`.
+    #[must_use]
+    pub fn with_options(
+        mut self,
+        options: impl IntoIterator<Item = DataConnectorAttributeOpt>,
+    ) -> Self {
+        self.options.extend(options);
+        self
+    }
+    /// Sets `order`.
+    #[must_use]
+    pub fn with_order(mut self, order: i32) -> Self {
+        self.order = order;
+        self
+    }
+    /// Sets `pattern`.
+    #[must_use]
+    pub fn with_pattern(mut self, pattern: impl Into<String>) -> Self {
+        self.pattern = Some(pattern.into());
+        self
+    }
+    /// Sets `placeholder`.
+    #[must_use]
+    pub fn with_placeholder(mut self, placeholder: impl Into<String>) -> Self {
+        self.placeholder = Some(placeholder.into());
+        self
+    }
+    /// Sets `readonly`.
+    #[must_use]
+    pub fn with_readonly(mut self, readonly: bool) -> Self {
+        self.readonly = Some(readonly);
+        self
+    }
+    /// Sets `required`.
+    #[must_use]
+    pub fn with_required(mut self, required: bool) -> Self {
+        self.required = Some(required);
+        self
+    }
+    /// Sets `secure`.
+    #[must_use]
+    pub fn with_secure(mut self, secure: bool) -> Self {
+        self.secure = Some(secure);
+        self
+    }
+    /// Sets `tooltip`.
+    #[must_use]
+    pub fn with_tooltip(mut self, tooltip: impl Into<String>) -> Self {
+        self.tooltip = Some(tooltip.into());
+        self
+    }
+    /// Adds to `translations`.
+    #[must_use]
+    pub fn with_translations(
+        mut self,
+        translations: impl IntoIterator<Item = LocalizedValue>,
+    ) -> Self {
+        self.translations.extend(translations);
+        self
+    }
+    /// Sets `validationMessageError`.
+    #[must_use]
+    pub fn with_validation_message_error(
+        mut self,
+        validation_message_error: impl Into<String>,
+    ) -> Self {
+        self.validation_message_error = Some(validation_message_error.into());
+        self
+    }
+}
 /// The descriptor of [`DataConnectorAttribute`].
 pub(crate) static DATA_CONNECTOR_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1827,6 +2542,74 @@ pub struct DataConnectorAttributeOpt {
     pub order: i32,
     #[serde(rename = "translations", default)]
     pub translations: Vec<LocalizedValue>,
+}
+#[cfg(feature = "builders")]
+impl DataConnectorAttributeOpt {
+    /// Returns a `DataConnectorAttributeOpt` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        external_name: impl Into<String>,
+        master_label: impl Into<String>,
+        order: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            capabilities: Vec::new(),
+            condition_attributes: None,
+            external_name: external_name.into(),
+            master_label: master_label.into(),
+            order,
+            translations: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `capabilities`.
+    #[must_use]
+    pub fn with_capabilities(
+        mut self,
+        capabilities: impl IntoIterator<Item = DataConnectorCapability>,
+    ) -> Self {
+        self.capabilities.extend(capabilities);
+        self
+    }
+    /// Sets `conditionAttributes`.
+    #[must_use]
+    pub fn with_condition_attributes(mut self, condition_attributes: impl Into<String>) -> Self {
+        self.condition_attributes = Some(condition_attributes.into());
+        self
+    }
+    /// Sets `externalName`.
+    #[must_use]
+    pub fn with_external_name(mut self, external_name: impl Into<String>) -> Self {
+        self.external_name = external_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `order`.
+    #[must_use]
+    pub fn with_order(mut self, order: i32) -> Self {
+        self.order = order;
+        self
+    }
+    /// Adds to `translations`.
+    #[must_use]
+    pub fn with_translations(
+        mut self,
+        translations: impl IntoIterator<Item = LocalizedValue>,
+    ) -> Self {
+        self.translations.extend(translations);
+        self
+    }
 }
 /// The descriptor of [`DataConnectorAttributeOpt`].
 pub(crate) static DATA_CONNECTOR_ATTRIBUTE_OPT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2168,6 +2951,46 @@ pub struct DataConnectorError {
     #[serde(rename = "translations", default)]
     pub translations: Vec<LocalizedValue>,
 }
+#[cfg(feature = "builders")]
+impl DataConnectorError {
+    /// Returns a `DataConnectorError` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(external_name: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            external_name: external_name.into(),
+            master_label: master_label.into(),
+            translations: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `externalName`.
+    #[must_use]
+    pub fn with_external_name(mut self, external_name: impl Into<String>) -> Self {
+        self.external_name = external_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `translations`.
+    #[must_use]
+    pub fn with_translations(
+        mut self,
+        translations: impl IntoIterator<Item = LocalizedValue>,
+    ) -> Self {
+        self.translations.extend(translations);
+        self
+    }
+}
 /// The descriptor of [`DataConnectorError`].
 pub(crate) static DATA_CONNECTOR_ERROR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2373,6 +3196,50 @@ pub struct DataConnectorIngestApi {
     #[serde(rename = "sourceName", default)]
     pub source_name: String,
 }
+#[cfg(feature = "builders")]
+impl DataConnectorIngestApi {
+    /// Returns a `DataConnectorIngestApi` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, source_name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            alias: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            source_name: source_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `alias`.
+    #[must_use]
+    pub fn with_alias(mut self, alias: impl Into<String>) -> Self {
+        self.alias = Some(alias.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sourceName`.
+    #[must_use]
+    pub fn with_source_name(mut self, source_name: impl Into<String>) -> Self {
+        self.source_name = source_name.into();
+        self
+    }
+}
 /// The descriptor of [`DataConnectorIngestApi`].
 pub(crate) static DATA_CONNECTOR_INGEST_API_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2565,6 +3432,78 @@ pub struct DataConnectorS3 {
     )]
     pub s_3_secret_key: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl DataConnectorS3 {
+    /// Returns a `DataConnectorS3` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, s_3_bucket_name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            delimiter: None,
+            file_name_wildcard: None,
+            file_type: None,
+            import_from_directory: None,
+            master_label: master_label.into(),
+            s_3_access_key: None,
+            s_3_bucket_name: s_3_bucket_name.into(),
+            s_3_secret_key: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `delimiter`.
+    #[must_use]
+    pub fn with_delimiter(mut self, delimiter: impl Into<String>) -> Self {
+        self.delimiter = Some(delimiter.into());
+        self
+    }
+    /// Sets `fileNameWildcard`.
+    #[must_use]
+    pub fn with_file_name_wildcard(mut self, file_name_wildcard: impl Into<String>) -> Self {
+        self.file_name_wildcard = Some(file_name_wildcard.into());
+        self
+    }
+    /// Sets `fileType`.
+    #[must_use]
+    pub fn with_file_type(mut self, file_type: impl Into<String>) -> Self {
+        self.file_type = Some(file_type.into());
+        self
+    }
+    /// Sets `importFromDirectory`.
+    #[must_use]
+    pub fn with_import_from_directory(mut self, import_from_directory: impl Into<String>) -> Self {
+        self.import_from_directory = Some(import_from_directory.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `s3AccessKey`.
+    #[must_use]
+    pub fn with_s_3_access_key(mut self, s_3_access_key: impl Into<String>) -> Self {
+        self.s_3_access_key = Some(s_3_access_key.into());
+        self
+    }
+    /// Sets `s3BucketName`.
+    #[must_use]
+    pub fn with_s_3_bucket_name(mut self, s_3_bucket_name: impl Into<String>) -> Self {
+        self.s_3_bucket_name = s_3_bucket_name.into();
+        self
+    }
+    /// Sets `s3SecretKey`.
+    #[must_use]
+    pub fn with_s_3_secret_key(mut self, s_3_secret_key: impl Into<String>) -> Self {
+        self.s_3_secret_key = Some(s_3_secret_key.into());
+        self
+    }
+}
 /// The descriptor of [`DataConnectorS3`].
 pub(crate) static DATA_CONNECTOR_S_3_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2698,6 +3637,20 @@ impl crate::component::MetadataType for DataConnectorS3 {
 pub struct DataGraph {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl DataGraph {
+    /// Returns a `DataGraph` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
 }
 /// The descriptor of [`DataGraph`].
 pub(crate) static DATA_GRAPH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3018,6 +3971,71 @@ pub struct DataKitObjectDependency {
     #[serde(rename = "targetObject", default)]
     pub target_object: String,
 }
+#[cfg(feature = "builders")]
+impl DataKitObjectDependency {
+    /// Returns a `DataKitObjectDependency` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_package_kit_def: impl Into<String>,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        source_object: impl Into<String>,
+        source_object_type: impl Into<String>,
+        target_object: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            data_package_kit_def: data_package_kit_def.into(),
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            source_object: source_object.into(),
+            source_object_type: source_object_type.into(),
+            target_object: target_object.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dataPackageKitDef`.
+    #[must_use]
+    pub fn with_data_package_kit_def(mut self, data_package_kit_def: impl Into<String>) -> Self {
+        self.data_package_kit_def = data_package_kit_def.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sourceObject`.
+    #[must_use]
+    pub fn with_source_object(mut self, source_object: impl Into<String>) -> Self {
+        self.source_object = source_object.into();
+        self
+    }
+    /// Sets `sourceObjectType`.
+    #[must_use]
+    pub fn with_source_object_type(mut self, source_object_type: impl Into<String>) -> Self {
+        self.source_object_type = source_object_type.into();
+        self
+    }
+    /// Sets `targetObject`.
+    #[must_use]
+    pub fn with_target_object(mut self, target_object: impl Into<String>) -> Self {
+        self.target_object = target_object.into();
+        self
+    }
+}
 /// The descriptor of [`DataKitObjectDependency`].
 pub(crate) static DATA_KIT_OBJECT_DEPENDENCY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3164,6 +4182,90 @@ pub struct DataKitObjectTemplate {
     )]
     pub template_version: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl DataKitObjectTemplate {
+    /// Returns a `DataKitObjectTemplate` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        parent_data_package_kit_definition_name: impl Into<String>,
+        source_object_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            developer_name: developer_name.into(),
+            entity_payload: None,
+            entity_payload_token_map: None,
+            master_label: master_label.into(),
+            parent_data_package_kit_definition_name: parent_data_package_kit_definition_name.into(),
+            source_object: None,
+            source_object_type: source_object_type.into(),
+            template_version: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `entityPayload`.
+    #[must_use]
+    pub fn with_entity_payload(mut self, entity_payload: impl Into<String>) -> Self {
+        self.entity_payload = Some(entity_payload.into());
+        self
+    }
+    /// Sets `entityPayloadTokenMap`.
+    #[must_use]
+    pub fn with_entity_payload_token_map(
+        mut self,
+        entity_payload_token_map: impl Into<String>,
+    ) -> Self {
+        self.entity_payload_token_map = Some(entity_payload_token_map.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `parentDataPackageKitDefinitionName`.
+    #[must_use]
+    pub fn with_parent_data_package_kit_definition_name(
+        mut self,
+        parent_data_package_kit_definition_name: impl Into<String>,
+    ) -> Self {
+        self.parent_data_package_kit_definition_name =
+            parent_data_package_kit_definition_name.into();
+        self
+    }
+    /// Sets `sourceObject`.
+    #[must_use]
+    pub fn with_source_object(mut self, source_object: impl Into<String>) -> Self {
+        self.source_object = Some(source_object.into());
+        self
+    }
+    /// Sets `sourceObjectType`.
+    #[must_use]
+    pub fn with_source_object_type(mut self, source_object_type: impl Into<String>) -> Self {
+        self.source_object_type = source_object_type.into();
+        self
+    }
+    /// Sets `templateVersion`.
+    #[must_use]
+    pub fn with_template_version(mut self, template_version: i32) -> Self {
+        self.template_version = Some(template_version);
+        self
+    }
+}
 /// The descriptor of [`DataKitObjectTemplate`].
 pub(crate) static DATA_KIT_OBJECT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3297,6 +4399,20 @@ pub struct DataLakeObject {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl DataLakeObject {
+    /// Returns a `DataLakeObject` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+}
 /// The descriptor of [`DataLakeObject`].
 pub(crate) static DATA_LAKE_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3338,6 +4454,20 @@ impl crate::component::MetadataType for DataLakeObject {
 pub struct DataModelObject {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl DataModelObject {
+    /// Returns a `DataModelObject` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
 }
 /// The descriptor of [`DataModelObject`].
 pub(crate) static DATA_MODEL_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3399,6 +4529,78 @@ pub struct DataObjectBuildOrgTemplate {
         skip_serializing_if = "Option::is_none"
     )]
     pub template_version: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl DataObjectBuildOrgTemplate {
+    /// Returns a `DataObjectBuildOrgTemplate` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        object_dev_name: impl Into<String>,
+        object_payload: impl Into<String>,
+        object_type: impl Into<String>,
+        template_object: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            object_dev_name: object_dev_name.into(),
+            object_payload: object_payload.into(),
+            object_type: object_type.into(),
+            template_object: template_object.into(),
+            template_version: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `objectDevName`.
+    #[must_use]
+    pub fn with_object_dev_name(mut self, object_dev_name: impl Into<String>) -> Self {
+        self.object_dev_name = object_dev_name.into();
+        self
+    }
+    /// Sets `objectPayload`.
+    #[must_use]
+    pub fn with_object_payload(mut self, object_payload: impl Into<String>) -> Self {
+        self.object_payload = object_payload.into();
+        self
+    }
+    /// Sets `objectType`.
+    #[must_use]
+    pub fn with_object_type(mut self, object_type: impl Into<String>) -> Self {
+        self.object_type = object_type.into();
+        self
+    }
+    /// Sets `templateObject`.
+    #[must_use]
+    pub fn with_template_object(mut self, template_object: impl Into<String>) -> Self {
+        self.template_object = template_object.into();
+        self
+    }
+    /// Sets `templateVersion`.
+    #[must_use]
+    pub fn with_template_version(mut self, template_version: i32) -> Self {
+        self.template_version = Some(template_version);
+        self
+    }
 }
 /// The descriptor of [`DataObjectBuildOrgTemplate`].
 pub(crate) static DATA_OBJECT_BUILD_ORG_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3535,6 +4737,77 @@ pub struct DataObjectSearchIndexConf {
     pub retriever: Option<String>,
     #[serde(rename = "searchIndex", default)]
     pub search_index: String,
+}
+#[cfg(feature = "builders")]
+impl DataObjectSearchIndexConf {
+    /// Returns a `DataObjectSearchIndexConf` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        application: impl Into<String>,
+        master_label: impl Into<String>,
+        name_field_reference: impl Into<String>,
+        object_reference: impl Into<String>,
+        search_index: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            application: application.into(),
+            channel: None,
+            master_label: master_label.into(),
+            name_field_reference: name_field_reference.into(),
+            object_reference: object_reference.into(),
+            retriever: None,
+            search_index: search_index.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `application`.
+    #[must_use]
+    pub fn with_application(mut self, application: impl Into<String>) -> Self {
+        self.application = application.into();
+        self
+    }
+    /// Sets `channel`.
+    #[must_use]
+    pub fn with_channel(mut self, channel: impl Into<String>) -> Self {
+        self.channel = Some(channel.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `nameFieldReference`.
+    #[must_use]
+    pub fn with_name_field_reference(mut self, name_field_reference: impl Into<String>) -> Self {
+        self.name_field_reference = name_field_reference.into();
+        self
+    }
+    /// Sets `objectReference`.
+    #[must_use]
+    pub fn with_object_reference(mut self, object_reference: impl Into<String>) -> Self {
+        self.object_reference = object_reference.into();
+        self
+    }
+    /// Sets `retriever`.
+    #[must_use]
+    pub fn with_retriever(mut self, retriever: impl Into<String>) -> Self {
+        self.retriever = Some(retriever.into());
+        self
+    }
+    /// Sets `searchIndex`.
+    #[must_use]
+    pub fn with_search_index(mut self, search_index: impl Into<String>) -> Self {
+        self.search_index = search_index.into();
+        self
+    }
 }
 /// The descriptor of [`DataObjectSearchIndexConf`].
 pub(crate) static DATA_OBJECT_SEARCH_INDEX_CONF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3793,6 +5066,102 @@ pub struct DataPackageKitDefinition {
     )]
     pub version_number: Option<crate::Decimal>,
 }
+#[cfg(feature = "builders")]
+impl DataPackageKitDefinition {
+    /// Returns a `DataPackageKitDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(developer_name: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            data_kit_source: None,
+            data_kit_type: None,
+            data_space_definition_dev_name: None,
+            deployment_order: None,
+            description: None,
+            developer_name: developer_name.into(),
+            is_deployed: None,
+            is_enabled: None,
+            master_label: master_label.into(),
+            use_deterministic_naming: None,
+            version_number: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dataKitSource`.
+    #[must_use]
+    pub fn with_data_kit_source(mut self, data_kit_source: impl Into<String>) -> Self {
+        self.data_kit_source = Some(data_kit_source.into());
+        self
+    }
+    /// Sets `dataKitType`.
+    #[must_use]
+    pub fn with_data_kit_type(mut self, data_kit_type: impl Into<String>) -> Self {
+        self.data_kit_type = Some(data_kit_type.into());
+        self
+    }
+    /// Sets `dataSpaceDefinitionDevName`.
+    #[must_use]
+    pub fn with_data_space_definition_dev_name(
+        mut self,
+        data_space_definition_dev_name: impl Into<String>,
+    ) -> Self {
+        self.data_space_definition_dev_name = Some(data_space_definition_dev_name.into());
+        self
+    }
+    /// Sets `deploymentOrder`.
+    #[must_use]
+    pub fn with_deployment_order(mut self, deployment_order: impl Into<String>) -> Self {
+        self.deployment_order = Some(deployment_order.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `isDeployed`.
+    #[must_use]
+    pub fn with_is_deployed(mut self, is_deployed: bool) -> Self {
+        self.is_deployed = Some(is_deployed);
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = Some(is_enabled);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `useDeterministicNaming`.
+    #[must_use]
+    pub fn with_use_deterministic_naming(mut self, use_deterministic_naming: bool) -> Self {
+        self.use_deterministic_naming = Some(use_deterministic_naming);
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: crate::Decimal) -> Self {
+        self.version_number = Some(version_number);
+        self
+    }
+}
 /// The descriptor of [`DataPackageKitDefinition`].
 pub(crate) static DATA_PACKAGE_KIT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3969,6 +5338,59 @@ pub struct DataPackageKitObject {
     #[serde(rename = "referenceObjectType", default)]
     pub reference_object_type: String,
 }
+#[cfg(feature = "builders")]
+impl DataPackageKitObject {
+    /// Returns a `DataPackageKitObject` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        parent_data_package_kit_definition_name: impl Into<String>,
+        reference_object_name: impl Into<String>,
+        reference_object_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            master_label: master_label.into(),
+            parent_data_package_kit_definition_name: parent_data_package_kit_definition_name.into(),
+            reference_object_name: reference_object_name.into(),
+            reference_object_type: reference_object_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `parentDataPackageKitDefinitionName`.
+    #[must_use]
+    pub fn with_parent_data_package_kit_definition_name(
+        mut self,
+        parent_data_package_kit_definition_name: impl Into<String>,
+    ) -> Self {
+        self.parent_data_package_kit_definition_name =
+            parent_data_package_kit_definition_name.into();
+        self
+    }
+    /// Sets `referenceObjectName`.
+    #[must_use]
+    pub fn with_reference_object_name(mut self, reference_object_name: impl Into<String>) -> Self {
+        self.reference_object_name = reference_object_name.into();
+        self
+    }
+    /// Sets `referenceObjectType`.
+    #[must_use]
+    pub fn with_reference_object_type(mut self, reference_object_type: impl Into<String>) -> Self {
+        self.reference_object_type = reference_object_type.into();
+        self
+    }
+}
 /// The descriptor of [`DataPackageKitObject`].
 pub(crate) static DATA_PACKAGE_KIT_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4064,6 +5486,36 @@ pub struct DataSource {
     #[serde(rename = "prefix", default)]
     pub prefix: String,
 }
+#[cfg(feature = "builders")]
+impl DataSource {
+    /// Returns a `DataSource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, prefix: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            master_label: master_label.into(),
+            prefix: prefix.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `prefix`.
+    #[must_use]
+    pub fn with_prefix(mut self, prefix: impl Into<String>) -> Self {
+        self.prefix = prefix.into();
+        self
+    }
+}
 /// The descriptor of [`DataSource`].
 pub(crate) static DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4157,6 +5609,67 @@ pub struct DataSourceBundleDefinition {
     pub is_multi_deployment_supported: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl DataSourceBundleDefinition {
+    /// Returns a `DataSourceBundleDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(data_platform: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            bundle_version: None,
+            data_platform: data_platform.into(),
+            description: None,
+            icon: None,
+            is_multi_deployment_supported: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `bundleVersion`.
+    #[must_use]
+    pub fn with_bundle_version(mut self, bundle_version: i32) -> Self {
+        self.bundle_version = Some(bundle_version);
+        self
+    }
+    /// Sets `dataPlatform`.
+    #[must_use]
+    pub fn with_data_platform(mut self, data_platform: impl Into<String>) -> Self {
+        self.data_platform = data_platform.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `icon`.
+    #[must_use]
+    pub fn with_icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = Some(icon.into());
+        self
+    }
+    /// Sets `isMultiDeploymentSupported`.
+    #[must_use]
+    pub fn with_is_multi_deployment_supported(
+        mut self,
+        is_multi_deployment_supported: bool,
+    ) -> Self {
+        self.is_multi_deployment_supported = Some(is_multi_deployment_supported);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`DataSourceBundleDefinition`].
 pub(crate) static DATA_SOURCE_BUNDLE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4392,6 +5905,178 @@ pub struct DataSourceField {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_key_qualifier_from_source: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl DataSourceField {
+    /// Returns a `DataSourceField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        datatype: impl Into<String>,
+        external_name: impl Into<String>,
+        master_label: impl Into<String>,
+        sequence: i32,
+        version_number: crate::Decimal,
+    ) -> Self {
+        Self {
+            full_name: None,
+            datatype: datatype.into(),
+            date_format: None,
+            definition_creation_type: None,
+            external_data_type: None,
+            external_name: external_name.into(),
+            field_formula: None,
+            is_data_required: None,
+            is_event_date: None,
+            is_formula: None,
+            is_record_modified: None,
+            key_qualifier_name: None,
+            length: None,
+            master_label: master_label.into(),
+            precision: None,
+            primary_index_order: None,
+            scale: None,
+            sequence,
+            src_key_qualifier: None,
+            usage_tag: None,
+            version_number,
+            is_key_qualifier_from_source: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `datatype`.
+    #[must_use]
+    pub fn with_datatype(mut self, datatype: impl Into<String>) -> Self {
+        self.datatype = datatype.into();
+        self
+    }
+    /// Sets `dateFormat`.
+    #[must_use]
+    pub fn with_date_format(mut self, date_format: impl Into<String>) -> Self {
+        self.date_format = Some(date_format.into());
+        self
+    }
+    /// Sets `definitionCreationType`.
+    #[must_use]
+    pub fn with_definition_creation_type(
+        mut self,
+        definition_creation_type: crate::common::DefinitionCreationType,
+    ) -> Self {
+        self.definition_creation_type = Some(definition_creation_type);
+        self
+    }
+    /// Sets `externalDataType`.
+    #[must_use]
+    pub fn with_external_data_type(mut self, external_data_type: impl Into<String>) -> Self {
+        self.external_data_type = Some(external_data_type.into());
+        self
+    }
+    /// Sets `externalName`.
+    #[must_use]
+    pub fn with_external_name(mut self, external_name: impl Into<String>) -> Self {
+        self.external_name = external_name.into();
+        self
+    }
+    /// Sets `fieldFormula`.
+    #[must_use]
+    pub fn with_field_formula(mut self, field_formula: impl Into<String>) -> Self {
+        self.field_formula = Some(field_formula.into());
+        self
+    }
+    /// Sets `isDataRequired`.
+    #[must_use]
+    pub fn with_is_data_required(mut self, is_data_required: bool) -> Self {
+        self.is_data_required = Some(is_data_required);
+        self
+    }
+    /// Sets `isEventDate`.
+    #[must_use]
+    pub fn with_is_event_date(mut self, is_event_date: bool) -> Self {
+        self.is_event_date = Some(is_event_date);
+        self
+    }
+    /// Sets `isFormula`.
+    #[must_use]
+    pub fn with_is_formula(mut self, is_formula: bool) -> Self {
+        self.is_formula = Some(is_formula);
+        self
+    }
+    /// Sets `isRecordModified`.
+    #[must_use]
+    pub fn with_is_record_modified(mut self, is_record_modified: bool) -> Self {
+        self.is_record_modified = Some(is_record_modified);
+        self
+    }
+    /// Sets `keyQualifierName`.
+    #[must_use]
+    pub fn with_key_qualifier_name(mut self, key_qualifier_name: impl Into<String>) -> Self {
+        self.key_qualifier_name = Some(key_qualifier_name.into());
+        self
+    }
+    /// Sets `length`.
+    #[must_use]
+    pub fn with_length(mut self, length: i32) -> Self {
+        self.length = Some(length);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `precision`.
+    #[must_use]
+    pub fn with_precision(mut self, precision: i32) -> Self {
+        self.precision = Some(precision);
+        self
+    }
+    /// Sets `primaryIndexOrder`.
+    #[must_use]
+    pub fn with_primary_index_order(mut self, primary_index_order: i32) -> Self {
+        self.primary_index_order = Some(primary_index_order);
+        self
+    }
+    /// Sets `scale`.
+    #[must_use]
+    pub fn with_scale(mut self, scale: i32) -> Self {
+        self.scale = Some(scale);
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
+    /// Sets `srcKeyQualifier`.
+    #[must_use]
+    pub fn with_src_key_qualifier(mut self, src_key_qualifier: impl Into<String>) -> Self {
+        self.src_key_qualifier = Some(src_key_qualifier.into());
+        self
+    }
+    /// Sets `usageTag`.
+    #[must_use]
+    pub fn with_usage_tag(mut self, usage_tag: crate::common::UsageTag) -> Self {
+        self.usage_tag = Some(usage_tag);
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: crate::Decimal) -> Self {
+        self.version_number = version_number;
+        self
+    }
+    /// Sets `isKeyQualifierFromSource`.
+    #[must_use]
+    pub fn with_is_key_qualifier_from_source(mut self, is_key_qualifier_from_source: bool) -> Self {
+        self.is_key_qualifier_from_source = Some(is_key_qualifier_from_source);
+        self
+    }
 }
 /// The descriptor of [`DataSourceField`].
 pub(crate) static DATA_SOURCE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4756,6 +6441,160 @@ pub struct DataSourceObject {
     )]
     pub template_version: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl DataSourceObject {
+    /// Returns a `DataSourceObject` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(data_source: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            acceleration_enabled: None,
+            additional_dlo_info_json: None,
+            creation_type: None,
+            data_connection: None,
+            data_source: data_source.into(),
+            data_source_fields: Vec::new(),
+            dmo_developer_name: None,
+            dmo_label: None,
+            external_database_name: None,
+            external_object_name: None,
+            external_record_identifier: None,
+            external_schema_name: None,
+            master_label: master_label.into(),
+            object_category: None,
+            object_type: None,
+            source_object: None,
+            storage_type: None,
+            template_version: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accelerationEnabled`.
+    #[must_use]
+    pub fn with_acceleration_enabled(mut self, acceleration_enabled: AccelerationEnabled) -> Self {
+        self.acceleration_enabled = Some(acceleration_enabled);
+        self
+    }
+    /// Sets `additionalDLOInfoJson`.
+    #[must_use]
+    pub fn with_additional_dlo_info_json(
+        mut self,
+        additional_dlo_info_json: impl Into<String>,
+    ) -> Self {
+        self.additional_dlo_info_json = Some(additional_dlo_info_json.into());
+        self
+    }
+    /// Sets `creationType`.
+    #[must_use]
+    pub fn with_creation_type(mut self, creation_type: impl Into<String>) -> Self {
+        self.creation_type = Some(creation_type.into());
+        self
+    }
+    /// Sets `dataConnection`.
+    #[must_use]
+    pub fn with_data_connection(mut self, data_connection: impl Into<String>) -> Self {
+        self.data_connection = Some(data_connection.into());
+        self
+    }
+    /// Sets `dataSource`.
+    #[must_use]
+    pub fn with_data_source(mut self, data_source: impl Into<String>) -> Self {
+        self.data_source = data_source.into();
+        self
+    }
+    /// Adds to `dataSourceFields`.
+    #[must_use]
+    pub fn with_data_source_fields(
+        mut self,
+        data_source_fields: impl IntoIterator<Item = DataSourceField>,
+    ) -> Self {
+        self.data_source_fields.extend(data_source_fields);
+        self
+    }
+    /// Sets `dmoDeveloperName`.
+    #[must_use]
+    pub fn with_dmo_developer_name(mut self, dmo_developer_name: impl Into<String>) -> Self {
+        self.dmo_developer_name = Some(dmo_developer_name.into());
+        self
+    }
+    /// Sets `dmoLabel`.
+    #[must_use]
+    pub fn with_dmo_label(mut self, dmo_label: impl Into<String>) -> Self {
+        self.dmo_label = Some(dmo_label.into());
+        self
+    }
+    /// Sets `externalDatabaseName`.
+    #[must_use]
+    pub fn with_external_database_name(
+        mut self,
+        external_database_name: impl Into<String>,
+    ) -> Self {
+        self.external_database_name = Some(external_database_name.into());
+        self
+    }
+    /// Sets `externalObjectName`.
+    #[must_use]
+    pub fn with_external_object_name(mut self, external_object_name: impl Into<String>) -> Self {
+        self.external_object_name = Some(external_object_name.into());
+        self
+    }
+    /// Sets `externalRecordIdentifier`.
+    #[must_use]
+    pub fn with_external_record_identifier(
+        mut self,
+        external_record_identifier: impl Into<String>,
+    ) -> Self {
+        self.external_record_identifier = Some(external_record_identifier.into());
+        self
+    }
+    /// Sets `externalSchemaName`.
+    #[must_use]
+    pub fn with_external_schema_name(mut self, external_schema_name: impl Into<String>) -> Self {
+        self.external_schema_name = Some(external_schema_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `objectCategory`.
+    #[must_use]
+    pub fn with_object_category(mut self, object_category: impl Into<String>) -> Self {
+        self.object_category = Some(object_category.into());
+        self
+    }
+    /// Sets `objectType`.
+    #[must_use]
+    pub fn with_object_type(mut self, object_type: DataObjectType) -> Self {
+        self.object_type = Some(object_type);
+        self
+    }
+    /// Sets `sourceObject`.
+    #[must_use]
+    pub fn with_source_object(mut self, source_object: impl Into<String>) -> Self {
+        self.source_object = Some(source_object.into());
+        self
+    }
+    /// Sets `storageType`.
+    #[must_use]
+    pub fn with_storage_type(mut self, storage_type: StorageType) -> Self {
+        self.storage_type = Some(storage_type);
+        self
+    }
+    /// Sets `templateVersion`.
+    #[must_use]
+    pub fn with_template_version(mut self, template_version: i32) -> Self {
+        self.template_version = Some(template_version);
+        self
+    }
+}
 /// The descriptor of [`DataSourceObject`].
 pub(crate) static DATA_SOURCE_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5002,6 +6841,36 @@ pub struct DataSourceTenant {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl DataSourceTenant {
+    /// Returns a `DataSourceTenant` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(external_record_id: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            external_record_id: external_record_id.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `externalRecordId`.
+    #[must_use]
+    pub fn with_external_record_id(mut self, external_record_id: impl Into<String>) -> Self {
+        self.external_record_id = external_record_id.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`DataSourceTenant`].
 pub(crate) static DATA_SOURCE_TENANT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5110,6 +6979,83 @@ pub struct DataSrcDataModelFieldMap {
         )
     )]
     pub version_number: crate::Decimal,
+}
+#[cfg(feature = "builders")]
+impl DataSrcDataModelFieldMap {
+    /// Returns a `DataSrcDataModelFieldMap` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        source_field: impl Into<String>,
+        target_field: impl Into<String>,
+        version_number: crate::Decimal,
+    ) -> Self {
+        Self {
+            full_name: None,
+            filter_applied: None,
+            filter_operation_type: None,
+            filter_value: None,
+            master_label: master_label.into(),
+            source_field: source_field.into(),
+            target_field: target_field.into(),
+            template_version: None,
+            version_number,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `filterApplied`.
+    #[must_use]
+    pub fn with_filter_applied(mut self, filter_applied: bool) -> Self {
+        self.filter_applied = Some(filter_applied);
+        self
+    }
+    /// Sets `filterOperationType`.
+    #[must_use]
+    pub fn with_filter_operation_type(mut self, filter_operation_type: impl Into<String>) -> Self {
+        self.filter_operation_type = Some(filter_operation_type.into());
+        self
+    }
+    /// Sets `filterValue`.
+    #[must_use]
+    pub fn with_filter_value(mut self, filter_value: impl Into<String>) -> Self {
+        self.filter_value = Some(filter_value.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sourceField`.
+    #[must_use]
+    pub fn with_source_field(mut self, source_field: impl Into<String>) -> Self {
+        self.source_field = source_field.into();
+        self
+    }
+    /// Sets `targetField`.
+    #[must_use]
+    pub fn with_target_field(mut self, target_field: impl Into<String>) -> Self {
+        self.target_field = target_field.into();
+        self
+    }
+    /// Sets `templateVersion`.
+    #[must_use]
+    pub fn with_template_version(mut self, template_version: i32) -> Self {
+        self.template_version = Some(template_version);
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: crate::Decimal) -> Self {
+        self.version_number = version_number;
+        self
+    }
 }
 /// The descriptor of [`DataSrcDataModelFieldMap`].
 pub(crate) static DATA_SRC_DATA_MODEL_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5243,6 +7189,20 @@ impl crate::component::MetadataType for DataSrcDataModelFieldMap {
 pub struct DataStreamBundle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl DataStreamBundle {
+    /// Returns a `DataStreamBundle` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
 }
 /// The descriptor of [`DataStreamBundle`].
 pub(crate) static DATA_STREAM_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5386,6 +7346,186 @@ pub struct DataStreamDefinition {
     pub mkt_data_tran_object: Option<String>,
     #[serde(rename = "parameters", default)]
     pub parameters: Vec<crate::metadata::marketing::MktDataConnectionSrcParam>,
+}
+#[cfg(feature = "builders")]
+impl DataStreamDefinition {
+    /// Returns a `DataStreamDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        creation_type: crate::common::DefinitionCreationType,
+        data_connector: impl Into<String>,
+        data_source: impl Into<String>,
+        master_label: impl Into<String>,
+        mkt_data_lake_object: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            are_headers_included_in_file: None,
+            bulk_ingest: None,
+            creation_type,
+            data_connector: data_connector.into(),
+            data_connector_type: None,
+            data_extension_identifier: None,
+            data_extract_field: None,
+            data_extract_methods: None,
+            data_plat_data_set_bundle: None,
+            data_platform_data_set_item_name: None,
+            data_source: data_source.into(),
+            description: None,
+            file_name_wildcard: None,
+            internal_organization: None,
+            is_limited_to_new_files: None,
+            is_missing_file_failure: None,
+            master_label: master_label.into(),
+            mkt_data_lake_object: mkt_data_lake_object.into(),
+            mkt_data_tran_object: None,
+            parameters: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `areHeadersIncludedInFile`.
+    #[must_use]
+    pub fn with_are_headers_included_in_file(mut self, are_headers_included_in_file: bool) -> Self {
+        self.are_headers_included_in_file = Some(are_headers_included_in_file);
+        self
+    }
+    /// Sets `bulkIngest`.
+    #[must_use]
+    pub fn with_bulk_ingest(mut self, bulk_ingest: bool) -> Self {
+        self.bulk_ingest = Some(bulk_ingest);
+        self
+    }
+    /// Sets `creationType`.
+    #[must_use]
+    pub fn with_creation_type(
+        mut self,
+        creation_type: crate::common::DefinitionCreationType,
+    ) -> Self {
+        self.creation_type = creation_type;
+        self
+    }
+    /// Sets `dataConnector`.
+    #[must_use]
+    pub fn with_data_connector(mut self, data_connector: impl Into<String>) -> Self {
+        self.data_connector = data_connector.into();
+        self
+    }
+    /// Sets `dataConnectorType`.
+    #[must_use]
+    pub fn with_data_connector_type(mut self, data_connector_type: impl Into<String>) -> Self {
+        self.data_connector_type = Some(data_connector_type.into());
+        self
+    }
+    /// Sets `dataExtensionIdentifier`.
+    #[must_use]
+    pub fn with_data_extension_identifier(
+        mut self,
+        data_extension_identifier: impl Into<String>,
+    ) -> Self {
+        self.data_extension_identifier = Some(data_extension_identifier.into());
+        self
+    }
+    /// Sets `dataExtractField`.
+    #[must_use]
+    pub fn with_data_extract_field(mut self, data_extract_field: impl Into<String>) -> Self {
+        self.data_extract_field = Some(data_extract_field.into());
+        self
+    }
+    /// Sets `dataExtractMethods`.
+    #[must_use]
+    pub fn with_data_extract_methods(
+        mut self,
+        data_extract_methods: DataImportDataExtractMethods,
+    ) -> Self {
+        self.data_extract_methods = Some(data_extract_methods);
+        self
+    }
+    /// Sets `dataPlatDataSetBundle`.
+    #[must_use]
+    pub fn with_data_plat_data_set_bundle(
+        mut self,
+        data_plat_data_set_bundle: impl Into<String>,
+    ) -> Self {
+        self.data_plat_data_set_bundle = Some(data_plat_data_set_bundle.into());
+        self
+    }
+    /// Sets `dataPlatformDataSetItemName`.
+    #[must_use]
+    pub fn with_data_platform_data_set_item_name(
+        mut self,
+        data_platform_data_set_item_name: impl Into<String>,
+    ) -> Self {
+        self.data_platform_data_set_item_name = Some(data_platform_data_set_item_name.into());
+        self
+    }
+    /// Sets `dataSource`.
+    #[must_use]
+    pub fn with_data_source(mut self, data_source: impl Into<String>) -> Self {
+        self.data_source = data_source.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `fileNameWildcard`.
+    #[must_use]
+    pub fn with_file_name_wildcard(mut self, file_name_wildcard: impl Into<String>) -> Self {
+        self.file_name_wildcard = Some(file_name_wildcard.into());
+        self
+    }
+    /// Sets `internalOrganization`.
+    #[must_use]
+    pub fn with_internal_organization(mut self, internal_organization: impl Into<String>) -> Self {
+        self.internal_organization = Some(internal_organization.into());
+        self
+    }
+    /// Sets `isLimitedToNewFiles`.
+    #[must_use]
+    pub fn with_is_limited_to_new_files(mut self, is_limited_to_new_files: bool) -> Self {
+        self.is_limited_to_new_files = Some(is_limited_to_new_files);
+        self
+    }
+    /// Sets `isMissingFileFailure`.
+    #[must_use]
+    pub fn with_is_missing_file_failure(mut self, is_missing_file_failure: bool) -> Self {
+        self.is_missing_file_failure = Some(is_missing_file_failure);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `mktDataLakeObject`.
+    #[must_use]
+    pub fn with_mkt_data_lake_object(mut self, mkt_data_lake_object: impl Into<String>) -> Self {
+        self.mkt_data_lake_object = mkt_data_lake_object.into();
+        self
+    }
+    /// Sets `mktDataTranObject`.
+    #[must_use]
+    pub fn with_mkt_data_tran_object(mut self, mkt_data_tran_object: impl Into<String>) -> Self {
+        self.mkt_data_tran_object = Some(mkt_data_tran_object.into());
+        self
+    }
+    /// Adds to `parameters`.
+    #[must_use]
+    pub fn with_parameters(
+        mut self,
+        parameters: impl IntoIterator<Item = crate::metadata::marketing::MktDataConnectionSrcParam>,
+    ) -> Self {
+        self.parameters.extend(parameters);
+        self
+    }
 }
 /// The descriptor of [`DataStreamDefinition`].
 pub(crate) static DATA_STREAM_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5744,6 +7884,162 @@ pub struct DataStreamTemplate {
     )]
     pub template_version: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl DataStreamTemplate {
+    /// Returns a `DataStreamTemplate` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        data_source_bundle_definition: impl Into<String>,
+        data_source_object: impl Into<String>,
+        master_label: impl Into<String>,
+        object_category: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            data_connection_source_parameters: Vec::new(),
+            data_source_bundle_definition: data_source_bundle_definition.into(),
+            data_source_object: data_source_object.into(),
+            filter_criteria: None,
+            full_refresh_interval_days: None,
+            master_label: master_label.into(),
+            object_category: object_category.into(),
+            refresh_day_of_month: None,
+            refresh_day_of_week: None,
+            refresh_frequency: None,
+            refresh_hours: None,
+            refresh_mode: None,
+            refresh_start_date: None,
+            source_object_name: None,
+            stream_type: None,
+            streaming_app_data_connector_type: None,
+            template_version: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `dataConnectionSourceParameters`.
+    #[must_use]
+    pub fn with_data_connection_source_parameters(
+        mut self,
+        data_connection_source_parameters: impl IntoIterator<Item = DataConnectionParamTmpl>,
+    ) -> Self {
+        self.data_connection_source_parameters
+            .extend(data_connection_source_parameters);
+        self
+    }
+    /// Sets `dataSourceBundleDefinition`.
+    #[must_use]
+    pub fn with_data_source_bundle_definition(
+        mut self,
+        data_source_bundle_definition: impl Into<String>,
+    ) -> Self {
+        self.data_source_bundle_definition = data_source_bundle_definition.into();
+        self
+    }
+    /// Sets `dataSourceObject`.
+    #[must_use]
+    pub fn with_data_source_object(mut self, data_source_object: impl Into<String>) -> Self {
+        self.data_source_object = data_source_object.into();
+        self
+    }
+    /// Sets `filterCriteria`.
+    #[must_use]
+    pub fn with_filter_criteria(mut self, filter_criteria: impl Into<String>) -> Self {
+        self.filter_criteria = Some(filter_criteria.into());
+        self
+    }
+    /// Sets `fullRefreshIntervalDays`.
+    #[must_use]
+    pub fn with_full_refresh_interval_days(
+        mut self,
+        full_refresh_interval_days: FullRefreshIntervalDays,
+    ) -> Self {
+        self.full_refresh_interval_days = Some(full_refresh_interval_days);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `objectCategory`.
+    #[must_use]
+    pub fn with_object_category(mut self, object_category: impl Into<String>) -> Self {
+        self.object_category = object_category.into();
+        self
+    }
+    /// Sets `refreshDayOfMonth`.
+    #[must_use]
+    pub fn with_refresh_day_of_month(mut self, refresh_day_of_month: i32) -> Self {
+        self.refresh_day_of_month = Some(refresh_day_of_month);
+        self
+    }
+    /// Sets `refreshDayOfWeek`.
+    #[must_use]
+    pub fn with_refresh_day_of_week(mut self, refresh_day_of_week: i32) -> Self {
+        self.refresh_day_of_week = Some(refresh_day_of_week);
+        self
+    }
+    /// Sets `refreshFrequency`.
+    #[must_use]
+    pub fn with_refresh_frequency(mut self, refresh_frequency: DataImportRefreshFrequency) -> Self {
+        self.refresh_frequency = Some(refresh_frequency);
+        self
+    }
+    /// Sets `refreshHours`.
+    #[must_use]
+    pub fn with_refresh_hours(mut self, refresh_hours: impl Into<String>) -> Self {
+        self.refresh_hours = Some(refresh_hours.into());
+        self
+    }
+    /// Sets `refreshMode`.
+    #[must_use]
+    pub fn with_refresh_mode(mut self, refresh_mode: DataImportRefreshMode) -> Self {
+        self.refresh_mode = Some(refresh_mode);
+        self
+    }
+    /// Sets `refreshStartDate`.
+    #[must_use]
+    pub fn with_refresh_start_date(
+        mut self,
+        refresh_start_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.refresh_start_date = Some(refresh_start_date);
+        self
+    }
+    /// Sets `sourceObjectName`.
+    #[must_use]
+    pub fn with_source_object_name(mut self, source_object_name: impl Into<String>) -> Self {
+        self.source_object_name = Some(source_object_name.into());
+        self
+    }
+    /// Sets `streamType`.
+    #[must_use]
+    pub fn with_stream_type(mut self, stream_type: StreamType) -> Self {
+        self.stream_type = Some(stream_type);
+        self
+    }
+    /// Sets `streamingAppDataConnectorType`.
+    #[must_use]
+    pub fn with_streaming_app_data_connector_type(
+        mut self,
+        streaming_app_data_connector_type: StreamingAppDataConnectorType,
+    ) -> Self {
+        self.streaming_app_data_connector_type = Some(streaming_app_data_connector_type);
+        self
+    }
+    /// Sets `templateVersion`.
+    #[must_use]
+    pub fn with_template_version(mut self, template_version: i32) -> Self {
+        self.template_version = Some(template_version);
+        self
+    }
+}
 /// The descriptor of [`DataStreamTemplate`].
 pub(crate) static DATA_STREAM_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5971,6 +8267,20 @@ pub struct DataTransform {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl DataTransform {
+    /// Returns a `DataTransform` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+}
 /// The descriptor of [`DataTransform`].
 pub(crate) static DATA_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6037,6 +8347,50 @@ pub struct DataWeaveResource {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl DataWeaveResource {
+    /// Returns a `DataWeaveResource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(api_version: crate::Decimal) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            api_version,
+            is_global: None,
+            is_protected: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: crate::Decimal) -> Self {
+        self.api_version = api_version;
+        self
+    }
+    /// Sets `isGlobal`.
+    #[must_use]
+    pub fn with_is_global(mut self, is_global: bool) -> Self {
+        self.is_global = Some(is_global);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
 }
 /// The descriptor of [`DataWeaveResource`].
 pub(crate) static DATA_WEAVE_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6158,6 +8512,67 @@ pub struct ExtDataTranFieldTemplate {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_field_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ExtDataTranFieldTemplate {
+    /// Returns a `ExtDataTranFieldTemplate` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(data_source_field: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            data_source_field: data_source_field.into(),
+            external_data_tran_field: None,
+            external_name: None,
+            is_data_required: None,
+            master_label: master_label.into(),
+            source_field_name: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dataSourceField`.
+    #[must_use]
+    pub fn with_data_source_field(mut self, data_source_field: impl Into<String>) -> Self {
+        self.data_source_field = data_source_field.into();
+        self
+    }
+    /// Sets `externalDataTranField`.
+    #[must_use]
+    pub fn with_external_data_tran_field(
+        mut self,
+        external_data_tran_field: impl Into<String>,
+    ) -> Self {
+        self.external_data_tran_field = Some(external_data_tran_field.into());
+        self
+    }
+    /// Sets `externalName`.
+    #[must_use]
+    pub fn with_external_name(mut self, external_name: impl Into<String>) -> Self {
+        self.external_name = Some(external_name.into());
+        self
+    }
+    /// Sets `isDataRequired`.
+    #[must_use]
+    pub fn with_is_data_required(mut self, is_data_required: bool) -> Self {
+        self.is_data_required = Some(is_data_required);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sourceFieldName`.
+    #[must_use]
+    pub fn with_source_field_name(mut self, source_field_name: impl Into<String>) -> Self {
+        self.source_field_name = Some(source_field_name.into());
+        self
+    }
 }
 /// The descriptor of [`ExtDataTranFieldTemplate`].
 pub(crate) static EXT_DATA_TRAN_FIELD_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6299,6 +8714,78 @@ pub struct ExtDataTranObjectTemplate {
         skip_serializing_if = "Option::is_none"
     )]
     pub template_version: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl ExtDataTranObjectTemplate {
+    /// Returns a `ExtDataTranObjectTemplate` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(data_source_object: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            data_source_object: data_source_object.into(),
+            ext_data_tran_field_templates: Vec::new(),
+            external_data_tran_object: None,
+            external_name: None,
+            master_label: master_label.into(),
+            source_object_name: None,
+            template_version: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dataSourceObject`.
+    #[must_use]
+    pub fn with_data_source_object(mut self, data_source_object: impl Into<String>) -> Self {
+        self.data_source_object = data_source_object.into();
+        self
+    }
+    /// Adds to `extDataTranFieldTemplates`.
+    #[must_use]
+    pub fn with_ext_data_tran_field_templates(
+        mut self,
+        ext_data_tran_field_templates: impl IntoIterator<Item = ExtDataTranFieldTemplate>,
+    ) -> Self {
+        self.ext_data_tran_field_templates
+            .extend(ext_data_tran_field_templates);
+        self
+    }
+    /// Sets `externalDataTranObject`.
+    #[must_use]
+    pub fn with_external_data_tran_object(
+        mut self,
+        external_data_tran_object: impl Into<String>,
+    ) -> Self {
+        self.external_data_tran_object = Some(external_data_tran_object.into());
+        self
+    }
+    /// Sets `externalName`.
+    #[must_use]
+    pub fn with_external_name(mut self, external_name: impl Into<String>) -> Self {
+        self.external_name = Some(external_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sourceObjectName`.
+    #[must_use]
+    pub fn with_source_object_name(mut self, source_object_name: impl Into<String>) -> Self {
+        self.source_object_name = Some(source_object_name.into());
+        self
+    }
+    /// Sets `templateVersion`.
+    #[must_use]
+    pub fn with_template_version(mut self, template_version: i32) -> Self {
+        self.template_version = Some(template_version);
+        self
+    }
 }
 /// The descriptor of [`ExtDataTranObjectTemplate`].
 pub(crate) static EXT_DATA_TRAN_OBJECT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6572,6 +9059,147 @@ pub struct IdpConfiguration {
         skip_serializing_if = "Option::is_none"
     )]
     pub version: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl IdpConfiguration {
+    /// Returns a `IdpConfiguration` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(developer_name: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            activation_status: None,
+            config_metadata: None,
+            dataspace_scope: None,
+            description: None,
+            developer_name: developer_name.into(),
+            external_service_registration: None,
+            extracted_dlo_config: None,
+            file_config: None,
+            filter_by_dmo: None,
+            last_run_on: None,
+            master_label: master_label.into(),
+            ml_model: None,
+            off_core_sync_status: None,
+            runtime_status: None,
+            schema_config: None,
+            source_dmo: None,
+            version: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `activationStatus`.
+    #[must_use]
+    pub fn with_activation_status(mut self, activation_status: IdpConfigurationStatus) -> Self {
+        self.activation_status = Some(activation_status);
+        self
+    }
+    /// Sets `configMetadata`.
+    #[must_use]
+    pub fn with_config_metadata(mut self, config_metadata: impl Into<String>) -> Self {
+        self.config_metadata = Some(config_metadata.into());
+        self
+    }
+    /// Sets `dataspaceScope`.
+    #[must_use]
+    pub fn with_dataspace_scope(mut self, dataspace_scope: impl Into<String>) -> Self {
+        self.dataspace_scope = Some(dataspace_scope.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `externalServiceRegistration`.
+    #[must_use]
+    pub fn with_external_service_registration(
+        mut self,
+        external_service_registration: impl Into<String>,
+    ) -> Self {
+        self.external_service_registration = Some(external_service_registration.into());
+        self
+    }
+    /// Sets `extractedDloConfig`.
+    #[must_use]
+    pub fn with_extracted_dlo_config(mut self, extracted_dlo_config: impl Into<String>) -> Self {
+        self.extracted_dlo_config = Some(extracted_dlo_config.into());
+        self
+    }
+    /// Sets `fileConfig`.
+    #[must_use]
+    pub fn with_file_config(mut self, file_config: impl Into<String>) -> Self {
+        self.file_config = Some(file_config.into());
+        self
+    }
+    /// Sets `filterByDmo`.
+    #[must_use]
+    pub fn with_filter_by_dmo(mut self, filter_by_dmo: impl Into<String>) -> Self {
+        self.filter_by_dmo = Some(filter_by_dmo.into());
+        self
+    }
+    /// Sets `lastRunOn`.
+    #[must_use]
+    pub fn with_last_run_on(mut self, last_run_on: crate::temporal_value::TemporalValue) -> Self {
+        self.last_run_on = Some(last_run_on);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `mlModel`.
+    #[must_use]
+    pub fn with_ml_model(mut self, ml_model: impl Into<String>) -> Self {
+        self.ml_model = Some(ml_model.into());
+        self
+    }
+    /// Sets `offCoreSyncStatus`.
+    #[must_use]
+    pub fn with_off_core_sync_status(
+        mut self,
+        off_core_sync_status: CDPEntityOffCoreSyncStatus,
+    ) -> Self {
+        self.off_core_sync_status = Some(off_core_sync_status);
+        self
+    }
+    /// Sets `runtimeStatus`.
+    #[must_use]
+    pub fn with_runtime_status(mut self, runtime_status: RuntimeStatus) -> Self {
+        self.runtime_status = Some(runtime_status);
+        self
+    }
+    /// Sets `schemaConfig`.
+    #[must_use]
+    pub fn with_schema_config(mut self, schema_config: impl Into<String>) -> Self {
+        self.schema_config = Some(schema_config.into());
+        self
+    }
+    /// Sets `sourceDmo`.
+    #[must_use]
+    pub fn with_source_dmo(mut self, source_dmo: impl Into<String>) -> Self {
+        self.source_dmo = Some(source_dmo.into());
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: i32) -> Self {
+        self.version = Some(version);
+        self
+    }
 }
 /// The descriptor of [`IdpConfiguration`].
 pub(crate) static IDP_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6887,6 +9515,75 @@ pub struct InternalDataConnector {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl InternalDataConnector {
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `alias`.
+    #[must_use]
+    pub fn with_alias(mut self, alias: impl Into<String>) -> Self {
+        self.alias = alias.into();
+        self
+    }
+    /// Sets `dataConnectionStatus`.
+    #[must_use]
+    pub fn with_data_connection_status(
+        mut self,
+        data_connection_status: crate::common::DataConnectionStatus,
+    ) -> Self {
+        self.data_connection_status = data_connection_status;
+        self
+    }
+    /// Sets `dataConnectorType`.
+    #[must_use]
+    pub fn with_data_connector_type(
+        mut self,
+        data_connector_type: crate::common::DataConnectorType,
+    ) -> Self {
+        self.data_connector_type = data_connector_type;
+        self
+    }
+    /// Sets `dataPlatform`.
+    #[must_use]
+    pub fn with_data_platform(mut self, data_platform: impl Into<String>) -> Self {
+        self.data_platform = data_platform.into();
+        self
+    }
+    /// Sets `dataSourceTenant`.
+    #[must_use]
+    pub fn with_data_source_tenant(mut self, data_source_tenant: impl Into<String>) -> Self {
+        self.data_source_tenant = data_source_tenant.into();
+        self
+    }
+    /// Sets `dataSpace`.
+    #[must_use]
+    pub fn with_data_space(mut self, data_space: impl Into<String>) -> Self {
+        self.data_space = data_space.into();
+        self
+    }
+    /// Sets `externalRecordId`.
+    #[must_use]
+    pub fn with_external_record_id(mut self, external_record_id: impl Into<String>) -> Self {
+        self.external_record_id = external_record_id.into();
+        self
+    }
+    /// Sets `isMetadataSync`.
+    #[must_use]
+    pub fn with_is_metadata_sync(mut self, is_metadata_sync: bool) -> Self {
+        self.is_metadata_sync = is_metadata_sync;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`InternalDataConnector`].
 pub(crate) static INTERNAL_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7046,6 +9743,38 @@ pub struct LocalizedValue {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl LocalizedValue {
+    /// Returns a `LocalizedValue` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `aspect`.
+    #[must_use]
+    pub fn with_aspect(mut self, aspect: TranslationAspect) -> Self {
+        self.aspect = Some(aspect);
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = Some(language.into());
+        self
+    }
+    /// Sets `outOfDate`.
+    #[must_use]
+    pub fn with_out_of_date(mut self, out_of_date: bool) -> Self {
+        self.out_of_date = Some(out_of_date);
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+}
 /// The descriptor of [`LocalizedValue`].
 pub(crate) static LOCALIZED_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7113,6 +9842,20 @@ impl crate::descriptor::Described for LocalizedValue {
 pub struct ObjectUsage {
     #[serde(rename = "object", default)]
     pub object: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl ObjectUsage {
+    /// Returns a `ObjectUsage` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.object.extend(object.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`ObjectUsage`].
 pub(crate) static OBJECT_USAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7392,6 +10135,85 @@ pub struct StreamingAppDataConnector {
     pub master_label: String,
     #[serde(rename = "streamingAppDataConnectorType")]
     pub streaming_app_data_connector_type: StreamingAppDataConnectorType,
+}
+#[cfg(feature = "builders")]
+impl StreamingAppDataConnector {
+    /// Returns a `StreamingAppDataConnector` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        app_identifier: impl Into<String>,
+        data_connector_type: crate::common::DataConnectorType,
+        master_label: impl Into<String>,
+        streaming_app_data_connector_type: StreamingAppDataConnectorType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            alias: None,
+            app_identifier: app_identifier.into(),
+            connector_parameters: Vec::new(),
+            data_connector_type,
+            is_protected: None,
+            master_label: master_label.into(),
+            streaming_app_data_connector_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `alias`.
+    #[must_use]
+    pub fn with_alias(mut self, alias: impl Into<String>) -> Self {
+        self.alias = Some(alias.into());
+        self
+    }
+    /// Sets `appIdentifier`.
+    #[must_use]
+    pub fn with_app_identifier(mut self, app_identifier: impl Into<String>) -> Self {
+        self.app_identifier = app_identifier.into();
+        self
+    }
+    /// Adds to `connectorParameters`.
+    #[must_use]
+    pub fn with_connector_parameters(
+        mut self,
+        connector_parameters: impl IntoIterator<Item = serde_json::Value>,
+    ) -> Self {
+        self.connector_parameters.extend(connector_parameters);
+        self
+    }
+    /// Sets `dataConnectorType`.
+    #[must_use]
+    pub fn with_data_connector_type(
+        mut self,
+        data_connector_type: crate::common::DataConnectorType,
+    ) -> Self {
+        self.data_connector_type = data_connector_type;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `streamingAppDataConnectorType`.
+    #[must_use]
+    pub fn with_streaming_app_data_connector_type(
+        mut self,
+        streaming_app_data_connector_type: StreamingAppDataConnectorType,
+    ) -> Self {
+        self.streaming_app_data_connector_type = streaming_app_data_connector_type;
+        self
+    }
 }
 /// The descriptor of [`StreamingAppDataConnector`].
 pub(crate) static STREAMING_APP_DATA_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =

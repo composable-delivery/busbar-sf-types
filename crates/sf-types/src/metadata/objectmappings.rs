@@ -47,6 +47,74 @@ pub struct FieldSourceTargetMap {
     #[serde(rename = "targetField", default)]
     pub target_field: String,
 }
+#[cfg(feature = "builders")]
+impl FieldSourceTargetMap {
+    /// Returns a `FieldSourceTargetMap` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(source_field: impl Into<String>, target_field: impl Into<String>) -> Self {
+        Self {
+            creation_type: None,
+            filter_applied: None,
+            filter_operation_type: None,
+            filter_value: None,
+            is_source_formula: None,
+            source_field: source_field.into(),
+            source_formula: None,
+            target_field: target_field.into(),
+        }
+    }
+    /// Sets `creationType`.
+    #[must_use]
+    pub fn with_creation_type(
+        mut self,
+        creation_type: crate::common::DefinitionCreationType,
+    ) -> Self {
+        self.creation_type = Some(creation_type);
+        self
+    }
+    /// Sets `filterApplied`.
+    #[must_use]
+    pub fn with_filter_applied(mut self, filter_applied: bool) -> Self {
+        self.filter_applied = Some(filter_applied);
+        self
+    }
+    /// Sets `filterOperationType`.
+    #[must_use]
+    pub fn with_filter_operation_type(mut self, filter_operation_type: impl Into<String>) -> Self {
+        self.filter_operation_type = Some(filter_operation_type.into());
+        self
+    }
+    /// Sets `filterValue`.
+    #[must_use]
+    pub fn with_filter_value(mut self, filter_value: impl Into<String>) -> Self {
+        self.filter_value = Some(filter_value.into());
+        self
+    }
+    /// Sets `isSourceFormula`.
+    #[must_use]
+    pub fn with_is_source_formula(mut self, is_source_formula: bool) -> Self {
+        self.is_source_formula = Some(is_source_formula);
+        self
+    }
+    /// Sets `sourceField`.
+    #[must_use]
+    pub fn with_source_field(mut self, source_field: impl Into<String>) -> Self {
+        self.source_field = source_field.into();
+        self
+    }
+    /// Sets `sourceFormula`.
+    #[must_use]
+    pub fn with_source_formula(mut self, source_formula: impl Into<String>) -> Self {
+        self.source_formula = Some(source_formula.into());
+        self
+    }
+    /// Sets `targetField`.
+    #[must_use]
+    pub fn with_target_field(mut self, target_field: impl Into<String>) -> Self {
+        self.target_field = target_field.into();
+        self
+    }
+}
 /// The descriptor of [`FieldSourceTargetMap`].
 pub(crate) static FIELD_SOURCE_TARGET_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -232,6 +300,63 @@ pub struct ObjectFieldValueMapping {
     #[serde(rename = "value", default)]
     pub value: i32,
 }
+#[cfg(feature = "builders")]
+impl ObjectFieldValueMapping {
+    /// Returns a `ObjectFieldValueMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        object_field: impl Into<String>,
+        object_name: impl Into<String>,
+        usage_type: ObjFldValMapUsageType,
+        value: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            label: label.into(),
+            object_field: object_field.into(),
+            object_name: object_name.into(),
+            usage_type,
+            value,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `objectField`.
+    #[must_use]
+    pub fn with_object_field(mut self, object_field: impl Into<String>) -> Self {
+        self.object_field = object_field.into();
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = object_name.into();
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: ObjFldValMapUsageType) -> Self {
+        self.usage_type = usage_type;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: i32) -> Self {
+        self.value = value;
+        self
+    }
+}
 /// The descriptor of [`ObjectFieldValueMapping`].
 pub(crate) static OBJECT_FIELD_VALUE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -353,6 +478,75 @@ pub struct ObjectSourceTargetMap {
     pub source_object_name: String,
     #[serde(rename = "targetObjectName", default)]
     pub target_object_name: String,
+}
+#[cfg(feature = "builders")]
+impl ObjectSourceTargetMap {
+    /// Returns a `ObjectSourceTargetMap` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        source_object_name: impl Into<String>,
+        target_object_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            creation_type: None,
+            field_source_target_maps: Vec::new(),
+            master_label: master_label.into(),
+            sequence_nbr: None,
+            source_object_name: source_object_name.into(),
+            target_object_name: target_object_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `creationType`.
+    #[must_use]
+    pub fn with_creation_type(
+        mut self,
+        creation_type: crate::common::DefinitionCreationType,
+    ) -> Self {
+        self.creation_type = Some(creation_type);
+        self
+    }
+    /// Adds to `fieldSourceTargetMaps`.
+    #[must_use]
+    pub fn with_field_source_target_maps(
+        mut self,
+        field_source_target_maps: impl IntoIterator<Item = FieldSourceTargetMap>,
+    ) -> Self {
+        self.field_source_target_maps
+            .extend(field_source_target_maps);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sequenceNbr`.
+    #[must_use]
+    pub fn with_sequence_nbr(mut self, sequence_nbr: i32) -> Self {
+        self.sequence_nbr = Some(sequence_nbr);
+        self
+    }
+    /// Sets `sourceObjectName`.
+    #[must_use]
+    pub fn with_source_object_name(mut self, source_object_name: impl Into<String>) -> Self {
+        self.source_object_name = source_object_name.into();
+        self
+    }
+    /// Sets `targetObjectName`.
+    #[must_use]
+    pub fn with_target_object_name(mut self, target_object_name: impl Into<String>) -> Self {
+        self.target_object_name = target_object_name.into();
+        self
+    }
 }
 /// The descriptor of [`ObjectSourceTargetMap`].
 pub(crate) static OBJECT_SOURCE_TARGET_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =

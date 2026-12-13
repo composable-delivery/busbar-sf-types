@@ -16,6 +16,26 @@ pub struct AgentforceAccountManagementSettings {
     )]
     pub enable_account_management: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl AgentforceAccountManagementSettings {
+    /// Returns a `AgentforceAccountManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAccountManagement`.
+    #[must_use]
+    pub fn with_enable_account_management(mut self, enable_account_management: bool) -> Self {
+        self.enable_account_management = Some(enable_account_management);
+        self
+    }
+}
 /// The descriptor of [`AgentforceAccountManagementSettings`].
 pub(crate) static AGENTFORCE_ACCOUNT_MANAGEMENT_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -109,6 +129,66 @@ pub struct SalesDealAgentSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_gen_field_update_use_owner_locale: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SalesDealAgentSettings {
+    /// Returns a `SalesDealAgentSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAiGenActionItemRoleHierarchy`.
+    #[must_use]
+    pub fn with_enable_ai_gen_action_item_role_hierarchy(
+        mut self,
+        enable_ai_gen_action_item_role_hierarchy: bool,
+    ) -> Self {
+        self.enable_ai_gen_action_item_role_hierarchy =
+            Some(enable_ai_gen_action_item_role_hierarchy);
+        self
+    }
+    /// Sets `enableDealAgent`.
+    #[must_use]
+    pub fn with_enable_deal_agent(mut self, enable_deal_agent: bool) -> Self {
+        self.enable_deal_agent = Some(enable_deal_agent);
+        self
+    }
+    /// Sets `enableDealAgentAutoApproveAllTasks`.
+    #[must_use]
+    pub fn with_enable_deal_agent_auto_approve_all_tasks(
+        mut self,
+        enable_deal_agent_auto_approve_all_tasks: bool,
+    ) -> Self {
+        self.enable_deal_agent_auto_approve_all_tasks =
+            Some(enable_deal_agent_auto_approve_all_tasks);
+        self
+    }
+    /// Sets `enablePipelineManagementWizardEligible`.
+    #[must_use]
+    pub fn with_enable_pipeline_management_wizard_eligible(
+        mut self,
+        enable_pipeline_management_wizard_eligible: bool,
+    ) -> Self {
+        self.enable_pipeline_management_wizard_eligible =
+            Some(enable_pipeline_management_wizard_eligible);
+        self
+    }
+    /// Sets `enableAiGenFieldUpdateUseOwnerLocale`.
+    #[must_use]
+    pub fn with_enable_ai_gen_field_update_use_owner_locale(
+        mut self,
+        enable_ai_gen_field_update_use_owner_locale: bool,
+    ) -> Self {
+        self.enable_ai_gen_field_update_use_owner_locale =
+            Some(enable_ai_gen_field_update_use_owner_locale);
+        self
+    }
 }
 /// The descriptor of [`SalesDealAgentSettings`].
 pub(crate) static SALES_DEAL_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

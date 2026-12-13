@@ -49,6 +49,85 @@ pub struct AnalyticsCloudComponentLayoutItem {
     #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AnalyticsCloudComponentLayoutItem {
+    /// Returns a `AnalyticsCloudComponentLayoutItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(asset_type: impl Into<String>, dev_name: impl Into<String>) -> Self {
+        Self {
+            asset_type: asset_type.into(),
+            dev_name: dev_name.into(),
+            error: None,
+            filter: None,
+            height: None,
+            hide_on_error: None,
+            show_header: None,
+            show_sharing: None,
+            show_title: None,
+            width: None,
+        }
+    }
+    /// Sets `assetType`.
+    #[must_use]
+    pub fn with_asset_type(mut self, asset_type: impl Into<String>) -> Self {
+        self.asset_type = asset_type.into();
+        self
+    }
+    /// Sets `devName`.
+    #[must_use]
+    pub fn with_dev_name(mut self, dev_name: impl Into<String>) -> Self {
+        self.dev_name = dev_name.into();
+        self
+    }
+    /// Sets `error`.
+    #[must_use]
+    pub fn with_error(mut self, error: impl Into<String>) -> Self {
+        self.error = Some(error.into());
+        self
+    }
+    /// Sets `filter`.
+    #[must_use]
+    pub fn with_filter(mut self, filter: impl Into<String>) -> Self {
+        self.filter = Some(filter.into());
+        self
+    }
+    /// Sets `height`.
+    #[must_use]
+    pub fn with_height(mut self, height: i32) -> Self {
+        self.height = Some(height);
+        self
+    }
+    /// Sets `hideOnError`.
+    #[must_use]
+    pub fn with_hide_on_error(mut self, hide_on_error: bool) -> Self {
+        self.hide_on_error = Some(hide_on_error);
+        self
+    }
+    /// Sets `showHeader`.
+    #[must_use]
+    pub fn with_show_header(mut self, show_header: bool) -> Self {
+        self.show_header = Some(show_header);
+        self
+    }
+    /// Sets `showSharing`.
+    #[must_use]
+    pub fn with_show_sharing(mut self, show_sharing: bool) -> Self {
+        self.show_sharing = Some(show_sharing);
+        self
+    }
+    /// Sets `showTitle`.
+    #[must_use]
+    pub fn with_show_title(mut self, show_title: bool) -> Self {
+        self.show_title = Some(show_title);
+        self
+    }
+    /// Sets `width`.
+    #[must_use]
+    pub fn with_width(mut self, width: impl Into<String>) -> Self {
+        self.width = Some(width.into());
+        self
+    }
+}
 /// The descriptor of [`AnalyticsCloudComponentLayoutItem`].
 pub(crate) static ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -186,6 +265,74 @@ pub struct Container {
     )]
     pub width: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl Container {
+    /// Returns a `Container` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        region: impl Into<String>,
+        style: impl Into<String>,
+        unit: impl Into<String>,
+    ) -> Self {
+        Self {
+            height: None,
+            is_container_auto_size_enabled: false,
+            region: region.into(),
+            sidebar_components: Vec::new(),
+            style: style.into(),
+            unit: unit.into(),
+            width: None,
+        }
+    }
+    /// Sets `height`.
+    #[must_use]
+    pub fn with_height(mut self, height: i32) -> Self {
+        self.height = Some(height);
+        self
+    }
+    /// Sets `isContainerAutoSizeEnabled`.
+    #[must_use]
+    pub fn with_is_container_auto_size_enabled(
+        mut self,
+        is_container_auto_size_enabled: bool,
+    ) -> Self {
+        self.is_container_auto_size_enabled = is_container_auto_size_enabled;
+        self
+    }
+    /// Sets `region`.
+    #[must_use]
+    pub fn with_region(mut self, region: impl Into<String>) -> Self {
+        self.region = region.into();
+        self
+    }
+    /// Adds to `sidebarComponents`.
+    #[must_use]
+    pub fn with_sidebar_components(
+        mut self,
+        sidebar_components: impl IntoIterator<Item = SidebarComponent>,
+    ) -> Self {
+        self.sidebar_components.extend(sidebar_components);
+        self
+    }
+    /// Sets `style`.
+    #[must_use]
+    pub fn with_style(mut self, style: impl Into<String>) -> Self {
+        self.style = style.into();
+        self
+    }
+    /// Sets `unit`.
+    #[must_use]
+    pub fn with_unit(mut self, unit: impl Into<String>) -> Self {
+        self.unit = unit.into();
+        self
+    }
+    /// Sets `width`.
+    #[must_use]
+    pub fn with_width(mut self, width: i32) -> Self {
+        self.width = Some(width);
+        self
+    }
+}
 /// The descriptor of [`Container`].
 pub(crate) static CONTAINER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -293,6 +440,29 @@ pub struct CustomConsoleComponents {
     )]
     pub subtab_components: Option<SubtabComponents>,
 }
+#[cfg(feature = "builders")]
+impl CustomConsoleComponents {
+    /// Returns a `CustomConsoleComponents` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `primaryTabComponents`.
+    #[must_use]
+    pub fn with_primary_tab_components(
+        mut self,
+        primary_tab_components: PrimaryTabComponents,
+    ) -> Self {
+        self.primary_tab_components = Some(primary_tab_components);
+        self
+    }
+    /// Sets `subtabComponents`.
+    #[must_use]
+    pub fn with_subtab_components(mut self, subtab_components: SubtabComponents) -> Self {
+        self.subtab_components = Some(subtab_components);
+        self
+    }
+}
 /// The descriptor of [`CustomConsoleComponents`].
 pub(crate) static CUSTOM_CONSOLE_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -392,6 +562,92 @@ pub struct FeedLayout {
         skip_serializing_if = "Option::is_none"
     )]
     pub use_inline_filters_in_console: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl FeedLayout {
+    /// Returns a `FeedLayout` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `autocollapsePublisher`.
+    #[must_use]
+    pub fn with_autocollapse_publisher(mut self, autocollapse_publisher: bool) -> Self {
+        self.autocollapse_publisher = Some(autocollapse_publisher);
+        self
+    }
+    /// Sets `compactFeed`.
+    #[must_use]
+    pub fn with_compact_feed(mut self, compact_feed: bool) -> Self {
+        self.compact_feed = Some(compact_feed);
+        self
+    }
+    /// Sets `feedFilterPosition`.
+    #[must_use]
+    pub fn with_feed_filter_position(
+        mut self,
+        feed_filter_position: FeedLayoutFilterPosition,
+    ) -> Self {
+        self.feed_filter_position = Some(feed_filter_position);
+        self
+    }
+    /// Adds to `feedFilters`.
+    #[must_use]
+    pub fn with_feed_filters(
+        mut self,
+        feed_filters: impl IntoIterator<Item = FeedLayoutFilter>,
+    ) -> Self {
+        self.feed_filters.extend(feed_filters);
+        self
+    }
+    /// Sets `fullWidthFeed`.
+    #[must_use]
+    pub fn with_full_width_feed(mut self, full_width_feed: bool) -> Self {
+        self.full_width_feed = Some(full_width_feed);
+        self
+    }
+    /// Sets `hideSidebar`.
+    #[must_use]
+    pub fn with_hide_sidebar(mut self, hide_sidebar: bool) -> Self {
+        self.hide_sidebar = Some(hide_sidebar);
+        self
+    }
+    /// Sets `highlightExternalFeedItems`.
+    #[must_use]
+    pub fn with_highlight_external_feed_items(
+        mut self,
+        highlight_external_feed_items: bool,
+    ) -> Self {
+        self.highlight_external_feed_items = Some(highlight_external_feed_items);
+        self
+    }
+    /// Adds to `leftComponents`.
+    #[must_use]
+    pub fn with_left_components(
+        mut self,
+        left_components: impl IntoIterator<Item = FeedLayoutComponent>,
+    ) -> Self {
+        self.left_components.extend(left_components);
+        self
+    }
+    /// Adds to `rightComponents`.
+    #[must_use]
+    pub fn with_right_components(
+        mut self,
+        right_components: impl IntoIterator<Item = FeedLayoutComponent>,
+    ) -> Self {
+        self.right_components.extend(right_components);
+        self
+    }
+    /// Sets `useInlineFiltersInConsole`.
+    #[must_use]
+    pub fn with_use_inline_filters_in_console(
+        mut self,
+        use_inline_filters_in_console: bool,
+    ) -> Self {
+        self.use_inline_filters_in_console = Some(use_inline_filters_in_console);
+        self
+    }
 }
 /// The descriptor of [`FeedLayout`].
 pub(crate) static FEED_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -535,6 +791,36 @@ pub struct FeedLayoutComponent {
     pub height: Option<i32>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FeedLayoutComponent {
+    /// Returns a `FeedLayoutComponent` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(component_type: FeedLayoutComponentType) -> Self {
+        Self {
+            component_type,
+            height: None,
+            page: None,
+        }
+    }
+    /// Sets `componentType`.
+    #[must_use]
+    pub fn with_component_type(mut self, component_type: FeedLayoutComponentType) -> Self {
+        self.component_type = component_type;
+        self
+    }
+    /// Sets `height`.
+    #[must_use]
+    pub fn with_height(mut self, height: i32) -> Self {
+        self.height = Some(height);
+        self
+    }
+    /// Sets `page`.
+    #[must_use]
+    pub fn with_page(mut self, page: impl Into<String>) -> Self {
+        self.page = Some(page.into());
+        self
+    }
 }
 /// The descriptor of [`FeedLayoutComponent`].
 pub(crate) static FEED_LAYOUT_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -697,6 +983,36 @@ pub struct FeedLayoutFilter {
         skip_serializing_if = "Option::is_none"
     )]
     pub feed_item_type: Option<crate::common::FeedItemType>,
+}
+#[cfg(feature = "builders")]
+impl FeedLayoutFilter {
+    /// Returns a `FeedLayoutFilter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(feed_filter_type: FeedLayoutFilterType) -> Self {
+        Self {
+            feed_filter_name: None,
+            feed_filter_type,
+            feed_item_type: None,
+        }
+    }
+    /// Sets `feedFilterName`.
+    #[must_use]
+    pub fn with_feed_filter_name(mut self, feed_filter_name: impl Into<String>) -> Self {
+        self.feed_filter_name = Some(feed_filter_name.into());
+        self
+    }
+    /// Sets `feedFilterType`.
+    #[must_use]
+    pub fn with_feed_filter_type(mut self, feed_filter_type: FeedLayoutFilterType) -> Self {
+        self.feed_filter_type = feed_filter_type;
+        self
+    }
+    /// Sets `feedItemType`.
+    #[must_use]
+    pub fn with_feed_item_type(mut self, feed_item_type: crate::common::FeedItemType) -> Self {
+        self.feed_item_type = Some(feed_item_type);
+        self
+    }
 }
 /// The descriptor of [`FeedLayoutFilter`].
 pub(crate) static FEED_LAYOUT_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1012,6 +1328,195 @@ pub struct Layout {
     )]
     pub summary_layout: Option<SummaryLayout>,
 }
+#[cfg(feature = "builders")]
+impl Layout {
+    /// Returns a `Layout` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `customButtons`.
+    #[must_use]
+    pub fn with_custom_buttons(
+        mut self,
+        custom_buttons: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.custom_buttons
+            .extend(custom_buttons.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `customConsoleComponents`.
+    #[must_use]
+    pub fn with_custom_console_components(
+        mut self,
+        custom_console_components: CustomConsoleComponents,
+    ) -> Self {
+        self.custom_console_components = Some(custom_console_components);
+        self
+    }
+    /// Sets `emailDefault`.
+    #[must_use]
+    pub fn with_email_default(mut self, email_default: bool) -> Self {
+        self.email_default = Some(email_default);
+        self
+    }
+    /// Adds to `excludeButtons`.
+    #[must_use]
+    pub fn with_exclude_buttons(
+        mut self,
+        exclude_buttons: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.exclude_buttons
+            .extend(exclude_buttons.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `feedLayout`.
+    #[must_use]
+    pub fn with_feed_layout(mut self, feed_layout: FeedLayout) -> Self {
+        self.feed_layout = Some(feed_layout);
+        self
+    }
+    /// Adds to `headers`.
+    #[must_use]
+    pub fn with_headers(mut self, headers: impl IntoIterator<Item = LayoutHeader>) -> Self {
+        self.headers.extend(headers);
+        self
+    }
+    /// Adds to `layoutSections`.
+    #[must_use]
+    pub fn with_layout_sections(
+        mut self,
+        layout_sections: impl IntoIterator<Item = LayoutSection>,
+    ) -> Self {
+        self.layout_sections.extend(layout_sections);
+        self
+    }
+    /// Sets `miniLayout`.
+    #[must_use]
+    pub fn with_mini_layout(mut self, mini_layout: MiniLayout) -> Self {
+        self.mini_layout = Some(mini_layout);
+        self
+    }
+    /// Adds to `multilineLayoutFields`.
+    #[must_use]
+    pub fn with_multiline_layout_fields(
+        mut self,
+        multiline_layout_fields: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.multiline_layout_fields
+            .extend(multiline_layout_fields.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `platformActionList`.
+    #[must_use]
+    pub fn with_platform_action_list(
+        mut self,
+        platform_action_list: crate::common::PlatformActionList,
+    ) -> Self {
+        self.platform_action_list = Some(platform_action_list);
+        self
+    }
+    /// Sets `quickActionList`.
+    #[must_use]
+    pub fn with_quick_action_list(
+        mut self,
+        quick_action_list: crate::common::QuickActionList,
+    ) -> Self {
+        self.quick_action_list = Some(quick_action_list);
+        self
+    }
+    /// Sets `relatedContent`.
+    #[must_use]
+    pub fn with_related_content(mut self, related_content: RelatedContent) -> Self {
+        self.related_content = Some(related_content);
+        self
+    }
+    /// Adds to `relatedLists`.
+    #[must_use]
+    pub fn with_related_lists(
+        mut self,
+        related_lists: impl IntoIterator<Item = RelatedListItem>,
+    ) -> Self {
+        self.related_lists.extend(related_lists);
+        self
+    }
+    /// Adds to `relatedObjects`.
+    #[must_use]
+    pub fn with_related_objects(
+        mut self,
+        related_objects: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.related_objects
+            .extend(related_objects.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `runAssignmentRulesDefault`.
+    #[must_use]
+    pub fn with_run_assignment_rules_default(mut self, run_assignment_rules_default: bool) -> Self {
+        self.run_assignment_rules_default = Some(run_assignment_rules_default);
+        self
+    }
+    /// Sets `showEmailCheckbox`.
+    #[must_use]
+    pub fn with_show_email_checkbox(mut self, show_email_checkbox: bool) -> Self {
+        self.show_email_checkbox = Some(show_email_checkbox);
+        self
+    }
+    /// Sets `showHighlightsPanel`.
+    #[must_use]
+    pub fn with_show_highlights_panel(mut self, show_highlights_panel: bool) -> Self {
+        self.show_highlights_panel = Some(show_highlights_panel);
+        self
+    }
+    /// Sets `showInteractionLogPanel`.
+    #[must_use]
+    pub fn with_show_interaction_log_panel(mut self, show_interaction_log_panel: bool) -> Self {
+        self.show_interaction_log_panel = Some(show_interaction_log_panel);
+        self
+    }
+    /// Sets `showKnowledgeComponent`.
+    #[must_use]
+    pub fn with_show_knowledge_component(mut self, show_knowledge_component: bool) -> Self {
+        self.show_knowledge_component = Some(show_knowledge_component);
+        self
+    }
+    /// Sets `showRunAssignmentRulesCheckbox`.
+    #[must_use]
+    pub fn with_show_run_assignment_rules_checkbox(
+        mut self,
+        show_run_assignment_rules_checkbox: bool,
+    ) -> Self {
+        self.show_run_assignment_rules_checkbox = Some(show_run_assignment_rules_checkbox);
+        self
+    }
+    /// Sets `showSolutionSection`.
+    #[must_use]
+    pub fn with_show_solution_section(mut self, show_solution_section: bool) -> Self {
+        self.show_solution_section = Some(show_solution_section);
+        self
+    }
+    /// Sets `showSubmitAndAttachButton`.
+    #[must_use]
+    pub fn with_show_submit_and_attach_button(
+        mut self,
+        show_submit_and_attach_button: bool,
+    ) -> Self {
+        self.show_submit_and_attach_button = Some(show_submit_and_attach_button);
+        self
+    }
+    /// Sets `summaryLayout`.
+    #[must_use]
+    pub fn with_summary_layout(mut self, summary_layout: SummaryLayout) -> Self {
+        self.summary_layout = Some(summary_layout);
+        self
+    }
+}
 /// The descriptor of [`Layout`].
 pub(crate) static LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1310,6 +1815,26 @@ pub struct LayoutColumn {
     #[serde(rename = "reserved", default, skip_serializing_if = "Option::is_none")]
     pub reserved: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl LayoutColumn {
+    /// Returns a `LayoutColumn` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `layoutItems`.
+    #[must_use]
+    pub fn with_layout_items(mut self, layout_items: impl IntoIterator<Item = LayoutItem>) -> Self {
+        self.layout_items.extend(layout_items);
+        self
+    }
+    /// Sets `reserved`.
+    #[must_use]
+    pub fn with_reserved(mut self, reserved: impl Into<String>) -> Self {
+        self.reserved = Some(reserved.into());
+        self
+    }
+}
 /// The descriptor of [`LayoutColumn`].
 pub(crate) static LAYOUT_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1479,6 +2004,104 @@ pub struct LayoutItem {
     pub show_scrollbars: Option<bool>,
     #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl LayoutItem {
+    /// Returns a `LayoutItem` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `analyticsCloudComponent`.
+    #[must_use]
+    pub fn with_analytics_cloud_component(
+        mut self,
+        analytics_cloud_component: AnalyticsCloudComponentLayoutItem,
+    ) -> Self {
+        self.analytics_cloud_component = Some(analytics_cloud_component);
+        self
+    }
+    /// Sets `behavior`.
+    #[must_use]
+    pub fn with_behavior(mut self, behavior: crate::common::UiBehavior) -> Self {
+        self.behavior = Some(behavior);
+        self
+    }
+    /// Sets `canvas`.
+    #[must_use]
+    pub fn with_canvas(mut self, canvas: impl Into<String>) -> Self {
+        self.canvas = Some(canvas.into());
+        self
+    }
+    /// Sets `component`.
+    #[must_use]
+    pub fn with_component(mut self, component: impl Into<String>) -> Self {
+        self.component = Some(component.into());
+        self
+    }
+    /// Sets `customLink`.
+    #[must_use]
+    pub fn with_custom_link(mut self, custom_link: impl Into<String>) -> Self {
+        self.custom_link = Some(custom_link.into());
+        self
+    }
+    /// Sets `emptySpace`.
+    #[must_use]
+    pub fn with_empty_space(mut self, empty_space: bool) -> Self {
+        self.empty_space = Some(empty_space);
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = Some(field.into());
+        self
+    }
+    /// Sets `height`.
+    #[must_use]
+    pub fn with_height(mut self, height: i32) -> Self {
+        self.height = Some(height);
+        self
+    }
+    /// Sets `page`.
+    #[must_use]
+    pub fn with_page(mut self, page: impl Into<String>) -> Self {
+        self.page = Some(page.into());
+        self
+    }
+    /// Sets `reportChartComponent`.
+    #[must_use]
+    pub fn with_report_chart_component(
+        mut self,
+        report_chart_component: ReportChartComponentLayoutItem,
+    ) -> Self {
+        self.report_chart_component = Some(report_chart_component);
+        self
+    }
+    /// Sets `scontrol`.
+    #[must_use]
+    pub fn with_scontrol(mut self, scontrol: impl Into<String>) -> Self {
+        self.scontrol = Some(scontrol.into());
+        self
+    }
+    /// Sets `showLabel`.
+    #[must_use]
+    pub fn with_show_label(mut self, show_label: bool) -> Self {
+        self.show_label = Some(show_label);
+        self
+    }
+    /// Sets `showScrollbars`.
+    #[must_use]
+    pub fn with_show_scrollbars(mut self, show_scrollbars: bool) -> Self {
+        self.show_scrollbars = Some(show_scrollbars);
+        self
+    }
+    /// Sets `width`.
+    #[must_use]
+    pub fn with_width(mut self, width: impl Into<String>) -> Self {
+        self.width = Some(width.into());
+        self
+    }
 }
 /// The descriptor of [`LayoutItem`].
 pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1681,6 +2304,60 @@ pub struct LayoutSection {
     #[serde(rename = "style")]
     pub style: crate::common::LayoutSectionStyle,
 }
+#[cfg(feature = "builders")]
+impl LayoutSection {
+    /// Returns a `LayoutSection` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(style: crate::common::LayoutSectionStyle) -> Self {
+        Self {
+            custom_label: None,
+            detail_heading: None,
+            edit_heading: None,
+            label: None,
+            layout_columns: Vec::new(),
+            style,
+        }
+    }
+    /// Sets `customLabel`.
+    #[must_use]
+    pub fn with_custom_label(mut self, custom_label: bool) -> Self {
+        self.custom_label = Some(custom_label);
+        self
+    }
+    /// Sets `detailHeading`.
+    #[must_use]
+    pub fn with_detail_heading(mut self, detail_heading: bool) -> Self {
+        self.detail_heading = Some(detail_heading);
+        self
+    }
+    /// Sets `editHeading`.
+    #[must_use]
+    pub fn with_edit_heading(mut self, edit_heading: bool) -> Self {
+        self.edit_heading = Some(edit_heading);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Adds to `layoutColumns`.
+    #[must_use]
+    pub fn with_layout_columns(
+        mut self,
+        layout_columns: impl IntoIterator<Item = LayoutColumn>,
+    ) -> Self {
+        self.layout_columns.extend(layout_columns);
+        self
+    }
+    /// Sets `style`.
+    #[must_use]
+    pub fn with_style(mut self, style: crate::common::LayoutSectionStyle) -> Self {
+        self.style = style;
+        self
+    }
+}
 /// The descriptor of [`LayoutSection`].
 pub(crate) static LAYOUT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1773,6 +2450,29 @@ pub struct MiniLayout {
     #[serde(rename = "relatedLists", default)]
     pub related_lists: Vec<RelatedListItem>,
 }
+#[cfg(feature = "builders")]
+impl MiniLayout {
+    /// Returns a `MiniLayout` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(mut self, fields: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.fields.extend(fields.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `relatedLists`.
+    #[must_use]
+    pub fn with_related_lists(
+        mut self,
+        related_lists: impl IntoIterator<Item = RelatedListItem>,
+    ) -> Self {
+        self.related_lists.extend(related_lists);
+        self
+    }
+}
 /// The descriptor of [`MiniLayout`].
 pub(crate) static MINI_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1819,6 +2519,20 @@ pub struct PrimaryTabComponents {
     #[serde(rename = "containers", default)]
     pub containers: Vec<Container>,
 }
+#[cfg(feature = "builders")]
+impl PrimaryTabComponents {
+    /// Returns a `PrimaryTabComponents` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `containers`.
+    #[must_use]
+    pub fn with_containers(mut self, containers: impl IntoIterator<Item = Container>) -> Self {
+        self.containers.extend(containers);
+        self
+    }
+}
 /// The descriptor of [`PrimaryTabComponents`].
 pub(crate) static PRIMARY_TAB_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1853,6 +2567,23 @@ pub struct RelatedContent {
     #[serde(rename = "relatedContentItems", default)]
     pub related_content_items: Vec<RelatedContentItem>,
 }
+#[cfg(feature = "builders")]
+impl RelatedContent {
+    /// Returns a `RelatedContent` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `relatedContentItems`.
+    #[must_use]
+    pub fn with_related_content_items(
+        mut self,
+        related_content_items: impl IntoIterator<Item = RelatedContentItem>,
+    ) -> Self {
+        self.related_content_items.extend(related_content_items);
+        self
+    }
+}
 /// The descriptor of [`RelatedContent`].
 pub(crate) static RELATED_CONTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1885,6 +2616,20 @@ impl crate::descriptor::Described for RelatedContent {
 pub struct RelatedContentItem {
     #[serde(rename = "layoutItem", default)]
     pub layout_item: LayoutItem,
+}
+#[cfg(feature = "builders")]
+impl RelatedContentItem {
+    /// Returns a `RelatedContentItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(layout_item: LayoutItem) -> Self {
+        Self { layout_item }
+    }
+    /// Sets `layoutItem`.
+    #[must_use]
+    pub fn with_layout_item(mut self, layout_item: LayoutItem) -> Self {
+        self.layout_item = layout_item;
+        self
+    }
 }
 /// The descriptor of [`RelatedContentItem`].
 pub(crate) static RELATED_CONTENT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1920,6 +2665,29 @@ pub struct RelatedList {
     pub hide_on_detail: bool,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl RelatedList {
+    /// Returns a `RelatedList` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            hide_on_detail: false,
+            name: name.into(),
+        }
+    }
+    /// Sets `hideOnDetail`.
+    #[must_use]
+    pub fn with_hide_on_detail(mut self, hide_on_detail: bool) -> Self {
+        self.hide_on_detail = hide_on_detail;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`RelatedList`].
 pub(crate) static RELATED_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1983,6 +2751,76 @@ pub struct RelatedListItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_order: Option<crate::common::SortOrder>,
+}
+#[cfg(feature = "builders")]
+impl RelatedListItem {
+    /// Returns a `RelatedListItem` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(related_list: impl Into<String>) -> Self {
+        Self {
+            custom_buttons: Vec::new(),
+            exclude_buttons: Vec::new(),
+            fields: Vec::new(),
+            quick_actions: Vec::new(),
+            related_list: related_list.into(),
+            sort_field: None,
+            sort_order: None,
+        }
+    }
+    /// Adds to `customButtons`.
+    #[must_use]
+    pub fn with_custom_buttons(
+        mut self,
+        custom_buttons: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.custom_buttons
+            .extend(custom_buttons.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `excludeButtons`.
+    #[must_use]
+    pub fn with_exclude_buttons(
+        mut self,
+        exclude_buttons: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.exclude_buttons
+            .extend(exclude_buttons.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(mut self, fields: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.fields.extend(fields.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `quickActions`.
+    #[must_use]
+    pub fn with_quick_actions(
+        mut self,
+        quick_actions: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.quick_actions
+            .extend(quick_actions.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `relatedList`.
+    #[must_use]
+    pub fn with_related_list(mut self, related_list: impl Into<String>) -> Self {
+        self.related_list = related_list.into();
+        self
+    }
+    /// Sets `sortField`.
+    #[must_use]
+    pub fn with_sort_field(mut self, sort_field: impl Into<String>) -> Self {
+        self.sort_field = Some(sort_field.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: crate::common::SortOrder) -> Self {
+        self.sort_order = Some(sort_order);
+        self
+    }
 }
 /// The descriptor of [`RelatedListItem`].
 pub(crate) static RELATED_LIST_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2127,6 +2965,74 @@ pub struct ReportChartComponentLayoutItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub size: Option<ReportChartComponentSize>,
+}
+#[cfg(feature = "builders")]
+impl ReportChartComponentLayoutItem {
+    /// Returns a `ReportChartComponentLayoutItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(report_name: impl Into<String>) -> Self {
+        Self {
+            cache_data: None,
+            context_filterable_field: None,
+            error: None,
+            hide_on_error: None,
+            include_context: None,
+            report_name: report_name.into(),
+            show_title: None,
+            size: None,
+        }
+    }
+    /// Sets `cacheData`.
+    #[must_use]
+    pub fn with_cache_data(mut self, cache_data: bool) -> Self {
+        self.cache_data = Some(cache_data);
+        self
+    }
+    /// Sets `contextFilterableField`.
+    #[must_use]
+    pub fn with_context_filterable_field(
+        mut self,
+        context_filterable_field: impl Into<String>,
+    ) -> Self {
+        self.context_filterable_field = Some(context_filterable_field.into());
+        self
+    }
+    /// Sets `error`.
+    #[must_use]
+    pub fn with_error(mut self, error: impl Into<String>) -> Self {
+        self.error = Some(error.into());
+        self
+    }
+    /// Sets `hideOnError`.
+    #[must_use]
+    pub fn with_hide_on_error(mut self, hide_on_error: bool) -> Self {
+        self.hide_on_error = Some(hide_on_error);
+        self
+    }
+    /// Sets `includeContext`.
+    #[must_use]
+    pub fn with_include_context(mut self, include_context: bool) -> Self {
+        self.include_context = Some(include_context);
+        self
+    }
+    /// Sets `reportName`.
+    #[must_use]
+    pub fn with_report_name(mut self, report_name: impl Into<String>) -> Self {
+        self.report_name = report_name.into();
+        self
+    }
+    /// Sets `showTitle`.
+    #[must_use]
+    pub fn with_show_title(mut self, show_title: bool) -> Self {
+        self.show_title = Some(show_title);
+        self
+    }
+    /// Sets `size`.
+    #[must_use]
+    pub fn with_size(mut self, size: ReportChartComponentSize) -> Self {
+        self.size = Some(size);
+        self
+    }
 }
 /// The descriptor of [`ReportChartComponentLayoutItem`].
 pub(crate) static REPORT_CHART_COMPONENT_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2349,6 +3255,95 @@ pub struct SidebarComponent {
     )]
     pub width: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl SidebarComponent {
+    /// Returns a `SidebarComponent` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(component_type: impl Into<String>) -> Self {
+        Self {
+            component_type: component_type.into(),
+            create_action: None,
+            enable_linking: None,
+            height: None,
+            label: None,
+            lookup: None,
+            page: None,
+            related_lists: Vec::new(),
+            unit: None,
+            update_action: None,
+            width: None,
+        }
+    }
+    /// Sets `componentType`.
+    #[must_use]
+    pub fn with_component_type(mut self, component_type: impl Into<String>) -> Self {
+        self.component_type = component_type.into();
+        self
+    }
+    /// Sets `createAction`.
+    #[must_use]
+    pub fn with_create_action(mut self, create_action: impl Into<String>) -> Self {
+        self.create_action = Some(create_action.into());
+        self
+    }
+    /// Sets `enableLinking`.
+    #[must_use]
+    pub fn with_enable_linking(mut self, enable_linking: bool) -> Self {
+        self.enable_linking = Some(enable_linking);
+        self
+    }
+    /// Sets `height`.
+    #[must_use]
+    pub fn with_height(mut self, height: i32) -> Self {
+        self.height = Some(height);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `lookup`.
+    #[must_use]
+    pub fn with_lookup(mut self, lookup: impl Into<String>) -> Self {
+        self.lookup = Some(lookup.into());
+        self
+    }
+    /// Sets `page`.
+    #[must_use]
+    pub fn with_page(mut self, page: impl Into<String>) -> Self {
+        self.page = Some(page.into());
+        self
+    }
+    /// Adds to `relatedLists`.
+    #[must_use]
+    pub fn with_related_lists(
+        mut self,
+        related_lists: impl IntoIterator<Item = RelatedList>,
+    ) -> Self {
+        self.related_lists.extend(related_lists);
+        self
+    }
+    /// Sets `unit`.
+    #[must_use]
+    pub fn with_unit(mut self, unit: impl Into<String>) -> Self {
+        self.unit = Some(unit.into());
+        self
+    }
+    /// Sets `updateAction`.
+    #[must_use]
+    pub fn with_update_action(mut self, update_action: impl Into<String>) -> Self {
+        self.update_action = Some(update_action.into());
+        self
+    }
+    /// Sets `width`.
+    #[must_use]
+    pub fn with_width(mut self, width: i32) -> Self {
+        self.width = Some(width);
+        self
+    }
+}
 /// The descriptor of [`SidebarComponent`].
 pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2490,6 +3485,20 @@ pub struct SubtabComponents {
     #[serde(rename = "containers", default)]
     pub containers: Vec<Container>,
 }
+#[cfg(feature = "builders")]
+impl SubtabComponents {
+    /// Returns a `SubtabComponents` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `containers`.
+    #[must_use]
+    pub fn with_containers(mut self, containers: impl IntoIterator<Item = Container>) -> Self {
+        self.containers.extend(containers);
+        self
+    }
+}
 /// The descriptor of [`SubtabComponents`].
 pub(crate) static SUBTAB_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2542,6 +3551,64 @@ pub struct SummaryLayout {
     pub summary_layout_items: Vec<SummaryLayoutItem>,
     #[serde(rename = "summaryLayoutStyle")]
     pub summary_layout_style: SummaryLayoutStyle,
+}
+#[cfg(feature = "builders")]
+impl SummaryLayout {
+    /// Returns a `SummaryLayout` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        size_x: i32,
+        summary_layout_style: SummaryLayoutStyle,
+    ) -> Self {
+        Self {
+            master_label: master_label.into(),
+            size_x,
+            size_y: None,
+            size_z: None,
+            summary_layout_items: Vec::new(),
+            summary_layout_style,
+        }
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sizeX`.
+    #[must_use]
+    pub fn with_size_x(mut self, size_x: i32) -> Self {
+        self.size_x = size_x;
+        self
+    }
+    /// Sets `sizeY`.
+    #[must_use]
+    pub fn with_size_y(mut self, size_y: i32) -> Self {
+        self.size_y = Some(size_y);
+        self
+    }
+    /// Sets `sizeZ`.
+    #[must_use]
+    pub fn with_size_z(mut self, size_z: i32) -> Self {
+        self.size_z = Some(size_z);
+        self
+    }
+    /// Adds to `summaryLayoutItems`.
+    #[must_use]
+    pub fn with_summary_layout_items(
+        mut self,
+        summary_layout_items: impl IntoIterator<Item = SummaryLayoutItem>,
+    ) -> Self {
+        self.summary_layout_items.extend(summary_layout_items);
+        self
+    }
+    /// Sets `summaryLayoutStyle`.
+    #[must_use]
+    pub fn with_summary_layout_style(mut self, summary_layout_style: SummaryLayoutStyle) -> Self {
+        self.summary_layout_style = summary_layout_style;
+        self
+    }
 }
 /// The descriptor of [`SummaryLayout`].
 pub(crate) static SUMMARY_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2648,6 +3715,50 @@ pub struct SummaryLayoutItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub pos_z: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl SummaryLayoutItem {
+    /// Returns a `SummaryLayoutItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(pos_x: i32) -> Self {
+        Self {
+            custom_link: None,
+            field: None,
+            pos_x,
+            pos_y: None,
+            pos_z: None,
+        }
+    }
+    /// Sets `customLink`.
+    #[must_use]
+    pub fn with_custom_link(mut self, custom_link: impl Into<String>) -> Self {
+        self.custom_link = Some(custom_link.into());
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = Some(field.into());
+        self
+    }
+    /// Sets `posX`.
+    #[must_use]
+    pub fn with_pos_x(mut self, pos_x: i32) -> Self {
+        self.pos_x = pos_x;
+        self
+    }
+    /// Sets `posY`.
+    #[must_use]
+    pub fn with_pos_y(mut self, pos_y: i32) -> Self {
+        self.pos_y = Some(pos_y);
+        self
+    }
+    /// Sets `posZ`.
+    #[must_use]
+    pub fn with_pos_z(mut self, pos_z: i32) -> Self {
+        self.pos_z = Some(pos_z);
+        self
+    }
 }
 /// The descriptor of [`SummaryLayoutItem`].
 pub(crate) static SUMMARY_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =

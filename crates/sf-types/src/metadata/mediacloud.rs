@@ -13,6 +13,26 @@ pub struct MediaAdSalesSettings {
     )]
     pub enable_media_ad_sales: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl MediaAdSalesSettings {
+    /// Returns a `MediaAdSalesSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableMediaAdSales`.
+    #[must_use]
+    pub fn with_enable_media_ad_sales(mut self, enable_media_ad_sales: bool) -> Self {
+        self.enable_media_ad_sales = Some(enable_media_ad_sales);
+        self
+    }
+}
 /// The descriptor of [`MediaAdSalesSettings`].
 pub(crate) static MEDIA_AD_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -86,6 +106,38 @@ pub struct MediaAgentSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_media_proposal_agent_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl MediaAgentSettings {
+    /// Returns a `MediaAgentSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableMediaAdOppSummaryEnabled`.
+    #[must_use]
+    pub fn with_enable_media_ad_opp_summary_enabled(
+        mut self,
+        enable_media_ad_opp_summary_enabled: bool,
+    ) -> Self {
+        self.enable_media_ad_opp_summary_enabled = Some(enable_media_ad_opp_summary_enabled);
+        self
+    }
+    /// Sets `enableMediaProposalAgentEnabled`.
+    #[must_use]
+    pub fn with_enable_media_proposal_agent_enabled(
+        mut self,
+        enable_media_proposal_agent_enabled: bool,
+    ) -> Self {
+        self.enable_media_proposal_agent_enabled = Some(enable_media_proposal_agent_enabled);
+        self
+    }
 }
 /// The descriptor of [`MediaAgentSettings`].
 pub(crate) static MEDIA_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

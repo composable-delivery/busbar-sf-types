@@ -13,6 +13,26 @@ pub struct LaborCostOptimCrewMgmtSettings {
     )]
     pub enable_crew_management: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl LaborCostOptimCrewMgmtSettings {
+    /// Returns a `LaborCostOptimCrewMgmtSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCrewManagement`.
+    #[must_use]
+    pub fn with_enable_crew_management(mut self, enable_crew_management: bool) -> Self {
+        self.enable_crew_management = Some(enable_crew_management);
+        self
+    }
+}
 /// The descriptor of [`LaborCostOptimCrewMgmtSettings`].
 pub(crate) static LABOR_COST_OPTIM_CREW_MGMT_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -127,6 +147,75 @@ pub struct LaborCostOptimizationSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub time_gap_offset: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl LaborCostOptimizationSettings {
+    /// Returns a `LaborCostOptimizationSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `autoCreateIdleTimeEntry`.
+    #[must_use]
+    pub fn with_auto_create_idle_time_entry(mut self, auto_create_idle_time_entry: bool) -> Self {
+        self.auto_create_idle_time_entry = Some(auto_create_idle_time_entry);
+        self
+    }
+    /// Sets `canShowBasedOnPageLayout`.
+    #[must_use]
+    pub fn with_can_show_based_on_page_layout(
+        mut self,
+        can_show_based_on_page_layout: bool,
+    ) -> Self {
+        self.can_show_based_on_page_layout = Some(can_show_based_on_page_layout);
+        self
+    }
+    /// Sets `canShowVehicle`.
+    #[must_use]
+    pub fn with_can_show_vehicle(mut self, can_show_vehicle: bool) -> Self {
+        self.can_show_vehicle = Some(can_show_vehicle);
+        self
+    }
+    /// Sets `canShowVehicleDefinition`.
+    #[must_use]
+    pub fn with_can_show_vehicle_definition(mut self, can_show_vehicle_definition: bool) -> Self {
+        self.can_show_vehicle_definition = Some(can_show_vehicle_definition);
+        self
+    }
+    /// Sets `enableTimeSheetsAndLaborCostOptimization`.
+    #[must_use]
+    pub fn with_enable_time_sheets_and_labor_cost_optimization(
+        mut self,
+        enable_time_sheets_and_labor_cost_optimization: bool,
+    ) -> Self {
+        self.enable_time_sheets_and_labor_cost_optimization =
+            Some(enable_time_sheets_and_labor_cost_optimization);
+        self
+    }
+    /// Sets `endTimeOffset`.
+    #[must_use]
+    pub fn with_end_time_offset(mut self, end_time_offset: i32) -> Self {
+        self.end_time_offset = Some(end_time_offset);
+        self
+    }
+    /// Sets `startTimeOffset`.
+    #[must_use]
+    pub fn with_start_time_offset(mut self, start_time_offset: i32) -> Self {
+        self.start_time_offset = Some(start_time_offset);
+        self
+    }
+    /// Sets `timeGapOffset`.
+    #[must_use]
+    pub fn with_time_gap_offset(mut self, time_gap_offset: i32) -> Self {
+        self.time_gap_offset = Some(time_gap_offset);
+        self
+    }
 }
 /// The descriptor of [`LaborCostOptimizationSettings`].
 pub(crate) static LABOR_COST_OPTIMIZATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

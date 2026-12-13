@@ -16,6 +16,26 @@ pub struct AssociationEngineSettings {
     )]
     pub enable_association_engine: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl AssociationEngineSettings {
+    /// Returns a `AssociationEngineSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAssociationEngine`.
+    #[must_use]
+    pub fn with_enable_association_engine(mut self, enable_association_engine: bool) -> Self {
+        self.enable_association_engine = Some(enable_association_engine);
+        self
+    }
+}
 /// The descriptor of [`AssociationEngineSettings`].
 pub(crate) static ASSOCIATION_ENGINE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -271,6 +291,29 @@ pub struct BranchManagementSettings {
     )]
     pub associate_account_with_branch: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl BranchManagementSettings {
+    /// Returns a `BranchManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `associateAccountWithBranch`.
+    #[must_use]
+    pub fn with_associate_account_with_branch(
+        mut self,
+        associate_account_with_branch: bool,
+    ) -> Self {
+        self.associate_account_with_branch = Some(associate_account_with_branch);
+        self
+    }
+}
 /// The descriptor of [`BranchManagementSettings`].
 pub(crate) static BRANCH_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -363,6 +406,64 @@ pub struct DocumentType {
         skip_serializing_if = "Option::is_none"
     )]
     pub maximum_file_upload_count: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl DocumentType {
+    /// Returns a `DocumentType` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            external_identifier: None,
+            is_active: false,
+            master_label: master_label.into(),
+            maximum_file_size: None,
+            maximum_file_upload_count: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `externalIdentifier`.
+    #[must_use]
+    pub fn with_external_identifier(mut self, external_identifier: impl Into<String>) -> Self {
+        self.external_identifier = Some(external_identifier.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `maximumFileSize`.
+    #[must_use]
+    pub fn with_maximum_file_size(mut self, maximum_file_size: i32) -> Self {
+        self.maximum_file_size = Some(maximum_file_size);
+        self
+    }
+    /// Sets `maximumFileUploadCount`.
+    #[must_use]
+    pub fn with_maximum_file_upload_count(mut self, maximum_file_upload_count: i32) -> Self {
+        self.maximum_file_upload_count = Some(maximum_file_upload_count);
+        self
+    }
 }
 /// The descriptor of [`DocumentType`].
 pub(crate) static DOCUMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -474,6 +575,47 @@ pub struct Icon {
     pub key: String,
     #[serde(rename = "usageType")]
     pub usage_type: IconUsageType,
+}
+#[cfg(feature = "builders")]
+impl Icon {
+    /// Returns a `Icon` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        image: impl Into<String>,
+        key: impl Into<String>,
+        usage_type: IconUsageType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            image: image.into(),
+            key: key.into(),
+            usage_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `image`.
+    #[must_use]
+    pub fn with_image(mut self, image: impl Into<String>) -> Self {
+        self.image = image.into();
+        self
+    }
+    /// Sets `key`.
+    #[must_use]
+    pub fn with_key(mut self, key: impl Into<String>) -> Self {
+        self.key = key.into();
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: IconUsageType) -> Self {
+        self.usage_type = usage_type;
+        self
+    }
 }
 /// The descriptor of [`Icon`].
 pub(crate) static ICON_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -642,6 +784,26 @@ pub struct IndustriesContextSettings {
     )]
     pub enable_context_definitions: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesContextSettings {
+    /// Returns a `IndustriesContextSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableContextDefinitions`.
+    #[must_use]
+    pub fn with_enable_context_definitions(mut self, enable_context_definitions: bool) -> Self {
+        self.enable_context_definitions = Some(enable_context_definitions);
+        self
+    }
+}
 /// The descriptor of [`IndustriesContextSettings`].
 pub(crate) static INDUSTRIES_CONTEXT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -708,6 +870,29 @@ pub struct IndustriesEventOrchSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_event_orch_decision_table: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl IndustriesEventOrchSettings {
+    /// Returns a `IndustriesEventOrchSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEventOrchDecisionTable`.
+    #[must_use]
+    pub fn with_enable_event_orch_decision_table(
+        mut self,
+        enable_event_orch_decision_table: bool,
+    ) -> Self {
+        self.enable_event_orch_decision_table = Some(enable_event_orch_decision_table);
+        self
+    }
 }
 /// The descriptor of [`IndustriesEventOrchSettings`].
 pub(crate) static INDUSTRIES_EVENT_ORCH_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -776,6 +961,26 @@ pub struct IndustriesMfgSampleManagementSettings {
     )]
     pub enable_sample_management: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesMfgSampleManagementSettings {
+    /// Returns a `IndustriesMfgSampleManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableSampleManagement`.
+    #[must_use]
+    pub fn with_enable_sample_management(mut self, enable_sample_management: bool) -> Self {
+        self.enable_sample_management = Some(enable_sample_management);
+        self
+    }
+}
 /// The descriptor of [`IndustriesMfgSampleManagementSettings`].
 pub(crate) static INDUSTRIES_MFG_SAMPLE_MANAGEMENT_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -841,6 +1046,26 @@ pub struct InterestTaggingSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_interest_tagging: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl InterestTaggingSettings {
+    /// Returns a `InterestTaggingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableInterestTagging`.
+    #[must_use]
+    pub fn with_enable_interest_tagging(mut self, enable_interest_tagging: bool) -> Self {
+        self.enable_interest_tagging = Some(enable_interest_tagging);
+        self
+    }
 }
 /// The descriptor of [`InterestTaggingSettings`].
 pub(crate) static INTEREST_TAGGING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -917,6 +1142,57 @@ pub struct ParticipantRole {
     pub master_label: String,
     #[serde(rename = "parentObject", default)]
     pub parent_object: String,
+}
+#[cfg(feature = "builders")]
+impl ParticipantRole {
+    /// Returns a `ParticipantRole` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        default_access_level: ParticipantRoleAccessLevel,
+        master_label: impl Into<String>,
+        parent_object: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            default_access_level,
+            is_active: None,
+            master_label: master_label.into(),
+            parent_object: parent_object.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `defaultAccessLevel`.
+    #[must_use]
+    pub fn with_default_access_level(
+        mut self,
+        default_access_level: ParticipantRoleAccessLevel,
+    ) -> Self {
+        self.default_access_level = default_access_level;
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `parentObject`.
+    #[must_use]
+    pub fn with_parent_object(mut self, parent_object: impl Into<String>) -> Self {
+        self.parent_object = parent_object.into();
+        self
+    }
 }
 /// The descriptor of [`ParticipantRole`].
 pub(crate) static PARTICIPANT_ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1111,6 +1387,102 @@ pub struct RelatedRecordAssocCriteria {
     #[serde(rename = "status")]
     pub status: AssociationStatusType,
 }
+#[cfg(feature = "builders")]
+impl RelatedRecordAssocCriteria {
+    /// Returns a `RelatedRecordAssocCriteria` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        association_type: AssociationType,
+        event_type: AssociationEventType,
+        master_label: impl Into<String>,
+        pre_condition: impl Into<String>,
+        reference_object: impl Into<String>,
+        status: AssociationStatusType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            association_handler_apex_class: None,
+            association_type,
+            description: None,
+            event_type,
+            is_protected: None,
+            master_label: master_label.into(),
+            pre_condition: pre_condition.into(),
+            reference_object: reference_object.into(),
+            selected_owner_field: None,
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `associationHandlerApexClass`.
+    #[must_use]
+    pub fn with_association_handler_apex_class(
+        mut self,
+        association_handler_apex_class: impl Into<String>,
+    ) -> Self {
+        self.association_handler_apex_class = Some(association_handler_apex_class.into());
+        self
+    }
+    /// Sets `associationType`.
+    #[must_use]
+    pub fn with_association_type(mut self, association_type: AssociationType) -> Self {
+        self.association_type = association_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `eventType`.
+    #[must_use]
+    pub fn with_event_type(mut self, event_type: AssociationEventType) -> Self {
+        self.event_type = event_type;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `preCondition`.
+    #[must_use]
+    pub fn with_pre_condition(mut self, pre_condition: impl Into<String>) -> Self {
+        self.pre_condition = pre_condition.into();
+        self
+    }
+    /// Sets `referenceObject`.
+    #[must_use]
+    pub fn with_reference_object(mut self, reference_object: impl Into<String>) -> Self {
+        self.reference_object = reference_object.into();
+        self
+    }
+    /// Sets `selectedOwnerField`.
+    #[must_use]
+    pub fn with_selected_owner_field(mut self, selected_owner_field: impl Into<String>) -> Self {
+        self.selected_owner_field = Some(selected_owner_field.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: AssociationStatusType) -> Self {
+        self.status = status;
+        self
+    }
+}
 /// The descriptor of [`RelatedRecordAssocCriteria`].
 pub(crate) static RELATED_RECORD_ASSOC_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1267,6 +1639,29 @@ pub struct RelationshipGraphDefVersion {
     #[serde(rename = "graphType", default)]
     pub graph_type: String,
 }
+#[cfg(feature = "builders")]
+impl RelationshipGraphDefVersion {
+    /// Returns a `RelationshipGraphDefVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(graph_definition: impl Into<String>, graph_type: impl Into<String>) -> Self {
+        Self {
+            graph_definition: graph_definition.into(),
+            graph_type: graph_type.into(),
+        }
+    }
+    /// Sets `graphDefinition`.
+    #[must_use]
+    pub fn with_graph_definition(mut self, graph_definition: impl Into<String>) -> Self {
+        self.graph_definition = graph_definition.into();
+        self
+    }
+    /// Sets `graphType`.
+    #[must_use]
+    pub fn with_graph_type(mut self, graph_type: impl Into<String>) -> Self {
+        self.graph_type = graph_type.into();
+        self
+    }
+}
 /// The descriptor of [`RelationshipGraphDefVersion`].
 pub(crate) static RELATIONSHIP_GRAPH_DEF_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1324,6 +1719,54 @@ pub struct RelationshipGraphDefinition {
     pub master_label: String,
     #[serde(rename = "relationshipGraphDefVersions", default)]
     pub relationship_graph_def_versions: Vec<RelationshipGraphDefVersion>,
+}
+#[cfg(feature = "builders")]
+impl RelationshipGraphDefinition {
+    /// Returns a `RelationshipGraphDefinition` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            is_active: false,
+            is_template: false,
+            master_label: master_label.into(),
+            relationship_graph_def_versions: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isTemplate`.
+    #[must_use]
+    pub fn with_is_template(mut self, is_template: bool) -> Self {
+        self.is_template = is_template;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `relationshipGraphDefVersions`.
+    #[must_use]
+    pub fn with_relationship_graph_def_versions(
+        mut self,
+        relationship_graph_def_versions: impl IntoIterator<Item = RelationshipGraphDefVersion>,
+    ) -> Self {
+        self.relationship_graph_def_versions
+            .extend(relationship_graph_def_versions);
+        self
+    }
 }
 /// The descriptor of [`RelationshipGraphDefinition`].
 pub(crate) static RELATIONSHIP_GRAPH_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1428,6 +1871,54 @@ pub struct TimelineObjectDefinition {
     pub is_active: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl TimelineObjectDefinition {
+    /// Returns a `TimelineObjectDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        base_object: impl Into<String>,
+        definition: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            base_object: base_object.into(),
+            definition: definition.into(),
+            is_active: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `baseObject`.
+    #[must_use]
+    pub fn with_base_object(mut self, base_object: impl Into<String>) -> Self {
+        self.base_object = base_object.into();
+        self
+    }
+    /// Sets `definition`.
+    #[must_use]
+    pub fn with_definition(mut self, definition: impl Into<String>) -> Self {
+        self.definition = definition.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`TimelineObjectDefinition`].
 pub(crate) static TIMELINE_OBJECT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

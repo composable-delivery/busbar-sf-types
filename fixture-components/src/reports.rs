@@ -33,64 +33,36 @@ const ORGANIZATION_SCOPE: &str = "organization";
 /// The join table of the blocks and of the joined report, which joins on the account.
 const ACCOUNT_JOIN_TABLE: &str = "a";
 
-/// Returns a column of the field `field` with no totals.
-fn column(field: &str) -> ReportColumn {
-    ReportColumn {
-        field: field.to_owned(),
-        ..ReportColumn::default()
-    }
-}
-
 /// Returns the filter on the date column `date_column` for a custom interval.
 fn custom_interval(date_column: &str) -> ReportTimeFrameFilter {
-    ReportTimeFrameFilter {
-        date_column: date_column.to_owned(),
-        interval: UserDateInterval::INTERVALCUSTOM,
-        ..ReportTimeFrameFilter::default()
-    }
+    ReportTimeFrameFilter::new(date_column, UserDateInterval::INTERVALCUSTOM)
 }
 
 /// Returns `Built_Reports`: a public report folder.
 #[must_use]
 pub fn built_report_folder() -> ReportFolder {
-    ReportFolder {
-        access_type: Some(FolderAccessTypes::Public),
-        name: "Built Reports".to_owned(),
-        ..ReportFolder::default()
-    }
+    ReportFolder::new("Built Reports").with_access_type(FolderAccessTypes::Public)
 }
 
 /// Returns `Built_Summary`: a summary of accounts grouped by type, with the totals of the
 /// employee count.
 #[must_use]
 pub fn built_summary_report() -> Report {
-    Report {
-        columns: vec![
-            column("ACCOUNT.NAME"),
-            ReportColumn {
-                aggregate_types: vec![
-                    ReportSummaryType::Sum,
-                    ReportSummaryType::Average,
-                    ReportSummaryType::Maximum,
-                    ReportSummaryType::Minimum,
-                ],
-                ..column("EMPLOYEES")
-            },
-        ],
-        format: ReportFormat::Summary,
-        groupings_down: vec![ReportGrouping {
-            date_granularity: Some(UserDateGranularity::Day),
-            field: "TYPE".to_owned(),
-            sort_order: SortOrder::Asc,
-            ..ReportGrouping::default()
-        }],
-        name: "Built Summary".to_owned(),
-        report_type: ACCOUNT_REPORT_TYPE.to_owned(),
-        scope: Some(ORGANIZATION_SCOPE.to_owned()),
-        show_details: Some(true),
-        time_frame_filter: Some(custom_interval("CREATED_DATE")),
-        ..Report::default()
-    }
+    Report::new(ReportFormat::Summary, "Built Summary", ACCOUNT_REPORT_TYPE)
+        .with_columns([
+            ReportColumn::new("ACCOUNT.NAME"),
+            ReportColumn::new("EMPLOYEES").with_aggregate_types([
+                ReportSummaryType::Sum,
+                ReportSummaryType::Average,
+                ReportSummaryType::Maximum,
+                ReportSummaryType::Minimum,
+            ]),
+        ])
+        .with_groupings_down([ReportGrouping::new("TYPE", SortOrder::Asc)
+            .with_date_granularity(UserDateGranularity::Day)])
+        .with_scope(ORGANIZATION_SCOPE)
+        .with_show_details(true)
+        .with_time_frame_filter(custom_interval("CREATED_DATE"))
 }
 
 /// Returns one block of the joined report.
@@ -102,54 +74,43 @@ fn block(
     fields: &[&str],
     date_column: &str,
 ) -> Report {
-    Report {
-        block_info: Some(ReportBlockInfo {
-            block_id: XsiValue::new().with_text(block_id),
-            join_table: join_table.to_owned(),
-            ..ReportBlockInfo::default()
-        }),
-        columns: fields.iter().map(|field| column(field)).collect(),
-        format: ReportFormat::Summary,
-        name: name.to_owned(),
-        report_type: report_type.to_owned(),
-        scope: Some(ORGANIZATION_SCOPE.to_owned()),
-        show_details: Some(true),
-        time_frame_filter: Some(custom_interval(date_column)),
-        ..Report::default()
-    }
+    Report::new(ReportFormat::Summary, name, report_type)
+        .with_block_info(ReportBlockInfo::new(
+            XsiValue::new().with_text(block_id),
+            join_table,
+        ))
+        .with_columns(fields.iter().copied().map(ReportColumn::new))
+        .with_scope(ORGANIZATION_SCOPE)
+        .with_show_details(true)
+        .with_time_frame_filter(custom_interval(date_column))
 }
 
 /// Returns `Built_Joined`: a joined report of an opportunities block and a cases block, joined
 /// on the account.
 #[must_use]
 pub fn built_joined_report() -> Report {
-    Report {
-        block: vec![
-            block(
-                "Opportunities block",
-                "B1",
-                ACCOUNT_JOIN_TABLE,
-                OPPORTUNITY_REPORT_TYPE,
-                &["OPPORTUNITY_NAME", "AMOUNT"],
-                "CLOSE_DATE",
-            ),
-            block(
-                "Cases block",
-                "B2",
-                ACCOUNT_JOIN_TABLE,
-                CASE_REPORT_TYPE,
-                &["SUBJECT", "STATUS"],
-                "CREATED_DATEONLY",
-            ),
-        ],
-        block_info: Some(ReportBlockInfo {
-            block_id: XsiValue::nil(),
-            join_table: ACCOUNT_JOIN_TABLE.to_owned(),
-            ..ReportBlockInfo::default()
-        }),
-        format: ReportFormat::MultiBlock,
-        name: "Built Joined".to_owned(),
-        report_type: OPPORTUNITY_REPORT_TYPE.to_owned(),
-        ..Report::default()
-    }
+    Report::new(
+        ReportFormat::MultiBlock,
+        "Built Joined",
+        OPPORTUNITY_REPORT_TYPE,
+    )
+    .with_block([
+        block(
+            "Opportunities block",
+            "B1",
+            ACCOUNT_JOIN_TABLE,
+            OPPORTUNITY_REPORT_TYPE,
+            &["OPPORTUNITY_NAME", "AMOUNT"],
+            "CLOSE_DATE",
+        ),
+        block(
+            "Cases block",
+            "B2",
+            ACCOUNT_JOIN_TABLE,
+            CASE_REPORT_TYPE,
+            &["SUBJECT", "STATUS"],
+            "CREATED_DATEONLY",
+        ),
+    ])
+    .with_block_info(ReportBlockInfo::new(XsiValue::nil(), ACCOUNT_JOIN_TABLE))
 }

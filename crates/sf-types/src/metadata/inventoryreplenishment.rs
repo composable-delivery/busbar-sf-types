@@ -13,6 +13,29 @@ pub struct InventoryReplenishmentSettings {
     )]
     pub enable_inventory_replenishment: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl InventoryReplenishmentSettings {
+    /// Returns a `InventoryReplenishmentSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableInventoryReplenishment`.
+    #[must_use]
+    pub fn with_enable_inventory_replenishment(
+        mut self,
+        enable_inventory_replenishment: bool,
+    ) -> Self {
+        self.enable_inventory_replenishment = Some(enable_inventory_replenishment);
+        self
+    }
+}
 /// The descriptor of [`InventoryReplenishmentSettings`].
 pub(crate) static INVENTORY_REPLENISHMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

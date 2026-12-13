@@ -65,6 +65,77 @@ pub struct DynamicFulfillmentOrchestratorSettings {
     )]
     pub enable_dro_task_source: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl DynamicFulfillmentOrchestratorSettings {
+    /// Returns a `DynamicFulfillmentOrchestratorSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableDFOFallout`.
+    #[must_use]
+    pub fn with_enable_dfo_fallout(mut self, enable_dfo_fallout: bool) -> Self {
+        self.enable_dfo_fallout = Some(enable_dfo_fallout);
+        self
+    }
+    /// Sets `enableDFOJeopardy`.
+    #[must_use]
+    pub fn with_enable_dfo_jeopardy(mut self, enable_dfo_jeopardy: bool) -> Self {
+        self.enable_dfo_jeopardy = Some(enable_dfo_jeopardy);
+        self
+    }
+    /// Sets `enableDFOPref`.
+    #[must_use]
+    pub fn with_enable_dfo_pref(mut self, enable_dfo_pref: bool) -> Self {
+        self.enable_dfo_pref = Some(enable_dfo_pref);
+        self
+    }
+    /// Sets `enableDROBulkDequeUsingMQ`.
+    #[must_use]
+    pub fn with_enable_dro_bulk_deque_using_mq(
+        mut self,
+        enable_dro_bulk_deque_using_mq: bool,
+    ) -> Self {
+        self.enable_dro_bulk_deque_using_mq = Some(enable_dro_bulk_deque_using_mq);
+        self
+    }
+    /// Sets `enableDROCommonOrchestrator`.
+    #[must_use]
+    pub fn with_enable_dro_common_orchestrator(
+        mut self,
+        enable_dro_common_orchestrator: bool,
+    ) -> Self {
+        self.enable_dro_common_orchestrator = Some(enable_dro_common_orchestrator);
+        self
+    }
+    /// Sets `enableDROFutureDatedTasks`.
+    #[must_use]
+    pub fn with_enable_dro_future_dated_tasks(
+        mut self,
+        enable_dro_future_dated_tasks: bool,
+    ) -> Self {
+        self.enable_dro_future_dated_tasks = Some(enable_dro_future_dated_tasks);
+        self
+    }
+    /// Sets `enableDROInflightRequest`.
+    #[must_use]
+    pub fn with_enable_dro_inflight_request(mut self, enable_dro_inflight_request: bool) -> Self {
+        self.enable_dro_inflight_request = Some(enable_dro_inflight_request);
+        self
+    }
+    /// Sets `enableDROTaskSource`.
+    #[must_use]
+    pub fn with_enable_dro_task_source(mut self, enable_dro_task_source: bool) -> Self {
+        self.enable_dro_task_source = Some(enable_dro_task_source);
+        self
+    }
+}
 /// The descriptor of [`DynamicFulfillmentOrchestratorSettings`].
 pub(crate) static DYNAMIC_FULFILLMENT_ORCHESTRATOR_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -191,6 +262,29 @@ pub struct IncludeEstTaxInQuoteCPQSettings {
     )]
     pub enable_quote_estimated_tax_cpq: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IncludeEstTaxInQuoteCPQSettings {
+    /// Returns a `IncludeEstTaxInQuoteCPQSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableQuoteEstimatedTaxCPQ`.
+    #[must_use]
+    pub fn with_enable_quote_estimated_tax_cpq(
+        mut self,
+        enable_quote_estimated_tax_cpq: bool,
+    ) -> Self {
+        self.enable_quote_estimated_tax_cpq = Some(enable_quote_estimated_tax_cpq);
+        self
+    }
+}
 /// The descriptor of [`IncludeEstTaxInQuoteCPQSettings`].
 pub(crate) static INCLUDE_EST_TAX_IN_QUOTE_CPQ_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -270,6 +364,41 @@ pub struct IndustriesConstraintsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_constraint_studio: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl IndustriesConstraintsSettings {
+    /// Returns a `IndustriesConstraintsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAdvancedConfigurator`.
+    #[must_use]
+    pub fn with_enable_advanced_configurator(mut self, enable_advanced_configurator: bool) -> Self {
+        self.enable_advanced_configurator = Some(enable_advanced_configurator);
+        self
+    }
+    /// Sets `enableConstraintInstanceQtyAccess`.
+    #[must_use]
+    pub fn with_enable_constraint_instance_qty_access(
+        mut self,
+        enable_constraint_instance_qty_access: bool,
+    ) -> Self {
+        self.enable_constraint_instance_qty_access = Some(enable_constraint_instance_qty_access);
+        self
+    }
+    /// Sets `enableConstraintStudio`.
+    #[must_use]
+    pub fn with_enable_constraint_studio(mut self, enable_constraint_studio: bool) -> Self {
+        self.enable_constraint_studio = Some(enable_constraint_studio);
+        self
+    }
 }
 /// The descriptor of [`IndustriesConstraintsSettings`].
 pub(crate) static INDUSTRIES_CONSTRAINTS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -377,6 +506,41 @@ pub struct IndustriesRatingSettings {
     )]
     pub enable_rating_waterfall_persistence: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesRatingSettings {
+    /// Returns a `IndustriesRatingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableRating`.
+    #[must_use]
+    pub fn with_enable_rating(mut self, enable_rating: bool) -> Self {
+        self.enable_rating = Some(enable_rating);
+        self
+    }
+    /// Sets `enableRatingWaterfall`.
+    #[must_use]
+    pub fn with_enable_rating_waterfall(mut self, enable_rating_waterfall: bool) -> Self {
+        self.enable_rating_waterfall = Some(enable_rating_waterfall);
+        self
+    }
+    /// Sets `enableRatingWaterfallPersistence`.
+    #[must_use]
+    pub fn with_enable_rating_waterfall_persistence(
+        mut self,
+        enable_rating_waterfall_persistence: bool,
+    ) -> Self {
+        self.enable_rating_waterfall_persistence = Some(enable_rating_waterfall_persistence);
+        self
+    }
+}
 /// The descriptor of [`IndustriesRatingSettings`].
 pub(crate) static INDUSTRIES_RATING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -466,6 +630,29 @@ pub struct LargeQuotesandOrdersForRlmSettings {
     )]
     pub enable_large_quotesand_orders_for_rlm: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl LargeQuotesandOrdersForRlmSettings {
+    /// Returns a `LargeQuotesandOrdersForRlmSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableLargeQuotesandOrdersForRlm`.
+    #[must_use]
+    pub fn with_enable_large_quotesand_orders_for_rlm(
+        mut self,
+        enable_large_quotesand_orders_for_rlm: bool,
+    ) -> Self {
+        self.enable_large_quotesand_orders_for_rlm = Some(enable_large_quotesand_orders_for_rlm);
+        self
+    }
+}
 /// The descriptor of [`LargeQuotesandOrdersForRlmSettings`].
 pub(crate) static LARGE_QUOTESAND_ORDERS_FOR_RLM_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -528,6 +715,26 @@ pub struct ProductConfiguratorSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_product_configurator: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ProductConfiguratorSettings {
+    /// Returns a `ProductConfiguratorSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableProductConfigurator`.
+    #[must_use]
+    pub fn with_enable_product_configurator(mut self, enable_product_configurator: bool) -> Self {
+        self.enable_product_configurator = Some(enable_product_configurator);
+        self
+    }
 }
 /// The descriptor of [`ProductConfiguratorSettings`].
 pub(crate) static PRODUCT_CONFIGURATOR_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -801,6 +1008,234 @@ pub struct RevenueManagementSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_skip_renewal_optional_children: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl RevenueManagementSettings {
+    /// Returns a `RevenueManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAdvCreateOrdersFromQuote`.
+    #[must_use]
+    pub fn with_enable_adv_create_orders_from_quote(
+        mut self,
+        enable_adv_create_orders_from_quote: bool,
+    ) -> Self {
+        self.enable_adv_create_orders_from_quote = Some(enable_adv_create_orders_from_quote);
+        self
+    }
+    /// Sets `enableAdvancedDetailLinePricing`.
+    #[must_use]
+    pub fn with_enable_advanced_detail_line_pricing(
+        mut self,
+        enable_advanced_detail_line_pricing: bool,
+    ) -> Self {
+        self.enable_advanced_detail_line_pricing = Some(enable_advanced_detail_line_pricing);
+        self
+    }
+    /// Sets `enableAsIsRenewals`.
+    #[must_use]
+    pub fn with_enable_as_is_renewals(mut self, enable_as_is_renewals: bool) -> Self {
+        self.enable_as_is_renewals = Some(enable_as_is_renewals);
+        self
+    }
+    /// Sets `enableAsynchronousQuoteOpportunitySync`.
+    #[must_use]
+    pub fn with_enable_asynchronous_quote_opportunity_sync(
+        mut self,
+        enable_asynchronous_quote_opportunity_sync: bool,
+    ) -> Self {
+        self.enable_asynchronous_quote_opportunity_sync =
+            Some(enable_asynchronous_quote_opportunity_sync);
+        self
+    }
+    /// Sets `enableAutoAddDerivedAsset`.
+    #[must_use]
+    pub fn with_enable_auto_add_derived_asset(
+        mut self,
+        enable_auto_add_derived_asset: bool,
+    ) -> Self {
+        self.enable_auto_add_derived_asset = Some(enable_auto_add_derived_asset);
+        self
+    }
+    /// Sets `enableAutoLineItemSequencing`.
+    #[must_use]
+    pub fn with_enable_auto_line_item_sequencing(
+        mut self,
+        enable_auto_line_item_sequencing: bool,
+    ) -> Self {
+        self.enable_auto_line_item_sequencing = Some(enable_auto_line_item_sequencing);
+        self
+    }
+    /// Sets `enableConfigurePriceScale`.
+    #[must_use]
+    pub fn with_enable_configure_price_scale(mut self, enable_configure_price_scale: bool) -> Self {
+        self.enable_configure_price_scale = Some(enable_configure_price_scale);
+        self
+    }
+    /// Sets `enableContextReuse`.
+    #[must_use]
+    pub fn with_enable_context_reuse(mut self, enable_context_reuse: bool) -> Self {
+        self.enable_context_reuse = Some(enable_context_reuse);
+        self
+    }
+    /// Sets `enableCoreCPQ`.
+    #[must_use]
+    pub fn with_enable_core_cpq(mut self, enable_core_cpq: bool) -> Self {
+        self.enable_core_cpq = Some(enable_core_cpq);
+        self
+    }
+    /// Sets `enableDeltaPricing`.
+    #[must_use]
+    pub fn with_enable_delta_pricing(mut self, enable_delta_pricing: bool) -> Self {
+        self.enable_delta_pricing = Some(enable_delta_pricing);
+        self
+    }
+    /// Sets `enableFullEscalationHydration`.
+    #[must_use]
+    pub fn with_enable_full_escalation_hydration(
+        mut self,
+        enable_full_escalation_hydration: bool,
+    ) -> Self {
+        self.enable_full_escalation_hydration = Some(enable_full_escalation_hydration);
+        self
+    }
+    /// Sets `enableGroupRamp`.
+    #[must_use]
+    pub fn with_enable_group_ramp(mut self, enable_group_ramp: bool) -> Self {
+        self.enable_group_ramp = Some(enable_group_ramp);
+        self
+    }
+    /// Sets `enableGroupRampMultiSchedulePref`.
+    #[must_use]
+    pub fn with_enable_group_ramp_multi_schedule_pref(
+        mut self,
+        enable_group_ramp_multi_schedule_pref: bool,
+    ) -> Self {
+        self.enable_group_ramp_multi_schedule_pref = Some(enable_group_ramp_multi_schedule_pref);
+        self
+    }
+    /// Sets `enableGroupRampPref`.
+    #[must_use]
+    pub fn with_enable_group_ramp_pref(mut self, enable_group_ramp_pref: bool) -> Self {
+        self.enable_group_ramp_pref = Some(enable_group_ramp_pref);
+        self
+    }
+    /// Sets `enableGroupRampTrialSegmentPref`.
+    #[must_use]
+    pub fn with_enable_group_ramp_trial_segment_pref(
+        mut self,
+        enable_group_ramp_trial_segment_pref: bool,
+    ) -> Self {
+        self.enable_group_ramp_trial_segment_pref = Some(enable_group_ramp_trial_segment_pref);
+        self
+    }
+    /// Sets `enableLargeTransaction`.
+    #[must_use]
+    pub fn with_enable_large_transaction(mut self, enable_large_transaction: bool) -> Self {
+        self.enable_large_transaction = Some(enable_large_transaction);
+        self
+    }
+    /// Sets `enableRampDeal`.
+    #[must_use]
+    pub fn with_enable_ramp_deal(mut self, enable_ramp_deal: bool) -> Self {
+        self.enable_ramp_deal = Some(enable_ramp_deal);
+        self
+    }
+    /// Sets `enableRevInstPricingDefaultPref`.
+    #[must_use]
+    pub fn with_enable_rev_inst_pricing_default_pref(
+        mut self,
+        enable_rev_inst_pricing_default_pref: bool,
+    ) -> Self {
+        self.enable_rev_inst_pricing_default_pref = Some(enable_rev_inst_pricing_default_pref);
+        self
+    }
+    /// Sets `enableRevUnifiedSetup`.
+    #[must_use]
+    pub fn with_enable_rev_unified_setup(mut self, enable_rev_unified_setup: bool) -> Self {
+        self.enable_rev_unified_setup = Some(enable_rev_unified_setup);
+        self
+    }
+    /// Sets `enableRevenueAdjustment`.
+    #[must_use]
+    pub fn with_enable_revenue_adjustment(mut self, enable_revenue_adjustment: bool) -> Self {
+        self.enable_revenue_adjustment = Some(enable_revenue_adjustment);
+        self
+    }
+    /// Sets `enableSTLEAutosave`.
+    #[must_use]
+    pub fn with_enable_stle_autosave(mut self, enable_stle_autosave: bool) -> Self {
+        self.enable_stle_autosave = Some(enable_stle_autosave);
+        self
+    }
+    /// Sets `enableSalesPriceAmendments`.
+    #[must_use]
+    pub fn with_enable_sales_price_amendments(
+        mut self,
+        enable_sales_price_amendments: bool,
+    ) -> Self {
+        self.enable_sales_price_amendments = Some(enable_sales_price_amendments);
+        self
+    }
+    /// Sets `enableTransactionCloning`.
+    #[must_use]
+    pub fn with_enable_transaction_cloning(mut self, enable_transaction_cloning: bool) -> Self {
+        self.enable_transaction_cloning = Some(enable_transaction_cloning);
+        self
+    }
+    /// Sets `enableTransactionProcessor`.
+    #[must_use]
+    pub fn with_enable_transaction_processor(mut self, enable_transaction_processor: bool) -> Self {
+        self.enable_transaction_processor = Some(enable_transaction_processor);
+        self
+    }
+    /// Sets `groupsEnabled`.
+    #[must_use]
+    pub fn with_groups_enabled(mut self, groups_enabled: bool) -> Self {
+        self.groups_enabled = Some(groups_enabled);
+        self
+    }
+    /// Sets `hidePriceRefreshNtfcn`.
+    #[must_use]
+    pub fn with_hide_price_refresh_ntfcn(mut self, hide_price_refresh_ntfcn: bool) -> Self {
+        self.hide_price_refresh_ntfcn = Some(hide_price_refresh_ntfcn);
+        self
+    }
+    /// Sets `rampUpliftType`.
+    #[must_use]
+    pub fn with_ramp_uplift_type(mut self, ramp_uplift_type: bool) -> Self {
+        self.ramp_uplift_type = Some(ramp_uplift_type);
+        self
+    }
+    /// Sets `relaxUniqueCipValidation`.
+    #[must_use]
+    pub fn with_relax_unique_cip_validation(mut self, relax_unique_cip_validation: bool) -> Self {
+        self.relax_unique_cip_validation = Some(relax_unique_cip_validation);
+        self
+    }
+    /// Sets `skipOrgSttPricing`.
+    #[must_use]
+    pub fn with_skip_org_stt_pricing(mut self, skip_org_stt_pricing: bool) -> Self {
+        self.skip_org_stt_pricing = Some(skip_org_stt_pricing);
+        self
+    }
+    /// Sets `enableSkipRenewalOptionalChildren`.
+    #[must_use]
+    pub fn with_enable_skip_renewal_optional_children(
+        mut self,
+        enable_skip_renewal_optional_children: bool,
+    ) -> Self {
+        self.enable_skip_renewal_optional_children = Some(enable_skip_renewal_optional_children);
+        self
+    }
 }
 /// The descriptor of [`RevenueManagementSettings`].
 pub(crate) static REVENUE_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

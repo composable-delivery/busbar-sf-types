@@ -13,6 +13,29 @@ pub struct RebateAndAccrualMgmtAdvncdSettings {
     )]
     pub enable_rebate_and_accrual_mgmt_advncd: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl RebateAndAccrualMgmtAdvncdSettings {
+    /// Returns a `RebateAndAccrualMgmtAdvncdSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableRebateAndAccrualMgmtAdvncd`.
+    #[must_use]
+    pub fn with_enable_rebate_and_accrual_mgmt_advncd(
+        mut self,
+        enable_rebate_and_accrual_mgmt_advncd: bool,
+    ) -> Self {
+        self.enable_rebate_and_accrual_mgmt_advncd = Some(enable_rebate_and_accrual_mgmt_advncd);
+        self
+    }
+}
 /// The descriptor of [`RebateAndAccrualMgmtAdvncdSettings`].
 pub(crate) static REBATE_AND_ACCRUAL_MGMT_ADVNCD_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {

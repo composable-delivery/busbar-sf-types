@@ -8,6 +8,29 @@ pub struct EventLogObject {
     #[serde(rename = "isEnabled", default)]
     pub is_enabled: bool,
 }
+#[cfg(feature = "builders")]
+impl EventLogObject {
+    /// Returns a `EventLogObject` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(event_log_name: impl Into<String>) -> Self {
+        Self {
+            event_log_name: event_log_name.into(),
+            is_enabled: false,
+        }
+    }
+    /// Sets `eventLogName`.
+    #[must_use]
+    pub fn with_event_log_name(mut self, event_log_name: impl Into<String>) -> Self {
+        self.event_log_name = event_log_name.into();
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = is_enabled;
+        self
+    }
+}
 /// The descriptor of [`EventLogObject`].
 pub(crate) static EVENT_LOG_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -55,6 +78,29 @@ pub struct EventLogObjectSettings {
     pub full_name: Option<String>,
     #[serde(rename = "eventLogObjects", default)]
     pub event_log_objects: Vec<EventLogObject>,
+}
+#[cfg(feature = "builders")]
+impl EventLogObjectSettings {
+    /// Returns a `EventLogObjectSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `eventLogObjects`.
+    #[must_use]
+    pub fn with_event_log_objects(
+        mut self,
+        event_log_objects: impl IntoIterator<Item = EventLogObject>,
+    ) -> Self {
+        self.event_log_objects.extend(event_log_objects);
+        self
+    }
 }
 /// The descriptor of [`EventLogObjectSettings`].
 pub(crate) static EVENT_LOG_OBJECT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -15,6 +15,43 @@ pub struct EclairGeoData {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl EclairGeoData {
+    /// Returns a `EclairGeoData` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            maps: Vec::new(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Adds to `maps`.
+    #[must_use]
+    pub fn with_maps(mut self, maps: impl IntoIterator<Item = EclairMap>) -> Self {
+        self.maps.extend(maps);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`EclairGeoData`].
 pub(crate) static ECLAIR_GEO_DATA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -155,6 +192,64 @@ pub struct EclairMap {
     pub map_name: String,
     #[serde(rename = "projection", default)]
     pub projection: String,
+}
+#[cfg(feature = "builders")]
+impl EclairMap {
+    /// Returns a `EclairMap` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(map_name: impl Into<String>, projection: impl Into<String>) -> Self {
+        Self {
+            bounding_box_bottom: None,
+            bounding_box_left: None,
+            bounding_box_right: None,
+            bounding_box_top: None,
+            map_label: None,
+            map_name: map_name.into(),
+            projection: projection.into(),
+        }
+    }
+    /// Sets `boundingBoxBottom`.
+    #[must_use]
+    pub fn with_bounding_box_bottom(mut self, bounding_box_bottom: crate::Decimal) -> Self {
+        self.bounding_box_bottom = Some(bounding_box_bottom);
+        self
+    }
+    /// Sets `boundingBoxLeft`.
+    #[must_use]
+    pub fn with_bounding_box_left(mut self, bounding_box_left: crate::Decimal) -> Self {
+        self.bounding_box_left = Some(bounding_box_left);
+        self
+    }
+    /// Sets `boundingBoxRight`.
+    #[must_use]
+    pub fn with_bounding_box_right(mut self, bounding_box_right: crate::Decimal) -> Self {
+        self.bounding_box_right = Some(bounding_box_right);
+        self
+    }
+    /// Sets `boundingBoxTop`.
+    #[must_use]
+    pub fn with_bounding_box_top(mut self, bounding_box_top: crate::Decimal) -> Self {
+        self.bounding_box_top = Some(bounding_box_top);
+        self
+    }
+    /// Sets `mapLabel`.
+    #[must_use]
+    pub fn with_map_label(mut self, map_label: impl Into<String>) -> Self {
+        self.map_label = Some(map_label.into());
+        self
+    }
+    /// Sets `mapName`.
+    #[must_use]
+    pub fn with_map_name(mut self, map_name: impl Into<String>) -> Self {
+        self.map_name = map_name.into();
+        self
+    }
+    /// Sets `projection`.
+    #[must_use]
+    pub fn with_projection(mut self, projection: impl Into<String>) -> Self {
+        self.projection = projection.into();
+        self
+    }
 }
 /// The descriptor of [`EclairMap`].
 pub(crate) static ECLAIR_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -17,6 +17,54 @@ pub struct BlacklistedConsumer {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl BlacklistedConsumer {
+    /// Returns a `BlacklistedConsumer` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        consumer_key: impl Into<String>,
+        consumer_name: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            blocked_by_api_whitelisting: false,
+            consumer_key: consumer_key.into(),
+            consumer_name: consumer_name.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `blockedByApiWhitelisting`.
+    #[must_use]
+    pub fn with_blocked_by_api_whitelisting(mut self, blocked_by_api_whitelisting: bool) -> Self {
+        self.blocked_by_api_whitelisting = blocked_by_api_whitelisting;
+        self
+    }
+    /// Sets `consumerKey`.
+    #[must_use]
+    pub fn with_consumer_key(mut self, consumer_key: impl Into<String>) -> Self {
+        self.consumer_key = consumer_key.into();
+        self
+    }
+    /// Sets `consumerName`.
+    #[must_use]
+    pub fn with_consumer_name(mut self, consumer_name: impl Into<String>) -> Self {
+        self.consumer_name = consumer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`BlacklistedConsumer`].
 pub(crate) static BLACKLISTED_CONSUMER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -108,6 +156,29 @@ pub struct CorsWhitelistOrigin {
     pub full_name: Option<String>,
     #[serde(rename = "urlPattern", default)]
     pub url_pattern: String,
+}
+#[cfg(feature = "builders")]
+impl CorsWhitelistOrigin {
+    /// Returns a `CorsWhitelistOrigin` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(url_pattern: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            url_pattern: url_pattern.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `urlPattern`.
+    #[must_use]
+    pub fn with_url_pattern(mut self, url_pattern: impl Into<String>) -> Self {
+        self.url_pattern = url_pattern.into();
+        self
+    }
 }
 /// The descriptor of [`CorsWhitelistOrigin`].
 pub(crate) static CORS_WHITELIST_ORIGIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -399,6 +470,80 @@ pub struct IPAddressRange {
     #[serde(rename = "startIpAddress", default)]
     pub start_ip_address: String,
 }
+#[cfg(feature = "builders")]
+impl IPAddressRange {
+    /// Returns a `IPAddressRange` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        end_ip_address: impl Into<String>,
+        ip_address_feature: IPAddressFeature,
+        ip_address_usage_scope: IPAddressUsageScope,
+        master_label: impl Into<String>,
+        start_ip_address: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            end_ip_address: end_ip_address.into(),
+            ip_address_feature,
+            ip_address_usage_scope,
+            is_protected: None,
+            master_label: master_label.into(),
+            start_ip_address: start_ip_address.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `endIpAddress`.
+    #[must_use]
+    pub fn with_end_ip_address(mut self, end_ip_address: impl Into<String>) -> Self {
+        self.end_ip_address = end_ip_address.into();
+        self
+    }
+    /// Sets `ipAddressFeature`.
+    #[must_use]
+    pub fn with_ip_address_feature(mut self, ip_address_feature: IPAddressFeature) -> Self {
+        self.ip_address_feature = ip_address_feature;
+        self
+    }
+    /// Sets `ipAddressUsageScope`.
+    #[must_use]
+    pub fn with_ip_address_usage_scope(
+        mut self,
+        ip_address_usage_scope: IPAddressUsageScope,
+    ) -> Self {
+        self.ip_address_usage_scope = ip_address_usage_scope;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `startIpAddress`.
+    #[must_use]
+    pub fn with_start_ip_address(mut self, start_ip_address: impl Into<String>) -> Self {
+        self.start_ip_address = start_ip_address.into();
+        self
+    }
+}
 /// The descriptor of [`IPAddressRange`].
 pub(crate) static IP_ADDRESS_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -648,6 +793,29 @@ pub struct InboundNetworkConnProperty {
     #[serde(rename = "propertyValue", default)]
     pub property_value: String,
 }
+#[cfg(feature = "builders")]
+impl InboundNetworkConnProperty {
+    /// Returns a `InboundNetworkConnProperty` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(property_name: InboundConnPropertyName, property_value: impl Into<String>) -> Self {
+        Self {
+            property_name,
+            property_value: property_value.into(),
+        }
+    }
+    /// Sets `propertyName`.
+    #[must_use]
+    pub fn with_property_name(mut self, property_name: InboundConnPropertyName) -> Self {
+        self.property_name = property_name;
+        self
+    }
+    /// Sets `propertyValue`.
+    #[must_use]
+    pub fn with_property_value(mut self, property_value: impl Into<String>) -> Self {
+        self.property_value = property_value.into();
+        self
+    }
+}
 /// The descriptor of [`InboundNetworkConnProperty`].
 pub(crate) static INBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -709,6 +877,73 @@ pub struct InboundNetworkConnection {
     pub label: String,
     #[serde(rename = "status")]
     pub status: ExternalConnectionStatus,
+}
+#[cfg(feature = "builders")]
+impl InboundNetworkConnection {
+    /// Returns a `InboundNetworkConnection` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        connection_type: ExternalConnectionType,
+        description: impl Into<String>,
+        label: impl Into<String>,
+        status: ExternalConnectionStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            connection_type,
+            description: description.into(),
+            inbound_network_conn_properties: Vec::new(),
+            is_active: false,
+            label: label.into(),
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `connectionType`.
+    #[must_use]
+    pub fn with_connection_type(mut self, connection_type: ExternalConnectionType) -> Self {
+        self.connection_type = connection_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Adds to `inboundNetworkConnProperties`.
+    #[must_use]
+    pub fn with_inbound_network_conn_properties(
+        mut self,
+        inbound_network_conn_properties: impl IntoIterator<Item = InboundNetworkConnProperty>,
+    ) -> Self {
+        self.inbound_network_conn_properties
+            .extend(inbound_network_conn_properties);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: ExternalConnectionStatus) -> Self {
+        self.status = status;
+        self
+    }
 }
 /// The descriptor of [`InboundNetworkConnection`].
 pub(crate) static INBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -973,6 +1208,29 @@ pub struct OutboundNetworkConnProperty {
     #[serde(rename = "propertyValue", default)]
     pub property_value: String,
 }
+#[cfg(feature = "builders")]
+impl OutboundNetworkConnProperty {
+    /// Returns a `OutboundNetworkConnProperty` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(property_name: OutboundConnPropertyName, property_value: impl Into<String>) -> Self {
+        Self {
+            property_name,
+            property_value: property_value.into(),
+        }
+    }
+    /// Sets `propertyName`.
+    #[must_use]
+    pub fn with_property_name(mut self, property_name: OutboundConnPropertyName) -> Self {
+        self.property_name = property_name;
+        self
+    }
+    /// Sets `propertyValue`.
+    #[must_use]
+    pub fn with_property_value(mut self, property_value: impl Into<String>) -> Self {
+        self.property_value = property_value.into();
+        self
+    }
+}
 /// The descriptor of [`OutboundNetworkConnProperty`].
 pub(crate) static OUTBOUND_NETWORK_CONN_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1038,6 +1296,72 @@ pub struct OutboundNetworkConnection {
     pub outbound_network_conn_properties: Vec<OutboundNetworkConnProperty>,
     #[serde(rename = "status")]
     pub status: ExternalConnectionStatus,
+}
+#[cfg(feature = "builders")]
+impl OutboundNetworkConnection {
+    /// Returns a `OutboundNetworkConnection` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        connection_type: ExternalConnectionType,
+        label: impl Into<String>,
+        status: ExternalConnectionStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            connection_type,
+            description: None,
+            is_active: false,
+            label: label.into(),
+            outbound_network_conn_properties: Vec::new(),
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `connectionType`.
+    #[must_use]
+    pub fn with_connection_type(mut self, connection_type: ExternalConnectionType) -> Self {
+        self.connection_type = connection_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `outboundNetworkConnProperties`.
+    #[must_use]
+    pub fn with_outbound_network_conn_properties(
+        mut self,
+        outbound_network_conn_properties: impl IntoIterator<Item = OutboundNetworkConnProperty>,
+    ) -> Self {
+        self.outbound_network_conn_properties
+            .extend(outbound_network_conn_properties);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: ExternalConnectionStatus) -> Self {
+        self.status = status;
+        self
+    }
 }
 /// The descriptor of [`OutboundNetworkConnection`].
 pub(crate) static OUTBOUND_NETWORK_CONNECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1153,6 +1477,29 @@ pub struct RedirectWhitelistUrl {
     pub full_name: Option<String>,
     #[serde(rename = "url", default)]
     pub url: String,
+}
+#[cfg(feature = "builders")]
+impl RedirectWhitelistUrl {
+    /// Returns a `RedirectWhitelistUrl` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(url: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            url: url.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `url`.
+    #[must_use]
+    pub fn with_url(mut self, url: impl Into<String>) -> Self {
+        self.url = url.into();
+        self
+    }
 }
 /// The descriptor of [`RedirectWhitelistUrl`].
 pub(crate) static REDIRECT_WHITELIST_URL_DESCRIPTOR: crate::descriptor::TypeDescriptor =

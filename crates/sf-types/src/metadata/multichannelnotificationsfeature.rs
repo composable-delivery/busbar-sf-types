@@ -48,6 +48,56 @@ pub struct ServiceCloudNotificationOrchestratorSettings {
     )]
     pub enable_portal_notifications: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ServiceCloudNotificationOrchestratorSettings {
+    /// Returns a `ServiceCloudNotificationOrchestratorSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEmailNotifications`.
+    #[must_use]
+    pub fn with_enable_email_notifications(mut self, enable_email_notifications: bool) -> Self {
+        self.enable_email_notifications = Some(enable_email_notifications);
+        self
+    }
+    /// Sets `enableInAppNotifications`.
+    #[must_use]
+    pub fn with_enable_in_app_notifications(mut self, enable_in_app_notifications: bool) -> Self {
+        self.enable_in_app_notifications = Some(enable_in_app_notifications);
+        self
+    }
+    /// Sets `enableNotifications`.
+    #[must_use]
+    pub fn with_enable_notifications(mut self, enable_notifications: bool) -> Self {
+        self.enable_notifications = Some(enable_notifications);
+        self
+    }
+    /// Sets `enableSlackNotifications`.
+    #[must_use]
+    pub fn with_enable_slack_notifications(mut self, enable_slack_notifications: bool) -> Self {
+        self.enable_slack_notifications = Some(enable_slack_notifications);
+        self
+    }
+    /// Sets `enableTeamsNotifications`.
+    #[must_use]
+    pub fn with_enable_teams_notifications(mut self, enable_teams_notifications: bool) -> Self {
+        self.enable_teams_notifications = Some(enable_teams_notifications);
+        self
+    }
+    /// Sets `enablePortalNotifications`.
+    #[must_use]
+    pub fn with_enable_portal_notifications(mut self, enable_portal_notifications: bool) -> Self {
+        self.enable_portal_notifications = Some(enable_portal_notifications);
+        self
+    }
+}
 /// The descriptor of [`ServiceCloudNotificationOrchestratorSettings`].
 pub(crate) static SERVICE_CLOUD_NOTIFICATION_ORCHESTRATOR_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {

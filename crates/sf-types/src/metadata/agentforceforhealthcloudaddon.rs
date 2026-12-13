@@ -195,6 +195,103 @@ pub struct DocumentExtractionDef {
     )]
     pub r#type: Option<DocumentExtractionDefType>,
 }
+#[cfg(feature = "builders")]
+impl DocumentExtractionDef {
+    /// Returns a `DocumentExtractionDef` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            batch_processing_start_time: None,
+            batch_user: None,
+            description: None,
+            document_extraction_def_ver: Vec::new(),
+            document_extrct_def_proc_fldr: Vec::new(),
+            is_active: false,
+            is_review_required: None,
+            label: label.into(),
+            status: None,
+            r#type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `batchProcessingStartTime`.
+    #[must_use]
+    pub fn with_batch_processing_start_time(
+        mut self,
+        batch_processing_start_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.batch_processing_start_time = Some(batch_processing_start_time);
+        self
+    }
+    /// Sets `batchUser`.
+    #[must_use]
+    pub fn with_batch_user(mut self, batch_user: impl Into<String>) -> Self {
+        self.batch_user = Some(batch_user.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `documentExtractionDefVer`.
+    #[must_use]
+    pub fn with_document_extraction_def_ver(
+        mut self,
+        document_extraction_def_ver: impl IntoIterator<Item = DocumentExtractionDefVer>,
+    ) -> Self {
+        self.document_extraction_def_ver
+            .extend(document_extraction_def_ver);
+        self
+    }
+    /// Adds to `documentExtrctDefProcFldr`.
+    #[must_use]
+    pub fn with_document_extrct_def_proc_fldr(
+        mut self,
+        document_extrct_def_proc_fldr: impl IntoIterator<Item = DocumentExtrctDefProcFldr>,
+    ) -> Self {
+        self.document_extrct_def_proc_fldr
+            .extend(document_extrct_def_proc_fldr);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isReviewRequired`.
+    #[must_use]
+    pub fn with_is_review_required(mut self, is_review_required: bool) -> Self {
+        self.is_review_required = Some(is_review_required);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: DocumentExtractionDefStatus) -> Self {
+        self.status = Some(status);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DocumentExtractionDefType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+}
 /// The descriptor of [`DocumentExtractionDef`].
 pub(crate) static DOCUMENT_EXTRACTION_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -421,6 +518,42 @@ pub struct DocumentExtractionDefStep {
     #[serde(rename = "stepType")]
     pub step_type: DocExtractReqStepType,
 }
+#[cfg(feature = "builders")]
+impl DocumentExtractionDefStep {
+    /// Returns a `DocumentExtractionDefStep` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        execution_process_reference: impl Into<String>,
+        step_type: DocExtractReqStepType,
+    ) -> Self {
+        Self {
+            execution_process_reference: execution_process_reference.into(),
+            step_number: None,
+            step_type,
+        }
+    }
+    /// Sets `executionProcessReference`.
+    #[must_use]
+    pub fn with_execution_process_reference(
+        mut self,
+        execution_process_reference: impl Into<String>,
+    ) -> Self {
+        self.execution_process_reference = execution_process_reference.into();
+        self
+    }
+    /// Sets `stepNumber`.
+    #[must_use]
+    pub fn with_step_number(mut self, step_number: i32) -> Self {
+        self.step_number = Some(step_number);
+        self
+    }
+    /// Sets `stepType`.
+    #[must_use]
+    pub fn with_step_type(mut self, step_type: DocExtractReqStepType) -> Self {
+        self.step_type = step_type;
+        self
+    }
+}
 /// The descriptor of [`DocumentExtractionDefStep`].
 pub(crate) static DOCUMENT_EXTRACTION_DEF_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -566,6 +699,82 @@ pub struct DocumentExtractionDefVer {
     #[serde(rename = "versionNumber", default)]
     pub version_number: i32,
 }
+#[cfg(feature = "builders")]
+impl DocumentExtractionDefVer {
+    /// Returns a `DocumentExtractionDefVer` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        confidence_threshold: i32,
+        large_language_model: impl Into<String>,
+        version_number: i32,
+    ) -> Self {
+        Self {
+            confidence_threshold,
+            context_mapping_config: None,
+            description: None,
+            document_extraction_def_step: Vec::new(),
+            is_active: false,
+            large_language_model: large_language_model.into(),
+            llm_input_prompt: None,
+            version_number,
+        }
+    }
+    /// Sets `confidenceThreshold`.
+    #[must_use]
+    pub fn with_confidence_threshold(mut self, confidence_threshold: i32) -> Self {
+        self.confidence_threshold = confidence_threshold;
+        self
+    }
+    /// Sets `contextMappingConfig`.
+    #[must_use]
+    pub fn with_context_mapping_config(
+        mut self,
+        context_mapping_config: impl Into<String>,
+    ) -> Self {
+        self.context_mapping_config = Some(context_mapping_config.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `documentExtractionDefStep`.
+    #[must_use]
+    pub fn with_document_extraction_def_step(
+        mut self,
+        document_extraction_def_step: impl IntoIterator<Item = DocumentExtractionDefStep>,
+    ) -> Self {
+        self.document_extraction_def_step
+            .extend(document_extraction_def_step);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `largeLanguageModel`.
+    #[must_use]
+    pub fn with_large_language_model(mut self, large_language_model: impl Into<String>) -> Self {
+        self.large_language_model = large_language_model.into();
+        self
+    }
+    /// Sets `llmInputPrompt`.
+    #[must_use]
+    pub fn with_llm_input_prompt(mut self, llm_input_prompt: impl Into<String>) -> Self {
+        self.llm_input_prompt = Some(llm_input_prompt.into());
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: i32) -> Self {
+        self.version_number = version_number;
+        self
+    }
+}
 /// The descriptor of [`DocumentExtractionDefVer`].
 pub(crate) static DOCUMENT_EXTRACTION_DEF_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -689,6 +898,49 @@ pub struct DocumentExtrctDefProcFldr {
     )]
     pub last_processed_time: Option<crate::temporal_value::TemporalValue>,
 }
+#[cfg(feature = "builders")]
+impl DocumentExtrctDefProcFldr {
+    /// Returns a `DocumentExtrctDefProcFldr` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(folder_path: impl Into<String>, folder_type: DocExtractDefFldrType) -> Self {
+        Self {
+            content_hub_repository: None,
+            folder_path: folder_path.into(),
+            folder_type,
+            last_processed_time: None,
+        }
+    }
+    /// Sets `contentHubRepository`.
+    #[must_use]
+    pub fn with_content_hub_repository(
+        mut self,
+        content_hub_repository: impl Into<String>,
+    ) -> Self {
+        self.content_hub_repository = Some(content_hub_repository.into());
+        self
+    }
+    /// Sets `folderPath`.
+    #[must_use]
+    pub fn with_folder_path(mut self, folder_path: impl Into<String>) -> Self {
+        self.folder_path = folder_path.into();
+        self
+    }
+    /// Sets `folderType`.
+    #[must_use]
+    pub fn with_folder_type(mut self, folder_type: DocExtractDefFldrType) -> Self {
+        self.folder_type = folder_type;
+        self
+    }
+    /// Sets `lastProcessedTime`.
+    #[must_use]
+    pub fn with_last_processed_time(
+        mut self,
+        last_processed_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.last_processed_time = Some(last_processed_time);
+        self
+    }
+}
 /// The descriptor of [`DocumentExtrctDefProcFldr`].
 pub(crate) static DOCUMENT_EXTRCT_DEF_PROC_FLDR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -795,6 +1047,61 @@ pub struct EinsteinAISettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_trust_pii_masking: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl EinsteinAISettings {
+    /// Returns a `EinsteinAISettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAIFeedbackWithDC`.
+    #[must_use]
+    pub fn with_enable_ai_feedback_with_dc(mut self, enable_ai_feedback_with_dc: bool) -> Self {
+        self.enable_ai_feedback_with_dc = Some(enable_ai_feedback_with_dc);
+        self
+    }
+    /// Sets `enableAITrustInputToxicityDetection`.
+    #[must_use]
+    pub fn with_enable_ai_trust_input_toxicity_detection(
+        mut self,
+        enable_ai_trust_input_toxicity_detection: bool,
+    ) -> Self {
+        self.enable_ai_trust_input_toxicity_detection =
+            Some(enable_ai_trust_input_toxicity_detection);
+        self
+    }
+    /// Sets `enableAITrustPromptInjectionDetection`.
+    #[must_use]
+    pub fn with_enable_ai_trust_prompt_injection_detection(
+        mut self,
+        enable_ai_trust_prompt_injection_detection: bool,
+    ) -> Self {
+        self.enable_ai_trust_prompt_injection_detection =
+            Some(enable_ai_trust_prompt_injection_detection);
+        self
+    }
+    /// Sets `enableAgentHealthMonitoringGA`.
+    #[must_use]
+    pub fn with_enable_agent_health_monitoring_ga(
+        mut self,
+        enable_agent_health_monitoring_ga: bool,
+    ) -> Self {
+        self.enable_agent_health_monitoring_ga = Some(enable_agent_health_monitoring_ga);
+        self
+    }
+    /// Sets `enableTrustPIIMasking`.
+    #[must_use]
+    pub fn with_enable_trust_pii_masking(mut self, enable_trust_pii_masking: bool) -> Self {
+        self.enable_trust_pii_masking = Some(enable_trust_pii_masking);
+        self
+    }
 }
 /// The descriptor of [`EinsteinAISettings`].
 pub(crate) static EINSTEIN_AI_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1006,6 +1313,144 @@ pub struct EinsteinGptSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_pb_preview_starts_with: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl EinsteinGptSettings {
+    /// Returns a `EinsteinGptSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `disableAIProvAWSBedrock`.
+    #[must_use]
+    pub fn with_disable_ai_prov_aws_bedrock(mut self, disable_ai_prov_aws_bedrock: bool) -> Self {
+        self.disable_ai_prov_aws_bedrock = Some(disable_ai_prov_aws_bedrock);
+        self
+    }
+    /// Sets `disableAIProvAzureOpenAI`.
+    #[must_use]
+    pub fn with_disable_ai_prov_azure_open_ai(
+        mut self,
+        disable_ai_prov_azure_open_ai: bool,
+    ) -> Self {
+        self.disable_ai_prov_azure_open_ai = Some(disable_ai_prov_azure_open_ai);
+        self
+    }
+    /// Sets `disableAIProvOpenAI`.
+    #[must_use]
+    pub fn with_disable_ai_prov_open_ai(mut self, disable_ai_prov_open_ai: bool) -> Self {
+        self.disable_ai_prov_open_ai = Some(disable_ai_prov_open_ai);
+        self
+    }
+    /// Sets `disableAIProvVertexGemini`.
+    #[must_use]
+    pub fn with_disable_ai_prov_vertex_gemini(
+        mut self,
+        disable_ai_prov_vertex_gemini: bool,
+    ) -> Self {
+        self.disable_ai_prov_vertex_gemini = Some(disable_ai_prov_vertex_gemini);
+        self
+    }
+    /// Sets `disableAIProviderRegionFallback`.
+    #[must_use]
+    pub fn with_disable_ai_provider_region_fallback(
+        mut self,
+        disable_ai_provider_region_fallback: bool,
+    ) -> Self {
+        self.disable_ai_provider_region_fallback = Some(disable_ai_provider_region_fallback);
+        self
+    }
+    /// Sets `enableAIModelBeta`.
+    #[must_use]
+    pub fn with_enable_ai_model_beta(mut self, enable_ai_model_beta: bool) -> Self {
+        self.enable_ai_model_beta = Some(enable_ai_model_beta);
+        self
+    }
+    /// Sets `enableDeployOnlyActivePromptTemplateVersion`.
+    #[must_use]
+    pub fn with_enable_deploy_only_active_prompt_template_version(
+        mut self,
+        enable_deploy_only_active_prompt_template_version: bool,
+    ) -> Self {
+        self.enable_deploy_only_active_prompt_template_version =
+            Some(enable_deploy_only_active_prompt_template_version);
+        self
+    }
+    /// Sets `enableEinsteinGPTDeployPromptTemplatesAsActive`.
+    #[must_use]
+    pub fn with_enable_einstein_gpt_deploy_prompt_templates_as_active(
+        mut self,
+        enable_einstein_gpt_deploy_prompt_templates_as_active: bool,
+    ) -> Self {
+        self.enable_einstein_gpt_deploy_prompt_templates_as_active =
+            Some(enable_einstein_gpt_deploy_prompt_templates_as_active);
+        self
+    }
+    /// Sets `enableEinsteinGptAllowUnsafePTInputChanges`.
+    #[must_use]
+    pub fn with_enable_einstein_gpt_allow_unsafe_pt_input_changes(
+        mut self,
+        enable_einstein_gpt_allow_unsafe_pt_input_changes: bool,
+    ) -> Self {
+        self.enable_einstein_gpt_allow_unsafe_pt_input_changes =
+            Some(enable_einstein_gpt_allow_unsafe_pt_input_changes);
+        self
+    }
+    /// Sets `enableEinsteinGptGlobalLangSupport`.
+    #[must_use]
+    pub fn with_enable_einstein_gpt_global_lang_support(
+        mut self,
+        enable_einstein_gpt_global_lang_support: bool,
+    ) -> Self {
+        self.enable_einstein_gpt_global_lang_support =
+            Some(enable_einstein_gpt_global_lang_support);
+        self
+    }
+    /// Sets `enableEinsteinGptPlatform`.
+    #[must_use]
+    pub fn with_enable_einstein_gpt_platform(mut self, enable_einstein_gpt_platform: bool) -> Self {
+        self.enable_einstein_gpt_platform = Some(enable_einstein_gpt_platform);
+        self
+    }
+    /// Sets `enableEnhancedPromptSecurity`.
+    #[must_use]
+    pub fn with_enable_enhanced_prompt_security(
+        mut self,
+        enable_enhanced_prompt_security: bool,
+    ) -> Self {
+        self.enable_enhanced_prompt_security = Some(enable_enhanced_prompt_security);
+        self
+    }
+    /// Sets `enablePBJinjaSyntaxBeta`.
+    #[must_use]
+    pub fn with_enable_pb_jinja_syntax_beta(mut self, enable_pb_jinja_syntax_beta: bool) -> Self {
+        self.enable_pb_jinja_syntax_beta = Some(enable_pb_jinja_syntax_beta);
+        self
+    }
+    /// Sets `enableAiSkillRoleHierarchy`.
+    #[must_use]
+    pub fn with_enable_ai_skill_role_hierarchy(
+        mut self,
+        enable_ai_skill_role_hierarchy: bool,
+    ) -> Self {
+        self.enable_ai_skill_role_hierarchy = Some(enable_ai_skill_role_hierarchy);
+        self
+    }
+    /// Sets `enablePBPreviewStartsWith`.
+    #[must_use]
+    pub fn with_enable_pb_preview_starts_with(
+        mut self,
+        enable_pb_preview_starts_with: bool,
+    ) -> Self {
+        self.enable_pb_preview_starts_with = Some(enable_pb_preview_starts_with);
+        self
+    }
 }
 /// The descriptor of [`EinsteinGptSettings`].
 pub(crate) static EINSTEIN_GPT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

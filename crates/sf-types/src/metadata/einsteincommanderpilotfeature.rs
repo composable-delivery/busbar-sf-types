@@ -24,6 +24,77 @@ pub struct CommandAction {
     #[serde(rename = "target", default, skip_serializing_if = "Option::is_none")]
     pub target: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl CommandAction {
+    /// Returns a `CommandAction` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(action_type: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            action_type: action_type.into(),
+            description: None,
+            intents: Vec::new(),
+            label: label.into(),
+            parameters: Vec::new(),
+            response_templates: Vec::new(),
+            target: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: impl Into<String>) -> Self {
+        self.action_type = action_type.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `intents`.
+    #[must_use]
+    pub fn with_intents(mut self, intents: impl IntoIterator<Item = CommandActionIntent>) -> Self {
+        self.intents.extend(intents);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `parameters`.
+    #[must_use]
+    pub fn with_parameters(
+        mut self,
+        parameters: impl IntoIterator<Item = CommandActionParam>,
+    ) -> Self {
+        self.parameters.extend(parameters);
+        self
+    }
+    /// Adds to `responseTemplates`.
+    #[must_use]
+    pub fn with_response_templates(
+        mut self,
+        response_templates: impl IntoIterator<Item = CommandActionResponse>,
+    ) -> Self {
+        self.response_templates.extend(response_templates);
+        self
+    }
+    /// Sets `target`.
+    #[must_use]
+    pub fn with_target(mut self, target: impl Into<String>) -> Self {
+        self.target = Some(target.into());
+        self
+    }
+}
 /// The descriptor of [`CommandAction`].
 pub(crate) static COMMAND_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -146,6 +217,32 @@ pub struct CommandActionIntent {
     #[serde(rename = "responseTemplates", default)]
     pub response_templates: Vec<CommandActionResponse>,
 }
+#[cfg(feature = "builders")]
+impl CommandActionIntent {
+    /// Returns a `CommandActionIntent` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(phrase: impl Into<String>) -> Self {
+        Self {
+            phrase: phrase.into(),
+            response_templates: Vec::new(),
+        }
+    }
+    /// Sets `phrase`.
+    #[must_use]
+    pub fn with_phrase(mut self, phrase: impl Into<String>) -> Self {
+        self.phrase = phrase.into();
+        self
+    }
+    /// Adds to `responseTemplates`.
+    #[must_use]
+    pub fn with_response_templates(
+        mut self,
+        response_templates: impl IntoIterator<Item = CommandActionResponse>,
+    ) -> Self {
+        self.response_templates.extend(response_templates);
+        self
+    }
+}
 /// The descriptor of [`CommandActionIntent`].
 pub(crate) static COMMAND_ACTION_INTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -213,6 +310,50 @@ pub struct CommandActionParam {
     pub required: Option<bool>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl CommandActionParam {
+    /// Returns a `CommandActionParam` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, r#type: impl Into<String>) -> Self {
+        Self {
+            default_value: None,
+            description: None,
+            name: name.into(),
+            required: None,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `defaultValue`.
+    #[must_use]
+    pub fn with_default_value(mut self, default_value: impl Into<String>) -> Self {
+        self.default_value = Some(default_value.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `required`.
+    #[must_use]
+    pub fn with_required(mut self, required: bool) -> Self {
+        self.required = Some(required);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`CommandActionParam`].
 pub(crate) static COMMAND_ACTION_PARAM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -292,6 +433,22 @@ impl crate::descriptor::Described for CommandActionParam {
 pub struct CommandActionResponse {
     #[serde(rename = "template", default)]
     pub template: String,
+}
+#[cfg(feature = "builders")]
+impl CommandActionResponse {
+    /// Returns a `CommandActionResponse` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(template: impl Into<String>) -> Self {
+        Self {
+            template: template.into(),
+        }
+    }
+    /// Sets `template`.
+    #[must_use]
+    pub fn with_template(mut self, template: impl Into<String>) -> Self {
+        self.template = template.into();
+        self
+    }
 }
 /// The descriptor of [`CommandActionResponse`].
 pub(crate) static COMMAND_ACTION_RESPONSE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

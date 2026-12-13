@@ -84,6 +84,50 @@ pub struct DisclosureDefinition {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl DisclosureDefinition {
+    /// Returns a `DisclosureDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(disclosure_type: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            disclosure_type: disclosure_type.into(),
+            is_protected: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `disclosureType`.
+    #[must_use]
+    pub fn with_disclosure_type(mut self, disclosure_type: impl Into<String>) -> Self {
+        self.disclosure_type = disclosure_type.into();
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`DisclosureDefinition`].
 pub(crate) static DISCLOSURE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -238,6 +282,122 @@ pub struct DisclosureDefinitionVersion {
     pub omni_script_configuration: Option<String>,
     #[serde(rename = "versionNumber", default)]
     pub version_number: String,
+}
+#[cfg(feature = "builders")]
+impl DisclosureDefinitionVersion {
+    /// Returns a `DisclosureDefinitionVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        disclosure_definition: impl Into<String>,
+        master_label: impl Into<String>,
+        version_number: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            authoring_mode: None,
+            description: None,
+            disclosure_def_curr_ver: None,
+            disclosure_definition: disclosure_definition.into(),
+            document_template_global_key: None,
+            is_active: None,
+            is_current_version: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            omni_script_cnfg_api_name: None,
+            omni_script_configuration: None,
+            version_number: version_number.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `authoringMode`.
+    #[must_use]
+    pub fn with_authoring_mode(mut self, authoring_mode: AuthoringMode) -> Self {
+        self.authoring_mode = Some(authoring_mode);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `disclosureDefCurrVer`.
+    #[must_use]
+    pub fn with_disclosure_def_curr_ver(
+        mut self,
+        disclosure_def_curr_ver: impl Into<String>,
+    ) -> Self {
+        self.disclosure_def_curr_ver = Some(disclosure_def_curr_ver.into());
+        self
+    }
+    /// Sets `disclosureDefinition`.
+    #[must_use]
+    pub fn with_disclosure_definition(mut self, disclosure_definition: impl Into<String>) -> Self {
+        self.disclosure_definition = disclosure_definition.into();
+        self
+    }
+    /// Sets `documentTemplateGlobalKey`.
+    #[must_use]
+    pub fn with_document_template_global_key(
+        mut self,
+        document_template_global_key: impl Into<String>,
+    ) -> Self {
+        self.document_template_global_key = Some(document_template_global_key.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isCurrentVersion`.
+    #[must_use]
+    pub fn with_is_current_version(mut self, is_current_version: bool) -> Self {
+        self.is_current_version = Some(is_current_version);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `omniScriptCnfgApiName`.
+    #[must_use]
+    pub fn with_omni_script_cnfg_api_name(
+        mut self,
+        omni_script_cnfg_api_name: impl Into<String>,
+    ) -> Self {
+        self.omni_script_cnfg_api_name = Some(omni_script_cnfg_api_name.into());
+        self
+    }
+    /// Sets `omniScriptConfiguration`.
+    #[must_use]
+    pub fn with_omni_script_configuration(
+        mut self,
+        omni_script_configuration: impl Into<String>,
+    ) -> Self {
+        self.omni_script_configuration = Some(omni_script_configuration.into());
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: impl Into<String>) -> Self {
+        self.version_number = version_number.into();
+        self
+    }
 }
 /// The descriptor of [`DisclosureDefinitionVersion`].
 pub(crate) static DISCLOSURE_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -446,6 +606,64 @@ pub struct DisclosureType {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl DisclosureType {
+    /// Returns a `DisclosureType` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(disclosure_category: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            disclosure_body_logo: None,
+            disclosure_body_url: None,
+            disclosure_category: disclosure_category.into(),
+            is_protected: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `disclosureBodyLogo`.
+    #[must_use]
+    pub fn with_disclosure_body_logo(mut self, disclosure_body_logo: impl Into<String>) -> Self {
+        self.disclosure_body_logo = Some(disclosure_body_logo.into());
+        self
+    }
+    /// Sets `disclosureBodyUrl`.
+    #[must_use]
+    pub fn with_disclosure_body_url(mut self, disclosure_body_url: impl Into<String>) -> Self {
+        self.disclosure_body_url = Some(disclosure_body_url.into());
+        self
+    }
+    /// Sets `disclosureCategory`.
+    #[must_use]
+    pub fn with_disclosure_category(mut self, disclosure_category: impl Into<String>) -> Self {
+        self.disclosure_category = disclosure_category.into();
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`DisclosureType`].
 pub(crate) static DISCLOSURE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

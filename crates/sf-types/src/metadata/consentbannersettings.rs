@@ -71,6 +71,77 @@ pub struct ActionableListDatasetColumn {
     )]
     pub source_field_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ActionableListDatasetColumn {
+    /// Returns a `ActionableListDatasetColumn` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `dataDomain`.
+    #[must_use]
+    pub fn with_data_domain(mut self, data_domain: DatasetColumnDataType) -> Self {
+        self.data_domain = Some(data_domain);
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: DatatableDataType) -> Self {
+        self.data_type = Some(data_type);
+        self
+    }
+    /// Sets `displayOrder`.
+    #[must_use]
+    pub fn with_display_order(mut self, display_order: i32) -> Self {
+        self.display_order = Some(display_order);
+        self
+    }
+    /// Sets `isDefault`.
+    #[must_use]
+    pub fn with_is_default(mut self, is_default: bool) -> Self {
+        self.is_default = Some(is_default);
+        self
+    }
+    /// Sets `isGroupedByListDefObj`.
+    #[must_use]
+    pub fn with_is_grouped_by_list_def_obj(mut self, is_grouped_by_list_def_obj: bool) -> Self {
+        self.is_grouped_by_list_def_obj = Some(is_grouped_by_list_def_obj);
+        self
+    }
+    /// Sets `isSourceObjectField`.
+    #[must_use]
+    pub fn with_is_source_object_field(mut self, is_source_object_field: bool) -> Self {
+        self.is_source_object_field = Some(is_source_object_field);
+        self
+    }
+    /// Sets `isTypeAheadSearchEnabled`.
+    #[must_use]
+    pub fn with_is_type_ahead_search_enabled(mut self, is_type_ahead_search_enabled: bool) -> Self {
+        self.is_type_ahead_search_enabled = Some(is_type_ahead_search_enabled);
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = Some(object_name.into());
+        self
+    }
+    /// Sets `sourceColumnApiName`.
+    #[must_use]
+    pub fn with_source_column_api_name(
+        mut self,
+        source_column_api_name: impl Into<String>,
+    ) -> Self {
+        self.source_column_api_name = Some(source_column_api_name.into());
+        self
+    }
+    /// Sets `sourceFieldName`.
+    #[must_use]
+    pub fn with_source_field_name(mut self, source_field_name: impl Into<String>) -> Self {
+        self.source_field_name = Some(source_field_name.into());
+        self
+    }
+}
 /// The descriptor of [`ActionableListDatasetColumn`].
 pub(crate) static ACTIONABLE_LIST_DATASET_COLUMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -274,6 +345,134 @@ pub struct ActionableListDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<ActionableListType>,
+}
+#[cfg(feature = "builders")]
+impl ActionableListDefinition {
+    /// Returns a `ActionableListDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, object_name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            actionable_list_dataset_columns: Vec::new(),
+            actionable_list_member_statuses: Vec::new(),
+            batch_calc_job_definition: None,
+            dataset_name: None,
+            description: None,
+            edge_mart: None,
+            is_active: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            object_name: object_name.into(),
+            source_object_field_name: None,
+            source_object_name: None,
+            source_type: None,
+            r#type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `actionableListDatasetColumns`.
+    #[must_use]
+    pub fn with_actionable_list_dataset_columns(
+        mut self,
+        actionable_list_dataset_columns: impl IntoIterator<Item = ActionableListDatasetColumn>,
+    ) -> Self {
+        self.actionable_list_dataset_columns
+            .extend(actionable_list_dataset_columns);
+        self
+    }
+    /// Adds to `actionableListMemberStatuses`.
+    #[must_use]
+    pub fn with_actionable_list_member_statuses(
+        mut self,
+        actionable_list_member_statuses: impl IntoIterator<Item = ActionableListMemberStatus>,
+    ) -> Self {
+        self.actionable_list_member_statuses
+            .extend(actionable_list_member_statuses);
+        self
+    }
+    /// Sets `batchCalcJobDefinition`.
+    #[must_use]
+    pub fn with_batch_calc_job_definition(
+        mut self,
+        batch_calc_job_definition: impl Into<String>,
+    ) -> Self {
+        self.batch_calc_job_definition = Some(batch_calc_job_definition.into());
+        self
+    }
+    /// Sets `datasetName`.
+    #[must_use]
+    pub fn with_dataset_name(mut self, dataset_name: impl Into<String>) -> Self {
+        self.dataset_name = Some(dataset_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `edgeMart`.
+    #[must_use]
+    pub fn with_edge_mart(mut self, edge_mart: impl Into<String>) -> Self {
+        self.edge_mart = Some(edge_mart.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = object_name.into();
+        self
+    }
+    /// Sets `sourceObjectFieldName`.
+    #[must_use]
+    pub fn with_source_object_field_name(
+        mut self,
+        source_object_field_name: impl Into<String>,
+    ) -> Self {
+        self.source_object_field_name = Some(source_object_field_name.into());
+        self
+    }
+    /// Sets `sourceObjectName`.
+    #[must_use]
+    pub fn with_source_object_name(mut self, source_object_name: impl Into<String>) -> Self {
+        self.source_object_name = Some(source_object_name.into());
+        self
+    }
+    /// Sets `sourceType`.
+    #[must_use]
+    pub fn with_source_type(mut self, source_type: ActionableListSourceType) -> Self {
+        self.source_type = Some(source_type);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ActionableListType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
 }
 /// The descriptor of [`ActionableListDefinition`].
 pub(crate) static ACTIONABLE_LIST_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -608,6 +807,26 @@ pub struct ActionableListMemberStatus {
     #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ActionableListMemberStatus {
+    /// Returns a `ActionableListMemberStatus` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `iconName`.
+    #[must_use]
+    pub fn with_icon_name(mut self, icon_name: impl Into<String>) -> Self {
+        self.icon_name = Some(icon_name.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = Some(status.into());
+        self
+    }
+}
 /// The descriptor of [`ActionableListMemberStatus`].
 pub(crate) static ACTIONABLE_LIST_MEMBER_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -818,6 +1037,80 @@ pub struct ActnblListKeyPrfmIndDef {
     pub object_name: String,
     #[serde(rename = "status")]
     pub status: ActionableListKPIStType,
+}
+#[cfg(feature = "builders")]
+impl ActnblListKeyPrfmIndDef {
+    /// Returns a `ActnblListKeyPrfmIndDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        aggregate_operation_name: ActionableListKPIAggType,
+        field_name: impl Into<String>,
+        master_label: impl Into<String>,
+        object_name: impl Into<String>,
+        status: ActionableListKPIStType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            aggregate_operation_name,
+            description: None,
+            field_name: field_name.into(),
+            filter_expression: None,
+            master_label: master_label.into(),
+            object_name: object_name.into(),
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aggregateOperationName`.
+    #[must_use]
+    pub fn with_aggregate_operation_name(
+        mut self,
+        aggregate_operation_name: ActionableListKPIAggType,
+    ) -> Self {
+        self.aggregate_operation_name = aggregate_operation_name;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+    /// Sets `filterExpression`.
+    #[must_use]
+    pub fn with_filter_expression(mut self, filter_expression: impl Into<String>) -> Self {
+        self.filter_expression = Some(filter_expression.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = object_name.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: ActionableListKPIStType) -> Self {
+        self.status = status;
+        self
+    }
 }
 /// The descriptor of [`ActnblListKeyPrfmIndDef`].
 pub(crate) static ACTNBL_LIST_KEY_PRFM_IND_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =

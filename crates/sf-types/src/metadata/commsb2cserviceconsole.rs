@@ -23,6 +23,32 @@ pub struct CommsServiceConsoleSettings {
     )]
     pub enable_comms_service_console: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl CommsServiceConsoleSettings {
+    /// Returns a `CommsServiceConsoleSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCommsIntelligence`.
+    #[must_use]
+    pub fn with_enable_comms_intelligence(mut self, enable_comms_intelligence: bool) -> Self {
+        self.enable_comms_intelligence = Some(enable_comms_intelligence);
+        self
+    }
+    /// Sets `enableCommsServiceConsole`.
+    #[must_use]
+    pub fn with_enable_comms_service_console(mut self, enable_comms_service_console: bool) -> Self {
+        self.enable_comms_service_console = Some(enable_comms_service_console);
+        self
+    }
+}
 /// The descriptor of [`CommsServiceConsoleSettings`].
 pub(crate) static COMMS_SERVICE_CONSOLE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -120,6 +146,79 @@ pub struct ObjIntegProviderDefMapping {
         skip_serializing_if = "Option::is_none"
     )]
     pub related_field_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ObjIntegProviderDefMapping {
+    /// Returns a `ObjIntegProviderDefMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        change_event_type: serde_json::Value,
+        integration_provider_def: impl Into<String>,
+        master_label: impl Into<String>,
+        object_api_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            change_event_type,
+            field_api_name: None,
+            integration_provider_def: integration_provider_def.into(),
+            is_protected: None,
+            master_label: master_label.into(),
+            object_api_name: object_api_name.into(),
+            related_field_name: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `changeEventType`.
+    #[must_use]
+    pub fn with_change_event_type(mut self, change_event_type: serde_json::Value) -> Self {
+        self.change_event_type = change_event_type;
+        self
+    }
+    /// Sets `fieldApiName`.
+    #[must_use]
+    pub fn with_field_api_name(mut self, field_api_name: impl Into<String>) -> Self {
+        self.field_api_name = Some(field_api_name.into());
+        self
+    }
+    /// Sets `integrationProviderDef`.
+    #[must_use]
+    pub fn with_integration_provider_def(
+        mut self,
+        integration_provider_def: impl Into<String>,
+    ) -> Self {
+        self.integration_provider_def = integration_provider_def.into();
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `objectApiName`.
+    #[must_use]
+    pub fn with_object_api_name(mut self, object_api_name: impl Into<String>) -> Self {
+        self.object_api_name = object_api_name.into();
+        self
+    }
+    /// Sets `relatedFieldName`.
+    #[must_use]
+    pub fn with_related_field_name(mut self, related_field_name: impl Into<String>) -> Self {
+        self.related_field_name = Some(related_field_name.into());
+        self
+    }
 }
 /// The descriptor of [`ObjIntegProviderDefMapping`].
 pub(crate) static OBJ_INTEG_PROVIDER_DEF_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =

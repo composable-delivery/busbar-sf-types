@@ -20,6 +20,32 @@ pub struct ChannelRevMgmtSettings {
     )]
     pub enable_price_protection: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ChannelRevMgmtSettings {
+    /// Returns a `ChannelRevMgmtSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableDesignRegistration`.
+    #[must_use]
+    pub fn with_enable_design_registration(mut self, enable_design_registration: bool) -> Self {
+        self.enable_design_registration = Some(enable_design_registration);
+        self
+    }
+    /// Sets `enablePriceProtection`.
+    #[must_use]
+    pub fn with_enable_price_protection(mut self, enable_price_protection: bool) -> Self {
+        self.enable_price_protection = Some(enable_price_protection);
+        self
+    }
+}
 /// The descriptor of [`ChannelRevMgmtSettings`].
 pub(crate) static CHANNEL_REV_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

@@ -12,6 +12,48 @@ pub struct AccessMapping {
     #[serde(rename = "userField", default)]
     pub user_field: String,
 }
+#[cfg(feature = "builders")]
+impl AccessMapping {
+    /// Returns a `AccessMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        access_level: impl Into<String>,
+        object: impl Into<String>,
+        object_field: impl Into<String>,
+        user_field: impl Into<String>,
+    ) -> Self {
+        Self {
+            access_level: access_level.into(),
+            object: object.into(),
+            object_field: object_field.into(),
+            user_field: user_field.into(),
+        }
+    }
+    /// Sets `accessLevel`.
+    #[must_use]
+    pub fn with_access_level(mut self, access_level: impl Into<String>) -> Self {
+        self.access_level = access_level.into();
+        self
+    }
+    /// Sets `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: impl Into<String>) -> Self {
+        self.object = object.into();
+        self
+    }
+    /// Sets `objectField`.
+    #[must_use]
+    pub fn with_object_field(mut self, object_field: impl Into<String>) -> Self {
+        self.object_field = object_field.into();
+        self
+    }
+    /// Sets `userField`.
+    #[must_use]
+    pub fn with_user_field(mut self, user_field: impl Into<String>) -> Self {
+        self.user_field = user_field.into();
+        self
+    }
+}
 /// The descriptor of [`AccessMapping`].
 pub(crate) static ACCESS_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -83,6 +125,43 @@ pub struct AccountSharingRuleSettings {
     pub contact_access_level: String,
     #[serde(rename = "opportunityAccessLevel", default)]
     pub opportunity_access_level: String,
+}
+#[cfg(feature = "builders")]
+impl AccountSharingRuleSettings {
+    /// Returns a `AccountSharingRuleSettings` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        case_access_level: impl Into<String>,
+        contact_access_level: impl Into<String>,
+        opportunity_access_level: impl Into<String>,
+    ) -> Self {
+        Self {
+            case_access_level: case_access_level.into(),
+            contact_access_level: contact_access_level.into(),
+            opportunity_access_level: opportunity_access_level.into(),
+        }
+    }
+    /// Sets `caseAccessLevel`.
+    #[must_use]
+    pub fn with_case_access_level(mut self, case_access_level: impl Into<String>) -> Self {
+        self.case_access_level = case_access_level.into();
+        self
+    }
+    /// Sets `contactAccessLevel`.
+    #[must_use]
+    pub fn with_contact_access_level(mut self, contact_access_level: impl Into<String>) -> Self {
+        self.contact_access_level = contact_access_level.into();
+        self
+    }
+    /// Sets `opportunityAccessLevel`.
+    #[must_use]
+    pub fn with_opportunity_access_level(
+        mut self,
+        opportunity_access_level: impl Into<String>,
+    ) -> Self {
+        self.opportunity_access_level = opportunity_access_level.into();
+        self
+    }
 }
 /// The descriptor of [`AccountSharingRuleSettings`].
 pub(crate) static ACCOUNT_SHARING_RULE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -234,6 +313,94 @@ pub struct LicenseDefinition {
     pub trial_license_duration: i32,
     #[serde(rename = "trialLicenseQuantity", default)]
     pub trial_license_quantity: i32,
+}
+#[cfg(feature = "builders")]
+impl LicenseDefinition {
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aggregationGroup`.
+    #[must_use]
+    pub fn with_aggregation_group(mut self, aggregation_group: impl Into<String>) -> Self {
+        self.aggregation_group = aggregation_group.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isPublished`.
+    #[must_use]
+    pub fn with_is_published(mut self, is_published: bool) -> Self {
+        self.is_published = is_published;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `licensedCustomPermissions`.
+    #[must_use]
+    pub fn with_licensed_custom_permissions(
+        mut self,
+        licensed_custom_permissions: impl IntoIterator<Item = LicensedCustomPermissions>,
+    ) -> Self {
+        self.licensed_custom_permissions
+            .extend(licensed_custom_permissions);
+        self
+    }
+    /// Sets `licensingAuthority`.
+    #[must_use]
+    pub fn with_licensing_authority(mut self, licensing_authority: impl Into<String>) -> Self {
+        self.licensing_authority = licensing_authority.into();
+        self
+    }
+    /// Sets `licensingAuthorityProvider`.
+    #[must_use]
+    pub fn with_licensing_authority_provider(
+        mut self,
+        licensing_authority_provider: impl Into<String>,
+    ) -> Self {
+        self.licensing_authority_provider = licensing_authority_provider.into();
+        self
+    }
+    /// Sets `minPlatformVersion`.
+    #[must_use]
+    pub fn with_min_platform_version(mut self, min_platform_version: i32) -> Self {
+        self.min_platform_version = min_platform_version;
+        self
+    }
+    /// Sets `origin`.
+    #[must_use]
+    pub fn with_origin(mut self, origin: impl Into<String>) -> Self {
+        self.origin = origin.into();
+        self
+    }
+    /// Sets `revision`.
+    #[must_use]
+    pub fn with_revision(mut self, revision: i32) -> Self {
+        self.revision = revision;
+        self
+    }
+    /// Sets `trialLicenseDuration`.
+    #[must_use]
+    pub fn with_trial_license_duration(mut self, trial_license_duration: i32) -> Self {
+        self.trial_license_duration = trial_license_duration;
+        self
+    }
+    /// Sets `trialLicenseQuantity`.
+    #[must_use]
+    pub fn with_trial_license_quantity(mut self, trial_license_quantity: i32) -> Self {
+        self.trial_license_quantity = trial_license_quantity;
+        self
+    }
 }
 /// The descriptor of [`LicenseDefinition`].
 pub(crate) static LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -404,6 +571,32 @@ pub struct LicensedCustomPermissions {
     #[serde(rename = "licenseDefinition", default)]
     pub license_definition: String,
 }
+#[cfg(feature = "builders")]
+impl LicensedCustomPermissions {
+    /// Returns a `LicensedCustomPermissions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        custom_permission: impl Into<String>,
+        license_definition: impl Into<String>,
+    ) -> Self {
+        Self {
+            custom_permission: custom_permission.into(),
+            license_definition: license_definition.into(),
+        }
+    }
+    /// Sets `customPermission`.
+    #[must_use]
+    pub fn with_custom_permission(mut self, custom_permission: impl Into<String>) -> Self {
+        self.custom_permission = custom_permission.into();
+        self
+    }
+    /// Sets `licenseDefinition`.
+    #[must_use]
+    pub fn with_license_definition(mut self, license_definition: impl Into<String>) -> Self {
+        self.license_definition = license_definition.into();
+        self
+    }
+}
 /// The descriptor of [`LicensedCustomPermissions`].
 pub(crate) static LICENSED_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -475,6 +668,68 @@ pub struct LoginFlow {
         skip_serializing_if = "Option::is_none"
     )]
     pub vf_flow_page_title: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl LoginFlow {
+    /// Returns a `LoginFlow` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        flow_type: LoginFlowType,
+        friendly_name: impl Into<String>,
+        ui_login_flow_type: UiLoginFlowType,
+    ) -> Self {
+        Self {
+            flow: None,
+            flow_type,
+            friendly_name: friendly_name.into(),
+            ui_login_flow_type,
+            use_lightning_runtime: None,
+            vf_flow_page: None,
+            vf_flow_page_title: None,
+        }
+    }
+    /// Sets `flow`.
+    #[must_use]
+    pub fn with_flow(mut self, flow: impl Into<String>) -> Self {
+        self.flow = Some(flow.into());
+        self
+    }
+    /// Sets `flowType`.
+    #[must_use]
+    pub fn with_flow_type(mut self, flow_type: LoginFlowType) -> Self {
+        self.flow_type = flow_type;
+        self
+    }
+    /// Sets `friendlyName`.
+    #[must_use]
+    pub fn with_friendly_name(mut self, friendly_name: impl Into<String>) -> Self {
+        self.friendly_name = friendly_name.into();
+        self
+    }
+    /// Sets `uiLoginFlowType`.
+    #[must_use]
+    pub fn with_ui_login_flow_type(mut self, ui_login_flow_type: UiLoginFlowType) -> Self {
+        self.ui_login_flow_type = ui_login_flow_type;
+        self
+    }
+    /// Sets `useLightningRuntime`.
+    #[must_use]
+    pub fn with_use_lightning_runtime(mut self, use_lightning_runtime: bool) -> Self {
+        self.use_lightning_runtime = Some(use_lightning_runtime);
+        self
+    }
+    /// Sets `vfFlowPage`.
+    #[must_use]
+    pub fn with_vf_flow_page(mut self, vf_flow_page: impl Into<String>) -> Self {
+        self.vf_flow_page = Some(vf_flow_page.into());
+        self
+    }
+    /// Sets `vfFlowPageTitle`.
+    #[must_use]
+    pub fn with_vf_flow_page_title(mut self, vf_flow_page_title: impl Into<String>) -> Self {
+        self.vf_flow_page_title = Some(vf_flow_page_title.into());
+        self
+    }
 }
 /// The descriptor of [`LoginFlow`].
 pub(crate) static LOGIN_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -696,6 +951,251 @@ pub struct MutingPermissionSet {
     pub tab_settings: Vec<PermissionSetTabSetting>,
     #[serde(rename = "userPermissions", default)]
     pub user_permissions: Vec<PermissionSetUserPermission>,
+}
+#[cfg(feature = "builders")]
+impl MutingPermissionSet {
+    /// Returns a `MutingPermissionSet` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            agent_accesses: Vec::new(),
+            application_visibilities: Vec::new(),
+            class_accesses: Vec::new(),
+            custom_metadata_type_accesses: Vec::new(),
+            custom_permissions: Vec::new(),
+            custom_setting_accesses: Vec::new(),
+            description: None,
+            email_routing_address_accesses: Vec::new(),
+            enrichments: None,
+            external_credential_principal_accesses: Vec::new(),
+            external_data_source_accesses: Vec::new(),
+            field_permissions: Vec::new(),
+            flow_accesses: Vec::new(),
+            gen_computing_summary_def_accesses: Vec::new(),
+            has_activation_required: None,
+            label: label.into(),
+            license: None,
+            object_permissions: Vec::new(),
+            page_accesses: Vec::new(),
+            record_type_visibilities: Vec::new(),
+            service_presence_status_accesses: Vec::new(),
+            tab_settings: Vec::new(),
+            user_permissions: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `agentAccesses`.
+    #[must_use]
+    pub fn with_agent_accesses(
+        mut self,
+        agent_accesses: impl IntoIterator<Item = PermissionSetAgentAccess>,
+    ) -> Self {
+        self.agent_accesses.extend(agent_accesses);
+        self
+    }
+    /// Adds to `applicationVisibilities`.
+    #[must_use]
+    pub fn with_application_visibilities(
+        mut self,
+        application_visibilities: impl IntoIterator<Item = PermissionSetApplicationVisibility>,
+    ) -> Self {
+        self.application_visibilities
+            .extend(application_visibilities);
+        self
+    }
+    /// Adds to `classAccesses`.
+    #[must_use]
+    pub fn with_class_accesses(
+        mut self,
+        class_accesses: impl IntoIterator<Item = PermissionSetApexClassAccess>,
+    ) -> Self {
+        self.class_accesses.extend(class_accesses);
+        self
+    }
+    /// Adds to `customMetadataTypeAccesses`.
+    #[must_use]
+    pub fn with_custom_metadata_type_accesses(
+        mut self,
+        custom_metadata_type_accesses: impl IntoIterator<Item = PermissionSetCustomMetadataTypeAccess>,
+    ) -> Self {
+        self.custom_metadata_type_accesses
+            .extend(custom_metadata_type_accesses);
+        self
+    }
+    /// Adds to `customPermissions`.
+    #[must_use]
+    pub fn with_custom_permissions(
+        mut self,
+        custom_permissions: impl IntoIterator<Item = PermissionSetCustomPermissions>,
+    ) -> Self {
+        self.custom_permissions.extend(custom_permissions);
+        self
+    }
+    /// Adds to `customSettingAccesses`.
+    #[must_use]
+    pub fn with_custom_setting_accesses(
+        mut self,
+        custom_setting_accesses: impl IntoIterator<Item = PermissionSetCustomSettingAccess>,
+    ) -> Self {
+        self.custom_setting_accesses.extend(custom_setting_accesses);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `emailRoutingAddressAccesses`.
+    #[must_use]
+    pub fn with_email_routing_address_accesses(
+        mut self,
+        email_routing_address_accesses: impl IntoIterator<Item = PermissionSetEmailRoutingAddressAccess>,
+    ) -> Self {
+        self.email_routing_address_accesses
+            .extend(email_routing_address_accesses);
+        self
+    }
+    /// Sets `enrichments`.
+    #[must_use]
+    pub fn with_enrichments(mut self, enrichments: crate::common::MetadataEnrichments) -> Self {
+        self.enrichments = Some(enrichments);
+        self
+    }
+    /// Adds to `externalCredentialPrincipalAccesses`.
+    #[must_use]
+    pub fn with_external_credential_principal_accesses(
+        mut self,
+        external_credential_principal_accesses: impl IntoIterator<
+            Item = PermissionSetExternalCredentialPrincipalAccess,
+        >,
+    ) -> Self {
+        self.external_credential_principal_accesses
+            .extend(external_credential_principal_accesses);
+        self
+    }
+    /// Adds to `externalDataSourceAccesses`.
+    #[must_use]
+    pub fn with_external_data_source_accesses(
+        mut self,
+        external_data_source_accesses: impl IntoIterator<Item = PermissionSetExternalDataSourceAccess>,
+    ) -> Self {
+        self.external_data_source_accesses
+            .extend(external_data_source_accesses);
+        self
+    }
+    /// Adds to `fieldPermissions`.
+    #[must_use]
+    pub fn with_field_permissions(
+        mut self,
+        field_permissions: impl IntoIterator<Item = PermissionSetFieldPermissions>,
+    ) -> Self {
+        self.field_permissions.extend(field_permissions);
+        self
+    }
+    /// Adds to `flowAccesses`.
+    #[must_use]
+    pub fn with_flow_accesses(
+        mut self,
+        flow_accesses: impl IntoIterator<Item = PermissionSetFlowAccess>,
+    ) -> Self {
+        self.flow_accesses.extend(flow_accesses);
+        self
+    }
+    /// Adds to `genComputingSummaryDefAccesses`.
+    #[must_use]
+    pub fn with_gen_computing_summary_def_accesses(
+        mut self,
+        gen_computing_summary_def_accesses: impl IntoIterator<
+            Item = PermissionSetGenComputingSummaryDefAccess,
+        >,
+    ) -> Self {
+        self.gen_computing_summary_def_accesses
+            .extend(gen_computing_summary_def_accesses);
+        self
+    }
+    /// Sets `hasActivationRequired`.
+    #[must_use]
+    pub fn with_has_activation_required(mut self, has_activation_required: bool) -> Self {
+        self.has_activation_required = Some(has_activation_required);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `license`.
+    #[must_use]
+    pub fn with_license(mut self, license: impl Into<String>) -> Self {
+        self.license = Some(license.into());
+        self
+    }
+    /// Adds to `objectPermissions`.
+    #[must_use]
+    pub fn with_object_permissions(
+        mut self,
+        object_permissions: impl IntoIterator<Item = PermissionSetObjectPermissions>,
+    ) -> Self {
+        self.object_permissions.extend(object_permissions);
+        self
+    }
+    /// Adds to `pageAccesses`.
+    #[must_use]
+    pub fn with_page_accesses(
+        mut self,
+        page_accesses: impl IntoIterator<Item = PermissionSetApexPageAccess>,
+    ) -> Self {
+        self.page_accesses.extend(page_accesses);
+        self
+    }
+    /// Adds to `recordTypeVisibilities`.
+    #[must_use]
+    pub fn with_record_type_visibilities(
+        mut self,
+        record_type_visibilities: impl IntoIterator<Item = PermissionSetRecordTypeVisibility>,
+    ) -> Self {
+        self.record_type_visibilities
+            .extend(record_type_visibilities);
+        self
+    }
+    /// Adds to `servicePresenceStatusAccesses`.
+    #[must_use]
+    pub fn with_service_presence_status_accesses(
+        mut self,
+        service_presence_status_accesses: impl IntoIterator<
+            Item = PermissionSetServicePresenceStatusAccess,
+        >,
+    ) -> Self {
+        self.service_presence_status_accesses
+            .extend(service_presence_status_accesses);
+        self
+    }
+    /// Adds to `tabSettings`.
+    #[must_use]
+    pub fn with_tab_settings(
+        mut self,
+        tab_settings: impl IntoIterator<Item = PermissionSetTabSetting>,
+    ) -> Self {
+        self.tab_settings.extend(tab_settings);
+        self
+    }
+    /// Adds to `userPermissions`.
+    #[must_use]
+    pub fn with_user_permissions(
+        mut self,
+        user_permissions: impl IntoIterator<Item = PermissionSetUserPermission>,
+    ) -> Self {
+        self.user_permissions.extend(user_permissions);
+        self
+    }
 }
 /// The descriptor of [`MutingPermissionSet`].
 pub(crate) static MUTING_PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1058,6 +1558,251 @@ pub struct PermissionSet {
     #[serde(rename = "userPermissions", default)]
     pub user_permissions: Vec<PermissionSetUserPermission>,
 }
+#[cfg(feature = "builders")]
+impl PermissionSet {
+    /// Returns a `PermissionSet` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            agent_accesses: Vec::new(),
+            application_visibilities: Vec::new(),
+            class_accesses: Vec::new(),
+            custom_metadata_type_accesses: Vec::new(),
+            custom_permissions: Vec::new(),
+            custom_setting_accesses: Vec::new(),
+            description: None,
+            email_routing_address_accesses: Vec::new(),
+            enrichments: None,
+            external_credential_principal_accesses: Vec::new(),
+            external_data_source_accesses: Vec::new(),
+            field_permissions: Vec::new(),
+            flow_accesses: Vec::new(),
+            gen_computing_summary_def_accesses: Vec::new(),
+            has_activation_required: None,
+            label: label.into(),
+            license: None,
+            object_permissions: Vec::new(),
+            page_accesses: Vec::new(),
+            record_type_visibilities: Vec::new(),
+            service_presence_status_accesses: Vec::new(),
+            tab_settings: Vec::new(),
+            user_permissions: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `agentAccesses`.
+    #[must_use]
+    pub fn with_agent_accesses(
+        mut self,
+        agent_accesses: impl IntoIterator<Item = PermissionSetAgentAccess>,
+    ) -> Self {
+        self.agent_accesses.extend(agent_accesses);
+        self
+    }
+    /// Adds to `applicationVisibilities`.
+    #[must_use]
+    pub fn with_application_visibilities(
+        mut self,
+        application_visibilities: impl IntoIterator<Item = PermissionSetApplicationVisibility>,
+    ) -> Self {
+        self.application_visibilities
+            .extend(application_visibilities);
+        self
+    }
+    /// Adds to `classAccesses`.
+    #[must_use]
+    pub fn with_class_accesses(
+        mut self,
+        class_accesses: impl IntoIterator<Item = PermissionSetApexClassAccess>,
+    ) -> Self {
+        self.class_accesses.extend(class_accesses);
+        self
+    }
+    /// Adds to `customMetadataTypeAccesses`.
+    #[must_use]
+    pub fn with_custom_metadata_type_accesses(
+        mut self,
+        custom_metadata_type_accesses: impl IntoIterator<Item = PermissionSetCustomMetadataTypeAccess>,
+    ) -> Self {
+        self.custom_metadata_type_accesses
+            .extend(custom_metadata_type_accesses);
+        self
+    }
+    /// Adds to `customPermissions`.
+    #[must_use]
+    pub fn with_custom_permissions(
+        mut self,
+        custom_permissions: impl IntoIterator<Item = PermissionSetCustomPermissions>,
+    ) -> Self {
+        self.custom_permissions.extend(custom_permissions);
+        self
+    }
+    /// Adds to `customSettingAccesses`.
+    #[must_use]
+    pub fn with_custom_setting_accesses(
+        mut self,
+        custom_setting_accesses: impl IntoIterator<Item = PermissionSetCustomSettingAccess>,
+    ) -> Self {
+        self.custom_setting_accesses.extend(custom_setting_accesses);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `emailRoutingAddressAccesses`.
+    #[must_use]
+    pub fn with_email_routing_address_accesses(
+        mut self,
+        email_routing_address_accesses: impl IntoIterator<Item = PermissionSetEmailRoutingAddressAccess>,
+    ) -> Self {
+        self.email_routing_address_accesses
+            .extend(email_routing_address_accesses);
+        self
+    }
+    /// Sets `enrichments`.
+    #[must_use]
+    pub fn with_enrichments(mut self, enrichments: crate::common::MetadataEnrichments) -> Self {
+        self.enrichments = Some(enrichments);
+        self
+    }
+    /// Adds to `externalCredentialPrincipalAccesses`.
+    #[must_use]
+    pub fn with_external_credential_principal_accesses(
+        mut self,
+        external_credential_principal_accesses: impl IntoIterator<
+            Item = PermissionSetExternalCredentialPrincipalAccess,
+        >,
+    ) -> Self {
+        self.external_credential_principal_accesses
+            .extend(external_credential_principal_accesses);
+        self
+    }
+    /// Adds to `externalDataSourceAccesses`.
+    #[must_use]
+    pub fn with_external_data_source_accesses(
+        mut self,
+        external_data_source_accesses: impl IntoIterator<Item = PermissionSetExternalDataSourceAccess>,
+    ) -> Self {
+        self.external_data_source_accesses
+            .extend(external_data_source_accesses);
+        self
+    }
+    /// Adds to `fieldPermissions`.
+    #[must_use]
+    pub fn with_field_permissions(
+        mut self,
+        field_permissions: impl IntoIterator<Item = PermissionSetFieldPermissions>,
+    ) -> Self {
+        self.field_permissions.extend(field_permissions);
+        self
+    }
+    /// Adds to `flowAccesses`.
+    #[must_use]
+    pub fn with_flow_accesses(
+        mut self,
+        flow_accesses: impl IntoIterator<Item = PermissionSetFlowAccess>,
+    ) -> Self {
+        self.flow_accesses.extend(flow_accesses);
+        self
+    }
+    /// Adds to `genComputingSummaryDefAccesses`.
+    #[must_use]
+    pub fn with_gen_computing_summary_def_accesses(
+        mut self,
+        gen_computing_summary_def_accesses: impl IntoIterator<
+            Item = PermissionSetGenComputingSummaryDefAccess,
+        >,
+    ) -> Self {
+        self.gen_computing_summary_def_accesses
+            .extend(gen_computing_summary_def_accesses);
+        self
+    }
+    /// Sets `hasActivationRequired`.
+    #[must_use]
+    pub fn with_has_activation_required(mut self, has_activation_required: bool) -> Self {
+        self.has_activation_required = Some(has_activation_required);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `license`.
+    #[must_use]
+    pub fn with_license(mut self, license: impl Into<String>) -> Self {
+        self.license = Some(license.into());
+        self
+    }
+    /// Adds to `objectPermissions`.
+    #[must_use]
+    pub fn with_object_permissions(
+        mut self,
+        object_permissions: impl IntoIterator<Item = PermissionSetObjectPermissions>,
+    ) -> Self {
+        self.object_permissions.extend(object_permissions);
+        self
+    }
+    /// Adds to `pageAccesses`.
+    #[must_use]
+    pub fn with_page_accesses(
+        mut self,
+        page_accesses: impl IntoIterator<Item = PermissionSetApexPageAccess>,
+    ) -> Self {
+        self.page_accesses.extend(page_accesses);
+        self
+    }
+    /// Adds to `recordTypeVisibilities`.
+    #[must_use]
+    pub fn with_record_type_visibilities(
+        mut self,
+        record_type_visibilities: impl IntoIterator<Item = PermissionSetRecordTypeVisibility>,
+    ) -> Self {
+        self.record_type_visibilities
+            .extend(record_type_visibilities);
+        self
+    }
+    /// Adds to `servicePresenceStatusAccesses`.
+    #[must_use]
+    pub fn with_service_presence_status_accesses(
+        mut self,
+        service_presence_status_accesses: impl IntoIterator<
+            Item = PermissionSetServicePresenceStatusAccess,
+        >,
+    ) -> Self {
+        self.service_presence_status_accesses
+            .extend(service_presence_status_accesses);
+        self
+    }
+    /// Adds to `tabSettings`.
+    #[must_use]
+    pub fn with_tab_settings(
+        mut self,
+        tab_settings: impl IntoIterator<Item = PermissionSetTabSetting>,
+    ) -> Self {
+        self.tab_settings.extend(tab_settings);
+        self
+    }
+    /// Adds to `userPermissions`.
+    #[must_use]
+    pub fn with_user_permissions(
+        mut self,
+        user_permissions: impl IntoIterator<Item = PermissionSetUserPermission>,
+    ) -> Self {
+        self.user_permissions.extend(user_permissions);
+        self
+    }
+}
 /// The descriptor of [`PermissionSet`].
 pub(crate) static PERMISSION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1368,6 +2113,29 @@ pub struct PermissionSetAgentAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
 }
+#[cfg(feature = "builders")]
+impl PermissionSetAgentAccess {
+    /// Returns a `PermissionSetAgentAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(agent_name: impl Into<String>) -> Self {
+        Self {
+            agent_name: agent_name.into(),
+            enabled: false,
+        }
+    }
+    /// Sets `agentName`.
+    #[must_use]
+    pub fn with_agent_name(mut self, agent_name: impl Into<String>) -> Self {
+        self.agent_name = agent_name.into();
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+}
 /// The descriptor of [`PermissionSetAgentAccess`].
 pub(crate) static PERMISSION_SET_AGENT_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1416,6 +2184,29 @@ pub struct PermissionSetApexClassAccess {
     pub apex_class: String,
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
+}
+#[cfg(feature = "builders")]
+impl PermissionSetApexClassAccess {
+    /// Returns a `PermissionSetApexClassAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(apex_class: impl Into<String>) -> Self {
+        Self {
+            apex_class: apex_class.into(),
+            enabled: false,
+        }
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = apex_class.into();
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
 }
 /// The descriptor of [`PermissionSetApexClassAccess`].
 pub(crate) static PERMISSION_SET_APEX_CLASS_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1466,6 +2257,29 @@ pub struct PermissionSetApexPageAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
 }
+#[cfg(feature = "builders")]
+impl PermissionSetApexPageAccess {
+    /// Returns a `PermissionSetApexPageAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(apex_page: impl Into<String>) -> Self {
+        Self {
+            apex_page: apex_page.into(),
+            enabled: false,
+        }
+    }
+    /// Sets `apexPage`.
+    #[must_use]
+    pub fn with_apex_page(mut self, apex_page: impl Into<String>) -> Self {
+        self.apex_page = apex_page.into();
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+}
 /// The descriptor of [`PermissionSetApexPageAccess`].
 pub(crate) static PERMISSION_SET_APEX_PAGE_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1515,6 +2329,29 @@ pub struct PermissionSetApplicationVisibility {
     #[serde(rename = "visible", default)]
     pub visible: bool,
 }
+#[cfg(feature = "builders")]
+impl PermissionSetApplicationVisibility {
+    /// Returns a `PermissionSetApplicationVisibility` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(application: impl Into<String>) -> Self {
+        Self {
+            application: application.into(),
+            visible: false,
+        }
+    }
+    /// Sets `application`.
+    #[must_use]
+    pub fn with_application(mut self, application: impl Into<String>) -> Self {
+        self.application = application.into();
+        self
+    }
+    /// Sets `visible`.
+    #[must_use]
+    pub fn with_visible(mut self, visible: bool) -> Self {
+        self.visible = visible;
+        self
+    }
+}
 /// The descriptor of [`PermissionSetApplicationVisibility`].
 pub(crate) static PERMISSION_SET_APPLICATION_VISIBILITY_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1560,6 +2397,29 @@ pub struct PermissionSetCustomMetadataTypeAccess {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl PermissionSetCustomMetadataTypeAccess {
+    /// Returns a `PermissionSetCustomMetadataTypeAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            name: name.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`PermissionSetCustomMetadataTypeAccess`].
 pub(crate) static PERMISSION_SET_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1604,6 +2464,29 @@ pub struct PermissionSetCustomPermissions {
     pub enabled: bool,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl PermissionSetCustomPermissions {
+    /// Returns a `PermissionSetCustomPermissions` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            name: name.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`PermissionSetCustomPermissions`].
 pub(crate) static PERMISSION_SET_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1654,6 +2537,29 @@ pub struct PermissionSetCustomSettingAccess {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl PermissionSetCustomSettingAccess {
+    /// Returns a `PermissionSetCustomSettingAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            name: name.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`PermissionSetCustomSettingAccess`].
 pub(crate) static PERMISSION_SET_CUSTOM_SETTING_ACCESS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1698,6 +2604,29 @@ pub struct PermissionSetEmailRoutingAddressAccess {
     pub enabled: bool,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl PermissionSetEmailRoutingAddressAccess {
+    /// Returns a `PermissionSetEmailRoutingAddressAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            name: name.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`PermissionSetEmailRoutingAddressAccess`].
 pub(crate) static PERMISSION_SET_EMAIL_ROUTING_ADDRESS_ACCESS_DESCRIPTOR:
@@ -1744,6 +2673,32 @@ pub struct PermissionSetExternalCredentialPrincipalAccess {
     #[serde(rename = "externalCredentialPrincipal", default)]
     pub external_credential_principal: String,
 }
+#[cfg(feature = "builders")]
+impl PermissionSetExternalCredentialPrincipalAccess {
+    /// Returns a `PermissionSetExternalCredentialPrincipalAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(external_credential_principal: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            external_credential_principal: external_credential_principal.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `externalCredentialPrincipal`.
+    #[must_use]
+    pub fn with_external_credential_principal(
+        mut self,
+        external_credential_principal: impl Into<String>,
+    ) -> Self {
+        self.external_credential_principal = external_credential_principal.into();
+        self
+    }
+}
 /// The descriptor of [`PermissionSetExternalCredentialPrincipalAccess`].
 pub(crate) static PERMISSION_SET_EXTERNAL_CREDENTIAL_PRINCIPAL_ACCESS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1788,6 +2743,29 @@ pub struct PermissionSetExternalDataSourceAccess {
     pub enabled: bool,
     #[serde(rename = "externalDataSource", default)]
     pub external_data_source: String,
+}
+#[cfg(feature = "builders")]
+impl PermissionSetExternalDataSourceAccess {
+    /// Returns a `PermissionSetExternalDataSourceAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(external_data_source: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            external_data_source: external_data_source.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `externalDataSource`.
+    #[must_use]
+    pub fn with_external_data_source(mut self, external_data_source: impl Into<String>) -> Self {
+        self.external_data_source = external_data_source.into();
+        self
+    }
 }
 /// The descriptor of [`PermissionSetExternalDataSourceAccess`].
 pub(crate) static PERMISSION_SET_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR:
@@ -1840,6 +2818,36 @@ pub struct PermissionSetFieldPermissions {
         skip_serializing_if = "Option::is_none"
     )]
     pub readable: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PermissionSetFieldPermissions {
+    /// Returns a `PermissionSetFieldPermissions` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(field: crate::text::FieldPath) -> Self {
+        Self {
+            editable: false,
+            field,
+            readable: None,
+        }
+    }
+    /// Sets `editable`.
+    #[must_use]
+    pub fn with_editable(mut self, editable: bool) -> Self {
+        self.editable = editable;
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: crate::text::FieldPath) -> Self {
+        self.field = field;
+        self
+    }
+    /// Sets `readable`.
+    #[must_use]
+    pub fn with_readable(mut self, readable: bool) -> Self {
+        self.readable = Some(readable);
+        self
+    }
 }
 /// The descriptor of [`PermissionSetFieldPermissions`].
 pub(crate) static PERMISSION_SET_FIELD_PERMISSIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1901,6 +2909,29 @@ pub struct PermissionSetFlowAccess {
     #[serde(rename = "flow", default)]
     pub flow: String,
 }
+#[cfg(feature = "builders")]
+impl PermissionSetFlowAccess {
+    /// Returns a `PermissionSetFlowAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(flow: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            flow: flow.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `flow`.
+    #[must_use]
+    pub fn with_flow(mut self, flow: impl Into<String>) -> Self {
+        self.flow = flow.into();
+        self
+    }
+}
 /// The descriptor of [`PermissionSetFlowAccess`].
 pub(crate) static PERMISSION_SET_FLOW_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1949,6 +2980,29 @@ pub struct PermissionSetGenComputingSummaryDefAccess {
     pub config_name: String,
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
+}
+#[cfg(feature = "builders")]
+impl PermissionSetGenComputingSummaryDefAccess {
+    /// Returns a `PermissionSetGenComputingSummaryDefAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(config_name: impl Into<String>) -> Self {
+        Self {
+            config_name: config_name.into(),
+            enabled: false,
+        }
+    }
+    /// Sets `configName`.
+    #[must_use]
+    pub fn with_config_name(mut self, config_name: impl Into<String>) -> Self {
+        self.config_name = config_name.into();
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
 }
 /// The descriptor of [`PermissionSetGenComputingSummaryDefAccess`].
 pub(crate) static PERMISSION_SET_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR:
@@ -2022,6 +3076,79 @@ pub struct PermissionSetGroup {
     pub permission_sets: Vec<String>,
     #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PermissionSetGroup {
+    /// Returns a `PermissionSetGroup` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            enrichments: None,
+            has_activation_required: None,
+            label: label.into(),
+            muting_permission_sets: Vec::new(),
+            permission_sets: Vec::new(),
+            status: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `enrichments`.
+    #[must_use]
+    pub fn with_enrichments(mut self, enrichments: crate::common::MetadataEnrichments) -> Self {
+        self.enrichments = Some(enrichments);
+        self
+    }
+    /// Sets `hasActivationRequired`.
+    #[must_use]
+    pub fn with_has_activation_required(mut self, has_activation_required: bool) -> Self {
+        self.has_activation_required = Some(has_activation_required);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `mutingPermissionSets`.
+    #[must_use]
+    pub fn with_muting_permission_sets(
+        mut self,
+        muting_permission_sets: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.muting_permission_sets
+            .extend(muting_permission_sets.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `permissionSets`.
+    #[must_use]
+    pub fn with_permission_sets(
+        mut self,
+        permission_sets: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.permission_sets
+            .extend(permission_sets.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = Some(status.into());
+        self
+    }
 }
 /// The descriptor of [`PermissionSetGroup`].
 pub(crate) static PERMISSION_SET_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2163,6 +3290,85 @@ pub struct PermissionSetLicenseDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_license_restrictions: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PermissionSetLicenseDefinition {
+    /// Returns a `PermissionSetLicenseDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        component_access: PsldComponentAccess,
+        default_trial_length_in_days: i32,
+        default_trial_license_count: i32,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            component_access,
+            custom_objects: Vec::new(),
+            custom_permissions: Vec::new(),
+            default_trial_length_in_days,
+            default_trial_license_count,
+            label: label.into(),
+            user_license_restrictions: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `componentAccess`.
+    #[must_use]
+    pub fn with_component_access(mut self, component_access: PsldComponentAccess) -> Self {
+        self.component_access = component_access;
+        self
+    }
+    /// Adds to `customObjects`.
+    #[must_use]
+    pub fn with_custom_objects(
+        mut self,
+        custom_objects: impl IntoIterator<Item = PermissionSetLicenseDefinitionCustomObject>,
+    ) -> Self {
+        self.custom_objects.extend(custom_objects);
+        self
+    }
+    /// Adds to `customPermissions`.
+    #[must_use]
+    pub fn with_custom_permissions(
+        mut self,
+        custom_permissions: impl IntoIterator<Item = PermissionSetLicenseDefinitionCustomPermission>,
+    ) -> Self {
+        self.custom_permissions.extend(custom_permissions);
+        self
+    }
+    /// Sets `defaultTrialLengthInDays`.
+    #[must_use]
+    pub fn with_default_trial_length_in_days(mut self, default_trial_length_in_days: i32) -> Self {
+        self.default_trial_length_in_days = default_trial_length_in_days;
+        self
+    }
+    /// Sets `defaultTrialLicenseCount`.
+    #[must_use]
+    pub fn with_default_trial_license_count(mut self, default_trial_license_count: i32) -> Self {
+        self.default_trial_license_count = default_trial_license_count;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `userLicenseRestrictions`.
+    #[must_use]
+    pub fn with_user_license_restrictions(
+        mut self,
+        user_license_restrictions: impl Into<String>,
+    ) -> Self {
+        self.user_license_restrictions = Some(user_license_restrictions.into());
+        self
+    }
 }
 /// The descriptor of [`PermissionSetLicenseDefinition`].
 pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2309,6 +3515,50 @@ pub struct PermissionSetLicenseDefinitionCustomObject {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl PermissionSetLicenseDefinitionCustomObject {
+    /// Returns a `PermissionSetLicenseDefinitionCustomObject` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            allow_create: None,
+            allow_delete: None,
+            allow_read: None,
+            allow_update: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `allowCreate`.
+    #[must_use]
+    pub fn with_allow_create(mut self, allow_create: bool) -> Self {
+        self.allow_create = Some(allow_create);
+        self
+    }
+    /// Sets `allowDelete`.
+    #[must_use]
+    pub fn with_allow_delete(mut self, allow_delete: bool) -> Self {
+        self.allow_delete = Some(allow_delete);
+        self
+    }
+    /// Sets `allowRead`.
+    #[must_use]
+    pub fn with_allow_read(mut self, allow_read: bool) -> Self {
+        self.allow_read = Some(allow_read);
+        self
+    }
+    /// Sets `allowUpdate`.
+    #[must_use]
+    pub fn with_allow_update(mut self, allow_update: bool) -> Self {
+        self.allow_update = Some(allow_update);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`PermissionSetLicenseDefinitionCustomObject`].
 pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_OBJECT_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -2379,6 +3629,20 @@ pub struct PermissionSetLicenseDefinitionCustomPermission {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl PermissionSetLicenseDefinitionCustomPermission {
+    /// Returns a `PermissionSetLicenseDefinitionCustomPermission` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self { name: name.into() }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`PermissionSetLicenseDefinitionCustomPermission`].
 pub(crate) static PERMISSION_SET_LICENSE_DEFINITION_CUSTOM_PERMISSION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -2429,6 +3693,71 @@ pub struct PermissionSetObjectPermissions {
     pub view_all_fields: Option<bool>,
     #[serde(rename = "viewAllRecords", default)]
     pub view_all_records: bool,
+}
+#[cfg(feature = "builders")]
+impl PermissionSetObjectPermissions {
+    /// Returns a `PermissionSetObjectPermissions` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(object: crate::text::ObjectName) -> Self {
+        Self {
+            allow_create: false,
+            allow_delete: false,
+            allow_edit: false,
+            allow_read: false,
+            modify_all_records: false,
+            object,
+            view_all_fields: None,
+            view_all_records: false,
+        }
+    }
+    /// Sets `allowCreate`.
+    #[must_use]
+    pub fn with_allow_create(mut self, allow_create: bool) -> Self {
+        self.allow_create = allow_create;
+        self
+    }
+    /// Sets `allowDelete`.
+    #[must_use]
+    pub fn with_allow_delete(mut self, allow_delete: bool) -> Self {
+        self.allow_delete = allow_delete;
+        self
+    }
+    /// Sets `allowEdit`.
+    #[must_use]
+    pub fn with_allow_edit(mut self, allow_edit: bool) -> Self {
+        self.allow_edit = allow_edit;
+        self
+    }
+    /// Sets `allowRead`.
+    #[must_use]
+    pub fn with_allow_read(mut self, allow_read: bool) -> Self {
+        self.allow_read = allow_read;
+        self
+    }
+    /// Sets `modifyAllRecords`.
+    #[must_use]
+    pub fn with_modify_all_records(mut self, modify_all_records: bool) -> Self {
+        self.modify_all_records = modify_all_records;
+        self
+    }
+    /// Sets `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: crate::text::ObjectName) -> Self {
+        self.object = object;
+        self
+    }
+    /// Sets `viewAllFields`.
+    #[must_use]
+    pub fn with_view_all_fields(mut self, view_all_fields: bool) -> Self {
+        self.view_all_fields = Some(view_all_fields);
+        self
+    }
+    /// Sets `viewAllRecords`.
+    #[must_use]
+    pub fn with_view_all_records(mut self, view_all_records: bool) -> Self {
+        self.view_all_records = view_all_records;
+        self
+    }
 }
 /// The descriptor of [`PermissionSetObjectPermissions`].
 pub(crate) static PERMISSION_SET_OBJECT_PERMISSIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2545,6 +3874,29 @@ pub struct PermissionSetRecordTypeVisibility {
     #[serde(rename = "visible", default)]
     pub visible: bool,
 }
+#[cfg(feature = "builders")]
+impl PermissionSetRecordTypeVisibility {
+    /// Returns a `PermissionSetRecordTypeVisibility` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(record_type: impl Into<String>) -> Self {
+        Self {
+            record_type: record_type.into(),
+            visible: false,
+        }
+    }
+    /// Sets `recordType`.
+    #[must_use]
+    pub fn with_record_type(mut self, record_type: impl Into<String>) -> Self {
+        self.record_type = record_type.into();
+        self
+    }
+    /// Sets `visible`.
+    #[must_use]
+    pub fn with_visible(mut self, visible: bool) -> Self {
+        self.visible = visible;
+        self
+    }
+}
 /// The descriptor of [`PermissionSetRecordTypeVisibility`].
 pub(crate) static PERMISSION_SET_RECORD_TYPE_VISIBILITY_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -2590,6 +3942,32 @@ pub struct PermissionSetServicePresenceStatusAccess {
     #[serde(rename = "servicePresenceStatus", default)]
     pub service_presence_status: String,
 }
+#[cfg(feature = "builders")]
+impl PermissionSetServicePresenceStatusAccess {
+    /// Returns a `PermissionSetServicePresenceStatusAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(service_presence_status: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            service_presence_status: service_presence_status.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `servicePresenceStatus`.
+    #[must_use]
+    pub fn with_service_presence_status(
+        mut self,
+        service_presence_status: impl Into<String>,
+    ) -> Self {
+        self.service_presence_status = service_presence_status.into();
+        self
+    }
+}
 /// The descriptor of [`PermissionSetServicePresenceStatusAccess`].
 pub(crate) static PERMISSION_SET_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -2634,6 +4012,29 @@ pub struct PermissionSetTabSetting {
     pub tab: String,
     #[serde(rename = "visibility")]
     pub visibility: PermissionSetTabVisibility,
+}
+#[cfg(feature = "builders")]
+impl PermissionSetTabSetting {
+    /// Returns a `PermissionSetTabSetting` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(tab: impl Into<String>, visibility: PermissionSetTabVisibility) -> Self {
+        Self {
+            tab: tab.into(),
+            visibility,
+        }
+    }
+    /// Sets `tab`.
+    #[must_use]
+    pub fn with_tab(mut self, tab: impl Into<String>) -> Self {
+        self.tab = tab.into();
+        self
+    }
+    /// Sets `visibility`.
+    #[must_use]
+    pub fn with_visibility(mut self, visibility: PermissionSetTabVisibility) -> Self {
+        self.visibility = visibility;
+        self
+    }
 }
 /// The descriptor of [`PermissionSetTabSetting`].
 pub(crate) static PERMISSION_SET_TAB_SETTING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2749,6 +4150,29 @@ pub struct PermissionSetUserPermission {
     pub enabled: bool,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl PermissionSetUserPermission {
+    /// Returns a `PermissionSetUserPermission` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            name: name.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`PermissionSetUserPermission`].
 pub(crate) static PERMISSION_SET_USER_PERMISSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2866,6 +4290,240 @@ pub struct Profile {
     pub user_license: Option<String>,
     #[serde(rename = "userPermissions", default)]
     pub user_permissions: Vec<ProfileUserPermission>,
+}
+#[cfg(feature = "builders")]
+impl Profile {
+    /// Returns a `Profile` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `agentAccesses`.
+    #[must_use]
+    pub fn with_agent_accesses(
+        mut self,
+        agent_accesses: impl IntoIterator<Item = ProfileAgentAccess>,
+    ) -> Self {
+        self.agent_accesses.extend(agent_accesses);
+        self
+    }
+    /// Adds to `applicationVisibilities`.
+    #[must_use]
+    pub fn with_application_visibilities(
+        mut self,
+        application_visibilities: impl IntoIterator<Item = ProfileApplicationVisibility>,
+    ) -> Self {
+        self.application_visibilities
+            .extend(application_visibilities);
+        self
+    }
+    /// Adds to `categoryGroupVisibilities`.
+    #[must_use]
+    pub fn with_category_group_visibilities(
+        mut self,
+        category_group_visibilities: impl IntoIterator<Item = ProfileCategoryGroupVisibility>,
+    ) -> Self {
+        self.category_group_visibilities
+            .extend(category_group_visibilities);
+        self
+    }
+    /// Adds to `classAccesses`.
+    #[must_use]
+    pub fn with_class_accesses(
+        mut self,
+        class_accesses: impl IntoIterator<Item = ProfileApexClassAccess>,
+    ) -> Self {
+        self.class_accesses.extend(class_accesses);
+        self
+    }
+    /// Sets `custom`.
+    #[must_use]
+    pub fn with_custom(mut self, custom: bool) -> Self {
+        self.custom = Some(custom);
+        self
+    }
+    /// Adds to `customMetadataTypeAccesses`.
+    #[must_use]
+    pub fn with_custom_metadata_type_accesses(
+        mut self,
+        custom_metadata_type_accesses: impl IntoIterator<Item = ProfileCustomMetadataTypeAccess>,
+    ) -> Self {
+        self.custom_metadata_type_accesses
+            .extend(custom_metadata_type_accesses);
+        self
+    }
+    /// Adds to `customPermissions`.
+    #[must_use]
+    pub fn with_custom_permissions(
+        mut self,
+        custom_permissions: impl IntoIterator<Item = ProfileCustomPermissions>,
+    ) -> Self {
+        self.custom_permissions.extend(custom_permissions);
+        self
+    }
+    /// Adds to `customSettingAccesses`.
+    #[must_use]
+    pub fn with_custom_setting_accesses(
+        mut self,
+        custom_setting_accesses: impl IntoIterator<Item = ProfileCustomSettingAccess>,
+    ) -> Self {
+        self.custom_setting_accesses.extend(custom_setting_accesses);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `externalDataSourceAccesses`.
+    #[must_use]
+    pub fn with_external_data_source_accesses(
+        mut self,
+        external_data_source_accesses: impl IntoIterator<Item = ProfileExternalDataSourceAccess>,
+    ) -> Self {
+        self.external_data_source_accesses
+            .extend(external_data_source_accesses);
+        self
+    }
+    /// Adds to `fieldPermissions`.
+    #[must_use]
+    pub fn with_field_permissions(
+        mut self,
+        field_permissions: impl IntoIterator<Item = ProfileFieldLevelSecurity>,
+    ) -> Self {
+        self.field_permissions.extend(field_permissions);
+        self
+    }
+    /// Adds to `flowAccesses`.
+    #[must_use]
+    pub fn with_flow_accesses(
+        mut self,
+        flow_accesses: impl IntoIterator<Item = ProfileFlowAccess>,
+    ) -> Self {
+        self.flow_accesses.extend(flow_accesses);
+        self
+    }
+    /// Adds to `genComputingSummaryDefAccesses`.
+    #[must_use]
+    pub fn with_gen_computing_summary_def_accesses(
+        mut self,
+        gen_computing_summary_def_accesses: impl IntoIterator<
+            Item = ProfileGenComputingSummaryDefAccess,
+        >,
+    ) -> Self {
+        self.gen_computing_summary_def_accesses
+            .extend(gen_computing_summary_def_accesses);
+        self
+    }
+    /// Adds to `layoutAssignments`.
+    #[must_use]
+    pub fn with_layout_assignments(
+        mut self,
+        layout_assignments: impl IntoIterator<Item = ProfileLayoutAssignment>,
+    ) -> Self {
+        self.layout_assignments.extend(layout_assignments);
+        self
+    }
+    /// Adds to `loginFlows`.
+    #[must_use]
+    pub fn with_login_flows(mut self, login_flows: impl IntoIterator<Item = LoginFlow>) -> Self {
+        self.login_flows.extend(login_flows);
+        self
+    }
+    /// Sets `loginHours`.
+    #[must_use]
+    pub fn with_login_hours(mut self, login_hours: ProfileLoginHours) -> Self {
+        self.login_hours = Some(login_hours);
+        self
+    }
+    /// Adds to `loginIpRanges`.
+    #[must_use]
+    pub fn with_login_ip_ranges(
+        mut self,
+        login_ip_ranges: impl IntoIterator<Item = ProfileLoginIpRange>,
+    ) -> Self {
+        self.login_ip_ranges.extend(login_ip_ranges);
+        self
+    }
+    /// Adds to `objectPermissions`.
+    #[must_use]
+    pub fn with_object_permissions(
+        mut self,
+        object_permissions: impl IntoIterator<Item = crate::common::ProfileObjectPermissions>,
+    ) -> Self {
+        self.object_permissions.extend(object_permissions);
+        self
+    }
+    /// Adds to `pageAccesses`.
+    #[must_use]
+    pub fn with_page_accesses(
+        mut self,
+        page_accesses: impl IntoIterator<Item = ProfileApexPageAccess>,
+    ) -> Self {
+        self.page_accesses.extend(page_accesses);
+        self
+    }
+    /// Adds to `profileActionOverrides`.
+    #[must_use]
+    pub fn with_profile_action_overrides(
+        mut self,
+        profile_action_overrides: impl IntoIterator<Item = crate::common::ProfileActionOverride>,
+    ) -> Self {
+        self.profile_action_overrides
+            .extend(profile_action_overrides);
+        self
+    }
+    /// Adds to `recordTypeVisibilities`.
+    #[must_use]
+    pub fn with_record_type_visibilities(
+        mut self,
+        record_type_visibilities: impl IntoIterator<Item = ProfileRecordTypeVisibility>,
+    ) -> Self {
+        self.record_type_visibilities
+            .extend(record_type_visibilities);
+        self
+    }
+    /// Adds to `servicePresenceStatusAccesses`.
+    #[must_use]
+    pub fn with_service_presence_status_accesses(
+        mut self,
+        service_presence_status_accesses: impl IntoIterator<Item = ProfileServicePresenceStatusAccess>,
+    ) -> Self {
+        self.service_presence_status_accesses
+            .extend(service_presence_status_accesses);
+        self
+    }
+    /// Adds to `tabVisibilities`.
+    #[must_use]
+    pub fn with_tab_visibilities(
+        mut self,
+        tab_visibilities: impl IntoIterator<Item = ProfileTabVisibility>,
+    ) -> Self {
+        self.tab_visibilities.extend(tab_visibilities);
+        self
+    }
+    /// Sets `userLicense`.
+    #[must_use]
+    pub fn with_user_license(mut self, user_license: impl Into<String>) -> Self {
+        self.user_license = Some(user_license.into());
+        self
+    }
+    /// Adds to `userPermissions`.
+    #[must_use]
+    pub fn with_user_permissions(
+        mut self,
+        user_permissions: impl IntoIterator<Item = ProfileUserPermission>,
+    ) -> Self {
+        self.user_permissions.extend(user_permissions);
+        self
+    }
 }
 /// The descriptor of [`Profile`].
 pub(crate) static PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3187,6 +4845,29 @@ pub struct ProfileAgentAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
 }
+#[cfg(feature = "builders")]
+impl ProfileAgentAccess {
+    /// Returns a `ProfileAgentAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(agent_name: impl Into<String>) -> Self {
+        Self {
+            agent_name: agent_name.into(),
+            enabled: false,
+        }
+    }
+    /// Sets `agentName`.
+    #[must_use]
+    pub fn with_agent_name(mut self, agent_name: impl Into<String>) -> Self {
+        self.agent_name = agent_name.into();
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+}
 /// The descriptor of [`ProfileAgentAccess`].
 pub(crate) static PROFILE_AGENT_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3234,6 +4915,29 @@ pub struct ProfileApexClassAccess {
     pub apex_class: String,
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
+}
+#[cfg(feature = "builders")]
+impl ProfileApexClassAccess {
+    /// Returns a `ProfileApexClassAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(apex_class: impl Into<String>) -> Self {
+        Self {
+            apex_class: apex_class.into(),
+            enabled: false,
+        }
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = apex_class.into();
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
 }
 /// The descriptor of [`ProfileApexClassAccess`].
 pub(crate) static PROFILE_APEX_CLASS_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3284,6 +4988,29 @@ pub struct ProfileApexPageAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
 }
+#[cfg(feature = "builders")]
+impl ProfileApexPageAccess {
+    /// Returns a `ProfileApexPageAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(apex_page: impl Into<String>) -> Self {
+        Self {
+            apex_page: apex_page.into(),
+            enabled: false,
+        }
+    }
+    /// Sets `apexPage`.
+    #[must_use]
+    pub fn with_apex_page(mut self, apex_page: impl Into<String>) -> Self {
+        self.apex_page = apex_page.into();
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+}
 /// The descriptor of [`ProfileApexPageAccess`].
 pub(crate) static PROFILE_APEX_PAGE_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3333,6 +5060,29 @@ pub struct ProfileApiOptions {
     #[serde(rename = "includeUserLicenses", default)]
     pub include_user_licenses: bool,
 }
+#[cfg(feature = "builders")]
+impl ProfileApiOptions {
+    /// Returns a `ProfileApiOptions` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(project: serde_json::Value) -> Self {
+        Self {
+            project,
+            include_user_licenses: false,
+        }
+    }
+    /// Sets `project`.
+    #[must_use]
+    pub fn with_project(mut self, project: serde_json::Value) -> Self {
+        self.project = project;
+        self
+    }
+    /// Sets `includeUserLicenses`.
+    #[must_use]
+    pub fn with_include_user_licenses(mut self, include_user_licenses: bool) -> Self {
+        self.include_user_licenses = include_user_licenses;
+        self
+    }
+}
 /// The descriptor of [`ProfileApiOptions`].
 pub(crate) static PROFILE_API_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3380,6 +5130,36 @@ pub struct ProfileApplicationVisibility {
     pub default: bool,
     #[serde(rename = "visible", default)]
     pub visible: bool,
+}
+#[cfg(feature = "builders")]
+impl ProfileApplicationVisibility {
+    /// Returns a `ProfileApplicationVisibility` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(application: impl Into<String>) -> Self {
+        Self {
+            application: application.into(),
+            default: false,
+            visible: false,
+        }
+    }
+    /// Sets `application`.
+    #[must_use]
+    pub fn with_application(mut self, application: impl Into<String>) -> Self {
+        self.application = application.into();
+        self
+    }
+    /// Sets `default`.
+    #[must_use]
+    pub fn with_default(mut self, default: bool) -> Self {
+        self.default = default;
+        self
+    }
+    /// Sets `visible`.
+    #[must_use]
+    pub fn with_visible(mut self, visible: bool) -> Self {
+        self.visible = visible;
+        self
+    }
 }
 /// The descriptor of [`ProfileApplicationVisibility`].
 pub(crate) static PROFILE_APPLICATION_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3443,6 +5223,43 @@ pub struct ProfileCategoryGroupVisibility {
     #[serde(rename = "visibility")]
     pub visibility: CategoryGroupVisibility,
 }
+#[cfg(feature = "builders")]
+impl ProfileCategoryGroupVisibility {
+    /// Returns a `ProfileCategoryGroupVisibility` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        data_category_group: impl Into<String>,
+        visibility: CategoryGroupVisibility,
+    ) -> Self {
+        Self {
+            data_categories: Vec::new(),
+            data_category_group: data_category_group.into(),
+            visibility,
+        }
+    }
+    /// Adds to `dataCategories`.
+    #[must_use]
+    pub fn with_data_categories(
+        mut self,
+        data_categories: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.data_categories
+            .extend(data_categories.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `dataCategoryGroup`.
+    #[must_use]
+    pub fn with_data_category_group(mut self, data_category_group: impl Into<String>) -> Self {
+        self.data_category_group = data_category_group.into();
+        self
+    }
+    /// Sets `visibility`.
+    #[must_use]
+    pub fn with_visibility(mut self, visibility: CategoryGroupVisibility) -> Self {
+        self.visibility = visibility;
+        self
+    }
+}
 /// The descriptor of [`ProfileCategoryGroupVisibility`].
 pub(crate) static PROFILE_CATEGORY_GROUP_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3503,6 +5320,29 @@ pub struct ProfileCustomMetadataTypeAccess {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl ProfileCustomMetadataTypeAccess {
+    /// Returns a `ProfileCustomMetadataTypeAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            name: name.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`ProfileCustomMetadataTypeAccess`].
 pub(crate) static PROFILE_CUSTOM_METADATA_TYPE_ACCESS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -3547,6 +5387,29 @@ pub struct ProfileCustomPermissions {
     pub enabled: bool,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl ProfileCustomPermissions {
+    /// Returns a `ProfileCustomPermissions` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            name: name.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`ProfileCustomPermissions`].
 pub(crate) static PROFILE_CUSTOM_PERMISSIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3597,6 +5460,29 @@ pub struct ProfileCustomSettingAccess {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl ProfileCustomSettingAccess {
+    /// Returns a `ProfileCustomSettingAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            name: name.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`ProfileCustomSettingAccess`].
 pub(crate) static PROFILE_CUSTOM_SETTING_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3645,6 +5531,29 @@ pub struct ProfileExternalDataSourceAccess {
     pub enabled: bool,
     #[serde(rename = "externalDataSource", default)]
     pub external_data_source: String,
+}
+#[cfg(feature = "builders")]
+impl ProfileExternalDataSourceAccess {
+    /// Returns a `ProfileExternalDataSourceAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(external_data_source: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            external_data_source: external_data_source.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `externalDataSource`.
+    #[must_use]
+    pub fn with_external_data_source(mut self, external_data_source: impl Into<String>) -> Self {
+        self.external_data_source = external_data_source.into();
+        self
+    }
 }
 /// The descriptor of [`ProfileExternalDataSourceAccess`].
 pub(crate) static PROFILE_EXTERNAL_DATA_SOURCE_ACCESS_DESCRIPTOR:
@@ -3704,6 +5613,43 @@ pub struct ProfileFieldLevelSecurity {
         skip_serializing_if = "Option::is_none"
     )]
     pub hidden: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ProfileFieldLevelSecurity {
+    /// Returns a `ProfileFieldLevelSecurity` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(field: crate::text::FieldPath) -> Self {
+        Self {
+            editable: false,
+            field,
+            readable: None,
+            hidden: None,
+        }
+    }
+    /// Sets `editable`.
+    #[must_use]
+    pub fn with_editable(mut self, editable: bool) -> Self {
+        self.editable = editable;
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: crate::text::FieldPath) -> Self {
+        self.field = field;
+        self
+    }
+    /// Sets `readable`.
+    #[must_use]
+    pub fn with_readable(mut self, readable: bool) -> Self {
+        self.readable = Some(readable);
+        self
+    }
+    /// Sets `hidden`.
+    #[must_use]
+    pub fn with_hidden(mut self, hidden: bool) -> Self {
+        self.hidden = Some(hidden);
+        self
+    }
 }
 /// The descriptor of [`ProfileFieldLevelSecurity`].
 pub(crate) static PROFILE_FIELD_LEVEL_SECURITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3776,6 +5722,29 @@ pub struct ProfileFlowAccess {
     #[serde(rename = "flow", default)]
     pub flow: String,
 }
+#[cfg(feature = "builders")]
+impl ProfileFlowAccess {
+    /// Returns a `ProfileFlowAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(flow: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            flow: flow.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `flow`.
+    #[must_use]
+    pub fn with_flow(mut self, flow: impl Into<String>) -> Self {
+        self.flow = flow.into();
+        self
+    }
+}
 /// The descriptor of [`ProfileFlowAccess`].
 pub(crate) static PROFILE_FLOW_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3823,6 +5792,29 @@ pub struct ProfileGenComputingSummaryDefAccess {
     pub config_name: String,
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
+}
+#[cfg(feature = "builders")]
+impl ProfileGenComputingSummaryDefAccess {
+    /// Returns a `ProfileGenComputingSummaryDefAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(config_name: impl Into<String>) -> Self {
+        Self {
+            config_name: config_name.into(),
+            enabled: false,
+        }
+    }
+    /// Sets `configName`.
+    #[must_use]
+    pub fn with_config_name(mut self, config_name: impl Into<String>) -> Self {
+        self.config_name = config_name.into();
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
 }
 /// The descriptor of [`ProfileGenComputingSummaryDefAccess`].
 pub(crate) static PROFILE_GEN_COMPUTING_SUMMARY_DEF_ACCESS_DESCRIPTOR:
@@ -3872,6 +5864,29 @@ pub struct ProfileLayoutAssignment {
         skip_serializing_if = "Option::is_none"
     )]
     pub record_type: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ProfileLayoutAssignment {
+    /// Returns a `ProfileLayoutAssignment` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(layout: impl Into<String>) -> Self {
+        Self {
+            layout: layout.into(),
+            record_type: None,
+        }
+    }
+    /// Sets `layout`.
+    #[must_use]
+    pub fn with_layout(mut self, layout: impl Into<String>) -> Self {
+        self.layout = layout.into();
+        self
+    }
+    /// Sets `recordType`.
+    #[must_use]
+    pub fn with_record_type(mut self, record_type: impl Into<String>) -> Self {
+        self.record_type = Some(record_type.into());
+        self
+    }
 }
 /// The descriptor of [`ProfileLayoutAssignment`].
 pub(crate) static PROFILE_LAYOUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3989,6 +6004,98 @@ pub struct ProfileLoginHours {
         skip_serializing_if = "Option::is_none"
     )]
     pub wednesday_start: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ProfileLoginHours {
+    /// Returns a `ProfileLoginHours` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fridayEnd`.
+    #[must_use]
+    pub fn with_friday_end(mut self, friday_end: impl Into<String>) -> Self {
+        self.friday_end = Some(friday_end.into());
+        self
+    }
+    /// Sets `fridayStart`.
+    #[must_use]
+    pub fn with_friday_start(mut self, friday_start: impl Into<String>) -> Self {
+        self.friday_start = Some(friday_start.into());
+        self
+    }
+    /// Sets `mondayEnd`.
+    #[must_use]
+    pub fn with_monday_end(mut self, monday_end: impl Into<String>) -> Self {
+        self.monday_end = Some(monday_end.into());
+        self
+    }
+    /// Sets `mondayStart`.
+    #[must_use]
+    pub fn with_monday_start(mut self, monday_start: impl Into<String>) -> Self {
+        self.monday_start = Some(monday_start.into());
+        self
+    }
+    /// Sets `saturdayEnd`.
+    #[must_use]
+    pub fn with_saturday_end(mut self, saturday_end: impl Into<String>) -> Self {
+        self.saturday_end = Some(saturday_end.into());
+        self
+    }
+    /// Sets `saturdayStart`.
+    #[must_use]
+    pub fn with_saturday_start(mut self, saturday_start: impl Into<String>) -> Self {
+        self.saturday_start = Some(saturday_start.into());
+        self
+    }
+    /// Sets `sundayEnd`.
+    #[must_use]
+    pub fn with_sunday_end(mut self, sunday_end: impl Into<String>) -> Self {
+        self.sunday_end = Some(sunday_end.into());
+        self
+    }
+    /// Sets `sundayStart`.
+    #[must_use]
+    pub fn with_sunday_start(mut self, sunday_start: impl Into<String>) -> Self {
+        self.sunday_start = Some(sunday_start.into());
+        self
+    }
+    /// Sets `thursdayEnd`.
+    #[must_use]
+    pub fn with_thursday_end(mut self, thursday_end: impl Into<String>) -> Self {
+        self.thursday_end = Some(thursday_end.into());
+        self
+    }
+    /// Sets `thursdayStart`.
+    #[must_use]
+    pub fn with_thursday_start(mut self, thursday_start: impl Into<String>) -> Self {
+        self.thursday_start = Some(thursday_start.into());
+        self
+    }
+    /// Sets `tuesdayEnd`.
+    #[must_use]
+    pub fn with_tuesday_end(mut self, tuesday_end: impl Into<String>) -> Self {
+        self.tuesday_end = Some(tuesday_end.into());
+        self
+    }
+    /// Sets `tuesdayStart`.
+    #[must_use]
+    pub fn with_tuesday_start(mut self, tuesday_start: impl Into<String>) -> Self {
+        self.tuesday_start = Some(tuesday_start.into());
+        self
+    }
+    /// Sets `wednesdayEnd`.
+    #[must_use]
+    pub fn with_wednesday_end(mut self, wednesday_end: impl Into<String>) -> Self {
+        self.wednesday_end = Some(wednesday_end.into());
+        self
+    }
+    /// Sets `wednesdayStart`.
+    #[must_use]
+    pub fn with_wednesday_start(mut self, wednesday_start: impl Into<String>) -> Self {
+        self.wednesday_start = Some(wednesday_start.into());
+        self
+    }
 }
 /// The descriptor of [`ProfileLoginHours`].
 pub(crate) static PROFILE_LOGIN_HOURS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4176,6 +6283,36 @@ pub struct ProfileLoginIpRange {
     #[serde(rename = "startAddress", default)]
     pub start_address: String,
 }
+#[cfg(feature = "builders")]
+impl ProfileLoginIpRange {
+    /// Returns a `ProfileLoginIpRange` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(end_address: impl Into<String>, start_address: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            end_address: end_address.into(),
+            start_address: start_address.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `endAddress`.
+    #[must_use]
+    pub fn with_end_address(mut self, end_address: impl Into<String>) -> Self {
+        self.end_address = end_address.into();
+        self
+    }
+    /// Sets `startAddress`.
+    #[must_use]
+    pub fn with_start_address(mut self, start_address: impl Into<String>) -> Self {
+        self.start_address = start_address.into();
+        self
+    }
+}
 /// The descriptor of [`ProfileLoginIpRange`].
 pub(crate) static PROFILE_LOGIN_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4280,6 +6417,114 @@ pub struct ProfilePasswordPolicy {
     pub password_question: i32,
     #[serde(rename = "profile", default, skip_serializing_if = "Option::is_none")]
     pub profile: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ProfilePasswordPolicy {
+    /// Returns a `ProfilePasswordPolicy` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        lockout_interval: i32,
+        max_login_attempts: i32,
+        minimum_password_length: i32,
+        password_complexity: i32,
+        password_expiration: i32,
+        password_history: i32,
+        password_question: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            forgot_password_redirect: None,
+            is_disabled: None,
+            lockout_interval,
+            max_login_attempts,
+            minimum_password_length,
+            minimum_password_lifetime: None,
+            obscure: None,
+            password_complexity,
+            password_expiration,
+            password_history,
+            password_question,
+            profile: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `forgotPasswordRedirect`.
+    #[must_use]
+    pub fn with_forgot_password_redirect(mut self, forgot_password_redirect: bool) -> Self {
+        self.forgot_password_redirect = Some(forgot_password_redirect);
+        self
+    }
+    /// Sets `isDisabled`.
+    #[must_use]
+    pub fn with_is_disabled(mut self, is_disabled: bool) -> Self {
+        self.is_disabled = Some(is_disabled);
+        self
+    }
+    /// Sets `lockoutInterval`.
+    #[must_use]
+    pub fn with_lockout_interval(mut self, lockout_interval: i32) -> Self {
+        self.lockout_interval = lockout_interval;
+        self
+    }
+    /// Sets `maxLoginAttempts`.
+    #[must_use]
+    pub fn with_max_login_attempts(mut self, max_login_attempts: i32) -> Self {
+        self.max_login_attempts = max_login_attempts;
+        self
+    }
+    /// Sets `minimumPasswordLength`.
+    #[must_use]
+    pub fn with_minimum_password_length(mut self, minimum_password_length: i32) -> Self {
+        self.minimum_password_length = minimum_password_length;
+        self
+    }
+    /// Sets `minimumPasswordLifetime`.
+    #[must_use]
+    pub fn with_minimum_password_lifetime(mut self, minimum_password_lifetime: bool) -> Self {
+        self.minimum_password_lifetime = Some(minimum_password_lifetime);
+        self
+    }
+    /// Sets `obscure`.
+    #[must_use]
+    pub fn with_obscure(mut self, obscure: bool) -> Self {
+        self.obscure = Some(obscure);
+        self
+    }
+    /// Sets `passwordComplexity`.
+    #[must_use]
+    pub fn with_password_complexity(mut self, password_complexity: i32) -> Self {
+        self.password_complexity = password_complexity;
+        self
+    }
+    /// Sets `passwordExpiration`.
+    #[must_use]
+    pub fn with_password_expiration(mut self, password_expiration: i32) -> Self {
+        self.password_expiration = password_expiration;
+        self
+    }
+    /// Sets `passwordHistory`.
+    #[must_use]
+    pub fn with_password_history(mut self, password_history: i32) -> Self {
+        self.password_history = password_history;
+        self
+    }
+    /// Sets `passwordQuestion`.
+    #[must_use]
+    pub fn with_password_question(mut self, password_question: i32) -> Self {
+        self.password_question = password_question;
+        self
+    }
+    /// Sets `profile`.
+    #[must_use]
+    pub fn with_profile(mut self, profile: impl Into<String>) -> Self {
+        self.profile = Some(profile.into());
+        self
+    }
 }
 /// The descriptor of [`ProfilePasswordPolicy`].
 pub(crate) static PROFILE_PASSWORD_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4454,6 +6699,43 @@ pub struct ProfileRecordTypeVisibility {
     #[serde(rename = "visible", default)]
     pub visible: bool,
 }
+#[cfg(feature = "builders")]
+impl ProfileRecordTypeVisibility {
+    /// Returns a `ProfileRecordTypeVisibility` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(record_type: impl Into<String>) -> Self {
+        Self {
+            default: false,
+            person_account_default: None,
+            record_type: record_type.into(),
+            visible: false,
+        }
+    }
+    /// Sets `default`.
+    #[must_use]
+    pub fn with_default(mut self, default: bool) -> Self {
+        self.default = default;
+        self
+    }
+    /// Sets `personAccountDefault`.
+    #[must_use]
+    pub fn with_person_account_default(mut self, person_account_default: bool) -> Self {
+        self.person_account_default = Some(person_account_default);
+        self
+    }
+    /// Sets `recordType`.
+    #[must_use]
+    pub fn with_record_type(mut self, record_type: impl Into<String>) -> Self {
+        self.record_type = record_type.into();
+        self
+    }
+    /// Sets `visible`.
+    #[must_use]
+    pub fn with_visible(mut self, visible: bool) -> Self {
+        self.visible = visible;
+        self
+    }
+}
 /// The descriptor of [`ProfileRecordTypeVisibility`].
 pub(crate) static PROFILE_RECORD_TYPE_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4525,6 +6807,32 @@ pub struct ProfileServicePresenceStatusAccess {
     #[serde(rename = "servicePresenceStatus", default)]
     pub service_presence_status: String,
 }
+#[cfg(feature = "builders")]
+impl ProfileServicePresenceStatusAccess {
+    /// Returns a `ProfileServicePresenceStatusAccess` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(service_presence_status: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            service_presence_status: service_presence_status.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `servicePresenceStatus`.
+    #[must_use]
+    pub fn with_service_presence_status(
+        mut self,
+        service_presence_status: impl Into<String>,
+    ) -> Self {
+        self.service_presence_status = service_presence_status.into();
+        self
+    }
+}
 /// The descriptor of [`ProfileServicePresenceStatusAccess`].
 pub(crate) static PROFILE_SERVICE_PRESENCE_STATUS_ACCESS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -4589,6 +6897,77 @@ pub struct ProfileSessionSetting {
     pub session_timeout: i32,
     #[serde(rename = "sessionTimeoutWarning", default)]
     pub session_timeout_warning: bool,
+}
+#[cfg(feature = "builders")]
+impl ProfileSessionSetting {
+    /// Returns a `ProfileSessionSetting` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(session_timeout: i32) -> Self {
+        Self {
+            full_name: None,
+            external_community_user_identity_verif: false,
+            force_logout: false,
+            profile: None,
+            required_session_level: None,
+            session_persistence: false,
+            session_timeout,
+            session_timeout_warning: false,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `externalCommunityUserIdentityVerif`.
+    #[must_use]
+    pub fn with_external_community_user_identity_verif(
+        mut self,
+        external_community_user_identity_verif: bool,
+    ) -> Self {
+        self.external_community_user_identity_verif = external_community_user_identity_verif;
+        self
+    }
+    /// Sets `forceLogout`.
+    #[must_use]
+    pub fn with_force_logout(mut self, force_logout: bool) -> Self {
+        self.force_logout = force_logout;
+        self
+    }
+    /// Sets `profile`.
+    #[must_use]
+    pub fn with_profile(mut self, profile: impl Into<String>) -> Self {
+        self.profile = Some(profile.into());
+        self
+    }
+    /// Sets `requiredSessionLevel`.
+    #[must_use]
+    pub fn with_required_session_level(
+        mut self,
+        required_session_level: crate::common::SessionSecurityLevel,
+    ) -> Self {
+        self.required_session_level = Some(required_session_level);
+        self
+    }
+    /// Sets `sessionPersistence`.
+    #[must_use]
+    pub fn with_session_persistence(mut self, session_persistence: bool) -> Self {
+        self.session_persistence = session_persistence;
+        self
+    }
+    /// Sets `sessionTimeout`.
+    #[must_use]
+    pub fn with_session_timeout(mut self, session_timeout: i32) -> Self {
+        self.session_timeout = session_timeout;
+        self
+    }
+    /// Sets `sessionTimeoutWarning`.
+    #[must_use]
+    pub fn with_session_timeout_warning(mut self, session_timeout_warning: bool) -> Self {
+        self.session_timeout_warning = session_timeout_warning;
+        self
+    }
 }
 /// The descriptor of [`ProfileSessionSetting`].
 pub(crate) static PROFILE_SESSION_SETTING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4711,6 +7090,29 @@ pub struct ProfileTabVisibility {
     #[serde(rename = "visibility")]
     pub visibility: TabVisibility,
 }
+#[cfg(feature = "builders")]
+impl ProfileTabVisibility {
+    /// Returns a `ProfileTabVisibility` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(tab: impl Into<String>, visibility: TabVisibility) -> Self {
+        Self {
+            tab: tab.into(),
+            visibility,
+        }
+    }
+    /// Sets `tab`.
+    #[must_use]
+    pub fn with_tab(mut self, tab: impl Into<String>) -> Self {
+        self.tab = tab.into();
+        self
+    }
+    /// Sets `visibility`.
+    #[must_use]
+    pub fn with_visibility(mut self, visibility: TabVisibility) -> Self {
+        self.visibility = visibility;
+        self
+    }
+}
 /// The descriptor of [`ProfileTabVisibility`].
 pub(crate) static PROFILE_TAB_VISIBILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4759,6 +7161,29 @@ pub struct ProfileUserPermission {
     pub enabled: bool,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl ProfileUserPermission {
+    /// Returns a `ProfileUserPermission` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            enabled: false,
+            name: name.into(),
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`ProfileUserPermission`].
 pub(crate) static PROFILE_USER_PERMISSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4901,6 +7326,94 @@ pub struct RestrictionRule {
     pub user_criteria: Option<String>,
     #[serde(rename = "version", default)]
     pub version: i32,
+}
+#[cfg(feature = "builders")]
+impl RestrictionRule {
+    /// Returns a `RestrictionRule` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        enforcement_type: crate::common::EnforcementType,
+        master_label: impl Into<String>,
+        record_filter: impl Into<String>,
+        target_entity: impl Into<String>,
+        version: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            active: false,
+            dataspace_scope: None,
+            description: None,
+            enforcement_type,
+            master_label: master_label.into(),
+            record_filter: record_filter.into(),
+            target_entity: target_entity.into(),
+            user_criteria: None,
+            version,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `dataspaceScope`.
+    #[must_use]
+    pub fn with_dataspace_scope(mut self, dataspace_scope: impl Into<String>) -> Self {
+        self.dataspace_scope = Some(dataspace_scope.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `enforcementType`.
+    #[must_use]
+    pub fn with_enforcement_type(
+        mut self,
+        enforcement_type: crate::common::EnforcementType,
+    ) -> Self {
+        self.enforcement_type = enforcement_type;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `recordFilter`.
+    #[must_use]
+    pub fn with_record_filter(mut self, record_filter: impl Into<String>) -> Self {
+        self.record_filter = record_filter.into();
+        self
+    }
+    /// Sets `targetEntity`.
+    #[must_use]
+    pub fn with_target_entity(mut self, target_entity: impl Into<String>) -> Self {
+        self.target_entity = target_entity.into();
+        self
+    }
+    /// Sets `userCriteria`.
+    #[must_use]
+    pub fn with_user_criteria(mut self, user_criteria: impl Into<String>) -> Self {
+        self.user_criteria = Some(user_criteria.into());
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: i32) -> Self {
+        self.version = version;
+        self
+    }
 }
 /// The descriptor of [`RestrictionRule`].
 pub(crate) static RESTRICTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5084,6 +7597,74 @@ pub struct Role {
     )]
     pub parent_role: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl Role {
+    /// Returns a `Role` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            case_access_level: None,
+            contact_access_level: None,
+            description: None,
+            may_forecast_manager_share: None,
+            name: name.into(),
+            opportunity_access_level: None,
+            parent_role: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `caseAccessLevel`.
+    #[must_use]
+    pub fn with_case_access_level(mut self, case_access_level: impl Into<String>) -> Self {
+        self.case_access_level = Some(case_access_level.into());
+        self
+    }
+    /// Sets `contactAccessLevel`.
+    #[must_use]
+    pub fn with_contact_access_level(mut self, contact_access_level: impl Into<String>) -> Self {
+        self.contact_access_level = Some(contact_access_level.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `mayForecastManagerShare`.
+    #[must_use]
+    pub fn with_may_forecast_manager_share(mut self, may_forecast_manager_share: bool) -> Self {
+        self.may_forecast_manager_share = Some(may_forecast_manager_share);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `opportunityAccessLevel`.
+    #[must_use]
+    pub fn with_opportunity_access_level(
+        mut self,
+        opportunity_access_level: impl Into<String>,
+    ) -> Self {
+        self.opportunity_access_level = Some(opportunity_access_level.into());
+        self
+    }
+    /// Sets `parentRole`.
+    #[must_use]
+    pub fn with_parent_role(mut self, parent_role: impl Into<String>) -> Self {
+        self.parent_role = Some(parent_role.into());
+        self
+    }
+}
 /// The descriptor of [`Role`].
 pub(crate) static ROLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5225,6 +7806,61 @@ pub struct SharingBaseRule {
     #[serde(rename = "sharedTo", default)]
     pub shared_to: crate::common::SharedTo,
 }
+#[cfg(feature = "builders")]
+impl SharingBaseRule {
+    /// Returns a `SharingBaseRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        access_level: impl Into<String>,
+        label: impl Into<String>,
+        shared_to: crate::common::SharedTo,
+    ) -> Self {
+        Self {
+            full_name: None,
+            access_level: access_level.into(),
+            account_settings: None,
+            description: None,
+            label: label.into(),
+            shared_to,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessLevel`.
+    #[must_use]
+    pub fn with_access_level(mut self, access_level: impl Into<String>) -> Self {
+        self.access_level = access_level.into();
+        self
+    }
+    /// Sets `accountSettings`.
+    #[must_use]
+    pub fn with_account_settings(mut self, account_settings: AccountSharingRuleSettings) -> Self {
+        self.account_settings = Some(account_settings);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `sharedTo`.
+    #[must_use]
+    pub fn with_shared_to(mut self, shared_to: crate::common::SharedTo) -> Self {
+        self.shared_to = shared_to;
+        self
+    }
+}
 /// The descriptor of [`SharingBaseRule`].
 pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5344,6 +7980,85 @@ pub struct SharingCriteriaRule {
     pub criteria_items: Vec<crate::common::FilterItem>,
     #[serde(rename = "includeRecordsOwnedByAll", default)]
     pub include_records_owned_by_all: bool,
+}
+#[cfg(feature = "builders")]
+impl SharingCriteriaRule {
+    /// Returns a `SharingCriteriaRule` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        access_level: impl Into<String>,
+        label: impl Into<String>,
+        shared_to: crate::common::SharedTo,
+    ) -> Self {
+        Self {
+            full_name: None,
+            access_level: access_level.into(),
+            account_settings: None,
+            description: None,
+            label: label.into(),
+            shared_to,
+            boolean_filter: None,
+            criteria_items: Vec::new(),
+            include_records_owned_by_all: false,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessLevel`.
+    #[must_use]
+    pub fn with_access_level(mut self, access_level: impl Into<String>) -> Self {
+        self.access_level = access_level.into();
+        self
+    }
+    /// Sets `accountSettings`.
+    #[must_use]
+    pub fn with_account_settings(mut self, account_settings: AccountSharingRuleSettings) -> Self {
+        self.account_settings = Some(account_settings);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `sharedTo`.
+    #[must_use]
+    pub fn with_shared_to(mut self, shared_to: crate::common::SharedTo) -> Self {
+        self.shared_to = shared_to;
+        self
+    }
+    /// Sets `booleanFilter`.
+    #[must_use]
+    pub fn with_boolean_filter(mut self, boolean_filter: impl Into<String>) -> Self {
+        self.boolean_filter = Some(boolean_filter.into());
+        self
+    }
+    /// Adds to `criteriaItems`.
+    #[must_use]
+    pub fn with_criteria_items(
+        mut self,
+        criteria_items: impl IntoIterator<Item = crate::common::FilterItem>,
+    ) -> Self {
+        self.criteria_items.extend(criteria_items);
+        self
+    }
+    /// Sets `includeRecordsOwnedByAll`.
+    #[must_use]
+    pub fn with_include_records_owned_by_all(mut self, include_records_owned_by_all: bool) -> Self {
+        self.include_records_owned_by_all = include_records_owned_by_all;
+        self
+    }
 }
 /// The descriptor of [`SharingCriteriaRule`].
 pub(crate) static SHARING_CRITERIA_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5505,6 +8220,85 @@ pub struct SharingGuestRule {
     #[serde(rename = "includeHVUOwnedRecords", default)]
     pub include_hvu_owned_records: bool,
 }
+#[cfg(feature = "builders")]
+impl SharingGuestRule {
+    /// Returns a `SharingGuestRule` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        access_level: impl Into<String>,
+        label: impl Into<String>,
+        shared_to: crate::common::SharedTo,
+    ) -> Self {
+        Self {
+            full_name: None,
+            access_level: access_level.into(),
+            account_settings: None,
+            description: None,
+            label: label.into(),
+            shared_to,
+            boolean_filter: None,
+            criteria_items: Vec::new(),
+            include_hvu_owned_records: false,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessLevel`.
+    #[must_use]
+    pub fn with_access_level(mut self, access_level: impl Into<String>) -> Self {
+        self.access_level = access_level.into();
+        self
+    }
+    /// Sets `accountSettings`.
+    #[must_use]
+    pub fn with_account_settings(mut self, account_settings: AccountSharingRuleSettings) -> Self {
+        self.account_settings = Some(account_settings);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `sharedTo`.
+    #[must_use]
+    pub fn with_shared_to(mut self, shared_to: crate::common::SharedTo) -> Self {
+        self.shared_to = shared_to;
+        self
+    }
+    /// Sets `booleanFilter`.
+    #[must_use]
+    pub fn with_boolean_filter(mut self, boolean_filter: impl Into<String>) -> Self {
+        self.boolean_filter = Some(boolean_filter.into());
+        self
+    }
+    /// Adds to `criteriaItems`.
+    #[must_use]
+    pub fn with_criteria_items(
+        mut self,
+        criteria_items: impl IntoIterator<Item = crate::common::FilterItem>,
+    ) -> Self {
+        self.criteria_items.extend(criteria_items);
+        self
+    }
+    /// Sets `includeHVUOwnedRecords`.
+    #[must_use]
+    pub fn with_include_hvu_owned_records(mut self, include_hvu_owned_records: bool) -> Self {
+        self.include_hvu_owned_records = include_hvu_owned_records;
+        self
+    }
+}
 /// The descriptor of [`SharingGuestRule`].
 pub(crate) static SHARING_GUEST_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5656,6 +8450,69 @@ pub struct SharingOwnerRule {
     #[serde(rename = "sharedFrom", default)]
     pub shared_from: crate::common::SharedTo,
 }
+#[cfg(feature = "builders")]
+impl SharingOwnerRule {
+    /// Returns a `SharingOwnerRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        access_level: impl Into<String>,
+        label: impl Into<String>,
+        shared_to: crate::common::SharedTo,
+        shared_from: crate::common::SharedTo,
+    ) -> Self {
+        Self {
+            full_name: None,
+            access_level: access_level.into(),
+            account_settings: None,
+            description: None,
+            label: label.into(),
+            shared_to,
+            shared_from,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessLevel`.
+    #[must_use]
+    pub fn with_access_level(mut self, access_level: impl Into<String>) -> Self {
+        self.access_level = access_level.into();
+        self
+    }
+    /// Sets `accountSettings`.
+    #[must_use]
+    pub fn with_account_settings(mut self, account_settings: AccountSharingRuleSettings) -> Self {
+        self.account_settings = Some(account_settings);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `sharedTo`.
+    #[must_use]
+    pub fn with_shared_to(mut self, shared_to: crate::common::SharedTo) -> Self {
+        self.shared_to = shared_to;
+        self
+    }
+    /// Sets `sharedFrom`.
+    #[must_use]
+    pub fn with_shared_from(mut self, shared_from: crate::common::SharedTo) -> Self {
+        self.shared_from = shared_from;
+        self
+    }
+}
 /// The descriptor of [`SharingOwnerRule`].
 pub(crate) static SHARING_OWNER_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5776,6 +8633,56 @@ pub struct SharingRules {
     #[serde(rename = "sharingTerritoryRules", default)]
     pub sharing_territory_rules: Vec<SharingTerritoryRule>,
 }
+#[cfg(feature = "builders")]
+impl SharingRules {
+    /// Returns a `SharingRules` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `sharingCriteriaRules`.
+    #[must_use]
+    pub fn with_sharing_criteria_rules(
+        mut self,
+        sharing_criteria_rules: impl IntoIterator<Item = SharingCriteriaRule>,
+    ) -> Self {
+        self.sharing_criteria_rules.extend(sharing_criteria_rules);
+        self
+    }
+    /// Adds to `sharingGuestRules`.
+    #[must_use]
+    pub fn with_sharing_guest_rules(
+        mut self,
+        sharing_guest_rules: impl IntoIterator<Item = SharingGuestRule>,
+    ) -> Self {
+        self.sharing_guest_rules.extend(sharing_guest_rules);
+        self
+    }
+    /// Adds to `sharingOwnerRules`.
+    #[must_use]
+    pub fn with_sharing_owner_rules(
+        mut self,
+        sharing_owner_rules: impl IntoIterator<Item = SharingOwnerRule>,
+    ) -> Self {
+        self.sharing_owner_rules.extend(sharing_owner_rules);
+        self
+    }
+    /// Adds to `sharingTerritoryRules`.
+    #[must_use]
+    pub fn with_sharing_territory_rules(
+        mut self,
+        sharing_territory_rules: impl IntoIterator<Item = SharingTerritoryRule>,
+    ) -> Self {
+        self.sharing_territory_rules.extend(sharing_territory_rules);
+        self
+    }
+}
 /// The descriptor of [`SharingRules`].
 pub(crate) static SHARING_RULES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5891,6 +8798,60 @@ pub struct SharingSet {
     pub name: String,
     #[serde(rename = "profiles", default)]
     pub profiles: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl SharingSet {
+    /// Returns a `SharingSet` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            access_mappings: Vec::new(),
+            description: None,
+            enrichments: None,
+            name: name.into(),
+            profiles: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `accessMappings`.
+    #[must_use]
+    pub fn with_access_mappings(
+        mut self,
+        access_mappings: impl IntoIterator<Item = AccessMapping>,
+    ) -> Self {
+        self.access_mappings.extend(access_mappings);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `enrichments`.
+    #[must_use]
+    pub fn with_enrichments(mut self, enrichments: crate::common::MetadataEnrichments) -> Self {
+        self.enrichments = Some(enrichments);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `profiles`.
+    #[must_use]
+    pub fn with_profiles(mut self, profiles: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.profiles.extend(profiles.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`SharingSet`].
 pub(crate) static SHARING_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6009,6 +8970,69 @@ pub struct SharingTerritoryRule {
     pub shared_to: crate::common::SharedTo,
     #[serde(rename = "sharedFrom", default)]
     pub shared_from: crate::common::SharedTo,
+}
+#[cfg(feature = "builders")]
+impl SharingTerritoryRule {
+    /// Returns a `SharingTerritoryRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        access_level: impl Into<String>,
+        label: impl Into<String>,
+        shared_to: crate::common::SharedTo,
+        shared_from: crate::common::SharedTo,
+    ) -> Self {
+        Self {
+            full_name: None,
+            access_level: access_level.into(),
+            account_settings: None,
+            description: None,
+            label: label.into(),
+            shared_to,
+            shared_from,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessLevel`.
+    #[must_use]
+    pub fn with_access_level(mut self, access_level: impl Into<String>) -> Self {
+        self.access_level = access_level.into();
+        self
+    }
+    /// Sets `accountSettings`.
+    #[must_use]
+    pub fn with_account_settings(mut self, account_settings: AccountSharingRuleSettings) -> Self {
+        self.account_settings = Some(account_settings);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `sharedTo`.
+    #[must_use]
+    pub fn with_shared_to(mut self, shared_to: crate::common::SharedTo) -> Self {
+        self.shared_to = shared_to;
+        self
+    }
+    /// Sets `sharedFrom`.
+    #[must_use]
+    pub fn with_shared_from(mut self, shared_from: crate::common::SharedTo) -> Self {
+        self.shared_from = shared_from;
+        self
+    }
 }
 /// The descriptor of [`SharingTerritoryRule`].
 pub(crate) static SHARING_TERRITORY_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

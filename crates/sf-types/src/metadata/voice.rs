@@ -219,6 +219,84 @@ pub struct VoceEngmtMediaLblObjAsgnt {
     #[serde(rename = "voiceEngagementMediaUsage", default)]
     pub voice_engagement_media_usage: String,
 }
+#[cfg(feature = "builders")]
+impl VoceEngmtMediaLblObjAsgnt {
+    /// Returns a `VoceEngmtMediaLblObjAsgnt` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        reference_workflow_type: ReferenceWorkflowType,
+        voice_engagement_media_usage: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            id: None,
+            master_label: master_label.into(),
+            reference_object: None,
+            reference_page_url: None,
+            reference_workflow_name: None,
+            reference_workflow_type,
+            voice_engagement_media_usage: voice_engagement_media_usage.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `referenceObject`.
+    #[must_use]
+    pub fn with_reference_object(mut self, reference_object: impl Into<String>) -> Self {
+        self.reference_object = Some(reference_object.into());
+        self
+    }
+    /// Sets `referencePageUrl`.
+    #[must_use]
+    pub fn with_reference_page_url(mut self, reference_page_url: impl Into<String>) -> Self {
+        self.reference_page_url = Some(reference_page_url.into());
+        self
+    }
+    /// Sets `referenceWorkflowName`.
+    #[must_use]
+    pub fn with_reference_workflow_name(
+        mut self,
+        reference_workflow_name: impl Into<String>,
+    ) -> Self {
+        self.reference_workflow_name = Some(reference_workflow_name.into());
+        self
+    }
+    /// Sets `referenceWorkflowType`.
+    #[must_use]
+    pub fn with_reference_workflow_type(
+        mut self,
+        reference_workflow_type: ReferenceWorkflowType,
+    ) -> Self {
+        self.reference_workflow_type = reference_workflow_type;
+        self
+    }
+    /// Sets `voiceEngagementMediaUsage`.
+    #[must_use]
+    pub fn with_voice_engagement_media_usage(
+        mut self,
+        voice_engagement_media_usage: impl Into<String>,
+    ) -> Self {
+        self.voice_engagement_media_usage = voice_engagement_media_usage.into();
+        self
+    }
+}
 /// The descriptor of [`VoceEngmtMediaLblObjAsgnt`].
 pub(crate) static VOCE_ENGMT_MEDIA_LBL_OBJ_ASGNT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -374,6 +452,68 @@ pub struct VoiceEngagementMediaFile {
     )]
     pub upload_status: Option<UploadStatus>,
 }
+#[cfg(feature = "builders")]
+impl VoiceEngagementMediaFile {
+    /// Returns a `VoiceEngagementMediaFile` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `contentAssetId`.
+    #[must_use]
+    pub fn with_content_asset_id(mut self, content_asset_id: impl Into<String>) -> Self {
+        self.content_asset_id = Some(content_asset_id.into());
+        self
+    }
+    /// Sets `fileName`.
+    #[must_use]
+    pub fn with_file_name(mut self, file_name: impl Into<String>) -> Self {
+        self.file_name = Some(file_name.into());
+        self
+    }
+    /// Sets `fileUrl`.
+    #[must_use]
+    pub fn with_file_url(mut self, file_url: impl Into<String>) -> Self {
+        self.file_url = Some(file_url.into());
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `isCustom`.
+    #[must_use]
+    pub fn with_is_custom(mut self, is_custom: bool) -> Self {
+        self.is_custom = Some(is_custom);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = Some(message.into());
+        self
+    }
+    /// Sets `uploadStatus`.
+    #[must_use]
+    pub fn with_upload_status(mut self, upload_status: UploadStatus) -> Self {
+        self.upload_status = Some(upload_status);
+        self
+    }
+}
 /// The descriptor of [`VoiceEngagementMediaFile`].
 pub(crate) static VOICE_ENGAGEMENT_MEDIA_FILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -516,6 +656,38 @@ pub struct VoiceEngagementMediaUsage {
     #[serde(rename = "mediaName", default, skip_serializing_if = "Option::is_none")]
     pub media_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl VoiceEngagementMediaUsage {
+    /// Returns a `VoiceEngagementMediaUsage` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `mediaName`.
+    #[must_use]
+    pub fn with_media_name(mut self, media_name: impl Into<String>) -> Self {
+        self.media_name = Some(media_name.into());
+        self
+    }
+}
 /// The descriptor of [`VoiceEngagementMediaUsage`].
 pub(crate) static VOICE_ENGAGEMENT_MEDIA_USAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -633,6 +805,68 @@ pub struct VoiceEngmtMediaFileAsgnt {
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_engagement_media_usage: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl VoiceEngmtMediaFileAsgnt {
+    /// Returns a `VoiceEngmtMediaFileAsgnt` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `assignmentType`.
+    #[must_use]
+    pub fn with_assignment_type(mut self, assignment_type: AssignmentType) -> Self {
+        self.assignment_type = Some(assignment_type);
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isDefault`.
+    #[must_use]
+    pub fn with_is_default(mut self, is_default: bool) -> Self {
+        self.is_default = Some(is_default);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `voiceEngagementMediaFile`.
+    #[must_use]
+    pub fn with_voice_engagement_media_file(
+        mut self,
+        voice_engagement_media_file: impl Into<String>,
+    ) -> Self {
+        self.voice_engagement_media_file = Some(voice_engagement_media_file.into());
+        self
+    }
+    /// Sets `voiceEngagementMediaUsage`.
+    #[must_use]
+    pub fn with_voice_engagement_media_usage(
+        mut self,
+        voice_engagement_media_usage: impl Into<String>,
+    ) -> Self {
+        self.voice_engagement_media_usage = Some(voice_engagement_media_usage.into());
+        self
+    }
 }
 /// The descriptor of [`VoiceEngmtMediaFileAsgnt`].
 pub(crate) static VOICE_ENGMT_MEDIA_FILE_ASGNT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -766,6 +1000,36 @@ pub struct VoiceWorkflowDefinition {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl VoiceWorkflowDefinition {
+    /// Returns a `VoiceWorkflowDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`VoiceWorkflowDefinition`].
 pub(crate) static VOICE_WORKFLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -854,6 +1118,88 @@ pub struct VoiceWorkflowVersion {
     pub status: String,
     #[serde(rename = "versionNumber", default)]
     pub version_number: i32,
+}
+#[cfg(feature = "builders")]
+impl VoiceWorkflowVersion {
+    /// Returns a `VoiceWorkflowVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        metadata_json: impl Into<String>,
+        metadata_schema_version: impl Into<String>,
+        process_type: impl Into<String>,
+        status: impl Into<String>,
+        version_number: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            master_label: master_label.into(),
+            metadata_json: metadata_json.into(),
+            metadata_schema_version: metadata_schema_version.into(),
+            process_type: process_type.into(),
+            run_in_mode: None,
+            status: status.into(),
+            version_number,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `metadataJson`.
+    #[must_use]
+    pub fn with_metadata_json(mut self, metadata_json: impl Into<String>) -> Self {
+        self.metadata_json = metadata_json.into();
+        self
+    }
+    /// Sets `metadataSchemaVersion`.
+    #[must_use]
+    pub fn with_metadata_schema_version(
+        mut self,
+        metadata_schema_version: impl Into<String>,
+    ) -> Self {
+        self.metadata_schema_version = metadata_schema_version.into();
+        self
+    }
+    /// Sets `processType`.
+    #[must_use]
+    pub fn with_process_type(mut self, process_type: impl Into<String>) -> Self {
+        self.process_type = process_type.into();
+        self
+    }
+    /// Sets `runInMode`.
+    #[must_use]
+    pub fn with_run_in_mode(mut self, run_in_mode: impl Into<String>) -> Self {
+        self.run_in_mode = Some(run_in_mode.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: i32) -> Self {
+        self.version_number = version_number;
+        self
+    }
 }
 /// The descriptor of [`VoiceWorkflowVersion`].
 pub(crate) static VOICE_WORKFLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

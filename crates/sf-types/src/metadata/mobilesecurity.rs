@@ -43,6 +43,104 @@ pub struct MobSecurityCertPinConfig {
     #[serde(rename = "type")]
     pub r#type: MobileSecurityCertPinType,
 }
+#[cfg(feature = "builders")]
+impl MobSecurityCertPinConfig {
+    /// Returns a `MobSecurityCertPinConfig` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        certificate_hash: impl Into<String>,
+        domain_name: impl Into<String>,
+        master_label: impl Into<String>,
+        severity_level: MobileSecurityPolicySeverityLevel,
+        r#type: MobileSecurityCertPinType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            certificate_hash: certificate_hash.into(),
+            domain_name: domain_name.into(),
+            is_enabled: false,
+            is_protected: None,
+            is_subdomain_included: false,
+            master_label: master_label.into(),
+            mobile_platform: None,
+            mobile_security_assignment: None,
+            severity_level,
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `certificateHash`.
+    #[must_use]
+    pub fn with_certificate_hash(mut self, certificate_hash: impl Into<String>) -> Self {
+        self.certificate_hash = certificate_hash.into();
+        self
+    }
+    /// Sets `domainName`.
+    #[must_use]
+    pub fn with_domain_name(mut self, domain_name: impl Into<String>) -> Self {
+        self.domain_name = domain_name.into();
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = is_enabled;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `isSubdomainIncluded`.
+    #[must_use]
+    pub fn with_is_subdomain_included(mut self, is_subdomain_included: bool) -> Self {
+        self.is_subdomain_included = is_subdomain_included;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `mobilePlatform`.
+    #[must_use]
+    pub fn with_mobile_platform(mut self, mobile_platform: MobileSecurityMobilePlatform) -> Self {
+        self.mobile_platform = Some(mobile_platform);
+        self
+    }
+    /// Sets `mobileSecurityAssignment`.
+    #[must_use]
+    pub fn with_mobile_security_assignment(
+        mut self,
+        mobile_security_assignment: impl Into<String>,
+    ) -> Self {
+        self.mobile_security_assignment = Some(mobile_security_assignment.into());
+        self
+    }
+    /// Sets `severityLevel`.
+    #[must_use]
+    pub fn with_severity_level(
+        mut self,
+        severity_level: MobileSecurityPolicySeverityLevel,
+    ) -> Self {
+        self.severity_level = severity_level;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: MobileSecurityCertPinType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`MobSecurityCertPinConfig`].
 pub(crate) static MOB_SECURITY_CERT_PIN_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -216,6 +314,67 @@ pub struct MobileAppNewsflashTopic {
     pub state: Option<String>,
     #[serde(rename = "topicName", default)]
     pub topic_name: String,
+}
+#[cfg(feature = "builders")]
+impl MobileAppNewsflashTopic {
+    /// Returns a `MobileAppNewsflashTopic` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, topic_name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            filter_definition: None,
+            is_active: false,
+            label: label.into(),
+            messaging_mobile_app_channel: None,
+            state: None,
+            topic_name: topic_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `filterDefinition`.
+    #[must_use]
+    pub fn with_filter_definition(mut self, filter_definition: impl Into<String>) -> Self {
+        self.filter_definition = Some(filter_definition.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `messagingMobileAppChannel`.
+    #[must_use]
+    pub fn with_messaging_mobile_app_channel(
+        mut self,
+        messaging_mobile_app_channel: impl Into<String>,
+    ) -> Self {
+        self.messaging_mobile_app_channel = Some(messaging_mobile_app_channel.into());
+        self
+    }
+    /// Sets `state`.
+    #[must_use]
+    pub fn with_state(mut self, state: impl Into<String>) -> Self {
+        self.state = Some(state.into());
+        self
+    }
+    /// Sets `topicName`.
+    #[must_use]
+    pub fn with_topic_name(mut self, topic_name: impl Into<String>) -> Self {
+        self.topic_name = topic_name.into();
+        self
+    }
 }
 /// The descriptor of [`MobileAppNewsflashTopic`].
 pub(crate) static MOBILE_APP_NEWSFLASH_TOPIC_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -395,6 +554,127 @@ pub struct MobileApplicationDetail {
     pub private_app: Option<bool>,
     #[serde(rename = "version", default)]
     pub version: String,
+}
+#[cfg(feature = "builders")]
+impl MobileApplicationDetail {
+    /// Returns a `MobileApplicationDetail` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        device_platform: crate::common::DevicePlatformType,
+        version: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            application_binary_file: None,
+            application_binary_file_name: None,
+            application_bundle_identifier: None,
+            application_file_length: None,
+            application_icon_file: None,
+            application_icon_file_name: None,
+            application_install_url: None,
+            device_platform,
+            device_type: None,
+            minimum_os_version: None,
+            private_app: None,
+            version: version.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `applicationBinaryFile`.
+    #[must_use]
+    pub fn with_application_binary_file(
+        mut self,
+        application_binary_file: impl Into<String>,
+    ) -> Self {
+        self.application_binary_file = Some(application_binary_file.into());
+        self
+    }
+    /// Sets `applicationBinaryFileName`.
+    #[must_use]
+    pub fn with_application_binary_file_name(
+        mut self,
+        application_binary_file_name: impl Into<String>,
+    ) -> Self {
+        self.application_binary_file_name = Some(application_binary_file_name.into());
+        self
+    }
+    /// Sets `applicationBundleIdentifier`.
+    #[must_use]
+    pub fn with_application_bundle_identifier(
+        mut self,
+        application_bundle_identifier: impl Into<String>,
+    ) -> Self {
+        self.application_bundle_identifier = Some(application_bundle_identifier.into());
+        self
+    }
+    /// Sets `applicationFileLength`.
+    #[must_use]
+    pub fn with_application_file_length(mut self, application_file_length: i32) -> Self {
+        self.application_file_length = Some(application_file_length);
+        self
+    }
+    /// Sets `applicationIconFile`.
+    #[must_use]
+    pub fn with_application_icon_file(mut self, application_icon_file: impl Into<String>) -> Self {
+        self.application_icon_file = Some(application_icon_file.into());
+        self
+    }
+    /// Sets `applicationIconFileName`.
+    #[must_use]
+    pub fn with_application_icon_file_name(
+        mut self,
+        application_icon_file_name: impl Into<String>,
+    ) -> Self {
+        self.application_icon_file_name = Some(application_icon_file_name.into());
+        self
+    }
+    /// Sets `applicationInstallUrl`.
+    #[must_use]
+    pub fn with_application_install_url(
+        mut self,
+        application_install_url: impl Into<String>,
+    ) -> Self {
+        self.application_install_url = Some(application_install_url.into());
+        self
+    }
+    /// Sets `devicePlatform`.
+    #[must_use]
+    pub fn with_device_platform(
+        mut self,
+        device_platform: crate::common::DevicePlatformType,
+    ) -> Self {
+        self.device_platform = device_platform;
+        self
+    }
+    /// Sets `deviceType`.
+    #[must_use]
+    pub fn with_device_type(mut self, device_type: impl Into<String>) -> Self {
+        self.device_type = Some(device_type.into());
+        self
+    }
+    /// Sets `minimumOsVersion`.
+    #[must_use]
+    pub fn with_minimum_os_version(mut self, minimum_os_version: impl Into<String>) -> Self {
+        self.minimum_os_version = Some(minimum_os_version.into());
+        self
+    }
+    /// Sets `privateApp`.
+    #[must_use]
+    pub fn with_private_app(mut self, private_app: bool) -> Self {
+        self.private_app = Some(private_app);
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: impl Into<String>) -> Self {
+        self.version = version.into();
+        self
+    }
 }
 /// The descriptor of [`MobileApplicationDetail`].
 pub(crate) static MOBILE_APPLICATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -589,6 +869,50 @@ pub struct MobileSecurityAssignment {
     pub master_label: String,
     #[serde(rename = "profile", default, skip_serializing_if = "Option::is_none")]
     pub profile: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl MobileSecurityAssignment {
+    /// Returns a `MobileSecurityAssignment` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            connected_application: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            profile: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `connectedApplication`.
+    #[must_use]
+    pub fn with_connected_application(mut self, connected_application: impl Into<String>) -> Self {
+        self.connected_application = Some(connected_application.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `profile`.
+    #[must_use]
+    pub fn with_profile(mut self, profile: impl Into<String>) -> Self {
+        self.profile = Some(profile.into());
+        self
+    }
 }
 /// The descriptor of [`MobileSecurityAssignment`].
 pub(crate) static MOBILE_SECURITY_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -844,6 +1168,110 @@ pub struct MobileSecurityPolicy {
     pub severity_level: MobileSecurityPolicySeverityLevel,
     #[serde(rename = "type")]
     pub r#type: MobileSecurityPolicyType,
+}
+#[cfg(feature = "builders")]
+impl MobileSecurityPolicy {
+    /// Returns a `MobileSecurityPolicy` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        rule_value: impl Into<String>,
+        rule_value_type: MobileSecurityPolicyRuleValueType,
+        severity_level: MobileSecurityPolicySeverityLevel,
+        r#type: MobileSecurityPolicyType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            effective_date: None,
+            is_enabled: false,
+            is_protected: None,
+            master_label: master_label.into(),
+            mobile_platform: None,
+            mobile_security_assignment: None,
+            rule_value: rule_value.into(),
+            rule_value_type,
+            severity_level,
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `effectiveDate`.
+    #[must_use]
+    pub fn with_effective_date(
+        mut self,
+        effective_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.effective_date = Some(effective_date);
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = is_enabled;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `mobilePlatform`.
+    #[must_use]
+    pub fn with_mobile_platform(mut self, mobile_platform: MobileSecurityMobilePlatform) -> Self {
+        self.mobile_platform = Some(mobile_platform);
+        self
+    }
+    /// Sets `mobileSecurityAssignment`.
+    #[must_use]
+    pub fn with_mobile_security_assignment(
+        mut self,
+        mobile_security_assignment: impl Into<String>,
+    ) -> Self {
+        self.mobile_security_assignment = Some(mobile_security_assignment.into());
+        self
+    }
+    /// Sets `ruleValue`.
+    #[must_use]
+    pub fn with_rule_value(mut self, rule_value: impl Into<String>) -> Self {
+        self.rule_value = rule_value.into();
+        self
+    }
+    /// Sets `ruleValueType`.
+    #[must_use]
+    pub fn with_rule_value_type(
+        mut self,
+        rule_value_type: MobileSecurityPolicyRuleValueType,
+    ) -> Self {
+        self.rule_value_type = rule_value_type;
+        self
+    }
+    /// Sets `severityLevel`.
+    #[must_use]
+    pub fn with_severity_level(
+        mut self,
+        severity_level: MobileSecurityPolicySeverityLevel,
+    ) -> Self {
+        self.severity_level = severity_level;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: MobileSecurityPolicyType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`MobileSecurityPolicy`].
 pub(crate) static MOBILE_SECURITY_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =

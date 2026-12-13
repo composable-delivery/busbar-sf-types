@@ -46,6 +46,99 @@ pub struct DynUiCardElmntActionDef {
     )]
     pub target_reference_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl DynUiCardElmntActionDef {
+    /// Returns a `DynUiCardElmntActionDef` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        action_name: impl Into<String>,
+        action_type: DynamicUiCardActionType,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            action_name: action_name.into(),
+            action_type,
+            condition_configuration: None,
+            dyn_ui_card_elmnt_actn_dtasrc: Vec::new(),
+            icon_name: None,
+            label: label.into(),
+            open_in: None,
+            order: None,
+            property_configuration: None,
+            target_reference_name: None,
+        }
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: impl Into<String>) -> Self {
+        self.action_name = action_name.into();
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: DynamicUiCardActionType) -> Self {
+        self.action_type = action_type;
+        self
+    }
+    /// Sets `conditionConfiguration`.
+    #[must_use]
+    pub fn with_condition_configuration(
+        mut self,
+        condition_configuration: impl Into<String>,
+    ) -> Self {
+        self.condition_configuration = Some(condition_configuration.into());
+        self
+    }
+    /// Adds to `dynUiCardElmntActnDtasrc`.
+    #[must_use]
+    pub fn with_dyn_ui_card_elmnt_actn_dtasrc(
+        mut self,
+        dyn_ui_card_elmnt_actn_dtasrc: impl IntoIterator<Item = DynUiCardElmntActnDtasrc>,
+    ) -> Self {
+        self.dyn_ui_card_elmnt_actn_dtasrc
+            .extend(dyn_ui_card_elmnt_actn_dtasrc);
+        self
+    }
+    /// Sets `iconName`.
+    #[must_use]
+    pub fn with_icon_name(mut self, icon_name: impl Into<String>) -> Self {
+        self.icon_name = Some(icon_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `openIn`.
+    #[must_use]
+    pub fn with_open_in(mut self, open_in: DynamicUiCardActionOpenIn) -> Self {
+        self.open_in = Some(open_in);
+        self
+    }
+    /// Sets `order`.
+    #[must_use]
+    pub fn with_order(mut self, order: i32) -> Self {
+        self.order = Some(order);
+        self
+    }
+    /// Sets `propertyConfiguration`.
+    #[must_use]
+    pub fn with_property_configuration(
+        mut self,
+        property_configuration: impl Into<String>,
+    ) -> Self {
+        self.property_configuration = Some(property_configuration.into());
+        self
+    }
+    /// Sets `targetReferenceName`.
+    #[must_use]
+    pub fn with_target_reference_name(mut self, target_reference_name: impl Into<String>) -> Self {
+        self.target_reference_name = Some(target_reference_name.into());
+        self
+    }
+}
 /// The descriptor of [`DynUiCardElmntActionDef`].
 pub(crate) static DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -187,6 +280,39 @@ pub struct DynUiCardElmntActnDtasrc {
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardDatasourceType,
 }
+#[cfg(feature = "builders")]
+impl DynUiCardElmntActnDtasrc {
+    /// Returns a `DynUiCardElmntActnDtasrc` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(datasource_name: impl Into<String>, r#type: DynamicUiCardDatasourceType) -> Self {
+        Self {
+            datasource_name: datasource_name.into(),
+            property_configuration: None,
+            r#type,
+        }
+    }
+    /// Sets `datasourceName`.
+    #[must_use]
+    pub fn with_datasource_name(mut self, datasource_name: impl Into<String>) -> Self {
+        self.datasource_name = datasource_name.into();
+        self
+    }
+    /// Sets `propertyConfiguration`.
+    #[must_use]
+    pub fn with_property_configuration(
+        mut self,
+        property_configuration: impl Into<String>,
+    ) -> Self {
+        self.property_configuration = Some(property_configuration.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DynamicUiCardDatasourceType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`DynUiCardElmntActnDtasrc`].
 pub(crate) static DYN_UI_CARD_ELMNT_ACTN_DTASRC_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -284,6 +410,95 @@ pub struct DynUiCardEventActionDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_reference_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl DynUiCardEventActionDef {
+    /// Returns a `DynUiCardEventActionDef` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(action_name: impl Into<String>, action_type: DynamicUiCardActionType) -> Self {
+        Self {
+            action_name: action_name.into(),
+            action_type,
+            dyn_ui_card_evnt_action_dtasrc: Vec::new(),
+            filter_cond_configuration: None,
+            icon_name: None,
+            label: None,
+            open_in: None,
+            order: None,
+            property_configuration: None,
+            target_reference_name: None,
+        }
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: impl Into<String>) -> Self {
+        self.action_name = action_name.into();
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: DynamicUiCardActionType) -> Self {
+        self.action_type = action_type;
+        self
+    }
+    /// Adds to `dynUiCardEvntActionDtasrc`.
+    #[must_use]
+    pub fn with_dyn_ui_card_evnt_action_dtasrc(
+        mut self,
+        dyn_ui_card_evnt_action_dtasrc: impl IntoIterator<Item = DynUiCardEvntActionDtasrc>,
+    ) -> Self {
+        self.dyn_ui_card_evnt_action_dtasrc
+            .extend(dyn_ui_card_evnt_action_dtasrc);
+        self
+    }
+    /// Sets `filterCondConfiguration`.
+    #[must_use]
+    pub fn with_filter_cond_configuration(
+        mut self,
+        filter_cond_configuration: impl Into<String>,
+    ) -> Self {
+        self.filter_cond_configuration = Some(filter_cond_configuration.into());
+        self
+    }
+    /// Sets `iconName`.
+    #[must_use]
+    pub fn with_icon_name(mut self, icon_name: impl Into<String>) -> Self {
+        self.icon_name = Some(icon_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `openIn`.
+    #[must_use]
+    pub fn with_open_in(mut self, open_in: DynamicUiCardActionOpenIn) -> Self {
+        self.open_in = Some(open_in);
+        self
+    }
+    /// Sets `order`.
+    #[must_use]
+    pub fn with_order(mut self, order: i32) -> Self {
+        self.order = Some(order);
+        self
+    }
+    /// Sets `propertyConfiguration`.
+    #[must_use]
+    pub fn with_property_configuration(
+        mut self,
+        property_configuration: impl Into<String>,
+    ) -> Self {
+        self.property_configuration = Some(property_configuration.into());
+        self
+    }
+    /// Sets `targetReferenceName`.
+    #[must_use]
+    pub fn with_target_reference_name(mut self, target_reference_name: impl Into<String>) -> Self {
+        self.target_reference_name = Some(target_reference_name.into());
+        self
+    }
 }
 /// The descriptor of [`DynUiCardEventActionDef`].
 pub(crate) static DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -425,6 +640,39 @@ pub struct DynUiCardEvntActionDtasrc {
     pub property_configuration: Option<String>,
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardDatasourceType,
+}
+#[cfg(feature = "builders")]
+impl DynUiCardEvntActionDtasrc {
+    /// Returns a `DynUiCardEvntActionDtasrc` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(data_source_name: impl Into<String>, r#type: DynamicUiCardDatasourceType) -> Self {
+        Self {
+            data_source_name: data_source_name.into(),
+            property_configuration: None,
+            r#type,
+        }
+    }
+    /// Sets `dataSourceName`.
+    #[must_use]
+    pub fn with_data_source_name(mut self, data_source_name: impl Into<String>) -> Self {
+        self.data_source_name = data_source_name.into();
+        self
+    }
+    /// Sets `propertyConfiguration`.
+    #[must_use]
+    pub fn with_property_configuration(
+        mut self,
+        property_configuration: impl Into<String>,
+    ) -> Self {
+        self.property_configuration = Some(property_configuration.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DynamicUiCardDatasourceType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`DynUiCardEvntActionDtasrc`].
 pub(crate) static DYN_UI_CARD_EVNT_ACTION_DTASRC_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -800,6 +1048,46 @@ pub struct DynamicUiCardDataSource {
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardDatasourceType,
 }
+#[cfg(feature = "builders")]
+impl DynamicUiCardDataSource {
+    /// Returns a `DynamicUiCardDataSource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(data_source_name: impl Into<String>, r#type: DynamicUiCardDatasourceType) -> Self {
+        Self {
+            data_source_name: data_source_name.into(),
+            property_configuration: None,
+            sample_response: None,
+            r#type,
+        }
+    }
+    /// Sets `dataSourceName`.
+    #[must_use]
+    pub fn with_data_source_name(mut self, data_source_name: impl Into<String>) -> Self {
+        self.data_source_name = data_source_name.into();
+        self
+    }
+    /// Sets `propertyConfiguration`.
+    #[must_use]
+    pub fn with_property_configuration(
+        mut self,
+        property_configuration: impl Into<String>,
+    ) -> Self {
+        self.property_configuration = Some(property_configuration.into());
+        self
+    }
+    /// Sets `sampleResponse`.
+    #[must_use]
+    pub fn with_sample_response(mut self, sample_response: impl Into<String>) -> Self {
+        self.sample_response = Some(sample_response.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DynamicUiCardDatasourceType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`DynamicUiCardDataSource`].
 pub(crate) static DYNAMIC_UI_CARD_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -956,6 +1244,53 @@ pub struct DynamicUiCardDefinition {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl DynamicUiCardDefinition {
+    /// Returns a `DynamicUiCardDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            active_version_number: None,
+            dynamic_ui_card_version: Vec::new(),
+            is_protected: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `activeVersionNumber`.
+    #[must_use]
+    pub fn with_active_version_number(mut self, active_version_number: i32) -> Self {
+        self.active_version_number = Some(active_version_number);
+        self
+    }
+    /// Adds to `dynamicUiCardVersion`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_version(
+        mut self,
+        dynamic_ui_card_version: impl IntoIterator<Item = DynamicUiCardVersion>,
+    ) -> Self {
+        self.dynamic_ui_card_version.extend(dynamic_ui_card_version);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`DynamicUiCardDefinition`].
 pub(crate) static DYNAMIC_UI_CARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1082,6 +1417,91 @@ pub struct DynamicUiCardElementDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub style_configuration: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl DynamicUiCardElementDef {
+    /// Returns a `DynamicUiCardElementDef` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(element_name: impl Into<String>, sequence_number: i32) -> Self {
+        Self {
+            base_element_type: None,
+            condition_configuration: None,
+            dyn_ui_card_elmnt_action_def: Vec::new(),
+            element_name: element_name.into(),
+            parent_element_name: None,
+            property_configuration: None,
+            reference_record_name: None,
+            sequence_number,
+            style_configuration: None,
+        }
+    }
+    /// Sets `baseElementType`.
+    #[must_use]
+    pub fn with_base_element_type(
+        mut self,
+        base_element_type: DynamicUiCardBaseElementType,
+    ) -> Self {
+        self.base_element_type = Some(base_element_type);
+        self
+    }
+    /// Sets `conditionConfiguration`.
+    #[must_use]
+    pub fn with_condition_configuration(
+        mut self,
+        condition_configuration: impl Into<String>,
+    ) -> Self {
+        self.condition_configuration = Some(condition_configuration.into());
+        self
+    }
+    /// Adds to `dynUiCardElmntActionDef`.
+    #[must_use]
+    pub fn with_dyn_ui_card_elmnt_action_def(
+        mut self,
+        dyn_ui_card_elmnt_action_def: impl IntoIterator<Item = DynUiCardElmntActionDef>,
+    ) -> Self {
+        self.dyn_ui_card_elmnt_action_def
+            .extend(dyn_ui_card_elmnt_action_def);
+        self
+    }
+    /// Sets `elementName`.
+    #[must_use]
+    pub fn with_element_name(mut self, element_name: impl Into<String>) -> Self {
+        self.element_name = element_name.into();
+        self
+    }
+    /// Sets `parentElementName`.
+    #[must_use]
+    pub fn with_parent_element_name(mut self, parent_element_name: impl Into<String>) -> Self {
+        self.parent_element_name = Some(parent_element_name.into());
+        self
+    }
+    /// Sets `propertyConfiguration`.
+    #[must_use]
+    pub fn with_property_configuration(
+        mut self,
+        property_configuration: impl Into<String>,
+    ) -> Self {
+        self.property_configuration = Some(property_configuration.into());
+        self
+    }
+    /// Sets `referenceRecordName`.
+    #[must_use]
+    pub fn with_reference_record_name(mut self, reference_record_name: impl Into<String>) -> Self {
+        self.reference_record_name = Some(reference_record_name.into());
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+    /// Sets `styleConfiguration`.
+    #[must_use]
+    pub fn with_style_configuration(mut self, style_configuration: impl Into<String>) -> Self {
+        self.style_configuration = Some(style_configuration.into());
+        self
+    }
 }
 /// The descriptor of [`DynamicUiCardElementDef`].
 pub(crate) static DYNAMIC_UI_CARD_ELEMENT_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1234,6 +1654,68 @@ pub struct DynamicUiCardEventDef {
     pub record_index: Option<i32>,
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardEventType,
+}
+#[cfg(feature = "builders")]
+impl DynamicUiCardEventDef {
+    /// Returns a `DynamicUiCardEventDef` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(event_name: impl Into<String>, r#type: DynamicUiCardEventType) -> Self {
+        Self {
+            channel_name: None,
+            display_name: None,
+            dyn_ui_card_event_action_def: Vec::new(),
+            event_name: event_name.into(),
+            is_spinner_shown: None,
+            record_index: None,
+            r#type,
+        }
+    }
+    /// Sets `channelName`.
+    #[must_use]
+    pub fn with_channel_name(mut self, channel_name: impl Into<String>) -> Self {
+        self.channel_name = Some(channel_name.into());
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = Some(display_name.into());
+        self
+    }
+    /// Adds to `dynUiCardEventActionDef`.
+    #[must_use]
+    pub fn with_dyn_ui_card_event_action_def(
+        mut self,
+        dyn_ui_card_event_action_def: impl IntoIterator<Item = DynUiCardEventActionDef>,
+    ) -> Self {
+        self.dyn_ui_card_event_action_def
+            .extend(dyn_ui_card_event_action_def);
+        self
+    }
+    /// Sets `eventName`.
+    #[must_use]
+    pub fn with_event_name(mut self, event_name: impl Into<String>) -> Self {
+        self.event_name = event_name.into();
+        self
+    }
+    /// Sets `isSpinnerShown`.
+    #[must_use]
+    pub fn with_is_spinner_shown(mut self, is_spinner_shown: bool) -> Self {
+        self.is_spinner_shown = Some(is_spinner_shown);
+        self
+    }
+    /// Sets `recordIndex`.
+    #[must_use]
+    pub fn with_record_index(mut self, record_index: i32) -> Self {
+        self.record_index = Some(record_index);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DynamicUiCardEventType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`DynamicUiCardEventDef`].
 pub(crate) static DYNAMIC_UI_CARD_EVENT_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1468,6 +1950,20 @@ impl crate::descriptor::Described for DynamicUiCardSelectableMode {
 pub struct DynamicUiCardTarget {
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardTargetType,
+}
+#[cfg(feature = "builders")]
+impl DynamicUiCardTarget {
+    /// Returns a `DynamicUiCardTarget` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: DynamicUiCardTargetType) -> Self {
+        Self { r#type }
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DynamicUiCardTargetType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`DynamicUiCardTarget`].
 pub(crate) static DYNAMIC_UI_CARD_TARGET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1711,6 +2207,117 @@ pub struct DynamicUiCardVariable {
     pub r#type: String,
     #[serde(rename = "variableName", default)]
     pub variable_name: String,
+}
+#[cfg(feature = "builders")]
+impl DynamicUiCardVariable {
+    /// Returns a `DynamicUiCardVariable` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        r#type: impl Into<String>,
+        variable_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            controlling_attribute: None,
+            default_value: None,
+            description: None,
+            display_order: None,
+            is_required: false,
+            label: label.into(),
+            list_values: None,
+            max_value: None,
+            min_value: None,
+            object_list: None,
+            place_holder_text: None,
+            target_type: None,
+            r#type: r#type.into(),
+            variable_name: variable_name.into(),
+        }
+    }
+    /// Sets `controllingAttribute`.
+    #[must_use]
+    pub fn with_controlling_attribute(mut self, controlling_attribute: impl Into<String>) -> Self {
+        self.controlling_attribute = Some(controlling_attribute.into());
+        self
+    }
+    /// Sets `defaultValue`.
+    #[must_use]
+    pub fn with_default_value(mut self, default_value: impl Into<String>) -> Self {
+        self.default_value = Some(default_value.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `displayOrder`.
+    #[must_use]
+    pub fn with_display_order(mut self, display_order: i32) -> Self {
+        self.display_order = Some(display_order);
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = is_required;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `listValues`.
+    #[must_use]
+    pub fn with_list_values(mut self, list_values: impl Into<String>) -> Self {
+        self.list_values = Some(list_values.into());
+        self
+    }
+    /// Sets `maxValue`.
+    #[must_use]
+    pub fn with_max_value(mut self, max_value: i32) -> Self {
+        self.max_value = Some(max_value);
+        self
+    }
+    /// Sets `minValue`.
+    #[must_use]
+    pub fn with_min_value(mut self, min_value: i32) -> Self {
+        self.min_value = Some(min_value);
+        self
+    }
+    /// Sets `objectList`.
+    #[must_use]
+    pub fn with_object_list(mut self, object_list: impl Into<String>) -> Self {
+        self.object_list = Some(object_list.into());
+        self
+    }
+    /// Sets `placeHolderText`.
+    #[must_use]
+    pub fn with_place_holder_text(mut self, place_holder_text: impl Into<String>) -> Self {
+        self.place_holder_text = Some(place_holder_text.into());
+        self
+    }
+    /// Sets `targetType`.
+    #[must_use]
+    pub fn with_target_type(mut self, target_type: DynamicUiCardTargetType) -> Self {
+        self.target_type = Some(target_type);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+    /// Sets `variableName`.
+    #[must_use]
+    pub fn with_variable_name(mut self, variable_name: impl Into<String>) -> Self {
+        self.variable_name = variable_name.into();
+        self
+    }
 }
 /// The descriptor of [`DynamicUiCardVariable`].
 pub(crate) static DYNAMIC_UI_CARD_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1969,6 +2576,191 @@ pub struct DynamicUiCardVersion {
     pub user_custom_permission: Option<String>,
     #[serde(rename = "versionNumber", default)]
     pub version_number: i32,
+}
+#[cfg(feature = "builders")]
+impl DynamicUiCardVersion {
+    /// Returns a `DynamicUiCardVersion` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        card_name: impl Into<String>,
+        r#type: DynamicUiCardType,
+        version_number: i32,
+    ) -> Self {
+        Self {
+            author_name: None,
+            card_name: card_name.into(),
+            custom_style_sheet: None,
+            description: None,
+            dynamic_ui_card_data_source: Vec::new(),
+            dynamic_ui_card_element_def: Vec::new(),
+            dynamic_ui_card_event_def: Vec::new(),
+            dynamic_ui_card_target: Vec::new(),
+            dynamic_ui_card_variable: Vec::new(),
+            is_active: false,
+            is_child: None,
+            is_template: None,
+            listen_to_width_resize: None,
+            multi_language_support: None,
+            property_configuration: None,
+            selectable_mode: None,
+            summary: None,
+            theme: None,
+            r#type,
+            user_custom_permission: None,
+            version_number,
+        }
+    }
+    /// Sets `authorName`.
+    #[must_use]
+    pub fn with_author_name(mut self, author_name: impl Into<String>) -> Self {
+        self.author_name = Some(author_name.into());
+        self
+    }
+    /// Sets `cardName`.
+    #[must_use]
+    pub fn with_card_name(mut self, card_name: impl Into<String>) -> Self {
+        self.card_name = card_name.into();
+        self
+    }
+    /// Sets `customStyleSheet`.
+    #[must_use]
+    pub fn with_custom_style_sheet(mut self, custom_style_sheet: impl Into<String>) -> Self {
+        self.custom_style_sheet = Some(custom_style_sheet.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `dynamicUiCardDataSource`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_data_source(
+        mut self,
+        dynamic_ui_card_data_source: impl IntoIterator<Item = DynamicUiCardDataSource>,
+    ) -> Self {
+        self.dynamic_ui_card_data_source
+            .extend(dynamic_ui_card_data_source);
+        self
+    }
+    /// Adds to `dynamicUiCardElementDef`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_element_def(
+        mut self,
+        dynamic_ui_card_element_def: impl IntoIterator<Item = DynamicUiCardElementDef>,
+    ) -> Self {
+        self.dynamic_ui_card_element_def
+            .extend(dynamic_ui_card_element_def);
+        self
+    }
+    /// Adds to `dynamicUiCardEventDef`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_event_def(
+        mut self,
+        dynamic_ui_card_event_def: impl IntoIterator<Item = DynamicUiCardEventDef>,
+    ) -> Self {
+        self.dynamic_ui_card_event_def
+            .extend(dynamic_ui_card_event_def);
+        self
+    }
+    /// Adds to `dynamicUiCardTarget`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_target(
+        mut self,
+        dynamic_ui_card_target: impl IntoIterator<Item = DynamicUiCardTarget>,
+    ) -> Self {
+        self.dynamic_ui_card_target.extend(dynamic_ui_card_target);
+        self
+    }
+    /// Adds to `dynamicUiCardVariable`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_variable(
+        mut self,
+        dynamic_ui_card_variable: impl IntoIterator<Item = DynamicUiCardVariable>,
+    ) -> Self {
+        self.dynamic_ui_card_variable
+            .extend(dynamic_ui_card_variable);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isChild`.
+    #[must_use]
+    pub fn with_is_child(mut self, is_child: bool) -> Self {
+        self.is_child = Some(is_child);
+        self
+    }
+    /// Sets `isTemplate`.
+    #[must_use]
+    pub fn with_is_template(mut self, is_template: bool) -> Self {
+        self.is_template = Some(is_template);
+        self
+    }
+    /// Sets `listenToWidthResize`.
+    #[must_use]
+    pub fn with_listen_to_width_resize(mut self, listen_to_width_resize: bool) -> Self {
+        self.listen_to_width_resize = Some(listen_to_width_resize);
+        self
+    }
+    /// Sets `multiLanguageSupport`.
+    #[must_use]
+    pub fn with_multi_language_support(mut self, multi_language_support: bool) -> Self {
+        self.multi_language_support = Some(multi_language_support);
+        self
+    }
+    /// Sets `propertyConfiguration`.
+    #[must_use]
+    pub fn with_property_configuration(
+        mut self,
+        property_configuration: impl Into<String>,
+    ) -> Self {
+        self.property_configuration = Some(property_configuration.into());
+        self
+    }
+    /// Sets `selectableMode`.
+    #[must_use]
+    pub fn with_selectable_mode(mut self, selectable_mode: DynamicUiCardSelectableMode) -> Self {
+        self.selectable_mode = Some(selectable_mode);
+        self
+    }
+    /// Sets `summary`.
+    #[must_use]
+    pub fn with_summary(mut self, summary: impl Into<String>) -> Self {
+        self.summary = Some(summary.into());
+        self
+    }
+    /// Sets `theme`.
+    #[must_use]
+    pub fn with_theme(mut self, theme: impl Into<String>) -> Self {
+        self.theme = Some(theme.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DynamicUiCardType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `userCustomPermission`.
+    #[must_use]
+    pub fn with_user_custom_permission(
+        mut self,
+        user_custom_permission: impl Into<String>,
+    ) -> Self {
+        self.user_custom_permission = Some(user_custom_permission.into());
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: i32) -> Self {
+        self.version_number = version_number;
+        self
+    }
 }
 /// The descriptor of [`DynamicUiCardVersion`].
 pub(crate) static DYNAMIC_UI_CARD_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2306,6 +3098,64 @@ pub struct UIBundle {
     #[serde(rename = "version", default)]
     pub version: String,
 }
+#[cfg(feature = "builders")]
+impl UIBundle {
+    /// Returns a `UIBundle` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, version: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_active: false,
+            is_protected: None,
+            master_label: master_label.into(),
+            target: None,
+            version: version.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `target`.
+    #[must_use]
+    pub fn with_target(mut self, target: impl Into<String>) -> Self {
+        self.target = Some(target.into());
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: impl Into<String>) -> Self {
+        self.version = version.into();
+        self
+    }
+}
 /// The descriptor of [`UIBundle`].
 pub(crate) static UI_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2425,6 +3275,43 @@ pub struct UiFormatSpecification {
     )]
     pub visibility_rule: Option<crate::common::UiFormulaRule>,
 }
+#[cfg(feature = "builders")]
+impl UiFormatSpecification {
+    /// Returns a `UiFormatSpecification` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(format_properties: impl Into<String>, format_type: FormatType, order: i32) -> Self {
+        Self {
+            format_properties: format_properties.into(),
+            format_type,
+            order,
+            visibility_rule: None,
+        }
+    }
+    /// Sets `formatProperties`.
+    #[must_use]
+    pub fn with_format_properties(mut self, format_properties: impl Into<String>) -> Self {
+        self.format_properties = format_properties.into();
+        self
+    }
+    /// Sets `formatType`.
+    #[must_use]
+    pub fn with_format_type(mut self, format_type: FormatType) -> Self {
+        self.format_type = format_type;
+        self
+    }
+    /// Sets `order`.
+    #[must_use]
+    pub fn with_order(mut self, order: i32) -> Self {
+        self.order = order;
+        self
+    }
+    /// Sets `visibilityRule`.
+    #[must_use]
+    pub fn with_visibility_rule(mut self, visibility_rule: crate::common::UiFormulaRule) -> Self {
+        self.visibility_rule = Some(visibility_rule);
+        self
+    }
+}
 /// The descriptor of [`UiFormatSpecification`].
 pub(crate) static UI_FORMAT_SPECIFICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2504,6 +3391,66 @@ pub struct UiFormatSpecificationSet {
     pub sobject_type: String,
     #[serde(rename = "uiFormatSpecifications", default)]
     pub ui_format_specifications: Vec<UiFormatSpecification>,
+}
+#[cfg(feature = "builders")]
+impl UiFormatSpecificationSet {
+    /// Returns a `UiFormatSpecificationSet` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        field: impl Into<String>,
+        format_type: FormatType,
+        master_label: impl Into<String>,
+        sobject_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            field: field.into(),
+            format_type,
+            master_label: master_label.into(),
+            sobject_type: sobject_type.into(),
+            ui_format_specifications: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `formatType`.
+    #[must_use]
+    pub fn with_format_type(mut self, format_type: FormatType) -> Self {
+        self.format_type = format_type;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sobjectType`.
+    #[must_use]
+    pub fn with_sobject_type(mut self, sobject_type: impl Into<String>) -> Self {
+        self.sobject_type = sobject_type.into();
+        self
+    }
+    /// Adds to `uiFormatSpecifications`.
+    #[must_use]
+    pub fn with_ui_format_specifications(
+        mut self,
+        ui_format_specifications: impl IntoIterator<Item = UiFormatSpecification>,
+    ) -> Self {
+        self.ui_format_specifications
+            .extend(ui_format_specifications);
+        self
+    }
 }
 /// The descriptor of [`UiFormatSpecificationSet`].
 pub(crate) static UI_FORMAT_SPECIFICATION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =

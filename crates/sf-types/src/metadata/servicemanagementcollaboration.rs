@@ -145,6 +145,66 @@ pub struct SrvcMgmtCollabAppFldDef {
     #[serde(rename = "srvcMgmtCollabAppObjDef", default)]
     pub srvc_mgmt_collab_app_obj_def: String,
 }
+#[cfg(feature = "builders")]
+impl SrvcMgmtCollabAppFldDef {
+    /// Returns a `SrvcMgmtCollabAppFldDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        display_order: i32,
+        field_api_name: impl Into<String>,
+        field_label: impl Into<String>,
+        label: impl Into<String>,
+        srvc_mgmt_collab_app_obj_def: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            display_order,
+            field_api_name: field_api_name.into(),
+            field_label: field_label.into(),
+            label: label.into(),
+            srvc_mgmt_collab_app_obj_def: srvc_mgmt_collab_app_obj_def.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `displayOrder`.
+    #[must_use]
+    pub fn with_display_order(mut self, display_order: i32) -> Self {
+        self.display_order = display_order;
+        self
+    }
+    /// Sets `fieldApiName`.
+    #[must_use]
+    pub fn with_field_api_name(mut self, field_api_name: impl Into<String>) -> Self {
+        self.field_api_name = field_api_name.into();
+        self
+    }
+    /// Sets `fieldLabel`.
+    #[must_use]
+    pub fn with_field_label(mut self, field_label: impl Into<String>) -> Self {
+        self.field_label = field_label.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `srvcMgmtCollabAppObjDef`.
+    #[must_use]
+    pub fn with_srvc_mgmt_collab_app_obj_def(
+        mut self,
+        srvc_mgmt_collab_app_obj_def: impl Into<String>,
+    ) -> Self {
+        self.srvc_mgmt_collab_app_obj_def = srvc_mgmt_collab_app_obj_def.into();
+        self
+    }
+}
 /// The descriptor of [`SrvcMgmtCollabAppFldDef`].
 pub(crate) static SRVC_MGMT_COLLAB_APP_FLD_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -256,6 +316,76 @@ pub struct SrvcMgmtCollabAppObjDef {
     pub tab_name: String,
     #[serde(rename = "targetApplication")]
     pub target_application: CollabAppObjTargetApplication,
+}
+#[cfg(feature = "builders")]
+impl SrvcMgmtCollabAppObjDef {
+    /// Returns a `SrvcMgmtCollabAppObjDef` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        collaboration_channel: CollabAppObjCollabAppType,
+        label: impl Into<String>,
+        object_api_name: impl Into<String>,
+        tab_name: impl Into<String>,
+        target_application: CollabAppObjTargetApplication,
+    ) -> Self {
+        Self {
+            full_name: None,
+            collaboration_channel,
+            is_active: false,
+            label: label.into(),
+            object_api_name: object_api_name.into(),
+            tab_name: tab_name.into(),
+            target_application,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `collaborationChannel`.
+    #[must_use]
+    pub fn with_collaboration_channel(
+        mut self,
+        collaboration_channel: CollabAppObjCollabAppType,
+    ) -> Self {
+        self.collaboration_channel = collaboration_channel;
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `objectApiName`.
+    #[must_use]
+    pub fn with_object_api_name(mut self, object_api_name: impl Into<String>) -> Self {
+        self.object_api_name = object_api_name.into();
+        self
+    }
+    /// Sets `tabName`.
+    #[must_use]
+    pub fn with_tab_name(mut self, tab_name: impl Into<String>) -> Self {
+        self.tab_name = tab_name.into();
+        self
+    }
+    /// Sets `targetApplication`.
+    #[must_use]
+    pub fn with_target_application(
+        mut self,
+        target_application: CollabAppObjTargetApplication,
+    ) -> Self {
+        self.target_application = target_application;
+        self
+    }
 }
 /// The descriptor of [`SrvcMgmtCollabAppObjDef`].
 pub(crate) static SRVC_MGMT_COLLAB_APP_OBJ_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =

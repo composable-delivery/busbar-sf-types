@@ -48,6 +48,74 @@ pub struct IndustriesUnifiedPromotionsSettings {
     )]
     pub enable_unified_promotions: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesUnifiedPromotionsSettings {
+    /// Returns a `IndustriesUnifiedPromotionsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableGlblPrmtConstraintModel`.
+    #[must_use]
+    pub fn with_enable_glbl_prmt_constraint_model(
+        mut self,
+        enable_glbl_prmt_constraint_model: bool,
+    ) -> Self {
+        self.enable_glbl_prmt_constraint_model = Some(enable_glbl_prmt_constraint_model);
+        self
+    }
+    /// Sets `enableGlobalPromotionsEvaluation`.
+    #[must_use]
+    pub fn with_enable_global_promotions_evaluation(
+        mut self,
+        enable_global_promotions_evaluation: bool,
+    ) -> Self {
+        self.enable_global_promotions_evaluation = Some(enable_global_promotions_evaluation);
+        self
+    }
+    /// Sets `enableGlobalPromotionsForRevenueCloud`.
+    #[must_use]
+    pub fn with_enable_global_promotions_for_revenue_cloud(
+        mut self,
+        enable_global_promotions_for_revenue_cloud: bool,
+    ) -> Self {
+        self.enable_global_promotions_for_revenue_cloud =
+            Some(enable_global_promotions_for_revenue_cloud);
+        self
+    }
+    /// Sets `enableGlobalPromotionsProductCatalogManagement`.
+    #[must_use]
+    pub fn with_enable_global_promotions_product_catalog_management(
+        mut self,
+        enable_global_promotions_product_catalog_management: bool,
+    ) -> Self {
+        self.enable_global_promotions_product_catalog_management =
+            Some(enable_global_promotions_product_catalog_management);
+        self
+    }
+    /// Sets `enablePersonalizedPromotionsRuleConfig`.
+    #[must_use]
+    pub fn with_enable_personalized_promotions_rule_config(
+        mut self,
+        enable_personalized_promotions_rule_config: bool,
+    ) -> Self {
+        self.enable_personalized_promotions_rule_config =
+            Some(enable_personalized_promotions_rule_config);
+        self
+    }
+    /// Sets `enableUnifiedPromotions`.
+    #[must_use]
+    pub fn with_enable_unified_promotions(mut self, enable_unified_promotions: bool) -> Self {
+        self.enable_unified_promotions = Some(enable_unified_promotions);
+        self
+    }
+}
 /// The descriptor of [`IndustriesUnifiedPromotionsSettings`].
 pub(crate) static INDUSTRIES_UNIFIED_PROMOTIONS_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {

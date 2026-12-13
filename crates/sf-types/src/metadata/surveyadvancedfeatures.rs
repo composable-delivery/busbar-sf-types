@@ -18,6 +18,58 @@ pub struct BusinessProcessDefinition {
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
 }
+#[cfg(feature = "builders")]
+impl BusinessProcessDefinition {
+    /// Returns a `BusinessProcessDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        sequence_number: i32,
+    ) -> Self {
+        Self {
+            business_process_feedbacks: Vec::new(),
+            description: None,
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            sequence_number,
+        }
+    }
+    /// Adds to `businessProcessFeedbacks`.
+    #[must_use]
+    pub fn with_business_process_feedbacks(
+        mut self,
+        business_process_feedbacks: impl IntoIterator<Item = BusinessProcessFeedback>,
+    ) -> Self {
+        self.business_process_feedbacks
+            .extend(business_process_feedbacks);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+}
 /// The descriptor of [`BusinessProcessDefinition`].
 pub(crate) static BUSINESS_PROCESS_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -100,6 +152,40 @@ pub struct BusinessProcessFeedback {
     #[serde(rename = "actionType")]
     pub action_type: ExpFeedbackCollType,
 }
+#[cfg(feature = "builders")]
+impl BusinessProcessFeedback {
+    /// Returns a `BusinessProcessFeedback` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        action_name: impl Into<String>,
+        action_param: impl Into<String>,
+        action_type: ExpFeedbackCollType,
+    ) -> Self {
+        Self {
+            action_name: action_name.into(),
+            action_param: action_param.into(),
+            action_type,
+        }
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: impl Into<String>) -> Self {
+        self.action_name = action_name.into();
+        self
+    }
+    /// Sets `actionParam`.
+    #[must_use]
+    pub fn with_action_param(mut self, action_param: impl Into<String>) -> Self {
+        self.action_param = action_param.into();
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: ExpFeedbackCollType) -> Self {
+        self.action_type = action_type;
+        self
+    }
+}
 /// The descriptor of [`BusinessProcessFeedback`].
 pub(crate) static BUSINESS_PROCESS_FEEDBACK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -172,6 +258,60 @@ pub struct BusinessProcessGroup {
     pub description: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl BusinessProcessGroup {
+    /// Returns a `BusinessProcessGroup` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        customer_satisfaction_metric: SurveyQuestionType,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            business_process_definitions: Vec::new(),
+            customer_satisfaction_metric,
+            description: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `businessProcessDefinitions`.
+    #[must_use]
+    pub fn with_business_process_definitions(
+        mut self,
+        business_process_definitions: impl IntoIterator<Item = BusinessProcessDefinition>,
+    ) -> Self {
+        self.business_process_definitions
+            .extend(business_process_definitions);
+        self
+    }
+    /// Sets `customerSatisfactionMetric`.
+    #[must_use]
+    pub fn with_customer_satisfaction_metric(
+        mut self,
+        customer_satisfaction_metric: SurveyQuestionType,
+    ) -> Self {
+        self.customer_satisfaction_metric = customer_satisfaction_metric;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`BusinessProcessGroup`].
 pub(crate) static BUSINESS_PROCESS_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =

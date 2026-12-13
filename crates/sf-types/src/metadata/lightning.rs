@@ -6,6 +6,20 @@ pub struct AllowedDomains {
     #[serde(rename = "domain", default)]
     pub domain: Vec<Domain>,
 }
+#[cfg(feature = "builders")]
+impl AllowedDomains {
+    /// Returns a `AllowedDomains` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `domain`.
+    #[must_use]
+    pub fn with_domain(mut self, domain: impl IntoIterator<Item = Domain>) -> Self {
+        self.domain.extend(domain);
+        self
+    }
+}
 /// The descriptor of [`AllowedDomains`].
 pub(crate) static ALLOWED_DOMAINS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -39,6 +53,22 @@ pub struct Component {
     #[serde(rename = "componentName", default)]
     pub component_name: String,
 }
+#[cfg(feature = "builders")]
+impl Component {
+    /// Returns a `Component` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(component_name: impl Into<String>) -> Self {
+        Self {
+            component_name: component_name.into(),
+        }
+    }
+    /// Sets `componentName`.
+    #[must_use]
+    pub fn with_component_name(mut self, component_name: impl Into<String>) -> Self {
+        self.component_name = component_name.into();
+        self
+    }
+}
 /// The descriptor of [`Component`].
 pub(crate) static COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -69,6 +99,20 @@ impl crate::descriptor::Described for Component {
 pub struct Components {
     #[serde(rename = "component", default)]
     pub component: Vec<Component>,
+}
+#[cfg(feature = "builders")]
+impl Components {
+    /// Returns a `Components` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `component`.
+    #[must_use]
+    pub fn with_component(mut self, component: impl IntoIterator<Item = Component>) -> Self {
+        self.component.extend(component);
+        self
+    }
 }
 /// The descriptor of [`Components`].
 pub(crate) static COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -102,6 +146,22 @@ impl crate::descriptor::Described for Components {
 pub struct Domain {
     #[serde(rename = "hostDomain", default)]
     pub host_domain: String,
+}
+#[cfg(feature = "builders")]
+impl Domain {
+    /// Returns a `Domain` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(host_domain: impl Into<String>) -> Self {
+        Self {
+            host_domain: host_domain.into(),
+        }
+    }
+    /// Sets `hostDomain`.
+    #[must_use]
+    pub fn with_host_domain(mut self, host_domain: impl Into<String>) -> Self {
+        self.host_domain = host_domain.into();
+        self
+    }
 }
 /// The descriptor of [`Domain`].
 pub(crate) static DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -150,6 +210,85 @@ pub struct LightningBolt {
     pub publisher: String,
     #[serde(rename = "summary", default)]
     pub summary: String,
+}
+#[cfg(feature = "builders")]
+impl LightningBolt {
+    /// Returns a `LightningBolt` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        category: LightningBoltCategory,
+        master_label: impl Into<String>,
+        publisher: impl Into<String>,
+        summary: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            category,
+            lightning_bolt_features: Vec::new(),
+            lightning_bolt_images: Vec::new(),
+            lightning_bolt_items: Vec::new(),
+            master_label: master_label.into(),
+            publisher: publisher.into(),
+            summary: summary.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `category`.
+    #[must_use]
+    pub fn with_category(mut self, category: LightningBoltCategory) -> Self {
+        self.category = category;
+        self
+    }
+    /// Adds to `lightningBoltFeatures`.
+    #[must_use]
+    pub fn with_lightning_bolt_features(
+        mut self,
+        lightning_bolt_features: impl IntoIterator<Item = LightningBoltFeatures>,
+    ) -> Self {
+        self.lightning_bolt_features.extend(lightning_bolt_features);
+        self
+    }
+    /// Adds to `lightningBoltImages`.
+    #[must_use]
+    pub fn with_lightning_bolt_images(
+        mut self,
+        lightning_bolt_images: impl IntoIterator<Item = LightningBoltImages>,
+    ) -> Self {
+        self.lightning_bolt_images.extend(lightning_bolt_images);
+        self
+    }
+    /// Adds to `lightningBoltItems`.
+    #[must_use]
+    pub fn with_lightning_bolt_items(
+        mut self,
+        lightning_bolt_items: impl IntoIterator<Item = LightningBoltItems>,
+    ) -> Self {
+        self.lightning_bolt_items.extend(lightning_bolt_items);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `publisher`.
+    #[must_use]
+    pub fn with_publisher(mut self, publisher: impl Into<String>) -> Self {
+        self.publisher = publisher.into();
+        self
+    }
+    /// Sets `summary`.
+    #[must_use]
+    pub fn with_summary(mut self, summary: impl Into<String>) -> Self {
+        self.summary = summary.into();
+        self
+    }
 }
 /// The descriptor of [`LightningBolt`].
 pub(crate) static LIGHTNING_BOLT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -392,6 +531,36 @@ pub struct LightningBoltFeatures {
     #[serde(rename = "title", default)]
     pub title: String,
 }
+#[cfg(feature = "builders")]
+impl LightningBoltFeatures {
+    /// Returns a `LightningBoltFeatures` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(order: i32, title: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            order,
+            title: title.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `order`.
+    #[must_use]
+    pub fn with_order(mut self, order: i32) -> Self {
+        self.order = order;
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = title.into();
+        self
+    }
+}
 /// The descriptor of [`LightningBoltFeatures`].
 pub(crate) static LIGHTNING_BOLT_FEATURES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -450,6 +619,29 @@ pub struct LightningBoltImages {
     #[serde(rename = "order", default)]
     pub order: i32,
 }
+#[cfg(feature = "builders")]
+impl LightningBoltImages {
+    /// Returns a `LightningBoltImages` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(image: impl Into<String>, order: i32) -> Self {
+        Self {
+            image: image.into(),
+            order,
+        }
+    }
+    /// Sets `image`.
+    #[must_use]
+    pub fn with_image(mut self, image: impl Into<String>) -> Self {
+        self.image = image.into();
+        self
+    }
+    /// Sets `order`.
+    #[must_use]
+    pub fn with_order(mut self, order: i32) -> Self {
+        self.order = order;
+        self
+    }
+}
 /// The descriptor of [`LightningBoltImages`].
 pub(crate) static LIGHTNING_BOLT_IMAGES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -496,6 +688,29 @@ pub struct LightningBoltItems {
     pub name: String,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl LightningBoltItems {
+    /// Returns a `LightningBoltItems` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, r#type: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`LightningBoltItems`].
 pub(crate) static LIGHTNING_BOLT_ITEMS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -575,6 +790,64 @@ pub struct LightningOutApp {
         skip_serializing_if = "Option::is_none"
     )]
     pub runtime: Option<LightningOutAppRuntimeType>,
+}
+#[cfg(feature = "builders")]
+impl LightningOutApp {
+    /// Returns a `LightningOutApp` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(application_name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            allowed_domains: None,
+            application_name: application_name.into(),
+            components: None,
+            is_enabled: false,
+            is_protected: None,
+            runtime: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `allowedDomains`.
+    #[must_use]
+    pub fn with_allowed_domains(mut self, allowed_domains: AllowedDomains) -> Self {
+        self.allowed_domains = Some(allowed_domains);
+        self
+    }
+    /// Sets `applicationName`.
+    #[must_use]
+    pub fn with_application_name(mut self, application_name: impl Into<String>) -> Self {
+        self.application_name = application_name.into();
+        self
+    }
+    /// Sets `components`.
+    #[must_use]
+    pub fn with_components(mut self, components: Components) -> Self {
+        self.components = Some(components);
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = is_enabled;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `runtime`.
+    #[must_use]
+    pub fn with_runtime(mut self, runtime: LightningOutAppRuntimeType) -> Self {
+        self.runtime = Some(runtime);
+        self
+    }
 }
 /// The descriptor of [`LightningOutApp`].
 pub(crate) static LIGHTNING_OUT_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -761,6 +1034,46 @@ pub struct LightningTypeBundle {
     #[serde(rename = "resources", default)]
     pub resources: Vec<LightningTypeBundleResource>,
 }
+#[cfg(feature = "builders")]
+impl LightningTypeBundle {
+    /// Returns a `LightningTypeBundle` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            master_label: master_label.into(),
+            resources: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `resources`.
+    #[must_use]
+    pub fn with_resources(
+        mut self,
+        resources: impl IntoIterator<Item = LightningTypeBundleResource>,
+    ) -> Self {
+        self.resources.extend(resources);
+        self
+    }
+}
 /// The descriptor of [`LightningTypeBundle`].
 pub(crate) static LIGHTNING_TYPE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -843,6 +1156,48 @@ pub struct LightningTypeBundleResource {
     pub file_type: String,
     #[serde(rename = "source", default)]
     pub source: String,
+}
+#[cfg(feature = "builders")]
+impl LightningTypeBundleResource {
+    /// Returns a `LightningTypeBundleResource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        file_name: impl Into<String>,
+        file_path: impl Into<String>,
+        file_type: impl Into<String>,
+        source: impl Into<String>,
+    ) -> Self {
+        Self {
+            file_name: file_name.into(),
+            file_path: file_path.into(),
+            file_type: file_type.into(),
+            source: source.into(),
+        }
+    }
+    /// Sets `fileName`.
+    #[must_use]
+    pub fn with_file_name(mut self, file_name: impl Into<String>) -> Self {
+        self.file_name = file_name.into();
+        self
+    }
+    /// Sets `filePath`.
+    #[must_use]
+    pub fn with_file_path(mut self, file_path: impl Into<String>) -> Self {
+        self.file_path = file_path.into();
+        self
+    }
+    /// Sets `fileType`.
+    #[must_use]
+    pub fn with_file_type(mut self, file_type: impl Into<String>) -> Self {
+        self.file_type = file_type.into();
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = source.into();
+        self
+    }
 }
 /// The descriptor of [`LightningTypeBundleResource`].
 pub(crate) static LIGHTNING_TYPE_BUNDLE_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -93,6 +93,75 @@ pub struct ClaimCoverageProdtProcDef {
     #[serde(rename = "policyCoverageProdt", default)]
     pub policy_coverage_prodt: String,
 }
+#[cfg(feature = "builders")]
+impl ClaimCoverageProdtProcDef {
+    /// Returns a `ClaimCoverageProdtProcDef` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        claim_payment_type: CCRDType,
+        master_label: impl Into<String>,
+        policy_coverage_prodt: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            active: false,
+            calc_adjustment_def: None,
+            claim_payment_type,
+            display_field_set: None,
+            limit_processing_def: None,
+            master_label: master_label.into(),
+            policy_coverage_prodt: policy_coverage_prodt.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `calcAdjustmentDef`.
+    #[must_use]
+    pub fn with_calc_adjustment_def(mut self, calc_adjustment_def: impl Into<String>) -> Self {
+        self.calc_adjustment_def = Some(calc_adjustment_def.into());
+        self
+    }
+    /// Sets `claimPaymentType`.
+    #[must_use]
+    pub fn with_claim_payment_type(mut self, claim_payment_type: CCRDType) -> Self {
+        self.claim_payment_type = claim_payment_type;
+        self
+    }
+    /// Sets `displayFieldSet`.
+    #[must_use]
+    pub fn with_display_field_set(mut self, display_field_set: impl Into<String>) -> Self {
+        self.display_field_set = Some(display_field_set.into());
+        self
+    }
+    /// Sets `limitProcessingDef`.
+    #[must_use]
+    pub fn with_limit_processing_def(mut self, limit_processing_def: impl Into<String>) -> Self {
+        self.limit_processing_def = Some(limit_processing_def.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `policyCoverageProdt`.
+    #[must_use]
+    pub fn with_policy_coverage_prodt(mut self, policy_coverage_prodt: impl Into<String>) -> Self {
+        self.policy_coverage_prodt = policy_coverage_prodt.into();
+        self
+    }
+}
 /// The descriptor of [`ClaimCoverageProdtProcDef`].
 pub(crate) static CLAIM_COVERAGE_PRODT_PROC_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -228,6 +297,68 @@ pub struct InsPlcyLimitConsumptionRule {
     pub master_label: String,
     #[serde(rename = "policyProduct", default)]
     pub policy_product: String,
+}
+#[cfg(feature = "builders")]
+impl InsPlcyLimitConsumptionRule {
+    /// Returns a `InsPlcyLimitConsumptionRule` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        consumption_mode: PolicyLimitConsumptionMode,
+        master_label: impl Into<String>,
+        policy_product: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            consumption_mode,
+            is_enabled: false,
+            is_enabled_for_assets: false,
+            is_enabled_for_participants: false,
+            master_label: master_label.into(),
+            policy_product: policy_product.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `consumptionMode`.
+    #[must_use]
+    pub fn with_consumption_mode(mut self, consumption_mode: PolicyLimitConsumptionMode) -> Self {
+        self.consumption_mode = consumption_mode;
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = is_enabled;
+        self
+    }
+    /// Sets `isEnabledForAssets`.
+    #[must_use]
+    pub fn with_is_enabled_for_assets(mut self, is_enabled_for_assets: bool) -> Self {
+        self.is_enabled_for_assets = is_enabled_for_assets;
+        self
+    }
+    /// Sets `isEnabledForParticipants`.
+    #[must_use]
+    pub fn with_is_enabled_for_participants(mut self, is_enabled_for_participants: bool) -> Self {
+        self.is_enabled_for_participants = is_enabled_for_participants;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `policyProduct`.
+    #[must_use]
+    pub fn with_policy_product(mut self, policy_product: impl Into<String>) -> Self {
+        self.policy_product = policy_product.into();
+        self
+    }
 }
 /// The descriptor of [`InsPlcyLimitConsumptionRule`].
 pub(crate) static INS_PLCY_LIMIT_CONSUMPTION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -25,6 +25,90 @@ pub struct DelegateGroup {
     #[serde(rename = "roles", default)]
     pub roles: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl DelegateGroup {
+    /// Returns a `DelegateGroup` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            custom_objects: Vec::new(),
+            groups: Vec::new(),
+            label: label.into(),
+            login_access: false,
+            permission_set_groups: Vec::new(),
+            permission_sets: Vec::new(),
+            profiles: Vec::new(),
+            roles: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `customObjects`.
+    #[must_use]
+    pub fn with_custom_objects(
+        mut self,
+        custom_objects: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.custom_objects
+            .extend(custom_objects.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `groups`.
+    #[must_use]
+    pub fn with_groups(mut self, groups: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.groups.extend(groups.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `loginAccess`.
+    #[must_use]
+    pub fn with_login_access(mut self, login_access: bool) -> Self {
+        self.login_access = login_access;
+        self
+    }
+    /// Adds to `permissionSetGroups`.
+    #[must_use]
+    pub fn with_permission_set_groups(
+        mut self,
+        permission_set_groups: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.permission_set_groups
+            .extend(permission_set_groups.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `permissionSets`.
+    #[must_use]
+    pub fn with_permission_sets(
+        mut self,
+        permission_sets: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.permission_sets
+            .extend(permission_sets.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `profiles`.
+    #[must_use]
+    pub fn with_profiles(mut self, profiles: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.profiles.extend(profiles.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `roles`.
+    #[must_use]
+    pub fn with_roles(mut self, roles: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.roles.extend(roles.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`DelegateGroup`].
 pub(crate) static DELEGATE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

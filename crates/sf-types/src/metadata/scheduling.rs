@@ -528,6 +528,426 @@ pub struct FieldServiceMobileConfig {
     #[serde(rename = "updateScheduleTimeMins", default)]
     pub update_schedule_time_mins: i32,
 }
+#[cfg(feature = "builders")]
+impl FieldServiceMobileConfig {
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `ascAutomaticMode`.
+    #[must_use]
+    pub fn with_asc_automatic_mode(mut self, asc_automatic_mode: AscAutomaticMode) -> Self {
+        self.asc_automatic_mode = Some(asc_automatic_mode);
+        self
+    }
+    /// Sets `ascCancellationTimerInSec`.
+    #[must_use]
+    pub fn with_asc_cancellation_timer_in_sec(
+        mut self,
+        asc_cancellation_timer_in_sec: i32,
+    ) -> Self {
+        self.asc_cancellation_timer_in_sec = Some(asc_cancellation_timer_in_sec);
+        self
+    }
+    /// Sets `ascCompletedStatus`.
+    #[must_use]
+    pub fn with_asc_completed_status(mut self, asc_completed_status: impl Into<String>) -> Self {
+        self.asc_completed_status = Some(asc_completed_status.into());
+        self
+    }
+    /// Sets `ascOnSiteStatus`.
+    #[must_use]
+    pub fn with_asc_on_site_status(mut self, asc_on_site_status: impl Into<String>) -> Self {
+        self.asc_on_site_status = Some(asc_on_site_status.into());
+        self
+    }
+    /// Sets `ascRadiusInMeters`.
+    #[must_use]
+    pub fn with_asc_radius_in_meters(mut self, asc_radius_in_meters: i32) -> Self {
+        self.asc_radius_in_meters = Some(asc_radius_in_meters);
+        self
+    }
+    /// Sets `ascTimeLimitationInMin`.
+    #[must_use]
+    pub fn with_asc_time_limitation_in_min(mut self, asc_time_limitation_in_min: i32) -> Self {
+        self.asc_time_limitation_in_min = Some(asc_time_limitation_in_min);
+        self
+    }
+    /// Sets `ascTravelStatus`.
+    #[must_use]
+    pub fn with_asc_travel_status(mut self, asc_travel_status: impl Into<String>) -> Self {
+        self.asc_travel_status = Some(asc_travel_status.into());
+        self
+    }
+    /// Sets `bgGeoLocationAccuracy`.
+    #[must_use]
+    pub fn with_bg_geo_location_accuracy(
+        mut self,
+        bg_geo_location_accuracy: BgGeoLocationAccuracy,
+    ) -> Self {
+        self.bg_geo_location_accuracy = bg_geo_location_accuracy;
+        self
+    }
+    /// Sets `bgGeoLocationMinUpdateFreqMins`.
+    #[must_use]
+    pub fn with_bg_geo_location_min_update_freq_mins(
+        mut self,
+        bg_geo_location_min_update_freq_mins: i32,
+    ) -> Self {
+        self.bg_geo_location_min_update_freq_mins = bg_geo_location_min_update_freq_mins;
+        self
+    }
+    /// Sets `brandInvertedColor`.
+    #[must_use]
+    pub fn with_brand_inverted_color(mut self, brand_inverted_color: impl Into<String>) -> Self {
+        self.brand_inverted_color = brand_inverted_color.into();
+        self
+    }
+    /// Sets `contrastInvertedColor`.
+    #[must_use]
+    pub fn with_contrast_inverted_color(
+        mut self,
+        contrast_inverted_color: impl Into<String>,
+    ) -> Self {
+        self.contrast_inverted_color = contrast_inverted_color.into();
+        self
+    }
+    /// Sets `contrastPrimaryColor`.
+    #[must_use]
+    pub fn with_contrast_primary_color(
+        mut self,
+        contrast_primary_color: impl Into<String>,
+    ) -> Self {
+        self.contrast_primary_color = contrast_primary_color.into();
+        self
+    }
+    /// Sets `contrastQuaternaryColor`.
+    #[must_use]
+    pub fn with_contrast_quaternary_color(
+        mut self,
+        contrast_quaternary_color: impl Into<String>,
+    ) -> Self {
+        self.contrast_quaternary_color = contrast_quaternary_color.into();
+        self
+    }
+    /// Sets `contrastQuinaryColor`.
+    #[must_use]
+    pub fn with_contrast_quinary_color(
+        mut self,
+        contrast_quinary_color: impl Into<String>,
+    ) -> Self {
+        self.contrast_quinary_color = contrast_quinary_color.into();
+        self
+    }
+    /// Sets `contrastSecondaryColor`.
+    #[must_use]
+    pub fn with_contrast_secondary_color(
+        mut self,
+        contrast_secondary_color: impl Into<String>,
+    ) -> Self {
+        self.contrast_secondary_color = contrast_secondary_color.into();
+        self
+    }
+    /// Sets `contrastTertiaryColor`.
+    #[must_use]
+    pub fn with_contrast_tertiary_color(
+        mut self,
+        contrast_tertiary_color: impl Into<String>,
+    ) -> Self {
+        self.contrast_tertiary_color = contrast_tertiary_color.into();
+        self
+    }
+    /// Sets `daysAfterCurrentServiceDate`.
+    #[must_use]
+    pub fn with_days_after_current_service_date(
+        mut self,
+        days_after_current_service_date: i32,
+    ) -> Self {
+        self.days_after_current_service_date = days_after_current_service_date;
+        self
+    }
+    /// Sets `daysBeforeCurrentServiceDate`.
+    #[must_use]
+    pub fn with_days_before_current_service_date(
+        mut self,
+        days_before_current_service_date: i32,
+    ) -> Self {
+        self.days_before_current_service_date = days_before_current_service_date;
+        self
+    }
+    /// Sets `defaultListViewDeveloperName`.
+    #[must_use]
+    pub fn with_default_list_view_developer_name(
+        mut self,
+        default_list_view_developer_name: impl Into<String>,
+    ) -> Self {
+        self.default_list_view_developer_name = Some(default_list_view_developer_name.into());
+        self
+    }
+    /// Sets `destinationType`.
+    #[must_use]
+    pub fn with_destination_type(mut self, destination_type: DestinationTypeForMetadata) -> Self {
+        self.destination_type = Some(destination_type);
+        self
+    }
+    /// Sets `feedbackPrimaryColor`.
+    #[must_use]
+    pub fn with_feedback_primary_color(
+        mut self,
+        feedback_primary_color: impl Into<String>,
+    ) -> Self {
+        self.feedback_primary_color = feedback_primary_color.into();
+        self
+    }
+    /// Sets `feedbackSecondaryColor`.
+    #[must_use]
+    pub fn with_feedback_secondary_color(
+        mut self,
+        feedback_secondary_color: impl Into<String>,
+    ) -> Self {
+        self.feedback_secondary_color = feedback_secondary_color.into();
+        self
+    }
+    /// Sets `feedbackSelectedColor`.
+    #[must_use]
+    pub fn with_feedback_selected_color(
+        mut self,
+        feedback_selected_color: impl Into<String>,
+    ) -> Self {
+        self.feedback_selected_color = feedback_selected_color.into();
+        self
+    }
+    /// Sets `feedbackTertiaryColor`.
+    #[must_use]
+    pub fn with_feedback_tertiary_color(
+        mut self,
+        feedback_tertiary_color: impl Into<String>,
+    ) -> Self {
+        self.feedback_tertiary_color = Some(feedback_tertiary_color.into());
+        self
+    }
+    /// Sets `futureDaysInDatePicker`.
+    #[must_use]
+    pub fn with_future_days_in_date_picker(mut self, future_days_in_date_picker: i32) -> Self {
+        self.future_days_in_date_picker = future_days_in_date_picker;
+        self
+    }
+    /// Sets `geoLocationAccuracy`.
+    #[must_use]
+    pub fn with_geo_location_accuracy(
+        mut self,
+        geo_location_accuracy: GeoLocationAccuracy,
+    ) -> Self {
+        self.geo_location_accuracy = geo_location_accuracy;
+        self
+    }
+    /// Sets `geoLocationMinUpdateFreqMins`.
+    #[must_use]
+    pub fn with_geo_location_min_update_freq_mins(
+        mut self,
+        geo_location_min_update_freq_mins: i32,
+    ) -> Self {
+        self.geo_location_min_update_freq_mins = geo_location_min_update_freq_mins;
+        self
+    }
+    /// Sets `isAscTimeLimitEnabled`.
+    #[must_use]
+    pub fn with_is_asc_time_limit_enabled(mut self, is_asc_time_limit_enabled: bool) -> Self {
+        self.is_asc_time_limit_enabled = Some(is_asc_time_limit_enabled);
+        self
+    }
+    /// Sets `isAssignmentNotification`.
+    #[must_use]
+    pub fn with_is_assignment_notification(mut self, is_assignment_notification: bool) -> Self {
+        self.is_assignment_notification = Some(is_assignment_notification);
+        self
+    }
+    /// Sets `isDispatchNotification`.
+    #[must_use]
+    pub fn with_is_dispatch_notification(mut self, is_dispatch_notification: bool) -> Self {
+        self.is_dispatch_notification = Some(is_dispatch_notification);
+        self
+    }
+    /// Sets `isFeedDisabled`.
+    #[must_use]
+    pub fn with_is_feed_disabled(mut self, is_feed_disabled: bool) -> Self {
+        self.is_feed_disabled = Some(is_feed_disabled);
+        self
+    }
+    /// Sets `isFeedPrimingDisabled`.
+    #[must_use]
+    pub fn with_is_feed_priming_disabled(mut self, is_feed_priming_disabled: bool) -> Self {
+        self.is_feed_priming_disabled = Some(is_feed_priming_disabled);
+        self
+    }
+    /// Sets `isLimitedLocTrackingEnabled`.
+    #[must_use]
+    pub fn with_is_limited_loc_tracking_enabled(
+        mut self,
+        is_limited_loc_tracking_enabled: bool,
+    ) -> Self {
+        self.is_limited_loc_tracking_enabled = Some(is_limited_loc_tracking_enabled);
+        self
+    }
+    /// Sets `isOptimizedImageUploadEnabled`.
+    #[must_use]
+    pub fn with_is_optimized_image_upload_enabled(
+        mut self,
+        is_optimized_image_upload_enabled: bool,
+    ) -> Self {
+        self.is_optimized_image_upload_enabled = Some(is_optimized_image_upload_enabled);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `isScheduleViewResourceAbsences`.
+    #[must_use]
+    pub fn with_is_schedule_view_resource_absences(
+        mut self,
+        is_schedule_view_resource_absences: bool,
+    ) -> Self {
+        self.is_schedule_view_resource_absences = Some(is_schedule_view_resource_absences);
+        self
+    }
+    /// Sets `isSendLocationHistory`.
+    #[must_use]
+    pub fn with_is_send_location_history(mut self, is_send_location_history: bool) -> Self {
+        self.is_send_location_history = Some(is_send_location_history);
+        self
+    }
+    /// Sets `isShowEditFullRecord`.
+    #[must_use]
+    pub fn with_is_show_edit_full_record(mut self, is_show_edit_full_record: bool) -> Self {
+        self.is_show_edit_full_record = Some(is_show_edit_full_record);
+        self
+    }
+    /// Sets `isTimeSheetEnabled`.
+    #[must_use]
+    pub fn with_is_time_sheet_enabled(mut self, is_time_sheet_enabled: bool) -> Self {
+        self.is_time_sheet_enabled = Some(is_time_sheet_enabled);
+        self
+    }
+    /// Sets `isTimeZoneEnabled`.
+    #[must_use]
+    pub fn with_is_time_zone_enabled(mut self, is_time_zone_enabled: bool) -> Self {
+        self.is_time_zone_enabled = Some(is_time_zone_enabled);
+        self
+    }
+    /// Sets `isUseSalesforceMobileActions`.
+    #[must_use]
+    pub fn with_is_use_salesforce_mobile_actions(
+        mut self,
+        is_use_salesforce_mobile_actions: bool,
+    ) -> Self {
+        self.is_use_salesforce_mobile_actions = Some(is_use_salesforce_mobile_actions);
+        self
+    }
+    /// Sets `isVirtualMeasurement`.
+    #[must_use]
+    pub fn with_is_virtual_measurement(mut self, is_virtual_measurement: bool) -> Self {
+        self.is_virtual_measurement = Some(is_virtual_measurement);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `maxNumberOfServiceAppointments`.
+    #[must_use]
+    pub fn with_max_number_of_service_appointments(
+        mut self,
+        max_number_of_service_appointments: i32,
+    ) -> Self {
+        self.max_number_of_service_appointments = max_number_of_service_appointments;
+        self
+    }
+    /// Sets `metadataCacheTimeDays`.
+    #[must_use]
+    pub fn with_metadata_cache_time_days(mut self, metadata_cache_time_days: i32) -> Self {
+        self.metadata_cache_time_days = metadata_cache_time_days;
+        self
+    }
+    /// Sets `navbarBackgroundColor`.
+    #[must_use]
+    pub fn with_navbar_background_color(
+        mut self,
+        navbar_background_color: impl Into<String>,
+    ) -> Self {
+        self.navbar_background_color = navbar_background_color.into();
+        self
+    }
+    /// Sets `navbarInvertedColor`.
+    #[must_use]
+    pub fn with_navbar_inverted_color(mut self, navbar_inverted_color: impl Into<String>) -> Self {
+        self.navbar_inverted_color = navbar_inverted_color.into();
+        self
+    }
+    /// Sets `optimizeImageSizeInMb`.
+    #[must_use]
+    pub fn with_optimize_image_size_in_mb(
+        mut self,
+        optimize_image_size_in_mb: impl Into<String>,
+    ) -> Self {
+        self.optimize_image_size_in_mb = Some(optimize_image_size_in_mb.into());
+        self
+    }
+    /// Sets `pastDaysInDatePicker`.
+    #[must_use]
+    pub fn with_past_days_in_date_picker(mut self, past_days_in_date_picker: i32) -> Self {
+        self.past_days_in_date_picker = past_days_in_date_picker;
+        self
+    }
+    /// Sets `primaryBrandColor`.
+    #[must_use]
+    pub fn with_primary_brand_color(mut self, primary_brand_color: impl Into<String>) -> Self {
+        self.primary_brand_color = primary_brand_color.into();
+        self
+    }
+    /// Sets `quickStatusChangeFlowName`.
+    #[must_use]
+    pub fn with_quick_status_change_flow_name(
+        mut self,
+        quick_status_change_flow_name: impl Into<String>,
+    ) -> Self {
+        self.quick_status_change_flow_name = Some(quick_status_change_flow_name.into());
+        self
+    }
+    /// Sets `recordDataCacheTimeMins`.
+    #[must_use]
+    pub fn with_record_data_cache_time_mins(mut self, record_data_cache_time_mins: i32) -> Self {
+        self.record_data_cache_time_mins = record_data_cache_time_mins;
+        self
+    }
+    /// Sets `secondaryBrandColor`.
+    #[must_use]
+    pub fn with_secondary_brand_color(mut self, secondary_brand_color: impl Into<String>) -> Self {
+        self.secondary_brand_color = secondary_brand_color.into();
+        self
+    }
+    /// Sets `timeIntervalSetupMins`.
+    #[must_use]
+    pub fn with_time_interval_setup_mins(
+        mut self,
+        time_interval_setup_mins: TimeIntervalSetupForMetadata,
+    ) -> Self {
+        self.time_interval_setup_mins = Some(time_interval_setup_mins);
+        self
+    }
+    /// Sets `updateScheduleTimeMins`.
+    #[must_use]
+    pub fn with_update_schedule_time_mins(mut self, update_schedule_time_mins: i32) -> Self {
+        self.update_schedule_time_mins = update_schedule_time_mins;
+        self
+    }
+}
 /// The descriptor of [`FieldServiceMobileConfig`].
 pub(crate) static FIELD_SERVICE_MOBILE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1153,6 +1573,29 @@ pub struct FieldValue {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<serde_json::Value>,
 }
+#[cfg(feature = "builders")]
+impl FieldValue {
+    /// Returns a `FieldValue` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: serde_json::Value) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`FieldValue`].
 pub(crate) static FIELD_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1435,6 +1878,75 @@ pub struct SchedulingObjective {
     #[serde(rename = "schedulingObjectiveType")]
     pub scheduling_objective_type: SchedulingObjectiveType,
 }
+#[cfg(feature = "builders")]
+impl SchedulingObjective {
+    /// Returns a `SchedulingObjective` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        scheduling_category: SchedulingCategory,
+        scheduling_objective_type: SchedulingObjectiveType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            scheduling_category,
+            scheduling_objective_parameters: Vec::new(),
+            scheduling_objective_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `schedulingCategory`.
+    #[must_use]
+    pub fn with_scheduling_category(mut self, scheduling_category: SchedulingCategory) -> Self {
+        self.scheduling_category = scheduling_category;
+        self
+    }
+    /// Adds to `schedulingObjectiveParameters`.
+    #[must_use]
+    pub fn with_scheduling_objective_parameters(
+        mut self,
+        scheduling_objective_parameters: impl IntoIterator<Item = SchedulingObjectiveParameter>,
+    ) -> Self {
+        self.scheduling_objective_parameters
+            .extend(scheduling_objective_parameters);
+        self
+    }
+    /// Sets `schedulingObjectiveType`.
+    #[must_use]
+    pub fn with_scheduling_objective_type(
+        mut self,
+        scheduling_objective_type: SchedulingObjectiveType,
+    ) -> Self {
+        self.scheduling_objective_type = scheduling_objective_type;
+        self
+    }
+}
 /// The descriptor of [`SchedulingObjective`].
 pub(crate) static SCHEDULING_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1545,6 +2057,29 @@ pub struct SchedulingObjectiveParameter {
     pub parameter_key: ObjectiveParameterKey,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl SchedulingObjectiveParameter {
+    /// Returns a `SchedulingObjectiveParameter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(parameter_key: ObjectiveParameterKey) -> Self {
+        Self {
+            parameter_key,
+            value: None,
+        }
+    }
+    /// Sets `parameterKey`.
+    #[must_use]
+    pub fn with_parameter_key(mut self, parameter_key: ObjectiveParameterKey) -> Self {
+        self.parameter_key = parameter_key;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`SchedulingObjectiveParameter`].
 pub(crate) static SCHEDULING_OBJECTIVE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1894,6 +2429,81 @@ pub struct SchedulingPolicy {
     )]
     pub scheduling_policy_rules: Option<Vec<SchedulingPolicyRule>>,
 }
+#[cfg(feature = "builders")]
+impl SchedulingPolicy {
+    /// Returns a `SchedulingPolicy` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, scheduling_category: SchedulingCategory) -> Self {
+        Self {
+            full_name: None,
+            daily_optimization: None,
+            description: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            scheduling_category,
+            scheduling_policy_objectives: None,
+            scheduling_policy_rules: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dailyOptimization`.
+    #[must_use]
+    pub fn with_daily_optimization(mut self, daily_optimization: bool) -> Self {
+        self.daily_optimization = Some(daily_optimization);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `schedulingCategory`.
+    #[must_use]
+    pub fn with_scheduling_category(mut self, scheduling_category: SchedulingCategory) -> Self {
+        self.scheduling_category = scheduling_category;
+        self
+    }
+    /// Adds to `schedulingPolicyObjectives`.
+    #[must_use]
+    pub fn with_scheduling_policy_objectives(
+        mut self,
+        scheduling_policy_objectives: impl IntoIterator<Item = SchedulingPolicyObjective>,
+    ) -> Self {
+        self.scheduling_policy_objectives
+            .get_or_insert_with(Vec::new)
+            .extend(scheduling_policy_objectives);
+        self
+    }
+    /// Adds to `schedulingPolicyRules`.
+    #[must_use]
+    pub fn with_scheduling_policy_rules(
+        mut self,
+        scheduling_policy_rules: impl IntoIterator<Item = SchedulingPolicyRule>,
+    ) -> Self {
+        self.scheduling_policy_rules
+            .get_or_insert_with(Vec::new)
+            .extend(scheduling_policy_rules);
+        self
+    }
+}
 /// The descriptor of [`SchedulingPolicy`].
 pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2022,6 +2632,36 @@ pub struct SchedulingPolicyObjective {
     #[serde(rename = "weight", default)]
     pub weight: i32,
 }
+#[cfg(feature = "builders")]
+impl SchedulingPolicyObjective {
+    /// Returns a `SchedulingPolicyObjective` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(scheduling_objective: impl Into<String>, weight: i32) -> Self {
+        Self {
+            scheduling_objective: scheduling_objective.into(),
+            scheduling_scope: None,
+            weight,
+        }
+    }
+    /// Sets `schedulingObjective`.
+    #[must_use]
+    pub fn with_scheduling_objective(mut self, scheduling_objective: impl Into<String>) -> Self {
+        self.scheduling_objective = scheduling_objective.into();
+        self
+    }
+    /// Sets `schedulingScope`.
+    #[must_use]
+    pub fn with_scheduling_scope(mut self, scheduling_scope: impl Into<String>) -> Self {
+        self.scheduling_scope = Some(scheduling_scope.into());
+        self
+    }
+    /// Sets `weight`.
+    #[must_use]
+    pub fn with_weight(mut self, weight: i32) -> Self {
+        self.weight = weight;
+        self
+    }
+}
 /// The descriptor of [`SchedulingPolicyObjective`].
 pub(crate) static SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2090,6 +2730,36 @@ pub struct SchedulingPolicyRule {
         skip_serializing_if = "Option::is_none"
     )]
     pub scheduling_scope: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl SchedulingPolicyRule {
+    /// Returns a `SchedulingPolicyRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(scheduling_rule: impl Into<String>) -> Self {
+        Self {
+            is_active: None,
+            scheduling_rule: scheduling_rule.into(),
+            scheduling_scope: None,
+        }
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `schedulingRule`.
+    #[must_use]
+    pub fn with_scheduling_rule(mut self, scheduling_rule: impl Into<String>) -> Self {
+        self.scheduling_rule = scheduling_rule.into();
+        self
+    }
+    /// Sets `schedulingScope`.
+    #[must_use]
+    pub fn with_scheduling_scope(mut self, scheduling_scope: impl Into<String>) -> Self {
+        self.scheduling_scope = Some(scheduling_scope.into());
+        self
+    }
 }
 /// The descriptor of [`SchedulingPolicyRule`].
 pub(crate) static SCHEDULING_POLICY_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2172,6 +2842,72 @@ pub struct SchedulingRule {
     pub scheduling_rule_parameters: Vec<SchedulingRuleParameter>,
     #[serde(rename = "schedulingRuleType")]
     pub scheduling_rule_type: SchedulingRuleType,
+}
+#[cfg(feature = "builders")]
+impl SchedulingRule {
+    /// Returns a `SchedulingRule` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        scheduling_category: SchedulingCategory,
+        scheduling_rule_type: SchedulingRuleType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            scheduling_category,
+            scheduling_rule_parameters: Vec::new(),
+            scheduling_rule_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `schedulingCategory`.
+    #[must_use]
+    pub fn with_scheduling_category(mut self, scheduling_category: SchedulingCategory) -> Self {
+        self.scheduling_category = scheduling_category;
+        self
+    }
+    /// Adds to `schedulingRuleParameters`.
+    #[must_use]
+    pub fn with_scheduling_rule_parameters(
+        mut self,
+        scheduling_rule_parameters: impl IntoIterator<Item = SchedulingRuleParameter>,
+    ) -> Self {
+        self.scheduling_rule_parameters
+            .extend(scheduling_rule_parameters);
+        self
+    }
+    /// Sets `schedulingRuleType`.
+    #[must_use]
+    pub fn with_scheduling_rule_type(mut self, scheduling_rule_type: SchedulingRuleType) -> Self {
+        self.scheduling_rule_type = scheduling_rule_type;
+        self
+    }
 }
 /// The descriptor of [`SchedulingRule`].
 pub(crate) static SCHEDULING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2283,6 +3019,32 @@ pub struct SchedulingRuleParameter {
     pub scheduling_parameter_key: SchedulingParameterKey,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl SchedulingRuleParameter {
+    /// Returns a `SchedulingRuleParameter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(scheduling_parameter_key: SchedulingParameterKey) -> Self {
+        Self {
+            scheduling_parameter_key,
+            value: None,
+        }
+    }
+    /// Sets `schedulingParameterKey`.
+    #[must_use]
+    pub fn with_scheduling_parameter_key(
+        mut self,
+        scheduling_parameter_key: SchedulingParameterKey,
+    ) -> Self {
+        self.scheduling_parameter_key = scheduling_parameter_key;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`SchedulingRuleParameter`].
 pub(crate) static SCHEDULING_RULE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2476,6 +3238,111 @@ pub struct Territory2 {
     #[serde(rename = "territory2Type", default)]
     pub territory_2_type: String,
 }
+#[cfg(feature = "builders")]
+impl Territory2 {
+    /// Returns a `Territory2` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>, territory_2_type: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            account_access_level: None,
+            case_access_level: None,
+            contact_access_level: None,
+            custom_fields: Vec::new(),
+            description: None,
+            name: name.into(),
+            object_access_levels: Vec::new(),
+            opportunity_access_level: None,
+            parent_territory: None,
+            rule_associations: Vec::new(),
+            territory_2_type: territory_2_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accountAccessLevel`.
+    #[must_use]
+    pub fn with_account_access_level(mut self, account_access_level: impl Into<String>) -> Self {
+        self.account_access_level = Some(account_access_level.into());
+        self
+    }
+    /// Sets `caseAccessLevel`.
+    #[must_use]
+    pub fn with_case_access_level(mut self, case_access_level: impl Into<String>) -> Self {
+        self.case_access_level = Some(case_access_level.into());
+        self
+    }
+    /// Sets `contactAccessLevel`.
+    #[must_use]
+    pub fn with_contact_access_level(mut self, contact_access_level: impl Into<String>) -> Self {
+        self.contact_access_level = Some(contact_access_level.into());
+        self
+    }
+    /// Adds to `customFields`.
+    #[must_use]
+    pub fn with_custom_fields(
+        mut self,
+        custom_fields: impl IntoIterator<Item = FieldValue>,
+    ) -> Self {
+        self.custom_fields.extend(custom_fields);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `objectAccessLevels`.
+    #[must_use]
+    pub fn with_object_access_levels(
+        mut self,
+        object_access_levels: impl IntoIterator<Item = Territory2AccessLevel>,
+    ) -> Self {
+        self.object_access_levels.extend(object_access_levels);
+        self
+    }
+    /// Sets `opportunityAccessLevel`.
+    #[must_use]
+    pub fn with_opportunity_access_level(
+        mut self,
+        opportunity_access_level: impl Into<String>,
+    ) -> Self {
+        self.opportunity_access_level = Some(opportunity_access_level.into());
+        self
+    }
+    /// Sets `parentTerritory`.
+    #[must_use]
+    pub fn with_parent_territory(mut self, parent_territory: impl Into<String>) -> Self {
+        self.parent_territory = Some(parent_territory.into());
+        self
+    }
+    /// Adds to `ruleAssociations`.
+    #[must_use]
+    pub fn with_rule_associations(
+        mut self,
+        rule_associations: impl IntoIterator<Item = Territory2RuleAssociation>,
+    ) -> Self {
+        self.rule_associations.extend(rule_associations);
+        self
+    }
+    /// Sets `territory2Type`.
+    #[must_use]
+    pub fn with_territory_2_type(mut self, territory_2_type: impl Into<String>) -> Self {
+        self.territory_2_type = territory_2_type.into();
+        self
+    }
+}
 /// The descriptor of [`Territory2`].
 pub(crate) static TERRITORY_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2642,6 +3509,29 @@ pub struct Territory2AccessLevel {
     #[serde(rename = "objectType", default)]
     pub object_type: String,
 }
+#[cfg(feature = "builders")]
+impl Territory2AccessLevel {
+    /// Returns a `Territory2AccessLevel` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(access_level: impl Into<String>, object_type: impl Into<String>) -> Self {
+        Self {
+            access_level: access_level.into(),
+            object_type: object_type.into(),
+        }
+    }
+    /// Sets `accessLevel`.
+    #[must_use]
+    pub fn with_access_level(mut self, access_level: impl Into<String>) -> Self {
+        self.access_level = access_level.into();
+        self
+    }
+    /// Sets `objectType`.
+    #[must_use]
+    pub fn with_object_type(mut self, object_type: impl Into<String>) -> Self {
+        self.object_type = object_type.into();
+        self
+    }
+}
 /// The descriptor of [`Territory2AccessLevel`].
 pub(crate) static TERRITORY_2_ACCESS_LEVEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2713,6 +3603,60 @@ pub struct Territory2Model {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_record_access: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl Territory2Model {
+    /// Returns a `Territory2Model` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            custom_fields: Vec::new(),
+            description: None,
+            name: name.into(),
+            record_visibility: None,
+            user_record_access: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `customFields`.
+    #[must_use]
+    pub fn with_custom_fields(
+        mut self,
+        custom_fields: impl IntoIterator<Item = FieldValue>,
+    ) -> Self {
+        self.custom_fields.extend(custom_fields);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `recordVisibility`.
+    #[must_use]
+    pub fn with_record_visibility(mut self, record_visibility: impl Into<String>) -> Self {
+        self.record_visibility = Some(record_visibility.into());
+        self
+    }
+    /// Sets `userRecordAccess`.
+    #[must_use]
+    pub fn with_user_record_access(mut self, user_record_access: impl Into<String>) -> Self {
+        self.user_record_access = Some(user_record_access.into());
+        self
+    }
 }
 /// The descriptor of [`Territory2Model`].
 pub(crate) static TERRITORY_2_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2829,6 +3773,60 @@ pub struct Territory2Rule {
     #[serde(rename = "ruleItems", default)]
     pub rule_items: Vec<Territory2RuleItem>,
 }
+#[cfg(feature = "builders")]
+impl Territory2Rule {
+    /// Returns a `Territory2Rule` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>, object_type: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            active: false,
+            boolean_filter: None,
+            name: name.into(),
+            object_type: object_type.into(),
+            rule_items: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `booleanFilter`.
+    #[must_use]
+    pub fn with_boolean_filter(mut self, boolean_filter: impl Into<String>) -> Self {
+        self.boolean_filter = Some(boolean_filter.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `objectType`.
+    #[must_use]
+    pub fn with_object_type(mut self, object_type: impl Into<String>) -> Self {
+        self.object_type = object_type.into();
+        self
+    }
+    /// Adds to `ruleItems`.
+    #[must_use]
+    pub fn with_rule_items(
+        mut self,
+        rule_items: impl IntoIterator<Item = Territory2RuleItem>,
+    ) -> Self {
+        self.rule_items.extend(rule_items);
+        self
+    }
+}
 /// The descriptor of [`Territory2Rule`].
 pub(crate) static TERRITORY_2_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2929,6 +3927,29 @@ pub struct Territory2RuleAssociation {
     #[serde(rename = "ruleName", default)]
     pub rule_name: String,
 }
+#[cfg(feature = "builders")]
+impl Territory2RuleAssociation {
+    /// Returns a `Territory2RuleAssociation` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(rule_name: impl Into<String>) -> Self {
+        Self {
+            inherited: false,
+            rule_name: rule_name.into(),
+        }
+    }
+    /// Sets `inherited`.
+    #[must_use]
+    pub fn with_inherited(mut self, inherited: bool) -> Self {
+        self.inherited = inherited;
+        self
+    }
+    /// Sets `ruleName`.
+    #[must_use]
+    pub fn with_rule_name(mut self, rule_name: impl Into<String>) -> Self {
+        self.rule_name = rule_name.into();
+        self
+    }
+}
 /// The descriptor of [`Territory2RuleAssociation`].
 pub(crate) static TERRITORY_2_RULE_ASSOCIATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2979,6 +4000,36 @@ pub struct Territory2RuleItem {
     pub operation: crate::common::FilterOperation,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl Territory2RuleItem {
+    /// Returns a `Territory2RuleItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field: impl Into<String>, operation: crate::common::FilterOperation) -> Self {
+        Self {
+            field: field.into(),
+            operation,
+            value: None,
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `operation`.
+    #[must_use]
+    pub fn with_operation(mut self, operation: crate::common::FilterOperation) -> Self {
+        self.operation = operation;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`Territory2RuleItem`].
 pub(crate) static TERRITORY_2_RULE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3050,6 +4101,43 @@ pub struct Territory2Type {
     pub name: String,
     #[serde(rename = "priority", default)]
     pub priority: i32,
+}
+#[cfg(feature = "builders")]
+impl Territory2Type {
+    /// Returns a `Territory2Type` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, priority: i32) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            name: name.into(),
+            priority,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `priority`.
+    #[must_use]
+    pub fn with_priority(mut self, priority: i32) -> Self {
+        self.priority = priority;
+        self
+    }
 }
 /// The descriptor of [`Territory2Type`].
 pub(crate) static TERRITORY_2_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3302,6 +4390,98 @@ pub struct TimeSheetTemplate {
     )]
     pub is_duplicate_prevention_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl TimeSheetTemplate {
+    /// Returns a `TimeSheetTemplate` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        frequency: TimeSheetFrequency,
+        master_label: impl Into<String>,
+        start_date: crate::temporal_value::TemporalValue,
+        work_week_end_day: DaysOfWeek,
+        work_week_start_day: DaysOfWeek,
+    ) -> Self {
+        Self {
+            full_name: None,
+            active: false,
+            description: None,
+            frequency,
+            master_label: master_label.into(),
+            start_date,
+            time_sheet_template_assignments: Vec::new(),
+            work_week_end_day,
+            work_week_start_day,
+            is_duplicate_prevention_enabled: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `frequency`.
+    #[must_use]
+    pub fn with_frequency(mut self, frequency: TimeSheetFrequency) -> Self {
+        self.frequency = frequency;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: crate::temporal_value::TemporalValue) -> Self {
+        self.start_date = start_date;
+        self
+    }
+    /// Adds to `timeSheetTemplateAssignments`.
+    #[must_use]
+    pub fn with_time_sheet_template_assignments(
+        mut self,
+        time_sheet_template_assignments: impl IntoIterator<Item = TimeSheetTemplateAssignment>,
+    ) -> Self {
+        self.time_sheet_template_assignments
+            .extend(time_sheet_template_assignments);
+        self
+    }
+    /// Sets `workWeekEndDay`.
+    #[must_use]
+    pub fn with_work_week_end_day(mut self, work_week_end_day: DaysOfWeek) -> Self {
+        self.work_week_end_day = work_week_end_day;
+        self
+    }
+    /// Sets `workWeekStartDay`.
+    #[must_use]
+    pub fn with_work_week_start_day(mut self, work_week_start_day: DaysOfWeek) -> Self {
+        self.work_week_start_day = work_week_start_day;
+        self
+    }
+    /// Sets `isDuplicatePreventionEnabled`.
+    #[must_use]
+    pub fn with_is_duplicate_prevention_enabled(
+        mut self,
+        is_duplicate_prevention_enabled: bool,
+    ) -> Self {
+        self.is_duplicate_prevention_enabled = Some(is_duplicate_prevention_enabled);
+        self
+    }
+}
 /// The descriptor of [`TimeSheetTemplate`].
 pub(crate) static TIME_SHEET_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3447,6 +4627,20 @@ pub struct TimeSheetTemplateAssignment {
         skip_serializing_if = "Option::is_none"
     )]
     pub assigned_to: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl TimeSheetTemplateAssignment {
+    /// Returns a `TimeSheetTemplateAssignment` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `assignedTo`.
+    #[must_use]
+    pub fn with_assigned_to(mut self, assigned_to: impl Into<String>) -> Self {
+        self.assigned_to = Some(assigned_to.into());
+        self
+    }
 }
 /// The descriptor of [`TimeSheetTemplateAssignment`].
 pub(crate) static TIME_SHEET_TEMPLATE_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =

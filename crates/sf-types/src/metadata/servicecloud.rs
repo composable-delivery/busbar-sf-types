@@ -15,6 +15,43 @@ pub struct CaseSubjectParticle {
     #[serde(rename = "type")]
     pub r#type: CaseSubjectParticleType,
 }
+#[cfg(feature = "builders")]
+impl CaseSubjectParticle {
+    /// Returns a `CaseSubjectParticle` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(index: i32, r#type: CaseSubjectParticleType) -> Self {
+        Self {
+            full_name: None,
+            index,
+            text_field: None,
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `index`.
+    #[must_use]
+    pub fn with_index(mut self, index: i32) -> Self {
+        self.index = index;
+        self
+    }
+    /// Sets `textField`.
+    #[must_use]
+    pub fn with_text_field(mut self, text_field: impl Into<String>) -> Self {
+        self.text_field = Some(text_field.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: CaseSubjectParticleType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`CaseSubjectParticle`].
 pub(crate) static CASE_SUBJECT_PARTICLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -204,6 +241,46 @@ pub struct ChoiceList {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl ChoiceList {
+    /// Returns a `ChoiceList` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            choice_list_value: Vec::new(),
+            description: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `choiceListValue`.
+    #[must_use]
+    pub fn with_choice_list_value(
+        mut self,
+        choice_list_value: impl IntoIterator<Item = ChoiceListValue>,
+    ) -> Self {
+        self.choice_list_value.extend(choice_list_value);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`ChoiceList`].
 pub(crate) static CHOICE_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -286,6 +363,49 @@ pub struct ChoiceListValue {
     #[serde(rename = "valueName", default)]
     pub value_name: String,
 }
+#[cfg(feature = "builders")]
+impl ChoiceListValue {
+    /// Returns a `ChoiceListValue` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(order: i32, value_name: impl Into<String>) -> Self {
+        Self {
+            embedded_service_custom_labels: Vec::new(),
+            is_default_value: false,
+            order,
+            value_name: value_name.into(),
+        }
+    }
+    /// Adds to `embeddedServiceCustomLabels`.
+    #[must_use]
+    pub fn with_embedded_service_custom_labels(
+        mut self,
+        embedded_service_custom_labels: impl IntoIterator<
+            Item = crate::common::EmbeddedServiceCustomLabel,
+        >,
+    ) -> Self {
+        self.embedded_service_custom_labels
+            .extend(embedded_service_custom_labels);
+        self
+    }
+    /// Sets `isDefaultValue`.
+    #[must_use]
+    pub fn with_is_default_value(mut self, is_default_value: bool) -> Self {
+        self.is_default_value = is_default_value;
+        self
+    }
+    /// Sets `order`.
+    #[must_use]
+    pub fn with_order(mut self, order: i32) -> Self {
+        self.order = order;
+        self
+    }
+    /// Sets `valueName`.
+    #[must_use]
+    pub fn with_value_name(mut self, value_name: impl Into<String>) -> Self {
+        self.value_name = value_name.into();
+        self
+    }
+}
 /// The descriptor of [`ChoiceListValue`].
 pub(crate) static CHOICE_LIST_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -363,6 +483,55 @@ pub struct EmbdMsgChannelInvitationCondition {
     pub sequence: i32,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl EmbdMsgChannelInvitationCondition {
+    /// Returns a `EmbdMsgChannelInvitationCondition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        condition_type: EswInvitationConditionResource,
+        operand: EswInvitationConditionOperator,
+        sequence: i32,
+        value: impl Into<String>,
+    ) -> Self {
+        Self {
+            condition_type,
+            custom_variable_name: None,
+            operand,
+            sequence,
+            value: value.into(),
+        }
+    }
+    /// Sets `conditionType`.
+    #[must_use]
+    pub fn with_condition_type(mut self, condition_type: EswInvitationConditionResource) -> Self {
+        self.condition_type = condition_type;
+        self
+    }
+    /// Sets `customVariableName`.
+    #[must_use]
+    pub fn with_custom_variable_name(mut self, custom_variable_name: impl Into<String>) -> Self {
+        self.custom_variable_name = Some(custom_variable_name.into());
+        self
+    }
+    /// Sets `operand`.
+    #[must_use]
+    pub fn with_operand(mut self, operand: EswInvitationConditionOperator) -> Self {
+        self.operand = operand;
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`EmbdMsgChannelInvitationCondition`].
 pub(crate) static EMBD_MSG_CHANNEL_INVITATION_CONDITION_DESCRIPTOR:
@@ -461,6 +630,56 @@ pub struct EmbeddedServiceAppointmentSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub should_show_new_appointment: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl EmbeddedServiceAppointmentSettings {
+    /// Returns a `EmbeddedServiceAppointmentSettings` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `appointmentConfirmImg`.
+    #[must_use]
+    pub fn with_appointment_confirm_img(
+        mut self,
+        appointment_confirm_img: impl Into<String>,
+    ) -> Self {
+        self.appointment_confirm_img = Some(appointment_confirm_img.into());
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `homeImg`.
+    #[must_use]
+    pub fn with_home_img(mut self, home_img: impl Into<String>) -> Self {
+        self.home_img = Some(home_img.into());
+        self
+    }
+    /// Sets `logoImg`.
+    #[must_use]
+    pub fn with_logo_img(mut self, logo_img: impl Into<String>) -> Self {
+        self.logo_img = Some(logo_img.into());
+        self
+    }
+    /// Sets `shouldShowExistingAppointment`.
+    #[must_use]
+    pub fn with_should_show_existing_appointment(
+        mut self,
+        should_show_existing_appointment: bool,
+    ) -> Self {
+        self.should_show_existing_appointment = Some(should_show_existing_appointment);
+        self
+    }
+    /// Sets `shouldShowNewAppointment`.
+    #[must_use]
+    pub fn with_should_show_new_appointment(mut self, should_show_new_appointment: bool) -> Self {
+        self.should_show_new_appointment = Some(should_show_new_appointment);
+        self
+    }
 }
 /// The descriptor of [`EmbeddedServiceAppointmentSettings`].
 pub(crate) static EMBEDDED_SERVICE_APPOINTMENT_SETTINGS_DESCRIPTOR:
@@ -668,6 +887,121 @@ pub struct EmbeddedServiceBranding {
         skip_serializing_if = "Option::is_none"
     )]
     pub width: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl EmbeddedServiceBranding {
+    /// Returns a `EmbeddedServiceBranding` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        embedded_service_config: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            contrast_inverted_color: None,
+            contrast_primary_color: None,
+            embedded_service_config: embedded_service_config.into(),
+            font: None,
+            height: None,
+            master_label: master_label.into(),
+            nav_bar_color: None,
+            nav_bar_text_color: None,
+            primary_color: None,
+            secondary_color: None,
+            secondary_nav_bar_color: None,
+            width: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `contrastInvertedColor`.
+    #[must_use]
+    pub fn with_contrast_inverted_color(
+        mut self,
+        contrast_inverted_color: impl Into<String>,
+    ) -> Self {
+        self.contrast_inverted_color = Some(contrast_inverted_color.into());
+        self
+    }
+    /// Sets `contrastPrimaryColor`.
+    #[must_use]
+    pub fn with_contrast_primary_color(
+        mut self,
+        contrast_primary_color: impl Into<String>,
+    ) -> Self {
+        self.contrast_primary_color = Some(contrast_primary_color.into());
+        self
+    }
+    /// Sets `embeddedServiceConfig`.
+    #[must_use]
+    pub fn with_embedded_service_config(
+        mut self,
+        embedded_service_config: impl Into<String>,
+    ) -> Self {
+        self.embedded_service_config = embedded_service_config.into();
+        self
+    }
+    /// Sets `font`.
+    #[must_use]
+    pub fn with_font(mut self, font: impl Into<String>) -> Self {
+        self.font = Some(font.into());
+        self
+    }
+    /// Sets `height`.
+    #[must_use]
+    pub fn with_height(mut self, height: i32) -> Self {
+        self.height = Some(height);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `navBarColor`.
+    #[must_use]
+    pub fn with_nav_bar_color(mut self, nav_bar_color: impl Into<String>) -> Self {
+        self.nav_bar_color = Some(nav_bar_color.into());
+        self
+    }
+    /// Sets `navBarTextColor`.
+    #[must_use]
+    pub fn with_nav_bar_text_color(mut self, nav_bar_text_color: impl Into<String>) -> Self {
+        self.nav_bar_text_color = Some(nav_bar_text_color.into());
+        self
+    }
+    /// Sets `primaryColor`.
+    #[must_use]
+    pub fn with_primary_color(mut self, primary_color: impl Into<String>) -> Self {
+        self.primary_color = Some(primary_color.into());
+        self
+    }
+    /// Sets `secondaryColor`.
+    #[must_use]
+    pub fn with_secondary_color(mut self, secondary_color: impl Into<String>) -> Self {
+        self.secondary_color = Some(secondary_color.into());
+        self
+    }
+    /// Sets `secondaryNavBarColor`.
+    #[must_use]
+    pub fn with_secondary_nav_bar_color(
+        mut self,
+        secondary_nav_bar_color: impl Into<String>,
+    ) -> Self {
+        self.secondary_nav_bar_color = Some(secondary_nav_bar_color.into());
+        self
+    }
+    /// Sets `width`.
+    #[must_use]
+    pub fn with_width(mut self, width: i32) -> Self {
+        self.width = Some(width);
+        self
+    }
 }
 /// The descriptor of [`EmbeddedServiceBranding`].
 pub(crate) static EMBEDDED_SERVICE_BRANDING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1125,6 +1459,217 @@ pub struct EmbeddedServiceConfig {
     #[serde(rename = "site", default, skip_serializing_if = "Option::is_none")]
     pub site: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl EmbeddedServiceConfig {
+    /// Returns a `EmbeddedServiceConfig` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        deployment_feature: EmbeddedServiceDeploymentFeature,
+        deployment_type: EmbeddedServiceDeploymentType,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            are_guest_users_allowed: None,
+            auth_method: None,
+            branding: None,
+            client_version: None,
+            deployment_feature,
+            deployment_type,
+            embedded_service_appointment_settings: None,
+            embedded_service_custom_components: Vec::new(),
+            embedded_service_custom_labels: Vec::new(),
+            embedded_service_customizations: Vec::new(),
+            embedded_service_flow_config: None,
+            embedded_service_flows: Vec::new(),
+            embedded_service_forms: Vec::new(),
+            embedded_service_layouts: Vec::new(),
+            embedded_service_messaging_channel: None,
+            is_enabled: None,
+            is_terms_and_conditions_enabled: None,
+            is_terms_and_conditions_required: None,
+            master_label: master_label.into(),
+            should_hide_auth_dialog: None,
+            site: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `areGuestUsersAllowed`.
+    #[must_use]
+    pub fn with_are_guest_users_allowed(mut self, are_guest_users_allowed: bool) -> Self {
+        self.are_guest_users_allowed = Some(are_guest_users_allowed);
+        self
+    }
+    /// Sets `authMethod`.
+    #[must_use]
+    pub fn with_auth_method(mut self, auth_method: EmbeddedServiceAuthMethod) -> Self {
+        self.auth_method = Some(auth_method);
+        self
+    }
+    /// Sets `branding`.
+    #[must_use]
+    pub fn with_branding(mut self, branding: impl Into<String>) -> Self {
+        self.branding = Some(branding.into());
+        self
+    }
+    /// Sets `clientVersion`.
+    #[must_use]
+    pub fn with_client_version(mut self, client_version: EmbeddedServiceClientVersion) -> Self {
+        self.client_version = Some(client_version);
+        self
+    }
+    /// Sets `deploymentFeature`.
+    #[must_use]
+    pub fn with_deployment_feature(
+        mut self,
+        deployment_feature: EmbeddedServiceDeploymentFeature,
+    ) -> Self {
+        self.deployment_feature = deployment_feature;
+        self
+    }
+    /// Sets `deploymentType`.
+    #[must_use]
+    pub fn with_deployment_type(mut self, deployment_type: EmbeddedServiceDeploymentType) -> Self {
+        self.deployment_type = deployment_type;
+        self
+    }
+    /// Sets `embeddedServiceAppointmentSettings`.
+    #[must_use]
+    pub fn with_embedded_service_appointment_settings(
+        mut self,
+        embedded_service_appointment_settings: EmbeddedServiceAppointmentSettings,
+    ) -> Self {
+        self.embedded_service_appointment_settings = Some(embedded_service_appointment_settings);
+        self
+    }
+    /// Adds to `embeddedServiceCustomComponents`.
+    #[must_use]
+    pub fn with_embedded_service_custom_components(
+        mut self,
+        embedded_service_custom_components: impl IntoIterator<Item = EmbeddedServiceCustomComponent>,
+    ) -> Self {
+        self.embedded_service_custom_components
+            .extend(embedded_service_custom_components);
+        self
+    }
+    /// Adds to `embeddedServiceCustomLabels`.
+    #[must_use]
+    pub fn with_embedded_service_custom_labels(
+        mut self,
+        embedded_service_custom_labels: impl IntoIterator<
+            Item = crate::common::EmbeddedServiceCustomLabel,
+        >,
+    ) -> Self {
+        self.embedded_service_custom_labels
+            .extend(embedded_service_custom_labels);
+        self
+    }
+    /// Adds to `embeddedServiceCustomizations`.
+    #[must_use]
+    pub fn with_embedded_service_customizations(
+        mut self,
+        embedded_service_customizations: impl IntoIterator<
+            Item = crate::common::EmbeddedServiceCustomization,
+        >,
+    ) -> Self {
+        self.embedded_service_customizations
+            .extend(embedded_service_customizations);
+        self
+    }
+    /// Sets `embeddedServiceFlowConfig`.
+    #[must_use]
+    pub fn with_embedded_service_flow_config(
+        mut self,
+        embedded_service_flow_config: EmbeddedServiceFlowConfig,
+    ) -> Self {
+        self.embedded_service_flow_config = Some(embedded_service_flow_config);
+        self
+    }
+    /// Adds to `embeddedServiceFlows`.
+    #[must_use]
+    pub fn with_embedded_service_flows(
+        mut self,
+        embedded_service_flows: impl IntoIterator<Item = EmbeddedServiceFlow>,
+    ) -> Self {
+        self.embedded_service_flows.extend(embedded_service_flows);
+        self
+    }
+    /// Adds to `embeddedServiceForms`.
+    #[must_use]
+    pub fn with_embedded_service_forms(
+        mut self,
+        embedded_service_forms: impl IntoIterator<Item = EmbeddedServiceForm>,
+    ) -> Self {
+        self.embedded_service_forms.extend(embedded_service_forms);
+        self
+    }
+    /// Adds to `embeddedServiceLayouts`.
+    #[must_use]
+    pub fn with_embedded_service_layouts(
+        mut self,
+        embedded_service_layouts: impl IntoIterator<Item = EmbeddedServiceLayout>,
+    ) -> Self {
+        self.embedded_service_layouts
+            .extend(embedded_service_layouts);
+        self
+    }
+    /// Sets `embeddedServiceMessagingChannel`.
+    #[must_use]
+    pub fn with_embedded_service_messaging_channel(
+        mut self,
+        embedded_service_messaging_channel: EmbeddedServiceMessagingChannel,
+    ) -> Self {
+        self.embedded_service_messaging_channel = Some(embedded_service_messaging_channel);
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = Some(is_enabled);
+        self
+    }
+    /// Sets `isTermsAndConditionsEnabled`.
+    #[must_use]
+    pub fn with_is_terms_and_conditions_enabled(
+        mut self,
+        is_terms_and_conditions_enabled: bool,
+    ) -> Self {
+        self.is_terms_and_conditions_enabled = Some(is_terms_and_conditions_enabled);
+        self
+    }
+    /// Sets `isTermsAndConditionsRequired`.
+    #[must_use]
+    pub fn with_is_terms_and_conditions_required(
+        mut self,
+        is_terms_and_conditions_required: bool,
+    ) -> Self {
+        self.is_terms_and_conditions_required = Some(is_terms_and_conditions_required);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `shouldHideAuthDialog`.
+    #[must_use]
+    pub fn with_should_hide_auth_dialog(mut self, should_hide_auth_dialog: bool) -> Self {
+        self.should_hide_auth_dialog = Some(should_hide_auth_dialog);
+        self
+    }
+    /// Sets `site`.
+    #[must_use]
+    pub fn with_site(mut self, site: impl Into<String>) -> Self {
+        self.site = Some(site.into());
+        self
+    }
+}
 /// The descriptor of [`EmbeddedServiceConfig`].
 pub(crate) static EMBEDDED_SERVICE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1417,6 +1962,38 @@ pub struct EmbeddedServiceCustomComponent {
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_component_type: Option<EmbeddedServiceCustomComponentType>,
+}
+#[cfg(feature = "builders")]
+impl EmbeddedServiceCustomComponent {
+    /// Returns a `EmbeddedServiceCustomComponent` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `componentBundleType`.
+    #[must_use]
+    pub fn with_component_bundle_type(
+        mut self,
+        component_bundle_type: EmbeddedServiceComponentBundleType,
+    ) -> Self {
+        self.component_bundle_type = Some(component_bundle_type);
+        self
+    }
+    /// Sets `customComponent`.
+    #[must_use]
+    pub fn with_custom_component(mut self, custom_component: impl Into<String>) -> Self {
+        self.custom_component = Some(custom_component.into());
+        self
+    }
+    /// Sets `customComponentType`.
+    #[must_use]
+    pub fn with_custom_component_type(
+        mut self,
+        custom_component_type: EmbeddedServiceCustomComponentType,
+    ) -> Self {
+        self.custom_component_type = Some(custom_component_type);
+        self
+    }
 }
 /// The descriptor of [`EmbeddedServiceCustomComponent`].
 pub(crate) static EMBEDDED_SERVICE_CUSTOM_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1713,6 +2290,36 @@ pub struct EmbeddedServiceFlow {
     #[serde(rename = "isAuthenticationRequired", default)]
     pub is_authentication_required: bool,
 }
+#[cfg(feature = "builders")]
+impl EmbeddedServiceFlow {
+    /// Returns a `EmbeddedServiceFlow` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(flow: impl Into<String>, flow_type: EmbeddedServiceFlowType) -> Self {
+        Self {
+            flow: flow.into(),
+            flow_type,
+            is_authentication_required: false,
+        }
+    }
+    /// Sets `flow`.
+    #[must_use]
+    pub fn with_flow(mut self, flow: impl Into<String>) -> Self {
+        self.flow = flow.into();
+        self
+    }
+    /// Sets `flowType`.
+    #[must_use]
+    pub fn with_flow_type(mut self, flow_type: EmbeddedServiceFlowType) -> Self {
+        self.flow_type = flow_type;
+        self
+    }
+    /// Sets `isAuthenticationRequired`.
+    #[must_use]
+    pub fn with_is_authentication_required(mut self, is_authentication_required: bool) -> Self {
+        self.is_authentication_required = is_authentication_required;
+        self
+    }
+}
 /// The descriptor of [`EmbeddedServiceFlow`].
 pub(crate) static EMBEDDED_SERVICE_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1775,6 +2382,26 @@ pub struct EmbeddedServiceFlowConfig {
     pub full_name: Option<String>,
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
+}
+#[cfg(feature = "builders")]
+impl EmbeddedServiceFlowConfig {
+    /// Returns a `EmbeddedServiceFlowConfig` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
 }
 /// The descriptor of [`EmbeddedServiceFlowConfig`].
 pub(crate) static EMBEDDED_SERVICE_FLOW_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1928,6 +2555,45 @@ pub struct EmbeddedServiceForm {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl EmbeddedServiceForm {
+    /// Returns a `EmbeddedServiceForm` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `displayContext`.
+    #[must_use]
+    pub fn with_display_context(
+        mut self,
+        display_context: EmbeddedServiceFormDisplayContext,
+    ) -> Self {
+        self.display_context = Some(display_context);
+        self
+    }
+    /// Adds to `embeddedServiceFormFields`.
+    #[must_use]
+    pub fn with_embedded_service_form_fields(
+        mut self,
+        embedded_service_form_fields: impl IntoIterator<Item = EmbeddedServiceFormField>,
+    ) -> Self {
+        self.embedded_service_form_fields
+            .extend(embedded_service_form_fields);
+        self
+    }
+    /// Sets `formType`.
+    #[must_use]
+    pub fn with_form_type(mut self, form_type: EmbeddedServiceFormType) -> Self {
+        self.form_type = Some(form_type);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
 }
 /// The descriptor of [`EmbeddedServiceForm`].
 pub(crate) static EMBEDDED_SERVICE_FORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2091,6 +2757,85 @@ pub struct EmbeddedServiceFormField {
     pub is_required: Option<bool>,
     #[serde(rename = "messagingChannelParameterType")]
     pub messaging_channel_parameter_type: MessagingChannelParameterType,
+}
+#[cfg(feature = "builders")]
+impl EmbeddedServiceFormField {
+    /// Returns a `EmbeddedServiceFormField` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        display_order: i32,
+        form_field: impl Into<String>,
+        form_field_type: EmbeddedServiceFormFieldType,
+        messaging_channel_parameter_type: MessagingChannelParameterType,
+    ) -> Self {
+        Self {
+            choice_list: None,
+            display_order,
+            embedded_service_custom_labels: Vec::new(),
+            form_field: form_field.into(),
+            form_field_type,
+            is_hidden: None,
+            is_required: None,
+            messaging_channel_parameter_type,
+        }
+    }
+    /// Sets `choiceList`.
+    #[must_use]
+    pub fn with_choice_list(mut self, choice_list: impl Into<String>) -> Self {
+        self.choice_list = Some(choice_list.into());
+        self
+    }
+    /// Sets `displayOrder`.
+    #[must_use]
+    pub fn with_display_order(mut self, display_order: i32) -> Self {
+        self.display_order = display_order;
+        self
+    }
+    /// Adds to `embeddedServiceCustomLabels`.
+    #[must_use]
+    pub fn with_embedded_service_custom_labels(
+        mut self,
+        embedded_service_custom_labels: impl IntoIterator<
+            Item = crate::common::EmbeddedServiceCustomLabel,
+        >,
+    ) -> Self {
+        self.embedded_service_custom_labels
+            .extend(embedded_service_custom_labels);
+        self
+    }
+    /// Sets `formField`.
+    #[must_use]
+    pub fn with_form_field(mut self, form_field: impl Into<String>) -> Self {
+        self.form_field = form_field.into();
+        self
+    }
+    /// Sets `formFieldType`.
+    #[must_use]
+    pub fn with_form_field_type(mut self, form_field_type: EmbeddedServiceFormFieldType) -> Self {
+        self.form_field_type = form_field_type;
+        self
+    }
+    /// Sets `isHidden`.
+    #[must_use]
+    pub fn with_is_hidden(mut self, is_hidden: bool) -> Self {
+        self.is_hidden = Some(is_hidden);
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = Some(is_required);
+        self
+    }
+    /// Sets `messagingChannelParameterType`.
+    #[must_use]
+    pub fn with_messaging_channel_parameter_type(
+        mut self,
+        messaging_channel_parameter_type: MessagingChannelParameterType,
+    ) -> Self {
+        self.messaging_channel_parameter_type = messaging_channel_parameter_type;
+        self
+    }
 }
 /// The descriptor of [`EmbeddedServiceFormField`].
 pub(crate) static EMBEDDED_SERVICE_FORM_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2350,6 +3095,40 @@ pub struct EmbeddedServiceLayout {
     )]
     pub layout_type: Option<EmbeddedServiceLayoutType>,
 }
+#[cfg(feature = "builders")]
+impl EmbeddedServiceLayout {
+    /// Returns a `EmbeddedServiceLayout` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(layout: impl Into<String>) -> Self {
+        Self {
+            embedded_service_layout_rules: Vec::new(),
+            layout: layout.into(),
+            layout_type: None,
+        }
+    }
+    /// Adds to `embeddedServiceLayoutRules`.
+    #[must_use]
+    pub fn with_embedded_service_layout_rules(
+        mut self,
+        embedded_service_layout_rules: impl IntoIterator<Item = EmbeddedServiceLayoutRule>,
+    ) -> Self {
+        self.embedded_service_layout_rules
+            .extend(embedded_service_layout_rules);
+        self
+    }
+    /// Sets `layout`.
+    #[must_use]
+    pub fn with_layout(mut self, layout: impl Into<String>) -> Self {
+        self.layout = layout.into();
+        self
+    }
+    /// Sets `layoutType`.
+    #[must_use]
+    pub fn with_layout_type(mut self, layout_type: EmbeddedServiceLayoutType) -> Self {
+        self.layout_type = Some(layout_type);
+        self
+    }
+}
 /// The descriptor of [`EmbeddedServiceLayout`].
 pub(crate) static EMBEDDED_SERVICE_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2407,6 +3186,22 @@ impl crate::descriptor::Described for EmbeddedServiceLayout {
 pub struct EmbeddedServiceLayoutRule {
     #[serde(rename = "appointmentStatus", default)]
     pub appointment_status: String,
+}
+#[cfg(feature = "builders")]
+impl EmbeddedServiceLayoutRule {
+    /// Returns a `EmbeddedServiceLayoutRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(appointment_status: impl Into<String>) -> Self {
+        Self {
+            appointment_status: appointment_status.into(),
+        }
+    }
+    /// Sets `appointmentStatus`.
+    #[must_use]
+    pub fn with_appointment_status(mut self, appointment_status: impl Into<String>) -> Self {
+        self.appointment_status = appointment_status.into();
+        self
+    }
 }
 /// The descriptor of [`EmbeddedServiceLayoutRule`].
 pub(crate) static EMBEDDED_SERVICE_LAYOUT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2571,6 +3366,174 @@ pub struct EmbeddedServiceMessagingChannel {
         skip_serializing_if = "Option::is_none"
     )]
     pub fab_display_mode_for_web: Option<EmbeddedServiceChatFabDisplay>,
+}
+#[cfg(feature = "builders")]
+impl EmbeddedServiceMessagingChannel {
+    /// Returns a `EmbeddedServiceMessagingChannel` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(messaging_channel: impl Into<String>) -> Self {
+        Self {
+            business_hours: None,
+            display_name_format: None,
+            embd_msg_channel_invitation_conditions: Vec::new(),
+            formula: None,
+            is_chat_invitation_customizable: None,
+            is_enabled: false,
+            is_invitation_enabled: None,
+            is_send_invt_allowed_after_accept: None,
+            is_send_invt_allowed_after_reject: None,
+            messaging_channel: messaging_channel.into(),
+            should_show_agentforce_tagline: false,
+            should_show_delivery_receipts: false,
+            should_show_emoji_selection: false,
+            should_show_read_receipts: false,
+            should_show_typing_indicators: false,
+            should_start_new_line_on_enter: false,
+            fab_display_mode_for_mobile_web: None,
+            fab_display_mode_for_web: None,
+        }
+    }
+    /// Sets `businessHours`.
+    #[must_use]
+    pub fn with_business_hours(mut self, business_hours: impl Into<String>) -> Self {
+        self.business_hours = Some(business_hours.into());
+        self
+    }
+    /// Sets `displayNameFormat`.
+    #[must_use]
+    pub fn with_display_name_format(mut self, display_name_format: impl Into<String>) -> Self {
+        self.display_name_format = Some(display_name_format.into());
+        self
+    }
+    /// Adds to `embdMsgChannelInvitationConditions`.
+    #[must_use]
+    pub fn with_embd_msg_channel_invitation_conditions(
+        mut self,
+        embd_msg_channel_invitation_conditions: impl IntoIterator<
+            Item = EmbdMsgChannelInvitationCondition,
+        >,
+    ) -> Self {
+        self.embd_msg_channel_invitation_conditions
+            .extend(embd_msg_channel_invitation_conditions);
+        self
+    }
+    /// Sets `formula`.
+    #[must_use]
+    pub fn with_formula(mut self, formula: impl Into<String>) -> Self {
+        self.formula = Some(formula.into());
+        self
+    }
+    /// Sets `isChatInvitationCustomizable`.
+    #[must_use]
+    pub fn with_is_chat_invitation_customizable(
+        mut self,
+        is_chat_invitation_customizable: bool,
+    ) -> Self {
+        self.is_chat_invitation_customizable = Some(is_chat_invitation_customizable);
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = is_enabled;
+        self
+    }
+    /// Sets `isInvitationEnabled`.
+    #[must_use]
+    pub fn with_is_invitation_enabled(mut self, is_invitation_enabled: bool) -> Self {
+        self.is_invitation_enabled = Some(is_invitation_enabled);
+        self
+    }
+    /// Sets `isSendInvtAllowedAfterAccept`.
+    #[must_use]
+    pub fn with_is_send_invt_allowed_after_accept(
+        mut self,
+        is_send_invt_allowed_after_accept: bool,
+    ) -> Self {
+        self.is_send_invt_allowed_after_accept = Some(is_send_invt_allowed_after_accept);
+        self
+    }
+    /// Sets `isSendInvtAllowedAfterReject`.
+    #[must_use]
+    pub fn with_is_send_invt_allowed_after_reject(
+        mut self,
+        is_send_invt_allowed_after_reject: bool,
+    ) -> Self {
+        self.is_send_invt_allowed_after_reject = Some(is_send_invt_allowed_after_reject);
+        self
+    }
+    /// Sets `messagingChannel`.
+    #[must_use]
+    pub fn with_messaging_channel(mut self, messaging_channel: impl Into<String>) -> Self {
+        self.messaging_channel = messaging_channel.into();
+        self
+    }
+    /// Sets `shouldShowAgentforceTagline`.
+    #[must_use]
+    pub fn with_should_show_agentforce_tagline(
+        mut self,
+        should_show_agentforce_tagline: bool,
+    ) -> Self {
+        self.should_show_agentforce_tagline = should_show_agentforce_tagline;
+        self
+    }
+    /// Sets `shouldShowDeliveryReceipts`.
+    #[must_use]
+    pub fn with_should_show_delivery_receipts(
+        mut self,
+        should_show_delivery_receipts: bool,
+    ) -> Self {
+        self.should_show_delivery_receipts = should_show_delivery_receipts;
+        self
+    }
+    /// Sets `shouldShowEmojiSelection`.
+    #[must_use]
+    pub fn with_should_show_emoji_selection(mut self, should_show_emoji_selection: bool) -> Self {
+        self.should_show_emoji_selection = should_show_emoji_selection;
+        self
+    }
+    /// Sets `shouldShowReadReceipts`.
+    #[must_use]
+    pub fn with_should_show_read_receipts(mut self, should_show_read_receipts: bool) -> Self {
+        self.should_show_read_receipts = should_show_read_receipts;
+        self
+    }
+    /// Sets `shouldShowTypingIndicators`.
+    #[must_use]
+    pub fn with_should_show_typing_indicators(
+        mut self,
+        should_show_typing_indicators: bool,
+    ) -> Self {
+        self.should_show_typing_indicators = should_show_typing_indicators;
+        self
+    }
+    /// Sets `shouldStartNewLineOnEnter`.
+    #[must_use]
+    pub fn with_should_start_new_line_on_enter(
+        mut self,
+        should_start_new_line_on_enter: bool,
+    ) -> Self {
+        self.should_start_new_line_on_enter = should_start_new_line_on_enter;
+        self
+    }
+    /// Sets `fabDisplayModeForMobileWeb`.
+    #[must_use]
+    pub fn with_fab_display_mode_for_mobile_web(
+        mut self,
+        fab_display_mode_for_mobile_web: EmbeddedServiceChatFabDisplay,
+    ) -> Self {
+        self.fab_display_mode_for_mobile_web = Some(fab_display_mode_for_mobile_web);
+        self
+    }
+    /// Sets `fabDisplayModeForWeb`.
+    #[must_use]
+    pub fn with_fab_display_mode_for_web(
+        mut self,
+        fab_display_mode_for_web: EmbeddedServiceChatFabDisplay,
+    ) -> Self {
+        self.fab_display_mode_for_web = Some(fab_display_mode_for_web);
+        self
+    }
 }
 /// The descriptor of [`EmbeddedServiceMessagingChannel`].
 pub(crate) static EMBEDDED_SERVICE_MESSAGING_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2888,6 +3851,138 @@ pub struct EntitlementProcess {
     )]
     pub version_number: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl EntitlementProcess {
+    /// Returns a `EntitlementProcess` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `SObjectType`.
+    #[must_use]
+    pub fn with_s_object_type(mut self, s_object_type: impl Into<String>) -> Self {
+        self.s_object_type = Some(s_object_type.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = Some(active);
+        self
+    }
+    /// Sets `businessHours`.
+    #[must_use]
+    pub fn with_business_hours(mut self, business_hours: impl Into<String>) -> Self {
+        self.business_hours = Some(business_hours.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `entitlementRules`.
+    #[must_use]
+    pub fn with_entitlement_rules(
+        mut self,
+        entitlement_rules: impl IntoIterator<Item = EntitlementRule>,
+    ) -> Self {
+        self.entitlement_rules.extend(entitlement_rules);
+        self
+    }
+    /// Sets `entryStartDateField`.
+    #[must_use]
+    pub fn with_entry_start_date_field(
+        mut self,
+        entry_start_date_field: impl Into<String>,
+    ) -> Self {
+        self.entry_start_date_field = Some(entry_start_date_field.into());
+        self
+    }
+    /// Sets `exitCriteriaBooleanFilter`.
+    #[must_use]
+    pub fn with_exit_criteria_boolean_filter(
+        mut self,
+        exit_criteria_boolean_filter: impl Into<String>,
+    ) -> Self {
+        self.exit_criteria_boolean_filter = Some(exit_criteria_boolean_filter.into());
+        self
+    }
+    /// Adds to `exitCriteriaFilterItems`.
+    #[must_use]
+    pub fn with_exit_criteria_filter_items(
+        mut self,
+        exit_criteria_filter_items: impl IntoIterator<Item = crate::common::FilterItem>,
+    ) -> Self {
+        self.exit_criteria_filter_items
+            .extend(exit_criteria_filter_items);
+        self
+    }
+    /// Sets `exitCriteriaFormula`.
+    #[must_use]
+    pub fn with_exit_criteria_formula(mut self, exit_criteria_formula: impl Into<String>) -> Self {
+        self.exit_criteria_formula = Some(exit_criteria_formula.into());
+        self
+    }
+    /// Sets `isRecordTypeApplied`.
+    #[must_use]
+    pub fn with_is_record_type_applied(mut self, is_record_type_applied: bool) -> Self {
+        self.is_record_type_applied = Some(is_record_type_applied);
+        self
+    }
+    /// Sets `isVersionDefault`.
+    #[must_use]
+    pub fn with_is_version_default(mut self, is_version_default: bool) -> Self {
+        self.is_version_default = Some(is_version_default);
+        self
+    }
+    /// Adds to `milestones`.
+    #[must_use]
+    pub fn with_milestones(
+        mut self,
+        milestones: impl IntoIterator<Item = EntitlementProcessMilestoneItem>,
+    ) -> Self {
+        self.milestones.extend(milestones);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `recordType`.
+    #[must_use]
+    pub fn with_record_type(mut self, record_type: impl Into<String>) -> Self {
+        self.record_type = Some(record_type.into());
+        self
+    }
+    /// Sets `versionMaster`.
+    #[must_use]
+    pub fn with_version_master(mut self, version_master: impl Into<String>) -> Self {
+        self.version_master = Some(version_master.into());
+        self
+    }
+    /// Sets `versionNotes`.
+    #[must_use]
+    pub fn with_version_notes(mut self, version_notes: impl Into<String>) -> Self {
+        self.version_notes = Some(version_notes.into());
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: i32) -> Self {
+        self.version_number = Some(version_number);
+        self
+    }
+}
 /// The descriptor of [`EntitlementProcess`].
 pub(crate) static ENTITLEMENT_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3196,6 +4291,129 @@ pub struct EntitlementProcessMilestoneItem {
     )]
     pub use_criteria_start_time: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EntitlementProcessMilestoneItem {
+    /// Returns a `EntitlementProcessMilestoneItem` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `agreementType`.
+    #[must_use]
+    pub fn with_agreement_type(mut self, agreement_type: impl Into<String>) -> Self {
+        self.agreement_type = Some(agreement_type.into());
+        self
+    }
+    /// Sets `businessHours`.
+    #[must_use]
+    pub fn with_business_hours(mut self, business_hours: impl Into<String>) -> Self {
+        self.business_hours = Some(business_hours.into());
+        self
+    }
+    /// Sets `criteriaBooleanFilter`.
+    #[must_use]
+    pub fn with_criteria_boolean_filter(
+        mut self,
+        criteria_boolean_filter: impl Into<String>,
+    ) -> Self {
+        self.criteria_boolean_filter = Some(criteria_boolean_filter.into());
+        self
+    }
+    /// Sets `isAgentic`.
+    #[must_use]
+    pub fn with_is_agentic(mut self, is_agentic: bool) -> Self {
+        self.is_agentic = Some(is_agentic);
+        self
+    }
+    /// Sets `isDisplayedOnLinkedEntity`.
+    #[must_use]
+    pub fn with_is_displayed_on_linked_entity(
+        mut self,
+        is_displayed_on_linked_entity: bool,
+    ) -> Self {
+        self.is_displayed_on_linked_entity = Some(is_displayed_on_linked_entity);
+        self
+    }
+    /// Sets `milestoneCompletionCriteria`.
+    #[must_use]
+    pub fn with_milestone_completion_criteria(
+        mut self,
+        milestone_completion_criteria: MilestoneCompletionCriteria,
+    ) -> Self {
+        self.milestone_completion_criteria = Some(milestone_completion_criteria);
+        self
+    }
+    /// Adds to `milestoneCriteriaFilterItems`.
+    #[must_use]
+    pub fn with_milestone_criteria_filter_items(
+        mut self,
+        milestone_criteria_filter_items: impl IntoIterator<Item = crate::common::FilterItem>,
+    ) -> Self {
+        self.milestone_criteria_filter_items
+            .extend(milestone_criteria_filter_items);
+        self
+    }
+    /// Sets `milestoneCriteriaFormula`.
+    #[must_use]
+    pub fn with_milestone_criteria_formula(
+        mut self,
+        milestone_criteria_formula: impl Into<String>,
+    ) -> Self {
+        self.milestone_criteria_formula = Some(milestone_criteria_formula.into());
+        self
+    }
+    /// Sets `milestoneName`.
+    #[must_use]
+    pub fn with_milestone_name(mut self, milestone_name: impl Into<String>) -> Self {
+        self.milestone_name = Some(milestone_name.into());
+        self
+    }
+    /// Sets `milestonePauseCriteria`.
+    #[must_use]
+    pub fn with_milestone_pause_criteria(
+        mut self,
+        milestone_pause_criteria: MilestonePauseCriteria,
+    ) -> Self {
+        self.milestone_pause_criteria = Some(milestone_pause_criteria);
+        self
+    }
+    /// Sets `minutesCustomClass`.
+    #[must_use]
+    pub fn with_minutes_custom_class(mut self, minutes_custom_class: impl Into<String>) -> Self {
+        self.minutes_custom_class = Some(minutes_custom_class.into());
+        self
+    }
+    /// Sets `minutesToComplete`.
+    #[must_use]
+    pub fn with_minutes_to_complete(mut self, minutes_to_complete: i32) -> Self {
+        self.minutes_to_complete = Some(minutes_to_complete);
+        self
+    }
+    /// Adds to `successActions`.
+    #[must_use]
+    pub fn with_success_actions(
+        mut self,
+        success_actions: impl IntoIterator<Item = crate::common::WorkflowActionReference>,
+    ) -> Self {
+        self.success_actions.extend(success_actions);
+        self
+    }
+    /// Adds to `timeTriggers`.
+    #[must_use]
+    pub fn with_time_triggers(
+        mut self,
+        time_triggers: impl IntoIterator<Item = EntitlementProcessMilestoneTimeTrigger>,
+    ) -> Self {
+        self.time_triggers.extend(time_triggers);
+        self
+    }
+    /// Sets `useCriteriaStartTime`.
+    #[must_use]
+    pub fn with_use_criteria_start_time(mut self, use_criteria_start_time: bool) -> Self {
+        self.use_criteria_start_time = Some(use_criteria_start_time);
+        self
+    }
+}
 /// The descriptor of [`EntitlementProcessMilestoneItem`].
 pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3393,6 +4611,42 @@ pub struct EntitlementProcessMilestoneTimeTrigger {
     #[serde(rename = "workflowTimeTriggerUnit")]
     pub workflow_time_trigger_unit: MilestoneTimeUnits,
 }
+#[cfg(feature = "builders")]
+impl EntitlementProcessMilestoneTimeTrigger {
+    /// Returns a `EntitlementProcessMilestoneTimeTrigger` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(workflow_time_trigger_unit: MilestoneTimeUnits) -> Self {
+        Self {
+            actions: Vec::new(),
+            time_length: None,
+            workflow_time_trigger_unit,
+        }
+    }
+    /// Adds to `actions`.
+    #[must_use]
+    pub fn with_actions(
+        mut self,
+        actions: impl IntoIterator<Item = crate::common::WorkflowActionReference>,
+    ) -> Self {
+        self.actions.extend(actions);
+        self
+    }
+    /// Sets `timeLength`.
+    #[must_use]
+    pub fn with_time_length(mut self, time_length: i32) -> Self {
+        self.time_length = Some(time_length);
+        self
+    }
+    /// Sets `workflowTimeTriggerUnit`.
+    #[must_use]
+    pub fn with_workflow_time_trigger_unit(
+        mut self,
+        workflow_time_trigger_unit: MilestoneTimeUnits,
+    ) -> Self {
+        self.workflow_time_trigger_unit = workflow_time_trigger_unit;
+        self
+    }
+}
 /// The descriptor of [`EntitlementProcessMilestoneTimeTrigger`].
 pub(crate) static ENTITLEMENT_PROCESS_MILESTONE_TIME_TRIGGER_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -3467,6 +4721,44 @@ pub struct EntitlementRule {
         skip_serializing_if = "Option::is_none"
     )]
     pub order: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl EntitlementRule {
+    /// Returns a `EntitlementRule` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `criteriaBooleanFilter`.
+    #[must_use]
+    pub fn with_criteria_boolean_filter(
+        mut self,
+        criteria_boolean_filter: impl Into<String>,
+    ) -> Self {
+        self.criteria_boolean_filter = Some(criteria_boolean_filter.into());
+        self
+    }
+    /// Adds to `criteriaFilterItems`.
+    #[must_use]
+    pub fn with_criteria_filter_items(
+        mut self,
+        criteria_filter_items: impl IntoIterator<Item = crate::common::FilterItem>,
+    ) -> Self {
+        self.criteria_filter_items.extend(criteria_filter_items);
+        self
+    }
+    /// Sets `entitlementName`.
+    #[must_use]
+    pub fn with_entitlement_name(mut self, entitlement_name: impl Into<String>) -> Self {
+        self.entitlement_name = Some(entitlement_name.into());
+        self
+    }
+    /// Sets `order`.
+    #[must_use]
+    pub fn with_order(mut self, order: i32) -> Self {
+        self.order = Some(order);
+        self
+    }
 }
 /// The descriptor of [`EntitlementRule`].
 pub(crate) static ENTITLEMENT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3571,6 +4863,56 @@ pub struct EntitlementTemplate {
     pub term: Option<i32>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl EntitlementTemplate {
+    /// Returns a `EntitlementTemplate` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `businessHours`.
+    #[must_use]
+    pub fn with_business_hours(mut self, business_hours: impl Into<String>) -> Self {
+        self.business_hours = Some(business_hours.into());
+        self
+    }
+    /// Sets `casesPerEntitlement`.
+    #[must_use]
+    pub fn with_cases_per_entitlement(mut self, cases_per_entitlement: i32) -> Self {
+        self.cases_per_entitlement = Some(cases_per_entitlement);
+        self
+    }
+    /// Sets `entitlementProcess`.
+    #[must_use]
+    pub fn with_entitlement_process(mut self, entitlement_process: impl Into<String>) -> Self {
+        self.entitlement_process = Some(entitlement_process.into());
+        self
+    }
+    /// Sets `isPerIncident`.
+    #[must_use]
+    pub fn with_is_per_incident(mut self, is_per_incident: bool) -> Self {
+        self.is_per_incident = Some(is_per_incident);
+        self
+    }
+    /// Sets `term`.
+    #[must_use]
+    pub fn with_term(mut self, term: i32) -> Self {
+        self.term = Some(term);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = Some(r#type.into());
+        self
+    }
 }
 /// The descriptor of [`EntitlementTemplate`].
 pub(crate) static ENTITLEMENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3878,6 +5220,92 @@ pub struct LiveChatSensitiveDataRule {
     #[serde(rename = "version")]
     pub version: SensitiveDataRuleVersion,
 }
+#[cfg(feature = "builders")]
+impl LiveChatSensitiveDataRule {
+    /// Returns a `LiveChatSensitiveDataRule` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        action_type: SensitiveDataActionType,
+        enforce_on: i32,
+        pattern: impl Into<String>,
+        priority: i32,
+        processing_type: SensitiveDataRuleProcessing,
+        version: SensitiveDataRuleVersion,
+    ) -> Self {
+        Self {
+            full_name: None,
+            action_type,
+            description: None,
+            enforce_on,
+            is_enabled: false,
+            pattern: pattern.into(),
+            priority,
+            processing_type,
+            replacement: None,
+            version,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: SensitiveDataActionType) -> Self {
+        self.action_type = action_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `enforceOn`.
+    #[must_use]
+    pub fn with_enforce_on(mut self, enforce_on: i32) -> Self {
+        self.enforce_on = enforce_on;
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = is_enabled;
+        self
+    }
+    /// Sets `pattern`.
+    #[must_use]
+    pub fn with_pattern(mut self, pattern: impl Into<String>) -> Self {
+        self.pattern = pattern.into();
+        self
+    }
+    /// Sets `priority`.
+    #[must_use]
+    pub fn with_priority(mut self, priority: i32) -> Self {
+        self.priority = priority;
+        self
+    }
+    /// Sets `processingType`.
+    #[must_use]
+    pub fn with_processing_type(mut self, processing_type: SensitiveDataRuleProcessing) -> Self {
+        self.processing_type = processing_type;
+        self
+    }
+    /// Sets `replacement`.
+    #[must_use]
+    pub fn with_replacement(mut self, replacement: impl Into<String>) -> Self {
+        self.replacement = Some(replacement.into());
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: SensitiveDataRuleVersion) -> Self {
+        self.version = version;
+        self
+    }
+}
 /// The descriptor of [`LiveChatSensitiveDataRule`].
 pub(crate) static LIVE_CHAT_SENSITIVE_DATA_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4104,6 +5532,54 @@ pub struct MilestoneCompletionCriteria {
     )]
     pub milestone_criteria_formula: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl MilestoneCompletionCriteria {
+    /// Returns a `MilestoneCompletionCriteria` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `criteriaBooleanFilter`.
+    #[must_use]
+    pub fn with_criteria_boolean_filter(
+        mut self,
+        criteria_boolean_filter: impl Into<String>,
+    ) -> Self {
+        self.criteria_boolean_filter = Some(criteria_boolean_filter.into());
+        self
+    }
+    /// Sets `criteriaObjectName`.
+    #[must_use]
+    pub fn with_criteria_object_name(mut self, criteria_object_name: impl Into<String>) -> Self {
+        self.criteria_object_name = Some(criteria_object_name.into());
+        self
+    }
+    /// Sets `criteriaObjectType`.
+    #[must_use]
+    pub fn with_criteria_object_type(mut self, criteria_object_type: impl Into<String>) -> Self {
+        self.criteria_object_type = Some(criteria_object_type.into());
+        self
+    }
+    /// Adds to `milestoneCriteriaFilterItems`.
+    #[must_use]
+    pub fn with_milestone_criteria_filter_items(
+        mut self,
+        milestone_criteria_filter_items: impl IntoIterator<Item = crate::common::FilterItem>,
+    ) -> Self {
+        self.milestone_criteria_filter_items
+            .extend(milestone_criteria_filter_items);
+        self
+    }
+    /// Sets `milestoneCriteriaFormula`.
+    #[must_use]
+    pub fn with_milestone_criteria_formula(
+        mut self,
+        milestone_criteria_formula: impl Into<String>,
+    ) -> Self {
+        self.milestone_criteria_formula = Some(milestone_criteria_formula.into());
+        self
+    }
+}
 /// The descriptor of [`MilestoneCompletionCriteria`].
 pub(crate) static MILESTONE_COMPLETION_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4195,6 +5671,42 @@ pub struct MilestonePauseCriteria {
         skip_serializing_if = "Option::is_none"
     )]
     pub milestone_criteria_formula: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl MilestonePauseCriteria {
+    /// Returns a `MilestonePauseCriteria` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `criteriaBooleanFilter`.
+    #[must_use]
+    pub fn with_criteria_boolean_filter(
+        mut self,
+        criteria_boolean_filter: impl Into<String>,
+    ) -> Self {
+        self.criteria_boolean_filter = Some(criteria_boolean_filter.into());
+        self
+    }
+    /// Adds to `milestoneCriteriaFilterItems`.
+    #[must_use]
+    pub fn with_milestone_criteria_filter_items(
+        mut self,
+        milestone_criteria_filter_items: impl IntoIterator<Item = crate::common::FilterItem>,
+    ) -> Self {
+        self.milestone_criteria_filter_items
+            .extend(milestone_criteria_filter_items);
+        self
+    }
+    /// Sets `milestoneCriteriaFormula`.
+    #[must_use]
+    pub fn with_milestone_criteria_formula(
+        mut self,
+        milestone_criteria_formula: impl Into<String>,
+    ) -> Self {
+        self.milestone_criteria_formula = Some(milestone_criteria_formula.into());
+        self
+    }
 }
 /// The descriptor of [`MilestonePauseCriteria`].
 pub(crate) static MILESTONE_PAUSE_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4333,6 +5845,32 @@ pub struct MilestoneType {
         skip_serializing_if = "Option::is_none"
     )]
     pub recurrence_type: Option<MilestoneTypeRecurrenceType>,
+}
+#[cfg(feature = "builders")]
+impl MilestoneType {
+    /// Returns a `MilestoneType` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `recurrenceType`.
+    #[must_use]
+    pub fn with_recurrence_type(mut self, recurrence_type: MilestoneTypeRecurrenceType) -> Self {
+        self.recurrence_type = Some(recurrence_type);
+        self
+    }
 }
 /// The descriptor of [`MilestoneType`].
 pub(crate) static MILESTONE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

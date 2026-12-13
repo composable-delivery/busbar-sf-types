@@ -89,6 +89,135 @@ pub struct Bot {
     )]
     pub r#type: Option<crate::common::BotType>,
 }
+#[cfg(feature = "builders")]
+impl Bot {
+    /// Returns a `Bot` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `agentDSLEnabled`.
+    #[must_use]
+    pub fn with_agent_dsl_enabled(mut self, agent_dsl_enabled: bool) -> Self {
+        self.agent_dsl_enabled = Some(agent_dsl_enabled);
+        self
+    }
+    /// Sets `agentTemplate`.
+    #[must_use]
+    pub fn with_agent_template(mut self, agent_template: impl Into<String>) -> Self {
+        self.agent_template = Some(agent_template.into());
+        self
+    }
+    /// Sets `agentType`.
+    #[must_use]
+    pub fn with_agent_type(mut self, agent_type: impl Into<String>) -> Self {
+        self.agent_type = Some(agent_type.into());
+        self
+    }
+    /// Sets `botMlDomain`.
+    #[must_use]
+    pub fn with_bot_ml_domain(mut self, bot_ml_domain: LocalMlDomain) -> Self {
+        self.bot_ml_domain = Some(bot_ml_domain);
+        self
+    }
+    /// Sets `botSource`.
+    #[must_use]
+    pub fn with_bot_source(mut self, bot_source: BotSourceType) -> Self {
+        self.bot_source = Some(bot_source);
+        self
+    }
+    /// Sets `botUser`.
+    #[must_use]
+    pub fn with_bot_user(mut self, bot_user: impl Into<String>) -> Self {
+        self.bot_user = Some(bot_user.into());
+        self
+    }
+    /// Adds to `botVersions`.
+    #[must_use]
+    pub fn with_bot_versions(mut self, bot_versions: impl IntoIterator<Item = BotVersion>) -> Self {
+        self.bot_versions.extend(bot_versions);
+        self
+    }
+    /// Adds to `contextVariables`.
+    #[must_use]
+    pub fn with_context_variables(
+        mut self,
+        context_variables: impl IntoIterator<Item = crate::common::ConversationContextVariable>,
+    ) -> Self {
+        self.context_variables.extend(context_variables);
+        self
+    }
+    /// Adds to `conversationChannelProviders`.
+    #[must_use]
+    pub fn with_conversation_channel_providers(
+        mut self,
+        conversation_channel_providers: impl IntoIterator<Item = ConversationDefinitionChannelProvider>,
+    ) -> Self {
+        self.conversation_channel_providers
+            .extend(conversation_channel_providers);
+        self
+    }
+    /// Sets `defaultOutboundFlow`.
+    #[must_use]
+    pub fn with_default_outbound_flow(mut self, default_outbound_flow: impl Into<String>) -> Self {
+        self.default_outbound_flow = Some(default_outbound_flow.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `logPrivateConversationData`.
+    #[must_use]
+    pub fn with_log_private_conversation_data(
+        mut self,
+        log_private_conversation_data: bool,
+    ) -> Self {
+        self.log_private_conversation_data = Some(log_private_conversation_data);
+        self
+    }
+    /// Adds to `pageContextVariables`.
+    #[must_use]
+    pub fn with_page_context_variables(
+        mut self,
+        page_context_variables: impl IntoIterator<Item = PageContextVariable>,
+    ) -> Self {
+        self.page_context_variables.extend(page_context_variables);
+        self
+    }
+    /// Sets `richContentEnabled`.
+    #[must_use]
+    pub fn with_rich_content_enabled(mut self, rich_content_enabled: bool) -> Self {
+        self.rich_content_enabled = Some(rich_content_enabled);
+        self
+    }
+    /// Sets `sessionTimeout`.
+    #[must_use]
+    pub fn with_session_timeout(mut self, session_timeout: i32) -> Self {
+        self.session_timeout = Some(session_timeout);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: crate::common::BotType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+}
 /// The descriptor of [`Bot`].
 pub(crate) static BOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -341,6 +470,60 @@ pub struct BotBlock {
     )]
     pub rich_content_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl BotBlock {
+    /// Returns a `BotBlock` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            bot_block_versions: Vec::new(),
+            description: None,
+            icon: None,
+            master_label: master_label.into(),
+            rich_content_enabled: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `botBlockVersions`.
+    #[must_use]
+    pub fn with_bot_block_versions(
+        mut self,
+        bot_block_versions: impl IntoIterator<Item = BotBlockVersion>,
+    ) -> Self {
+        self.bot_block_versions.extend(bot_block_versions);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `icon`.
+    #[must_use]
+    pub fn with_icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = Some(icon.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `richContentEnabled`.
+    #[must_use]
+    pub fn with_rich_content_enabled(mut self, rich_content_enabled: bool) -> Self {
+        self.rich_content_enabled = Some(rich_content_enabled);
+        self
+    }
+}
 /// The descriptor of [`BotBlock`].
 pub(crate) static BOT_BLOCK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -462,6 +645,94 @@ pub struct BotBlockVersion {
     pub permission_set: Option<String>,
     #[serde(rename = "status")]
     pub status: ConvDefBlockVersionStatus,
+}
+#[cfg(feature = "builders")]
+impl BotBlockVersion {
+    /// Returns a `BotBlockVersion` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        conversation_languages: impl Into<String>,
+        ml_domain: LocalMlDomain,
+        status: ConvDefBlockVersionStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            bot_dialogs: Vec::new(),
+            conversation_goals: Vec::new(),
+            conversation_languages: conversation_languages.into(),
+            conversation_variables: Vec::new(),
+            description: None,
+            ml_domain,
+            permission_set: None,
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `botDialogs`.
+    #[must_use]
+    pub fn with_bot_dialogs(
+        mut self,
+        bot_dialogs: impl IntoIterator<Item = crate::common::BotDialog>,
+    ) -> Self {
+        self.bot_dialogs.extend(bot_dialogs);
+        self
+    }
+    /// Adds to `conversationGoals`.
+    #[must_use]
+    pub fn with_conversation_goals(
+        mut self,
+        conversation_goals: impl IntoIterator<Item = ConversationDefinitionGoal>,
+    ) -> Self {
+        self.conversation_goals.extend(conversation_goals);
+        self
+    }
+    /// Sets `conversationLanguages`.
+    #[must_use]
+    pub fn with_conversation_languages(
+        mut self,
+        conversation_languages: impl Into<String>,
+    ) -> Self {
+        self.conversation_languages = conversation_languages.into();
+        self
+    }
+    /// Adds to `conversationVariables`.
+    #[must_use]
+    pub fn with_conversation_variables(
+        mut self,
+        conversation_variables: impl IntoIterator<Item = crate::common::ConversationVariable>,
+    ) -> Self {
+        self.conversation_variables.extend(conversation_variables);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `mlDomain`.
+    #[must_use]
+    pub fn with_ml_domain(mut self, ml_domain: LocalMlDomain) -> Self {
+        self.ml_domain = ml_domain;
+        self
+    }
+    /// Sets `permissionSet`.
+    #[must_use]
+    pub fn with_permission_set(mut self, permission_set: impl Into<String>) -> Self {
+        self.permission_set = Some(permission_set.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: ConvDefBlockVersionStatus) -> Self {
+        self.status = status;
+        self
+    }
 }
 /// The descriptor of [`BotBlockVersion`].
 pub(crate) static BOT_BLOCK_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -601,6 +872,36 @@ pub struct BotDialogGroup {
     pub developer_name: String,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl BotDialogGroup {
+    /// Returns a `BotDialogGroup` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(developer_name: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            developer_name: developer_name.into(),
+            label: label.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`BotDialogGroup`].
 pub(crate) static BOT_DIALOG_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -785,6 +1086,163 @@ pub struct BotTemplate {
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<crate::common::BotType>,
+}
+#[cfg(feature = "builders")]
+impl BotTemplate {
+    /// Returns a `BotTemplate` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(conversation_languages: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            agent_type: None,
+            bot_dialog_groups: Vec::new(),
+            bot_dialogs: Vec::new(),
+            context_variables: Vec::new(),
+            conversation_goals: Vec::new(),
+            conversation_languages: conversation_languages.into(),
+            conversation_system_dialogs: Vec::new(),
+            conversation_variables: Vec::new(),
+            description: None,
+            entry_dialog: None,
+            icon: None,
+            main_menu_dialog: None,
+            master_label: master_label.into(),
+            ml_domain: None,
+            permission_set: None,
+            rich_content_enabled: None,
+            r#type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `agentType`.
+    #[must_use]
+    pub fn with_agent_type(mut self, agent_type: impl Into<String>) -> Self {
+        self.agent_type = Some(agent_type.into());
+        self
+    }
+    /// Adds to `botDialogGroups`.
+    #[must_use]
+    pub fn with_bot_dialog_groups(
+        mut self,
+        bot_dialog_groups: impl IntoIterator<Item = BotDialogGroup>,
+    ) -> Self {
+        self.bot_dialog_groups.extend(bot_dialog_groups);
+        self
+    }
+    /// Adds to `botDialogs`.
+    #[must_use]
+    pub fn with_bot_dialogs(
+        mut self,
+        bot_dialogs: impl IntoIterator<Item = crate::common::BotDialog>,
+    ) -> Self {
+        self.bot_dialogs.extend(bot_dialogs);
+        self
+    }
+    /// Adds to `contextVariables`.
+    #[must_use]
+    pub fn with_context_variables(
+        mut self,
+        context_variables: impl IntoIterator<Item = crate::common::ConversationContextVariable>,
+    ) -> Self {
+        self.context_variables.extend(context_variables);
+        self
+    }
+    /// Adds to `conversationGoals`.
+    #[must_use]
+    pub fn with_conversation_goals(
+        mut self,
+        conversation_goals: impl IntoIterator<Item = ConversationDefinitionGoal>,
+    ) -> Self {
+        self.conversation_goals.extend(conversation_goals);
+        self
+    }
+    /// Sets `conversationLanguages`.
+    #[must_use]
+    pub fn with_conversation_languages(
+        mut self,
+        conversation_languages: impl Into<String>,
+    ) -> Self {
+        self.conversation_languages = conversation_languages.into();
+        self
+    }
+    /// Adds to `conversationSystemDialogs`.
+    #[must_use]
+    pub fn with_conversation_system_dialogs(
+        mut self,
+        conversation_system_dialogs: impl IntoIterator<Item = ConversationSystemDialog>,
+    ) -> Self {
+        self.conversation_system_dialogs
+            .extend(conversation_system_dialogs);
+        self
+    }
+    /// Adds to `conversationVariables`.
+    #[must_use]
+    pub fn with_conversation_variables(
+        mut self,
+        conversation_variables: impl IntoIterator<Item = crate::common::ConversationVariable>,
+    ) -> Self {
+        self.conversation_variables.extend(conversation_variables);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `entryDialog`.
+    #[must_use]
+    pub fn with_entry_dialog(mut self, entry_dialog: impl Into<String>) -> Self {
+        self.entry_dialog = Some(entry_dialog.into());
+        self
+    }
+    /// Sets `icon`.
+    #[must_use]
+    pub fn with_icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = Some(icon.into());
+        self
+    }
+    /// Sets `mainMenuDialog`.
+    #[must_use]
+    pub fn with_main_menu_dialog(mut self, main_menu_dialog: impl Into<String>) -> Self {
+        self.main_menu_dialog = Some(main_menu_dialog.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `mlDomain`.
+    #[must_use]
+    pub fn with_ml_domain(mut self, ml_domain: LocalMlDomain) -> Self {
+        self.ml_domain = Some(ml_domain);
+        self
+    }
+    /// Sets `permissionSet`.
+    #[must_use]
+    pub fn with_permission_set(mut self, permission_set: impl Into<String>) -> Self {
+        self.permission_set = Some(permission_set.into());
+        self
+    }
+    /// Sets `richContentEnabled`.
+    #[must_use]
+    pub fn with_rich_content_enabled(mut self, rich_content_enabled: bool) -> Self {
+        self.rich_content_enabled = Some(rich_content_enabled);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: crate::common::BotType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
 }
 /// The descriptor of [`BotTemplate`].
 pub(crate) static BOT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1185,6 +1643,281 @@ pub struct BotVersion {
     pub tone_type: Option<crate::common::GenAiBotToneType>,
     #[serde(rename = "welcomeRecommendations", default)]
     pub welcome_recommendations: Vec<WelcomeRecommendation>,
+}
+#[cfg(feature = "builders")]
+impl BotVersion {
+    /// Returns a `BotVersion` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(entry_dialog: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            article_answers_gpt_enabled: None,
+            bot_dialog_groups: Vec::new(),
+            bot_dialogs: Vec::new(),
+            citations_enabled: None,
+            company: None,
+            conversation_definition_planners: Vec::new(),
+            conversation_goals: Vec::new(),
+            conversation_system_dialogs: Vec::new(),
+            conversation_variables: Vec::new(),
+            copilot_primary_language: None,
+            copilot_secondary_languages: None,
+            default_std_obj_for_contact_id_fltr_enabled: None,
+            entry_dialog: entry_dialog.into(),
+            initial_intent_detection_enabled: None,
+            intent_disambiguation_enabled: None,
+            intent_threshold: None,
+            intent_v_3_enabled: None,
+            is_script_compatible_agent: None,
+            knowledge_action_enabled: None,
+            knowledge_fallback_enabled: None,
+            main_menu_dialog: None,
+            nlp_providers: Vec::new(),
+            response_delay_milliseconds: None,
+            role: None,
+            small_talk_enabled: None,
+            static_prompts_enabled: None,
+            stop_rec_prompts: None,
+            stop_welcome_prompts: None,
+            surfaces_enabled: None,
+            tone_type: None,
+            welcome_recommendations: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `articleAnswersGPTEnabled`.
+    #[must_use]
+    pub fn with_article_answers_gpt_enabled(mut self, article_answers_gpt_enabled: bool) -> Self {
+        self.article_answers_gpt_enabled = Some(article_answers_gpt_enabled);
+        self
+    }
+    /// Adds to `botDialogGroups`.
+    #[must_use]
+    pub fn with_bot_dialog_groups(
+        mut self,
+        bot_dialog_groups: impl IntoIterator<Item = BotDialogGroup>,
+    ) -> Self {
+        self.bot_dialog_groups.extend(bot_dialog_groups);
+        self
+    }
+    /// Adds to `botDialogs`.
+    #[must_use]
+    pub fn with_bot_dialogs(
+        mut self,
+        bot_dialogs: impl IntoIterator<Item = crate::common::BotDialog>,
+    ) -> Self {
+        self.bot_dialogs.extend(bot_dialogs);
+        self
+    }
+    /// Sets `citationsEnabled`.
+    #[must_use]
+    pub fn with_citations_enabled(mut self, citations_enabled: bool) -> Self {
+        self.citations_enabled = Some(citations_enabled);
+        self
+    }
+    /// Sets `company`.
+    #[must_use]
+    pub fn with_company(mut self, company: impl Into<String>) -> Self {
+        self.company = Some(company.into());
+        self
+    }
+    /// Adds to `conversationDefinitionPlanners`.
+    #[must_use]
+    pub fn with_conversation_definition_planners(
+        mut self,
+        conversation_definition_planners: impl IntoIterator<Item = ConversationDefinitionPlanner>,
+    ) -> Self {
+        self.conversation_definition_planners
+            .extend(conversation_definition_planners);
+        self
+    }
+    /// Adds to `conversationGoals`.
+    #[must_use]
+    pub fn with_conversation_goals(
+        mut self,
+        conversation_goals: impl IntoIterator<Item = ConversationDefinitionGoal>,
+    ) -> Self {
+        self.conversation_goals.extend(conversation_goals);
+        self
+    }
+    /// Adds to `conversationSystemDialogs`.
+    #[must_use]
+    pub fn with_conversation_system_dialogs(
+        mut self,
+        conversation_system_dialogs: impl IntoIterator<Item = ConversationSystemDialog>,
+    ) -> Self {
+        self.conversation_system_dialogs
+            .extend(conversation_system_dialogs);
+        self
+    }
+    /// Adds to `conversationVariables`.
+    #[must_use]
+    pub fn with_conversation_variables(
+        mut self,
+        conversation_variables: impl IntoIterator<Item = crate::common::ConversationVariable>,
+    ) -> Self {
+        self.conversation_variables.extend(conversation_variables);
+        self
+    }
+    /// Sets `copilotPrimaryLanguage`.
+    #[must_use]
+    pub fn with_copilot_primary_language(
+        mut self,
+        copilot_primary_language: crate::common::Language,
+    ) -> Self {
+        self.copilot_primary_language = Some(copilot_primary_language);
+        self
+    }
+    /// Sets `copilotSecondaryLanguages`.
+    #[must_use]
+    pub fn with_copilot_secondary_languages(
+        mut self,
+        copilot_secondary_languages: impl Into<String>,
+    ) -> Self {
+        self.copilot_secondary_languages = Some(copilot_secondary_languages.into());
+        self
+    }
+    /// Sets `defaultStdObjForContactIdFltrEnabled`.
+    #[must_use]
+    pub fn with_default_std_obj_for_contact_id_fltr_enabled(
+        mut self,
+        default_std_obj_for_contact_id_fltr_enabled: bool,
+    ) -> Self {
+        self.default_std_obj_for_contact_id_fltr_enabled =
+            Some(default_std_obj_for_contact_id_fltr_enabled);
+        self
+    }
+    /// Sets `entryDialog`.
+    #[must_use]
+    pub fn with_entry_dialog(mut self, entry_dialog: impl Into<String>) -> Self {
+        self.entry_dialog = entry_dialog.into();
+        self
+    }
+    /// Sets `initialIntentDetectionEnabled`.
+    #[must_use]
+    pub fn with_initial_intent_detection_enabled(
+        mut self,
+        initial_intent_detection_enabled: bool,
+    ) -> Self {
+        self.initial_intent_detection_enabled = Some(initial_intent_detection_enabled);
+        self
+    }
+    /// Sets `intentDisambiguationEnabled`.
+    #[must_use]
+    pub fn with_intent_disambiguation_enabled(
+        mut self,
+        intent_disambiguation_enabled: bool,
+    ) -> Self {
+        self.intent_disambiguation_enabled = Some(intent_disambiguation_enabled);
+        self
+    }
+    /// Sets `intentThreshold`.
+    #[must_use]
+    pub fn with_intent_threshold(mut self, intent_threshold: crate::Decimal) -> Self {
+        self.intent_threshold = Some(intent_threshold);
+        self
+    }
+    /// Sets `intentV3Enabled`.
+    #[must_use]
+    pub fn with_intent_v_3_enabled(mut self, intent_v_3_enabled: bool) -> Self {
+        self.intent_v_3_enabled = Some(intent_v_3_enabled);
+        self
+    }
+    /// Sets `isScriptCompatibleAgent`.
+    #[must_use]
+    pub fn with_is_script_compatible_agent(mut self, is_script_compatible_agent: bool) -> Self {
+        self.is_script_compatible_agent = Some(is_script_compatible_agent);
+        self
+    }
+    /// Sets `knowledgeActionEnabled`.
+    #[must_use]
+    pub fn with_knowledge_action_enabled(mut self, knowledge_action_enabled: bool) -> Self {
+        self.knowledge_action_enabled = Some(knowledge_action_enabled);
+        self
+    }
+    /// Sets `knowledgeFallbackEnabled`.
+    #[must_use]
+    pub fn with_knowledge_fallback_enabled(mut self, knowledge_fallback_enabled: bool) -> Self {
+        self.knowledge_fallback_enabled = Some(knowledge_fallback_enabled);
+        self
+    }
+    /// Sets `mainMenuDialog`.
+    #[must_use]
+    pub fn with_main_menu_dialog(mut self, main_menu_dialog: impl Into<String>) -> Self {
+        self.main_menu_dialog = Some(main_menu_dialog.into());
+        self
+    }
+    /// Adds to `nlpProviders`.
+    #[must_use]
+    pub fn with_nlp_providers(
+        mut self,
+        nlp_providers: impl IntoIterator<Item = ConversationDefinitionNlpProvider>,
+    ) -> Self {
+        self.nlp_providers.extend(nlp_providers);
+        self
+    }
+    /// Sets `responseDelayMilliseconds`.
+    #[must_use]
+    pub fn with_response_delay_milliseconds(mut self, response_delay_milliseconds: i32) -> Self {
+        self.response_delay_milliseconds = Some(response_delay_milliseconds);
+        self
+    }
+    /// Sets `role`.
+    #[must_use]
+    pub fn with_role(mut self, role: impl Into<String>) -> Self {
+        self.role = Some(role.into());
+        self
+    }
+    /// Sets `smallTalkEnabled`.
+    #[must_use]
+    pub fn with_small_talk_enabled(mut self, small_talk_enabled: bool) -> Self {
+        self.small_talk_enabled = Some(small_talk_enabled);
+        self
+    }
+    /// Sets `staticPromptsEnabled`.
+    #[must_use]
+    pub fn with_static_prompts_enabled(mut self, static_prompts_enabled: bool) -> Self {
+        self.static_prompts_enabled = Some(static_prompts_enabled);
+        self
+    }
+    /// Sets `stopRecPrompts`.
+    #[must_use]
+    pub fn with_stop_rec_prompts(mut self, stop_rec_prompts: bool) -> Self {
+        self.stop_rec_prompts = Some(stop_rec_prompts);
+        self
+    }
+    /// Sets `stopWelcomePrompts`.
+    #[must_use]
+    pub fn with_stop_welcome_prompts(mut self, stop_welcome_prompts: bool) -> Self {
+        self.stop_welcome_prompts = Some(stop_welcome_prompts);
+        self
+    }
+    /// Sets `surfacesEnabled`.
+    #[must_use]
+    pub fn with_surfaces_enabled(mut self, surfaces_enabled: bool) -> Self {
+        self.surfaces_enabled = Some(surfaces_enabled);
+        self
+    }
+    /// Sets `toneType`.
+    #[must_use]
+    pub fn with_tone_type(mut self, tone_type: crate::common::GenAiBotToneType) -> Self {
+        self.tone_type = Some(tone_type);
+        self
+    }
+    /// Adds to `welcomeRecommendations`.
+    #[must_use]
+    pub fn with_welcome_recommendations(
+        mut self,
+        welcome_recommendations: impl IntoIterator<Item = WelcomeRecommendation>,
+    ) -> Self {
+        self.welcome_recommendations.extend(welcome_recommendations);
+        self
+    }
 }
 /// The descriptor of [`BotVersion`].
 pub(crate) static BOT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1635,6 +2368,29 @@ pub struct ConversationDefinitionChannelProvider {
     #[serde(rename = "chatButtonName", default)]
     pub chat_button_name: String,
 }
+#[cfg(feature = "builders")]
+impl ConversationDefinitionChannelProvider {
+    /// Returns a `ConversationDefinitionChannelProvider` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(chat_button_name: impl Into<String>) -> Self {
+        Self {
+            agent_required: None,
+            chat_button_name: chat_button_name.into(),
+        }
+    }
+    /// Sets `agentRequired`.
+    #[must_use]
+    pub fn with_agent_required(mut self, agent_required: bool) -> Self {
+        self.agent_required = Some(agent_required);
+        self
+    }
+    /// Sets `chatButtonName`.
+    #[must_use]
+    pub fn with_chat_button_name(mut self, chat_button_name: impl Into<String>) -> Self {
+        self.chat_button_name = chat_button_name.into();
+        self
+    }
+}
 /// The descriptor of [`ConversationDefinitionChannelProvider`].
 pub(crate) static CONVERSATION_DEFINITION_CHANNEL_PROVIDER_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1679,6 +2435,29 @@ pub struct ConversationDefinitionGoal {
     pub developer_name: String,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl ConversationDefinitionGoal {
+    /// Returns a `ConversationDefinitionGoal` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(developer_name: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            developer_name: developer_name.into(),
+            label: label.into(),
+        }
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`ConversationDefinitionGoal`].
 pub(crate) static CONVERSATION_DEFINITION_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1739,6 +2518,39 @@ pub struct ConversationDefinitionNlpProvider {
     pub nlp_provider_name: Option<String>,
     #[serde(rename = "nlpProviderType")]
     pub nlp_provider_type: ConversationDefinitionNlpProviderType,
+}
+#[cfg(feature = "builders")]
+impl ConversationDefinitionNlpProvider {
+    /// Returns a `ConversationDefinitionNlpProvider` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(nlp_provider_type: ConversationDefinitionNlpProviderType) -> Self {
+        Self {
+            language: None,
+            nlp_provider_name: None,
+            nlp_provider_type,
+        }
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: crate::common::Language) -> Self {
+        self.language = Some(language);
+        self
+    }
+    /// Sets `nlpProviderName`.
+    #[must_use]
+    pub fn with_nlp_provider_name(mut self, nlp_provider_name: impl Into<String>) -> Self {
+        self.nlp_provider_name = Some(nlp_provider_name.into());
+        self
+    }
+    /// Sets `nlpProviderType`.
+    #[must_use]
+    pub fn with_nlp_provider_type(
+        mut self,
+        nlp_provider_type: ConversationDefinitionNlpProviderType,
+    ) -> Self {
+        self.nlp_provider_type = nlp_provider_type;
+        self
+    }
 }
 /// The descriptor of [`ConversationDefinitionNlpProvider`].
 pub(crate) static CONVERSATION_DEFINITION_NLP_PROVIDER_DESCRIPTOR:
@@ -1859,6 +2671,22 @@ pub struct ConversationDefinitionPlanner {
     #[serde(rename = "genAiPlannerName", default)]
     pub gen_ai_planner_name: String,
 }
+#[cfg(feature = "builders")]
+impl ConversationDefinitionPlanner {
+    /// Returns a `ConversationDefinitionPlanner` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(gen_ai_planner_name: impl Into<String>) -> Self {
+        Self {
+            gen_ai_planner_name: gen_ai_planner_name.into(),
+        }
+    }
+    /// Sets `genAiPlannerName`.
+    #[must_use]
+    pub fn with_gen_ai_planner_name(mut self, gen_ai_planner_name: impl Into<String>) -> Self {
+        self.gen_ai_planner_name = gen_ai_planner_name.into();
+        self
+    }
+}
 /// The descriptor of [`ConversationDefinitionPlanner`].
 pub(crate) static CONVERSATION_DEFINITION_PLANNER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1892,6 +2720,29 @@ pub struct ConversationSystemDialog {
     pub dialog: String,
     #[serde(rename = "type")]
     pub r#type: ConversationSystemDialogType,
+}
+#[cfg(feature = "builders")]
+impl ConversationSystemDialog {
+    /// Returns a `ConversationSystemDialog` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(dialog: impl Into<String>, r#type: ConversationSystemDialogType) -> Self {
+        Self {
+            dialog: dialog.into(),
+            r#type,
+        }
+    }
+    /// Sets `dialog`.
+    #[must_use]
+    pub fn with_dialog(mut self, dialog: impl Into<String>) -> Self {
+        self.dialog = dialog.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ConversationSystemDialogType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`ConversationSystemDialog`].
 pub(crate) static CONVERSATION_SYSTEM_DIALOG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2029,6 +2880,29 @@ pub struct EinsteinDealInsightsSettings {
     )]
     pub enable_unlikely_to_close_this_month: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EinsteinDealInsightsSettings {
+    /// Returns a `EinsteinDealInsightsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableUnlikelyToCloseThisMonth`.
+    #[must_use]
+    pub fn with_enable_unlikely_to_close_this_month(
+        mut self,
+        enable_unlikely_to_close_this_month: bool,
+    ) -> Self {
+        self.enable_unlikely_to_close_this_month = Some(enable_unlikely_to_close_this_month);
+        self
+    }
+}
 /// The descriptor of [`EinsteinDealInsightsSettings`].
 pub(crate) static EINSTEIN_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2094,6 +2968,46 @@ pub struct LocalMlDomain {
     pub ml_slot_classes: Vec<MlSlotClass>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl LocalMlDomain {
+    /// Returns a `LocalMlDomain` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            ml_intents: Vec::new(),
+            ml_slot_classes: Vec::new(),
+            name: name.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `mlIntents`.
+    #[must_use]
+    pub fn with_ml_intents(mut self, ml_intents: impl IntoIterator<Item = MlIntent>) -> Self {
+        self.ml_intents.extend(ml_intents);
+        self
+    }
+    /// Adds to `mlSlotClasses`.
+    #[must_use]
+    pub fn with_ml_slot_classes(
+        mut self,
+        ml_slot_classes: impl IntoIterator<Item = MlSlotClass>,
+    ) -> Self {
+        self.ml_slot_classes.extend(ml_slot_classes);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`LocalMlDomain`].
 pub(crate) static LOCAL_ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2177,6 +3091,53 @@ pub struct MlDomain {
     pub ml_intents: Vec<MlIntent>,
     #[serde(rename = "mlSlotClasses", default)]
     pub ml_slot_classes: Vec<MlSlotClass>,
+}
+#[cfg(feature = "builders")]
+impl MlDomain {
+    /// Returns a `MlDomain` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            label: label.into(),
+            ml_intents: Vec::new(),
+            ml_slot_classes: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `mlIntents`.
+    #[must_use]
+    pub fn with_ml_intents(mut self, ml_intents: impl IntoIterator<Item = MlIntent>) -> Self {
+        self.ml_intents.extend(ml_intents);
+        self
+    }
+    /// Adds to `mlSlotClasses`.
+    #[must_use]
+    pub fn with_ml_slot_classes(
+        mut self,
+        ml_slot_classes: impl IntoIterator<Item = MlSlotClass>,
+    ) -> Self {
+        self.ml_slot_classes.extend(ml_slot_classes);
+        self
+    }
 }
 /// The descriptor of [`MlDomain`].
 pub(crate) static ML_DOMAIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2277,6 +3238,56 @@ pub struct MlIntent {
     #[serde(rename = "relatedMlIntents", default)]
     pub related_ml_intents: Vec<MlRelatedIntent>,
 }
+#[cfg(feature = "builders")]
+impl MlIntent {
+    /// Returns a `MlIntent` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(developer_name: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            developer_name: developer_name.into(),
+            label: label.into(),
+            ml_intent_utterances: Vec::new(),
+            related_ml_intents: Vec::new(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `mlIntentUtterances`.
+    #[must_use]
+    pub fn with_ml_intent_utterances(
+        mut self,
+        ml_intent_utterances: impl IntoIterator<Item = MlIntentUtterance>,
+    ) -> Self {
+        self.ml_intent_utterances.extend(ml_intent_utterances);
+        self
+    }
+    /// Adds to `relatedMlIntents`.
+    #[must_use]
+    pub fn with_related_ml_intents(
+        mut self,
+        related_ml_intents: impl IntoIterator<Item = MlRelatedIntent>,
+    ) -> Self {
+        self.related_ml_intents.extend(related_ml_intents);
+        self
+    }
+}
 /// The descriptor of [`MlIntent`].
 pub(crate) static ML_INTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2363,6 +3374,29 @@ pub struct MlIntentUtterance {
     #[serde(rename = "utterance", default)]
     pub utterance: String,
 }
+#[cfg(feature = "builders")]
+impl MlIntentUtterance {
+    /// Returns a `MlIntentUtterance` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(utterance: impl Into<String>) -> Self {
+        Self {
+            language: None,
+            utterance: utterance.into(),
+        }
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: crate::common::Language) -> Self {
+        self.language = Some(language);
+        self
+    }
+    /// Sets `utterance`.
+    #[must_use]
+    pub fn with_utterance(mut self, utterance: impl Into<String>) -> Self {
+        self.utterance = utterance.into();
+        self
+    }
+}
 /// The descriptor of [`MlIntentUtterance`].
 pub(crate) static ML_INTENT_UTTERANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2408,6 +3442,22 @@ impl crate::descriptor::Described for MlIntentUtterance {
 pub struct MlRelatedIntent {
     #[serde(rename = "relatedMlIntent", default)]
     pub related_ml_intent: String,
+}
+#[cfg(feature = "builders")]
+impl MlRelatedIntent {
+    /// Returns a `MlRelatedIntent` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(related_ml_intent: impl Into<String>) -> Self {
+        Self {
+            related_ml_intent: related_ml_intent.into(),
+        }
+    }
+    /// Sets `relatedMlIntent`.
+    #[must_use]
+    pub fn with_related_ml_intent(mut self, related_ml_intent: impl Into<String>) -> Self {
+        self.related_ml_intent = related_ml_intent.into();
+        self
+    }
 }
 /// The descriptor of [`MlRelatedIntent`].
 pub(crate) static ML_RELATED_INTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2464,6 +3514,71 @@ pub struct MlSlotClass {
     pub label: String,
     #[serde(rename = "mlSlotClassValues", default)]
     pub ml_slot_class_values: Vec<MlSlotClassValue>,
+}
+#[cfg(feature = "builders")]
+impl MlSlotClass {
+    /// Returns a `MlSlotClass` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        data_type: MlSlotClassDataType,
+        developer_name: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            data_type,
+            description: None,
+            developer_name: developer_name.into(),
+            extraction_regex: None,
+            extraction_type: None,
+            label: label.into(),
+            ml_slot_class_values: Vec::new(),
+        }
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: MlSlotClassDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `extractionRegex`.
+    #[must_use]
+    pub fn with_extraction_regex(mut self, extraction_regex: impl Into<String>) -> Self {
+        self.extraction_regex = Some(extraction_regex.into());
+        self
+    }
+    /// Sets `extractionType`.
+    #[must_use]
+    pub fn with_extraction_type(mut self, extraction_type: MlSlotClassExtractionType) -> Self {
+        self.extraction_type = Some(extraction_type);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `mlSlotClassValues`.
+    #[must_use]
+    pub fn with_ml_slot_class_values(
+        mut self,
+        ml_slot_class_values: impl IntoIterator<Item = MlSlotClassValue>,
+    ) -> Self {
+        self.ml_slot_class_values.extend(ml_slot_class_values);
+        self
+    }
 }
 /// The descriptor of [`MlSlotClass`].
 pub(crate) static ML_SLOT_CLASS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2712,6 +3827,39 @@ pub struct MlSlotClassValue {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl MlSlotClassValue {
+    /// Returns a `MlSlotClassValue` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(value: impl Into<String>) -> Self {
+        Self {
+            synonym_group: None,
+            synonym_groups: Vec::new(),
+            value: value.into(),
+        }
+    }
+    /// Sets `synonymGroup`.
+    #[must_use]
+    pub fn with_synonym_group(mut self, synonym_group: crate::common::SynonymGroup) -> Self {
+        self.synonym_group = Some(synonym_group);
+        self
+    }
+    /// Adds to `synonymGroups`.
+    #[must_use]
+    pub fn with_synonym_groups(
+        mut self,
+        synonym_groups: impl IntoIterator<Item = crate::common::SynonymGroup>,
+    ) -> Self {
+        self.synonym_groups.extend(synonym_groups);
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`MlSlotClassValue`].
 pub(crate) static ML_SLOT_CLASS_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2784,6 +3932,54 @@ pub struct PageContextVariable {
     pub developer_name: String,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl PageContextVariable {
+    /// Returns a `PageContextVariable` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_type: crate::common::ConversationDataType,
+        developer_name: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            s_object_type: None,
+            data_type,
+            description: None,
+            developer_name: developer_name.into(),
+            label: label.into(),
+        }
+    }
+    /// Sets `SObjectType`.
+    #[must_use]
+    pub fn with_s_object_type(mut self, s_object_type: impl Into<String>) -> Self {
+        self.s_object_type = Some(s_object_type.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::ConversationDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`PageContextVariable`].
 pub(crate) static PAGE_CONTEXT_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2868,6 +4064,20 @@ pub struct WelcomeRecommendation {
         skip_serializing_if = "Option::is_none"
     )]
     pub static_utterance: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl WelcomeRecommendation {
+    /// Returns a `WelcomeRecommendation` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `staticUtterance`.
+    #[must_use]
+    pub fn with_static_utterance(mut self, static_utterance: impl Into<String>) -> Self {
+        self.static_utterance = Some(static_utterance.into());
+        self
+    }
 }
 /// The descriptor of [`WelcomeRecommendation`].
 pub(crate) static WELCOME_RECOMMENDATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

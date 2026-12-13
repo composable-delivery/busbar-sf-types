@@ -52,21 +52,17 @@ pub const URL_FIELD: &str = "Url__c";
 
 /// Returns a field of `field_type` with the API name `full_name` and the label `label`.
 fn field(full_name: &str, label: &str, field_type: FieldType) -> CustomField {
-    CustomField {
-        full_name: Some(full_name.to_owned()),
-        label: Some(label.to_owned()),
-        r#type: Some(field_type),
-        ..CustomField::default()
-    }
+    CustomField::new()
+        .with_full_name(full_name)
+        .with_label(label)
+        .with_type(field_type)
 }
 
 /// Returns a number field of `precision` digits, `scale` of them after the decimal point.
 fn number(full_name: &str, label: &str, precision: i32, scale: i32) -> CustomField {
-    CustomField {
-        precision: Some(precision),
-        scale: Some(scale),
-        ..field(full_name, label, FieldType::Number)
-    }
+    field(full_name, label, FieldType::Number)
+        .with_precision(precision)
+        .with_scale(scale)
 }
 
 /// Returns `Built_Record__c`: a deployed custom object with a text name field, the fields
@@ -77,48 +73,36 @@ fn number(full_name: &str, label: &str, precision: i32, scale: i32) -> CustomFie
 /// `RD2_EntryForm`, as the org of the `sf-metadata-fixtures` repository does.
 #[must_use]
 pub fn built_record_object() -> CustomObject {
-    CustomObject {
-        action_overrides: vec![ActionOverride {
-            action_name: Some("New".to_owned()),
-            content: Some("RD2_EntryForm".to_owned()),
-            form_factor: Some(FormFactor::Large),
-            skip_record_type_select: Some(false),
-            r#type: Some(ActionOverrideType::LightningComponent),
-            ..ActionOverride::default()
-        }],
-        deployment_status: Some(DeploymentStatus::Deployed),
-        fields: vec![
+    CustomObject::new()
+        .with_action_overrides([ActionOverride::new()
+            .with_action_name("New")
+            .with_content("RD2_EntryForm")
+            .with_form_factor(FormFactor::Large)
+            .with_skip_record_type_select(false)
+            .with_type(ActionOverrideType::LightningComponent)])
+        .with_deployment_status(DeploymentStatus::Deployed)
+        .with_fields([
             number(AMOUNT_FIELD, "Amount", 18, 2),
             number(COUNT_FIELD, "Count", 18, 0),
             field(DUE_FIELD, "Due", FieldType::Date),
-        ],
-        label: Some("Built Record".to_owned()),
-        name_field: Some(field("Name", "Built Record Name", FieldType::Text)),
-        plural_label: Some("Built Records".to_owned()),
-        sharing_model: Some(SharingModel::ReadWrite),
-        ..CustomObject::default()
-    }
+        ])
+        .with_label("Built Record")
+        .with_name_field(field("Name", "Built Record Name", FieldType::Text))
+        .with_plural_label("Built Records")
+        .with_sharing_model(SharingModel::ReadWrite)
 }
 
 /// Returns `Built_Value__mdt`: a custom metadata type with one field of each kind that a
 /// custom metadata record holds a typed value for.
 #[must_use]
 pub fn built_value_type() -> CustomObject {
-    let flag = CustomField {
-        default_value: Some("false".to_owned()),
-        ..field(FLAG_FIELD, "Flag", FieldType::Checkbox)
-    };
-    let words = CustomField {
-        length: Some(255),
-        ..field(WORDS_FIELD, "Words", FieldType::Text)
-    };
-    let long = CustomField {
-        length: Some(32768),
-        visible_lines: Some(3),
-        ..field(LONG_FIELD, "Long", FieldType::LongTextArea)
-    };
-    CustomObject {
-        fields: vec![
+    let flag = field(FLAG_FIELD, "Flag", FieldType::Checkbox).with_default_value("false");
+    let words = field(WORDS_FIELD, "Words", FieldType::Text).with_length(255);
+    let long = field(LONG_FIELD, "Long", FieldType::LongTextArea)
+        .with_length(32768)
+        .with_visible_lines(3);
+    CustomObject::new()
+        .with_fields([
             number(WHOLE_FIELD, "Whole", 18, 0),
             number(DECIMAL_FIELD, "Decimal", 16, 2),
             field(DAY_FIELD, "Day", FieldType::Date),
@@ -129,9 +113,7 @@ pub fn built_value_type() -> CustomObject {
             field(PHONE_FIELD, "Phone", FieldType::Phone),
             field(EMAIL_FIELD, "Email", FieldType::Email),
             field(URL_FIELD, "Url", FieldType::Url),
-        ],
-        label: Some("Built Value".to_owned()),
-        plural_label: Some("Built Values".to_owned()),
-        ..CustomObject::default()
-    }
+        ])
+        .with_label("Built Value")
+        .with_plural_label("Built Values")
 }

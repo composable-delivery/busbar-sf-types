@@ -30,19 +30,15 @@ const FIELD_UPDATE: &str = "Built_Set_Count";
 
 /// Returns an alert that the current user sends from the template to the record's owner.
 fn alert(full_name: &str, description: &str, cc_emails: &[&str]) -> WorkflowAlert {
-    WorkflowAlert {
-        full_name: Some(full_name.to_owned()),
-        cc_emails: cc_emails.iter().map(|email| (*email).to_owned()).collect(),
-        description: description.to_owned(),
-        protected: false,
-        recipients: vec![WorkflowEmailRecipient {
-            r#type: ActionEmailRecipientTypes::Owner,
-            ..WorkflowEmailRecipient::default()
-        }],
-        sender_type: Some(ActionEmailSenderType::CurrentUser),
-        template: Some(TEMPLATE.to_owned()),
-        ..WorkflowAlert::default()
-    }
+    WorkflowAlert::new(description)
+        .with_protected(false)
+        .with_full_name(full_name)
+        .with_cc_emails(cc_emails.iter().copied())
+        .with_recipients([WorkflowEmailRecipient::new(
+            ActionEmailRecipientTypes::Owner,
+        )])
+        .with_sender_type(ActionEmailSenderType::CurrentUser)
+        .with_template(TEMPLATE)
 }
 
 /// Returns the workflow of `Built_Record__c`.
@@ -51,47 +47,36 @@ fn alert(full_name: &str, description: &str, cc_emails: &[&str]) -> WorkflowAler
 /// send, as the org of the `sf-metadata-fixtures` repository does.
 #[must_use]
 pub fn built_workflow() -> Workflow {
-    Workflow {
-        alerts: vec![
+    Workflow::new()
+        .with_alerts([
             alert(
                 FIRST_ALERT,
                 "Built first alert",
                 &["first@example.com", "second@example.com"],
             ),
             alert(SECOND_ALERT, "Built second alert", &[]),
-        ],
-        field_updates: vec![WorkflowFieldUpdate {
-            full_name: Some(FIELD_UPDATE.to_owned()),
-            field: COUNT_FIELD.to_owned(),
-            literal_value: Some("1".to_owned()),
-            name: "Built Set Count".to_owned(),
-            notify_assignee: false,
-            operation: FieldUpdateOperation::Literal,
-            protected: false,
-            ..WorkflowFieldUpdate::default()
-        }],
-        rules: vec![WorkflowRule {
-            full_name: Some(RULE_NAME.to_owned()),
-            actions: vec![
-                WorkflowActionReference {
-                    name: FIRST_ALERT.to_owned(),
-                    r#type: WorkflowActionType::Alert,
-                },
-                WorkflowActionReference {
-                    name: FIELD_UPDATE.to_owned(),
-                    r#type: WorkflowActionType::FieldUpdate,
-                },
-            ],
-            active: true,
-            criteria_items: vec![FilterItem {
-                field: format!("{RECORD_OBJECT_MEMBER}.{AMOUNT_FIELD}"),
-                operation: FilterOperation::GreaterThan,
-                value: Some("100".to_owned()),
-                ..FilterItem::default()
-            }],
-            trigger_type: WorkflowTriggerTypes::OnCreateOrTriggeringUpdate,
-            ..WorkflowRule::default()
-        }],
-        ..Workflow::default()
-    }
+        ])
+        .with_field_updates([WorkflowFieldUpdate::new(
+            COUNT_FIELD,
+            "Built Set Count",
+            FieldUpdateOperation::Literal,
+        )
+        .with_notify_assignee(false)
+        .with_protected(false)
+        .with_full_name(FIELD_UPDATE)
+        .with_literal_value("1")])
+        .with_rules([
+            WorkflowRule::new(WorkflowTriggerTypes::OnCreateOrTriggeringUpdate)
+                .with_active(true)
+                .with_full_name(RULE_NAME)
+                .with_actions([
+                    WorkflowActionReference::new(FIRST_ALERT, WorkflowActionType::Alert),
+                    WorkflowActionReference::new(FIELD_UPDATE, WorkflowActionType::FieldUpdate),
+                ])
+                .with_criteria_items([FilterItem::new(
+                    format!("{RECORD_OBJECT_MEMBER}.{AMOUNT_FIELD}"),
+                    FilterOperation::GreaterThan,
+                )
+                .with_value("100")]),
+        ])
 }

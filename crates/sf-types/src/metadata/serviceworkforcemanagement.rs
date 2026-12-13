@@ -51,6 +51,60 @@ pub struct WorkforceEngagementSettings {
     )]
     pub enable_workforce_engagement_configuration: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl WorkforceEngagementSettings {
+    /// Returns a `WorkforceEngagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableHistoricalAdherence`.
+    #[must_use]
+    pub fn with_enable_historical_adherence(mut self, enable_historical_adherence: bool) -> Self {
+        self.enable_historical_adherence = Some(enable_historical_adherence);
+        self
+    }
+    /// Sets `enableIndividualAdherence`.
+    #[must_use]
+    pub fn with_enable_individual_adherence(mut self, enable_individual_adherence: bool) -> Self {
+        self.enable_individual_adherence = Some(enable_individual_adherence);
+        self
+    }
+    /// Sets `enableIntradayManagement`.
+    #[must_use]
+    pub fn with_enable_intraday_management(mut self, enable_intraday_management: bool) -> Self {
+        self.enable_intraday_management = Some(enable_intraday_management);
+        self
+    }
+    /// Sets `enableRealTimeAdherence`.
+    #[must_use]
+    pub fn with_enable_real_time_adherence(mut self, enable_real_time_adherence: bool) -> Self {
+        self.enable_real_time_adherence = Some(enable_real_time_adherence);
+        self
+    }
+    /// Sets `enableWorkforceEngagement`.
+    #[must_use]
+    pub fn with_enable_workforce_engagement(mut self, enable_workforce_engagement: bool) -> Self {
+        self.enable_workforce_engagement = Some(enable_workforce_engagement);
+        self
+    }
+    /// Sets `enableWorkforceEngagementConfiguration`.
+    #[must_use]
+    pub fn with_enable_workforce_engagement_configuration(
+        mut self,
+        enable_workforce_engagement_configuration: bool,
+    ) -> Self {
+        self.enable_workforce_engagement_configuration =
+            Some(enable_workforce_engagement_configuration);
+        self
+    }
+}
 /// The descriptor of [`WorkforceEngagementSettings`].
 pub(crate) static WORKFORCE_ENGAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

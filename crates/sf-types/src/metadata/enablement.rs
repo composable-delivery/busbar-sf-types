@@ -198,6 +198,65 @@ pub struct EnablementMeasureDefinition {
     #[serde(rename = "status")]
     pub status: EnblProgramMeasureStatus,
 }
+#[cfg(feature = "builders")]
+impl EnablementMeasureDefinition {
+    /// Returns a `EnablementMeasureDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        source_measure_object: EnablementMeasureSourceObjectDefinition,
+        status: EnblProgramMeasureStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            source_measure_object,
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sourceMeasureObject`.
+    #[must_use]
+    pub fn with_source_measure_object(
+        mut self,
+        source_measure_object: EnablementMeasureSourceObjectDefinition,
+    ) -> Self {
+        self.source_measure_object = source_measure_object;
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: EnblProgramMeasureStatus) -> Self {
+        self.status = status;
+        self
+    }
+}
 /// The descriptor of [`EnablementMeasureDefinition`].
 pub(crate) static ENABLEMENT_MEASURE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -303,6 +362,48 @@ pub struct EnablementMeasureFilterDefinition {
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
 }
+#[cfg(feature = "builders")]
+impl EnablementMeasureFilterDefinition {
+    /// Returns a `EnablementMeasureFilterDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        field_api_name: impl Into<String>,
+        field_value: impl Into<String>,
+        operator: EnablementFilterOperator,
+        sequence_number: i32,
+    ) -> Self {
+        Self {
+            field_api_name: field_api_name.into(),
+            field_value: field_value.into(),
+            operator,
+            sequence_number,
+        }
+    }
+    /// Sets `fieldApiName`.
+    #[must_use]
+    pub fn with_field_api_name(mut self, field_api_name: impl Into<String>) -> Self {
+        self.field_api_name = field_api_name.into();
+        self
+    }
+    /// Sets `fieldValue`.
+    #[must_use]
+    pub fn with_field_value(mut self, field_value: impl Into<String>) -> Self {
+        self.field_value = field_value.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: EnablementFilterOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+}
 /// The descriptor of [`EnablementMeasureFilterDefinition`].
 pub(crate) static ENABLEMENT_MEASURE_FILTER_DEFINITION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -375,6 +476,46 @@ pub struct EnablementMeasureRelatedObjectDefinition {
     pub id_field_api_name: String,
     #[serde(rename = "objectApiName", default)]
     pub object_api_name: String,
+}
+#[cfg(feature = "builders")]
+impl EnablementMeasureRelatedObjectDefinition {
+    /// Returns a `EnablementMeasureRelatedObjectDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(id_field_api_name: impl Into<String>, object_api_name: impl Into<String>) -> Self {
+        Self {
+            filter_logic: None,
+            filters: None,
+            id_field_api_name: id_field_api_name.into(),
+            object_api_name: object_api_name.into(),
+        }
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(
+        mut self,
+        filters: impl IntoIterator<Item = EnablementMeasureFilterDefinition>,
+    ) -> Self {
+        self.filters.get_or_insert_with(Vec::new).extend(filters);
+        self
+    }
+    /// Sets `idFieldApiName`.
+    #[must_use]
+    pub fn with_id_field_api_name(mut self, id_field_api_name: impl Into<String>) -> Self {
+        self.id_field_api_name = id_field_api_name.into();
+        self
+    }
+    /// Sets `objectApiName`.
+    #[must_use]
+    pub fn with_object_api_name(mut self, object_api_name: impl Into<String>) -> Self {
+        self.object_api_name = object_api_name.into();
+        self
+    }
 }
 /// The descriptor of [`EnablementMeasureRelatedObjectDefinition`].
 pub(crate) static ENABLEMENT_MEASURE_RELATED_OBJECT_DEFINITION_DESCRIPTOR:
@@ -466,6 +607,101 @@ pub struct EnablementMeasureSourceObjectDefinition {
     pub related_measure_objects: Option<Vec<EnablementMeasureRelatedObjectDefinition>>,
     #[serde(rename = "userFieldApiName", default)]
     pub user_field_api_name: String,
+}
+#[cfg(feature = "builders")]
+impl EnablementMeasureSourceObjectDefinition {
+    /// Returns a `EnablementMeasureSourceObjectDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        aggregate_function: EnablementAggregationType,
+        date_field_api_name: impl Into<String>,
+        display_field_api_name: impl Into<String>,
+        object_api_name: impl Into<String>,
+        user_field_api_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            aggregate_field_api_name: None,
+            aggregate_function,
+            date_field_api_name: date_field_api_name.into(),
+            display_field_api_name: display_field_api_name.into(),
+            filter_logic: None,
+            filters: None,
+            object_api_name: object_api_name.into(),
+            related_measure_objects: None,
+            user_field_api_name: user_field_api_name.into(),
+        }
+    }
+    /// Sets `aggregateFieldApiName`.
+    #[must_use]
+    pub fn with_aggregate_field_api_name(
+        mut self,
+        aggregate_field_api_name: impl Into<String>,
+    ) -> Self {
+        self.aggregate_field_api_name = Some(aggregate_field_api_name.into());
+        self
+    }
+    /// Sets `aggregateFunction`.
+    #[must_use]
+    pub fn with_aggregate_function(
+        mut self,
+        aggregate_function: EnablementAggregationType,
+    ) -> Self {
+        self.aggregate_function = aggregate_function;
+        self
+    }
+    /// Sets `dateFieldApiName`.
+    #[must_use]
+    pub fn with_date_field_api_name(mut self, date_field_api_name: impl Into<String>) -> Self {
+        self.date_field_api_name = date_field_api_name.into();
+        self
+    }
+    /// Sets `displayFieldApiName`.
+    #[must_use]
+    pub fn with_display_field_api_name(
+        mut self,
+        display_field_api_name: impl Into<String>,
+    ) -> Self {
+        self.display_field_api_name = display_field_api_name.into();
+        self
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(
+        mut self,
+        filters: impl IntoIterator<Item = EnablementMeasureFilterDefinition>,
+    ) -> Self {
+        self.filters.get_or_insert_with(Vec::new).extend(filters);
+        self
+    }
+    /// Sets `objectApiName`.
+    #[must_use]
+    pub fn with_object_api_name(mut self, object_api_name: impl Into<String>) -> Self {
+        self.object_api_name = object_api_name.into();
+        self
+    }
+    /// Adds to `relatedMeasureObjects`.
+    #[must_use]
+    pub fn with_related_measure_objects(
+        mut self,
+        related_measure_objects: impl IntoIterator<Item = EnablementMeasureRelatedObjectDefinition>,
+    ) -> Self {
+        self.related_measure_objects
+            .get_or_insert_with(Vec::new)
+            .extend(related_measure_objects);
+        self
+    }
+    /// Sets `userFieldApiName`.
+    #[must_use]
+    pub fn with_user_field_api_name(mut self, user_field_api_name: impl Into<String>) -> Self {
+        self.user_field_api_name = user_field_api_name.into();
+        self
+    }
 }
 /// The descriptor of [`EnablementMeasureSourceObjectDefinition`].
 pub(crate) static ENABLEMENT_MEASURE_SOURCE_OBJECT_DEFINITION_DESCRIPTOR:
@@ -604,6 +840,94 @@ pub struct EnablementProgramDefinition {
     pub tasks: Option<Vec<EnablementProgramTask>>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl EnablementProgramDefinition {
+    /// Returns a `EnablementProgramDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        name: impl Into<String>,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: description.into(),
+            developer_name: developer_name.into(),
+            does_allow_self_enrollment: None,
+            master_label: master_label.into(),
+            name: name.into(),
+            network: None,
+            sections: None,
+            tasks: None,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `doesAllowSelfEnrollment`.
+    #[must_use]
+    pub fn with_does_allow_self_enrollment(mut self, does_allow_self_enrollment: bool) -> Self {
+        self.does_allow_self_enrollment = Some(does_allow_self_enrollment);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `network`.
+    #[must_use]
+    pub fn with_network(mut self, network: impl Into<String>) -> Self {
+        self.network = Some(network.into());
+        self
+    }
+    /// Adds to `sections`.
+    #[must_use]
+    pub fn with_sections(
+        mut self,
+        sections: impl IntoIterator<Item = EnablementProgramSection>,
+    ) -> Self {
+        self.sections.get_or_insert_with(Vec::new).extend(sections);
+        self
+    }
+    /// Adds to `tasks`.
+    #[must_use]
+    pub fn with_tasks(mut self, tasks: impl IntoIterator<Item = EnablementProgramTask>) -> Self {
+        self.tasks.get_or_insert_with(Vec::new).extend(tasks);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`EnablementProgramDefinition`].
 pub(crate) static ENABLEMENT_PROGRAM_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -754,6 +1078,47 @@ pub struct EnablementProgramSection {
     #[serde(rename = "tasks", default, skip_serializing_if = "Option::is_none")]
     pub tasks: Option<Vec<EnablementProgramTask>>,
 }
+#[cfg(feature = "builders")]
+impl EnablementProgramSection {
+    /// Returns a `EnablementProgramSection` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        name: impl Into<String>,
+        sequence_number: i32,
+    ) -> Self {
+        Self {
+            developer_name: developer_name.into(),
+            name: name.into(),
+            sequence_number,
+            tasks: None,
+        }
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+    /// Adds to `tasks`.
+    #[must_use]
+    pub fn with_tasks(mut self, tasks: impl IntoIterator<Item = EnablementProgramTask>) -> Self {
+        self.tasks.get_or_insert_with(Vec::new).extend(tasks);
+        self
+    }
+}
 /// The descriptor of [`EnablementProgramSection`].
 pub(crate) static ENABLEMENT_PROGRAM_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -842,6 +1207,96 @@ pub struct EnablementProgramTask {
     pub task_category: ProgramTaskDefCategory,
     #[serde(rename = "taskSubCategory", default)]
     pub task_sub_category: String,
+}
+#[cfg(feature = "builders")]
+impl EnablementProgramTask {
+    /// Returns a `EnablementProgramTask` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        day: i32,
+        description: impl Into<String>,
+        developer_name: impl Into<String>,
+        name: impl Into<String>,
+        sequence_number: i32,
+        task_category: ProgramTaskDefCategory,
+        task_sub_category: impl Into<String>,
+    ) -> Self {
+        Self {
+            custom_sub_category_name: None,
+            day,
+            description: description.into(),
+            developer_name: developer_name.into(),
+            exercise: None,
+            milestone: None,
+            name: name.into(),
+            sequence_number,
+            task_category,
+            task_sub_category: task_sub_category.into(),
+        }
+    }
+    /// Sets `customSubCategoryName`.
+    #[must_use]
+    pub fn with_custom_sub_category_name(
+        mut self,
+        custom_sub_category_name: impl Into<String>,
+    ) -> Self {
+        self.custom_sub_category_name = Some(custom_sub_category_name.into());
+        self
+    }
+    /// Sets `day`.
+    #[must_use]
+    pub fn with_day(mut self, day: i32) -> Self {
+        self.day = day;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `exercise`.
+    #[must_use]
+    pub fn with_exercise(mut self, exercise: EnablementProgramTaskExercise) -> Self {
+        self.exercise = Some(exercise);
+        self
+    }
+    /// Sets `milestone`.
+    #[must_use]
+    pub fn with_milestone(mut self, milestone: EnablementProgramTaskMilestone) -> Self {
+        self.milestone = Some(milestone);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+    /// Sets `taskCategory`.
+    #[must_use]
+    pub fn with_task_category(mut self, task_category: ProgramTaskDefCategory) -> Self {
+        self.task_category = task_category;
+        self
+    }
+    /// Sets `taskSubCategory`.
+    #[must_use]
+    pub fn with_task_sub_category(mut self, task_sub_category: impl Into<String>) -> Self {
+        self.task_sub_category = task_sub_category.into();
+        self
+    }
 }
 /// The descriptor of [`EnablementProgramTask`].
 pub(crate) static ENABLEMENT_PROGRAM_TASK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -980,6 +1435,29 @@ pub struct EnablementProgramTaskCmsContent {
     )]
     pub content_key: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl EnablementProgramTaskCmsContent {
+    /// Returns a `EnablementProgramTaskCmsContent` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(api_name: impl Into<String>) -> Self {
+        Self {
+            api_name: api_name.into(),
+            content_key: None,
+        }
+    }
+    /// Sets `apiName`.
+    #[must_use]
+    pub fn with_api_name(mut self, api_name: impl Into<String>) -> Self {
+        self.api_name = api_name.into();
+        self
+    }
+    /// Sets `contentKey`.
+    #[must_use]
+    pub fn with_content_key(mut self, content_key: impl Into<String>) -> Self {
+        self.content_key = Some(content_key.into());
+        self
+    }
+}
 /// The descriptor of [`EnablementProgramTaskCmsContent`].
 pub(crate) static ENABLEMENT_PROGRAM_TASK_CMS_CONTENT_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1022,6 +1500,20 @@ impl crate::descriptor::Described for EnablementProgramTaskCmsContent {
 pub struct EnablementProgramTaskCustomContent {
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl EnablementProgramTaskCustomContent {
+    /// Returns a `EnablementProgramTaskCustomContent` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
 }
 /// The descriptor of [`EnablementProgramTaskCustomContent`].
 pub(crate) static ENABLEMENT_PROGRAM_TASK_CUSTOM_CONTENT_DESCRIPTOR:
@@ -1076,6 +1568,47 @@ pub struct EnablementProgramTaskExercise {
         skip_serializing_if = "Option::is_none"
     )]
     pub feedback_content: Option<EnablementProgramTaskFeedbackContent>,
+}
+#[cfg(feature = "builders")]
+impl EnablementProgramTaskExercise {
+    /// Returns a `EnablementProgramTaskExercise` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `cmsContent`.
+    #[must_use]
+    pub fn with_cms_content(mut self, cms_content: EnablementProgramTaskCmsContent) -> Self {
+        self.cms_content = Some(cms_content);
+        self
+    }
+    /// Sets `customContent`.
+    #[must_use]
+    pub fn with_custom_content(
+        mut self,
+        custom_content: EnablementProgramTaskCustomContent,
+    ) -> Self {
+        self.custom_content = Some(custom_content);
+        self
+    }
+    /// Sets `externalContent`.
+    #[must_use]
+    pub fn with_external_content(
+        mut self,
+        external_content: EnablementProgramTaskExternalContent,
+    ) -> Self {
+        self.external_content = Some(external_content);
+        self
+    }
+    /// Sets `feedbackContent`.
+    #[must_use]
+    pub fn with_feedback_content(
+        mut self,
+        feedback_content: EnablementProgramTaskFeedbackContent,
+    ) -> Self {
+        self.feedback_content = Some(feedback_content);
+        self
+    }
 }
 /// The descriptor of [`EnablementProgramTaskExercise`].
 pub(crate) static ENABLEMENT_PROGRAM_TASK_EXERCISE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1148,6 +1681,32 @@ pub struct EnablementProgramTaskExternalContent {
     #[serde(rename = "providerType")]
     pub provider_type: ProgramExtContentDefProvider,
 }
+#[cfg(feature = "builders")]
+impl EnablementProgramTaskExternalContent {
+    /// Returns a `EnablementProgramTaskExternalContent` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        external_id: impl Into<String>,
+        provider_type: ProgramExtContentDefProvider,
+    ) -> Self {
+        Self {
+            external_id: external_id.into(),
+            provider_type,
+        }
+    }
+    /// Sets `externalId`.
+    #[must_use]
+    pub fn with_external_id(mut self, external_id: impl Into<String>) -> Self {
+        self.external_id = external_id.into();
+        self
+    }
+    /// Sets `providerType`.
+    #[must_use]
+    pub fn with_provider_type(mut self, provider_type: ProgramExtContentDefProvider) -> Self {
+        self.provider_type = provider_type;
+        self
+    }
+}
 /// The descriptor of [`EnablementProgramTaskExternalContent`].
 pub(crate) static ENABLEMENT_PROGRAM_TASK_EXTERNAL_CONTENT_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1211,6 +1770,43 @@ pub struct EnablementProgramTaskFeedbackContent {
     pub survey_developer_name: Option<String>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl EnablementProgramTaskFeedbackContent {
+    /// Returns a `EnablementProgramTaskFeedbackContent` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: impl Into<String>) -> Self {
+        Self {
+            invitee_count: None,
+            prompt_template: None,
+            survey_developer_name: None,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `inviteeCount`.
+    #[must_use]
+    pub fn with_invitee_count(mut self, invitee_count: i32) -> Self {
+        self.invitee_count = Some(invitee_count);
+        self
+    }
+    /// Sets `promptTemplate`.
+    #[must_use]
+    pub fn with_prompt_template(mut self, prompt_template: impl Into<String>) -> Self {
+        self.prompt_template = Some(prompt_template.into());
+        self
+    }
+    /// Sets `surveyDeveloperName`.
+    #[must_use]
+    pub fn with_survey_developer_name(mut self, survey_developer_name: impl Into<String>) -> Self {
+        self.survey_developer_name = Some(survey_developer_name.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`EnablementProgramTaskFeedbackContent`].
 pub(crate) static ENABLEMENT_PROGRAM_TASK_FEEDBACK_CONTENT_DESCRIPTOR:
@@ -1314,6 +1910,58 @@ pub struct EnablementProgramTaskMilestone {
     )]
     pub start_day: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl EnablementProgramTaskMilestone {
+    /// Returns a `EnablementProgramTaskMilestone` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `compositeMilestoneType`.
+    #[must_use]
+    pub fn with_composite_milestone_type(
+        mut self,
+        composite_milestone_type: EnblCompositeMilestoneType,
+    ) -> Self {
+        self.composite_milestone_type = Some(composite_milestone_type);
+        self
+    }
+    /// Sets `isMilestoneAnOutcome`.
+    #[must_use]
+    pub fn with_is_milestone_an_outcome(mut self, is_milestone_an_outcome: bool) -> Self {
+        self.is_milestone_an_outcome = is_milestone_an_outcome;
+        self
+    }
+    /// Adds to `milestoneMeasures`.
+    #[must_use]
+    pub fn with_milestone_measures(
+        mut self,
+        milestone_measures: impl IntoIterator<Item = EnablementProgramTaskMilestoneMeasure>,
+    ) -> Self {
+        self.milestone_measures
+            .get_or_insert_with(Vec::new)
+            .extend(milestone_measures);
+        self
+    }
+    /// Sets `milestoneTarget`.
+    #[must_use]
+    pub fn with_milestone_target(mut self, milestone_target: crate::Decimal) -> Self {
+        self.milestone_target = Some(milestone_target);
+        self
+    }
+    /// Sets `minimumSampleSize`.
+    #[must_use]
+    pub fn with_minimum_sample_size(mut self, minimum_sample_size: i32) -> Self {
+        self.minimum_sample_size = Some(minimum_sample_size);
+        self
+    }
+    /// Sets `startDay`.
+    #[must_use]
+    pub fn with_start_day(mut self, start_day: i32) -> Self {
+        self.start_day = Some(start_day);
+        self
+    }
+}
 /// The descriptor of [`EnablementProgramTaskMilestone`].
 pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1407,6 +2055,32 @@ pub struct EnablementProgramTaskMilestoneMeasure {
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_number: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl EnablementProgramTaskMilestoneMeasure {
+    /// Returns a `EnablementProgramTaskMilestoneMeasure` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(measure_definition_developer_name: impl Into<String>) -> Self {
+        Self {
+            measure_definition_developer_name: measure_definition_developer_name.into(),
+            sequence_number: None,
+        }
+    }
+    /// Sets `measureDefinitionDeveloperName`.
+    #[must_use]
+    pub fn with_measure_definition_developer_name(
+        mut self,
+        measure_definition_developer_name: impl Into<String>,
+    ) -> Self {
+        self.measure_definition_developer_name = measure_definition_developer_name.into();
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = Some(sequence_number);
+        self
+    }
 }
 /// The descriptor of [`EnablementProgramTaskMilestoneMeasure`].
 pub(crate) static ENABLEMENT_PROGRAM_TASK_MILESTONE_MEASURE_DESCRIPTOR:
@@ -1590,6 +2264,55 @@ pub struct EnblProgramTaskSubCategory {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl EnblProgramTaskSubCategory {
+    /// Returns a `EnblProgramTaskSubCategory` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        icon: impl Into<String>,
+        learning_item_type: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            developer_name: developer_name.into(),
+            icon: icon.into(),
+            learning_item_type: learning_item_type.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `icon`.
+    #[must_use]
+    pub fn with_icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = icon.into();
+        self
+    }
+    /// Sets `learningItemType`.
+    #[must_use]
+    pub fn with_learning_item_type(mut self, learning_item_type: impl Into<String>) -> Self {
+        self.learning_item_type = learning_item_type.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`EnblProgramTaskSubCategory`].
 pub(crate) static ENBL_PROGRAM_TASK_SUB_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1704,6 +2427,94 @@ pub struct LearningItemType {
     pub lightning_component_definition: String,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl LearningItemType {
+    /// Returns a `LearningItemType` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        custom_field: impl Into<String>,
+        custom_object: impl Into<String>,
+        developer_name: impl Into<String>,
+        icon: impl Into<String>,
+        lightning_component_definition: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            apex_evaluation_handler: None,
+            apex_serializer_deserializer: None,
+            custom_field: custom_field.into(),
+            custom_object: custom_object.into(),
+            developer_name: developer_name.into(),
+            icon: icon.into(),
+            lightning_component_definition: lightning_component_definition.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `apexEvaluationHandler`.
+    #[must_use]
+    pub fn with_apex_evaluation_handler(
+        mut self,
+        apex_evaluation_handler: impl Into<String>,
+    ) -> Self {
+        self.apex_evaluation_handler = Some(apex_evaluation_handler.into());
+        self
+    }
+    /// Sets `apexSerializerDeserializer`.
+    #[must_use]
+    pub fn with_apex_serializer_deserializer(
+        mut self,
+        apex_serializer_deserializer: impl Into<String>,
+    ) -> Self {
+        self.apex_serializer_deserializer = Some(apex_serializer_deserializer.into());
+        self
+    }
+    /// Sets `customField`.
+    #[must_use]
+    pub fn with_custom_field(mut self, custom_field: impl Into<String>) -> Self {
+        self.custom_field = custom_field.into();
+        self
+    }
+    /// Sets `customObject`.
+    #[must_use]
+    pub fn with_custom_object(mut self, custom_object: impl Into<String>) -> Self {
+        self.custom_object = custom_object.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `icon`.
+    #[must_use]
+    pub fn with_icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = icon.into();
+        self
+    }
+    /// Sets `lightningComponentDefinition`.
+    #[must_use]
+    pub fn with_lightning_component_definition(
+        mut self,
+        lightning_component_definition: impl Into<String>,
+    ) -> Self {
+        self.lightning_component_definition = lightning_component_definition.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`LearningItemType`].
 pub(crate) static LEARNING_ITEM_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

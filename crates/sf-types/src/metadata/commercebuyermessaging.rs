@@ -96,6 +96,72 @@ pub struct UiPreviewMessageTabDef {
     #[serde(rename = "tabName", default)]
     pub tab_name: String,
 }
+#[cfg(feature = "builders")]
+impl UiPreviewMessageTabDef {
+    /// Returns a `UiPreviewMessageTabDef` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        lightning_component_def: impl Into<String>,
+        supported_channel: SupportedChannel,
+        tab_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            is_active: false,
+            is_protected: None,
+            label: label.into(),
+            lightning_component_def: lightning_component_def.into(),
+            supported_channel,
+            tab_name: tab_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `lightningComponentDef`.
+    #[must_use]
+    pub fn with_lightning_component_def(
+        mut self,
+        lightning_component_def: impl Into<String>,
+    ) -> Self {
+        self.lightning_component_def = lightning_component_def.into();
+        self
+    }
+    /// Sets `supportedChannel`.
+    #[must_use]
+    pub fn with_supported_channel(mut self, supported_channel: SupportedChannel) -> Self {
+        self.supported_channel = supported_channel;
+        self
+    }
+    /// Sets `tabName`.
+    #[must_use]
+    pub fn with_tab_name(mut self, tab_name: impl Into<String>) -> Self {
+        self.tab_name = tab_name.into();
+        self
+    }
+}
 /// The descriptor of [`UiPreviewMessageTabDef`].
 pub(crate) static UI_PREVIEW_MESSAGE_TAB_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

@@ -23,6 +23,35 @@ pub struct InventorySettings {
     )]
     pub enable_omni_channel_inventory: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl InventorySettings {
+    /// Returns a `InventorySettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableOCIB2CIntegration`.
+    #[must_use]
+    pub fn with_enable_ocib_2_c_integration(mut self, enable_ocib_2_c_integration: bool) -> Self {
+        self.enable_ocib_2_c_integration = Some(enable_ocib_2_c_integration);
+        self
+    }
+    /// Sets `enableOmniChannelInventory`.
+    #[must_use]
+    pub fn with_enable_omni_channel_inventory(
+        mut self,
+        enable_omni_channel_inventory: bool,
+    ) -> Self {
+        self.enable_omni_channel_inventory = Some(enable_omni_channel_inventory);
+        self
+    }
+}
 /// The descriptor of [`InventorySettings`].
 pub(crate) static INVENTORY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

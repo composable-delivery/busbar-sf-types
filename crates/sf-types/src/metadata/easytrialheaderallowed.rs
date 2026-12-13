@@ -24,6 +24,61 @@ pub struct IntegArtifactDef {
     )]
     pub is_global: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IntegArtifactDef {
+    /// Returns a `IntegArtifactDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        display_name: impl Into<String>,
+        group_id: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: description.into(),
+            display_name: display_name.into(),
+            group_id: group_id.into(),
+            icon_name: None,
+            is_global: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = display_name.into();
+        self
+    }
+    /// Sets `groupId`.
+    #[must_use]
+    pub fn with_group_id(mut self, group_id: impl Into<String>) -> Self {
+        self.group_id = group_id.into();
+        self
+    }
+    /// Sets `iconName`.
+    #[must_use]
+    pub fn with_icon_name(mut self, icon_name: impl Into<String>) -> Self {
+        self.icon_name = Some(icon_name.into());
+        self
+    }
+    /// Sets `isGlobal`.
+    #[must_use]
+    pub fn with_is_global(mut self, is_global: bool) -> Self {
+        self.is_global = Some(is_global);
+        self
+    }
+}
 /// The descriptor of [`IntegArtifactDef`].
 pub(crate) static INTEG_ARTIFACT_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -128,6 +183,29 @@ pub struct PaynowStarterUpgradeEnabledSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub paynow_starter_upgrade_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PaynowStarterUpgradeEnabledSettings {
+    /// Returns a `PaynowStarterUpgradeEnabledSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `paynowStarterUpgradeEnabled`.
+    #[must_use]
+    pub fn with_paynow_starter_upgrade_enabled(
+        mut self,
+        paynow_starter_upgrade_enabled: bool,
+    ) -> Self {
+        self.paynow_starter_upgrade_enabled = Some(paynow_starter_upgrade_enabled);
+        self
+    }
 }
 /// The descriptor of [`PaynowStarterUpgradeEnabledSettings`].
 pub(crate) static PAYNOW_STARTER_UPGRADE_ENABLED_SETTINGS_DESCRIPTOR:

@@ -76,6 +76,92 @@ pub struct IndustriesAutomotiveSettings {
     )]
     pub enable_gen_ai_for_auto_pilot: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesAutomotiveSettings {
+    /// Returns a `IndustriesAutomotiveSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAutoAgentsPilot`.
+    #[must_use]
+    pub fn with_enable_auto_agents_pilot(mut self, enable_auto_agents_pilot: bool) -> Self {
+        self.enable_auto_agents_pilot = Some(enable_auto_agents_pilot);
+        self
+    }
+    /// Sets `enableAutomotiveAgents`.
+    #[must_use]
+    pub fn with_enable_automotive_agents(mut self, enable_automotive_agents: bool) -> Self {
+        self.enable_automotive_agents = Some(enable_automotive_agents);
+        self
+    }
+    /// Sets `enableAutomotiveAppraisals`.
+    #[must_use]
+    pub fn with_enable_automotive_appraisals(mut self, enable_automotive_appraisals: bool) -> Self {
+        self.enable_automotive_appraisals = Some(enable_automotive_appraisals);
+        self
+    }
+    /// Sets `enableAutomotiveCloud`.
+    #[must_use]
+    pub fn with_enable_automotive_cloud(mut self, enable_automotive_cloud: bool) -> Self {
+        self.enable_automotive_cloud = Some(enable_automotive_cloud);
+        self
+    }
+    /// Sets `enableAutomotiveScheduler`.
+    #[must_use]
+    pub fn with_enable_automotive_scheduler(mut self, enable_automotive_scheduler: bool) -> Self {
+        self.enable_automotive_scheduler = Some(enable_automotive_scheduler);
+        self
+    }
+    /// Sets `enableAutomotiveServiceAgents`.
+    #[must_use]
+    pub fn with_enable_automotive_service_agents(
+        mut self,
+        enable_automotive_service_agents: bool,
+    ) -> Self {
+        self.enable_automotive_service_agents = Some(enable_automotive_service_agents);
+        self
+    }
+    /// Sets `enableAutomotiveServiceExcellence`.
+    #[must_use]
+    pub fn with_enable_automotive_service_excellence(
+        mut self,
+        enable_automotive_service_excellence: bool,
+    ) -> Self {
+        self.enable_automotive_service_excellence = Some(enable_automotive_service_excellence);
+        self
+    }
+    /// Sets `enableConnectedVehSrvcsCmpnt`.
+    #[must_use]
+    pub fn with_enable_connected_veh_srvcs_cmpnt(
+        mut self,
+        enable_connected_veh_srvcs_cmpnt: bool,
+    ) -> Self {
+        self.enable_connected_veh_srvcs_cmpnt = Some(enable_connected_veh_srvcs_cmpnt);
+        self
+    }
+    /// Sets `enableDealerEssntlsAutomotive`.
+    #[must_use]
+    pub fn with_enable_dealer_essntls_automotive(
+        mut self,
+        enable_dealer_essntls_automotive: bool,
+    ) -> Self {
+        self.enable_dealer_essntls_automotive = Some(enable_dealer_essntls_automotive);
+        self
+    }
+    /// Sets `enableGenAiForAutoPilot`.
+    #[must_use]
+    pub fn with_enable_gen_ai_for_auto_pilot(mut self, enable_gen_ai_for_auto_pilot: bool) -> Self {
+        self.enable_gen_ai_for_auto_pilot = Some(enable_gen_ai_for_auto_pilot);
+        self
+    }
+}
 /// The descriptor of [`IndustriesAutomotiveSettings`].
 pub(crate) static INDUSTRIES_AUTOMOTIVE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

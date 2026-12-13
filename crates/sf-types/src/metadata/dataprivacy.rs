@@ -132,6 +132,176 @@ pub struct ConsentPrefCstmzFormDef {
     )]
     pub unsubscribe_section_title: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ConsentPrefCstmzFormDef {
+    /// Returns a `ConsentPrefCstmzFormDef` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `captureContactPointType`.
+    #[must_use]
+    pub fn with_capture_contact_point_type(
+        mut self,
+        capture_contact_point_type: ContactPointType,
+    ) -> Self {
+        self.capture_contact_point_type = Some(capture_contact_point_type);
+        self
+    }
+    /// Sets `consentCaptureSource`.
+    #[must_use]
+    pub fn with_consent_capture_source(
+        mut self,
+        consent_capture_source: impl Into<String>,
+    ) -> Self {
+        self.consent_capture_source = Some(consent_capture_source.into());
+        self
+    }
+    /// Sets `effectiveToDate`.
+    #[must_use]
+    pub fn with_effective_to_date(mut self, effective_to_date: impl Into<String>) -> Self {
+        self.effective_to_date = Some(effective_to_date.into());
+        self
+    }
+    /// Sets `effectiveToDateTime`.
+    #[must_use]
+    pub fn with_effective_to_date_time(
+        mut self,
+        effective_to_date_time: impl Into<String>,
+    ) -> Self {
+        self.effective_to_date_time = Some(effective_to_date_time.into());
+        self
+    }
+    /// Sets `effectiveToType`.
+    #[must_use]
+    pub fn with_effective_to_type(
+        mut self,
+        effective_to_type: PrefCenterFormEffectiveType,
+    ) -> Self {
+        self.effective_to_type = Some(effective_to_type);
+        self
+    }
+    /// Sets `effectiveToUnit`.
+    #[must_use]
+    pub fn with_effective_to_unit(
+        mut self,
+        effective_to_unit: PrefCenterFormEffectiveUnit,
+    ) -> Self {
+        self.effective_to_unit = Some(effective_to_unit);
+        self
+    }
+    /// Sets `effectiveToValue`.
+    #[must_use]
+    pub fn with_effective_to_value(mut self, effective_to_value: i32) -> Self {
+        self.effective_to_value = Some(effective_to_value);
+        self
+    }
+    /// Sets `formDescription`.
+    #[must_use]
+    pub fn with_form_description(mut self, form_description: impl Into<String>) -> Self {
+        self.form_description = Some(form_description.into());
+        self
+    }
+    /// Sets `formInputType`.
+    #[must_use]
+    pub fn with_form_input_type(mut self, form_input_type: FormInputType) -> Self {
+        self.form_input_type = Some(form_input_type);
+        self
+    }
+    /// Sets `formTitle`.
+    #[must_use]
+    pub fn with_form_title(mut self, form_title: impl Into<String>) -> Self {
+        self.form_title = Some(form_title.into());
+        self
+    }
+    /// Sets `imageUrl`.
+    #[must_use]
+    pub fn with_image_url(mut self, image_url: impl Into<String>) -> Self {
+        self.image_url = Some(image_url.into());
+        self
+    }
+    /// Sets `inputOptInLabel`.
+    #[must_use]
+    pub fn with_input_opt_in_label(mut self, input_opt_in_label: impl Into<String>) -> Self {
+        self.input_opt_in_label = Some(input_opt_in_label.into());
+        self
+    }
+    /// Sets `inputOptOutLabel`.
+    #[must_use]
+    pub fn with_input_opt_out_label(mut self, input_opt_out_label: impl Into<String>) -> Self {
+        self.input_opt_out_label = Some(input_opt_out_label.into());
+        self
+    }
+    /// Sets `isUnsubscribeRenderedTop`.
+    #[must_use]
+    pub fn with_is_unsubscribe_rendered_top(mut self, is_unsubscribe_rendered_top: bool) -> Self {
+        self.is_unsubscribe_rendered_top = Some(is_unsubscribe_rendered_top);
+        self
+    }
+    /// Adds to `items`.
+    #[must_use]
+    pub fn with_items(mut self, items: impl IntoIterator<Item = ConsentPrefCstmzFormItem>) -> Self {
+        self.items.get_or_insert_with(Vec::new).extend(items);
+        self
+    }
+    /// Sets `recordNameValue`.
+    #[must_use]
+    pub fn with_record_name_value(mut self, record_name_value: impl Into<String>) -> Self {
+        self.record_name_value = Some(record_name_value.into());
+        self
+    }
+    /// Sets `submitButtonLabel`.
+    #[must_use]
+    pub fn with_submit_button_label(mut self, submit_button_label: impl Into<String>) -> Self {
+        self.submit_button_label = Some(submit_button_label.into());
+        self
+    }
+    /// Sets `unsubscribeActionType`.
+    #[must_use]
+    pub fn with_unsubscribe_action_type(
+        mut self,
+        unsubscribe_action_type: UnsubscribeActionType,
+    ) -> Self {
+        self.unsubscribe_action_type = Some(unsubscribe_action_type);
+        self
+    }
+    /// Sets `unsubscribeInputType`.
+    #[must_use]
+    pub fn with_unsubscribe_input_type(
+        mut self,
+        unsubscribe_input_type: UnsubscribeInputType,
+    ) -> Self {
+        self.unsubscribe_input_type = Some(unsubscribe_input_type);
+        self
+    }
+    /// Sets `unsubscribeSectionDescription`.
+    #[must_use]
+    pub fn with_unsubscribe_section_description(
+        mut self,
+        unsubscribe_section_description: impl Into<String>,
+    ) -> Self {
+        self.unsubscribe_section_description = Some(unsubscribe_section_description.into());
+        self
+    }
+    /// Sets `unsubscribeSectionSubmitLabel`.
+    #[must_use]
+    pub fn with_unsubscribe_section_submit_label(
+        mut self,
+        unsubscribe_section_submit_label: impl Into<String>,
+    ) -> Self {
+        self.unsubscribe_section_submit_label = Some(unsubscribe_section_submit_label.into());
+        self
+    }
+    /// Sets `unsubscribeSectionTitle`.
+    #[must_use]
+    pub fn with_unsubscribe_section_title(
+        mut self,
+        unsubscribe_section_title: impl Into<String>,
+    ) -> Self {
+        self.unsubscribe_section_title = Some(unsubscribe_section_title.into());
+        self
+    }
+}
 /// The descriptor of [`ConsentPrefCstmzFormDef`].
 pub(crate) static CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -401,6 +571,36 @@ pub struct ConsentPrefCstmzFormItem {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl ConsentPrefCstmzFormItem {
+    /// Returns a `ConsentPrefCstmzFormItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: ConsentPrefCstmzFormItemType, value: impl Into<String>) -> Self {
+        Self {
+            item: None,
+            r#type,
+            value: value.into(),
+        }
+    }
+    /// Sets `item`.
+    #[must_use]
+    pub fn with_item(mut self, item: impl Into<String>) -> Self {
+        self.item = Some(item.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ConsentPrefCstmzFormItemType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`ConsentPrefCstmzFormItem`].
 pub(crate) static CONSENT_PREF_CSTMZ_FORM_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -541,6 +741,22 @@ pub struct ConsentPrefFormAllowedDmn {
     #[serde(rename = "urlPattern", default)]
     pub url_pattern: String,
 }
+#[cfg(feature = "builders")]
+impl ConsentPrefFormAllowedDmn {
+    /// Returns a `ConsentPrefFormAllowedDmn` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(url_pattern: impl Into<String>) -> Self {
+        Self {
+            url_pattern: url_pattern.into(),
+        }
+    }
+    /// Sets `urlPattern`.
+    #[must_use]
+    pub fn with_url_pattern(mut self, url_pattern: impl Into<String>) -> Self {
+        self.url_pattern = url_pattern.into();
+        self
+    }
+}
 /// The descriptor of [`ConsentPrefFormAllowedDmn`].
 pub(crate) static CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -574,6 +790,29 @@ pub struct ConsentPrefFormCmpntAttr {
     pub attribute_key: String,
     #[serde(rename = "attributeValue", default)]
     pub attribute_value: String,
+}
+#[cfg(feature = "builders")]
+impl ConsentPrefFormCmpntAttr {
+    /// Returns a `ConsentPrefFormCmpntAttr` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(attribute_key: impl Into<String>, attribute_value: impl Into<String>) -> Self {
+        Self {
+            attribute_key: attribute_key.into(),
+            attribute_value: attribute_value.into(),
+        }
+    }
+    /// Sets `attributeKey`.
+    #[must_use]
+    pub fn with_attribute_key(mut self, attribute_key: impl Into<String>) -> Self {
+        self.attribute_key = attribute_key.into();
+        self
+    }
+    /// Sets `attributeValue`.
+    #[must_use]
+    pub fn with_attribute_value(mut self, attribute_value: impl Into<String>) -> Self {
+        self.attribute_value = attribute_value.into();
+        self
+    }
 }
 /// The descriptor of [`ConsentPrefFormCmpntAttr`].
 pub(crate) static CONSENT_PREF_FORM_CMPNT_ATTR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -764,6 +1003,69 @@ pub struct ConsentPreferenceFormCmpnt {
     #[serde(rename = "type")]
     pub r#type: ConsentPrefFormCmpntType,
 }
+#[cfg(feature = "builders")]
+impl ConsentPreferenceFormCmpnt {
+    /// Returns a `ConsentPreferenceFormCmpnt` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(index: i32, r#type: ConsentPrefFormCmpntType) -> Self {
+        Self {
+            attributes: None,
+            config_json: None,
+            form_identifier: None,
+            index,
+            read_only: None,
+            title: None,
+            r#type,
+        }
+    }
+    /// Adds to `attributes`.
+    #[must_use]
+    pub fn with_attributes(
+        mut self,
+        attributes: impl IntoIterator<Item = ConsentPrefFormCmpntAttr>,
+    ) -> Self {
+        self.attributes
+            .get_or_insert_with(Vec::new)
+            .extend(attributes);
+        self
+    }
+    /// Sets `configJson`.
+    #[must_use]
+    pub fn with_config_json(mut self, config_json: impl Into<String>) -> Self {
+        self.config_json = Some(config_json.into());
+        self
+    }
+    /// Sets `formIdentifier`.
+    #[must_use]
+    pub fn with_form_identifier(mut self, form_identifier: impl Into<String>) -> Self {
+        self.form_identifier = Some(form_identifier.into());
+        self
+    }
+    /// Sets `index`.
+    #[must_use]
+    pub fn with_index(mut self, index: i32) -> Self {
+        self.index = index;
+        self
+    }
+    /// Sets `readOnly`.
+    #[must_use]
+    pub fn with_read_only(mut self, read_only: bool) -> Self {
+        self.read_only = Some(read_only);
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = Some(title.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ConsentPrefFormCmpntType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`ConsentPreferenceFormCmpnt`].
 pub(crate) static CONSENT_PREFERENCE_FORM_CMPNT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -913,6 +1215,110 @@ pub struct ConsentPreferenceFormDef {
     pub related_consent_template: Option<String>,
     #[serde(rename = "versions", default, skip_serializing_if = "Option::is_none")]
     pub versions: Option<Vec<ConsentPreferenceFormVer>>,
+}
+#[cfg(feature = "builders")]
+impl ConsentPreferenceFormDef {
+    /// Returns a `ConsentPreferenceFormDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            allowed_domains: None,
+            country: None,
+            default_variant: None,
+            description: None,
+            form_type: None,
+            label: label.into(),
+            locale: None,
+            parent_form_def: None,
+            region: None,
+            related_consent_template: None,
+            versions: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `allowedDomains`.
+    #[must_use]
+    pub fn with_allowed_domains(
+        mut self,
+        allowed_domains: impl IntoIterator<Item = ConsentPrefFormAllowedDmn>,
+    ) -> Self {
+        self.allowed_domains
+            .get_or_insert_with(Vec::new)
+            .extend(allowed_domains);
+        self
+    }
+    /// Sets `country`.
+    #[must_use]
+    pub fn with_country(mut self, country: impl Into<String>) -> Self {
+        self.country = Some(country.into());
+        self
+    }
+    /// Sets `defaultVariant`.
+    #[must_use]
+    pub fn with_default_variant(mut self, default_variant: impl Into<String>) -> Self {
+        self.default_variant = Some(default_variant.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `formType`.
+    #[must_use]
+    pub fn with_form_type(mut self, form_type: ConsentPreferenceFormType) -> Self {
+        self.form_type = Some(form_type);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `locale`.
+    #[must_use]
+    pub fn with_locale(mut self, locale: impl Into<String>) -> Self {
+        self.locale = Some(locale.into());
+        self
+    }
+    /// Sets `parentFormDef`.
+    #[must_use]
+    pub fn with_parent_form_def(mut self, parent_form_def: impl Into<String>) -> Self {
+        self.parent_form_def = Some(parent_form_def.into());
+        self
+    }
+    /// Sets `region`.
+    #[must_use]
+    pub fn with_region(mut self, region: impl Into<String>) -> Self {
+        self.region = Some(region.into());
+        self
+    }
+    /// Sets `relatedConsentTemplate`.
+    #[must_use]
+    pub fn with_related_consent_template(
+        mut self,
+        related_consent_template: impl Into<String>,
+    ) -> Self {
+        self.related_consent_template = Some(related_consent_template.into());
+        self
+    }
+    /// Adds to `versions`.
+    #[must_use]
+    pub fn with_versions(
+        mut self,
+        versions: impl IntoIterator<Item = ConsentPreferenceFormVer>,
+    ) -> Self {
+        self.versions.get_or_insert_with(Vec::new).extend(versions);
+        self
+    }
 }
 /// The descriptor of [`ConsentPreferenceFormDef`].
 pub(crate) static CONSENT_PREFERENCE_FORM_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1093,6 +1499,53 @@ pub struct ConsentPreferenceFormSect {
     #[serde(rename = "index", default)]
     pub index: i32,
 }
+#[cfg(feature = "builders")]
+impl ConsentPreferenceFormSect {
+    /// Returns a `ConsentPreferenceFormSect` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(display_text: impl Into<String>, index: i32) -> Self {
+        Self {
+            attributes: None,
+            components: None,
+            display_text: display_text.into(),
+            index,
+        }
+    }
+    /// Adds to `attributes`.
+    #[must_use]
+    pub fn with_attributes(
+        mut self,
+        attributes: impl IntoIterator<Item = ConsentPrefFormCmpntAttr>,
+    ) -> Self {
+        self.attributes
+            .get_or_insert_with(Vec::new)
+            .extend(attributes);
+        self
+    }
+    /// Adds to `components`.
+    #[must_use]
+    pub fn with_components(
+        mut self,
+        components: impl IntoIterator<Item = ConsentPreferenceFormCmpnt>,
+    ) -> Self {
+        self.components
+            .get_or_insert_with(Vec::new)
+            .extend(components);
+        self
+    }
+    /// Sets `displayText`.
+    #[must_use]
+    pub fn with_display_text(mut self, display_text: impl Into<String>) -> Self {
+        self.display_text = display_text.into();
+        self
+    }
+    /// Sets `index`.
+    #[must_use]
+    pub fn with_index(mut self, index: i32) -> Self {
+        self.index = index;
+        self
+    }
+}
 /// The descriptor of [`ConsentPreferenceFormSect`].
 pub(crate) static CONSENT_PREFERENCE_FORM_SECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1271,6 +1724,86 @@ pub struct ConsentPreferenceFormVer {
     #[serde(rename = "version", default)]
     pub version: i32,
 }
+#[cfg(feature = "builders")]
+impl ConsentPreferenceFormVer {
+    /// Returns a `ConsentPreferenceFormVer` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(version: i32) -> Self {
+        Self {
+            active: None,
+            apex_form_handler: None,
+            customizations: None,
+            error_message: None,
+            form_settings: None,
+            permission_set: None,
+            sections: None,
+            success_message: None,
+            version,
+        }
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = Some(active);
+        self
+    }
+    /// Sets `apexFormHandler`.
+    #[must_use]
+    pub fn with_apex_form_handler(mut self, apex_form_handler: impl Into<String>) -> Self {
+        self.apex_form_handler = Some(apex_form_handler.into());
+        self
+    }
+    /// Adds to `customizations`.
+    #[must_use]
+    pub fn with_customizations(
+        mut self,
+        customizations: impl IntoIterator<Item = ConsentPrefCstmzFormDef>,
+    ) -> Self {
+        self.customizations
+            .get_or_insert_with(Vec::new)
+            .extend(customizations);
+        self
+    }
+    /// Sets `errorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = Some(error_message.into());
+        self
+    }
+    /// Sets `formSettings`.
+    #[must_use]
+    pub fn with_form_settings(mut self, form_settings: impl Into<String>) -> Self {
+        self.form_settings = Some(form_settings.into());
+        self
+    }
+    /// Sets `permissionSet`.
+    #[must_use]
+    pub fn with_permission_set(mut self, permission_set: impl Into<String>) -> Self {
+        self.permission_set = Some(permission_set.into());
+        self
+    }
+    /// Adds to `sections`.
+    #[must_use]
+    pub fn with_sections(
+        mut self,
+        sections: impl IntoIterator<Item = ConsentPreferenceFormSect>,
+    ) -> Self {
+        self.sections.get_or_insert_with(Vec::new).extend(sections);
+        self
+    }
+    /// Sets `successMessage`.
+    #[must_use]
+    pub fn with_success_message(mut self, success_message: impl Into<String>) -> Self {
+        self.success_message = Some(success_message.into());
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: i32) -> Self {
+        self.version = version;
+        self
+    }
+}
 /// The descriptor of [`ConsentPreferenceFormVer`].
 pub(crate) static CONSENT_PREFERENCE_FORM_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1412,6 +1945,70 @@ pub struct ConsentTemplate {
     #[serde(rename = "type")]
     pub r#type: ConsentTemplateType,
 }
+#[cfg(feature = "builders")]
+impl ConsentTemplate {
+    /// Returns a `ConsentTemplate` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, r#type: ConsentTemplateType) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            filter_groups: Vec::new(),
+            is_active: false,
+            label: label.into(),
+            object_field_filters: Vec::new(),
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `filterGroups`.
+    #[must_use]
+    pub fn with_filter_groups(
+        mut self,
+        filter_groups: impl IntoIterator<Item = ConsentTemplateFilterGroup>,
+    ) -> Self {
+        self.filter_groups.extend(filter_groups);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `objectFieldFilters`.
+    #[must_use]
+    pub fn with_object_field_filters(
+        mut self,
+        object_field_filters: impl IntoIterator<Item = ConsentTemplateObjectFieldFilter>,
+    ) -> Self {
+        self.object_field_filters.extend(object_field_filters);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ConsentTemplateType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`ConsentTemplate`].
 pub(crate) static CONSENT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1525,6 +2122,40 @@ pub struct ConsentTemplateBasicFilter {
     #[serde(rename = "operator")]
     pub operator: ConsentTemplateFilterOperator,
 }
+#[cfg(feature = "builders")]
+impl ConsentTemplateBasicFilter {
+    /// Returns a `ConsentTemplateBasicFilter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        field_type: impl Into<String>,
+        filter_value: impl Into<String>,
+        operator: ConsentTemplateFilterOperator,
+    ) -> Self {
+        Self {
+            field_type: field_type.into(),
+            filter_value: filter_value.into(),
+            operator,
+        }
+    }
+    /// Sets `fieldType`.
+    #[must_use]
+    pub fn with_field_type(mut self, field_type: impl Into<String>) -> Self {
+        self.field_type = field_type.into();
+        self
+    }
+    /// Sets `filterValue`.
+    #[must_use]
+    pub fn with_filter_value(mut self, filter_value: impl Into<String>) -> Self {
+        self.filter_value = filter_value.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: ConsentTemplateFilterOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+}
 /// The descriptor of [`ConsentTemplateBasicFilter`].
 pub(crate) static CONSENT_TEMPLATE_BASIC_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1583,6 +2214,20 @@ pub struct ConsentTemplateContactPointFilter {
     #[serde(rename = "type")]
     pub r#type: ContactPointEntityType,
 }
+#[cfg(feature = "builders")]
+impl ConsentTemplateContactPointFilter {
+    /// Returns a `ConsentTemplateContactPointFilter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: ContactPointEntityType) -> Self {
+        Self { r#type }
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ContactPointEntityType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`ConsentTemplateContactPointFilter`].
 pub(crate) static CONSENT_TEMPLATE_CONTACT_POINT_FILTER_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1618,6 +2263,32 @@ pub struct ConsentTemplateFilterGroup {
     pub basic_filters: Vec<ConsentTemplateBasicFilter>,
     #[serde(rename = "contactPointFilters", default)]
     pub contact_point_filters: Vec<ConsentTemplateContactPointFilter>,
+}
+#[cfg(feature = "builders")]
+impl ConsentTemplateFilterGroup {
+    /// Returns a `ConsentTemplateFilterGroup` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `basicFilters`.
+    #[must_use]
+    pub fn with_basic_filters(
+        mut self,
+        basic_filters: impl IntoIterator<Item = ConsentTemplateBasicFilter>,
+    ) -> Self {
+        self.basic_filters.extend(basic_filters);
+        self
+    }
+    /// Adds to `contactPointFilters`.
+    #[must_use]
+    pub fn with_contact_point_filters(
+        mut self,
+        contact_point_filters: impl IntoIterator<Item = ConsentTemplateContactPointFilter>,
+    ) -> Self {
+        self.contact_point_filters.extend(contact_point_filters);
+        self
+    }
 }
 /// The descriptor of [`ConsentTemplateFilterGroup`].
 pub(crate) static CONSENT_TEMPLATE_FILTER_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1727,6 +2398,26 @@ pub struct ConsentTemplateObjectFieldFilter {
     pub field_ref: Option<String>,
     #[serde(rename = "objectRef", default, skip_serializing_if = "Option::is_none")]
     pub object_ref: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ConsentTemplateObjectFieldFilter {
+    /// Returns a `ConsentTemplateObjectFieldFilter` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fieldRef`.
+    #[must_use]
+    pub fn with_field_ref(mut self, field_ref: impl Into<String>) -> Self {
+        self.field_ref = Some(field_ref.into());
+        self
+    }
+    /// Sets `objectRef`.
+    #[must_use]
+    pub fn with_object_ref(mut self, object_ref: impl Into<String>) -> Self {
+        self.object_ref = Some(object_ref.into());
+        self
+    }
 }
 /// The descriptor of [`ConsentTemplateObjectFieldFilter`].
 pub(crate) static CONSENT_TEMPLATE_OBJECT_FIELD_FILTER_DESCRIPTOR:
@@ -2009,6 +2700,43 @@ pub struct DsarPolicy {
     pub is_active: bool,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl DsarPolicy {
+    /// Returns a `DsarPolicy` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_active: false,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`DsarPolicy`].
 pub(crate) static DSAR_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2296,6 +3024,54 @@ pub struct PrivacyOrgConfig {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl PrivacyOrgConfig {
+    /// Returns a `PrivacyOrgConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        api_version: impl Into<String>,
+        label: impl Into<String>,
+        r#type: PrivacyOrgConfigType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            api_version: api_version.into(),
+            label: label.into(),
+            r#type,
+            value: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: impl Into<String>) -> Self {
+        self.api_version = api_version.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: PrivacyOrgConfigType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+}
 /// The descriptor of [`PrivacyOrgConfig`].
 pub(crate) static PRIVACY_ORG_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2458,6 +3234,61 @@ pub struct SensitiveDataRuleElmnt {
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
+#[cfg(feature = "builders")]
+impl SensitiveDataRuleElmnt {
+    /// Returns a `SensitiveDataRuleElmnt` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        category: impl Into<String>,
+        master_label: impl Into<String>,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            category: category.into(),
+            id: None,
+            is_enabled: false,
+            master_label: master_label.into(),
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `category`.
+    #[must_use]
+    pub fn with_category(mut self, category: impl Into<String>) -> Self {
+        self.category = category.into();
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = is_enabled;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+}
 /// The descriptor of [`SensitiveDataRuleElmnt`].
 pub(crate) static SENSITIVE_DATA_RULE_ELMNT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2573,6 +3404,61 @@ pub struct SensitiveDataRuleElmntGrp {
     pub master_label: String,
     #[serde(rename = "sensitiveDataRuleElmnts", default)]
     pub sensitive_data_rule_elmnts: Vec<SensitiveDataRuleElmnt>,
+}
+#[cfg(feature = "builders")]
+impl SensitiveDataRuleElmntGrp {
+    /// Returns a `SensitiveDataRuleElmntGrp` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(channel_name: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            channel_name: channel_name.into(),
+            description: None,
+            id: None,
+            master_label: master_label.into(),
+            sensitive_data_rule_elmnts: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `channelName`.
+    #[must_use]
+    pub fn with_channel_name(mut self, channel_name: impl Into<String>) -> Self {
+        self.channel_name = channel_name.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `sensitiveDataRuleElmnts`.
+    #[must_use]
+    pub fn with_sensitive_data_rule_elmnts(
+        mut self,
+        sensitive_data_rule_elmnts: impl IntoIterator<Item = SensitiveDataRuleElmnt>,
+    ) -> Self {
+        self.sensitive_data_rule_elmnts
+            .extend(sensitive_data_rule_elmnts);
+        self
+    }
 }
 /// The descriptor of [`SensitiveDataRuleElmntGrp`].
 pub(crate) static SENSITIVE_DATA_RULE_ELMNT_GRP_DESCRIPTOR: crate::descriptor::TypeDescriptor =

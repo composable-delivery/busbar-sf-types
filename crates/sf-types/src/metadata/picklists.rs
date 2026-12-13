@@ -94,6 +94,117 @@ pub struct PicklistValue {
     )]
     pub won: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl PicklistValue {
+    /// Returns a `PicklistValue` with each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `color`.
+    #[must_use]
+    pub fn with_color(mut self, color: impl Into<String>) -> Self {
+        self.color = Some(color.into());
+        self
+    }
+    /// Sets `default`.
+    #[must_use]
+    pub fn with_default(mut self, default: bool) -> Self {
+        self.default = default;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `allowEmail`.
+    #[must_use]
+    pub fn with_allow_email(mut self, allow_email: bool) -> Self {
+        self.allow_email = Some(allow_email);
+        self
+    }
+    /// Sets `closed`.
+    #[must_use]
+    pub fn with_closed(mut self, closed: bool) -> Self {
+        self.closed = Some(closed);
+        self
+    }
+    /// Adds to `controllingFieldValues`.
+    #[must_use]
+    pub fn with_controlling_field_values(
+        mut self,
+        controlling_field_values: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.controlling_field_values
+            .extend(controlling_field_values.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `converted`.
+    #[must_use]
+    pub fn with_converted(mut self, converted: bool) -> Self {
+        self.converted = Some(converted);
+        self
+    }
+    /// Sets `cssExposed`.
+    #[must_use]
+    pub fn with_css_exposed(mut self, css_exposed: bool) -> Self {
+        self.css_exposed = Some(css_exposed);
+        self
+    }
+    /// Sets `forecastCategory`.
+    #[must_use]
+    pub fn with_forecast_category(
+        mut self,
+        forecast_category: crate::common::ForecastCategories,
+    ) -> Self {
+        self.forecast_category = Some(forecast_category);
+        self
+    }
+    /// Sets `highPriority`.
+    #[must_use]
+    pub fn with_high_priority(mut self, high_priority: bool) -> Self {
+        self.high_priority = Some(high_priority);
+        self
+    }
+    /// Sets `probability`.
+    #[must_use]
+    pub fn with_probability(mut self, probability: i32) -> Self {
+        self.probability = Some(probability);
+        self
+    }
+    /// Sets `reverseRole`.
+    #[must_use]
+    pub fn with_reverse_role(mut self, reverse_role: impl Into<String>) -> Self {
+        self.reverse_role = Some(reverse_role.into());
+        self
+    }
+    /// Sets `reviewed`.
+    #[must_use]
+    pub fn with_reviewed(mut self, reviewed: bool) -> Self {
+        self.reviewed = Some(reviewed);
+        self
+    }
+    /// Sets `won`.
+    #[must_use]
+    pub fn with_won(mut self, won: bool) -> Self {
+        self.won = Some(won);
+        self
+    }
+}
 /// The descriptor of [`PicklistValue`].
 pub(crate) static PICKLIST_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -301,6 +412,29 @@ pub struct RecordTypePicklistValue {
     pub picklist: String,
     #[serde(rename = "values", default)]
     pub values: Vec<PicklistValue>,
+}
+#[cfg(feature = "builders")]
+impl RecordTypePicklistValue {
+    /// Returns a `RecordTypePicklistValue` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(picklist: impl Into<String>) -> Self {
+        Self {
+            picklist: picklist.into(),
+            values: Vec::new(),
+        }
+    }
+    /// Sets `picklist`.
+    #[must_use]
+    pub fn with_picklist(mut self, picklist: impl Into<String>) -> Self {
+        self.picklist = picklist.into();
+        self
+    }
+    /// Adds to `values`.
+    #[must_use]
+    pub fn with_values(mut self, values: impl IntoIterator<Item = PicklistValue>) -> Self {
+        self.values.extend(values);
+        self
+    }
 }
 /// The descriptor of [`RecordTypePicklistValue`].
 pub(crate) static RECORD_TYPE_PICKLIST_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

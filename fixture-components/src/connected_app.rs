@@ -10,18 +10,12 @@ pub const APP_MEMBER: &str = "Built_App";
 /// Returns `Built_App`: an OAuth connected app that the org gives its own key and secret.
 #[must_use]
 pub fn built_connected_app() -> ConnectedApp {
-    ConnectedApp {
-        contact_email: "someone@example.com".to_owned(),
-        label: "Built App".to_owned(),
-        oauth_config: Some(ConnectedAppOauthConfig {
-            callback_url: "https://login.salesforce.com/services/oauth2/success".to_owned(),
-            is_d_pop_enabled: Some(false),
-            scopes: vec![
+    ConnectedApp::new("someone@example.com", "Built App").with_oauth_config(
+        ConnectedAppOauthConfig::new("https://login.salesforce.com/services/oauth2/success")
+            .with_is_d_pop_enabled(false)
+            .with_scopes([
                 ConnectedAppOauthAccessScope::Api,
                 ConnectedAppOauthAccessScope::RefreshToken,
-            ],
-            ..ConnectedAppOauthConfig::default()
-        }),
-        ..ConnectedApp::default()
-    }
+            ]),
+    )
 }

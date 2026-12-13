@@ -42,6 +42,68 @@ pub struct AssessmentDefinitionMetadata {
     #[serde(rename = "purpose", default, skip_serializing_if = "Option::is_none")]
     pub purpose: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AssessmentDefinitionMetadata {
+    /// Returns a `AssessmentDefinitionMetadata` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `approvalDateTime`.
+    #[must_use]
+    pub fn with_approval_date_time(
+        mut self,
+        approval_date_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.approval_date_time = Some(approval_date_time);
+        self
+    }
+    /// Sets `displayType`.
+    #[must_use]
+    pub fn with_display_type(mut self, display_type: impl Into<String>) -> Self {
+        self.display_type = Some(display_type.into());
+        self
+    }
+    /// Sets `effectiveFromDate`.
+    #[must_use]
+    pub fn with_effective_from_date(
+        mut self,
+        effective_from_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.effective_from_date = Some(effective_from_date);
+        self
+    }
+    /// Sets `effectiveToDate`.
+    #[must_use]
+    pub fn with_effective_to_date(
+        mut self,
+        effective_to_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.effective_to_date = Some(effective_to_date);
+        self
+    }
+    /// Sets `lastRevisedDateTime`.
+    #[must_use]
+    pub fn with_last_revised_date_time(
+        mut self,
+        last_revised_date_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.last_revised_date_time = Some(last_revised_date_time);
+        self
+    }
+    /// Sets `performerType`.
+    #[must_use]
+    pub fn with_performer_type(mut self, performer_type: impl Into<String>) -> Self {
+        self.performer_type = Some(performer_type.into());
+        self
+    }
+    /// Sets `purpose`.
+    #[must_use]
+    pub fn with_purpose(mut self, purpose: impl Into<String>) -> Self {
+        self.purpose = Some(purpose.into());
+        self
+    }
+}
 /// The descriptor of [`AssessmentDefinitionMetadata`].
 pub(crate) static ASSESSMENT_DEFINITION_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -304,6 +366,40 @@ pub struct OmniAssessmentTaskMetadata {
     pub status: String,
     #[serde(rename = "uniqueName", default)]
     pub unique_name: String,
+}
+#[cfg(feature = "builders")]
+impl OmniAssessmentTaskMetadata {
+    /// Returns a `OmniAssessmentTaskMetadata` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        name: impl Into<String>,
+        status: impl Into<String>,
+        unique_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            name: name.into(),
+            status: status.into(),
+            unique_name: unique_name.into(),
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+    /// Sets `uniqueName`.
+    #[must_use]
+    pub fn with_unique_name(mut self, unique_name: impl Into<String>) -> Self {
+        self.unique_name = unique_name.into();
+        self
+    }
 }
 /// The descriptor of [`OmniAssessmentTaskMetadata`].
 pub(crate) static OMNI_ASSESSMENT_TASK_METADATA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -649,6 +745,367 @@ pub struct OmniDataTransform {
         skip_serializing_if = "Option::is_none"
     )]
     pub xml_output_tags_order: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl OmniDataTransform {
+    /// Returns a `OmniDataTransform` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>, r#type: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            active: None,
+            ai_generated_description: None,
+            assignment_rules_used: None,
+            deleted_on_success: None,
+            description: None,
+            embedding_payload: None,
+            error_ignored: None,
+            expected_input_json: None,
+            expected_input_other_data: None,
+            expected_input_xml: None,
+            expected_output_json: None,
+            expected_output_other_data: None,
+            expected_output_xml: None,
+            field_level_security_enabled: None,
+            input_parsing_class: None,
+            input_type: None,
+            is_managed_using_std_designer: None,
+            name: name.into(),
+            namespace: None,
+            null_inputs_included_in_output: None,
+            omni_data_transform_item: Vec::new(),
+            output_parsing_class: None,
+            output_type: None,
+            override_key: None,
+            preprocessor_class_name: None,
+            preview_json_data: None,
+            preview_other_data: None,
+            preview_source_object_data: None,
+            preview_xml_data: None,
+            process_super_bulk: None,
+            required_permission: None,
+            response_cache_ttl_minutes: None,
+            response_cache_type: None,
+            rollback_on_error: None,
+            source_object: None,
+            source_object_default: None,
+            synchronous_process_threshold: None,
+            target_output_document_identifier: None,
+            target_output_file_name: None,
+            r#type: r#type.into(),
+            unique_name: None,
+            version_number: None,
+            xml_declaration_removed: None,
+            xml_output_tags_order: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = Some(active);
+        self
+    }
+    /// Sets `aiGeneratedDescription`.
+    #[must_use]
+    pub fn with_ai_generated_description(
+        mut self,
+        ai_generated_description: impl Into<String>,
+    ) -> Self {
+        self.ai_generated_description = Some(ai_generated_description.into());
+        self
+    }
+    /// Sets `assignmentRulesUsed`.
+    #[must_use]
+    pub fn with_assignment_rules_used(mut self, assignment_rules_used: bool) -> Self {
+        self.assignment_rules_used = Some(assignment_rules_used);
+        self
+    }
+    /// Sets `deletedOnSuccess`.
+    #[must_use]
+    pub fn with_deleted_on_success(mut self, deleted_on_success: bool) -> Self {
+        self.deleted_on_success = Some(deleted_on_success);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `embeddingPayload`.
+    #[must_use]
+    pub fn with_embedding_payload(mut self, embedding_payload: impl Into<String>) -> Self {
+        self.embedding_payload = Some(embedding_payload.into());
+        self
+    }
+    /// Sets `errorIgnored`.
+    #[must_use]
+    pub fn with_error_ignored(mut self, error_ignored: bool) -> Self {
+        self.error_ignored = Some(error_ignored);
+        self
+    }
+    /// Sets `expectedInputJson`.
+    #[must_use]
+    pub fn with_expected_input_json(mut self, expected_input_json: impl Into<String>) -> Self {
+        self.expected_input_json = Some(expected_input_json.into());
+        self
+    }
+    /// Sets `expectedInputOtherData`.
+    #[must_use]
+    pub fn with_expected_input_other_data(
+        mut self,
+        expected_input_other_data: impl Into<String>,
+    ) -> Self {
+        self.expected_input_other_data = Some(expected_input_other_data.into());
+        self
+    }
+    /// Sets `expectedInputXml`.
+    #[must_use]
+    pub fn with_expected_input_xml(mut self, expected_input_xml: impl Into<String>) -> Self {
+        self.expected_input_xml = Some(expected_input_xml.into());
+        self
+    }
+    /// Sets `expectedOutputJson`.
+    #[must_use]
+    pub fn with_expected_output_json(mut self, expected_output_json: impl Into<String>) -> Self {
+        self.expected_output_json = Some(expected_output_json.into());
+        self
+    }
+    /// Sets `expectedOutputOtherData`.
+    #[must_use]
+    pub fn with_expected_output_other_data(
+        mut self,
+        expected_output_other_data: impl Into<String>,
+    ) -> Self {
+        self.expected_output_other_data = Some(expected_output_other_data.into());
+        self
+    }
+    /// Sets `expectedOutputXml`.
+    #[must_use]
+    pub fn with_expected_output_xml(mut self, expected_output_xml: impl Into<String>) -> Self {
+        self.expected_output_xml = Some(expected_output_xml.into());
+        self
+    }
+    /// Sets `fieldLevelSecurityEnabled`.
+    #[must_use]
+    pub fn with_field_level_security_enabled(mut self, field_level_security_enabled: bool) -> Self {
+        self.field_level_security_enabled = Some(field_level_security_enabled);
+        self
+    }
+    /// Sets `inputParsingClass`.
+    #[must_use]
+    pub fn with_input_parsing_class(mut self, input_parsing_class: impl Into<String>) -> Self {
+        self.input_parsing_class = Some(input_parsing_class.into());
+        self
+    }
+    /// Sets `inputType`.
+    #[must_use]
+    pub fn with_input_type(mut self, input_type: OmniDataTransformInputType) -> Self {
+        self.input_type = Some(input_type);
+        self
+    }
+    /// Sets `isManagedUsingStdDesigner`.
+    #[must_use]
+    pub fn with_is_managed_using_std_designer(
+        mut self,
+        is_managed_using_std_designer: bool,
+    ) -> Self {
+        self.is_managed_using_std_designer = Some(is_managed_using_std_designer);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `namespace`.
+    #[must_use]
+    pub fn with_namespace(mut self, namespace: impl Into<String>) -> Self {
+        self.namespace = Some(namespace.into());
+        self
+    }
+    /// Sets `nullInputsIncludedInOutput`.
+    #[must_use]
+    pub fn with_null_inputs_included_in_output(
+        mut self,
+        null_inputs_included_in_output: bool,
+    ) -> Self {
+        self.null_inputs_included_in_output = Some(null_inputs_included_in_output);
+        self
+    }
+    /// Adds to `omniDataTransformItem`.
+    #[must_use]
+    pub fn with_omni_data_transform_item(
+        mut self,
+        omni_data_transform_item: impl IntoIterator<Item = OmniDataTransformItem>,
+    ) -> Self {
+        self.omni_data_transform_item
+            .extend(omni_data_transform_item);
+        self
+    }
+    /// Sets `outputParsingClass`.
+    #[must_use]
+    pub fn with_output_parsing_class(mut self, output_parsing_class: impl Into<String>) -> Self {
+        self.output_parsing_class = Some(output_parsing_class.into());
+        self
+    }
+    /// Sets `outputType`.
+    #[must_use]
+    pub fn with_output_type(mut self, output_type: impl Into<String>) -> Self {
+        self.output_type = Some(output_type.into());
+        self
+    }
+    /// Sets `overrideKey`.
+    #[must_use]
+    pub fn with_override_key(mut self, override_key: impl Into<String>) -> Self {
+        self.override_key = Some(override_key.into());
+        self
+    }
+    /// Sets `preprocessorClassName`.
+    #[must_use]
+    pub fn with_preprocessor_class_name(
+        mut self,
+        preprocessor_class_name: impl Into<String>,
+    ) -> Self {
+        self.preprocessor_class_name = Some(preprocessor_class_name.into());
+        self
+    }
+    /// Sets `previewJsonData`.
+    #[must_use]
+    pub fn with_preview_json_data(mut self, preview_json_data: impl Into<String>) -> Self {
+        self.preview_json_data = Some(preview_json_data.into());
+        self
+    }
+    /// Sets `previewOtherData`.
+    #[must_use]
+    pub fn with_preview_other_data(mut self, preview_other_data: impl Into<String>) -> Self {
+        self.preview_other_data = Some(preview_other_data.into());
+        self
+    }
+    /// Sets `previewSourceObjectData`.
+    #[must_use]
+    pub fn with_preview_source_object_data(
+        mut self,
+        preview_source_object_data: impl Into<String>,
+    ) -> Self {
+        self.preview_source_object_data = Some(preview_source_object_data.into());
+        self
+    }
+    /// Sets `previewXmlData`.
+    #[must_use]
+    pub fn with_preview_xml_data(mut self, preview_xml_data: impl Into<String>) -> Self {
+        self.preview_xml_data = Some(preview_xml_data.into());
+        self
+    }
+    /// Sets `processSuperBulk`.
+    #[must_use]
+    pub fn with_process_super_bulk(mut self, process_super_bulk: bool) -> Self {
+        self.process_super_bulk = Some(process_super_bulk);
+        self
+    }
+    /// Sets `requiredPermission`.
+    #[must_use]
+    pub fn with_required_permission(mut self, required_permission: impl Into<String>) -> Self {
+        self.required_permission = Some(required_permission.into());
+        self
+    }
+    /// Sets `responseCacheTtlMinutes`.
+    #[must_use]
+    pub fn with_response_cache_ttl_minutes(
+        mut self,
+        response_cache_ttl_minutes: crate::Decimal,
+    ) -> Self {
+        self.response_cache_ttl_minutes = Some(response_cache_ttl_minutes);
+        self
+    }
+    /// Sets `responseCacheType`.
+    #[must_use]
+    pub fn with_response_cache_type(mut self, response_cache_type: impl Into<String>) -> Self {
+        self.response_cache_type = Some(response_cache_type.into());
+        self
+    }
+    /// Sets `rollbackOnError`.
+    #[must_use]
+    pub fn with_rollback_on_error(mut self, rollback_on_error: bool) -> Self {
+        self.rollback_on_error = Some(rollback_on_error);
+        self
+    }
+    /// Sets `sourceObject`.
+    #[must_use]
+    pub fn with_source_object(mut self, source_object: impl Into<String>) -> Self {
+        self.source_object = Some(source_object.into());
+        self
+    }
+    /// Sets `sourceObjectDefault`.
+    #[must_use]
+    pub fn with_source_object_default(mut self, source_object_default: bool) -> Self {
+        self.source_object_default = Some(source_object_default);
+        self
+    }
+    /// Sets `synchronousProcessThreshold`.
+    #[must_use]
+    pub fn with_synchronous_process_threshold(
+        mut self,
+        synchronous_process_threshold: crate::Decimal,
+    ) -> Self {
+        self.synchronous_process_threshold = Some(synchronous_process_threshold);
+        self
+    }
+    /// Sets `targetOutputDocumentIdentifier`.
+    #[must_use]
+    pub fn with_target_output_document_identifier(
+        mut self,
+        target_output_document_identifier: impl Into<String>,
+    ) -> Self {
+        self.target_output_document_identifier = Some(target_output_document_identifier.into());
+        self
+    }
+    /// Sets `targetOutputFileName`.
+    #[must_use]
+    pub fn with_target_output_file_name(
+        mut self,
+        target_output_file_name: impl Into<String>,
+    ) -> Self {
+        self.target_output_file_name = Some(target_output_file_name.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+    /// Sets `uniqueName`.
+    #[must_use]
+    pub fn with_unique_name(mut self, unique_name: impl Into<String>) -> Self {
+        self.unique_name = Some(unique_name.into());
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: crate::Decimal) -> Self {
+        self.version_number = Some(version_number);
+        self
+    }
+    /// Sets `xmlDeclarationRemoved`.
+    #[must_use]
+    pub fn with_xml_declaration_removed(mut self, xml_declaration_removed: bool) -> Self {
+        self.xml_declaration_removed = Some(xml_declaration_removed);
+        self
+    }
+    /// Sets `xmlOutputTagsOrder`.
+    #[must_use]
+    pub fn with_xml_output_tags_order(mut self, xml_output_tags_order: impl Into<String>) -> Self {
+        self.xml_output_tags_order = Some(xml_output_tags_order.into());
+        self
+    }
 }
 /// The descriptor of [`OmniDataTransform`].
 pub(crate) static OMNI_DATA_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1502,6 +1959,292 @@ pub struct OmniDataTransformItem {
     )]
     pub upsert_key: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl OmniDataTransformItem {
+    /// Returns a `OmniDataTransformItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            default_value: None,
+            disabled: None,
+            filter_data_type: None,
+            filter_group: None,
+            filter_operator: None,
+            filter_value: None,
+            formula_converted: None,
+            formula_expression: None,
+            formula_result_path: None,
+            formula_sequence: None,
+            global_key: None,
+            input_field_name: None,
+            input_object_name: None,
+            input_object_query_sequence: None,
+            linked_field_name: None,
+            linked_object_sequence: None,
+            lookup_by_field_name: None,
+            lookup_object_name: None,
+            lookup_returned_field_name: None,
+            migration_attribute: None,
+            migration_category: None,
+            migration_group: None,
+            migration_key: None,
+            migration_pattern: None,
+            migration_process: None,
+            migration_type: None,
+            migration_value: None,
+            name: name.into(),
+            omni_data_transformation: None,
+            omni_data_transformation_id: None,
+            output_creation_sequence: None,
+            output_field_format: None,
+            output_field_name: None,
+            output_object_name: None,
+            required_for_upsert: None,
+            transform_values_mappings: None,
+            upsert_key: None,
+        }
+    }
+    /// Sets `defaultValue`.
+    #[must_use]
+    pub fn with_default_value(mut self, default_value: impl Into<String>) -> Self {
+        self.default_value = Some(default_value.into());
+        self
+    }
+    /// Sets `disabled`.
+    #[must_use]
+    pub fn with_disabled(mut self, disabled: bool) -> Self {
+        self.disabled = Some(disabled);
+        self
+    }
+    /// Sets `filterDataType`.
+    #[must_use]
+    pub fn with_filter_data_type(mut self, filter_data_type: ODTItemFilterDataType) -> Self {
+        self.filter_data_type = Some(filter_data_type);
+        self
+    }
+    /// Sets `filterGroup`.
+    #[must_use]
+    pub fn with_filter_group(mut self, filter_group: crate::Decimal) -> Self {
+        self.filter_group = Some(filter_group);
+        self
+    }
+    /// Sets `filterOperator`.
+    #[must_use]
+    pub fn with_filter_operator(mut self, filter_operator: impl Into<String>) -> Self {
+        self.filter_operator = Some(filter_operator.into());
+        self
+    }
+    /// Sets `filterValue`.
+    #[must_use]
+    pub fn with_filter_value(mut self, filter_value: impl Into<String>) -> Self {
+        self.filter_value = Some(filter_value.into());
+        self
+    }
+    /// Sets `formulaConverted`.
+    #[must_use]
+    pub fn with_formula_converted(mut self, formula_converted: impl Into<String>) -> Self {
+        self.formula_converted = Some(formula_converted.into());
+        self
+    }
+    /// Sets `formulaExpression`.
+    #[must_use]
+    pub fn with_formula_expression(mut self, formula_expression: impl Into<String>) -> Self {
+        self.formula_expression = Some(formula_expression.into());
+        self
+    }
+    /// Sets `formulaResultPath`.
+    #[must_use]
+    pub fn with_formula_result_path(mut self, formula_result_path: impl Into<String>) -> Self {
+        self.formula_result_path = Some(formula_result_path.into());
+        self
+    }
+    /// Sets `formulaSequence`.
+    #[must_use]
+    pub fn with_formula_sequence(mut self, formula_sequence: crate::Decimal) -> Self {
+        self.formula_sequence = Some(formula_sequence);
+        self
+    }
+    /// Sets `globalKey`.
+    #[must_use]
+    pub fn with_global_key(mut self, global_key: impl Into<String>) -> Self {
+        self.global_key = Some(global_key.into());
+        self
+    }
+    /// Sets `inputFieldName`.
+    #[must_use]
+    pub fn with_input_field_name(mut self, input_field_name: impl Into<String>) -> Self {
+        self.input_field_name = Some(input_field_name.into());
+        self
+    }
+    /// Sets `inputObjectName`.
+    #[must_use]
+    pub fn with_input_object_name(mut self, input_object_name: impl Into<String>) -> Self {
+        self.input_object_name = Some(input_object_name.into());
+        self
+    }
+    /// Sets `inputObjectQuerySequence`.
+    #[must_use]
+    pub fn with_input_object_query_sequence(
+        mut self,
+        input_object_query_sequence: crate::Decimal,
+    ) -> Self {
+        self.input_object_query_sequence = Some(input_object_query_sequence);
+        self
+    }
+    /// Sets `linkedFieldName`.
+    #[must_use]
+    pub fn with_linked_field_name(mut self, linked_field_name: impl Into<String>) -> Self {
+        self.linked_field_name = Some(linked_field_name.into());
+        self
+    }
+    /// Sets `linkedObjectSequence`.
+    #[must_use]
+    pub fn with_linked_object_sequence(mut self, linked_object_sequence: crate::Decimal) -> Self {
+        self.linked_object_sequence = Some(linked_object_sequence);
+        self
+    }
+    /// Sets `lookupByFieldName`.
+    #[must_use]
+    pub fn with_lookup_by_field_name(mut self, lookup_by_field_name: impl Into<String>) -> Self {
+        self.lookup_by_field_name = Some(lookup_by_field_name.into());
+        self
+    }
+    /// Sets `lookupObjectName`.
+    #[must_use]
+    pub fn with_lookup_object_name(mut self, lookup_object_name: impl Into<String>) -> Self {
+        self.lookup_object_name = Some(lookup_object_name.into());
+        self
+    }
+    /// Sets `lookupReturnedFieldName`.
+    #[must_use]
+    pub fn with_lookup_returned_field_name(
+        mut self,
+        lookup_returned_field_name: impl Into<String>,
+    ) -> Self {
+        self.lookup_returned_field_name = Some(lookup_returned_field_name.into());
+        self
+    }
+    /// Sets `migrationAttribute`.
+    #[must_use]
+    pub fn with_migration_attribute(mut self, migration_attribute: impl Into<String>) -> Self {
+        self.migration_attribute = Some(migration_attribute.into());
+        self
+    }
+    /// Sets `migrationCategory`.
+    #[must_use]
+    pub fn with_migration_category(mut self, migration_category: impl Into<String>) -> Self {
+        self.migration_category = Some(migration_category.into());
+        self
+    }
+    /// Sets `migrationGroup`.
+    #[must_use]
+    pub fn with_migration_group(mut self, migration_group: impl Into<String>) -> Self {
+        self.migration_group = Some(migration_group.into());
+        self
+    }
+    /// Sets `migrationKey`.
+    #[must_use]
+    pub fn with_migration_key(mut self, migration_key: impl Into<String>) -> Self {
+        self.migration_key = Some(migration_key.into());
+        self
+    }
+    /// Sets `migrationPattern`.
+    #[must_use]
+    pub fn with_migration_pattern(mut self, migration_pattern: impl Into<String>) -> Self {
+        self.migration_pattern = Some(migration_pattern.into());
+        self
+    }
+    /// Sets `migrationProcess`.
+    #[must_use]
+    pub fn with_migration_process(mut self, migration_process: impl Into<String>) -> Self {
+        self.migration_process = Some(migration_process.into());
+        self
+    }
+    /// Sets `migrationType`.
+    #[must_use]
+    pub fn with_migration_type(mut self, migration_type: impl Into<String>) -> Self {
+        self.migration_type = Some(migration_type.into());
+        self
+    }
+    /// Sets `migrationValue`.
+    #[must_use]
+    pub fn with_migration_value(mut self, migration_value: impl Into<String>) -> Self {
+        self.migration_value = Some(migration_value.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `omniDataTransformation`.
+    #[must_use]
+    pub fn with_omni_data_transformation(
+        mut self,
+        omni_data_transformation: impl Into<String>,
+    ) -> Self {
+        self.omni_data_transformation = Some(omni_data_transformation.into());
+        self
+    }
+    /// Sets `omniDataTransformationId`.
+    #[must_use]
+    pub fn with_omni_data_transformation_id(
+        mut self,
+        omni_data_transformation_id: impl Into<String>,
+    ) -> Self {
+        self.omni_data_transformation_id = Some(omni_data_transformation_id.into());
+        self
+    }
+    /// Sets `outputCreationSequence`.
+    #[must_use]
+    pub fn with_output_creation_sequence(
+        mut self,
+        output_creation_sequence: crate::Decimal,
+    ) -> Self {
+        self.output_creation_sequence = Some(output_creation_sequence);
+        self
+    }
+    /// Sets `outputFieldFormat`.
+    #[must_use]
+    pub fn with_output_field_format(mut self, output_field_format: impl Into<String>) -> Self {
+        self.output_field_format = Some(output_field_format.into());
+        self
+    }
+    /// Sets `outputFieldName`.
+    #[must_use]
+    pub fn with_output_field_name(mut self, output_field_name: impl Into<String>) -> Self {
+        self.output_field_name = Some(output_field_name.into());
+        self
+    }
+    /// Sets `outputObjectName`.
+    #[must_use]
+    pub fn with_output_object_name(mut self, output_object_name: impl Into<String>) -> Self {
+        self.output_object_name = Some(output_object_name.into());
+        self
+    }
+    /// Sets `requiredForUpsert`.
+    #[must_use]
+    pub fn with_required_for_upsert(mut self, required_for_upsert: bool) -> Self {
+        self.required_for_upsert = Some(required_for_upsert);
+        self
+    }
+    /// Sets `transformValuesMappings`.
+    #[must_use]
+    pub fn with_transform_values_mappings(
+        mut self,
+        transform_values_mappings: impl Into<String>,
+    ) -> Self {
+        self.transform_values_mappings = Some(transform_values_mappings.into());
+        self
+    }
+    /// Sets `upsertKey`.
+    #[must_use]
+    pub fn with_upsert_key(mut self, upsert_key: bool) -> Self {
+        self.upsert_key = Some(upsert_key);
+        self
+    }
+}
 /// The descriptor of [`OmniDataTransformItem`].
 pub(crate) static OMNI_DATA_TRANSFORM_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2114,6 +2857,282 @@ pub struct OmniIntegrationProcedure {
     )]
     pub web_component_key: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl OmniIntegrationProcedure {
+    /// Returns a `OmniIntegrationProcedure` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        language: impl Into<String>,
+        name: impl Into<String>,
+        omni_process_type: OmniProcessType,
+        sub_type: impl Into<String>,
+        r#type: impl Into<String>,
+        unique_name: impl Into<String>,
+        version_number: crate::Decimal,
+    ) -> Self {
+        Self {
+            full_name: None,
+            ai_generated_description: None,
+            custom_html_templates: None,
+            custom_java_script: None,
+            description: None,
+            designer_customization_type: None,
+            element_type_component_mapping: None,
+            embedding_payload: None,
+            integration_procedure_input: None,
+            integration_procedure_output: None,
+            is_active: None,
+            is_integ_procd_signature_avl: None,
+            is_integration_procedure: None,
+            is_managed_using_std_designer: None,
+            is_metadata_cache_disabled: None,
+            is_omni_script_embeddable: None,
+            is_test_procedure: None,
+            is_web_comp_enabled: None,
+            language: language.into(),
+            last_preview_page: None,
+            name: name.into(),
+            name_space: None,
+            omni_process_elements: Vec::new(),
+            omni_process_key: None,
+            omni_process_type,
+            override_key: None,
+            property_set_config: None,
+            required_permission: None,
+            response_cache_type: None,
+            sub_type: sub_type.into(),
+            r#type: r#type.into(),
+            unique_name: unique_name.into(),
+            version_number,
+            web_component_key: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aiGeneratedDescription`.
+    #[must_use]
+    pub fn with_ai_generated_description(
+        mut self,
+        ai_generated_description: impl Into<String>,
+    ) -> Self {
+        self.ai_generated_description = Some(ai_generated_description.into());
+        self
+    }
+    /// Sets `customHtmlTemplates`.
+    #[must_use]
+    pub fn with_custom_html_templates(mut self, custom_html_templates: impl Into<String>) -> Self {
+        self.custom_html_templates = Some(custom_html_templates.into());
+        self
+    }
+    /// Sets `customJavaScript`.
+    #[must_use]
+    pub fn with_custom_java_script(mut self, custom_java_script: impl Into<String>) -> Self {
+        self.custom_java_script = Some(custom_java_script.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `designerCustomizationType`.
+    #[must_use]
+    pub fn with_designer_customization_type(
+        mut self,
+        designer_customization_type: impl Into<String>,
+    ) -> Self {
+        self.designer_customization_type = Some(designer_customization_type.into());
+        self
+    }
+    /// Sets `elementTypeComponentMapping`.
+    #[must_use]
+    pub fn with_element_type_component_mapping(
+        mut self,
+        element_type_component_mapping: impl Into<String>,
+    ) -> Self {
+        self.element_type_component_mapping = Some(element_type_component_mapping.into());
+        self
+    }
+    /// Sets `embeddingPayload`.
+    #[must_use]
+    pub fn with_embedding_payload(mut self, embedding_payload: impl Into<String>) -> Self {
+        self.embedding_payload = Some(embedding_payload.into());
+        self
+    }
+    /// Sets `integrationProcedureInput`.
+    #[must_use]
+    pub fn with_integration_procedure_input(
+        mut self,
+        integration_procedure_input: impl Into<String>,
+    ) -> Self {
+        self.integration_procedure_input = Some(integration_procedure_input.into());
+        self
+    }
+    /// Sets `integrationProcedureOutput`.
+    #[must_use]
+    pub fn with_integration_procedure_output(
+        mut self,
+        integration_procedure_output: impl Into<String>,
+    ) -> Self {
+        self.integration_procedure_output = Some(integration_procedure_output.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isIntegProcdSignatureAvl`.
+    #[must_use]
+    pub fn with_is_integ_procd_signature_avl(mut self, is_integ_procd_signature_avl: bool) -> Self {
+        self.is_integ_procd_signature_avl = Some(is_integ_procd_signature_avl);
+        self
+    }
+    /// Sets `isIntegrationProcedure`.
+    #[must_use]
+    pub fn with_is_integration_procedure(mut self, is_integration_procedure: bool) -> Self {
+        self.is_integration_procedure = Some(is_integration_procedure);
+        self
+    }
+    /// Sets `isManagedUsingStdDesigner`.
+    #[must_use]
+    pub fn with_is_managed_using_std_designer(
+        mut self,
+        is_managed_using_std_designer: bool,
+    ) -> Self {
+        self.is_managed_using_std_designer = Some(is_managed_using_std_designer);
+        self
+    }
+    /// Sets `isMetadataCacheDisabled`.
+    #[must_use]
+    pub fn with_is_metadata_cache_disabled(mut self, is_metadata_cache_disabled: bool) -> Self {
+        self.is_metadata_cache_disabled = Some(is_metadata_cache_disabled);
+        self
+    }
+    /// Sets `isOmniScriptEmbeddable`.
+    #[must_use]
+    pub fn with_is_omni_script_embeddable(mut self, is_omni_script_embeddable: bool) -> Self {
+        self.is_omni_script_embeddable = Some(is_omni_script_embeddable);
+        self
+    }
+    /// Sets `isTestProcedure`.
+    #[must_use]
+    pub fn with_is_test_procedure(mut self, is_test_procedure: bool) -> Self {
+        self.is_test_procedure = Some(is_test_procedure);
+        self
+    }
+    /// Sets `isWebCompEnabled`.
+    #[must_use]
+    pub fn with_is_web_comp_enabled(mut self, is_web_comp_enabled: bool) -> Self {
+        self.is_web_comp_enabled = Some(is_web_comp_enabled);
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = language.into();
+        self
+    }
+    /// Sets `lastPreviewPage`.
+    #[must_use]
+    pub fn with_last_preview_page(mut self, last_preview_page: impl Into<String>) -> Self {
+        self.last_preview_page = Some(last_preview_page.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `nameSpace`.
+    #[must_use]
+    pub fn with_name_space(mut self, name_space: impl Into<String>) -> Self {
+        self.name_space = Some(name_space.into());
+        self
+    }
+    /// Adds to `omniProcessElements`.
+    #[must_use]
+    pub fn with_omni_process_elements(
+        mut self,
+        omni_process_elements: impl IntoIterator<Item = OmniProcessElement>,
+    ) -> Self {
+        self.omni_process_elements.extend(omni_process_elements);
+        self
+    }
+    /// Sets `omniProcessKey`.
+    #[must_use]
+    pub fn with_omni_process_key(mut self, omni_process_key: impl Into<String>) -> Self {
+        self.omni_process_key = Some(omni_process_key.into());
+        self
+    }
+    /// Sets `omniProcessType`.
+    #[must_use]
+    pub fn with_omni_process_type(mut self, omni_process_type: OmniProcessType) -> Self {
+        self.omni_process_type = omni_process_type;
+        self
+    }
+    /// Sets `overrideKey`.
+    #[must_use]
+    pub fn with_override_key(mut self, override_key: impl Into<String>) -> Self {
+        self.override_key = Some(override_key.into());
+        self
+    }
+    /// Sets `propertySetConfig`.
+    #[must_use]
+    pub fn with_property_set_config(mut self, property_set_config: impl Into<String>) -> Self {
+        self.property_set_config = Some(property_set_config.into());
+        self
+    }
+    /// Sets `requiredPermission`.
+    #[must_use]
+    pub fn with_required_permission(mut self, required_permission: impl Into<String>) -> Self {
+        self.required_permission = Some(required_permission.into());
+        self
+    }
+    /// Sets `responseCacheType`.
+    #[must_use]
+    pub fn with_response_cache_type(mut self, response_cache_type: impl Into<String>) -> Self {
+        self.response_cache_type = Some(response_cache_type.into());
+        self
+    }
+    /// Sets `subType`.
+    #[must_use]
+    pub fn with_sub_type(mut self, sub_type: impl Into<String>) -> Self {
+        self.sub_type = sub_type.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+    /// Sets `uniqueName`.
+    #[must_use]
+    pub fn with_unique_name(mut self, unique_name: impl Into<String>) -> Self {
+        self.unique_name = unique_name.into();
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: crate::Decimal) -> Self {
+        self.version_number = version_number;
+        self
+    }
+    /// Sets `webComponentKey`.
+    #[must_use]
+    pub fn with_web_component_key(mut self, web_component_key: impl Into<String>) -> Self {
+        self.web_component_key = Some(web_component_key.into());
+        self
+    }
+}
 /// The descriptor of [`OmniIntegrationProcedure`].
 pub(crate) static OMNI_INTEGRATION_PROCEDURE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2629,6 +3648,142 @@ pub struct OmniProcessElement {
     )]
     pub unique_index: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl OmniProcessElement {
+    /// Returns a `OmniProcessElement` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            child_elements: Vec::new(),
+            description: None,
+            designer_customization_type: None,
+            discovery_framework_usage_type: None,
+            embedded_omni_script_key: None,
+            is_active: None,
+            is_omni_script_embeddable: None,
+            level: None,
+            name: name.into(),
+            omni_process_version_number: None,
+            parent_element_name: None,
+            parent_element_type: None,
+            property_set_config: None,
+            sequence_number: None,
+            r#type: None,
+            unique_index: None,
+        }
+    }
+    /// Adds to `childElements`.
+    #[must_use]
+    pub fn with_child_elements(
+        mut self,
+        child_elements: impl IntoIterator<Item = OmniProcessElement>,
+    ) -> Self {
+        self.child_elements.extend(child_elements);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `designerCustomizationType`.
+    #[must_use]
+    pub fn with_designer_customization_type(
+        mut self,
+        designer_customization_type: impl Into<String>,
+    ) -> Self {
+        self.designer_customization_type = Some(designer_customization_type.into());
+        self
+    }
+    /// Sets `discoveryFrameworkUsageType`.
+    #[must_use]
+    pub fn with_discovery_framework_usage_type(
+        mut self,
+        discovery_framework_usage_type: impl Into<String>,
+    ) -> Self {
+        self.discovery_framework_usage_type = Some(discovery_framework_usage_type.into());
+        self
+    }
+    /// Sets `embeddedOmniScriptKey`.
+    #[must_use]
+    pub fn with_embedded_omni_script_key(
+        mut self,
+        embedded_omni_script_key: impl Into<String>,
+    ) -> Self {
+        self.embedded_omni_script_key = Some(embedded_omni_script_key.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isOmniScriptEmbeddable`.
+    #[must_use]
+    pub fn with_is_omni_script_embeddable(mut self, is_omni_script_embeddable: bool) -> Self {
+        self.is_omni_script_embeddable = Some(is_omni_script_embeddable);
+        self
+    }
+    /// Sets `level`.
+    #[must_use]
+    pub fn with_level(mut self, level: crate::Decimal) -> Self {
+        self.level = Some(level);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `omniProcessVersionNumber`.
+    #[must_use]
+    pub fn with_omni_process_version_number(
+        mut self,
+        omni_process_version_number: crate::Decimal,
+    ) -> Self {
+        self.omni_process_version_number = Some(omni_process_version_number);
+        self
+    }
+    /// Sets `parentElementName`.
+    #[must_use]
+    pub fn with_parent_element_name(mut self, parent_element_name: impl Into<String>) -> Self {
+        self.parent_element_name = Some(parent_element_name.into());
+        self
+    }
+    /// Sets `parentElementType`.
+    #[must_use]
+    pub fn with_parent_element_type(mut self, parent_element_type: impl Into<String>) -> Self {
+        self.parent_element_type = Some(parent_element_type.into());
+        self
+    }
+    /// Sets `propertySetConfig`.
+    #[must_use]
+    pub fn with_property_set_config(mut self, property_set_config: impl Into<String>) -> Self {
+        self.property_set_config = Some(property_set_config.into());
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: crate::Decimal) -> Self {
+        self.sequence_number = Some(sequence_number);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = Some(r#type.into());
+        self
+    }
+    /// Sets `uniqueIndex`.
+    #[must_use]
+    pub fn with_unique_index(mut self, unique_index: impl Into<String>) -> Self {
+        self.unique_index = Some(unique_index.into());
+        self
+    }
+}
 /// The descriptor of [`OmniProcessElement`].
 pub(crate) static OMNI_PROCESS_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3057,6 +4212,286 @@ pub struct OmniScript {
         skip_serializing_if = "Option::is_none"
     )]
     pub web_component_key: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl OmniScript {
+    /// Returns a `OmniScript` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        language: impl Into<String>,
+        name: impl Into<String>,
+        omni_process_type: OmniProcessType,
+        sub_type: impl Into<String>,
+        r#type: impl Into<String>,
+        unique_name: impl Into<String>,
+        version_number: crate::Decimal,
+    ) -> Self {
+        Self {
+            full_name: None,
+            ai_generated_description: None,
+            assessment_definition_metadata: Vec::new(),
+            custom_html_templates: None,
+            custom_java_script: None,
+            description: None,
+            designer_customization_type: None,
+            discovery_framework_usage_type: None,
+            element_type_component_mapping: None,
+            embedding_payload: None,
+            is_active: None,
+            is_integration_procedure: None,
+            is_managed_using_std_designer: None,
+            is_metadata_cache_disabled: None,
+            is_omni_script_embeddable: None,
+            is_test_procedure: None,
+            is_web_comp_enabled: None,
+            language: language.into(),
+            last_preview_page: None,
+            name: name.into(),
+            name_space: None,
+            omni_assessment_tasks: Vec::new(),
+            omni_process_elements: Vec::new(),
+            omni_process_key: None,
+            omni_process_type,
+            override_key: None,
+            property_set_config: None,
+            required_permission: None,
+            response_cache_type: None,
+            sub_type: sub_type.into(),
+            r#type: r#type.into(),
+            unique_name: unique_name.into(),
+            version_number,
+            web_component_key: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aiGeneratedDescription`.
+    #[must_use]
+    pub fn with_ai_generated_description(
+        mut self,
+        ai_generated_description: impl Into<String>,
+    ) -> Self {
+        self.ai_generated_description = Some(ai_generated_description.into());
+        self
+    }
+    /// Adds to `assessmentDefinitionMetadata`.
+    #[must_use]
+    pub fn with_assessment_definition_metadata(
+        mut self,
+        assessment_definition_metadata: impl IntoIterator<Item = AssessmentDefinitionMetadata>,
+    ) -> Self {
+        self.assessment_definition_metadata
+            .extend(assessment_definition_metadata);
+        self
+    }
+    /// Sets `customHtmlTemplates`.
+    #[must_use]
+    pub fn with_custom_html_templates(mut self, custom_html_templates: impl Into<String>) -> Self {
+        self.custom_html_templates = Some(custom_html_templates.into());
+        self
+    }
+    /// Sets `customJavaScript`.
+    #[must_use]
+    pub fn with_custom_java_script(mut self, custom_java_script: impl Into<String>) -> Self {
+        self.custom_java_script = Some(custom_java_script.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `designerCustomizationType`.
+    #[must_use]
+    pub fn with_designer_customization_type(
+        mut self,
+        designer_customization_type: impl Into<String>,
+    ) -> Self {
+        self.designer_customization_type = Some(designer_customization_type.into());
+        self
+    }
+    /// Sets `discoveryFrameworkUsageType`.
+    #[must_use]
+    pub fn with_discovery_framework_usage_type(
+        mut self,
+        discovery_framework_usage_type: impl Into<String>,
+    ) -> Self {
+        self.discovery_framework_usage_type = Some(discovery_framework_usage_type.into());
+        self
+    }
+    /// Sets `elementTypeComponentMapping`.
+    #[must_use]
+    pub fn with_element_type_component_mapping(
+        mut self,
+        element_type_component_mapping: impl Into<String>,
+    ) -> Self {
+        self.element_type_component_mapping = Some(element_type_component_mapping.into());
+        self
+    }
+    /// Sets `embeddingPayload`.
+    #[must_use]
+    pub fn with_embedding_payload(mut self, embedding_payload: impl Into<String>) -> Self {
+        self.embedding_payload = Some(embedding_payload.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isIntegrationProcedure`.
+    #[must_use]
+    pub fn with_is_integration_procedure(mut self, is_integration_procedure: bool) -> Self {
+        self.is_integration_procedure = Some(is_integration_procedure);
+        self
+    }
+    /// Sets `isManagedUsingStdDesigner`.
+    #[must_use]
+    pub fn with_is_managed_using_std_designer(
+        mut self,
+        is_managed_using_std_designer: bool,
+    ) -> Self {
+        self.is_managed_using_std_designer = Some(is_managed_using_std_designer);
+        self
+    }
+    /// Sets `isMetadataCacheDisabled`.
+    #[must_use]
+    pub fn with_is_metadata_cache_disabled(mut self, is_metadata_cache_disabled: bool) -> Self {
+        self.is_metadata_cache_disabled = Some(is_metadata_cache_disabled);
+        self
+    }
+    /// Sets `isOmniScriptEmbeddable`.
+    #[must_use]
+    pub fn with_is_omni_script_embeddable(mut self, is_omni_script_embeddable: bool) -> Self {
+        self.is_omni_script_embeddable = Some(is_omni_script_embeddable);
+        self
+    }
+    /// Sets `isTestProcedure`.
+    #[must_use]
+    pub fn with_is_test_procedure(mut self, is_test_procedure: bool) -> Self {
+        self.is_test_procedure = Some(is_test_procedure);
+        self
+    }
+    /// Sets `isWebCompEnabled`.
+    #[must_use]
+    pub fn with_is_web_comp_enabled(mut self, is_web_comp_enabled: bool) -> Self {
+        self.is_web_comp_enabled = Some(is_web_comp_enabled);
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = language.into();
+        self
+    }
+    /// Sets `lastPreviewPage`.
+    #[must_use]
+    pub fn with_last_preview_page(mut self, last_preview_page: impl Into<String>) -> Self {
+        self.last_preview_page = Some(last_preview_page.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `nameSpace`.
+    #[must_use]
+    pub fn with_name_space(mut self, name_space: impl Into<String>) -> Self {
+        self.name_space = Some(name_space.into());
+        self
+    }
+    /// Adds to `omniAssessmentTasks`.
+    #[must_use]
+    pub fn with_omni_assessment_tasks(
+        mut self,
+        omni_assessment_tasks: impl IntoIterator<Item = OmniAssessmentTaskMetadata>,
+    ) -> Self {
+        self.omni_assessment_tasks.extend(omni_assessment_tasks);
+        self
+    }
+    /// Adds to `omniProcessElements`.
+    #[must_use]
+    pub fn with_omni_process_elements(
+        mut self,
+        omni_process_elements: impl IntoIterator<Item = OmniProcessElement>,
+    ) -> Self {
+        self.omni_process_elements.extend(omni_process_elements);
+        self
+    }
+    /// Sets `omniProcessKey`.
+    #[must_use]
+    pub fn with_omni_process_key(mut self, omni_process_key: impl Into<String>) -> Self {
+        self.omni_process_key = Some(omni_process_key.into());
+        self
+    }
+    /// Sets `omniProcessType`.
+    #[must_use]
+    pub fn with_omni_process_type(mut self, omni_process_type: OmniProcessType) -> Self {
+        self.omni_process_type = omni_process_type;
+        self
+    }
+    /// Sets `overrideKey`.
+    #[must_use]
+    pub fn with_override_key(mut self, override_key: impl Into<String>) -> Self {
+        self.override_key = Some(override_key.into());
+        self
+    }
+    /// Sets `propertySetConfig`.
+    #[must_use]
+    pub fn with_property_set_config(mut self, property_set_config: impl Into<String>) -> Self {
+        self.property_set_config = Some(property_set_config.into());
+        self
+    }
+    /// Sets `requiredPermission`.
+    #[must_use]
+    pub fn with_required_permission(mut self, required_permission: impl Into<String>) -> Self {
+        self.required_permission = Some(required_permission.into());
+        self
+    }
+    /// Sets `responseCacheType`.
+    #[must_use]
+    pub fn with_response_cache_type(mut self, response_cache_type: impl Into<String>) -> Self {
+        self.response_cache_type = Some(response_cache_type.into());
+        self
+    }
+    /// Sets `subType`.
+    #[must_use]
+    pub fn with_sub_type(mut self, sub_type: impl Into<String>) -> Self {
+        self.sub_type = sub_type.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+    /// Sets `uniqueName`.
+    #[must_use]
+    pub fn with_unique_name(mut self, unique_name: impl Into<String>) -> Self {
+        self.unique_name = unique_name.into();
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: crate::Decimal) -> Self {
+        self.version_number = version_number;
+        self
+    }
+    /// Sets `webComponentKey`.
+    #[must_use]
+    pub fn with_web_component_key(mut self, web_component_key: impl Into<String>) -> Self {
+        self.web_component_key = Some(web_component_key.into());
+        self
+    }
 }
 /// The descriptor of [`OmniScript`].
 pub(crate) static OMNI_SCRIPT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3529,6 +4964,146 @@ pub struct OmniUiCard {
     pub styling_configuration: Option<String>,
     #[serde(rename = "versionNumber", default)]
     pub version_number: String,
+}
+#[cfg(feature = "builders")]
+impl OmniUiCard {
+    /// Returns a `OmniUiCard` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        author_name: impl Into<String>,
+        data_source_config: impl Into<String>,
+        name: impl Into<String>,
+        omni_ui_card_type: OmniUiCardType,
+        property_set_config: impl Into<String>,
+        version_number: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            ai_generated_description: None,
+            author_name: author_name.into(),
+            cloned_from_omni_ui_card_key: None,
+            data_source_config: data_source_config.into(),
+            description: None,
+            embedding_payload: None,
+            is_active: false,
+            is_managed_using_std_designer: None,
+            name: name.into(),
+            omni_ui_card_type,
+            override_key: None,
+            property_set_config: property_set_config.into(),
+            sample_data_source_response: None,
+            styling_configuration: None,
+            version_number: version_number.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aiGeneratedDescription`.
+    #[must_use]
+    pub fn with_ai_generated_description(
+        mut self,
+        ai_generated_description: impl Into<String>,
+    ) -> Self {
+        self.ai_generated_description = Some(ai_generated_description.into());
+        self
+    }
+    /// Sets `authorName`.
+    #[must_use]
+    pub fn with_author_name(mut self, author_name: impl Into<String>) -> Self {
+        self.author_name = author_name.into();
+        self
+    }
+    /// Sets `clonedFromOmniUiCardKey`.
+    #[must_use]
+    pub fn with_cloned_from_omni_ui_card_key(
+        mut self,
+        cloned_from_omni_ui_card_key: impl Into<String>,
+    ) -> Self {
+        self.cloned_from_omni_ui_card_key = Some(cloned_from_omni_ui_card_key.into());
+        self
+    }
+    /// Sets `dataSourceConfig`.
+    #[must_use]
+    pub fn with_data_source_config(mut self, data_source_config: impl Into<String>) -> Self {
+        self.data_source_config = data_source_config.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `embeddingPayload`.
+    #[must_use]
+    pub fn with_embedding_payload(mut self, embedding_payload: impl Into<String>) -> Self {
+        self.embedding_payload = Some(embedding_payload.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isManagedUsingStdDesigner`.
+    #[must_use]
+    pub fn with_is_managed_using_std_designer(
+        mut self,
+        is_managed_using_std_designer: bool,
+    ) -> Self {
+        self.is_managed_using_std_designer = Some(is_managed_using_std_designer);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `omniUiCardType`.
+    #[must_use]
+    pub fn with_omni_ui_card_type(mut self, omni_ui_card_type: OmniUiCardType) -> Self {
+        self.omni_ui_card_type = omni_ui_card_type;
+        self
+    }
+    /// Sets `overrideKey`.
+    #[must_use]
+    pub fn with_override_key(mut self, override_key: impl Into<String>) -> Self {
+        self.override_key = Some(override_key.into());
+        self
+    }
+    /// Sets `propertySetConfig`.
+    #[must_use]
+    pub fn with_property_set_config(mut self, property_set_config: impl Into<String>) -> Self {
+        self.property_set_config = property_set_config.into();
+        self
+    }
+    /// Sets `sampleDataSourceResponse`.
+    #[must_use]
+    pub fn with_sample_data_source_response(
+        mut self,
+        sample_data_source_response: impl Into<String>,
+    ) -> Self {
+        self.sample_data_source_response = Some(sample_data_source_response.into());
+        self
+    }
+    /// Sets `stylingConfiguration`.
+    #[must_use]
+    pub fn with_styling_configuration(mut self, styling_configuration: impl Into<String>) -> Self {
+        self.styling_configuration = Some(styling_configuration.into());
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: impl Into<String>) -> Self {
+        self.version_number = version_number.into();
+        self
+    }
 }
 /// The descriptor of [`OmniUiCard`].
 pub(crate) static OMNI_UI_CARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -213,6 +213,54 @@ pub struct ProductAttributeSet {
     #[serde(rename = "productAttributeSetItems", default)]
     pub product_attribute_set_items: Vec<ProductAttributeSetItem>,
 }
+#[cfg(feature = "builders")]
+impl ProductAttributeSet {
+    /// Returns a `ProductAttributeSet` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(developer_name: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            product_attribute_set_items: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `productAttributeSetItems`.
+    #[must_use]
+    pub fn with_product_attribute_set_items(
+        mut self,
+        product_attribute_set_items: impl IntoIterator<Item = ProductAttributeSetItem>,
+    ) -> Self {
+        self.product_attribute_set_items
+            .extend(product_attribute_set_items);
+        self
+    }
+}
 /// The descriptor of [`ProductAttributeSet`].
 pub(crate) static PRODUCT_ATTRIBUTE_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -309,6 +357,36 @@ pub struct ProductAttributeSetItem {
     pub is_grouped_by: Option<bool>,
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
+}
+#[cfg(feature = "builders")]
+impl ProductAttributeSetItem {
+    /// Returns a `ProductAttributeSetItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field: impl Into<String>, sequence: i32) -> Self {
+        Self {
+            field: field.into(),
+            is_grouped_by: None,
+            sequence,
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `isGroupedBy`.
+    #[must_use]
+    pub fn with_is_grouped_by(mut self, is_grouped_by: bool) -> Self {
+        self.is_grouped_by = Some(is_grouped_by);
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
 }
 /// The descriptor of [`ProductAttributeSetItem`].
 pub(crate) static PRODUCT_ATTRIBUTE_SET_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -411,6 +489,102 @@ pub struct RegisteredExternalService {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl RegisteredExternalService {
+    /// Returns a `RegisteredExternalService` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        external_service_provider: impl Into<String>,
+        external_service_provider_type: RegistryProviderType,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            config_url: None,
+            description: None,
+            documentation_url: None,
+            extension_point_name: None,
+            external_service_provider: external_service_provider.into(),
+            external_service_provider_type,
+            icon_uri: None,
+            is_application: None,
+            is_protected: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `configUrl`.
+    #[must_use]
+    pub fn with_config_url(mut self, config_url: impl Into<String>) -> Self {
+        self.config_url = Some(config_url.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `documentationUrl`.
+    #[must_use]
+    pub fn with_documentation_url(mut self, documentation_url: impl Into<String>) -> Self {
+        self.documentation_url = Some(documentation_url.into());
+        self
+    }
+    /// Sets `extensionPointName`.
+    #[must_use]
+    pub fn with_extension_point_name(mut self, extension_point_name: ExtensionPointName) -> Self {
+        self.extension_point_name = Some(extension_point_name);
+        self
+    }
+    /// Sets `externalServiceProvider`.
+    #[must_use]
+    pub fn with_external_service_provider(
+        mut self,
+        external_service_provider: impl Into<String>,
+    ) -> Self {
+        self.external_service_provider = external_service_provider.into();
+        self
+    }
+    /// Sets `externalServiceProviderType`.
+    #[must_use]
+    pub fn with_external_service_provider_type(
+        mut self,
+        external_service_provider_type: RegistryProviderType,
+    ) -> Self {
+        self.external_service_provider_type = external_service_provider_type;
+        self
+    }
+    /// Sets `iconUri`.
+    #[must_use]
+    pub fn with_icon_uri(mut self, icon_uri: impl Into<String>) -> Self {
+        self.icon_uri = Some(icon_uri.into());
+        self
+    }
+    /// Sets `isApplication`.
+    #[must_use]
+    pub fn with_is_application(mut self, is_application: bool) -> Self {
+        self.is_application = Some(is_application);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`RegisteredExternalService`].
 pub(crate) static REGISTERED_EXTERNAL_SERVICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

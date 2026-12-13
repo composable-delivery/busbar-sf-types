@@ -105,6 +105,165 @@ pub struct SearchCriteriaConfiguration {
     )]
     pub sorting_criteria_fieldset: Option<crate::metadata::objects::FieldSet>,
 }
+#[cfg(feature = "builders")]
+impl SearchCriteriaConfiguration {
+    /// Returns a `SearchCriteriaConfiguration` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, searchable_object: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            action_list: None,
+            additional_search_criteria: None,
+            aggr_criteria_fieldset: None,
+            configuration_type: None,
+            description: None,
+            distance_criteria: None,
+            filter_type: None,
+            is_active: None,
+            is_single_field_sort: None,
+            master_label: master_label.into(),
+            result_display_format: None,
+            result_fieldset: None,
+            result_flex_card: None,
+            search_criteria_fieldset: None,
+            searchable_obj_data_sync_info: None,
+            searchable_object: searchable_object.into(),
+            sorting_criteria_fieldset: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `actionList`.
+    #[must_use]
+    pub fn with_action_list(mut self, action_list: impl Into<String>) -> Self {
+        self.action_list = Some(action_list.into());
+        self
+    }
+    /// Sets `additionalSearchCriteria`.
+    #[must_use]
+    pub fn with_additional_search_criteria(
+        mut self,
+        additional_search_criteria: impl Into<String>,
+    ) -> Self {
+        self.additional_search_criteria = Some(additional_search_criteria.into());
+        self
+    }
+    /// Sets `aggrCriteriaFieldset`.
+    #[must_use]
+    pub fn with_aggr_criteria_fieldset(
+        mut self,
+        aggr_criteria_fieldset: crate::metadata::objects::FieldSet,
+    ) -> Self {
+        self.aggr_criteria_fieldset = Some(aggr_criteria_fieldset);
+        self
+    }
+    /// Sets `configurationType`.
+    #[must_use]
+    pub fn with_configuration_type(
+        mut self,
+        configuration_type: SearchCriteriaConfigurationConfigurationType,
+    ) -> Self {
+        self.configuration_type = Some(configuration_type);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `distanceCriteria`.
+    #[must_use]
+    pub fn with_distance_criteria(mut self, distance_criteria: impl Into<String>) -> Self {
+        self.distance_criteria = Some(distance_criteria.into());
+        self
+    }
+    /// Sets `filterType`.
+    #[must_use]
+    pub fn with_filter_type(mut self, filter_type: SearchCriteriaConfigurationFilterType) -> Self {
+        self.filter_type = Some(filter_type);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isSingleFieldSort`.
+    #[must_use]
+    pub fn with_is_single_field_sort(mut self, is_single_field_sort: bool) -> Self {
+        self.is_single_field_sort = Some(is_single_field_sort);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `resultDisplayFormat`.
+    #[must_use]
+    pub fn with_result_display_format(
+        mut self,
+        result_display_format: SearchCriteriaConfigurationResultDisplayFormat,
+    ) -> Self {
+        self.result_display_format = Some(result_display_format);
+        self
+    }
+    /// Sets `resultFieldset`.
+    #[must_use]
+    pub fn with_result_fieldset(
+        mut self,
+        result_fieldset: crate::metadata::objects::FieldSet,
+    ) -> Self {
+        self.result_fieldset = Some(result_fieldset);
+        self
+    }
+    /// Sets `resultFlexCard`.
+    #[must_use]
+    pub fn with_result_flex_card(mut self, result_flex_card: impl Into<String>) -> Self {
+        self.result_flex_card = Some(result_flex_card.into());
+        self
+    }
+    /// Sets `searchCriteriaFieldset`.
+    #[must_use]
+    pub fn with_search_criteria_fieldset(
+        mut self,
+        search_criteria_fieldset: crate::metadata::objects::FieldSet,
+    ) -> Self {
+        self.search_criteria_fieldset = Some(search_criteria_fieldset);
+        self
+    }
+    /// Sets `searchableObjDataSyncInfo`.
+    #[must_use]
+    pub fn with_searchable_obj_data_sync_info(
+        mut self,
+        searchable_obj_data_sync_info: impl Into<String>,
+    ) -> Self {
+        self.searchable_obj_data_sync_info = Some(searchable_obj_data_sync_info.into());
+        self
+    }
+    /// Sets `searchableObject`.
+    #[must_use]
+    pub fn with_searchable_object(mut self, searchable_object: impl Into<String>) -> Self {
+        self.searchable_object = searchable_object.into();
+        self
+    }
+    /// Sets `sortingCriteriaFieldset`.
+    #[must_use]
+    pub fn with_sorting_criteria_fieldset(
+        mut self,
+        sorting_criteria_fieldset: crate::metadata::objects::FieldSet,
+    ) -> Self {
+        self.sorting_criteria_fieldset = Some(sorting_criteria_fieldset);
+        self
+    }
+}
 /// The descriptor of [`SearchCriteriaConfiguration`].
 pub(crate) static SEARCH_CRITERIA_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -541,6 +700,79 @@ pub struct SearchCustomization {
     #[serde(rename = "selectedProfile", default)]
     pub selected_profile: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl SearchCustomization {
+    /// Returns a `SearchCustomization` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(channel: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            channel: channel.into(),
+            master_label: master_label.into(),
+            object_override: Vec::new(),
+            object_to_always_search: Vec::new(),
+            selected_object: Vec::new(),
+            selected_profile: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `channel`.
+    #[must_use]
+    pub fn with_channel(mut self, channel: impl Into<String>) -> Self {
+        self.channel = channel.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `objectOverride`.
+    #[must_use]
+    pub fn with_object_override(
+        mut self,
+        object_override: impl IntoIterator<Item = SearchCustomizationObjectOverride>,
+    ) -> Self {
+        self.object_override.extend(object_override);
+        self
+    }
+    /// Adds to `objectToAlwaysSearch`.
+    #[must_use]
+    pub fn with_object_to_always_search(
+        mut self,
+        object_to_always_search: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.object_to_always_search
+            .extend(object_to_always_search.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `selectedObject`.
+    #[must_use]
+    pub fn with_selected_object(
+        mut self,
+        selected_object: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.selected_object
+            .extend(selected_object.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `selectedProfile`.
+    #[must_use]
+    pub fn with_selected_profile(
+        mut self,
+        selected_profile: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.selected_profile
+            .extend(selected_profile.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`SearchCustomization`].
 pub(crate) static SEARCH_CUSTOMIZATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -652,6 +884,29 @@ pub struct SearchCustomizationExplicitFilter {
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
+#[cfg(feature = "builders")]
+impl SearchCustomizationExplicitFilter {
+    /// Returns a `SearchCustomizationExplicitFilter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: impl Into<String>) -> Self {
+        Self {
+            field_path: None,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `fieldPath`.
+    #[must_use]
+    pub fn with_field_path(mut self, field_path: impl Into<String>) -> Self {
+        self.field_path = Some(field_path.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+}
 /// The descriptor of [`SearchCustomizationExplicitFilter`].
 pub(crate) static SEARCH_CUSTOMIZATION_EXPLICIT_FILTER_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -696,6 +951,29 @@ pub struct SearchCustomizationFieldOverride {
     pub field_api_name: String,
     #[serde(rename = "searchable", default)]
     pub searchable: bool,
+}
+#[cfg(feature = "builders")]
+impl SearchCustomizationFieldOverride {
+    /// Returns a `SearchCustomizationFieldOverride` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(field_api_name: impl Into<String>) -> Self {
+        Self {
+            field_api_name: field_api_name.into(),
+            searchable: false,
+        }
+    }
+    /// Sets `fieldApiName`.
+    #[must_use]
+    pub fn with_field_api_name(mut self, field_api_name: impl Into<String>) -> Self {
+        self.field_api_name = field_api_name.into();
+        self
+    }
+    /// Sets `searchable`.
+    #[must_use]
+    pub fn with_searchable(mut self, searchable: bool) -> Self {
+        self.searchable = searchable;
+        self
+    }
 }
 /// The descriptor of [`SearchCustomizationFieldOverride`].
 pub(crate) static SEARCH_CUSTOMIZATION_FIELD_OVERRIDE_DESCRIPTOR:
@@ -752,6 +1030,56 @@ pub struct SearchCustomizationObjectOverride {
         skip_serializing_if = "Option::is_none"
     )]
     pub searchable: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SearchCustomizationObjectOverride {
+    /// Returns a `SearchCustomizationObjectOverride` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(object_api_name: impl Into<String>) -> Self {
+        Self {
+            explicit_filter: Vec::new(),
+            field_override: Vec::new(),
+            object_api_name: object_api_name.into(),
+            rule: Vec::new(),
+            searchable: None,
+        }
+    }
+    /// Adds to `explicitFilter`.
+    #[must_use]
+    pub fn with_explicit_filter(
+        mut self,
+        explicit_filter: impl IntoIterator<Item = SearchCustomizationExplicitFilter>,
+    ) -> Self {
+        self.explicit_filter.extend(explicit_filter);
+        self
+    }
+    /// Adds to `fieldOverride`.
+    #[must_use]
+    pub fn with_field_override(
+        mut self,
+        field_override: impl IntoIterator<Item = SearchCustomizationFieldOverride>,
+    ) -> Self {
+        self.field_override.extend(field_override);
+        self
+    }
+    /// Sets `objectApiName`.
+    #[must_use]
+    pub fn with_object_api_name(mut self, object_api_name: impl Into<String>) -> Self {
+        self.object_api_name = object_api_name.into();
+        self
+    }
+    /// Adds to `rule`.
+    #[must_use]
+    pub fn with_rule(mut self, rule: impl IntoIterator<Item = SearchCustomizationRule>) -> Self {
+        self.rule.extend(rule);
+        self
+    }
+    /// Sets `searchable`.
+    #[must_use]
+    pub fn with_searchable(mut self, searchable: bool) -> Self {
+        self.searchable = Some(searchable);
+        self
+    }
 }
 /// The descriptor of [`SearchCustomizationObjectOverride`].
 pub(crate) static SEARCH_CUSTOMIZATION_OBJECT_OVERRIDE_DESCRIPTOR:
@@ -833,6 +1161,39 @@ pub struct SearchCustomizationRule {
     #[serde(rename = "ruleValue", default)]
     pub rule_value: Vec<SearchCustomizationRuleValue>,
 }
+#[cfg(feature = "builders")]
+impl SearchCustomizationRule {
+    /// Returns a `SearchCustomizationRule` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(field_api_name: impl Into<String>, operator: impl Into<String>) -> Self {
+        Self {
+            field_api_name: field_api_name.into(),
+            operator: operator.into(),
+            rule_value: Vec::new(),
+        }
+    }
+    /// Sets `fieldApiName`.
+    #[must_use]
+    pub fn with_field_api_name(mut self, field_api_name: impl Into<String>) -> Self {
+        self.field_api_name = field_api_name.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: impl Into<String>) -> Self {
+        self.operator = operator.into();
+        self
+    }
+    /// Adds to `ruleValue`.
+    #[must_use]
+    pub fn with_rule_value(
+        mut self,
+        rule_value: impl IntoIterator<Item = SearchCustomizationRuleValue>,
+    ) -> Self {
+        self.rule_value.extend(rule_value);
+        self
+    }
+}
 /// The descriptor of [`SearchCustomizationRule`].
 pub(crate) static SEARCH_CUSTOMIZATION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -897,6 +1258,32 @@ pub struct SearchCustomizationRuleValue {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl SearchCustomizationRuleValue {
+    /// Returns a `SearchCustomizationRuleValue` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(value: impl Into<String>) -> Self {
+        Self {
+            target_object_api_name: None,
+            value: value.into(),
+        }
+    }
+    /// Sets `targetObjectApiName`.
+    #[must_use]
+    pub fn with_target_object_api_name(
+        mut self,
+        target_object_api_name: impl Into<String>,
+    ) -> Self {
+        self.target_object_api_name = Some(target_object_api_name.into());
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`SearchCustomizationRuleValue`].
 pub(crate) static SEARCH_CUSTOMIZATION_RULE_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -957,6 +1344,36 @@ pub struct SearchOrgWideFieldConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_secure: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SearchOrgWideFieldConfig {
+    /// Returns a `SearchOrgWideFieldConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field_reference: impl Into<String>) -> Self {
+        Self {
+            field_reference: field_reference.into(),
+            is_searchable: None,
+            is_secure: None,
+        }
+    }
+    /// Sets `fieldReference`.
+    #[must_use]
+    pub fn with_field_reference(mut self, field_reference: impl Into<String>) -> Self {
+        self.field_reference = field_reference.into();
+        self
+    }
+    /// Sets `isSearchable`.
+    #[must_use]
+    pub fn with_is_searchable(mut self, is_searchable: bool) -> Self {
+        self.is_searchable = Some(is_searchable);
+        self
+    }
+    /// Sets `isSecure`.
+    #[must_use]
+    pub fn with_is_secure(mut self, is_secure: bool) -> Self {
+        self.is_secure = Some(is_secure);
+        self
+    }
 }
 /// The descriptor of [`SearchOrgWideFieldConfig`].
 pub(crate) static SEARCH_ORG_WIDE_FIELD_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1024,6 +1441,47 @@ pub struct SearchOrgWideObjectConfig {
     pub object_reference: String,
     #[serde(rename = "searchOrgWideFieldConfig", default)]
     pub search_org_wide_field_config: Vec<SearchOrgWideFieldConfig>,
+}
+#[cfg(feature = "builders")]
+impl SearchOrgWideObjectConfig {
+    /// Returns a `SearchOrgWideObjectConfig` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, object_reference: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            master_label: master_label.into(),
+            object_reference: object_reference.into(),
+            search_org_wide_field_config: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `objectReference`.
+    #[must_use]
+    pub fn with_object_reference(mut self, object_reference: impl Into<String>) -> Self {
+        self.object_reference = object_reference.into();
+        self
+    }
+    /// Adds to `searchOrgWideFieldConfig`.
+    #[must_use]
+    pub fn with_search_org_wide_field_config(
+        mut self,
+        search_org_wide_field_config: impl IntoIterator<Item = SearchOrgWideFieldConfig>,
+    ) -> Self {
+        self.search_org_wide_field_config
+            .extend(search_org_wide_field_config);
+        self
+    }
 }
 /// The descriptor of [`SearchOrgWideObjectConfig`].
 pub(crate) static SEARCH_ORG_WIDE_OBJECT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1135,6 +1593,89 @@ pub struct SearchResultActionConfig {
     pub is_ai_action: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl SearchResultActionConfig {
+    /// Returns a `SearchResultActionConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        action_reference: impl Into<String>,
+        action_scope: SearchResultActionScope,
+        action_type: SearchResultActionType,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            action_reference: action_reference.into(),
+            action_scope,
+            action_type,
+            action_visibility: None,
+            agent_confirmation_message: None,
+            description: None,
+            is_ai_action: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `actionReference`.
+    #[must_use]
+    pub fn with_action_reference(mut self, action_reference: impl Into<String>) -> Self {
+        self.action_reference = action_reference.into();
+        self
+    }
+    /// Sets `actionScope`.
+    #[must_use]
+    pub fn with_action_scope(mut self, action_scope: SearchResultActionScope) -> Self {
+        self.action_scope = action_scope;
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: SearchResultActionType) -> Self {
+        self.action_type = action_type;
+        self
+    }
+    /// Sets `actionVisibility`.
+    #[must_use]
+    pub fn with_action_visibility(
+        mut self,
+        action_visibility: SearchResultActionVisibility,
+    ) -> Self {
+        self.action_visibility = Some(action_visibility);
+        self
+    }
+    /// Sets `agentConfirmationMessage`.
+    #[must_use]
+    pub fn with_agent_confirmation_message(
+        mut self,
+        agent_confirmation_message: impl Into<String>,
+    ) -> Self {
+        self.agent_confirmation_message = Some(agent_confirmation_message.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isAiAction`.
+    #[must_use]
+    pub fn with_is_ai_action(mut self, is_ai_action: bool) -> Self {
+        self.is_ai_action = Some(is_ai_action);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`SearchResultActionConfig`].
 pub(crate) static SEARCH_RESULT_ACTION_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1531,6 +2072,128 @@ pub struct SearchableObjDataSyncInfo {
     )]
     pub type_ahead_mappings: Option<Vec<crate::common::ObjectMapping>>,
 }
+#[cfg(feature = "builders")]
+impl SearchableObjDataSyncInfo {
+    /// Returns a `SearchableObjDataSyncInfo` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, searchable_object: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            data_sync_active: None,
+            data_sync_job: None,
+            description: None,
+            display_field_set: None,
+            last_data_sync_run_date: None,
+            lookup_mappings: None,
+            master_label: master_label.into(),
+            parsing_field_set: None,
+            picklist_mappings: None,
+            schedule_frequency_in_hours: None,
+            searchable_object: searchable_object.into(),
+            type_ahead_mappings: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dataSyncActive`.
+    #[must_use]
+    pub fn with_data_sync_active(mut self, data_sync_active: bool) -> Self {
+        self.data_sync_active = Some(data_sync_active);
+        self
+    }
+    /// Sets `dataSyncJob`.
+    #[must_use]
+    pub fn with_data_sync_job(mut self, data_sync_job: impl Into<String>) -> Self {
+        self.data_sync_job = Some(data_sync_job.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `displayFieldSet`.
+    #[must_use]
+    pub fn with_display_field_set(
+        mut self,
+        display_field_set: crate::metadata::objects::FieldSet,
+    ) -> Self {
+        self.display_field_set = Some(display_field_set);
+        self
+    }
+    /// Sets `lastDataSyncRunDate`.
+    #[must_use]
+    pub fn with_last_data_sync_run_date(
+        mut self,
+        last_data_sync_run_date: impl Into<String>,
+    ) -> Self {
+        self.last_data_sync_run_date = Some(last_data_sync_run_date.into());
+        self
+    }
+    /// Sets `lookupMappings`.
+    #[must_use]
+    pub fn with_lookup_mappings(mut self, lookup_mappings: crate::common::ObjectMapping) -> Self {
+        self.lookup_mappings = Some(lookup_mappings);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `parsingFieldSet`.
+    #[must_use]
+    pub fn with_parsing_field_set(
+        mut self,
+        parsing_field_set: crate::metadata::objects::FieldSet,
+    ) -> Self {
+        self.parsing_field_set = Some(parsing_field_set);
+        self
+    }
+    /// Adds to `picklistMappings`.
+    #[must_use]
+    pub fn with_picklist_mappings(
+        mut self,
+        picklist_mappings: impl IntoIterator<Item = crate::common::ObjectMapping>,
+    ) -> Self {
+        self.picklist_mappings
+            .get_or_insert_with(Vec::new)
+            .extend(picklist_mappings);
+        self
+    }
+    /// Sets `scheduleFrequencyInHours`.
+    #[must_use]
+    pub fn with_schedule_frequency_in_hours(
+        mut self,
+        schedule_frequency_in_hours: impl Into<String>,
+    ) -> Self {
+        self.schedule_frequency_in_hours = Some(schedule_frequency_in_hours.into());
+        self
+    }
+    /// Sets `searchableObject`.
+    #[must_use]
+    pub fn with_searchable_object(mut self, searchable_object: impl Into<String>) -> Self {
+        self.searchable_object = searchable_object.into();
+        self
+    }
+    /// Adds to `typeAheadMappings`.
+    #[must_use]
+    pub fn with_type_ahead_mappings(
+        mut self,
+        type_ahead_mappings: impl IntoIterator<Item = crate::common::ObjectMapping>,
+    ) -> Self {
+        self.type_ahead_mappings
+            .get_or_insert_with(Vec::new)
+            .extend(type_ahead_mappings);
+        self
+    }
+}
 /// The descriptor of [`SearchableObjDataSyncInfo`].
 pub(crate) static SEARCHABLE_OBJ_DATA_SYNC_INFO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1720,6 +2383,46 @@ pub struct SynonymDictionary {
     pub is_protected: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl SynonymDictionary {
+    /// Returns a `SynonymDictionary` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            groups: Vec::new(),
+            is_protected: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `groups`.
+    #[must_use]
+    pub fn with_groups(
+        mut self,
+        groups: impl IntoIterator<Item = crate::common::SynonymGroup>,
+    ) -> Self {
+        self.groups.extend(groups);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`SynonymDictionary`].
 pub(crate) static SYNONYM_DICTIONARY_DESCRIPTOR: crate::descriptor::TypeDescriptor =

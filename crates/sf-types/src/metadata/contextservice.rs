@@ -20,6 +20,48 @@ pub struct ContextAttrHydrationDetail {
     #[serde(rename = "queryAttribute", default)]
     pub query_attribute: String,
 }
+#[cfg(feature = "builders")]
+impl ContextAttrHydrationDetail {
+    /// Returns a `ContextAttrHydrationDetail` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(object_name: impl Into<String>, query_attribute: impl Into<String>) -> Self {
+        Self {
+            context_attr_hydration_details: None,
+            inherited_from: None,
+            object_name: object_name.into(),
+            query_attribute: query_attribute.into(),
+        }
+    }
+    /// Adds to `contextAttrHydrationDetails`.
+    #[must_use]
+    pub fn with_context_attr_hydration_details(
+        mut self,
+        context_attr_hydration_details: impl IntoIterator<Item = ContextAttrHydrationDetail>,
+    ) -> Self {
+        self.context_attr_hydration_details
+            .get_or_insert_with(Vec::new)
+            .extend(context_attr_hydration_details);
+        self
+    }
+    /// Sets `inheritedFrom`.
+    #[must_use]
+    pub fn with_inherited_from(mut self, inherited_from: impl Into<String>) -> Self {
+        self.inherited_from = Some(inherited_from.into());
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = object_name.into();
+        self
+    }
+    /// Sets `queryAttribute`.
+    #[must_use]
+    pub fn with_query_attribute(mut self, query_attribute: impl Into<String>) -> Self {
+        self.query_attribute = query_attribute.into();
+        self
+    }
+}
 /// The descriptor of [`ContextAttrHydrationDetail`].
 pub(crate) static CONTEXT_ATTR_HYDRATION_DETAIL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -153,6 +195,112 @@ pub struct ContextAttribute {
         skip_serializing_if = "Option::is_none"
     )]
     pub value: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ContextAttribute {
+    /// Returns a `ContextAttribute` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_type: ContextAttributeDataType,
+        field_type: ContextAttributeFieldType,
+        title: impl Into<String>,
+    ) -> Self {
+        Self {
+            context_tags: None,
+            custom_mapping_allowed: None,
+            data_type,
+            description: None,
+            display_name: None,
+            domain_set: None,
+            field_type,
+            inherited_from: None,
+            key: None,
+            localization_disabled: None,
+            title: title.into(),
+            transient: None,
+            value: None,
+        }
+    }
+    /// Adds to `contextTags`.
+    #[must_use]
+    pub fn with_context_tags(mut self, context_tags: impl IntoIterator<Item = ContextTag>) -> Self {
+        self.context_tags
+            .get_or_insert_with(Vec::new)
+            .extend(context_tags);
+        self
+    }
+    /// Sets `customMappingAllowed`.
+    #[must_use]
+    pub fn with_custom_mapping_allowed(mut self, custom_mapping_allowed: bool) -> Self {
+        self.custom_mapping_allowed = Some(custom_mapping_allowed);
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: ContextAttributeDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = Some(display_name.into());
+        self
+    }
+    /// Sets `domainSet`.
+    #[must_use]
+    pub fn with_domain_set(mut self, domain_set: impl Into<String>) -> Self {
+        self.domain_set = Some(domain_set.into());
+        self
+    }
+    /// Sets `fieldType`.
+    #[must_use]
+    pub fn with_field_type(mut self, field_type: ContextAttributeFieldType) -> Self {
+        self.field_type = field_type;
+        self
+    }
+    /// Sets `inheritedFrom`.
+    #[must_use]
+    pub fn with_inherited_from(mut self, inherited_from: impl Into<String>) -> Self {
+        self.inherited_from = Some(inherited_from.into());
+        self
+    }
+    /// Sets `key`.
+    #[must_use]
+    pub fn with_key(mut self, key: bool) -> Self {
+        self.key = Some(key);
+        self
+    }
+    /// Sets `localizationDisabled`.
+    #[must_use]
+    pub fn with_localization_disabled(mut self, localization_disabled: bool) -> Self {
+        self.localization_disabled = Some(localization_disabled);
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = title.into();
+        self
+    }
+    /// Sets `transient`.
+    #[must_use]
+    pub fn with_transient(mut self, transient: bool) -> Self {
+        self.transient = Some(transient);
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: bool) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`ContextAttribute`].
 pub(crate) static CONTEXT_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -515,6 +663,63 @@ pub struct ContextAttributeMapping {
     )]
     pub inherited_from: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ContextAttributeMapping {
+    /// Returns a `ContextAttributeMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(context_input_attribute_name: impl Into<String>) -> Self {
+        Self {
+            context_attr_hydration_details: None,
+            context_attribute: None,
+            context_input_attribute_name: context_input_attribute_name.into(),
+            ctx_attr_hydration_ctxs: None,
+            inherited_from: None,
+        }
+    }
+    /// Adds to `contextAttrHydrationDetails`.
+    #[must_use]
+    pub fn with_context_attr_hydration_details(
+        mut self,
+        context_attr_hydration_details: impl IntoIterator<Item = ContextAttrHydrationDetail>,
+    ) -> Self {
+        self.context_attr_hydration_details
+            .get_or_insert_with(Vec::new)
+            .extend(context_attr_hydration_details);
+        self
+    }
+    /// Sets `contextAttribute`.
+    #[must_use]
+    pub fn with_context_attribute(mut self, context_attribute: impl Into<String>) -> Self {
+        self.context_attribute = Some(context_attribute.into());
+        self
+    }
+    /// Sets `contextInputAttributeName`.
+    #[must_use]
+    pub fn with_context_input_attribute_name(
+        mut self,
+        context_input_attribute_name: impl Into<String>,
+    ) -> Self {
+        self.context_input_attribute_name = context_input_attribute_name.into();
+        self
+    }
+    /// Adds to `ctxAttrHydrationCtxs`.
+    #[must_use]
+    pub fn with_ctx_attr_hydration_ctxs(
+        mut self,
+        ctx_attr_hydration_ctxs: impl IntoIterator<Item = CtxAttrHydrationCtx>,
+    ) -> Self {
+        self.ctx_attr_hydration_ctxs
+            .get_or_insert_with(Vec::new)
+            .extend(ctx_attr_hydration_ctxs);
+        self
+    }
+    /// Sets `inheritedFrom`.
+    #[must_use]
+    pub fn with_inherited_from(mut self, inherited_from: impl Into<String>) -> Self {
+        self.inherited_from = Some(inherited_from.into());
+        self
+    }
+}
 /// The descriptor of [`ContextAttributeMapping`].
 pub(crate) static CONTEXT_ATTRIBUTE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -684,6 +889,140 @@ pub struct ContextDefinition {
     pub release_version: Option<String>,
     #[serde(rename = "title", default)]
     pub title: String,
+}
+#[cfg(feature = "builders")]
+impl ContextDefinition {
+    /// Returns a `ContextDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, title: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            can_be_reference_definition: None,
+            cloned_from: None,
+            context_definition_references: None,
+            context_definition_versions: None,
+            context_ttl: None,
+            description: None,
+            display_name: None,
+            has_system_tags: None,
+            inherited_from: None,
+            inherited_from_version: None,
+            is_protected: None,
+            is_transformation_enabled: None,
+            master_label: master_label.into(),
+            release_version: None,
+            title: title.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `canBeReferenceDefinition`.
+    #[must_use]
+    pub fn with_can_be_reference_definition(mut self, can_be_reference_definition: bool) -> Self {
+        self.can_be_reference_definition = Some(can_be_reference_definition);
+        self
+    }
+    /// Sets `clonedFrom`.
+    #[must_use]
+    pub fn with_cloned_from(mut self, cloned_from: impl Into<String>) -> Self {
+        self.cloned_from = Some(cloned_from.into());
+        self
+    }
+    /// Adds to `contextDefinitionReferences`.
+    #[must_use]
+    pub fn with_context_definition_references(
+        mut self,
+        context_definition_references: impl IntoIterator<Item = ContextDefinitionReference>,
+    ) -> Self {
+        self.context_definition_references
+            .get_or_insert_with(Vec::new)
+            .extend(context_definition_references);
+        self
+    }
+    /// Adds to `contextDefinitionVersions`.
+    #[must_use]
+    pub fn with_context_definition_versions(
+        mut self,
+        context_definition_versions: impl IntoIterator<Item = ContextDefinitionVersion>,
+    ) -> Self {
+        self.context_definition_versions
+            .get_or_insert_with(Vec::new)
+            .extend(context_definition_versions);
+        self
+    }
+    /// Sets `contextTtl`.
+    #[must_use]
+    pub fn with_context_ttl(mut self, context_ttl: i32) -> Self {
+        self.context_ttl = Some(context_ttl);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = Some(display_name.into());
+        self
+    }
+    /// Sets `hasSystemTags`.
+    #[must_use]
+    pub fn with_has_system_tags(mut self, has_system_tags: bool) -> Self {
+        self.has_system_tags = Some(has_system_tags);
+        self
+    }
+    /// Sets `inheritedFrom`.
+    #[must_use]
+    pub fn with_inherited_from(mut self, inherited_from: impl Into<String>) -> Self {
+        self.inherited_from = Some(inherited_from.into());
+        self
+    }
+    /// Sets `inheritedFromVersion`.
+    #[must_use]
+    pub fn with_inherited_from_version(
+        mut self,
+        inherited_from_version: impl Into<String>,
+    ) -> Self {
+        self.inherited_from_version = Some(inherited_from_version.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `isTransformationEnabled`.
+    #[must_use]
+    pub fn with_is_transformation_enabled(mut self, is_transformation_enabled: bool) -> Self {
+        self.is_transformation_enabled = Some(is_transformation_enabled);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `releaseVersion`.
+    #[must_use]
+    pub fn with_release_version(mut self, release_version: impl Into<String>) -> Self {
+        self.release_version = Some(release_version.into());
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = title.into();
+        self
+    }
 }
 /// The descriptor of [`ContextDefinition`].
 pub(crate) static CONTEXT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -911,6 +1250,50 @@ pub struct ContextDefinitionFilter {
     )]
     pub inherited_from: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ContextDefinitionFilter {
+    /// Returns a `ContextDefinitionFilter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(filter_api_name: impl Into<String>, filters_per_node: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            filter_api_name: filter_api_name.into(),
+            filter_name: None,
+            filters_per_node: filters_per_node.into(),
+            inherited_from: None,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `filterApiName`.
+    #[must_use]
+    pub fn with_filter_api_name(mut self, filter_api_name: impl Into<String>) -> Self {
+        self.filter_api_name = filter_api_name.into();
+        self
+    }
+    /// Sets `filterName`.
+    #[must_use]
+    pub fn with_filter_name(mut self, filter_name: impl Into<String>) -> Self {
+        self.filter_name = Some(filter_name.into());
+        self
+    }
+    /// Sets `filtersPerNode`.
+    #[must_use]
+    pub fn with_filters_per_node(mut self, filters_per_node: impl Into<String>) -> Self {
+        self.filters_per_node = filters_per_node.into();
+        self
+    }
+    /// Sets `inheritedFrom`.
+    #[must_use]
+    pub fn with_inherited_from(mut self, inherited_from: impl Into<String>) -> Self {
+        self.inherited_from = Some(inherited_from.into());
+        self
+    }
+}
 /// The descriptor of [`ContextDefinitionFilter`].
 pub(crate) static CONTEXT_DEFINITION_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -997,6 +1380,32 @@ pub struct ContextDefinitionReference {
     #[serde(rename = "referenceContextDefinition", default)]
     pub reference_context_definition: String,
 }
+#[cfg(feature = "builders")]
+impl ContextDefinitionReference {
+    /// Returns a `ContextDefinitionReference` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(reference_context_definition: impl Into<String>) -> Self {
+        Self {
+            inherited_from: None,
+            reference_context_definition: reference_context_definition.into(),
+        }
+    }
+    /// Sets `inheritedFrom`.
+    #[must_use]
+    pub fn with_inherited_from(mut self, inherited_from: impl Into<String>) -> Self {
+        self.inherited_from = Some(inherited_from.into());
+        self
+    }
+    /// Sets `referenceContextDefinition`.
+    #[must_use]
+    pub fn with_reference_context_definition(
+        mut self,
+        reference_context_definition: impl Into<String>,
+    ) -> Self {
+        self.reference_context_definition = reference_context_definition.into();
+        self
+    }
+}
 /// The descriptor of [`ContextDefinitionReference`].
 pub(crate) static CONTEXT_DEFINITION_REFERENCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1051,6 +1460,36 @@ pub struct ContextDefinitionTfrm {
     pub source_transformation: String,
     #[serde(rename = "type")]
     pub r#type: ContextTfrmSourceType,
+}
+#[cfg(feature = "builders")]
+impl ContextDefinitionTfrm {
+    /// Returns a `ContextDefinitionTfrm` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(source_transformation: impl Into<String>, r#type: ContextTfrmSourceType) -> Self {
+        Self {
+            inherited_from: None,
+            source_transformation: source_transformation.into(),
+            r#type,
+        }
+    }
+    /// Sets `inheritedFrom`.
+    #[must_use]
+    pub fn with_inherited_from(mut self, inherited_from: impl Into<String>) -> Self {
+        self.inherited_from = Some(inherited_from.into());
+        self
+    }
+    /// Sets `sourceTransformation`.
+    #[must_use]
+    pub fn with_source_transformation(mut self, source_transformation: impl Into<String>) -> Self {
+        self.source_transformation = source_transformation.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ContextTfrmSourceType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`ContextDefinitionTfrm`].
 pub(crate) static CONTEXT_DEFINITION_TFRM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1156,6 +1595,111 @@ pub struct ContextDefinitionVersion {
     pub start_date: String,
     #[serde(rename = "versionNumber", default)]
     pub version_number: i32,
+}
+#[cfg(feature = "builders")]
+impl ContextDefinitionVersion {
+    /// Returns a `ContextDefinitionVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(start_date: impl Into<String>, version_number: i32) -> Self {
+        Self {
+            context_definition_filters: None,
+            context_definition_tfrms: None,
+            context_mappings: None,
+            context_nodes: None,
+            end_date: None,
+            external_service_registration_id: None,
+            inherited_apex_version: None,
+            is_active: None,
+            start_date: start_date.into(),
+            version_number,
+        }
+    }
+    /// Adds to `contextDefinitionFilters`.
+    #[must_use]
+    pub fn with_context_definition_filters(
+        mut self,
+        context_definition_filters: impl IntoIterator<Item = ContextDefinitionFilter>,
+    ) -> Self {
+        self.context_definition_filters
+            .get_or_insert_with(Vec::new)
+            .extend(context_definition_filters);
+        self
+    }
+    /// Adds to `contextDefinitionTfrms`.
+    #[must_use]
+    pub fn with_context_definition_tfrms(
+        mut self,
+        context_definition_tfrms: impl IntoIterator<Item = ContextDefinitionTfrm>,
+    ) -> Self {
+        self.context_definition_tfrms
+            .get_or_insert_with(Vec::new)
+            .extend(context_definition_tfrms);
+        self
+    }
+    /// Adds to `contextMappings`.
+    #[must_use]
+    pub fn with_context_mappings(
+        mut self,
+        context_mappings: impl IntoIterator<Item = ContextMapping>,
+    ) -> Self {
+        self.context_mappings
+            .get_or_insert_with(Vec::new)
+            .extend(context_mappings);
+        self
+    }
+    /// Adds to `contextNodes`.
+    #[must_use]
+    pub fn with_context_nodes(
+        mut self,
+        context_nodes: impl IntoIterator<Item = ContextNode>,
+    ) -> Self {
+        self.context_nodes
+            .get_or_insert_with(Vec::new)
+            .extend(context_nodes);
+        self
+    }
+    /// Sets `endDate`.
+    #[must_use]
+    pub fn with_end_date(mut self, end_date: impl Into<String>) -> Self {
+        self.end_date = Some(end_date.into());
+        self
+    }
+    /// Sets `externalServiceRegistrationId`.
+    #[must_use]
+    pub fn with_external_service_registration_id(
+        mut self,
+        external_service_registration_id: impl Into<String>,
+    ) -> Self {
+        self.external_service_registration_id = Some(external_service_registration_id.into());
+        self
+    }
+    /// Sets `inheritedApexVersion`.
+    #[must_use]
+    pub fn with_inherited_apex_version(
+        mut self,
+        inherited_apex_version: impl Into<String>,
+    ) -> Self {
+        self.inherited_apex_version = Some(inherited_apex_version.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: impl Into<String>) -> Self {
+        self.start_date = start_date.into();
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: i32) -> Self {
+        self.version_number = version_number;
+        self
+    }
 }
 /// The descriptor of [`ContextDefinitionVersion`].
 pub(crate) static CONTEXT_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1321,6 +1865,67 @@ pub struct ContextMapping {
     #[serde(rename = "title", default)]
     pub title: String,
 }
+#[cfg(feature = "builders")]
+impl ContextMapping {
+    /// Returns a `ContextMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(title: impl Into<String>) -> Self {
+        Self {
+            context_mapping_intents: None,
+            context_node_mappings: None,
+            default: None,
+            description: None,
+            inherited_from: None,
+            title: title.into(),
+        }
+    }
+    /// Adds to `contextMappingIntents`.
+    #[must_use]
+    pub fn with_context_mapping_intents(
+        mut self,
+        context_mapping_intents: impl IntoIterator<Item = ContextMappingIntent>,
+    ) -> Self {
+        self.context_mapping_intents
+            .get_or_insert_with(Vec::new)
+            .extend(context_mapping_intents);
+        self
+    }
+    /// Adds to `contextNodeMappings`.
+    #[must_use]
+    pub fn with_context_node_mappings(
+        mut self,
+        context_node_mappings: impl IntoIterator<Item = ContextNodeMapping>,
+    ) -> Self {
+        self.context_node_mappings
+            .get_or_insert_with(Vec::new)
+            .extend(context_node_mappings);
+        self
+    }
+    /// Sets `default`.
+    #[must_use]
+    pub fn with_default(mut self, default: bool) -> Self {
+        self.default = Some(default);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `inheritedFrom`.
+    #[must_use]
+    pub fn with_inherited_from(mut self, inherited_from: impl Into<String>) -> Self {
+        self.inherited_from = Some(inherited_from.into());
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = title.into();
+        self
+    }
+}
 /// The descriptor of [`ContextMapping`].
 pub(crate) static CONTEXT_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1433,6 +2038,57 @@ pub struct ContextMappingConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub usage_type: Option<ContextMappingConfigUsageType>,
+}
+#[cfg(feature = "builders")]
+impl ContextMappingConfig {
+    /// Returns a `ContextMappingConfig` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            active: false,
+            context_definition: None,
+            context_mapping: None,
+            master_label: master_label.into(),
+            usage_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `contextDefinition`.
+    #[must_use]
+    pub fn with_context_definition(mut self, context_definition: impl Into<String>) -> Self {
+        self.context_definition = Some(context_definition.into());
+        self
+    }
+    /// Sets `contextMapping`.
+    #[must_use]
+    pub fn with_context_mapping(mut self, context_mapping: impl Into<String>) -> Self {
+        self.context_mapping = Some(context_mapping.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: ContextMappingConfigUsageType) -> Self {
+        self.usage_type = Some(usage_type);
+        self
+    }
 }
 /// The descriptor of [`ContextMappingConfig`].
 pub(crate) static CONTEXT_MAPPING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1607,6 +2263,20 @@ pub struct ContextMappingIntent {
     #[serde(rename = "mappingIntent")]
     pub mapping_intent: ContextMappingIntentType,
 }
+#[cfg(feature = "builders")]
+impl ContextMappingIntent {
+    /// Returns a `ContextMappingIntent` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(mapping_intent: ContextMappingIntentType) -> Self {
+        Self { mapping_intent }
+    }
+    /// Sets `mappingIntent`.
+    #[must_use]
+    pub fn with_mapping_intent(mut self, mapping_intent: ContextMappingIntentType) -> Self {
+        self.mapping_intent = mapping_intent;
+        self
+    }
+}
 /// The descriptor of [`ContextMappingIntent`].
 pub(crate) static CONTEXT_MAPPING_INTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1760,6 +2430,90 @@ pub struct ContextNode {
     )]
     pub transposable: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ContextNode {
+    /// Returns a `ContextNode` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(title: impl Into<String>) -> Self {
+        Self {
+            canonical_node: None,
+            context_attributes: None,
+            context_node_attr_dictionaries: None,
+            context_tags: None,
+            custom_mapping_allowed: None,
+            display_name: None,
+            inherited_from: None,
+            title: title.into(),
+            transposable: None,
+        }
+    }
+    /// Sets `canonicalNode`.
+    #[must_use]
+    pub fn with_canonical_node(mut self, canonical_node: impl Into<String>) -> Self {
+        self.canonical_node = Some(canonical_node.into());
+        self
+    }
+    /// Adds to `contextAttributes`.
+    #[must_use]
+    pub fn with_context_attributes(
+        mut self,
+        context_attributes: impl IntoIterator<Item = ContextAttribute>,
+    ) -> Self {
+        self.context_attributes
+            .get_or_insert_with(Vec::new)
+            .extend(context_attributes);
+        self
+    }
+    /// Adds to `contextNodeAttrDictionaries`.
+    #[must_use]
+    pub fn with_context_node_attr_dictionaries(
+        mut self,
+        context_node_attr_dictionaries: impl IntoIterator<Item = ContextNodeAttrDictionary>,
+    ) -> Self {
+        self.context_node_attr_dictionaries
+            .get_or_insert_with(Vec::new)
+            .extend(context_node_attr_dictionaries);
+        self
+    }
+    /// Adds to `contextTags`.
+    #[must_use]
+    pub fn with_context_tags(mut self, context_tags: impl IntoIterator<Item = ContextTag>) -> Self {
+        self.context_tags
+            .get_or_insert_with(Vec::new)
+            .extend(context_tags);
+        self
+    }
+    /// Sets `customMappingAllowed`.
+    #[must_use]
+    pub fn with_custom_mapping_allowed(mut self, custom_mapping_allowed: bool) -> Self {
+        self.custom_mapping_allowed = Some(custom_mapping_allowed);
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = Some(display_name.into());
+        self
+    }
+    /// Sets `inheritedFrom`.
+    #[must_use]
+    pub fn with_inherited_from(mut self, inherited_from: impl Into<String>) -> Self {
+        self.inherited_from = Some(inherited_from.into());
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = title.into();
+        self
+    }
+    /// Sets `transposable`.
+    #[must_use]
+    pub fn with_transposable(mut self, transposable: bool) -> Self {
+        self.transposable = Some(transposable);
+        self
+    }
+}
 /// The descriptor of [`ContextNode`].
 pub(crate) static CONTEXT_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1885,6 +2639,38 @@ pub struct ContextNodeAttrDictionary {
     #[serde(rename = "contextNodeTagPrefix", default)]
     pub context_node_tag_prefix: String,
 }
+#[cfg(feature = "builders")]
+impl ContextNodeAttrDictionary {
+    /// Returns a `ContextNodeAttrDictionary` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        context_attr_dict_identifier: impl Into<String>,
+        context_node_tag_prefix: impl Into<String>,
+    ) -> Self {
+        Self {
+            context_attr_dict_identifier: context_attr_dict_identifier.into(),
+            context_node_tag_prefix: context_node_tag_prefix.into(),
+        }
+    }
+    /// Sets `contextAttrDictIdentifier`.
+    #[must_use]
+    pub fn with_context_attr_dict_identifier(
+        mut self,
+        context_attr_dict_identifier: impl Into<String>,
+    ) -> Self {
+        self.context_attr_dict_identifier = context_attr_dict_identifier.into();
+        self
+    }
+    /// Sets `contextNodeTagPrefix`.
+    #[must_use]
+    pub fn with_context_node_tag_prefix(
+        mut self,
+        context_node_tag_prefix: impl Into<String>,
+    ) -> Self {
+        self.context_node_tag_prefix = context_node_tag_prefix.into();
+        self
+    }
+}
 /// The descriptor of [`ContextNodeAttrDictionary`].
 pub(crate) static CONTEXT_NODE_ATTR_DICTIONARY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1967,6 +2753,69 @@ pub struct ContextNodeMapping {
     pub mapped_context_definition: Option<String>,
     #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
     pub object: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ContextNodeMapping {
+    /// Returns a `ContextNodeMapping` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `contextAttributeMappings`.
+    #[must_use]
+    pub fn with_context_attribute_mappings(
+        mut self,
+        context_attribute_mappings: impl IntoIterator<Item = ContextAttributeMapping>,
+    ) -> Self {
+        self.context_attribute_mappings
+            .get_or_insert_with(Vec::new)
+            .extend(context_attribute_mappings);
+        self
+    }
+    /// Sets `contextNode`.
+    #[must_use]
+    pub fn with_context_node(mut self, context_node: impl Into<String>) -> Self {
+        self.context_node = Some(context_node.into());
+        self
+    }
+    /// Adds to `contextNodeAttrDictionaries`.
+    #[must_use]
+    pub fn with_context_node_attr_dictionaries(
+        mut self,
+        context_node_attr_dictionaries: impl IntoIterator<Item = ContextNodeAttrDictionary>,
+    ) -> Self {
+        self.context_node_attr_dictionaries
+            .get_or_insert_with(Vec::new)
+            .extend(context_node_attr_dictionaries);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `inheritedFrom`.
+    #[must_use]
+    pub fn with_inherited_from(mut self, inherited_from: impl Into<String>) -> Self {
+        self.inherited_from = Some(inherited_from.into());
+        self
+    }
+    /// Sets `mappedContextDefinition`.
+    #[must_use]
+    pub fn with_mapped_context_definition(
+        mut self,
+        mapped_context_definition: impl Into<String>,
+    ) -> Self {
+        self.mapped_context_definition = Some(mapped_context_definition.into());
+        self
+    }
+    /// Sets `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: impl Into<String>) -> Self {
+        self.object = Some(object.into());
+        self
+    }
 }
 /// The descriptor of [`ContextNodeMapping`].
 pub(crate) static CONTEXT_NODE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2074,6 +2923,29 @@ pub struct ContextTag {
     pub inherited_from: Option<String>,
     #[serde(rename = "title", default)]
     pub title: String,
+}
+#[cfg(feature = "builders")]
+impl ContextTag {
+    /// Returns a `ContextTag` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(title: impl Into<String>) -> Self {
+        Self {
+            inherited_from: None,
+            title: title.into(),
+        }
+    }
+    /// Sets `inheritedFrom`.
+    #[must_use]
+    pub fn with_inherited_from(mut self, inherited_from: impl Into<String>) -> Self {
+        self.inherited_from = Some(inherited_from.into());
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = title.into();
+        self
+    }
 }
 /// The descriptor of [`ContextTag`].
 pub(crate) static CONTEXT_TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2186,6 +3058,32 @@ pub struct CtxAttrHydrationCtx {
     )]
     pub inherited_from: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl CtxAttrHydrationCtx {
+    /// Returns a `CtxAttrHydrationCtx` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(context_query_attribute: impl Into<String>) -> Self {
+        Self {
+            context_query_attribute: context_query_attribute.into(),
+            inherited_from: None,
+        }
+    }
+    /// Sets `contextQueryAttribute`.
+    #[must_use]
+    pub fn with_context_query_attribute(
+        mut self,
+        context_query_attribute: impl Into<String>,
+    ) -> Self {
+        self.context_query_attribute = context_query_attribute.into();
+        self
+    }
+    /// Sets `inheritedFrom`.
+    #[must_use]
+    pub fn with_inherited_from(mut self, inherited_from: impl Into<String>) -> Self {
+        self.inherited_from = Some(inherited_from.into());
+        self
+    }
+}
 /// The descriptor of [`CtxAttrHydrationCtx`].
 pub(crate) static CTX_ATTR_HYDRATION_CTX_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2260,6 +3158,82 @@ pub struct InsPolicyLifecycleConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub standard_context_mapping: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl InsPolicyLifecycleConfig {
+    /// Returns a `InsPolicyLifecycleConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        display_fields: impl Into<String>,
+        policy_process_type: InsPolicyLifecycleProcess,
+    ) -> Self {
+        Self {
+            full_name: None,
+            custom_context_definition: None,
+            custom_context_mapping: None,
+            display_fields: display_fields.into(),
+            policy_process_type,
+            standard_context_definition: None,
+            standard_context_mapping: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `customContextDefinition`.
+    #[must_use]
+    pub fn with_custom_context_definition(
+        mut self,
+        custom_context_definition: impl Into<String>,
+    ) -> Self {
+        self.custom_context_definition = Some(custom_context_definition.into());
+        self
+    }
+    /// Sets `customContextMapping`.
+    #[must_use]
+    pub fn with_custom_context_mapping(
+        mut self,
+        custom_context_mapping: impl Into<String>,
+    ) -> Self {
+        self.custom_context_mapping = Some(custom_context_mapping.into());
+        self
+    }
+    /// Sets `displayFields`.
+    #[must_use]
+    pub fn with_display_fields(mut self, display_fields: impl Into<String>) -> Self {
+        self.display_fields = display_fields.into();
+        self
+    }
+    /// Sets `policyProcessType`.
+    #[must_use]
+    pub fn with_policy_process_type(
+        mut self,
+        policy_process_type: InsPolicyLifecycleProcess,
+    ) -> Self {
+        self.policy_process_type = policy_process_type;
+        self
+    }
+    /// Sets `standardContextDefinition`.
+    #[must_use]
+    pub fn with_standard_context_definition(
+        mut self,
+        standard_context_definition: impl Into<String>,
+    ) -> Self {
+        self.standard_context_definition = Some(standard_context_definition.into());
+        self
+    }
+    /// Sets `standardContextMapping`.
+    #[must_use]
+    pub fn with_standard_context_mapping(
+        mut self,
+        standard_context_mapping: impl Into<String>,
+    ) -> Self {
+        self.standard_context_mapping = Some(standard_context_mapping.into());
+        self
+    }
 }
 /// The descriptor of [`InsPolicyLifecycleConfig`].
 pub(crate) static INS_POLICY_LIFECYCLE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =

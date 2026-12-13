@@ -568,6 +568,359 @@ pub struct DataMapperDefinition {
     )]
     pub xml_output_tags_order: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl DataMapperDefinition {
+    /// Returns a `DataMapperDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, r#type: DataMapperType) -> Self {
+        Self {
+            full_name: None,
+            batch_size: None,
+            clean_response_cache_type: None,
+            data_mapper_definition_item: Vec::new(),
+            description: None,
+            expected_input_json: None,
+            expected_input_other_data: None,
+            expected_input_xml: None,
+            expected_output_json: None,
+            expected_output_other_data: None,
+            expected_output_xml: None,
+            global_key: None,
+            input_parsing_class_name: None,
+            input_type: None,
+            is_active: None,
+            is_assignment_rules_used: None,
+            is_deleted_on_success: None,
+            is_error_ignored: None,
+            is_fld_level_security_enabled: None,
+            is_managed_using_std_designer: None,
+            is_null_inp_included_in_oput: None,
+            is_process_super_bulk: None,
+            is_rollback_on_error: None,
+            is_source_object_default: None,
+            is_xml_declaration_removed: None,
+            master_label: master_label.into(),
+            output_parsing_class_name: None,
+            output_type: None,
+            override_key: None,
+            preprocessor_class_name: None,
+            preview_json_data: None,
+            preview_other_data: None,
+            preview_source_object_data: None,
+            preview_xml_data: None,
+            references: None,
+            required_permission: None,
+            response_cache_ttl_minutes: None,
+            source_object: None,
+            synchronous_process_threshold: None,
+            target_output_doc_identifier: None,
+            target_output_file_name: None,
+            r#type,
+            xml_output_tags_order: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `batchSize`.
+    #[must_use]
+    pub fn with_batch_size(mut self, batch_size: crate::Decimal) -> Self {
+        self.batch_size = Some(batch_size);
+        self
+    }
+    /// Sets `cleanResponseCacheType`.
+    #[must_use]
+    pub fn with_clean_response_cache_type(
+        mut self,
+        clean_response_cache_type: impl Into<String>,
+    ) -> Self {
+        self.clean_response_cache_type = Some(clean_response_cache_type.into());
+        self
+    }
+    /// Adds to `dataMapperDefinitionItem`.
+    #[must_use]
+    pub fn with_data_mapper_definition_item(
+        mut self,
+        data_mapper_definition_item: impl IntoIterator<Item = DataMapperDefinitionItem>,
+    ) -> Self {
+        self.data_mapper_definition_item
+            .extend(data_mapper_definition_item);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `expectedInputJson`.
+    #[must_use]
+    pub fn with_expected_input_json(mut self, expected_input_json: impl Into<String>) -> Self {
+        self.expected_input_json = Some(expected_input_json.into());
+        self
+    }
+    /// Sets `expectedInputOtherData`.
+    #[must_use]
+    pub fn with_expected_input_other_data(
+        mut self,
+        expected_input_other_data: impl Into<String>,
+    ) -> Self {
+        self.expected_input_other_data = Some(expected_input_other_data.into());
+        self
+    }
+    /// Sets `expectedInputXml`.
+    #[must_use]
+    pub fn with_expected_input_xml(mut self, expected_input_xml: impl Into<String>) -> Self {
+        self.expected_input_xml = Some(expected_input_xml.into());
+        self
+    }
+    /// Sets `expectedOutputJson`.
+    #[must_use]
+    pub fn with_expected_output_json(mut self, expected_output_json: impl Into<String>) -> Self {
+        self.expected_output_json = Some(expected_output_json.into());
+        self
+    }
+    /// Sets `expectedOutputOtherData`.
+    #[must_use]
+    pub fn with_expected_output_other_data(
+        mut self,
+        expected_output_other_data: impl Into<String>,
+    ) -> Self {
+        self.expected_output_other_data = Some(expected_output_other_data.into());
+        self
+    }
+    /// Sets `expectedOutputXml`.
+    #[must_use]
+    pub fn with_expected_output_xml(mut self, expected_output_xml: impl Into<String>) -> Self {
+        self.expected_output_xml = Some(expected_output_xml.into());
+        self
+    }
+    /// Sets `globalKey`.
+    #[must_use]
+    pub fn with_global_key(mut self, global_key: impl Into<String>) -> Self {
+        self.global_key = Some(global_key.into());
+        self
+    }
+    /// Sets `inputParsingClassName`.
+    #[must_use]
+    pub fn with_input_parsing_class_name(
+        mut self,
+        input_parsing_class_name: impl Into<String>,
+    ) -> Self {
+        self.input_parsing_class_name = Some(input_parsing_class_name.into());
+        self
+    }
+    /// Sets `inputType`.
+    #[must_use]
+    pub fn with_input_type(mut self, input_type: DataMapperInputType) -> Self {
+        self.input_type = Some(input_type);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isAssignmentRulesUsed`.
+    #[must_use]
+    pub fn with_is_assignment_rules_used(mut self, is_assignment_rules_used: bool) -> Self {
+        self.is_assignment_rules_used = Some(is_assignment_rules_used);
+        self
+    }
+    /// Sets `isDeletedOnSuccess`.
+    #[must_use]
+    pub fn with_is_deleted_on_success(mut self, is_deleted_on_success: bool) -> Self {
+        self.is_deleted_on_success = Some(is_deleted_on_success);
+        self
+    }
+    /// Sets `isErrorIgnored`.
+    #[must_use]
+    pub fn with_is_error_ignored(mut self, is_error_ignored: bool) -> Self {
+        self.is_error_ignored = Some(is_error_ignored);
+        self
+    }
+    /// Sets `isFldLevelSecurityEnabled`.
+    #[must_use]
+    pub fn with_is_fld_level_security_enabled(
+        mut self,
+        is_fld_level_security_enabled: bool,
+    ) -> Self {
+        self.is_fld_level_security_enabled = Some(is_fld_level_security_enabled);
+        self
+    }
+    /// Sets `isManagedUsingStdDesigner`.
+    #[must_use]
+    pub fn with_is_managed_using_std_designer(
+        mut self,
+        is_managed_using_std_designer: bool,
+    ) -> Self {
+        self.is_managed_using_std_designer = Some(is_managed_using_std_designer);
+        self
+    }
+    /// Sets `isNullInpIncludedInOput`.
+    #[must_use]
+    pub fn with_is_null_inp_included_in_oput(mut self, is_null_inp_included_in_oput: bool) -> Self {
+        self.is_null_inp_included_in_oput = Some(is_null_inp_included_in_oput);
+        self
+    }
+    /// Sets `isProcessSuperBulk`.
+    #[must_use]
+    pub fn with_is_process_super_bulk(mut self, is_process_super_bulk: bool) -> Self {
+        self.is_process_super_bulk = Some(is_process_super_bulk);
+        self
+    }
+    /// Sets `isRollbackOnError`.
+    #[must_use]
+    pub fn with_is_rollback_on_error(mut self, is_rollback_on_error: bool) -> Self {
+        self.is_rollback_on_error = Some(is_rollback_on_error);
+        self
+    }
+    /// Sets `isSourceObjectDefault`.
+    #[must_use]
+    pub fn with_is_source_object_default(mut self, is_source_object_default: bool) -> Self {
+        self.is_source_object_default = Some(is_source_object_default);
+        self
+    }
+    /// Sets `isXmlDeclarationRemoved`.
+    #[must_use]
+    pub fn with_is_xml_declaration_removed(mut self, is_xml_declaration_removed: bool) -> Self {
+        self.is_xml_declaration_removed = Some(is_xml_declaration_removed);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `outputParsingClassName`.
+    #[must_use]
+    pub fn with_output_parsing_class_name(
+        mut self,
+        output_parsing_class_name: impl Into<String>,
+    ) -> Self {
+        self.output_parsing_class_name = Some(output_parsing_class_name.into());
+        self
+    }
+    /// Sets `outputType`.
+    #[must_use]
+    pub fn with_output_type(mut self, output_type: DataMapperOutputType) -> Self {
+        self.output_type = Some(output_type);
+        self
+    }
+    /// Sets `overrideKey`.
+    #[must_use]
+    pub fn with_override_key(mut self, override_key: impl Into<String>) -> Self {
+        self.override_key = Some(override_key.into());
+        self
+    }
+    /// Sets `preprocessorClassName`.
+    #[must_use]
+    pub fn with_preprocessor_class_name(
+        mut self,
+        preprocessor_class_name: impl Into<String>,
+    ) -> Self {
+        self.preprocessor_class_name = Some(preprocessor_class_name.into());
+        self
+    }
+    /// Sets `previewJsonData`.
+    #[must_use]
+    pub fn with_preview_json_data(mut self, preview_json_data: impl Into<String>) -> Self {
+        self.preview_json_data = Some(preview_json_data.into());
+        self
+    }
+    /// Sets `previewOtherData`.
+    #[must_use]
+    pub fn with_preview_other_data(mut self, preview_other_data: impl Into<String>) -> Self {
+        self.preview_other_data = Some(preview_other_data.into());
+        self
+    }
+    /// Sets `previewSourceObjectData`.
+    #[must_use]
+    pub fn with_preview_source_object_data(
+        mut self,
+        preview_source_object_data: impl Into<String>,
+    ) -> Self {
+        self.preview_source_object_data = Some(preview_source_object_data.into());
+        self
+    }
+    /// Sets `previewXmlData`.
+    #[must_use]
+    pub fn with_preview_xml_data(mut self, preview_xml_data: impl Into<String>) -> Self {
+        self.preview_xml_data = Some(preview_xml_data.into());
+        self
+    }
+    /// Sets `references`.
+    #[must_use]
+    pub fn with_references(mut self, references: impl Into<String>) -> Self {
+        self.references = Some(references.into());
+        self
+    }
+    /// Sets `requiredPermission`.
+    #[must_use]
+    pub fn with_required_permission(mut self, required_permission: impl Into<String>) -> Self {
+        self.required_permission = Some(required_permission.into());
+        self
+    }
+    /// Sets `responseCacheTtlMinutes`.
+    #[must_use]
+    pub fn with_response_cache_ttl_minutes(
+        mut self,
+        response_cache_ttl_minutes: crate::Decimal,
+    ) -> Self {
+        self.response_cache_ttl_minutes = Some(response_cache_ttl_minutes);
+        self
+    }
+    /// Sets `sourceObject`.
+    #[must_use]
+    pub fn with_source_object(mut self, source_object: impl Into<String>) -> Self {
+        self.source_object = Some(source_object.into());
+        self
+    }
+    /// Sets `synchronousProcessThreshold`.
+    #[must_use]
+    pub fn with_synchronous_process_threshold(
+        mut self,
+        synchronous_process_threshold: crate::Decimal,
+    ) -> Self {
+        self.synchronous_process_threshold = Some(synchronous_process_threshold);
+        self
+    }
+    /// Sets `targetOutputDocIdentifier`.
+    #[must_use]
+    pub fn with_target_output_doc_identifier(
+        mut self,
+        target_output_doc_identifier: impl Into<String>,
+    ) -> Self {
+        self.target_output_doc_identifier = Some(target_output_doc_identifier.into());
+        self
+    }
+    /// Sets `targetOutputFileName`.
+    #[must_use]
+    pub fn with_target_output_file_name(
+        mut self,
+        target_output_file_name: impl Into<String>,
+    ) -> Self {
+        self.target_output_file_name = Some(target_output_file_name.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DataMapperType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `xmlOutputTagsOrder`.
+    #[must_use]
+    pub fn with_xml_output_tags_order(mut self, xml_output_tags_order: impl Into<String>) -> Self {
+        self.xml_output_tags_order = Some(xml_output_tags_order.into());
+        self
+    }
+}
 /// The descriptor of [`DataMapperDefinition`].
 pub(crate) static DATA_MAPPER_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1277,6 +1630,226 @@ pub struct DataMapperDefinitionItem {
     )]
     pub value_mapping: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl DataMapperDefinitionItem {
+    /// Returns a `DataMapperDefinitionItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(data_mapper_def_item_name: impl Into<String>) -> Self {
+        Self {
+            data_mapper_def_item_name: data_mapper_def_item_name.into(),
+            data_mapper_definition_name: None,
+            default_value: None,
+            filter_data_type: None,
+            filter_group: None,
+            filter_operator: None,
+            filter_value: None,
+            formula_converted: None,
+            formula_expression: None,
+            formula_result_path: None,
+            formula_sequence: None,
+            global_key: None,
+            input_field: None,
+            input_object: None,
+            input_object_query_sequence: None,
+            is_disabled: None,
+            is_required_for_upsert: None,
+            is_upsert_key: None,
+            linked_field: None,
+            linked_object_sequence: None,
+            lookup_by_field: None,
+            lookup_object: None,
+            lookup_returned_field: None,
+            output_creation_sequence: None,
+            output_field: None,
+            output_field_data_type: None,
+            output_object: None,
+            value_mapping: None,
+        }
+    }
+    /// Sets `dataMapperDefItemName`.
+    #[must_use]
+    pub fn with_data_mapper_def_item_name(
+        mut self,
+        data_mapper_def_item_name: impl Into<String>,
+    ) -> Self {
+        self.data_mapper_def_item_name = data_mapper_def_item_name.into();
+        self
+    }
+    /// Sets `dataMapperDefinitionName`.
+    #[must_use]
+    pub fn with_data_mapper_definition_name(
+        mut self,
+        data_mapper_definition_name: impl Into<String>,
+    ) -> Self {
+        self.data_mapper_definition_name = Some(data_mapper_definition_name.into());
+        self
+    }
+    /// Sets `defaultValue`.
+    #[must_use]
+    pub fn with_default_value(mut self, default_value: impl Into<String>) -> Self {
+        self.default_value = Some(default_value.into());
+        self
+    }
+    /// Sets `filterDataType`.
+    #[must_use]
+    pub fn with_filter_data_type(mut self, filter_data_type: DMItemFilterDataType) -> Self {
+        self.filter_data_type = Some(filter_data_type);
+        self
+    }
+    /// Sets `filterGroup`.
+    #[must_use]
+    pub fn with_filter_group(mut self, filter_group: crate::Decimal) -> Self {
+        self.filter_group = Some(filter_group);
+        self
+    }
+    /// Sets `filterOperator`.
+    #[must_use]
+    pub fn with_filter_operator(mut self, filter_operator: DMItemFilterOperator) -> Self {
+        self.filter_operator = Some(filter_operator);
+        self
+    }
+    /// Sets `filterValue`.
+    #[must_use]
+    pub fn with_filter_value(mut self, filter_value: impl Into<String>) -> Self {
+        self.filter_value = Some(filter_value.into());
+        self
+    }
+    /// Sets `formulaConverted`.
+    #[must_use]
+    pub fn with_formula_converted(mut self, formula_converted: impl Into<String>) -> Self {
+        self.formula_converted = Some(formula_converted.into());
+        self
+    }
+    /// Sets `formulaExpression`.
+    #[must_use]
+    pub fn with_formula_expression(mut self, formula_expression: impl Into<String>) -> Self {
+        self.formula_expression = Some(formula_expression.into());
+        self
+    }
+    /// Sets `formulaResultPath`.
+    #[must_use]
+    pub fn with_formula_result_path(mut self, formula_result_path: impl Into<String>) -> Self {
+        self.formula_result_path = Some(formula_result_path.into());
+        self
+    }
+    /// Sets `formulaSequence`.
+    #[must_use]
+    pub fn with_formula_sequence(mut self, formula_sequence: crate::Decimal) -> Self {
+        self.formula_sequence = Some(formula_sequence);
+        self
+    }
+    /// Sets `globalKey`.
+    #[must_use]
+    pub fn with_global_key(mut self, global_key: impl Into<String>) -> Self {
+        self.global_key = Some(global_key.into());
+        self
+    }
+    /// Sets `inputField`.
+    #[must_use]
+    pub fn with_input_field(mut self, input_field: impl Into<String>) -> Self {
+        self.input_field = Some(input_field.into());
+        self
+    }
+    /// Sets `inputObject`.
+    #[must_use]
+    pub fn with_input_object(mut self, input_object: impl Into<String>) -> Self {
+        self.input_object = Some(input_object.into());
+        self
+    }
+    /// Sets `inputObjectQuerySequence`.
+    #[must_use]
+    pub fn with_input_object_query_sequence(
+        mut self,
+        input_object_query_sequence: crate::Decimal,
+    ) -> Self {
+        self.input_object_query_sequence = Some(input_object_query_sequence);
+        self
+    }
+    /// Sets `isDisabled`.
+    #[must_use]
+    pub fn with_is_disabled(mut self, is_disabled: bool) -> Self {
+        self.is_disabled = Some(is_disabled);
+        self
+    }
+    /// Sets `isRequiredForUpsert`.
+    #[must_use]
+    pub fn with_is_required_for_upsert(mut self, is_required_for_upsert: bool) -> Self {
+        self.is_required_for_upsert = Some(is_required_for_upsert);
+        self
+    }
+    /// Sets `isUpsertKey`.
+    #[must_use]
+    pub fn with_is_upsert_key(mut self, is_upsert_key: bool) -> Self {
+        self.is_upsert_key = Some(is_upsert_key);
+        self
+    }
+    /// Sets `linkedField`.
+    #[must_use]
+    pub fn with_linked_field(mut self, linked_field: impl Into<String>) -> Self {
+        self.linked_field = Some(linked_field.into());
+        self
+    }
+    /// Sets `linkedObjectSequence`.
+    #[must_use]
+    pub fn with_linked_object_sequence(mut self, linked_object_sequence: crate::Decimal) -> Self {
+        self.linked_object_sequence = Some(linked_object_sequence);
+        self
+    }
+    /// Sets `lookupByField`.
+    #[must_use]
+    pub fn with_lookup_by_field(mut self, lookup_by_field: impl Into<String>) -> Self {
+        self.lookup_by_field = Some(lookup_by_field.into());
+        self
+    }
+    /// Sets `lookupObject`.
+    #[must_use]
+    pub fn with_lookup_object(mut self, lookup_object: impl Into<String>) -> Self {
+        self.lookup_object = Some(lookup_object.into());
+        self
+    }
+    /// Sets `lookupReturnedField`.
+    #[must_use]
+    pub fn with_lookup_returned_field(mut self, lookup_returned_field: impl Into<String>) -> Self {
+        self.lookup_returned_field = Some(lookup_returned_field.into());
+        self
+    }
+    /// Sets `outputCreationSequence`.
+    #[must_use]
+    pub fn with_output_creation_sequence(
+        mut self,
+        output_creation_sequence: crate::Decimal,
+    ) -> Self {
+        self.output_creation_sequence = Some(output_creation_sequence);
+        self
+    }
+    /// Sets `outputField`.
+    #[must_use]
+    pub fn with_output_field(mut self, output_field: impl Into<String>) -> Self {
+        self.output_field = Some(output_field.into());
+        self
+    }
+    /// Sets `outputFieldDataType`.
+    #[must_use]
+    pub fn with_output_field_data_type(
+        mut self,
+        output_field_data_type: impl Into<String>,
+    ) -> Self {
+        self.output_field_data_type = Some(output_field_data_type.into());
+        self
+    }
+    /// Sets `outputObject`.
+    #[must_use]
+    pub fn with_output_object(mut self, output_object: impl Into<String>) -> Self {
+        self.output_object = Some(output_object.into());
+        self
+    }
+    /// Sets `valueMapping`.
+    #[must_use]
+    pub fn with_value_mapping(mut self, value_mapping: impl Into<String>) -> Self {
+        self.value_mapping = Some(value_mapping.into());
+        self
+    }
+}
 /// The descriptor of [`DataMapperDefinitionItem`].
 pub(crate) static DATA_MAPPER_DEFINITION_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1907,6 +2480,156 @@ pub struct FlexcardDefinition {
     )]
     pub property_set_config_raw: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlexcardDefinition {
+    /// Returns a `FlexcardDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        author_name: impl Into<String>,
+        flexcard_type: FlexcardType,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            author_name: author_name.into(),
+            cloned_from_flexcard_key: None,
+            data_source_configuration: None,
+            description: None,
+            flexcard_key: None,
+            flexcard_type,
+            is_active: None,
+            is_managed_using_std_designer: None,
+            is_tracking_enabled: None,
+            master_label: master_label.into(),
+            override_key: None,
+            property_set_config: None,
+            references: None,
+            sample_data_source_response: None,
+            styling_configuration: None,
+            property_set_config_raw: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `authorName`.
+    #[must_use]
+    pub fn with_author_name(mut self, author_name: impl Into<String>) -> Self {
+        self.author_name = author_name.into();
+        self
+    }
+    /// Sets `clonedFromFlexcardKey`.
+    #[must_use]
+    pub fn with_cloned_from_flexcard_key(
+        mut self,
+        cloned_from_flexcard_key: impl Into<String>,
+    ) -> Self {
+        self.cloned_from_flexcard_key = Some(cloned_from_flexcard_key.into());
+        self
+    }
+    /// Sets `dataSourceConfiguration`.
+    #[must_use]
+    pub fn with_data_source_configuration(
+        mut self,
+        data_source_configuration: impl Into<String>,
+    ) -> Self {
+        self.data_source_configuration = Some(data_source_configuration.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `flexcardKey`.
+    #[must_use]
+    pub fn with_flexcard_key(mut self, flexcard_key: impl Into<String>) -> Self {
+        self.flexcard_key = Some(flexcard_key.into());
+        self
+    }
+    /// Sets `flexcardType`.
+    #[must_use]
+    pub fn with_flexcard_type(mut self, flexcard_type: FlexcardType) -> Self {
+        self.flexcard_type = flexcard_type;
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isManagedUsingStdDesigner`.
+    #[must_use]
+    pub fn with_is_managed_using_std_designer(
+        mut self,
+        is_managed_using_std_designer: bool,
+    ) -> Self {
+        self.is_managed_using_std_designer = Some(is_managed_using_std_designer);
+        self
+    }
+    /// Sets `isTrackingEnabled`.
+    #[must_use]
+    pub fn with_is_tracking_enabled(mut self, is_tracking_enabled: bool) -> Self {
+        self.is_tracking_enabled = Some(is_tracking_enabled);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `overrideKey`.
+    #[must_use]
+    pub fn with_override_key(mut self, override_key: impl Into<String>) -> Self {
+        self.override_key = Some(override_key.into());
+        self
+    }
+    /// Sets `propertySetConfig`.
+    #[must_use]
+    pub fn with_property_set_config(
+        mut self,
+        property_set_config: FlexcardPropertySetConfig,
+    ) -> Self {
+        self.property_set_config = Some(property_set_config);
+        self
+    }
+    /// Sets `references`.
+    #[must_use]
+    pub fn with_references(mut self, references: impl Into<String>) -> Self {
+        self.references = Some(references.into());
+        self
+    }
+    /// Sets `sampleDataSourceResponse`.
+    #[must_use]
+    pub fn with_sample_data_source_response(
+        mut self,
+        sample_data_source_response: impl Into<String>,
+    ) -> Self {
+        self.sample_data_source_response = Some(sample_data_source_response.into());
+        self
+    }
+    /// Sets `stylingConfiguration`.
+    #[must_use]
+    pub fn with_styling_configuration(mut self, styling_configuration: impl Into<String>) -> Self {
+        self.styling_configuration = Some(styling_configuration.into());
+        self
+    }
+    /// Sets `propertySetConfigRaw`.
+    #[must_use]
+    pub fn with_property_set_config_raw(
+        mut self,
+        property_set_config_raw: impl Into<String>,
+    ) -> Self {
+        self.property_set_config_raw = Some(property_set_config_raw.into());
+        self
+    }
+}
 /// The descriptor of [`FlexcardDefinition`].
 pub(crate) static FLEXCARD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2183,6 +2906,95 @@ pub struct FlexcardPropertySetConfig {
     #[serde(rename = "xmlObject", default, skip_serializing_if = "Option::is_none")]
     pub xml_object: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlexcardPropertySetConfig {
+    /// Returns a `FlexcardPropertySetConfig` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `accessibilityToggle`.
+    #[must_use]
+    pub fn with_accessibility_toggle(mut self, accessibility_toggle: bool) -> Self {
+        self.accessibility_toggle = Some(accessibility_toggle);
+        self
+    }
+    /// Sets `dataSource`.
+    #[must_use]
+    pub fn with_data_source(mut self, data_source: impl Into<String>) -> Self {
+        self.data_source = Some(data_source.into());
+        self
+    }
+    /// Sets `dynamicProperties`.
+    #[must_use]
+    pub fn with_dynamic_properties(mut self, dynamic_properties: impl Into<String>) -> Self {
+        self.dynamic_properties = Some(dynamic_properties.into());
+        self
+    }
+    /// Sets `enableLwc`.
+    #[must_use]
+    pub fn with_enable_lwc(mut self, enable_lwc: bool) -> Self {
+        self.enable_lwc = Some(enable_lwc);
+        self
+    }
+    /// Sets `integrationProcedureRootConfig`.
+    #[must_use]
+    pub fn with_integration_procedure_root_config(
+        mut self,
+        integration_procedure_root_config: IntegrationProcedurePropertySetConfig,
+    ) -> Self {
+        self.integration_procedure_root_config = Some(integration_procedure_root_config);
+        self
+    }
+    /// Sets `isFlex`.
+    #[must_use]
+    pub fn with_is_flex(mut self, is_flex: bool) -> Self {
+        self.is_flex = Some(is_flex);
+        self
+    }
+    /// Sets `omniScriptRootConfig`.
+    #[must_use]
+    pub fn with_omni_script_root_config(
+        mut self,
+        omni_script_root_config: crate::common::OmniScriptPropertySetConfig,
+    ) -> Self {
+        self.omni_script_root_config = Some(omni_script_root_config);
+        self
+    }
+    /// Sets `selectableMode`.
+    #[must_use]
+    pub fn with_selectable_mode(mut self, selectable_mode: impl Into<String>) -> Self {
+        self.selectable_mode = Some(selectable_mode.into());
+        self
+    }
+    /// Adds to `states`.
+    #[must_use]
+    pub fn with_states(
+        mut self,
+        states: impl IntoIterator<Item = FlexcardStatePropertySetConfig>,
+    ) -> Self {
+        self.states.extend(states);
+        self
+    }
+    /// Sets `theme`.
+    #[must_use]
+    pub fn with_theme(mut self, theme: impl Into<String>) -> Self {
+        self.theme = Some(theme.into());
+        self
+    }
+    /// Sets `title`.
+    #[must_use]
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = Some(title.into());
+        self
+    }
+    /// Sets `xmlObject`.
+    #[must_use]
+    pub fn with_xml_object(mut self, xml_object: impl Into<String>) -> Self {
+        self.xml_object = Some(xml_object.into());
+        self
+    }
+}
 /// The descriptor of [`FlexcardPropertySetConfig`].
 pub(crate) static FLEXCARD_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2407,6 +3219,98 @@ pub struct FlexcardStatePropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub style_object: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlexcardStatePropertySetConfig {
+    /// Returns a `FlexcardStatePropertySetConfig` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `actions`.
+    #[must_use]
+    pub fn with_actions(mut self, actions: impl Into<String>) -> Self {
+        self.actions = Some(actions.into());
+        self
+    }
+    /// Sets `blankCardState`.
+    #[must_use]
+    pub fn with_blank_card_state(mut self, blank_card_state: bool) -> Self {
+        self.blank_card_state = Some(blank_card_state);
+        self
+    }
+    /// Sets `childCards`.
+    #[must_use]
+    pub fn with_child_cards(mut self, child_cards: impl Into<String>) -> Self {
+        self.child_cards = Some(child_cards.into());
+        self
+    }
+    /// Sets `components`.
+    #[must_use]
+    pub fn with_components(mut self, components: impl Into<String>) -> Self {
+        self.components = Some(components.into());
+        self
+    }
+    /// Sets `conditions`.
+    #[must_use]
+    pub fn with_conditions(mut self, conditions: impl Into<String>) -> Self {
+        self.conditions = Some(conditions.into());
+        self
+    }
+    /// Sets `definedActions`.
+    #[must_use]
+    pub fn with_defined_actions(mut self, defined_actions: impl Into<String>) -> Self {
+        self.defined_actions = Some(defined_actions.into());
+        self
+    }
+    /// Sets `documents`.
+    #[must_use]
+    pub fn with_documents(mut self, documents: impl Into<String>) -> Self {
+        self.documents = Some(documents.into());
+        self
+    }
+    /// Sets `dynamicProperties`.
+    #[must_use]
+    pub fn with_dynamic_properties(mut self, dynamic_properties: impl Into<String>) -> Self {
+        self.dynamic_properties = Some(dynamic_properties.into());
+        self
+    }
+    /// Sets `fields`.
+    #[must_use]
+    pub fn with_fields(mut self, fields: impl Into<String>) -> Self {
+        self.fields = Some(fields.into());
+        self
+    }
+    /// Sets `isSmartAction`.
+    #[must_use]
+    pub fn with_is_smart_action(mut self, is_smart_action: bool) -> Self {
+        self.is_smart_action = Some(is_smart_action);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `omniscripts`.
+    #[must_use]
+    pub fn with_omniscripts(mut self, omniscripts: impl Into<String>) -> Self {
+        self.omniscripts = Some(omniscripts.into());
+        self
+    }
+    /// Sets `smartAction`.
+    #[must_use]
+    pub fn with_smart_action(mut self, smart_action: impl Into<String>) -> Self {
+        self.smart_action = Some(smart_action.into());
+        self
+    }
+    /// Sets `styleObject`.
+    #[must_use]
+    pub fn with_style_object(mut self, style_object: impl Into<String>) -> Self {
+        self.style_object = Some(style_object.into());
+        self
+    }
 }
 /// The descriptor of [`FlexcardStatePropertySetConfig`].
 pub(crate) static FLEXCARD_STATE_PROPERTY_SET_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2715,6 +3619,94 @@ pub struct IntegrationProcdDefElmnt {
     )]
     pub property_set_config_raw: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl IntegrationProcdDefElmnt {
+    /// Returns a `IntegrationProcdDefElmnt` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(integ_procd_def_elmnt_name: impl Into<String>, r#type: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            integ_procd_def_elmnt_name: integ_procd_def_elmnt_name.into(),
+            is_active: None,
+            level: None,
+            parent_element_name: None,
+            parent_element_type: None,
+            property_set_config: None,
+            sequence_number: None,
+            r#type: r#type.into(),
+            property_set_config_raw: None,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `integProcdDefElmntName`.
+    #[must_use]
+    pub fn with_integ_procd_def_elmnt_name(
+        mut self,
+        integ_procd_def_elmnt_name: impl Into<String>,
+    ) -> Self {
+        self.integ_procd_def_elmnt_name = integ_procd_def_elmnt_name.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `level`.
+    #[must_use]
+    pub fn with_level(mut self, level: crate::Decimal) -> Self {
+        self.level = Some(level);
+        self
+    }
+    /// Sets `parentElementName`.
+    #[must_use]
+    pub fn with_parent_element_name(mut self, parent_element_name: impl Into<String>) -> Self {
+        self.parent_element_name = Some(parent_element_name.into());
+        self
+    }
+    /// Sets `parentElementType`.
+    #[must_use]
+    pub fn with_parent_element_type(mut self, parent_element_type: impl Into<String>) -> Self {
+        self.parent_element_type = Some(parent_element_type.into());
+        self
+    }
+    /// Sets `propertySetConfig`.
+    #[must_use]
+    pub fn with_property_set_config(
+        mut self,
+        property_set_config: IntegrationProcedureElementPropertySetConfig,
+    ) -> Self {
+        self.property_set_config = Some(property_set_config);
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: crate::Decimal) -> Self {
+        self.sequence_number = Some(sequence_number);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+    /// Sets `propertySetConfigRaw`.
+    #[must_use]
+    pub fn with_property_set_config_raw(
+        mut self,
+        property_set_config_raw: impl Into<String>,
+    ) -> Self {
+        self.property_set_config_raw = Some(property_set_config_raw.into());
+        self
+    }
+}
 /// The descriptor of [`IntegrationProcdDefElmnt`].
 pub(crate) static INTEGRATION_PROCD_DEF_ELMNT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2952,6 +3944,196 @@ pub struct IntegrationProcdDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub property_set_config_raw: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl IntegrationProcdDefinition {
+    /// Returns a `IntegrationProcdDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        integ_procd_name: impl Into<String>,
+        integration_procedure_type: impl Into<String>,
+        master_label: impl Into<String>,
+        sub_type: impl Into<String>,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            clean_response_cache_type: None,
+            description: None,
+            integ_procd_name: integ_procd_name.into(),
+            integration_procd_def_elmnt: Vec::new(),
+            integration_procedure_def_key: None,
+            integration_procedure_input: None,
+            integration_procedure_output: None,
+            integration_procedure_type: integration_procedure_type.into(),
+            is_active: None,
+            is_integ_procd_signature_avl: None,
+            is_managed_using_std_designer: None,
+            is_metadata_cache_disabled: None,
+            master_label: master_label.into(),
+            override_key: None,
+            property_set_config: None,
+            references: None,
+            required_permission: None,
+            sub_type: sub_type.into(),
+            r#type: r#type.into(),
+            property_set_config_raw: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cleanResponseCacheType`.
+    #[must_use]
+    pub fn with_clean_response_cache_type(
+        mut self,
+        clean_response_cache_type: impl Into<String>,
+    ) -> Self {
+        self.clean_response_cache_type = Some(clean_response_cache_type.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `integProcdName`.
+    #[must_use]
+    pub fn with_integ_procd_name(mut self, integ_procd_name: impl Into<String>) -> Self {
+        self.integ_procd_name = integ_procd_name.into();
+        self
+    }
+    /// Adds to `integrationProcdDefElmnt`.
+    #[must_use]
+    pub fn with_integration_procd_def_elmnt(
+        mut self,
+        integration_procd_def_elmnt: impl IntoIterator<Item = IntegrationProcdDefElmnt>,
+    ) -> Self {
+        self.integration_procd_def_elmnt
+            .extend(integration_procd_def_elmnt);
+        self
+    }
+    /// Sets `integrationProcedureDefKey`.
+    #[must_use]
+    pub fn with_integration_procedure_def_key(
+        mut self,
+        integration_procedure_def_key: impl Into<String>,
+    ) -> Self {
+        self.integration_procedure_def_key = Some(integration_procedure_def_key.into());
+        self
+    }
+    /// Sets `integrationProcedureInput`.
+    #[must_use]
+    pub fn with_integration_procedure_input(
+        mut self,
+        integration_procedure_input: impl Into<String>,
+    ) -> Self {
+        self.integration_procedure_input = Some(integration_procedure_input.into());
+        self
+    }
+    /// Sets `integrationProcedureOutput`.
+    #[must_use]
+    pub fn with_integration_procedure_output(
+        mut self,
+        integration_procedure_output: impl Into<String>,
+    ) -> Self {
+        self.integration_procedure_output = Some(integration_procedure_output.into());
+        self
+    }
+    /// Sets `integrationProcedureType`.
+    #[must_use]
+    pub fn with_integration_procedure_type(
+        mut self,
+        integration_procedure_type: impl Into<String>,
+    ) -> Self {
+        self.integration_procedure_type = integration_procedure_type.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isIntegProcdSignatureAvl`.
+    #[must_use]
+    pub fn with_is_integ_procd_signature_avl(mut self, is_integ_procd_signature_avl: bool) -> Self {
+        self.is_integ_procd_signature_avl = Some(is_integ_procd_signature_avl);
+        self
+    }
+    /// Sets `isManagedUsingStdDesigner`.
+    #[must_use]
+    pub fn with_is_managed_using_std_designer(
+        mut self,
+        is_managed_using_std_designer: bool,
+    ) -> Self {
+        self.is_managed_using_std_designer = Some(is_managed_using_std_designer);
+        self
+    }
+    /// Sets `isMetadataCacheDisabled`.
+    #[must_use]
+    pub fn with_is_metadata_cache_disabled(mut self, is_metadata_cache_disabled: bool) -> Self {
+        self.is_metadata_cache_disabled = Some(is_metadata_cache_disabled);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `overrideKey`.
+    #[must_use]
+    pub fn with_override_key(mut self, override_key: impl Into<String>) -> Self {
+        self.override_key = Some(override_key.into());
+        self
+    }
+    /// Sets `propertySetConfig`.
+    #[must_use]
+    pub fn with_property_set_config(
+        mut self,
+        property_set_config: IntegrationProcedurePropertySetConfig,
+    ) -> Self {
+        self.property_set_config = Some(property_set_config);
+        self
+    }
+    /// Sets `references`.
+    #[must_use]
+    pub fn with_references(mut self, references: impl Into<String>) -> Self {
+        self.references = Some(references.into());
+        self
+    }
+    /// Sets `requiredPermission`.
+    #[must_use]
+    pub fn with_required_permission(mut self, required_permission: impl Into<String>) -> Self {
+        self.required_permission = Some(required_permission.into());
+        self
+    }
+    /// Sets `subType`.
+    #[must_use]
+    pub fn with_sub_type(mut self, sub_type: impl Into<String>) -> Self {
+        self.sub_type = sub_type.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+    /// Sets `propertySetConfigRaw`.
+    #[must_use]
+    pub fn with_property_set_config_raw(
+        mut self,
+        property_set_config_raw: impl Into<String>,
+    ) -> Self {
+        self.property_set_config_raw = Some(property_set_config_raw.into());
+        self
+    }
 }
 /// The descriptor of [`IntegrationProcdDefinition`].
 pub(crate) static INTEGRATION_PROCD_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3604,6 +4786,476 @@ pub struct IntegrationProcedureElementPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub vlc_response_headers: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl IntegrationProcedureElementPropertySetConfig {
+    /// Returns a `IntegrationProcedureElementPropertySetConfig` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `actionMessage`.
+    #[must_use]
+    pub fn with_action_message(mut self, action_message: impl Into<String>) -> Self {
+        self.action_message = Some(action_message.into());
+        self
+    }
+    /// Sets `addToCacheConditionalFormula`.
+    #[must_use]
+    pub fn with_add_to_cache_conditional_formula(
+        mut self,
+        add_to_cache_conditional_formula: impl Into<String>,
+    ) -> Self {
+        self.add_to_cache_conditional_formula = Some(add_to_cache_conditional_formula.into());
+        self
+    }
+    /// Sets `additionalChainableResponse`.
+    #[must_use]
+    pub fn with_additional_chainable_response(
+        mut self,
+        additional_chainable_response: impl Into<String>,
+    ) -> Self {
+        self.additional_chainable_response = Some(additional_chainable_response.into());
+        self
+    }
+    /// Sets `additionalInput`.
+    #[must_use]
+    pub fn with_additional_input(mut self, additional_input: impl Into<String>) -> Self {
+        self.additional_input = Some(additional_input.into());
+        self
+    }
+    /// Sets `additionalOutput`.
+    #[must_use]
+    pub fn with_additional_output(mut self, additional_output: impl Into<String>) -> Self {
+        self.additional_output = Some(additional_output.into());
+        self
+    }
+    /// Sets `assertConditionalFormula`.
+    #[must_use]
+    pub fn with_assert_conditional_formula(
+        mut self,
+        assert_conditional_formula: impl Into<String>,
+    ) -> Self {
+        self.assert_conditional_formula = Some(assert_conditional_formula.into());
+        self
+    }
+    /// Sets `assertFailureMessage`.
+    #[must_use]
+    pub fn with_assert_failure_message(
+        mut self,
+        assert_failure_message: impl Into<String>,
+    ) -> Self {
+        self.assert_failure_message = Some(assert_failure_message.into());
+        self
+    }
+    /// Sets `attachmentList`.
+    #[must_use]
+    pub fn with_attachment_list(mut self, attachment_list: impl Into<String>) -> Self {
+        self.attachment_list = Some(attachment_list.into());
+        self
+    }
+    /// Sets `bundle`.
+    #[must_use]
+    pub fn with_bundle(mut self, bundle: impl Into<String>) -> Self {
+        self.bundle = Some(bundle.into());
+        self
+    }
+    /// Sets `cacheBlockOutput`.
+    #[must_use]
+    pub fn with_cache_block_output(mut self, cache_block_output: impl Into<String>) -> Self {
+        self.cache_block_output = Some(cache_block_output.into());
+        self
+    }
+    /// Sets `cacheKeys`.
+    #[must_use]
+    pub fn with_cache_keys(mut self, cache_keys: impl Into<String>) -> Self {
+        self.cache_keys = Some(cache_keys.into());
+        self
+    }
+    /// Sets `cacheType`.
+    #[must_use]
+    pub fn with_cache_type(mut self, cache_type: impl Into<String>) -> Self {
+        self.cache_type = Some(cache_type.into());
+        self
+    }
+    /// Sets `chainOnStep`.
+    #[must_use]
+    pub fn with_chain_on_step(mut self, chain_on_step: bool) -> Self {
+        self.chain_on_step = Some(chain_on_step);
+        self
+    }
+    /// Sets `communityId`.
+    #[must_use]
+    pub fn with_community_id(mut self, community_id: impl Into<String>) -> Self {
+        self.community_id = Some(community_id.into());
+        self
+    }
+    /// Sets `contentVersionList`.
+    #[must_use]
+    pub fn with_content_version_list(mut self, content_version_list: impl Into<String>) -> Self {
+        self.content_version_list = Some(content_version_list.into());
+        self
+    }
+    /// Sets `dataRaptorInputParameters`.
+    #[must_use]
+    pub fn with_data_raptor_input_parameters(
+        mut self,
+        data_raptor_input_parameters: impl Into<String>,
+    ) -> Self {
+        self.data_raptor_input_parameters = Some(data_raptor_input_parameters.into());
+        self
+    }
+    /// Sets `deleteSObject`.
+    #[must_use]
+    pub fn with_delete_s_object(mut self, delete_s_object: impl Into<String>) -> Self {
+        self.delete_s_object = Some(delete_s_object.into());
+        self
+    }
+    /// Sets `disOnTplt`.
+    #[must_use]
+    pub fn with_dis_on_tplt(mut self, dis_on_tplt: bool) -> Self {
+        self.dis_on_tplt = Some(dis_on_tplt);
+        self
+    }
+    /// Sets `disableChainable`.
+    #[must_use]
+    pub fn with_disable_chainable(mut self, disable_chainable: bool) -> Self {
+        self.disable_chainable = Some(disable_chainable);
+        self
+    }
+    /// Sets `dynamicProperties`.
+    #[must_use]
+    pub fn with_dynamic_properties(mut self, dynamic_properties: impl Into<String>) -> Self {
+        self.dynamic_properties = Some(dynamic_properties.into());
+        self
+    }
+    /// Sets `elementValueMap`.
+    #[must_use]
+    pub fn with_element_value_map(mut self, element_value_map: impl Into<String>) -> Self {
+        self.element_value_map = Some(element_value_map.into());
+        self
+    }
+    /// Sets `emailInformation`.
+    #[must_use]
+    pub fn with_email_information(mut self, email_information: impl Into<String>) -> Self {
+        self.email_information = Some(email_information.into());
+        self
+    }
+    /// Sets `emailTemplateInformation`.
+    #[must_use]
+    pub fn with_email_template_information(
+        mut self,
+        email_template_information: impl Into<String>,
+    ) -> Self {
+        self.email_template_information = Some(email_template_information.into());
+        self
+    }
+    /// Sets `executionConditionalFormula`.
+    #[must_use]
+    pub fn with_execution_conditional_formula(
+        mut self,
+        execution_conditional_formula: impl Into<String>,
+    ) -> Self {
+        self.execution_conditional_formula = Some(execution_conditional_formula.into());
+        self
+    }
+    /// Sets `failOnBlockError`.
+    #[must_use]
+    pub fn with_fail_on_block_error(mut self, fail_on_block_error: bool) -> Self {
+        self.fail_on_block_error = Some(fail_on_block_error);
+        self
+    }
+    /// Sets `failOnStepError`.
+    #[must_use]
+    pub fn with_fail_on_step_error(mut self, fail_on_step_error: bool) -> Self {
+        self.fail_on_step_error = Some(fail_on_step_error);
+        self
+    }
+    /// Sets `failureConditionalFormula`.
+    #[must_use]
+    pub fn with_failure_conditional_formula(
+        mut self,
+        failure_conditional_formula: impl Into<String>,
+    ) -> Self {
+        self.failure_conditional_formula = Some(failure_conditional_formula.into());
+        self
+    }
+    /// Sets `failureResponse`.
+    #[must_use]
+    pub fn with_failure_response(mut self, failure_response: impl Into<String>) -> Self {
+        self.failure_response = Some(failure_response.into());
+        self
+    }
+    /// Sets `fileId`.
+    #[must_use]
+    pub fn with_file_id(mut self, file_id: impl Into<String>) -> Self {
+        self.file_id = Some(file_id.into());
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `ignoreCache`.
+    #[must_use]
+    pub fn with_ignore_cache(mut self, ignore_cache: bool) -> Self {
+        self.ignore_cache = Some(ignore_cache);
+        self
+    }
+    /// Sets `ignoreCacheConditionalFormula`.
+    #[must_use]
+    pub fn with_ignore_cache_conditional_formula(
+        mut self,
+        ignore_cache_conditional_formula: impl Into<String>,
+    ) -> Self {
+        self.ignore_cache_conditional_formula = Some(ignore_cache_conditional_formula.into());
+        self
+    }
+    /// Sets `imageId`.
+    #[must_use]
+    pub fn with_image_id(mut self, image_id: impl Into<String>) -> Self {
+        self.image_id = Some(image_id.into());
+        self
+    }
+    /// Sets `inputData`.
+    #[must_use]
+    pub fn with_input_data(mut self, input_data: impl Into<String>) -> Self {
+        self.input_data = Some(input_data.into());
+        self
+    }
+    /// Sets `integrationProcedureKey`.
+    #[must_use]
+    pub fn with_integration_procedure_key(
+        mut self,
+        integration_procedure_key: impl Into<String>,
+    ) -> Self {
+        self.integration_procedure_key = Some(integration_procedure_key.into());
+        self
+    }
+    /// Sets `integrationProcedureRootConfig`.
+    #[must_use]
+    pub fn with_integration_procedure_root_config(
+        mut self,
+        integration_procedure_root_config: IntegrationProcedurePropertySetConfig,
+    ) -> Self {
+        self.integration_procedure_root_config = Some(integration_procedure_root_config);
+        self
+    }
+    /// Sets `internalNotes`.
+    #[must_use]
+    pub fn with_internal_notes(mut self, internal_notes: impl Into<String>) -> Self {
+        self.internal_notes = Some(internal_notes.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isIfElseBlock`.
+    #[must_use]
+    pub fn with_is_if_else_block(mut self, is_if_else_block: bool) -> Self {
+        self.is_if_else_block = Some(is_if_else_block);
+        self
+    }
+    /// Sets `loopList`.
+    #[must_use]
+    pub fn with_loop_list(mut self, loop_list: impl Into<String>) -> Self {
+        self.loop_list = Some(loop_list.into());
+        self
+    }
+    /// Sets `loopOutput`.
+    #[must_use]
+    pub fn with_loop_output(mut self, loop_output: impl Into<String>) -> Self {
+        self.loop_output = Some(loop_output.into());
+        self
+    }
+    /// Sets `markupType`.
+    #[must_use]
+    pub fn with_markup_type(mut self, markup_type: impl Into<String>) -> Self {
+        self.markup_type = Some(markup_type.into());
+        self
+    }
+    /// Sets `mentionedUserId`.
+    #[must_use]
+    pub fn with_mentioned_user_id(mut self, mentioned_user_id: impl Into<String>) -> Self {
+        self.mentioned_user_id = Some(mentioned_user_id.into());
+        self
+    }
+    /// Sets `namedCredential`.
+    #[must_use]
+    pub fn with_named_credential(mut self, named_credential: impl Into<String>) -> Self {
+        self.named_credential = Some(named_credential.into());
+        self
+    }
+    /// Sets `orgWideEmailAddress`.
+    #[must_use]
+    pub fn with_org_wide_email_address(
+        mut self,
+        org_wide_email_address: impl Into<String>,
+    ) -> Self {
+        self.org_wide_email_address = Some(org_wide_email_address.into());
+        self
+    }
+    /// Sets `postActionLogging`.
+    #[must_use]
+    pub fn with_post_action_logging(mut self, post_action_logging: impl Into<String>) -> Self {
+        self.post_action_logging = Some(post_action_logging.into());
+        self
+    }
+    /// Sets `preActionLogging`.
+    #[must_use]
+    pub fn with_pre_action_logging(mut self, pre_action_logging: impl Into<String>) -> Self {
+        self.pre_action_logging = Some(pre_action_logging.into());
+        self
+    }
+    /// Sets `refreshCacheConditionalFormula`.
+    #[must_use]
+    pub fn with_refresh_cache_conditional_formula(
+        mut self,
+        refresh_cache_conditional_formula: impl Into<String>,
+    ) -> Self {
+        self.refresh_cache_conditional_formula = Some(refresh_cache_conditional_formula.into());
+        self
+    }
+    /// Sets `remoteClass`.
+    #[must_use]
+    pub fn with_remote_class(mut self, remote_class: impl Into<String>) -> Self {
+        self.remote_class = Some(remote_class.into());
+        self
+    }
+    /// Sets `remoteMethod`.
+    #[must_use]
+    pub fn with_remote_method(mut self, remote_method: impl Into<String>) -> Self {
+        self.remote_method = Some(remote_method.into());
+        self
+    }
+    /// Sets `remoteOptions`.
+    #[must_use]
+    pub fn with_remote_options(mut self, remote_options: impl Into<String>) -> Self {
+        self.remote_options = Some(remote_options.into());
+        self
+    }
+    /// Sets `responseFormat`.
+    #[must_use]
+    pub fn with_response_format(mut self, response_format: impl Into<String>) -> Self {
+        self.response_format = Some(response_format.into());
+        self
+    }
+    /// Sets `responseJSONNode`.
+    #[must_use]
+    pub fn with_response_json_node(mut self, response_json_node: impl Into<String>) -> Self {
+        self.response_json_node = Some(response_json_node.into());
+        self
+    }
+    /// Sets `responseJSONPath`.
+    #[must_use]
+    pub fn with_response_json_path(mut self, response_json_path: impl Into<String>) -> Self {
+        self.response_json_path = Some(response_json_path.into());
+        self
+    }
+    /// Sets `restMethod`.
+    #[must_use]
+    pub fn with_rest_method(mut self, rest_method: impl Into<String>) -> Self {
+        self.rest_method = Some(rest_method.into());
+        self
+    }
+    /// Sets `restOptions`.
+    #[must_use]
+    pub fn with_rest_options(mut self, rest_options: impl Into<String>) -> Self {
+        self.rest_options = Some(rest_options.into());
+        self
+    }
+    /// Sets `restPath`.
+    #[must_use]
+    pub fn with_rest_path(mut self, rest_path: impl Into<String>) -> Self {
+        self.rest_path = Some(rest_path.into());
+        self
+    }
+    /// Sets `retryCount`.
+    #[must_use]
+    pub fn with_retry_count(mut self, retry_count: impl Into<String>) -> Self {
+        self.retry_count = Some(retry_count.into());
+        self
+    }
+    /// Sets `returnFullDataJSON`.
+    #[must_use]
+    pub fn with_return_full_data_json(mut self, return_full_data_json: bool) -> Self {
+        self.return_full_data_json = Some(return_full_data_json);
+        self
+    }
+    /// Sets `returnOnlyAdditionalOutput`.
+    #[must_use]
+    pub fn with_return_only_additional_output(
+        mut self,
+        return_only_additional_output: bool,
+    ) -> Self {
+        self.return_only_additional_output = Some(return_only_additional_output);
+        self
+    }
+    /// Sets `returnOnlyFailureResponse`.
+    #[must_use]
+    pub fn with_return_only_failure_response(mut self, return_only_failure_response: bool) -> Self {
+        self.return_only_failure_response = Some(return_only_failure_response);
+        self
+    }
+    /// Sets `sendJSONNode`.
+    #[must_use]
+    pub fn with_send_json_node(mut self, send_json_node: impl Into<String>) -> Self {
+        self.send_json_node = Some(send_json_node.into());
+        self
+    }
+    /// Sets `sendJSONPath`.
+    #[must_use]
+    pub fn with_send_json_path(mut self, send_json_path: impl Into<String>) -> Self {
+        self.send_json_path = Some(send_json_path.into());
+        self
+    }
+    /// Sets `sendOnlyAdditionalInput`.
+    #[must_use]
+    pub fn with_send_only_additional_input(mut self, send_only_additional_input: bool) -> Self {
+        self.send_only_additional_input = Some(send_only_additional_input);
+        self
+    }
+    /// Sets `subjectId`.
+    #[must_use]
+    pub fn with_subject_id(mut self, subject_id: impl Into<String>) -> Self {
+        self.subject_id = Some(subject_id.into());
+        self
+    }
+    /// Sets `text`.
+    #[must_use]
+    pub fn with_text(mut self, text: impl Into<String>) -> Self {
+        self.text = Some(text.into());
+        self
+    }
+    /// Sets `ttlMinutes`.
+    #[must_use]
+    pub fn with_ttl_minutes(mut self, ttl_minutes: impl Into<String>) -> Self {
+        self.ttl_minutes = Some(ttl_minutes.into());
+        self
+    }
+    /// Sets `useFormulas`.
+    #[must_use]
+    pub fn with_use_formulas(mut self, use_formulas: bool) -> Self {
+        self.use_formulas = Some(use_formulas);
+        self
+    }
+    /// Sets `useTemplate`.
+    #[must_use]
+    pub fn with_use_template(mut self, use_template: bool) -> Self {
+        self.use_template = Some(use_template);
+        self
+    }
+    /// Sets `vlcResponseHeaders`.
+    #[must_use]
+    pub fn with_vlc_response_headers(mut self, vlc_response_headers: impl Into<String>) -> Self {
+        self.vlc_response_headers = Some(vlc_response_headers.into());
+        self
+    }
 }
 /// The descriptor of [`IntegrationProcedureElementPropertySetConfig`].
 pub(crate) static INTEGRATION_PROCEDURE_ELEMENT_PROPERTY_SET_CONFIG_DESCRIPTOR:
@@ -4480,6 +6132,251 @@ pub struct IntegrationProcedurePropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub ttl_minutes: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl IntegrationProcedurePropertySetConfig {
+    /// Returns a `IntegrationProcedurePropertySetConfig` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `additionalChainableResponse`.
+    #[must_use]
+    pub fn with_additional_chainable_response(
+        mut self,
+        additional_chainable_response: impl Into<String>,
+    ) -> Self {
+        self.additional_chainable_response = Some(additional_chainable_response.into());
+        self
+    }
+    /// Sets `autoSaveOnStepNext`.
+    #[must_use]
+    pub fn with_auto_save_on_step_next(mut self, auto_save_on_step_next: bool) -> Self {
+        self.auto_save_on_step_next = Some(auto_save_on_step_next);
+        self
+    }
+    /// Sets `chainableActualTimeLimit`.
+    #[must_use]
+    pub fn with_chainable_actual_time_limit(mut self, chainable_actual_time_limit: i32) -> Self {
+        self.chainable_actual_time_limit = Some(chainable_actual_time_limit);
+        self
+    }
+    /// Sets `chainableCpuLimit`.
+    #[must_use]
+    pub fn with_chainable_cpu_limit(mut self, chainable_cpu_limit: i32) -> Self {
+        self.chainable_cpu_limit = Some(chainable_cpu_limit);
+        self
+    }
+    /// Sets `chainableDMLRowsLimit`.
+    #[must_use]
+    pub fn with_chainable_dml_rows_limit(mut self, chainable_dml_rows_limit: i32) -> Self {
+        self.chainable_dml_rows_limit = Some(chainable_dml_rows_limit);
+        self
+    }
+    /// Sets `chainableDMLStatementsLimit`.
+    #[must_use]
+    pub fn with_chainable_dml_statements_limit(
+        mut self,
+        chainable_dml_statements_limit: i32,
+    ) -> Self {
+        self.chainable_dml_statements_limit = Some(chainable_dml_statements_limit);
+        self
+    }
+    /// Sets `chainableHeapSizeLimit`.
+    #[must_use]
+    pub fn with_chainable_heap_size_limit(mut self, chainable_heap_size_limit: i32) -> Self {
+        self.chainable_heap_size_limit = Some(chainable_heap_size_limit);
+        self
+    }
+    /// Sets `chainableQueriesLimit`.
+    #[must_use]
+    pub fn with_chainable_queries_limit(mut self, chainable_queries_limit: i32) -> Self {
+        self.chainable_queries_limit = Some(chainable_queries_limit);
+        self
+    }
+    /// Sets `chainableQueryRowsLimit`.
+    #[must_use]
+    pub fn with_chainable_query_rows_limit(mut self, chainable_query_rows_limit: i32) -> Self {
+        self.chainable_query_rows_limit = Some(chainable_query_rows_limit);
+        self
+    }
+    /// Sets `chainableSoslQueriesLimit`.
+    #[must_use]
+    pub fn with_chainable_sosl_queries_limit(mut self, chainable_sosl_queries_limit: i32) -> Self {
+        self.chainable_sosl_queries_limit = Some(chainable_sosl_queries_limit);
+        self
+    }
+    /// Sets `columnsPropertyMap`.
+    #[must_use]
+    pub fn with_columns_property_map(mut self, columns_property_map: impl Into<String>) -> Self {
+        self.columns_property_map = Some(columns_property_map.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `disableDefinitionCache`.
+    #[must_use]
+    pub fn with_disable_definition_cache(mut self, disable_definition_cache: bool) -> Self {
+        self.disable_definition_cache = Some(disable_definition_cache);
+        self
+    }
+    /// Sets `dynamicProperties`.
+    #[must_use]
+    pub fn with_dynamic_properties(mut self, dynamic_properties: impl Into<String>) -> Self {
+        self.dynamic_properties = Some(dynamic_properties.into());
+        self
+    }
+    /// Sets `includeAllActionsInResponse`.
+    #[must_use]
+    pub fn with_include_all_actions_in_response(
+        mut self,
+        include_all_actions_in_response: bool,
+    ) -> Self {
+        self.include_all_actions_in_response = Some(include_all_actions_in_response);
+        self
+    }
+    /// Sets `integrationProcedureInput`.
+    #[must_use]
+    pub fn with_integration_procedure_input(
+        mut self,
+        integration_procedure_input: impl Into<String>,
+    ) -> Self {
+        self.integration_procedure_input = Some(integration_procedure_input.into());
+        self
+    }
+    /// Sets `integrationProcedureOutput`.
+    #[must_use]
+    pub fn with_integration_procedure_output(
+        mut self,
+        integration_procedure_output: impl Into<String>,
+    ) -> Self {
+        self.integration_procedure_output = Some(integration_procedure_output.into());
+        self
+    }
+    /// Sets `isIntegProcdSignatureAvl`.
+    #[must_use]
+    pub fn with_is_integ_procd_signature_avl(
+        mut self,
+        is_integ_procd_signature_avl: impl Into<String>,
+    ) -> Self {
+        self.is_integ_procd_signature_avl = Some(is_integ_procd_signature_avl.into());
+        self
+    }
+    /// Sets `labelPlural`.
+    #[must_use]
+    pub fn with_label_plural(mut self, label_plural: impl Into<String>) -> Self {
+        self.label_plural = Some(label_plural.into());
+        self
+    }
+    /// Sets `labelSingular`.
+    #[must_use]
+    pub fn with_label_singular(mut self, label_singular: impl Into<String>) -> Self {
+        self.label_singular = Some(label_singular.into());
+        self
+    }
+    /// Sets `linkToExternalObject`.
+    #[must_use]
+    pub fn with_link_to_external_object(
+        mut self,
+        link_to_external_object: impl Into<String>,
+    ) -> Self {
+        self.link_to_external_object = Some(link_to_external_object.into());
+        self
+    }
+    /// Sets `mockResponseMap`.
+    #[must_use]
+    pub fn with_mock_response_map(mut self, mock_response_map: impl Into<String>) -> Self {
+        self.mock_response_map = Some(mock_response_map.into());
+        self
+    }
+    /// Sets `nameColumn`.
+    #[must_use]
+    pub fn with_name_column(mut self, name_column: impl Into<String>) -> Self {
+        self.name_column = Some(name_column.into());
+        self
+    }
+    /// Sets `omniProcessId`.
+    #[must_use]
+    pub fn with_omni_process_id(mut self, omni_process_id: impl Into<String>) -> Self {
+        self.omni_process_id = Some(omni_process_id.into());
+        self
+    }
+    /// Sets `persistentComponent`.
+    #[must_use]
+    pub fn with_persistent_component(mut self, persistent_component: bool) -> Self {
+        self.persistent_component = Some(persistent_component);
+        self
+    }
+    /// Sets `queueableChainableCpuLimit`.
+    #[must_use]
+    pub fn with_queueable_chainable_cpu_limit(
+        mut self,
+        queueable_chainable_cpu_limit: i32,
+    ) -> Self {
+        self.queueable_chainable_cpu_limit = Some(queueable_chainable_cpu_limit);
+        self
+    }
+    /// Sets `queueableChainableHeapSizeLimit`.
+    #[must_use]
+    pub fn with_queueable_chainable_heap_size_limit(
+        mut self,
+        queueable_chainable_heap_size_limit: i32,
+    ) -> Self {
+        self.queueable_chainable_heap_size_limit = Some(queueable_chainable_heap_size_limit);
+        self
+    }
+    /// Sets `queueableChainableQueriesLimit`.
+    #[must_use]
+    pub fn with_queueable_chainable_queries_limit(
+        mut self,
+        queueable_chainable_queries_limit: i32,
+    ) -> Self {
+        self.queueable_chainable_queries_limit = Some(queueable_chainable_queries_limit);
+        self
+    }
+    /// Sets `relationshipFieldsMap`.
+    #[must_use]
+    pub fn with_relationship_fields_map(
+        mut self,
+        relationship_fields_map: impl Into<String>,
+    ) -> Self {
+        self.relationship_fields_map = Some(relationship_fields_map.into());
+        self
+    }
+    /// Sets `requiredPermission`.
+    #[must_use]
+    pub fn with_required_permission(mut self, required_permission: impl Into<String>) -> Self {
+        self.required_permission = Some(required_permission.into());
+        self
+    }
+    /// Sets `rollbackOnError`.
+    #[must_use]
+    pub fn with_rollback_on_error(mut self, rollback_on_error: bool) -> Self {
+        self.rollback_on_error = Some(rollback_on_error);
+        self
+    }
+    /// Sets `trackingCustomData`.
+    #[must_use]
+    pub fn with_tracking_custom_data(mut self, tracking_custom_data: impl Into<String>) -> Self {
+        self.tracking_custom_data = Some(tracking_custom_data.into());
+        self
+    }
+    /// Sets `transientValues`.
+    #[must_use]
+    pub fn with_transient_values(mut self, transient_values: impl Into<String>) -> Self {
+        self.transient_values = Some(transient_values.into());
+        self
+    }
+    /// Sets `ttlMinutes`.
+    #[must_use]
+    pub fn with_ttl_minutes(mut self, ttl_minutes: i32) -> Self {
+        self.ttl_minutes = Some(ttl_minutes);
+        self
+    }
 }
 /// The descriptor of [`IntegrationProcedurePropertySetConfig`].
 pub(crate) static INTEGRATION_PROCEDURE_PROPERTY_SET_CONFIG_DESCRIPTOR:

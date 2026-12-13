@@ -21,6 +21,53 @@ pub struct BriefcaseDefinition {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl BriefcaseDefinition {
+    /// Returns a `BriefcaseDefinition` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            briefcase_rules: Vec::new(),
+            description: None,
+            is_active: false,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `briefcaseRules`.
+    #[must_use]
+    pub fn with_briefcase_rules(
+        mut self,
+        briefcase_rules: impl IntoIterator<Item = BriefcaseRule>,
+    ) -> Self {
+        self.briefcase_rules.extend(briefcase_rules);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`BriefcaseDefinition`].
 pub(crate) static BRIEFCASE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -234,6 +281,94 @@ pub struct BriefcaseRule {
     #[serde(rename = "targetEntity", default)]
     pub target_entity: String,
 }
+#[cfg(feature = "builders")]
+impl BriefcaseRule {
+    /// Returns a `BriefcaseRule` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(target_entity: impl Into<String>) -> Self {
+        Self {
+            briefcase_rule_filters: Vec::new(),
+            filter_logic: None,
+            is_ascending_order: None,
+            order_by: None,
+            query_scope: None,
+            record_limit: None,
+            related_rules: Vec::new(),
+            relationship_field: None,
+            relationship_type: None,
+            target_entity: target_entity.into(),
+        }
+    }
+    /// Adds to `briefcaseRuleFilters`.
+    #[must_use]
+    pub fn with_briefcase_rule_filters(
+        mut self,
+        briefcase_rule_filters: impl IntoIterator<Item = BriefcaseRuleFilter>,
+    ) -> Self {
+        self.briefcase_rule_filters.extend(briefcase_rule_filters);
+        self
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Sets `isAscendingOrder`.
+    #[must_use]
+    pub fn with_is_ascending_order(mut self, is_ascending_order: bool) -> Self {
+        self.is_ascending_order = Some(is_ascending_order);
+        self
+    }
+    /// Sets `orderBy`.
+    #[must_use]
+    pub fn with_order_by(mut self, order_by: impl Into<String>) -> Self {
+        self.order_by = Some(order_by.into());
+        self
+    }
+    /// Sets `queryScope`.
+    #[must_use]
+    pub fn with_query_scope(mut self, query_scope: crate::common::FilterScope) -> Self {
+        self.query_scope = Some(query_scope);
+        self
+    }
+    /// Sets `recordLimit`.
+    #[must_use]
+    pub fn with_record_limit(mut self, record_limit: i32) -> Self {
+        self.record_limit = Some(record_limit);
+        self
+    }
+    /// Adds to `relatedRules`.
+    #[must_use]
+    pub fn with_related_rules(
+        mut self,
+        related_rules: impl IntoIterator<Item = BriefcaseRule>,
+    ) -> Self {
+        self.related_rules.extend(related_rules);
+        self
+    }
+    /// Sets `relationshipField`.
+    #[must_use]
+    pub fn with_relationship_field(mut self, relationship_field: impl Into<String>) -> Self {
+        self.relationship_field = Some(relationship_field.into());
+        self
+    }
+    /// Sets `relationshipType`.
+    #[must_use]
+    pub fn with_relationship_type(
+        mut self,
+        relationship_type: BriefcaseRuleRelationshipType,
+    ) -> Self {
+        self.relationship_type = Some(relationship_type);
+        self
+    }
+    /// Sets `targetEntity`.
+    #[must_use]
+    pub fn with_target_entity(mut self, target_entity: impl Into<String>) -> Self {
+        self.target_entity = target_entity.into();
+        self
+    }
+}
 /// The descriptor of [`BriefcaseRule`].
 pub(crate) static BRIEFCASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -375,6 +510,47 @@ pub struct BriefcaseRuleFilter {
     pub filter_value: Option<String>,
     #[serde(rename = "targetEntityField", default)]
     pub target_entity_field: String,
+}
+#[cfg(feature = "builders")]
+impl BriefcaseRuleFilter {
+    /// Returns a `BriefcaseRuleFilter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        filter_operator: BriefcaseFilterOperator,
+        filter_seq_number: i32,
+        target_entity_field: impl Into<String>,
+    ) -> Self {
+        Self {
+            filter_operator,
+            filter_seq_number,
+            filter_value: None,
+            target_entity_field: target_entity_field.into(),
+        }
+    }
+    /// Sets `filterOperator`.
+    #[must_use]
+    pub fn with_filter_operator(mut self, filter_operator: BriefcaseFilterOperator) -> Self {
+        self.filter_operator = filter_operator;
+        self
+    }
+    /// Sets `filterSeqNumber`.
+    #[must_use]
+    pub fn with_filter_seq_number(mut self, filter_seq_number: i32) -> Self {
+        self.filter_seq_number = filter_seq_number;
+        self
+    }
+    /// Sets `filterValue`.
+    #[must_use]
+    pub fn with_filter_value(mut self, filter_value: impl Into<String>) -> Self {
+        self.filter_value = Some(filter_value.into());
+        self
+    }
+    /// Sets `targetEntityField`.
+    #[must_use]
+    pub fn with_target_entity_field(mut self, target_entity_field: impl Into<String>) -> Self {
+        self.target_entity_field = target_entity_field.into();
+        self
+    }
 }
 /// The descriptor of [`BriefcaseRuleFilter`].
 pub(crate) static BRIEFCASE_RULE_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -86,6 +86,111 @@ pub struct AIReplyRecommendationsSettings {
     )]
     pub enable_service_einstein_gpt_email_gen: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl AIReplyRecommendationsSettings {
+    /// Returns a `AIReplyRecommendationsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAIReplyRecommendations`.
+    #[must_use]
+    pub fn with_enable_ai_reply_recommendations(
+        mut self,
+        enable_ai_reply_recommendations: bool,
+    ) -> Self {
+        self.enable_ai_reply_recommendations = Some(enable_ai_reply_recommendations);
+        self
+    }
+    /// Sets `enableGenReplyRecommendations`.
+    #[must_use]
+    pub fn with_enable_gen_reply_recommendations(
+        mut self,
+        enable_gen_reply_recommendations: bool,
+    ) -> Self {
+        self.enable_gen_reply_recommendations = Some(enable_gen_reply_recommendations);
+        self
+    }
+    /// Sets `enableProactiveServiceReplies`.
+    #[must_use]
+    pub fn with_enable_proactive_service_replies(
+        mut self,
+        enable_proactive_service_replies: bool,
+    ) -> Self {
+        self.enable_proactive_service_replies = Some(enable_proactive_service_replies);
+        self
+    }
+    /// Sets `enableServiceEinsteinGPTGrounding`.
+    #[must_use]
+    pub fn with_enable_service_einstein_gpt_grounding(
+        mut self,
+        enable_service_einstein_gpt_grounding: bool,
+    ) -> Self {
+        self.enable_service_einstein_gpt_grounding = Some(enable_service_einstein_gpt_grounding);
+        self
+    }
+    /// Sets `enableServiceRepliesAutoTranslate`.
+    #[must_use]
+    pub fn with_enable_service_replies_auto_translate(
+        mut self,
+        enable_service_replies_auto_translate: bool,
+    ) -> Self {
+        self.enable_service_replies_auto_translate = Some(enable_service_replies_auto_translate);
+        self
+    }
+    /// Sets `enableServiceRepliesCapabilityForSA`.
+    #[must_use]
+    pub fn with_enable_service_replies_capability_for_sa(
+        mut self,
+        enable_service_replies_capability_for_sa: bool,
+    ) -> Self {
+        self.enable_service_replies_capability_for_sa =
+            Some(enable_service_replies_capability_for_sa);
+        self
+    }
+    /// Sets `enableServiceRepliesPause`.
+    #[must_use]
+    pub fn with_enable_service_replies_pause(mut self, enable_service_replies_pause: bool) -> Self {
+        self.enable_service_replies_pause = Some(enable_service_replies_pause);
+        self
+    }
+    /// Sets `enableServiceRepliesVoiceForSA`.
+    #[must_use]
+    pub fn with_enable_service_replies_voice_for_sa(
+        mut self,
+        enable_service_replies_voice_for_sa: bool,
+    ) -> Self {
+        self.enable_service_replies_voice_for_sa = Some(enable_service_replies_voice_for_sa);
+        self
+    }
+    /// Sets `hideSRPostButton`.
+    #[must_use]
+    pub fn with_hide_sr_post_button(mut self, hide_sr_post_button: bool) -> Self {
+        self.hide_sr_post_button = Some(hide_sr_post_button);
+        self
+    }
+    /// Sets `enableMultiIntentForSR`.
+    #[must_use]
+    pub fn with_enable_multi_intent_for_sr(mut self, enable_multi_intent_for_sr: bool) -> Self {
+        self.enable_multi_intent_for_sr = Some(enable_multi_intent_for_sr);
+        self
+    }
+    /// Sets `enableServiceEinsteinGPTEmailGen`.
+    #[must_use]
+    pub fn with_enable_service_einstein_gpt_email_gen(
+        mut self,
+        enable_service_einstein_gpt_email_gen: bool,
+    ) -> Self {
+        self.enable_service_einstein_gpt_email_gen = Some(enable_service_einstein_gpt_email_gen);
+        self
+    }
+}
 /// The descriptor of [`AIReplyRecommendationsSettings`].
 pub(crate) static AI_REPLY_RECOMMENDATIONS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

@@ -222,6 +222,150 @@ pub struct PolicyRuleDefinition {
     )]
     pub when_policy_rule_definition_clause_conjunction: Option<serde_json::Value>,
 }
+#[cfg(feature = "builders")]
+impl PolicyRuleDefinition {
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `action`.
+    #[must_use]
+    pub fn with_action(mut self, action: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.action.extend(action.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `actionScope`.
+    #[must_use]
+    pub fn with_action_scope(mut self, action_scope: impl Into<String>) -> Self {
+        self.action_scope = Some(action_scope.into());
+        self
+    }
+    /// Sets `category`.
+    #[must_use]
+    pub fn with_category(mut self, category: Category) -> Self {
+        self.category = category;
+        self
+    }
+    /// Sets `effect`.
+    #[must_use]
+    pub fn with_effect(mut self, effect: Effect) -> Self {
+        self.effect = effect;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `policyRuleDefinitionSetName`.
+    #[must_use]
+    pub fn with_policy_rule_definition_set_name(
+        mut self,
+        policy_rule_definition_set_name: impl Into<String>,
+    ) -> Self {
+        self.policy_rule_definition_set_name = policy_rule_definition_set_name.into();
+        self
+    }
+    /// Sets `policyRulePrincipalDomains`.
+    #[must_use]
+    pub fn with_policy_rule_principal_domains(
+        mut self,
+        policy_rule_principal_domains: serde_json::Value,
+    ) -> Self {
+        self.policy_rule_principal_domains = policy_rule_principal_domains;
+        self
+    }
+    /// Sets `policyRuleResourceDomains`.
+    #[must_use]
+    pub fn with_policy_rule_resource_domains(
+        mut self,
+        policy_rule_resource_domains: serde_json::Value,
+    ) -> Self {
+        self.policy_rule_resource_domains = policy_rule_resource_domains;
+        self
+    }
+    /// Sets `principalAuthenticationLevel`.
+    #[must_use]
+    pub fn with_principal_authentication_level(
+        mut self,
+        principal_authentication_level: PrincipalAuthenticationLevel,
+    ) -> Self {
+        self.principal_authentication_level = Some(principal_authentication_level);
+        self
+    }
+    /// Adds to `principalDomain`.
+    #[must_use]
+    pub fn with_principal_domain(
+        mut self,
+        principal_domain: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.principal_domain
+            .extend(principal_domain.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `principalScopeType`.
+    #[must_use]
+    pub fn with_principal_scope_type(
+        mut self,
+        principal_scope_type: RulePrincipalScopeType,
+    ) -> Self {
+        self.principal_scope_type = principal_scope_type;
+        self
+    }
+    /// Sets `resourceExpression`.
+    #[must_use]
+    pub fn with_resource_expression(mut self, resource_expression: serde_json::Value) -> Self {
+        self.resource_expression = Some(resource_expression);
+        self
+    }
+    /// Sets `resourceScopeType`.
+    #[must_use]
+    pub fn with_resource_scope_type(mut self, resource_scope_type: RuleResourceScopeType) -> Self {
+        self.resource_scope_type = resource_scope_type;
+        self
+    }
+    /// Sets `resourceTransform`.
+    #[must_use]
+    pub fn with_resource_transform(mut self, resource_transform: ResourceTransform) -> Self {
+        self.resource_transform = Some(resource_transform);
+        self
+    }
+    /// Sets `ruleConsumer`.
+    #[must_use]
+    pub fn with_rule_consumer(mut self, rule_consumer: RuleConsumer) -> Self {
+        self.rule_consumer = Some(rule_consumer);
+        self
+    }
+    /// Sets `transformPrecedence`.
+    #[must_use]
+    pub fn with_transform_precedence(mut self, transform_precedence: f64) -> Self {
+        self.transform_precedence = Some(transform_precedence);
+        self
+    }
+    /// Sets `unlessPolicyRuleDefinitionClauseConjunction`.
+    #[must_use]
+    pub fn with_unless_policy_rule_definition_clause_conjunction(
+        mut self,
+        unless_policy_rule_definition_clause_conjunction: serde_json::Value,
+    ) -> Self {
+        self.unless_policy_rule_definition_clause_conjunction =
+            Some(unless_policy_rule_definition_clause_conjunction);
+        self
+    }
+    /// Sets `whenPolicyRuleDefinitionClauseConjunction`.
+    #[must_use]
+    pub fn with_when_policy_rule_definition_clause_conjunction(
+        mut self,
+        when_policy_rule_definition_clause_conjunction: serde_json::Value,
+    ) -> Self {
+        self.when_policy_rule_definition_clause_conjunction =
+            Some(when_policy_rule_definition_clause_conjunction);
+        self
+    }
+}
 /// The descriptor of [`PolicyRuleDefinition`].
 pub(crate) static POLICY_RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -482,6 +626,57 @@ pub struct PolicyRuleDefinitionSet {
         skip_serializing_if = "Option::is_none"
     )]
     pub replicated: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PolicyRuleDefinitionSet {
+    /// Returns a `PolicyRuleDefinitionSet` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            builder_compatible: None,
+            builder_validated: None,
+            description: None,
+            label: label.into(),
+            replicated: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `builderCompatible`.
+    #[must_use]
+    pub fn with_builder_compatible(mut self, builder_compatible: bool) -> Self {
+        self.builder_compatible = Some(builder_compatible);
+        self
+    }
+    /// Sets `builderValidated`.
+    #[must_use]
+    pub fn with_builder_validated(mut self, builder_validated: bool) -> Self {
+        self.builder_validated = Some(builder_validated);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `replicated`.
+    #[must_use]
+    pub fn with_replicated(mut self, replicated: bool) -> Self {
+        self.replicated = Some(replicated);
+        self
+    }
 }
 /// The descriptor of [`PolicyRuleDefinitionSet`].
 pub(crate) static POLICY_RULE_DEFINITION_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =

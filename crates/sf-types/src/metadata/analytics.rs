@@ -35,6 +35,78 @@ pub struct AnalyticSnapshot {
     #[serde(rename = "targetObject", default)]
     pub target_object: String,
 }
+#[cfg(feature = "builders")]
+impl AnalyticSnapshot {
+    /// Returns a `AnalyticSnapshot` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        name: impl Into<String>,
+        source_report: impl Into<String>,
+        target_object: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            group_column: None,
+            mappings: Vec::new(),
+            name: name.into(),
+            running_user: None,
+            source_report: source_report.into(),
+            target_object: target_object.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `groupColumn`.
+    #[must_use]
+    pub fn with_group_column(mut self, group_column: impl Into<String>) -> Self {
+        self.group_column = Some(group_column.into());
+        self
+    }
+    /// Adds to `mappings`.
+    #[must_use]
+    pub fn with_mappings(
+        mut self,
+        mappings: impl IntoIterator<Item = AnalyticSnapshotMapping>,
+    ) -> Self {
+        self.mappings.extend(mappings);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `runningUser`.
+    #[must_use]
+    pub fn with_running_user(mut self, running_user: impl Into<String>) -> Self {
+        self.running_user = Some(running_user.into());
+        self
+    }
+    /// Sets `sourceReport`.
+    #[must_use]
+    pub fn with_source_report(mut self, source_report: impl Into<String>) -> Self {
+        self.source_report = source_report.into();
+        self
+    }
+    /// Sets `targetObject`.
+    #[must_use]
+    pub fn with_target_object(mut self, target_object: impl Into<String>) -> Self {
+        self.target_object = target_object.into();
+        self
+    }
+}
 /// The descriptor of [`AnalyticSnapshot`].
 pub(crate) static ANALYTIC_SNAPSHOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -165,6 +237,47 @@ pub struct AnalyticSnapshotMapping {
     pub source_type: ReportJobSourceTypes,
     #[serde(rename = "targetField", default)]
     pub target_field: String,
+}
+#[cfg(feature = "builders")]
+impl AnalyticSnapshotMapping {
+    /// Returns a `AnalyticSnapshotMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        source_field: impl Into<String>,
+        source_type: ReportJobSourceTypes,
+        target_field: impl Into<String>,
+    ) -> Self {
+        Self {
+            aggregate_type: None,
+            source_field: source_field.into(),
+            source_type,
+            target_field: target_field.into(),
+        }
+    }
+    /// Sets `aggregateType`.
+    #[must_use]
+    pub fn with_aggregate_type(mut self, aggregate_type: crate::common::ReportSummaryType) -> Self {
+        self.aggregate_type = Some(aggregate_type);
+        self
+    }
+    /// Sets `sourceField`.
+    #[must_use]
+    pub fn with_source_field(mut self, source_field: impl Into<String>) -> Self {
+        self.source_field = source_field.into();
+        self
+    }
+    /// Sets `sourceType`.
+    #[must_use]
+    pub fn with_source_type(mut self, source_type: ReportJobSourceTypes) -> Self {
+        self.source_type = source_type;
+        self
+    }
+    /// Sets `targetField`.
+    #[must_use]
+    pub fn with_target_field(mut self, target_field: impl Into<String>) -> Self {
+        self.target_field = target_field.into();
+        self
+    }
 }
 /// The descriptor of [`AnalyticSnapshotMapping`].
 pub(crate) static ANALYTIC_SNAPSHOT_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -402,6 +515,64 @@ pub struct AnalyticsAgentDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<AnalyticsAgentDefinitionType>,
+}
+#[cfg(feature = "builders")]
+impl AnalyticsAgentDefinition {
+    /// Returns a `AnalyticsAgentDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            bot: None,
+            is_discovery_agent: None,
+            label: label.into(),
+            llm_override: None,
+            mode: None,
+            r#type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `bot`.
+    #[must_use]
+    pub fn with_bot(mut self, bot: impl Into<String>) -> Self {
+        self.bot = Some(bot.into());
+        self
+    }
+    /// Sets `isDiscoveryAgent`.
+    #[must_use]
+    pub fn with_is_discovery_agent(mut self, is_discovery_agent: bool) -> Self {
+        self.is_discovery_agent = Some(is_discovery_agent);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `llmOverride`.
+    #[must_use]
+    pub fn with_llm_override(mut self, llm_override: impl Into<String>) -> Self {
+        self.llm_override = Some(llm_override.into());
+        self
+    }
+    /// Sets `mode`.
+    #[must_use]
+    pub fn with_mode(mut self, mode: AnalyticsAgentDefinitionMode) -> Self {
+        self.mode = Some(mode);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: AnalyticsAgentDefinitionType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
 }
 /// The descriptor of [`AnalyticsAgentDefinition`].
 pub(crate) static ANALYTICS_AGENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -664,6 +835,53 @@ pub struct AnalyticsAssetAction {
     )]
     pub version: Option<crate::Decimal>,
 }
+#[cfg(feature = "builders")]
+impl AnalyticsAssetAction {
+    /// Returns a `AnalyticsAssetAction` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(action_type: AnalyticsActionType, event_type: AnalyticsActionEventType) -> Self {
+        Self {
+            action_type,
+            analytics_asset_version: None,
+            event_type,
+            parameters: None,
+            version: None,
+        }
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: AnalyticsActionType) -> Self {
+        self.action_type = action_type;
+        self
+    }
+    /// Sets `analyticsAssetVersion`.
+    #[must_use]
+    pub fn with_analytics_asset_version(
+        mut self,
+        analytics_asset_version: impl Into<String>,
+    ) -> Self {
+        self.analytics_asset_version = Some(analytics_asset_version.into());
+        self
+    }
+    /// Sets `eventType`.
+    #[must_use]
+    pub fn with_event_type(mut self, event_type: AnalyticsActionEventType) -> Self {
+        self.event_type = event_type;
+        self
+    }
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn with_parameters(mut self, parameters: impl Into<String>) -> Self {
+        self.parameters = Some(parameters.into());
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: crate::Decimal) -> Self {
+        self.version = Some(version);
+        self
+    }
+}
 /// The descriptor of [`AnalyticsAssetAction`].
 pub(crate) static ANALYTICS_ASSET_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -748,6 +966,20 @@ pub struct AnalyticsButtonWidgetDef {
     )]
     pub parameters: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AnalyticsButtonWidgetDef {
+    /// Returns a `AnalyticsButtonWidgetDef` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn with_parameters(mut self, parameters: impl Into<String>) -> Self {
+        self.parameters = Some(parameters.into());
+        self
+    }
+}
 /// The descriptor of [`AnalyticsButtonWidgetDef`].
 pub(crate) static ANALYTICS_BUTTON_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -789,6 +1021,26 @@ pub struct AnalyticsContainerWidgetDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub parameters: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AnalyticsContainerWidgetDef {
+    /// Returns a `AnalyticsContainerWidgetDef` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `backgroundSource`.
+    #[must_use]
+    pub fn with_background_source(mut self, background_source: impl Into<String>) -> Self {
+        self.background_source = Some(background_source.into());
+        self
+    }
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn with_parameters(mut self, parameters: impl Into<String>) -> Self {
+        self.parameters = Some(parameters.into());
+        self
+    }
 }
 /// The descriptor of [`AnalyticsContainerWidgetDef`].
 pub(crate) static ANALYTICS_CONTAINER_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -844,6 +1096,53 @@ pub struct AnalyticsDashPageWidget {
     pub row: Option<String>,
     #[serde(rename = "rowspan", default, skip_serializing_if = "Option::is_none")]
     pub rowspan: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AnalyticsDashPageWidget {
+    /// Returns a `AnalyticsDashPageWidget` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(analytics_dashboard_widget: impl Into<String>) -> Self {
+        Self {
+            analytics_dashboard_widget: analytics_dashboard_widget.into(),
+            colspan: None,
+            column: None,
+            row: None,
+            rowspan: None,
+        }
+    }
+    /// Sets `analyticsDashboardWidget`.
+    #[must_use]
+    pub fn with_analytics_dashboard_widget(
+        mut self,
+        analytics_dashboard_widget: impl Into<String>,
+    ) -> Self {
+        self.analytics_dashboard_widget = analytics_dashboard_widget.into();
+        self
+    }
+    /// Sets `colspan`.
+    #[must_use]
+    pub fn with_colspan(mut self, colspan: impl Into<String>) -> Self {
+        self.colspan = Some(colspan.into());
+        self
+    }
+    /// Sets `column`.
+    #[must_use]
+    pub fn with_column(mut self, column: impl Into<String>) -> Self {
+        self.column = Some(column.into());
+        self
+    }
+    /// Sets `row`.
+    #[must_use]
+    pub fn with_row(mut self, row: impl Into<String>) -> Self {
+        self.row = Some(row.into());
+        self
+    }
+    /// Sets `rowspan`.
+    #[must_use]
+    pub fn with_rowspan(mut self, rowspan: impl Into<String>) -> Self {
+        self.rowspan = Some(rowspan.into());
+        self
+    }
 }
 /// The descriptor of [`AnalyticsDashPageWidget`].
 pub(crate) static ANALYTICS_DASH_PAGE_WIDGET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1002,6 +1301,146 @@ pub struct AnalyticsDashboard {
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<AnalyticsDashboardType>,
+}
+#[cfg(feature = "builders")]
+impl AnalyticsDashboard {
+    /// Returns a `AnalyticsDashboard` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(analytics_workspace: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            analytics_workspace: analytics_workspace.into(),
+            background_source: None,
+            custom_config: None,
+            description: None,
+            last_draft_modified_date: None,
+            last_published_date: None,
+            layouts: Vec::new(),
+            master_label: master_label.into(),
+            style: None,
+            template_asset_source_name: None,
+            template_source: None,
+            version: None,
+            widgets: Vec::new(),
+            workspace_asset_relationships: Vec::new(),
+            r#type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `analyticsWorkspace`.
+    #[must_use]
+    pub fn with_analytics_workspace(mut self, analytics_workspace: impl Into<String>) -> Self {
+        self.analytics_workspace = analytics_workspace.into();
+        self
+    }
+    /// Sets `backgroundSource`.
+    #[must_use]
+    pub fn with_background_source(mut self, background_source: impl Into<String>) -> Self {
+        self.background_source = Some(background_source.into());
+        self
+    }
+    /// Sets `customConfig`.
+    #[must_use]
+    pub fn with_custom_config(mut self, custom_config: impl Into<String>) -> Self {
+        self.custom_config = Some(custom_config.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `lastDraftModifiedDate`.
+    #[must_use]
+    pub fn with_last_draft_modified_date(
+        mut self,
+        last_draft_modified_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.last_draft_modified_date = Some(last_draft_modified_date);
+        self
+    }
+    /// Sets `lastPublishedDate`.
+    #[must_use]
+    pub fn with_last_published_date(
+        mut self,
+        last_published_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.last_published_date = Some(last_published_date);
+        self
+    }
+    /// Adds to `layouts`.
+    #[must_use]
+    pub fn with_layouts(
+        mut self,
+        layouts: impl IntoIterator<Item = AnalyticsDashboardLayout>,
+    ) -> Self {
+        self.layouts.extend(layouts);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `style`.
+    #[must_use]
+    pub fn with_style(mut self, style: impl Into<String>) -> Self {
+        self.style = Some(style.into());
+        self
+    }
+    /// Sets `templateAssetSourceName`.
+    #[must_use]
+    pub fn with_template_asset_source_name(
+        mut self,
+        template_asset_source_name: impl Into<String>,
+    ) -> Self {
+        self.template_asset_source_name = Some(template_asset_source_name.into());
+        self
+    }
+    /// Sets `templateSource`.
+    #[must_use]
+    pub fn with_template_source(mut self, template_source: impl Into<String>) -> Self {
+        self.template_source = Some(template_source.into());
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: crate::Decimal) -> Self {
+        self.version = Some(version);
+        self
+    }
+    /// Adds to `widgets`.
+    #[must_use]
+    pub fn with_widgets(
+        mut self,
+        widgets: impl IntoIterator<Item = AnalyticsDashboardWidget>,
+    ) -> Self {
+        self.widgets.extend(widgets);
+        self
+    }
+    /// Adds to `workspaceAssetRelationships`.
+    #[must_use]
+    pub fn with_workspace_asset_relationships(
+        mut self,
+        workspace_asset_relationships: impl IntoIterator<Item = AnalyticsWorkspaceAsset>,
+    ) -> Self {
+        self.workspace_asset_relationships
+            .extend(workspace_asset_relationships);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: AnalyticsDashboardType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
 }
 /// The descriptor of [`AnalyticsDashboard`].
 pub(crate) static ANALYTICS_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1255,6 +1694,95 @@ pub struct AnalyticsDashboardLayout {
     #[serde(rename = "minWidth", default, skip_serializing_if = "Option::is_none")]
     pub min_width: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AnalyticsDashboardLayout {
+    /// Returns a `AnalyticsDashboardLayout` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(analytics_dashboard: impl Into<String>) -> Self {
+        Self {
+            analytics_dashboard: analytics_dashboard.into(),
+            analytics_dashboard_version: None,
+            column_count: None,
+            label: None,
+            layout_name: None,
+            max_width: None,
+            pages: Vec::new(),
+            row_height: None,
+            style: None,
+            version: None,
+            min_width: None,
+        }
+    }
+    /// Sets `analyticsDashboard`.
+    #[must_use]
+    pub fn with_analytics_dashboard(mut self, analytics_dashboard: impl Into<String>) -> Self {
+        self.analytics_dashboard = analytics_dashboard.into();
+        self
+    }
+    /// Sets `analyticsDashboardVersion`.
+    #[must_use]
+    pub fn with_analytics_dashboard_version(
+        mut self,
+        analytics_dashboard_version: impl Into<String>,
+    ) -> Self {
+        self.analytics_dashboard_version = Some(analytics_dashboard_version.into());
+        self
+    }
+    /// Sets `columnCount`.
+    #[must_use]
+    pub fn with_column_count(mut self, column_count: impl Into<String>) -> Self {
+        self.column_count = Some(column_count.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `layoutName`.
+    #[must_use]
+    pub fn with_layout_name(mut self, layout_name: impl Into<String>) -> Self {
+        self.layout_name = Some(layout_name.into());
+        self
+    }
+    /// Sets `maxWidth`.
+    #[must_use]
+    pub fn with_max_width(mut self, max_width: impl Into<String>) -> Self {
+        self.max_width = Some(max_width.into());
+        self
+    }
+    /// Adds to `pages`.
+    #[must_use]
+    pub fn with_pages(mut self, pages: impl IntoIterator<Item = AnalyticsDashboardPage>) -> Self {
+        self.pages.extend(pages);
+        self
+    }
+    /// Sets `rowHeight`.
+    #[must_use]
+    pub fn with_row_height(mut self, row_height: impl Into<String>) -> Self {
+        self.row_height = Some(row_height.into());
+        self
+    }
+    /// Sets `style`.
+    #[must_use]
+    pub fn with_style(mut self, style: impl Into<String>) -> Self {
+        self.style = Some(style.into());
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: crate::Decimal) -> Self {
+        self.version = Some(version);
+        self
+    }
+    /// Sets `minWidth`.
+    #[must_use]
+    pub fn with_min_width(mut self, min_width: impl Into<String>) -> Self {
+        self.min_width = Some(min_width.into());
+        self
+    }
+}
 /// The descriptor of [`AnalyticsDashboardLayout`].
 pub(crate) static ANALYTICS_DASHBOARD_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1411,6 +1939,41 @@ pub struct AnalyticsDashboardPage {
     pub page_name: Option<String>,
     #[serde(rename = "pageWidgets", default)]
     pub page_widgets: Vec<AnalyticsDashPageWidget>,
+}
+#[cfg(feature = "builders")]
+impl AnalyticsDashboardPage {
+    /// Returns a `AnalyticsDashboardPage` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `index`.
+    #[must_use]
+    pub fn with_index(mut self, index: i32) -> Self {
+        self.index = Some(index);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `pageName`.
+    #[must_use]
+    pub fn with_page_name(mut self, page_name: impl Into<String>) -> Self {
+        self.page_name = Some(page_name.into());
+        self
+    }
+    /// Adds to `pageWidgets`.
+    #[must_use]
+    pub fn with_page_widgets(
+        mut self,
+        page_widgets: impl IntoIterator<Item = AnalyticsDashPageWidget>,
+    ) -> Self {
+        self.page_widgets.extend(page_widgets);
+        self
+    }
 }
 /// The descriptor of [`AnalyticsDashboardPage`].
 pub(crate) static ANALYTICS_DASHBOARD_PAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1578,6 +2141,163 @@ pub struct AnalyticsDashboardWidget {
         skip_serializing_if = "Option::is_none"
     )]
     pub widget_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AnalyticsDashboardWidget {
+    /// Returns a `AnalyticsDashboardWidget` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(analytics_dashboard: impl Into<String>, r#type: AnalyticsWidgetType) -> Self {
+        Self {
+            analytics_dashboard: analytics_dashboard.into(),
+            analytics_dashboard_version: None,
+            button_widget_defs: Vec::new(),
+            container_widget_defs: Vec::new(),
+            dynamic_tokens: Vec::new(),
+            filter_widget_defs: Vec::new(),
+            image_widget_defs: Vec::new(),
+            label: None,
+            metric_widget_defs: Vec::new(),
+            navigation_widget_defs: Vec::new(),
+            parameter_widget_defs: Vec::new(),
+            text_widget_defs: Vec::new(),
+            r#type,
+            viz_widget_defs: Vec::new(),
+            widget_actions: Vec::new(),
+            widget_name: None,
+        }
+    }
+    /// Sets `analyticsDashboard`.
+    #[must_use]
+    pub fn with_analytics_dashboard(mut self, analytics_dashboard: impl Into<String>) -> Self {
+        self.analytics_dashboard = analytics_dashboard.into();
+        self
+    }
+    /// Sets `analyticsDashboardVersion`.
+    #[must_use]
+    pub fn with_analytics_dashboard_version(
+        mut self,
+        analytics_dashboard_version: impl Into<String>,
+    ) -> Self {
+        self.analytics_dashboard_version = Some(analytics_dashboard_version.into());
+        self
+    }
+    /// Adds to `buttonWidgetDefs`.
+    #[must_use]
+    pub fn with_button_widget_defs(
+        mut self,
+        button_widget_defs: impl IntoIterator<Item = AnalyticsButtonWidgetDef>,
+    ) -> Self {
+        self.button_widget_defs.extend(button_widget_defs);
+        self
+    }
+    /// Adds to `containerWidgetDefs`.
+    #[must_use]
+    pub fn with_container_widget_defs(
+        mut self,
+        container_widget_defs: impl IntoIterator<Item = AnalyticsContainerWidgetDef>,
+    ) -> Self {
+        self.container_widget_defs.extend(container_widget_defs);
+        self
+    }
+    /// Adds to `dynamicTokens`.
+    #[must_use]
+    pub fn with_dynamic_tokens(
+        mut self,
+        dynamic_tokens: impl IntoIterator<Item = AnlytDshbrdWdgtDynamicTkn>,
+    ) -> Self {
+        self.dynamic_tokens.extend(dynamic_tokens);
+        self
+    }
+    /// Adds to `filterWidgetDefs`.
+    #[must_use]
+    pub fn with_filter_widget_defs(
+        mut self,
+        filter_widget_defs: impl IntoIterator<Item = AnalyticsFilterWidgetDef>,
+    ) -> Self {
+        self.filter_widget_defs.extend(filter_widget_defs);
+        self
+    }
+    /// Adds to `imageWidgetDefs`.
+    #[must_use]
+    pub fn with_image_widget_defs(
+        mut self,
+        image_widget_defs: impl IntoIterator<Item = AnalyticsImageWidgetDef>,
+    ) -> Self {
+        self.image_widget_defs.extend(image_widget_defs);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Adds to `metricWidgetDefs`.
+    #[must_use]
+    pub fn with_metric_widget_defs(
+        mut self,
+        metric_widget_defs: impl IntoIterator<Item = AnalyticsMetricWidgetDef>,
+    ) -> Self {
+        self.metric_widget_defs.extend(metric_widget_defs);
+        self
+    }
+    /// Adds to `navigationWidgetDefs`.
+    #[must_use]
+    pub fn with_navigation_widget_defs(
+        mut self,
+        navigation_widget_defs: impl IntoIterator<Item = AnalyticsNavWidgetDef>,
+    ) -> Self {
+        self.navigation_widget_defs.extend(navigation_widget_defs);
+        self
+    }
+    /// Adds to `parameterWidgetDefs`.
+    #[must_use]
+    pub fn with_parameter_widget_defs(
+        mut self,
+        parameter_widget_defs: impl IntoIterator<Item = AnalyticsParamWidgetDef>,
+    ) -> Self {
+        self.parameter_widget_defs.extend(parameter_widget_defs);
+        self
+    }
+    /// Adds to `textWidgetDefs`.
+    #[must_use]
+    pub fn with_text_widget_defs(
+        mut self,
+        text_widget_defs: impl IntoIterator<Item = AnalyticsTextWidgetDef>,
+    ) -> Self {
+        self.text_widget_defs.extend(text_widget_defs);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: AnalyticsWidgetType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Adds to `vizWidgetDefs`.
+    #[must_use]
+    pub fn with_viz_widget_defs(
+        mut self,
+        viz_widget_defs: impl IntoIterator<Item = AnalyticsVizWidgetDef>,
+    ) -> Self {
+        self.viz_widget_defs.extend(viz_widget_defs);
+        self
+    }
+    /// Adds to `widgetActions`.
+    #[must_use]
+    pub fn with_widget_actions(
+        mut self,
+        widget_actions: impl IntoIterator<Item = AnalyticsAssetAction>,
+    ) -> Self {
+        self.widget_actions.extend(widget_actions);
+        self
+    }
+    /// Sets `widgetName`.
+    #[must_use]
+    pub fn with_widget_name(mut self, widget_name: impl Into<String>) -> Self {
+        self.widget_name = Some(widget_name.into());
+        self
+    }
 }
 /// The descriptor of [`AnalyticsDashboardWidget`].
 pub(crate) static ANALYTICS_DASHBOARD_WIDGET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1861,6 +2581,32 @@ pub struct AnalyticsFilterWidgetDef {
     #[serde(rename = "source", default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AnalyticsFilterWidgetDef {
+    /// Returns a `AnalyticsFilterWidgetDef` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `initialValues`.
+    #[must_use]
+    pub fn with_initial_values(mut self, initial_values: impl Into<String>) -> Self {
+        self.initial_values = Some(initial_values.into());
+        self
+    }
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn with_parameters(mut self, parameters: impl Into<String>) -> Self {
+        self.parameters = Some(parameters.into());
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
+}
 /// The descriptor of [`AnalyticsFilterWidgetDef`].
 pub(crate) static ANALYTICS_FILTER_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1925,6 +2671,26 @@ pub struct AnalyticsImageWidgetDef {
     #[serde(rename = "source", default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AnalyticsImageWidgetDef {
+    /// Returns a `AnalyticsImageWidgetDef` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn with_parameters(mut self, parameters: impl Into<String>) -> Self {
+        self.parameters = Some(parameters.into());
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
+}
 /// The descriptor of [`AnalyticsImageWidgetDef`].
 pub(crate) static ANALYTICS_IMAGE_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1979,6 +2745,36 @@ pub struct AnalyticsLlmOverride {
         skip_serializing_if = "Option::is_none"
     )]
     pub parameters: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AnalyticsLlmOverride {
+    /// Returns a `AnalyticsLlmOverride` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            label: label.into(),
+            parameters: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn with_parameters(mut self, parameters: impl Into<String>) -> Self {
+        self.parameters = Some(parameters.into());
+        self
+    }
 }
 /// The descriptor of [`AnalyticsLlmOverride`].
 pub(crate) static ANALYTICS_LLM_OVERRIDE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2078,6 +2874,44 @@ pub struct AnalyticsMetricWidgetDef {
     )]
     pub version: Option<crate::Decimal>,
 }
+#[cfg(feature = "builders")]
+impl AnalyticsMetricWidgetDef {
+    /// Returns a `AnalyticsMetricWidgetDef` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn with_parameters(mut self, parameters: impl Into<String>) -> Self {
+        self.parameters = Some(parameters.into());
+        self
+    }
+    /// Sets `semanticModel`.
+    #[must_use]
+    pub fn with_semantic_model(mut self, semantic_model: impl Into<String>) -> Self {
+        self.semantic_model = Some(semantic_model.into());
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
+    /// Sets `sourceDeprecated`.
+    #[must_use]
+    pub fn with_source_deprecated(mut self, source_deprecated: impl Into<String>) -> Self {
+        self.source_deprecated = Some(source_deprecated.into());
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: crate::Decimal) -> Self {
+        self.version = Some(version);
+        self
+    }
+}
 /// The descriptor of [`AnalyticsMetricWidgetDef`].
 pub(crate) static ANALYTICS_METRIC_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2162,6 +2996,20 @@ pub struct AnalyticsNavWidgetDef {
     )]
     pub parameters: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AnalyticsNavWidgetDef {
+    /// Returns a `AnalyticsNavWidgetDef` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn with_parameters(mut self, parameters: impl Into<String>) -> Self {
+        self.parameters = Some(parameters.into());
+        self
+    }
+}
 /// The descriptor of [`AnalyticsNavWidgetDef`].
 pub(crate) static ANALYTICS_NAV_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2205,6 +3053,32 @@ pub struct AnalyticsParamWidgetDef {
     pub parameters: Option<String>,
     #[serde(rename = "source", default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AnalyticsParamWidgetDef {
+    /// Returns a `AnalyticsParamWidgetDef` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `initialValues`.
+    #[must_use]
+    pub fn with_initial_values(mut self, initial_values: impl Into<String>) -> Self {
+        self.initial_values = Some(initial_values.into());
+        self
+    }
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn with_parameters(mut self, parameters: impl Into<String>) -> Self {
+        self.parameters = Some(parameters.into());
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
 }
 /// The descriptor of [`AnalyticsParamWidgetDef`].
 pub(crate) static ANALYTICS_PARAM_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2267,6 +3141,20 @@ pub struct AnalyticsTextWidgetDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub parameters: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AnalyticsTextWidgetDef {
+    /// Returns a `AnalyticsTextWidgetDef` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn with_parameters(mut self, parameters: impl Into<String>) -> Self {
+        self.parameters = Some(parameters.into());
+        self
+    }
 }
 /// The descriptor of [`AnalyticsTextWidgetDef`].
 pub(crate) static ANALYTICS_TEXT_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2368,6 +3256,145 @@ pub struct AnalyticsVisualization {
     pub visual_specification: String,
     #[serde(rename = "workspaceAssetRelationships", default)]
     pub workspace_asset_relationships: Vec<AnalyticsWorkspaceAsset>,
+}
+#[cfg(feature = "builders")]
+impl AnalyticsVisualization {
+    /// Returns a `AnalyticsVisualization` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        analytics_workspace: impl Into<String>,
+        data_source: impl Into<String>,
+        master_label: impl Into<String>,
+        visual_specification: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            actions: Vec::new(),
+            analytics_workspace: analytics_workspace.into(),
+            creation_source: None,
+            data_source: data_source.into(),
+            description: None,
+            fields: Vec::new(),
+            last_draft_modified_date: None,
+            last_published_date: None,
+            master_label: master_label.into(),
+            template_asset_source_name: None,
+            template_source: None,
+            version: None,
+            views: Vec::new(),
+            visual_specification: visual_specification.into(),
+            workspace_asset_relationships: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `actions`.
+    #[must_use]
+    pub fn with_actions(mut self, actions: impl IntoIterator<Item = AnalyticsAssetAction>) -> Self {
+        self.actions.extend(actions);
+        self
+    }
+    /// Sets `analyticsWorkspace`.
+    #[must_use]
+    pub fn with_analytics_workspace(mut self, analytics_workspace: impl Into<String>) -> Self {
+        self.analytics_workspace = analytics_workspace.into();
+        self
+    }
+    /// Sets `creationSource`.
+    #[must_use]
+    pub fn with_creation_source(mut self, creation_source: impl Into<String>) -> Self {
+        self.creation_source = Some(creation_source.into());
+        self
+    }
+    /// Sets `dataSource`.
+    #[must_use]
+    pub fn with_data_source(mut self, data_source: impl Into<String>) -> Self {
+        self.data_source = data_source.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(mut self, fields: impl IntoIterator<Item = AnalyticsVizField>) -> Self {
+        self.fields.extend(fields);
+        self
+    }
+    /// Sets `lastDraftModifiedDate`.
+    #[must_use]
+    pub fn with_last_draft_modified_date(
+        mut self,
+        last_draft_modified_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.last_draft_modified_date = Some(last_draft_modified_date);
+        self
+    }
+    /// Sets `lastPublishedDate`.
+    #[must_use]
+    pub fn with_last_published_date(
+        mut self,
+        last_published_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.last_published_date = Some(last_published_date);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `templateAssetSourceName`.
+    #[must_use]
+    pub fn with_template_asset_source_name(
+        mut self,
+        template_asset_source_name: impl Into<String>,
+    ) -> Self {
+        self.template_asset_source_name = Some(template_asset_source_name.into());
+        self
+    }
+    /// Sets `templateSource`.
+    #[must_use]
+    pub fn with_template_source(mut self, template_source: impl Into<String>) -> Self {
+        self.template_source = Some(template_source.into());
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: crate::Decimal) -> Self {
+        self.version = Some(version);
+        self
+    }
+    /// Adds to `views`.
+    #[must_use]
+    pub fn with_views(mut self, views: impl IntoIterator<Item = AnalyticsVizViewDef>) -> Self {
+        self.views.extend(views);
+        self
+    }
+    /// Sets `visualSpecification`.
+    #[must_use]
+    pub fn with_visual_specification(mut self, visual_specification: impl Into<String>) -> Self {
+        self.visual_specification = visual_specification.into();
+        self
+    }
+    /// Adds to `workspaceAssetRelationships`.
+    #[must_use]
+    pub fn with_workspace_asset_relationships(
+        mut self,
+        workspace_asset_relationships: impl IntoIterator<Item = AnalyticsWorkspaceAsset>,
+    ) -> Self {
+        self.workspace_asset_relationships
+            .extend(workspace_asset_relationships);
+        self
+    }
 }
 /// The descriptor of [`AnalyticsVisualization`].
 pub(crate) static ANALYTICS_VISUALIZATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2667,6 +3694,137 @@ pub struct AnalyticsVizField {
     )]
     pub r#type: Option<VisualizationFieldType>,
 }
+#[cfg(feature = "builders")]
+impl AnalyticsVizField {
+    /// Returns a `AnalyticsVizField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field_key: impl Into<String>) -> Self {
+        Self {
+            ad_hoc_calc: None,
+            analytics_viz_version: None,
+            compute_using: None,
+            display_category: None,
+            field_key: field_key.into(),
+            field_name: None,
+            function: None,
+            hierarchy_level: None,
+            hierarchy_name: None,
+            label: None,
+            latitude_or_y: None,
+            longitude_or_x: None,
+            object_name: None,
+            position_name: None,
+            quick_table_calc: None,
+            role: None,
+            r#type: None,
+        }
+    }
+    /// Sets `adHocCalc`.
+    #[must_use]
+    pub fn with_ad_hoc_calc(mut self, ad_hoc_calc: impl Into<String>) -> Self {
+        self.ad_hoc_calc = Some(ad_hoc_calc.into());
+        self
+    }
+    /// Sets `analyticsVizVersion`.
+    #[must_use]
+    pub fn with_analytics_viz_version(mut self, analytics_viz_version: impl Into<String>) -> Self {
+        self.analytics_viz_version = Some(analytics_viz_version.into());
+        self
+    }
+    /// Sets `computeUsing`.
+    #[must_use]
+    pub fn with_compute_using(mut self, compute_using: impl Into<String>) -> Self {
+        self.compute_using = Some(compute_using.into());
+        self
+    }
+    /// Sets `displayCategory`.
+    #[must_use]
+    pub fn with_display_category(
+        mut self,
+        display_category: VisualizationFieldDisplayCategoryType,
+    ) -> Self {
+        self.display_category = Some(display_category);
+        self
+    }
+    /// Sets `fieldKey`.
+    #[must_use]
+    pub fn with_field_key(mut self, field_key: impl Into<String>) -> Self {
+        self.field_key = field_key.into();
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = Some(field_name.into());
+        self
+    }
+    /// Sets `function`.
+    #[must_use]
+    pub fn with_function(mut self, function: VisualizationFieldFunctionType) -> Self {
+        self.function = Some(function);
+        self
+    }
+    /// Sets `hierarchyLevel`.
+    #[must_use]
+    pub fn with_hierarchy_level(mut self, hierarchy_level: i32) -> Self {
+        self.hierarchy_level = Some(hierarchy_level);
+        self
+    }
+    /// Sets `hierarchyName`.
+    #[must_use]
+    pub fn with_hierarchy_name(mut self, hierarchy_name: impl Into<String>) -> Self {
+        self.hierarchy_name = Some(hierarchy_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `latitudeOrY`.
+    #[must_use]
+    pub fn with_latitude_or_y(mut self, latitude_or_y: impl Into<String>) -> Self {
+        self.latitude_or_y = Some(latitude_or_y.into());
+        self
+    }
+    /// Sets `longitudeOrX`.
+    #[must_use]
+    pub fn with_longitude_or_x(mut self, longitude_or_x: impl Into<String>) -> Self {
+        self.longitude_or_x = Some(longitude_or_x.into());
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = Some(object_name.into());
+        self
+    }
+    /// Sets `positionName`.
+    #[must_use]
+    pub fn with_position_name(mut self, position_name: impl Into<String>) -> Self {
+        self.position_name = Some(position_name.into());
+        self
+    }
+    /// Sets `quickTableCalc`.
+    #[must_use]
+    pub fn with_quick_table_calc(mut self, quick_table_calc: impl Into<String>) -> Self {
+        self.quick_table_calc = Some(quick_table_calc.into());
+        self
+    }
+    /// Sets `role`.
+    #[must_use]
+    pub fn with_role(mut self, role: VisualizationFieldRoleType) -> Self {
+        self.role = Some(role);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: VisualizationFieldType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+}
 /// The descriptor of [`AnalyticsVizField`].
 pub(crate) static ANALYTICS_VIZ_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2906,6 +4064,57 @@ pub struct AnalyticsVizViewDef {
     )]
     pub view_specification: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl AnalyticsVizViewDef {
+    /// Returns a `AnalyticsVizViewDef` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(full_name: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            analytics_viz_version: None,
+            full_name: full_name.into(),
+            is_original: false,
+            master_label: master_label.into(),
+            version: None,
+            view_specification: None,
+        }
+    }
+    /// Sets `analyticsVizVersion`.
+    #[must_use]
+    pub fn with_analytics_viz_version(mut self, analytics_viz_version: impl Into<String>) -> Self {
+        self.analytics_viz_version = Some(analytics_viz_version.into());
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = full_name.into();
+        self
+    }
+    /// Sets `isOriginal`.
+    #[must_use]
+    pub fn with_is_original(mut self, is_original: bool) -> Self {
+        self.is_original = is_original;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: crate::Decimal) -> Self {
+        self.version = Some(version);
+        self
+    }
+    /// Sets `viewSpecification`.
+    #[must_use]
+    pub fn with_view_specification(mut self, view_specification: impl Into<String>) -> Self {
+        self.view_specification = Some(view_specification.into());
+        self
+    }
+}
 /// The descriptor of [`AnalyticsVizViewDef`].
 pub(crate) static ANALYTICS_VIZ_VIEW_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3012,6 +4221,35 @@ pub struct AnalyticsVizWidgetDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub parameters: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl AnalyticsVizWidgetDef {
+    /// Returns a `AnalyticsVizWidgetDef` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `analyticsVisualization`.
+    #[must_use]
+    pub fn with_analytics_visualization(
+        mut self,
+        analytics_visualization: impl Into<String>,
+    ) -> Self {
+        self.analytics_visualization = Some(analytics_visualization.into());
+        self
+    }
+    /// Sets `analyticsVizVersion`.
+    #[must_use]
+    pub fn with_analytics_viz_version(mut self, analytics_viz_version: impl Into<String>) -> Self {
+        self.analytics_viz_version = Some(analytics_viz_version.into());
+        self
+    }
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn with_parameters(mut self, parameters: impl Into<String>) -> Self {
+        self.parameters = Some(parameters.into());
+        self
+    }
 }
 /// The descriptor of [`AnalyticsVizWidgetDef`].
 pub(crate) static ANALYTICS_VIZ_WIDGET_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3185,6 +4423,47 @@ pub struct AnalyticsWorkspace {
     #[serde(rename = "workspaceAssetRelationships", default)]
     pub workspace_asset_relationships: Vec<AnalyticsWorkspaceAsset>,
 }
+#[cfg(feature = "builders")]
+impl AnalyticsWorkspace {
+    /// Returns a `AnalyticsWorkspace` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            master_label: master_label.into(),
+            workspace_asset_relationships: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `workspaceAssetRelationships`.
+    #[must_use]
+    pub fn with_workspace_asset_relationships(
+        mut self,
+        workspace_asset_relationships: impl IntoIterator<Item = AnalyticsWorkspaceAsset>,
+    ) -> Self {
+        self.workspace_asset_relationships
+            .extend(workspace_asset_relationships);
+        self
+    }
+}
 /// The descriptor of [`AnalyticsWorkspace`].
 pub(crate) static ANALYTICS_WORKSPACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3273,6 +4552,61 @@ pub struct AnalyticsWorkspaceAsset {
     pub metadata_source_type: Option<AnalyticsWorkspaceAssetMetadataSourceType>,
     #[serde(rename = "workspace", default)]
     pub workspace: String,
+}
+#[cfg(feature = "builders")]
+impl AnalyticsWorkspaceAsset {
+    /// Returns a `AnalyticsWorkspaceAsset` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        asset: impl Into<String>,
+        asset_type: AnalyticsWorkspaceAssetType,
+        asset_usage_type: AnalyticsWorkspaceAssetUsageType,
+        workspace: impl Into<String>,
+    ) -> Self {
+        Self {
+            asset: asset.into(),
+            asset_type,
+            asset_usage_type,
+            metadata_source_type: None,
+            workspace: workspace.into(),
+        }
+    }
+    /// Sets `asset`.
+    #[must_use]
+    pub fn with_asset(mut self, asset: impl Into<String>) -> Self {
+        self.asset = asset.into();
+        self
+    }
+    /// Sets `assetType`.
+    #[must_use]
+    pub fn with_asset_type(mut self, asset_type: AnalyticsWorkspaceAssetType) -> Self {
+        self.asset_type = asset_type;
+        self
+    }
+    /// Sets `assetUsageType`.
+    #[must_use]
+    pub fn with_asset_usage_type(
+        mut self,
+        asset_usage_type: AnalyticsWorkspaceAssetUsageType,
+    ) -> Self {
+        self.asset_usage_type = asset_usage_type;
+        self
+    }
+    /// Sets `metadataSourceType`.
+    #[must_use]
+    pub fn with_metadata_source_type(
+        mut self,
+        metadata_source_type: AnalyticsWorkspaceAssetMetadataSourceType,
+    ) -> Self {
+        self.metadata_source_type = Some(metadata_source_type);
+        self
+    }
+    /// Sets `workspace`.
+    #[must_use]
+    pub fn with_workspace(mut self, workspace: impl Into<String>) -> Self {
+        self.workspace = workspace.into();
+        self
+    }
 }
 /// The descriptor of [`AnalyticsWorkspaceAsset`].
 pub(crate) static ANALYTICS_WORKSPACE_ASSET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3596,6 +4930,50 @@ pub struct AnlytDshbrdWdgtDynamicTkn {
     )]
     pub r#type: Option<AnalyticsDynamicTokenType>,
 }
+#[cfg(feature = "builders")]
+impl AnlytDshbrdWdgtDynamicTkn {
+    /// Returns a `AnlytDshbrdWdgtDynamicTkn` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
+    /// Sets `tokenName`.
+    #[must_use]
+    pub fn with_token_name(mut self, token_name: impl Into<String>) -> Self {
+        self.token_name = Some(token_name.into());
+        self
+    }
+    /// Sets `tokenSpec`.
+    #[must_use]
+    pub fn with_token_spec(mut self, token_spec: impl Into<String>) -> Self {
+        self.token_spec = Some(token_spec.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: AnalyticsDynamicTokenType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+}
 /// The descriptor of [`AnlytDshbrdWdgtDynamicTkn`].
 pub(crate) static ANLYT_DSHBRD_WDGT_DYNAMIC_TKN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3709,6 +5087,72 @@ pub struct ReferencedDashboard {
     pub template_asset_source_name: Option<String>,
     #[serde(rename = "visibility", default)]
     pub visibility: String,
+}
+#[cfg(feature = "builders")]
+impl ReferencedDashboard {
+    /// Returns a `ReferencedDashboard` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        application: impl Into<String>,
+        embed_url: impl Into<String>,
+        master_label: impl Into<String>,
+        visibility: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            application: application.into(),
+            description: None,
+            embed_url: embed_url.into(),
+            master_label: master_label.into(),
+            template_asset_source_name: None,
+            visibility: visibility.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `application`.
+    #[must_use]
+    pub fn with_application(mut self, application: impl Into<String>) -> Self {
+        self.application = application.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `embedUrl`.
+    #[must_use]
+    pub fn with_embed_url(mut self, embed_url: impl Into<String>) -> Self {
+        self.embed_url = embed_url.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `templateAssetSourceName`.
+    #[must_use]
+    pub fn with_template_asset_source_name(
+        mut self,
+        template_asset_source_name: impl Into<String>,
+    ) -> Self {
+        self.template_asset_source_name = Some(template_asset_source_name.into());
+        self
+    }
+    /// Sets `visibility`.
+    #[must_use]
+    pub fn with_visibility(mut self, visibility: impl Into<String>) -> Self {
+        self.visibility = visibility.into();
+        self
+    }
 }
 /// The descriptor of [`ReferencedDashboard`].
 pub(crate) static REFERENCED_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4320,6 +5764,89 @@ pub struct WaveAnalyticAssetCollection {
     #[serde(rename = "shares", default)]
     pub shares: Vec<crate::common::FolderShare>,
 }
+#[cfg(feature = "builders")]
+impl WaveAnalyticAssetCollection {
+    /// Returns a `WaveAnalyticAssetCollection` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        collection_type: impl Into<String>,
+        color: impl Into<String>,
+        label: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            collection_type: collection_type.into(),
+            color: color.into(),
+            description: None,
+            folder: None,
+            items: Vec::new(),
+            label: label.into(),
+            master_label: master_label.into(),
+            shares: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `collectionType`.
+    #[must_use]
+    pub fn with_collection_type(mut self, collection_type: impl Into<String>) -> Self {
+        self.collection_type = collection_type.into();
+        self
+    }
+    /// Sets `color`.
+    #[must_use]
+    pub fn with_color(mut self, color: impl Into<String>) -> Self {
+        self.color = color.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `folder`.
+    #[must_use]
+    pub fn with_folder(mut self, folder: impl Into<String>) -> Self {
+        self.folder = Some(folder.into());
+        self
+    }
+    /// Adds to `items`.
+    #[must_use]
+    pub fn with_items(
+        mut self,
+        items: impl IntoIterator<Item = WaveAnalyticAssetCollectionItem>,
+    ) -> Self {
+        self.items.extend(items);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `shares`.
+    #[must_use]
+    pub fn with_shares(
+        mut self,
+        shares: impl IntoIterator<Item = crate::common::FolderShare>,
+    ) -> Self {
+        self.shares.extend(shares);
+        self
+    }
+}
 /// The descriptor of [`WaveAnalyticAssetCollection`].
 pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4461,6 +5988,32 @@ pub struct WaveAnalyticAssetCollectionItem {
     )]
     pub sort_order: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl WaveAnalyticAssetCollectionItem {
+    /// Returns a `WaveAnalyticAssetCollectionItem` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `asset`.
+    #[must_use]
+    pub fn with_asset(mut self, asset: impl Into<String>) -> Self {
+        self.asset = Some(asset.into());
+        self
+    }
+    /// Sets `assetType`.
+    #[must_use]
+    pub fn with_asset_type(mut self, asset_type: impl Into<String>) -> Self {
+        self.asset_type = Some(asset_type.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = Some(sort_order);
+        self
+    }
+}
 /// The descriptor of [`WaveAnalyticAssetCollectionItem`].
 pub(crate) static WAVE_ANALYTIC_ASSET_COLLECTION_ITEM_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -4541,6 +6094,74 @@ pub struct WaveApplication {
         skip_serializing_if = "Option::is_none"
     )]
     pub template_version: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl WaveApplication {
+    /// Returns a `WaveApplication` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(folder: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            asset_icon: None,
+            description: None,
+            folder: folder.into(),
+            master_label: master_label.into(),
+            shares: Vec::new(),
+            template_origin: None,
+            template_version: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `assetIcon`.
+    #[must_use]
+    pub fn with_asset_icon(mut self, asset_icon: impl Into<String>) -> Self {
+        self.asset_icon = Some(asset_icon.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `folder`.
+    #[must_use]
+    pub fn with_folder(mut self, folder: impl Into<String>) -> Self {
+        self.folder = folder.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `shares`.
+    #[must_use]
+    pub fn with_shares(
+        mut self,
+        shares: impl IntoIterator<Item = crate::common::FolderShare>,
+    ) -> Self {
+        self.shares.extend(shares);
+        self
+    }
+    /// Sets `templateOrigin`.
+    #[must_use]
+    pub fn with_template_origin(mut self, template_origin: impl Into<String>) -> Self {
+        self.template_origin = Some(template_origin.into());
+        self
+    }
+    /// Sets `templateVersion`.
+    #[must_use]
+    pub fn with_template_version(mut self, template_version: impl Into<String>) -> Self {
+        self.template_version = Some(template_version.into());
+        self
+    }
 }
 /// The descriptor of [`WaveApplication`].
 pub(crate) static WAVE_APPLICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4690,6 +6311,67 @@ pub struct WaveComponent {
     )]
     pub template_asset_source_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl WaveComponent {
+    /// Returns a `WaveComponent` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(application: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            application: application.into(),
+            date_version: None,
+            description: None,
+            master_label: master_label.into(),
+            template_asset_source_name: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `application`.
+    #[must_use]
+    pub fn with_application(mut self, application: impl Into<String>) -> Self {
+        self.application = application.into();
+        self
+    }
+    /// Sets `dateVersion`.
+    #[must_use]
+    pub fn with_date_version(mut self, date_version: i32) -> Self {
+        self.date_version = Some(date_version);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `templateAssetSourceName`.
+    #[must_use]
+    pub fn with_template_asset_source_name(
+        mut self,
+        template_asset_source_name: impl Into<String>,
+    ) -> Self {
+        self.template_asset_source_name = Some(template_asset_source_name.into());
+        self
+    }
+}
 /// The descriptor of [`WaveComponent`].
 pub(crate) static WAVE_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4828,6 +6510,67 @@ pub struct WaveDashboard {
     )]
     pub template_asset_source_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl WaveDashboard {
+    /// Returns a `WaveDashboard` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(application: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            application: application.into(),
+            date_version: None,
+            description: None,
+            master_label: master_label.into(),
+            template_asset_source_name: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `application`.
+    #[must_use]
+    pub fn with_application(mut self, application: impl Into<String>) -> Self {
+        self.application = application.into();
+        self
+    }
+    /// Sets `dateVersion`.
+    #[must_use]
+    pub fn with_date_version(mut self, date_version: i32) -> Self {
+        self.date_version = Some(date_version);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `templateAssetSourceName`.
+    #[must_use]
+    pub fn with_template_asset_source_name(
+        mut self,
+        template_asset_source_name: impl Into<String>,
+    ) -> Self {
+        self.template_asset_source_name = Some(template_asset_source_name.into());
+        self
+    }
+}
 /// The descriptor of [`WaveDashboard`].
 pub(crate) static WAVE_DASHBOARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4965,6 +6708,57 @@ pub struct WaveDataflow {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl WaveDataflow {
+    /// Returns a `WaveDataflow` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            application: None,
+            dataflow_type: None,
+            description: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `application`.
+    #[must_use]
+    pub fn with_application(mut self, application: impl Into<String>) -> Self {
+        self.application = Some(application.into());
+        self
+    }
+    /// Sets `dataflowType`.
+    #[must_use]
+    pub fn with_dataflow_type(mut self, dataflow_type: impl Into<String>) -> Self {
+        self.dataflow_type = Some(dataflow_type.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`WaveDataflow`].
 pub(crate) static WAVE_DATAFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5088,6 +6882,60 @@ pub struct WaveDataset {
     pub template_asset_source_name: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl WaveDataset {
+    /// Returns a `WaveDataset` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(application: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            application: application.into(),
+            description: None,
+            master_label: master_label.into(),
+            template_asset_source_name: None,
+            r#type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `application`.
+    #[must_use]
+    pub fn with_application(mut self, application: impl Into<String>) -> Self {
+        self.application = application.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `templateAssetSourceName`.
+    #[must_use]
+    pub fn with_template_asset_source_name(
+        mut self,
+        template_asset_source_name: impl Into<String>,
+    ) -> Self {
+        self.template_asset_source_name = Some(template_asset_source_name.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = Some(r#type.into());
+        self
+    }
 }
 /// The descriptor of [`WaveDataset`].
 pub(crate) static WAVE_DATASET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5218,6 +7066,85 @@ pub struct WaveLens {
     pub template_asset_source_name: Option<String>,
     #[serde(rename = "visualizationType", default)]
     pub visualization_type: String,
+}
+#[cfg(feature = "builders")]
+impl WaveLens {
+    /// Returns a `WaveLens` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        application: impl Into<String>,
+        master_label: impl Into<String>,
+        visualization_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            application: application.into(),
+            datasets: Vec::new(),
+            date_version: None,
+            description: None,
+            master_label: master_label.into(),
+            template_asset_source_name: None,
+            visualization_type: visualization_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `application`.
+    #[must_use]
+    pub fn with_application(mut self, application: impl Into<String>) -> Self {
+        self.application = application.into();
+        self
+    }
+    /// Adds to `datasets`.
+    #[must_use]
+    pub fn with_datasets(mut self, datasets: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.datasets.extend(datasets.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `dateVersion`.
+    #[must_use]
+    pub fn with_date_version(mut self, date_version: i32) -> Self {
+        self.date_version = Some(date_version);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `templateAssetSourceName`.
+    #[must_use]
+    pub fn with_template_asset_source_name(
+        mut self,
+        template_asset_source_name: impl Into<String>,
+    ) -> Self {
+        self.template_asset_source_name = Some(template_asset_source_name.into());
+        self
+    }
+    /// Sets `visualizationType`.
+    #[must_use]
+    pub fn with_visualization_type(mut self, visualization_type: impl Into<String>) -> Self {
+        self.visualization_type = visualization_type.into();
+        self
+    }
 }
 /// The descriptor of [`WaveLens`].
 pub(crate) static WAVE_LENS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5388,6 +7315,81 @@ pub struct WaveRecipe {
     )]
     pub template_asset_source_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl WaveRecipe {
+    /// Returns a `WaveRecipe` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(dataflow: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            application: None,
+            dataflow: dataflow.into(),
+            format: None,
+            master_label: master_label.into(),
+            security_predicate: None,
+            target_dataset_alias: None,
+            template_asset_source_name: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `application`.
+    #[must_use]
+    pub fn with_application(mut self, application: impl Into<String>) -> Self {
+        self.application = Some(application.into());
+        self
+    }
+    /// Sets `dataflow`.
+    #[must_use]
+    pub fn with_dataflow(mut self, dataflow: impl Into<String>) -> Self {
+        self.dataflow = dataflow.into();
+        self
+    }
+    /// Sets `format`.
+    #[must_use]
+    pub fn with_format(mut self, format: impl Into<String>) -> Self {
+        self.format = Some(format.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `securityPredicate`.
+    #[must_use]
+    pub fn with_security_predicate(mut self, security_predicate: impl Into<String>) -> Self {
+        self.security_predicate = Some(security_predicate.into());
+        self
+    }
+    /// Sets `targetDatasetAlias`.
+    #[must_use]
+    pub fn with_target_dataset_alias(mut self, target_dataset_alias: impl Into<String>) -> Self {
+        self.target_dataset_alias = Some(target_dataset_alias.into());
+        self
+    }
+    /// Sets `templateAssetSourceName`.
+    #[must_use]
+    pub fn with_template_asset_source_name(
+        mut self,
+        template_asset_source_name: impl Into<String>,
+    ) -> Self {
+        self.template_asset_source_name = Some(template_asset_source_name.into());
+        self
+    }
+}
 /// The descriptor of [`WaveRecipe`].
 pub(crate) static WAVE_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5553,6 +7555,57 @@ pub struct WaveTemplateBundle {
     #[serde(rename = "templateType", default)]
     pub template_type: String,
 }
+#[cfg(feature = "builders")]
+impl WaveTemplateBundle {
+    /// Returns a `WaveTemplateBundle` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, template_type: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            asset_icon: None,
+            asset_version: None,
+            description: None,
+            label: label.into(),
+            template_type: template_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `assetIcon`.
+    #[must_use]
+    pub fn with_asset_icon(mut self, asset_icon: impl Into<String>) -> Self {
+        self.asset_icon = Some(asset_icon.into());
+        self
+    }
+    /// Sets `assetVersion`.
+    #[must_use]
+    pub fn with_asset_version(mut self, asset_version: crate::Decimal) -> Self {
+        self.asset_version = Some(asset_version);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `templateType`.
+    #[must_use]
+    pub fn with_template_type(mut self, template_type: impl Into<String>) -> Self {
+        self.template_type = template_type.into();
+        self
+    }
+}
 /// The descriptor of [`WaveTemplateBundle`].
 pub(crate) static WAVE_TEMPLATE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5691,6 +7744,108 @@ pub struct WaveXmd {
         skip_serializing_if = "Option::is_none"
     )]
     pub wave_visualization: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl WaveXmd {
+    /// Returns a `WaveXmd` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(dataset: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            application: None,
+            dataset: dataset.into(),
+            dataset_connector: None,
+            dataset_fully_qualified_name: None,
+            dates: Vec::new(),
+            dimensions: Vec::new(),
+            measures: Vec::new(),
+            organizations: Vec::new(),
+            origin: None,
+            r#type: None,
+            wave_visualization: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `application`.
+    #[must_use]
+    pub fn with_application(mut self, application: impl Into<String>) -> Self {
+        self.application = Some(application.into());
+        self
+    }
+    /// Sets `dataset`.
+    #[must_use]
+    pub fn with_dataset(mut self, dataset: impl Into<String>) -> Self {
+        self.dataset = dataset.into();
+        self
+    }
+    /// Sets `datasetConnector`.
+    #[must_use]
+    pub fn with_dataset_connector(mut self, dataset_connector: impl Into<String>) -> Self {
+        self.dataset_connector = Some(dataset_connector.into());
+        self
+    }
+    /// Sets `datasetFullyQualifiedName`.
+    #[must_use]
+    pub fn with_dataset_fully_qualified_name(
+        mut self,
+        dataset_fully_qualified_name: impl Into<String>,
+    ) -> Self {
+        self.dataset_fully_qualified_name = Some(dataset_fully_qualified_name.into());
+        self
+    }
+    /// Adds to `dates`.
+    #[must_use]
+    pub fn with_dates(mut self, dates: impl IntoIterator<Item = WaveXmdDate>) -> Self {
+        self.dates.extend(dates);
+        self
+    }
+    /// Adds to `dimensions`.
+    #[must_use]
+    pub fn with_dimensions(
+        mut self,
+        dimensions: impl IntoIterator<Item = WaveXmdDimension>,
+    ) -> Self {
+        self.dimensions.extend(dimensions);
+        self
+    }
+    /// Adds to `measures`.
+    #[must_use]
+    pub fn with_measures(mut self, measures: impl IntoIterator<Item = WaveXmdMeasure>) -> Self {
+        self.measures.extend(measures);
+        self
+    }
+    /// Adds to `organizations`.
+    #[must_use]
+    pub fn with_organizations(
+        mut self,
+        organizations: impl IntoIterator<Item = WaveXmdOrganization>,
+    ) -> Self {
+        self.organizations.extend(organizations);
+        self
+    }
+    /// Sets `origin`.
+    #[must_use]
+    pub fn with_origin(mut self, origin: impl Into<String>) -> Self {
+        self.origin = Some(origin.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = Some(r#type.into());
+        self
+    }
+    /// Sets `waveVisualization`.
+    #[must_use]
+    pub fn with_wave_visualization(mut self, wave_visualization: impl Into<String>) -> Self {
+        self.wave_visualization = Some(wave_visualization.into());
+        self
+    }
 }
 /// The descriptor of [`WaveXmd`].
 pub(crate) static WAVE_XMD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5982,6 +8137,211 @@ pub struct WaveXmdDate {
     pub sort_index: i32,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl WaveXmdDate {
+    /// Returns a `WaveXmdDate` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        alias: impl Into<String>,
+        first_day_of_week: i32,
+        fiscal_month_offset: i32,
+        sort_index: i32,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            alias: alias.into(),
+            compact: None,
+            date_field_day: None,
+            date_field_epoch_day: None,
+            date_field_epoch_second: None,
+            date_field_fiscal_month: None,
+            date_field_fiscal_quarter: None,
+            date_field_fiscal_week: None,
+            date_field_fiscal_year: None,
+            date_field_full_year: None,
+            date_field_hour: None,
+            date_field_minute: None,
+            date_field_month: None,
+            date_field_quarter: None,
+            date_field_second: None,
+            date_field_week: None,
+            date_field_year: None,
+            description: None,
+            first_day_of_week,
+            fiscal_month_offset,
+            is_year_end_fiscal_year: None,
+            label: None,
+            show_in_explorer: None,
+            sort_index,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `alias`.
+    #[must_use]
+    pub fn with_alias(mut self, alias: impl Into<String>) -> Self {
+        self.alias = alias.into();
+        self
+    }
+    /// Sets `compact`.
+    #[must_use]
+    pub fn with_compact(mut self, compact: bool) -> Self {
+        self.compact = Some(compact);
+        self
+    }
+    /// Sets `dateFieldDay`.
+    #[must_use]
+    pub fn with_date_field_day(mut self, date_field_day: impl Into<String>) -> Self {
+        self.date_field_day = Some(date_field_day.into());
+        self
+    }
+    /// Sets `dateFieldEpochDay`.
+    #[must_use]
+    pub fn with_date_field_epoch_day(mut self, date_field_epoch_day: impl Into<String>) -> Self {
+        self.date_field_epoch_day = Some(date_field_epoch_day.into());
+        self
+    }
+    /// Sets `dateFieldEpochSecond`.
+    #[must_use]
+    pub fn with_date_field_epoch_second(
+        mut self,
+        date_field_epoch_second: impl Into<String>,
+    ) -> Self {
+        self.date_field_epoch_second = Some(date_field_epoch_second.into());
+        self
+    }
+    /// Sets `dateFieldFiscalMonth`.
+    #[must_use]
+    pub fn with_date_field_fiscal_month(
+        mut self,
+        date_field_fiscal_month: impl Into<String>,
+    ) -> Self {
+        self.date_field_fiscal_month = Some(date_field_fiscal_month.into());
+        self
+    }
+    /// Sets `dateFieldFiscalQuarter`.
+    #[must_use]
+    pub fn with_date_field_fiscal_quarter(
+        mut self,
+        date_field_fiscal_quarter: impl Into<String>,
+    ) -> Self {
+        self.date_field_fiscal_quarter = Some(date_field_fiscal_quarter.into());
+        self
+    }
+    /// Sets `dateFieldFiscalWeek`.
+    #[must_use]
+    pub fn with_date_field_fiscal_week(
+        mut self,
+        date_field_fiscal_week: impl Into<String>,
+    ) -> Self {
+        self.date_field_fiscal_week = Some(date_field_fiscal_week.into());
+        self
+    }
+    /// Sets `dateFieldFiscalYear`.
+    #[must_use]
+    pub fn with_date_field_fiscal_year(
+        mut self,
+        date_field_fiscal_year: impl Into<String>,
+    ) -> Self {
+        self.date_field_fiscal_year = Some(date_field_fiscal_year.into());
+        self
+    }
+    /// Sets `dateFieldFullYear`.
+    #[must_use]
+    pub fn with_date_field_full_year(mut self, date_field_full_year: impl Into<String>) -> Self {
+        self.date_field_full_year = Some(date_field_full_year.into());
+        self
+    }
+    /// Sets `dateFieldHour`.
+    #[must_use]
+    pub fn with_date_field_hour(mut self, date_field_hour: impl Into<String>) -> Self {
+        self.date_field_hour = Some(date_field_hour.into());
+        self
+    }
+    /// Sets `dateFieldMinute`.
+    #[must_use]
+    pub fn with_date_field_minute(mut self, date_field_minute: impl Into<String>) -> Self {
+        self.date_field_minute = Some(date_field_minute.into());
+        self
+    }
+    /// Sets `dateFieldMonth`.
+    #[must_use]
+    pub fn with_date_field_month(mut self, date_field_month: impl Into<String>) -> Self {
+        self.date_field_month = Some(date_field_month.into());
+        self
+    }
+    /// Sets `dateFieldQuarter`.
+    #[must_use]
+    pub fn with_date_field_quarter(mut self, date_field_quarter: impl Into<String>) -> Self {
+        self.date_field_quarter = Some(date_field_quarter.into());
+        self
+    }
+    /// Sets `dateFieldSecond`.
+    #[must_use]
+    pub fn with_date_field_second(mut self, date_field_second: impl Into<String>) -> Self {
+        self.date_field_second = Some(date_field_second.into());
+        self
+    }
+    /// Sets `dateFieldWeek`.
+    #[must_use]
+    pub fn with_date_field_week(mut self, date_field_week: impl Into<String>) -> Self {
+        self.date_field_week = Some(date_field_week.into());
+        self
+    }
+    /// Sets `dateFieldYear`.
+    #[must_use]
+    pub fn with_date_field_year(mut self, date_field_year: impl Into<String>) -> Self {
+        self.date_field_year = Some(date_field_year.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `firstDayOfWeek`.
+    #[must_use]
+    pub fn with_first_day_of_week(mut self, first_day_of_week: i32) -> Self {
+        self.first_day_of_week = first_day_of_week;
+        self
+    }
+    /// Sets `fiscalMonthOffset`.
+    #[must_use]
+    pub fn with_fiscal_month_offset(mut self, fiscal_month_offset: i32) -> Self {
+        self.fiscal_month_offset = fiscal_month_offset;
+        self
+    }
+    /// Sets `isYearEndFiscalYear`.
+    #[must_use]
+    pub fn with_is_year_end_fiscal_year(mut self, is_year_end_fiscal_year: bool) -> Self {
+        self.is_year_end_fiscal_year = Some(is_year_end_fiscal_year);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `showInExplorer`.
+    #[must_use]
+    pub fn with_show_in_explorer(mut self, show_in_explorer: bool) -> Self {
+        self.show_in_explorer = Some(show_in_explorer);
+        self
+    }
+    /// Sets `sortIndex`.
+    #[must_use]
+    pub fn with_sort_index(mut self, sort_index: i32) -> Self {
+        self.sort_index = sort_index;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`WaveXmdDate`].
 pub(crate) static WAVE_XMD_DATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6390,6 +8750,211 @@ pub struct WaveXmdDimension {
     #[serde(rename = "sortIndex", default)]
     pub sort_index: i32,
 }
+#[cfg(feature = "builders")]
+impl WaveXmdDimension {
+    /// Returns a `WaveXmdDimension` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(field: impl Into<String>, sort_index: i32) -> Self {
+        Self {
+            conditional_formatting: Vec::new(),
+            custom_actions: Vec::new(),
+            custom_actions_enabled: None,
+            date_format: None,
+            default_action: None,
+            description: None,
+            field: field.into(),
+            fully_qualified_name: None,
+            image_template: None,
+            is_derived: false,
+            is_multi_value: None,
+            label: None,
+            link_template: None,
+            link_template_enabled: None,
+            link_tooltip: None,
+            members: Vec::new(),
+            origin: None,
+            record_display_fields: Vec::new(),
+            record_id_field: None,
+            record_organization_id_field: None,
+            salesforce_actions: Vec::new(),
+            salesforce_actions_enabled: None,
+            show_details_default_field_index: None,
+            show_in_explorer: None,
+            sort_index,
+        }
+    }
+    /// Adds to `conditionalFormatting`.
+    #[must_use]
+    pub fn with_conditional_formatting(
+        mut self,
+        conditional_formatting: impl IntoIterator<Item = WaveXmdFormattingProperty>,
+    ) -> Self {
+        self.conditional_formatting.extend(conditional_formatting);
+        self
+    }
+    /// Adds to `customActions`.
+    #[must_use]
+    pub fn with_custom_actions(
+        mut self,
+        custom_actions: impl IntoIterator<Item = WaveXmdDimensionCustomAction>,
+    ) -> Self {
+        self.custom_actions.extend(custom_actions);
+        self
+    }
+    /// Sets `customActionsEnabled`.
+    #[must_use]
+    pub fn with_custom_actions_enabled(mut self, custom_actions_enabled: bool) -> Self {
+        self.custom_actions_enabled = Some(custom_actions_enabled);
+        self
+    }
+    /// Sets `dateFormat`.
+    #[must_use]
+    pub fn with_date_format(mut self, date_format: impl Into<String>) -> Self {
+        self.date_format = Some(date_format.into());
+        self
+    }
+    /// Sets `defaultAction`.
+    #[must_use]
+    pub fn with_default_action(mut self, default_action: impl Into<String>) -> Self {
+        self.default_action = Some(default_action.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `fullyQualifiedName`.
+    #[must_use]
+    pub fn with_fully_qualified_name(mut self, fully_qualified_name: impl Into<String>) -> Self {
+        self.fully_qualified_name = Some(fully_qualified_name.into());
+        self
+    }
+    /// Sets `imageTemplate`.
+    #[must_use]
+    pub fn with_image_template(mut self, image_template: impl Into<String>) -> Self {
+        self.image_template = Some(image_template.into());
+        self
+    }
+    /// Sets `isDerived`.
+    #[must_use]
+    pub fn with_is_derived(mut self, is_derived: bool) -> Self {
+        self.is_derived = is_derived;
+        self
+    }
+    /// Sets `isMultiValue`.
+    #[must_use]
+    pub fn with_is_multi_value(mut self, is_multi_value: bool) -> Self {
+        self.is_multi_value = Some(is_multi_value);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `linkTemplate`.
+    #[must_use]
+    pub fn with_link_template(mut self, link_template: impl Into<String>) -> Self {
+        self.link_template = Some(link_template.into());
+        self
+    }
+    /// Sets `linkTemplateEnabled`.
+    #[must_use]
+    pub fn with_link_template_enabled(mut self, link_template_enabled: bool) -> Self {
+        self.link_template_enabled = Some(link_template_enabled);
+        self
+    }
+    /// Sets `linkTooltip`.
+    #[must_use]
+    pub fn with_link_tooltip(mut self, link_tooltip: impl Into<String>) -> Self {
+        self.link_tooltip = Some(link_tooltip.into());
+        self
+    }
+    /// Adds to `members`.
+    #[must_use]
+    pub fn with_members(
+        mut self,
+        members: impl IntoIterator<Item = WaveXmdDimensionMember>,
+    ) -> Self {
+        self.members.extend(members);
+        self
+    }
+    /// Sets `origin`.
+    #[must_use]
+    pub fn with_origin(mut self, origin: impl Into<String>) -> Self {
+        self.origin = Some(origin.into());
+        self
+    }
+    /// Adds to `recordDisplayFields`.
+    #[must_use]
+    pub fn with_record_display_fields(
+        mut self,
+        record_display_fields: impl IntoIterator<Item = WaveXmdRecordDisplayLookup>,
+    ) -> Self {
+        self.record_display_fields.extend(record_display_fields);
+        self
+    }
+    /// Sets `recordIdField`.
+    #[must_use]
+    pub fn with_record_id_field(mut self, record_id_field: impl Into<String>) -> Self {
+        self.record_id_field = Some(record_id_field.into());
+        self
+    }
+    /// Sets `recordOrganizationIdField`.
+    #[must_use]
+    pub fn with_record_organization_id_field(
+        mut self,
+        record_organization_id_field: impl Into<String>,
+    ) -> Self {
+        self.record_organization_id_field = Some(record_organization_id_field.into());
+        self
+    }
+    /// Adds to `salesforceActions`.
+    #[must_use]
+    pub fn with_salesforce_actions(
+        mut self,
+        salesforce_actions: impl IntoIterator<Item = WaveXmdDimensionSalesforceAction>,
+    ) -> Self {
+        self.salesforce_actions.extend(salesforce_actions);
+        self
+    }
+    /// Sets `salesforceActionsEnabled`.
+    #[must_use]
+    pub fn with_salesforce_actions_enabled(mut self, salesforce_actions_enabled: bool) -> Self {
+        self.salesforce_actions_enabled = Some(salesforce_actions_enabled);
+        self
+    }
+    /// Sets `showDetailsDefaultFieldIndex`.
+    #[must_use]
+    pub fn with_show_details_default_field_index(
+        mut self,
+        show_details_default_field_index: i32,
+    ) -> Self {
+        self.show_details_default_field_index = Some(show_details_default_field_index);
+        self
+    }
+    /// Sets `showInExplorer`.
+    #[must_use]
+    pub fn with_show_in_explorer(mut self, show_in_explorer: bool) -> Self {
+        self.show_in_explorer = Some(show_in_explorer);
+        self
+    }
+    /// Sets `sortIndex`.
+    #[must_use]
+    pub fn with_sort_index(mut self, sort_index: i32) -> Self {
+        self.sort_index = sort_index;
+        self
+    }
+}
 /// The descriptor of [`WaveXmdDimension`].
 pub(crate) static WAVE_XMD_DIMENSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6699,6 +9264,71 @@ pub struct WaveXmdDimensionCustomAction {
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl WaveXmdDimensionCustomAction {
+    /// Returns a `WaveXmdDimensionCustomAction` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(custom_action_name: impl Into<String>, sort_index: i32) -> Self {
+        Self {
+            custom_action_name: custom_action_name.into(),
+            enabled: false,
+            icon: None,
+            method: None,
+            sort_index,
+            target: None,
+            tooltip: None,
+            url: None,
+        }
+    }
+    /// Sets `customActionName`.
+    #[must_use]
+    pub fn with_custom_action_name(mut self, custom_action_name: impl Into<String>) -> Self {
+        self.custom_action_name = custom_action_name.into();
+        self
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `icon`.
+    #[must_use]
+    pub fn with_icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = Some(icon.into());
+        self
+    }
+    /// Sets `method`.
+    #[must_use]
+    pub fn with_method(mut self, method: impl Into<String>) -> Self {
+        self.method = Some(method.into());
+        self
+    }
+    /// Sets `sortIndex`.
+    #[must_use]
+    pub fn with_sort_index(mut self, sort_index: i32) -> Self {
+        self.sort_index = sort_index;
+        self
+    }
+    /// Sets `target`.
+    #[must_use]
+    pub fn with_target(mut self, target: impl Into<String>) -> Self {
+        self.target = Some(target.into());
+        self
+    }
+    /// Sets `tooltip`.
+    #[must_use]
+    pub fn with_tooltip(mut self, tooltip: impl Into<String>) -> Self {
+        self.tooltip = Some(tooltip.into());
+        self
+    }
+    /// Sets `url`.
+    #[must_use]
+    pub fn with_url(mut self, url: impl Into<String>) -> Self {
+        self.url = Some(url.into());
+        self
+    }
+}
 /// The descriptor of [`WaveXmdDimensionCustomAction`].
 pub(crate) static WAVE_XMD_DIMENSION_CUSTOM_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6816,6 +9446,43 @@ pub struct WaveXmdDimensionMember {
     #[serde(rename = "sortIndex", default)]
     pub sort_index: i32,
 }
+#[cfg(feature = "builders")]
+impl WaveXmdDimensionMember {
+    /// Returns a `WaveXmdDimensionMember` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(member: impl Into<String>, sort_index: i32) -> Self {
+        Self {
+            color: None,
+            label: None,
+            member: member.into(),
+            sort_index,
+        }
+    }
+    /// Sets `color`.
+    #[must_use]
+    pub fn with_color(mut self, color: impl Into<String>) -> Self {
+        self.color = Some(color.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `member`.
+    #[must_use]
+    pub fn with_member(mut self, member: impl Into<String>) -> Self {
+        self.member = member.into();
+        self
+    }
+    /// Sets `sortIndex`.
+    #[must_use]
+    pub fn with_sort_index(mut self, sort_index: i32) -> Self {
+        self.sort_index = sort_index;
+        self
+    }
+}
 /// The descriptor of [`WaveXmdDimensionMember`].
 pub(crate) static WAVE_XMD_DIMENSION_MEMBER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6887,6 +9554,39 @@ pub struct WaveXmdDimensionSalesforceAction {
     #[serde(rename = "sortIndex", default)]
     pub sort_index: i32,
 }
+#[cfg(feature = "builders")]
+impl WaveXmdDimensionSalesforceAction {
+    /// Returns a `WaveXmdDimensionSalesforceAction` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(salesforce_action_name: impl Into<String>, sort_index: i32) -> Self {
+        Self {
+            enabled: false,
+            salesforce_action_name: salesforce_action_name.into(),
+            sort_index,
+        }
+    }
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn with_enabled(mut self, enabled: bool) -> Self {
+        self.enabled = enabled;
+        self
+    }
+    /// Sets `salesforceActionName`.
+    #[must_use]
+    pub fn with_salesforce_action_name(
+        mut self,
+        salesforce_action_name: impl Into<String>,
+    ) -> Self {
+        self.salesforce_action_name = salesforce_action_name.into();
+        self
+    }
+    /// Sets `sortIndex`.
+    #[must_use]
+    pub fn with_sort_index(mut self, sort_index: i32) -> Self {
+        self.sort_index = sort_index;
+        self
+    }
+}
 /// The descriptor of [`WaveXmdDimensionSalesforceAction`].
 pub(crate) static WAVE_XMD_DIMENSION_SALESFORCE_ACTION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -6944,6 +9644,48 @@ pub struct WaveXmdFormattingBin {
     pub label: String,
     #[serde(rename = "sortIndex", default)]
     pub sort_index: i32,
+}
+#[cfg(feature = "builders")]
+impl WaveXmdFormattingBin {
+    /// Returns a `WaveXmdFormattingBin` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        bin: impl Into<String>,
+        format_value: impl Into<String>,
+        label: impl Into<String>,
+        sort_index: i32,
+    ) -> Self {
+        Self {
+            bin: bin.into(),
+            format_value: format_value.into(),
+            label: label.into(),
+            sort_index,
+        }
+    }
+    /// Sets `bin`.
+    #[must_use]
+    pub fn with_bin(mut self, bin: impl Into<String>) -> Self {
+        self.bin = bin.into();
+        self
+    }
+    /// Sets `formatValue`.
+    #[must_use]
+    pub fn with_format_value(mut self, format_value: impl Into<String>) -> Self {
+        self.format_value = format_value.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `sortIndex`.
+    #[must_use]
+    pub fn with_sort_index(mut self, sort_index: i32) -> Self {
+        self.sort_index = sort_index;
+        self
+    }
 }
 /// The descriptor of [`WaveXmdFormattingBin`].
 pub(crate) static WAVE_XMD_FORMATTING_BIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7017,6 +9759,48 @@ pub struct WaveXmdFormattingPredicate {
     pub sort_index: i32,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl WaveXmdFormattingPredicate {
+    /// Returns a `WaveXmdFormattingPredicate` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        format_value: impl Into<String>,
+        operator: impl Into<String>,
+        sort_index: i32,
+        value: impl Into<String>,
+    ) -> Self {
+        Self {
+            format_value: format_value.into(),
+            operator: operator.into(),
+            sort_index,
+            value: value.into(),
+        }
+    }
+    /// Sets `formatValue`.
+    #[must_use]
+    pub fn with_format_value(mut self, format_value: impl Into<String>) -> Self {
+        self.format_value = format_value.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: impl Into<String>) -> Self {
+        self.operator = operator.into();
+        self
+    }
+    /// Sets `sortIndex`.
+    #[must_use]
+    pub fn with_sort_index(mut self, sort_index: i32) -> Self {
+        self.sort_index = sort_index;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`WaveXmdFormattingPredicate`].
 pub(crate) static WAVE_XMD_FORMATTING_PREDICATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7094,6 +9878,68 @@ pub struct WaveXmdFormattingProperty {
     pub sort_index: i32,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl WaveXmdFormattingProperty {
+    /// Returns a `WaveXmdFormattingProperty` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        property: impl Into<String>,
+        reference_field: impl Into<String>,
+        sort_index: i32,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            formatting_bins: Vec::new(),
+            formatting_predicates: Vec::new(),
+            property: property.into(),
+            reference_field: reference_field.into(),
+            sort_index,
+            r#type: r#type.into(),
+        }
+    }
+    /// Adds to `formattingBins`.
+    #[must_use]
+    pub fn with_formatting_bins(
+        mut self,
+        formatting_bins: impl IntoIterator<Item = WaveXmdFormattingBin>,
+    ) -> Self {
+        self.formatting_bins.extend(formatting_bins);
+        self
+    }
+    /// Adds to `formattingPredicates`.
+    #[must_use]
+    pub fn with_formatting_predicates(
+        mut self,
+        formatting_predicates: impl IntoIterator<Item = WaveXmdFormattingPredicate>,
+    ) -> Self {
+        self.formatting_predicates.extend(formatting_predicates);
+        self
+    }
+    /// Sets `property`.
+    #[must_use]
+    pub fn with_property(mut self, property: impl Into<String>) -> Self {
+        self.property = property.into();
+        self
+    }
+    /// Sets `referenceField`.
+    #[must_use]
+    pub fn with_reference_field(mut self, reference_field: impl Into<String>) -> Self {
+        self.reference_field = reference_field.into();
+        self
+    }
+    /// Sets `sortIndex`.
+    #[must_use]
+    pub fn with_sort_index(mut self, sort_index: i32) -> Self {
+        self.sort_index = sort_index;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`WaveXmdFormattingProperty`].
 pub(crate) static WAVE_XMD_FORMATTING_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7304,6 +10150,188 @@ pub struct WaveXmdMeasure {
     pub show_in_explorer: Option<bool>,
     #[serde(rename = "sortIndex", default)]
     pub sort_index: i32,
+}
+#[cfg(feature = "builders")]
+impl WaveXmdMeasure {
+    /// Returns a `WaveXmdMeasure` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(field: impl Into<String>, sort_index: i32) -> Self {
+        Self {
+            conditional_formatting: Vec::new(),
+            currencies: Vec::new(),
+            currency_code: None,
+            date_format: None,
+            description: None,
+            field: field.into(),
+            format_custom_format: None,
+            format_decimal_digits: None,
+            format_decimal_separator: None,
+            format_is_negative_parens: None,
+            format_prefix: None,
+            format_suffix: None,
+            format_thousands_separator: None,
+            format_unit: None,
+            format_unit_multiplier: None,
+            fully_qualified_name: None,
+            is_derived: false,
+            is_multi_currency: None,
+            label: None,
+            origin: None,
+            show_details_default_field_index: None,
+            show_in_explorer: None,
+            sort_index,
+        }
+    }
+    /// Adds to `conditionalFormatting`.
+    #[must_use]
+    pub fn with_conditional_formatting(
+        mut self,
+        conditional_formatting: impl IntoIterator<Item = WaveXmdFormattingProperty>,
+    ) -> Self {
+        self.conditional_formatting.extend(conditional_formatting);
+        self
+    }
+    /// Adds to `currencies`.
+    #[must_use]
+    pub fn with_currencies(mut self, currencies: impl IntoIterator<Item = WaveXmdMeasure>) -> Self {
+        self.currencies.extend(currencies);
+        self
+    }
+    /// Sets `currencyCode`.
+    #[must_use]
+    pub fn with_currency_code(mut self, currency_code: impl Into<String>) -> Self {
+        self.currency_code = Some(currency_code.into());
+        self
+    }
+    /// Sets `dateFormat`.
+    #[must_use]
+    pub fn with_date_format(mut self, date_format: impl Into<String>) -> Self {
+        self.date_format = Some(date_format.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `formatCustomFormat`.
+    #[must_use]
+    pub fn with_format_custom_format(mut self, format_custom_format: impl Into<String>) -> Self {
+        self.format_custom_format = Some(format_custom_format.into());
+        self
+    }
+    /// Sets `formatDecimalDigits`.
+    #[must_use]
+    pub fn with_format_decimal_digits(mut self, format_decimal_digits: i32) -> Self {
+        self.format_decimal_digits = Some(format_decimal_digits);
+        self
+    }
+    /// Sets `formatDecimalSeparator`.
+    #[must_use]
+    pub fn with_format_decimal_separator(
+        mut self,
+        format_decimal_separator: impl Into<String>,
+    ) -> Self {
+        self.format_decimal_separator = Some(format_decimal_separator.into());
+        self
+    }
+    /// Sets `formatIsNegativeParens`.
+    #[must_use]
+    pub fn with_format_is_negative_parens(mut self, format_is_negative_parens: bool) -> Self {
+        self.format_is_negative_parens = Some(format_is_negative_parens);
+        self
+    }
+    /// Sets `formatPrefix`.
+    #[must_use]
+    pub fn with_format_prefix(mut self, format_prefix: impl Into<String>) -> Self {
+        self.format_prefix = Some(format_prefix.into());
+        self
+    }
+    /// Sets `formatSuffix`.
+    #[must_use]
+    pub fn with_format_suffix(mut self, format_suffix: impl Into<String>) -> Self {
+        self.format_suffix = Some(format_suffix.into());
+        self
+    }
+    /// Sets `formatThousandsSeparator`.
+    #[must_use]
+    pub fn with_format_thousands_separator(
+        mut self,
+        format_thousands_separator: impl Into<String>,
+    ) -> Self {
+        self.format_thousands_separator = Some(format_thousands_separator.into());
+        self
+    }
+    /// Sets `formatUnit`.
+    #[must_use]
+    pub fn with_format_unit(mut self, format_unit: impl Into<String>) -> Self {
+        self.format_unit = Some(format_unit.into());
+        self
+    }
+    /// Sets `formatUnitMultiplier`.
+    #[must_use]
+    pub fn with_format_unit_multiplier(mut self, format_unit_multiplier: crate::Decimal) -> Self {
+        self.format_unit_multiplier = Some(format_unit_multiplier);
+        self
+    }
+    /// Sets `fullyQualifiedName`.
+    #[must_use]
+    pub fn with_fully_qualified_name(mut self, fully_qualified_name: impl Into<String>) -> Self {
+        self.fully_qualified_name = Some(fully_qualified_name.into());
+        self
+    }
+    /// Sets `isDerived`.
+    #[must_use]
+    pub fn with_is_derived(mut self, is_derived: bool) -> Self {
+        self.is_derived = is_derived;
+        self
+    }
+    /// Sets `isMultiCurrency`.
+    #[must_use]
+    pub fn with_is_multi_currency(mut self, is_multi_currency: bool) -> Self {
+        self.is_multi_currency = Some(is_multi_currency);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `origin`.
+    #[must_use]
+    pub fn with_origin(mut self, origin: impl Into<String>) -> Self {
+        self.origin = Some(origin.into());
+        self
+    }
+    /// Sets `showDetailsDefaultFieldIndex`.
+    #[must_use]
+    pub fn with_show_details_default_field_index(
+        mut self,
+        show_details_default_field_index: i32,
+    ) -> Self {
+        self.show_details_default_field_index = Some(show_details_default_field_index);
+        self
+    }
+    /// Sets `showInExplorer`.
+    #[must_use]
+    pub fn with_show_in_explorer(mut self, show_in_explorer: bool) -> Self {
+        self.show_in_explorer = Some(show_in_explorer);
+        self
+    }
+    /// Sets `sortIndex`.
+    #[must_use]
+    pub fn with_sort_index(mut self, sort_index: i32) -> Self {
+        self.sort_index = sort_index;
+        self
+    }
 }
 /// The descriptor of [`WaveXmdMeasure`].
 pub(crate) static WAVE_XMD_MEASURE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7582,6 +10610,51 @@ pub struct WaveXmdOrganization {
     #[serde(rename = "sortIndex", default)]
     pub sort_index: i32,
 }
+#[cfg(feature = "builders")]
+impl WaveXmdOrganization {
+    /// Returns a `WaveXmdOrganization` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        instance_url: impl Into<String>,
+        label: impl Into<String>,
+        organization_identifier: impl Into<String>,
+        sort_index: i32,
+    ) -> Self {
+        Self {
+            instance_url: instance_url.into(),
+            label: label.into(),
+            organization_identifier: organization_identifier.into(),
+            sort_index,
+        }
+    }
+    /// Sets `instanceUrl`.
+    #[must_use]
+    pub fn with_instance_url(mut self, instance_url: impl Into<String>) -> Self {
+        self.instance_url = instance_url.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `organizationIdentifier`.
+    #[must_use]
+    pub fn with_organization_identifier(
+        mut self,
+        organization_identifier: impl Into<String>,
+    ) -> Self {
+        self.organization_identifier = organization_identifier.into();
+        self
+    }
+    /// Sets `sortIndex`.
+    #[must_use]
+    pub fn with_sort_index(mut self, sort_index: i32) -> Self {
+        self.sort_index = sort_index;
+        self
+    }
+}
 /// The descriptor of [`WaveXmdOrganization`].
 pub(crate) static WAVE_XMD_ORGANIZATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7650,6 +10723,29 @@ pub struct WaveXmdRecordDisplayLookup {
     pub record_display_field: String,
     #[serde(rename = "sortIndex", default)]
     pub sort_index: i32,
+}
+#[cfg(feature = "builders")]
+impl WaveXmdRecordDisplayLookup {
+    /// Returns a `WaveXmdRecordDisplayLookup` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(record_display_field: impl Into<String>, sort_index: i32) -> Self {
+        Self {
+            record_display_field: record_display_field.into(),
+            sort_index,
+        }
+    }
+    /// Sets `recordDisplayField`.
+    #[must_use]
+    pub fn with_record_display_field(mut self, record_display_field: impl Into<String>) -> Self {
+        self.record_display_field = record_display_field.into();
+        self
+    }
+    /// Sets `sortIndex`.
+    #[must_use]
+    pub fn with_sort_index(mut self, sort_index: i32) -> Self {
+        self.sort_index = sort_index;
+        self
+    }
 }
 /// The descriptor of [`WaveXmdRecordDisplayLookup`].
 pub(crate) static WAVE_XMD_RECORD_DISPLAY_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =

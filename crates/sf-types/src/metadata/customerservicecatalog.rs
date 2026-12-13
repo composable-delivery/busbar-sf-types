@@ -280,6 +280,64 @@ pub struct SvcCatalogCategory {
     )]
     pub sort_order: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl SvcCatalogCategory {
+    /// Returns a `SvcCatalogCategory` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            image: None,
+            is_active: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            parent_category: None,
+            sort_order: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `image`.
+    #[must_use]
+    pub fn with_image(mut self, image: impl Into<String>) -> Self {
+        self.image = Some(image.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `parentCategory`.
+    #[must_use]
+    pub fn with_parent_category(mut self, parent_category: impl Into<String>) -> Self {
+        self.parent_category = Some(parent_category.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = Some(sort_order);
+        self
+    }
+}
 /// The descriptor of [`SvcCatalogCategory`].
 pub(crate) static SVC_CATALOG_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -393,6 +451,48 @@ pub struct SvcCatalogFilterCondition {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl SvcCatalogFilterCondition {
+    /// Returns a `SvcCatalogFilterCondition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        index: i32,
+        operator: CriterionOperator,
+        source: impl Into<String>,
+        value: impl Into<String>,
+    ) -> Self {
+        Self {
+            index,
+            operator,
+            source: source.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `index`.
+    #[must_use]
+    pub fn with_index(mut self, index: i32) -> Self {
+        self.index = index;
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: CriterionOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = source.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`SvcCatalogFilterCondition`].
 pub(crate) static SVC_CATALOG_FILTER_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -478,6 +578,60 @@ pub struct SvcCatalogFilterCriteria {
     pub is_active: Option<bool>,
     #[serde(rename = "mainLabel", default)]
     pub main_label: String,
+}
+#[cfg(feature = "builders")]
+impl SvcCatalogFilterCriteria {
+    /// Returns a `SvcCatalogFilterCriteria` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(criteria_relation: CriteriaRelationshipType, main_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            conditions: Vec::new(),
+            criteria_relation,
+            description: None,
+            is_active: None,
+            main_label: main_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(
+        mut self,
+        conditions: impl IntoIterator<Item = SvcCatalogFilterCondition>,
+    ) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+    /// Sets `criteriaRelation`.
+    #[must_use]
+    pub fn with_criteria_relation(mut self, criteria_relation: CriteriaRelationshipType) -> Self {
+        self.criteria_relation = criteria_relation;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `mainLabel`.
+    #[must_use]
+    pub fn with_main_label(mut self, main_label: impl Into<String>) -> Self {
+        self.main_label = main_label.into();
+        self
+    }
 }
 /// The descriptor of [`SvcCatalogFilterCriteria`].
 pub(crate) static SVC_CATALOG_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -625,6 +779,87 @@ pub struct SvcCatalogFulfillFlowItem {
     )]
     pub object_lookup_domain: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl SvcCatalogFulfillFlowItem {
+    /// Returns a `SvcCatalogFulfillFlowItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(catalog_input_variable: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            catalog_input_variable: catalog_input_variable.into(),
+            display_type: None,
+            field_definition: None,
+            field_lookup_domain: None,
+            is_additional_questions_input_variable: None,
+            is_required: None,
+            lookup_domain_field_type: None,
+            master_label: master_label.into(),
+            object_lookup_domain: None,
+        }
+    }
+    /// Sets `catalogInputVariable`.
+    #[must_use]
+    pub fn with_catalog_input_variable(
+        mut self,
+        catalog_input_variable: impl Into<String>,
+    ) -> Self {
+        self.catalog_input_variable = catalog_input_variable.into();
+        self
+    }
+    /// Sets `displayType`.
+    #[must_use]
+    pub fn with_display_type(mut self, display_type: PropertyDisplayType) -> Self {
+        self.display_type = Some(display_type);
+        self
+    }
+    /// Sets `fieldDefinition`.
+    #[must_use]
+    pub fn with_field_definition(mut self, field_definition: impl Into<String>) -> Self {
+        self.field_definition = Some(field_definition.into());
+        self
+    }
+    /// Sets `fieldLookupDomain`.
+    #[must_use]
+    pub fn with_field_lookup_domain(mut self, field_lookup_domain: impl Into<String>) -> Self {
+        self.field_lookup_domain = Some(field_lookup_domain.into());
+        self
+    }
+    /// Sets `isAdditionalQuestionsInputVariable`.
+    #[must_use]
+    pub fn with_is_additional_questions_input_variable(
+        mut self,
+        is_additional_questions_input_variable: bool,
+    ) -> Self {
+        self.is_additional_questions_input_variable = Some(is_additional_questions_input_variable);
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = Some(is_required);
+        self
+    }
+    /// Sets `lookupDomainFieldType`.
+    #[must_use]
+    pub fn with_lookup_domain_field_type(
+        mut self,
+        lookup_domain_field_type: impl Into<String>,
+    ) -> Self {
+        self.lookup_domain_field_type = Some(lookup_domain_field_type.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `objectLookupDomain`.
+    #[must_use]
+    pub fn with_object_lookup_domain(mut self, object_lookup_domain: impl Into<String>) -> Self {
+        self.object_lookup_domain = Some(object_lookup_domain.into());
+        self
+    }
+}
 /// The descriptor of [`SvcCatalogFulfillFlowItem`].
 pub(crate) static SVC_CATALOG_FULFILL_FLOW_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -768,6 +1003,71 @@ pub struct SvcCatalogFulfillmentFlow {
     pub items: Vec<SvcCatalogFulfillFlowItem>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl SvcCatalogFulfillmentFlow {
+    /// Returns a `SvcCatalogFulfillmentFlow` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        flow: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: description.into(),
+            flow: flow.into(),
+            icon: None,
+            is_protected: None,
+            items: Vec::new(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `flow`.
+    #[must_use]
+    pub fn with_flow(mut self, flow: impl Into<String>) -> Self {
+        self.flow = flow.into();
+        self
+    }
+    /// Sets `icon`.
+    #[must_use]
+    pub fn with_icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = Some(icon.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Adds to `items`.
+    #[must_use]
+    pub fn with_items(
+        mut self,
+        items: impl IntoIterator<Item = SvcCatalogFulfillFlowItem>,
+    ) -> Self {
+        self.items.extend(items);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`SvcCatalogFulfillmentFlow`].
 pub(crate) static SVC_CATALOG_FULFILLMENT_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =

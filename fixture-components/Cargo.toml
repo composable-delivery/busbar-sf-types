@@ -13,6 +13,7 @@ description = "Metadata API components built from the generated types of busbar-
 busbar-sf-types = { workspace = true, features = [
     "apex",
     "automation",
+    "builders",
     "custommetadata",
     "integration",
     "objects",
