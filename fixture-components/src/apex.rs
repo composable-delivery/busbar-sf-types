@@ -31,10 +31,7 @@ pub fn built_trigger_body() -> String {
 /// org of the `sf-metadata-fixtures` repository does.
 #[must_use]
 pub fn built_suite() -> ApexTestSuite {
-    ApexTestSuite {
-        test_class_name: TEST_CLASSES.iter().map(|name| (*name).to_owned()).collect(),
-        ..ApexTestSuite::default()
-    }
+    ApexTestSuite::new().with_test_class_name(TEST_CLASSES)
 }
 
 /// Returns the document of `Built_Record_Inactive`: an inactive trigger at the API version of
@@ -44,9 +41,8 @@ pub fn built_suite() -> ApexTestSuite {
 ///
 /// Returns [`Error::ApiVersion`] when the constant is not a decimal number.
 pub fn built_trigger() -> Result<ApexTrigger, Error> {
-    Ok(ApexTrigger {
-        api_version: api_version()?,
-        status: ApexCodeUnitStatus::Inactive,
-        ..ApexTrigger::default()
-    })
+    Ok(ApexTrigger::new(
+        api_version()?,
+        ApexCodeUnitStatus::Inactive,
+    ))
 }

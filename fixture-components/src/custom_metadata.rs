@@ -26,18 +26,14 @@ const MOMENT: Timestamp = Timestamp::constant(1_769_862_600, 0);
 /// Returns the record labelled `label` that holds `values`, each a field and its value, in
 /// that order.
 fn record<const N: usize>(label: &str, values: [(&str, XsiValue); N]) -> CustomMetadata {
-    CustomMetadata {
-        label: Some(label.to_owned()),
-        protected: Some(false),
-        values: values
-            .into_iter()
-            .map(|(field, value)| CustomMetadataValue {
-                field: field.to_owned(),
-                value: Some(value),
-            })
-            .collect(),
-        ..CustomMetadata::default()
-    }
+    CustomMetadata::new()
+        .with_label(label)
+        .with_protected(false)
+        .with_values(
+            values
+                .into_iter()
+                .map(|(field, value)| CustomMetadataValue::new(field).with_value(value)),
+        )
 }
 
 /// Returns `Built_Value.Filled`: a value of the type each field holds.

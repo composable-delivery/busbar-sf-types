@@ -24,21 +24,10 @@ pub fn built_manifest(components: &[Component]) -> Package {
             .or_default()
             .push(component.member().to_owned());
     }
-    let types = members
-        .into_iter()
-        .map(|(name, mut members)| {
-            members.sort();
-            PackageTypeMembers {
-                members,
-                name: name.to_owned(),
-            }
-        })
-        .collect();
-    Package {
-        types,
-        version: API_VERSION.to_owned(),
-        ..Package::default()
-    }
+    Package::new(API_VERSION).with_types(members.into_iter().map(|(name, mut members)| {
+        members.sort();
+        PackageTypeMembers::new(name).with_members(members)
+    }))
 }
 
 /// Returns the file `package.xml` that lists `components`.
