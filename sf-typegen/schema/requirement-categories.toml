@@ -1,0 +1,10 @@
+# Scratch org features that do not say what a metadata type is for.
+#
+# The generator assigns a component to the category of the scratch org feature its
+# requirement names (sf-typegen/schema/type-requirements.json). A feature listed here is
+# removed from every type's list first, so it assigns no component. An entry whose feature
+# the requirements file does not contain is an error, and so is an entry without a reason.
+
+[[ignored]]
+feature = "AGENTFORCEFORPARTNERS"
+reason = "Salesforce's sample definitions use it as a catch-all for unrelated types (analytics, Data Cloud, AI) that already belong to fitting categories."

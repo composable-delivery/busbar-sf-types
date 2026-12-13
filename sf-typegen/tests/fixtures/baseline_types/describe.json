@@ -1,0 +1,38 @@
+{
+  "status": 0,
+  "result": {
+    "metadataObjects": [
+      {
+        "directoryName": "workflows",
+        "inFolder": false,
+        "metaFile": false,
+        "suffix": "workflow",
+        "xmlName": "Workflow",
+        "childXmlNames": ["WorkflowAlert", "WorkflowFieldUpdate"]
+      },
+      {
+        "directoryName": "classes",
+        "inFolder": false,
+        "metaFile": true,
+        "suffix": "cls",
+        "xmlName": "ApexClass"
+      },
+      {
+        "directoryName": "installedPackages",
+        "inFolder": false,
+        "metaFile": false,
+        "suffix": "installedPackage",
+        "xmlName": "InstalledPackage",
+        "childXmlNames": []
+      },
+      {
+        "xmlName": "CustomLabels",
+        "childXmlNames": ["CustomLabel", "WorkflowAlert"]
+      }
+    ],
+    "organizationNamespace": "",
+    "partialSaveAllowed": true,
+    "testRequired": false
+  },
+  "warnings": []
+}

@@ -41,6 +41,14 @@ jobs:
       - name: Install dependencies (fetches @salesforce/types)
         run: npm ci
 
+      # The links from the generated types to Salesforce's documentation come from the
+      # index of pages Salesforce publishes; no text of the documentation is kept.
+      - name: Refresh the documentation pages
+        run: |
+          curl --fail --silent --show-error --output "$RUNNER_TEMP/documentation-index.txt" \
+            https://developer.salesforce.com/docs/llms-platform-obj-meta-tool.txt
+          cargo run -p sf-typegen --bin documentation_pages -- --index "$RUNNER_TEMP/documentation-index.txt"
+
       - name: Regenerate Rust types
         run: bash ./scripts/generate.sh
 
@@ -97,7 +105,7 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add crates/sf-types/src/ .typegen-reports/
+          git add crates/sf-types/src/ .typegen-reports/ sf-typegen/schema/documentation-pages.json
           
           # If this is a PR (e.g. from Dependabot), commit to the branch
           if [ "${{ github.event_name }}" == "pull_request" ]; then

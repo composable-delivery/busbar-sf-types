@@ -1,0 +1,3813 @@
+{
+  "format": 1,
+  "sources": [
+    {
+      "api_version": "67.0",
+      "label": "Metadata Coverage Report"
+    }
+  ],
+  "types": {
+    "AIApplication": {
+      "features": [
+        "AIREPLYRECOMMENDATIONS",
+        "EINSTEINBUILDERFREE"
+      ],
+      "settings": [
+        "recommendationBuilderSettings"
+      ]
+    },
+    "AIApplicationConfig": {
+      "features": [
+        "EINSTEINBUILDERFREE"
+      ],
+      "settings": []
+    },
+    "AIReplyRecommendationsSettings": {
+      "features": [
+        "AIREPLYRECOMMENDATIONS",
+        "GENREPLYRECOMMENDATIONS",
+        "SERVICEEINSTEINGPTGROUNDING"
+      ],
+      "settings": []
+    },
+    "AIScoringModelDefVersion": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "AIScoringModelDefinition": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "AIUsecaseDefinition": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "AccountForecastSettings": {
+      "features": [
+        "EMBEDDEDAIFORMFG"
+      ],
+      "settings": [
+        "industriesManufacturingSettings"
+      ]
+    },
+    "AccountPlanObjMeasCalcDef": {
+      "features": [
+        "ACCOUNTPLANS"
+      ],
+      "settings": [
+        "accountPlanSettings"
+      ]
+    },
+    "AccountPlanSettings": {
+      "features": [
+        "ACCOUNTPLANS"
+      ],
+      "settings": []
+    },
+    "AccountRelationshipShareRule": {
+      "features": [
+        "COMMONPRM",
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "communitiesSettings"
+      ]
+    },
+    "AccountingFieldMapping": {
+      "features": [
+        "ACCOUNTINGSUBLEDGERGROWTHEDITION"
+      ],
+      "settings": []
+    },
+    "AccountingModelConfig": {
+      "features": [
+        "ACCOUNTINGSUBLEDGERGROWTHEDITION"
+      ],
+      "settings": []
+    },
+    "AccountingSettings": {
+      "features": [
+        "ACCOUNTINGSUBLEDGERGROWTHEDITION"
+      ],
+      "settings": []
+    },
+    "AcctMgrTargetSettings": {
+      "features": [
+        "EMBEDDEDAIFORMFG"
+      ],
+      "settings": [
+        "industriesManufacturingSettings"
+      ]
+    },
+    "ActionLauncherItemDef": {
+      "features": [],
+      "settings": []
+    },
+    "ActionPlanTemplate": {
+      "features": [
+        "ADMISSIONSCONNECTUSER"
+      ],
+      "settings": []
+    },
+    "ActionableEventOrchDef": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "ActionableEventTypeDef": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "ActionableListDefinition": {
+      "features": [
+        "CONSENTBANNERSETTINGS"
+      ],
+      "settings": []
+    },
+    "ActivationPlatform": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "ActnblListKeyPrfmIndDef": {
+      "features": [
+        "CONSENTBANNERSETTINGS"
+      ],
+      "settings": []
+    },
+    "AdvAccountForecastSet": {
+      "features": [
+        "EMBEDDEDAIFORMFG"
+      ],
+      "settings": [
+        "industriesManufacturingSettings"
+      ]
+    },
+    "AdvAcctForecastDimSource": {
+      "features": [
+        "EMBEDDEDAIFORMFG"
+      ],
+      "settings": [
+        "industriesManufacturingSettings"
+      ]
+    },
+    "AdvAcctForecastPeriodGroup": {
+      "features": [
+        "EMBEDDEDAIFORMFG"
+      ],
+      "settings": [
+        "industriesManufacturingSettings"
+      ]
+    },
+    "AffinityScoreDefinition": {
+      "features": [
+        "EDUCATIONCLOUD"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "AgentPlatformSettings": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "AgentforceAccountManagementSettings": {
+      "features": [
+        "SALESACCOUNTMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "AgentforceForDevelopersSettings": {
+      "features": [],
+      "settings": []
+    },
+    "AgenticCtxtDecorDefinition": {
+      "features": [
+        "BENEFITMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "AiAgentScorerDefinition": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "einsteinGptSettings"
+      ]
+    },
+    "AiAuthoringBundle": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "agentPlatformSettings",
+        "einsteinGptSettings"
+      ]
+    },
+    "AiPlannerVoiceAvatarDef": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "AiPlannerVoiceDef": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "AiResponseFormat": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "einsteinGptSettings"
+      ]
+    },
+    "AiResponseFormatIstr": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "einsteinGptSettings"
+      ]
+    },
+    "AiSurface": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "einsteinGptSettings"
+      ]
+    },
+    "AiSurfaceInput": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "einsteinGptSettings"
+      ]
+    },
+    "AiSurfaceInstruction": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "einsteinGptSettings"
+      ]
+    },
+    "AiTestingDefinition": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "einsteinGptSettings"
+      ]
+    },
+    "AnalyticSnapshot": {
+      "features": [],
+      "settings": []
+    },
+    "AnalyticsDashboard": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "AnalyticsDatasetDefinition": {
+      "features": [
+        "B2BLOYALTYMANAGEMENT",
+        "CGANALYTICS"
+      ],
+      "settings": []
+    },
+    "AnalyticsSettings": {
+      "features": [
+        "EINSTEINANALYTICSPLUS"
+      ],
+      "settings": []
+    },
+    "AnalyticsVisualization": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "AnalyticsWorkspace": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "ApexLimitSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "ApplicationRecordTypeConfig": {
+      "features": [
+        "BENEFITMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "ApplicationSubtypeDefinition": {
+      "features": [
+        "B2CLOYALTYMANAGEMENTPLUS"
+      ],
+      "settings": []
+    },
+    "AppointmentAssignmentPolicy": {
+      "features": [
+        "ASSETSCHEDULING"
+      ],
+      "settings": []
+    },
+    "AppointmentBookingSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "AppointmentSchedulingPolicy": {
+      "features": [
+        "ASSETSCHEDULING"
+      ],
+      "settings": []
+    },
+    "ApprovalProcess": {
+      "features": [],
+      "settings": []
+    },
+    "AssessmentConfiguration": {
+      "features": [
+        "ASSESSMENTS"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "AssessmentQuestion": {
+      "features": [
+        "ASSESSMENTS"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "AssessmentQuestionSet": {
+      "features": [
+        "ASSESSMENTS"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "AssistantContextItem": {
+      "features": [
+        "EINSTEINASSISTANT"
+      ],
+      "settings": [
+        "einsteinAssistantSettings"
+      ]
+    },
+    "AssistantDefinition": {
+      "features": [
+        "EINSTEINASSISTANT"
+      ],
+      "settings": [
+        "einsteinAssistantSettings"
+      ]
+    },
+    "AssistantSkillQuickAction": {
+      "features": [
+        "EINSTEINASSISTANT"
+      ],
+      "settings": [
+        "einsteinAssistantSettings"
+      ]
+    },
+    "AssistantSkillSobjectAction": {
+      "features": [
+        "EINSTEINASSISTANT"
+      ],
+      "settings": [
+        "einsteinAssistantSettings"
+      ]
+    },
+    "AssistantVersion": {
+      "features": [
+        "EINSTEINASSISTANT"
+      ],
+      "settings": [
+        "einsteinAssistantSettings"
+      ]
+    },
+    "AssociationEngineSettings": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "Audience": {
+      "features": [
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "communitiesSettings"
+      ]
+    },
+    "AutomatorConfigSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "BatchCalcJobDefinition": {
+      "features": [
+        "ACCOUNTINGSUBLEDGERGROWTHEDITION"
+      ],
+      "settings": []
+    },
+    "BatchProcessJobDefinition": {
+      "features": [
+        "ADVANCEDDECISIONTABLE"
+      ],
+      "settings": []
+    },
+    "BenefitAction": {
+      "features": [
+        "B2BLOYALTYMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "BillingSettings": {
+      "features": [
+        "BILLINGADVANCED"
+      ],
+      "settings": []
+    },
+    "BldgEnrgyIntensityCnfg": {
+      "features": [
+        "MATERIALITYASSESSMENT"
+      ],
+      "settings": []
+    },
+    "Bot": {
+      "features": [
+        "CHATBOT",
+        "EANDUAGENTFORCE"
+      ],
+      "settings": [
+        "agentPlatformSettings"
+      ]
+    },
+    "BotBlock": {
+      "features": [
+        "CHATBOT",
+        "EANDUAGENTFORCE"
+      ],
+      "settings": [
+        "agentPlatformSettings"
+      ]
+    },
+    "BotBlockVersion": {
+      "features": [
+        "CHATBOT",
+        "EANDUAGENTFORCE"
+      ],
+      "settings": [
+        "agentPlatformSettings"
+      ]
+    },
+    "BotSettings": {
+      "features": [
+        "AGENTFORCEFORPARTNERSONWHATSAPP",
+        "CHATBOT"
+      ],
+      "settings": []
+    },
+    "BotTemplate": {
+      "features": [
+        "CHATBOT",
+        "EANDUAGENTFORCE"
+      ],
+      "settings": [
+        "agentPlatformSettings"
+      ]
+    },
+    "BotVersion": {
+      "features": [
+        "CHATBOT",
+        "EANDUAGENTFORCE"
+      ],
+      "settings": [
+        "agentPlatformSettings"
+      ]
+    },
+    "BranchManagementSettings": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "BrandKitSettings": {
+      "features": [
+        "BRANDKIT"
+      ],
+      "settings": []
+    },
+    "BriefcaseDefinition": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "BusinessProcess": {
+      "features": [],
+      "settings": []
+    },
+    "BusinessProcessGroup": {
+      "features": [
+        "SURVEYADVANCEDFEATURES"
+      ],
+      "settings": [
+        "surveySettings"
+      ]
+    },
+    "BusinessProcessTypeDefinition": {
+      "features": [
+        "B2CLOYALTYMANAGEMENTPLUS"
+      ],
+      "settings": []
+    },
+    "CMSConnectSource": {
+      "features": [
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "communitiesSettings"
+      ]
+    },
+    "CallCenter": {
+      "features": [
+        "AGENTFORCEFORPARTNERSONWHATSAPP"
+      ],
+      "settings": []
+    },
+    "CallCenterRoutingMap": {
+      "features": [
+        "BYOTEXTERNALTELEPHONYPLATFORMLICENSE"
+      ],
+      "settings": []
+    },
+    "CareBenefitVerifySettings": {
+      "features": [
+        "GENAIASSESSMENTQUESTIONS"
+      ],
+      "settings": []
+    },
+    "CareLimitType": {
+      "features": [
+        "GENAIASSESSMENTQUESTIONS"
+      ],
+      "settings": []
+    },
+    "CareProviderAfflRoleConfig": {
+      "features": [
+        "GENAIASSESSMENTQUESTIONS"
+      ],
+      "settings": []
+    },
+    "CareProviderSearchConfig": {
+      "features": [
+        "GENAIASSESSMENTQUESTIONS"
+      ],
+      "settings": []
+    },
+    "CareRequestConfiguration": {
+      "features": [
+        "HEALTHCLOUDSTARTER"
+      ],
+      "settings": []
+    },
+    "CareSystemFieldMapping": {
+      "features": [
+        "GENAIASSESSMENTQUESTIONS"
+      ],
+      "settings": []
+    },
+    "CaseSubjectParticle": {
+      "features": [],
+      "settings": []
+    },
+    "ChannelObjectLinkingRule": {
+      "features": [
+        "OBJECTLINKING"
+      ],
+      "settings": [
+        "objectLinkingSettings"
+      ]
+    },
+    "ChannelRevMgmtSettings": {
+      "features": [
+        "INDUSTRIESMANUFACTURING"
+      ],
+      "settings": []
+    },
+    "ChatterAnswersSettings": {
+      "features": [
+        "CHATTERANSWERS"
+      ],
+      "settings": []
+    },
+    "ChatterExtension": {
+      "features": [],
+      "settings": [
+        "chatterSettings"
+      ]
+    },
+    "ChoiceList": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "ClaimCoverageProdtProcDef": {
+      "features": [
+        "DIGITALINSURANCECLAIMMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "ClaimFinancialSettings": {
+      "features": [
+        "ASSOCIATIONENGINE"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "ClaimMgmtFoundationEnabledSettings": {
+      "features": [
+        "CLAIMMGMTFOUNDATION"
+      ],
+      "settings": []
+    },
+    "ClauseCatgConfiguration": {
+      "features": [
+        "CLAUSEMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "CmsnStmtLineItemConfig": {
+      "features": [
+        "INSURANCEBROKERAGE"
+      ],
+      "settings": []
+    },
+    "CmsnStmtLineItemTypConfig": {
+      "features": [
+        "INSURANCEBROKERAGE"
+      ],
+      "settings": []
+    },
+    "CnfgItemAttrDef": {
+      "features": [],
+      "settings": []
+    },
+    "CnfgItemAttrPcklstValDef": {
+      "features": [],
+      "settings": []
+    },
+    "CnfgItemAttrPicklistDef": {
+      "features": [],
+      "settings": []
+    },
+    "CnfgItemAttrSetAttr": {
+      "features": [],
+      "settings": []
+    },
+    "CnfgItemAttrSetDef": {
+      "features": [],
+      "settings": []
+    },
+    "CnfgItemSourceDefinition": {
+      "features": [],
+      "settings": []
+    },
+    "CnfgItemTypeAttrRelDef": {
+      "features": [],
+      "settings": []
+    },
+    "CnfgItemTypeDef": {
+      "features": [],
+      "settings": []
+    },
+    "CnfgItemTypeIdentFieldMap": {
+      "features": [],
+      "settings": []
+    },
+    "CnfgItemTypeIdentRule": {
+      "features": [],
+      "settings": []
+    },
+    "CnfgItemTypeRelationDef": {
+      "features": [],
+      "settings": []
+    },
+    "CnfgMgmtRelationTypeDef": {
+      "features": [],
+      "settings": []
+    },
+    "CollectionsDashboardSettings": {
+      "features": [
+        "REVSUBSCRIPTIONMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "CommandAction": {
+      "features": [
+        "EINSTEINCOMMANDERPILOTFEATURE"
+      ],
+      "settings": []
+    },
+    "CommissionStatementConfig": {
+      "features": [
+        "INSURANCEBROKERAGE"
+      ],
+      "settings": []
+    },
+    "CommsServiceConsoleSettings": {
+      "features": [
+        "COMMSB2CSERVICECONSOLE"
+      ],
+      "settings": []
+    },
+    "CommunicationChannelLine": {
+      "features": [],
+      "settings": []
+    },
+    "CommunicationChannelType": {
+      "features": [
+        "REFERRALMARKETING"
+      ],
+      "settings": []
+    },
+    "Community": {
+      "features": [],
+      "settings": []
+    },
+    "CommunityTemplateDefinition": {
+      "features": [
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "communitiesSettings"
+      ]
+    },
+    "CommunityThemeDefinition": {
+      "features": [
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "communitiesSettings"
+      ]
+    },
+    "ComputeExtension": {
+      "features": [
+        "NEARCORECOMPUTEDEPLOYSUPPORT"
+      ],
+      "settings": []
+    },
+    "ContextDefinition": {
+      "features": [
+        "CONTEXTSERVICE"
+      ],
+      "settings": []
+    },
+    "ContextMappingConfig": {
+      "features": [
+        "CONTEXTSERVICE",
+        "DIGITALINSURANCECLAIMMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "ContextUseCaseMapping": {
+      "features": [
+        "COMMERCERLMSUBSCRIPTION"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "ContractSettings": {
+      "features": [],
+      "settings": []
+    },
+    "ContractType": {
+      "features": [
+        "COMMERCERLMSUBSCRIPTION"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "ConvIntelligenceSignalRule": {
+      "features": [
+        "AGENTFORCEFORPARTNERSONWHATSAPP"
+      ],
+      "settings": []
+    },
+    "ConversationChannelDefinition": {
+      "features": [
+        "AGENTFORCEFORPARTNERSONWHATSAPP"
+      ],
+      "settings": []
+    },
+    "ConversationGuidanceSettings": {
+      "features": [],
+      "settings": []
+    },
+    "ConversationMessageDefinition": {
+      "features": [
+        "LIVEMESSAGE"
+      ],
+      "settings": []
+    },
+    "ConversationVendorInfo": {
+      "features": [
+        "AGENTFORCEFORPARTNERSONWHATSAPP"
+      ],
+      "settings": []
+    },
+    "CourseWaitlistConfig": {
+      "features": [
+        "EDUCATIONCLOUD"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "CriteriaSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "CustomApplicationComponent": {
+      "features": [
+        "MACROS"
+      ],
+      "settings": []
+    },
+    "CustomFeedFilter": {
+      "features": [
+        "MACROS"
+      ],
+      "settings": [
+        "chatterSettings"
+      ]
+    },
+    "CustomFieldDisplay": {
+      "features": [
+        "B2CCOMMERCEGMV",
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "commerceSettings",
+        "communitiesSettings"
+      ]
+    },
+    "CustomObject": {
+      "features": [
+        "AGENTFORCEFORPARTNERS",
+        "FIELDAUDITTRAIL"
+      ],
+      "settings": []
+    },
+    "CustomObjectBinding": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "CustomObjectTranslation": {
+      "features": [],
+      "settings": [
+        "languageSettings"
+      ]
+    },
+    "CustomSite": {
+      "features": [
+        "SITES"
+      ],
+      "settings": []
+    },
+    "DataCalcInsightTemplate": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataCategoryGroup": {
+      "features": [],
+      "settings": []
+    },
+    "DataCleanRoomProvider": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataConnector": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataConnectorIngestApi": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataConnectorS3": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataDotComSettings": {
+      "features": [
+        "JIGSAWUSER"
+      ],
+      "settings": []
+    },
+    "DataImportManagementSettings": {
+      "features": [],
+      "settings": []
+    },
+    "DataKitObjectDependency": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataKitObjectTemplate": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataMapperDefinition": {
+      "features": [
+        "INTERACTIONPLATFORMPILOT",
+        "OMNISTUDIOCLEANMETADATA"
+      ],
+      "settings": []
+    },
+    "DataMaskPolicy": {
+      "features": [
+        "DATAMASKUSER"
+      ],
+      "settings": []
+    },
+    "DataObjectBuildOrgTemplate": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataPackageKitDefinition": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataPackageKitObject": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataSource": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataSourceBundleDefinition": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataSourceObject": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataSourceTenant": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataSrcDataModelFieldMap": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataStreamDefinition": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DataStreamTemplate": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "DealInsightsSettings": {
+      "features": [],
+      "settings": []
+    },
+    "DecisionMatrixDefinition": {
+      "features": [
+        "ADVANCEDDECISIONTABLE"
+      ],
+      "settings": []
+    },
+    "DecisionMatrixDefinitionVersion": {
+      "features": [
+        "ADVANCEDDECISIONTABLE"
+      ],
+      "settings": []
+    },
+    "DecisionTable": {
+      "features": [
+        "ADVANCEDDECISIONTABLE"
+      ],
+      "settings": []
+    },
+    "DecisionTableDatasetLink": {
+      "features": [
+        "ADVANCEDDECISIONTABLE"
+      ],
+      "settings": []
+    },
+    "DelegateAccessDataSet": {
+      "features": [
+        "EDUCATIONCLOUD"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "DelegateAccessDef": {
+      "features": [
+        "EDUCATIONCLOUD"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "DelegateAccsDataSetObj": {
+      "features": [
+        "EDUCATIONCLOUD"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "DelegateGroup": {
+      "features": [],
+      "settings": []
+    },
+    "DictionariesSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "DigitalExperience": {
+      "features": [
+        "CONSENTBANNERSETTINGS"
+      ],
+      "settings": []
+    },
+    "DigitalExperienceBundle": {
+      "features": [
+        "CONSENTBANNERSETTINGS"
+      ],
+      "settings": []
+    },
+    "DigitalExperienceConfig": {
+      "features": [
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "communitiesSettings"
+      ]
+    },
+    "DisclosureDefinition": {
+      "features": [
+        "DISCLOSUREFRAMEWORK"
+      ],
+      "settings": []
+    },
+    "DisclosureDefinitionVersion": {
+      "features": [
+        "DISCLOSUREFRAMEWORK"
+      ],
+      "settings": []
+    },
+    "DisclosureType": {
+      "features": [
+        "DISCLOSUREFRAMEWORK"
+      ],
+      "settings": []
+    },
+    "DiscoveryAIModel": {
+      "features": [
+        "CGANALYTICS"
+      ],
+      "settings": []
+    },
+    "DiscoveryGoal": {
+      "features": [
+        "CGANALYTICS"
+      ],
+      "settings": []
+    },
+    "DiscoveryStory": {
+      "features": [
+        "CGANALYTICS"
+      ],
+      "settings": []
+    },
+    "DocumentCategory": {
+      "features": [
+        "BENEFITMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "DocumentCategoryDocumentType": {
+      "features": [
+        "BENEFITMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "DocumentExtractionDef": {
+      "features": [
+        "AGENTFORCEFORHEALTHCLOUDADDON"
+      ],
+      "settings": []
+    },
+    "DocumentGenerationSetting": {
+      "features": [
+        "BENEFITMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "DocumentTemplate": {
+      "features": [
+        "BENEFITMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "DocumentType": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "DripFeedConfigSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "DuplicateRule": {
+      "features": [],
+      "settings": []
+    },
+    "DynamicFulfillmentOrchestratorSettings": {
+      "features": [
+        "COMMERCERLMSUBSCRIPTION"
+      ],
+      "settings": []
+    },
+    "DynamicGanttSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "ESignatureConfig": {
+      "features": [
+        "BENEFITMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "ESignatureEnvelopeConfig": {
+      "features": [
+        "BENEFITMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "EclairGeoData": {
+      "features": [],
+      "settings": []
+    },
+    "EinsteinAISettings": {
+      "features": [
+        "AGENTFORCEFORHEALTHCLOUDADDON"
+      ],
+      "settings": []
+    },
+    "EinsteinAgentSettings": {
+      "features": [
+        "CASECLASSIFICATION",
+        "CASEWRAPUP",
+        "VOICEWRAPUP"
+      ],
+      "settings": []
+    },
+    "EinsteinAssistantSettings": {
+      "features": [
+        "EINSTEINASSISTANT"
+      ],
+      "settings": []
+    },
+    "EinsteinCopilotSettings": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "EinsteinDealInsightsSettings": {
+      "features": [
+        "CHATBOT"
+      ],
+      "settings": []
+    },
+    "EinsteinGptSettings": {
+      "features": [
+        "AGENTFORCEFORHEALTHCLOUDADDON"
+      ],
+      "settings": []
+    },
+    "EmbeddedServiceBranding": {
+      "features": [],
+      "settings": []
+    },
+    "EmbeddedServiceConfig": {
+      "features": [
+        "AGENTFORCEFORPARTNERS",
+        "ASSETSCHEDULING"
+      ],
+      "settings": []
+    },
+    "EmbeddedServiceFlowConfig": {
+      "features": [],
+      "settings": []
+    },
+    "EmbeddedServiceLiveAgent": {
+      "features": [
+        "LIVEAGENT"
+      ],
+      "settings": [
+        "liveAgentSettings"
+      ]
+    },
+    "EmbeddedServiceMenuSettings": {
+      "features": [],
+      "settings": []
+    },
+    "EmergencySettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "EmployeeDataSyncProfile": {
+      "features": [
+        "EMPLOYEEMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "EnablementMeasureDefinition": {
+      "features": [
+        "ENABLEMENT"
+      ],
+      "settings": []
+    },
+    "EnablementProgramDefinition": {
+      "features": [
+        "ENABLEMENT"
+      ],
+      "settings": []
+    },
+    "EnblProgramTaskSubCategory": {
+      "features": [
+        "ENABLEMENT"
+      ],
+      "settings": []
+    },
+    "EntitlementProcess": {
+      "features": [
+        "ENTITLEMENTS"
+      ],
+      "settings": [
+        "entitlementSettings"
+      ]
+    },
+    "EntitlementSettings": {
+      "features": [
+        "ENTITLEMENTS"
+      ],
+      "settings": []
+    },
+    "EntitlementTemplate": {
+      "features": [
+        "ENTITLEMENTS"
+      ],
+      "settings": [
+        "entitlementSettings"
+      ]
+    },
+    "EventLogObjectSettings": {
+      "features": [
+        "EVENTLOGFILE"
+      ],
+      "settings": []
+    },
+    "EventRelayConfig": {
+      "features": [],
+      "settings": []
+    },
+    "EvfSettings": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "ExperienceBundle": {
+      "features": [
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "communitiesSettings"
+      ]
+    },
+    "ExperienceBundleSettings": {
+      "features": [
+        "COMMUNITIES"
+      ],
+      "settings": []
+    },
+    "ExplainabilityActionDefinition": {
+      "features": [
+        "B2CLOYALTYMANAGEMENTPLUS"
+      ],
+      "settings": []
+    },
+    "ExplainabilityActionVersion": {
+      "features": [
+        "B2CLOYALTYMANAGEMENTPLUS"
+      ],
+      "settings": []
+    },
+    "ExplainabilityMsgTemplate": {
+      "features": [
+        "B2CLOYALTYMANAGEMENTPLUS"
+      ],
+      "settings": []
+    },
+    "ExpressionSetDefinition": {
+      "features": [
+        "ADVANCEDDECISIONTABLE"
+      ],
+      "settings": []
+    },
+    "ExpressionSetDefinitionVersion": {
+      "features": [
+        "B2BLOYALTYMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "ExpressionSetMessageToken": {
+      "features": [
+        "B2CLOYALTYMANAGEMENTPLUS"
+      ],
+      "settings": []
+    },
+    "ExpressionSetObjectAlias": {
+      "features": [
+        "BUSINESSRULESENGINE"
+      ],
+      "settings": []
+    },
+    "ExtDataTranFieldTemplate": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "ExtDataTranObjectTemplate": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "ExternalAIModel": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "ExternalAiAgentSetup": {
+      "features": [
+        "EMATOKENEXCHANGE"
+      ],
+      "settings": []
+    },
+    "ExternalDataConnector": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "ExternalDataSource": {
+      "features": [
+        "PLATFORMCONNECT"
+      ],
+      "settings": []
+    },
+    "ExternalDataTranField": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "ExternalDataTranObject": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "ExternalDocStorageConfig": {
+      "features": [
+        "COMMERCERLMSUBSCRIPTION"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "ExternalServiceRegistration": {
+      "features": [],
+      "settings": []
+    },
+    "ExternalStoragePrvdConfig": {
+      "features": [
+        "GENAIASSESSMENTQUESTIONS"
+      ],
+      "settings": []
+    },
+    "ExtlClntAppAttestConfigurablePolicies": {
+      "features": [
+        "EXTLCLNTAPPATTESTPLUGIN"
+      ],
+      "settings": []
+    },
+    "ExtlClntAppAttestSettings": {
+      "features": [
+        "EXTLCLNTAPPATTESTPLUGIN"
+      ],
+      "settings": []
+    },
+    "FieldMappingConfig": {
+      "features": [
+        "EDUCATIONCLOUD"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "FieldRestrictionRule": {
+      "features": [],
+      "settings": []
+    },
+    "FieldServiceMobileConfig": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "FieldServiceMobileExtension": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FIELDSERVICEMOBILEEXTENSION"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "FieldServiceSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE"
+      ],
+      "settings": []
+    },
+    "FieldSrcTrgtRelationship": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "FinancialPortfolioUiConfig": {
+      "features": [
+        "EINSTEINFORFINANCIALSERVICES"
+      ],
+      "settings": []
+    },
+    "FlexcardDefinition": {
+      "features": [
+        "INTERACTIONPLATFORMPILOT",
+        "OMNISTUDIOCLEANMETADATA"
+      ],
+      "settings": []
+    },
+    "Flow": {
+      "features": [],
+      "settings": []
+    },
+    "FlowCategory": {
+      "features": [],
+      "settings": []
+    },
+    "FlowSettings": {
+      "features": [],
+      "settings": []
+    },
+    "FlowTest": {
+      "features": [],
+      "settings": []
+    },
+    "FlowValueMap": {
+      "features": [],
+      "settings": []
+    },
+    "ForecastingFilter": {
+      "features": [],
+      "settings": []
+    },
+    "ForecastingFilterCondition": {
+      "features": [],
+      "settings": []
+    },
+    "ForecastingGroup": {
+      "features": [],
+      "settings": []
+    },
+    "ForecastingObjectListSettings": {
+      "features": [],
+      "settings": []
+    },
+    "ForecastingSettings": {
+      "features": [],
+      "settings": []
+    },
+    "ForecastingSourceDefinition": {
+      "features": [],
+      "settings": []
+    },
+    "ForecastingType": {
+      "features": [],
+      "settings": []
+    },
+    "ForecastingTypeSource": {
+      "features": [],
+      "settings": []
+    },
+    "FuelType": {
+      "features": [
+        "MATERIALITYASSESSMENT"
+      ],
+      "settings": []
+    },
+    "FuelTypeSustnUom": {
+      "features": [
+        "MATERIALITYASSESSMENT"
+      ],
+      "settings": []
+    },
+    "FunctionReference": {
+      "features": [
+        "FUNCTIONS"
+      ],
+      "settings": []
+    },
+    "FundraisingConfig": {
+      "features": [
+        "EDUCATIONCLOUD"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "GatewayProviderPaymentMethodType": {
+      "features": [
+        "B2BCOMMERCE"
+      ],
+      "settings": []
+    },
+    "GenAiFunction": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "einsteinGptSettings"
+      ]
+    },
+    "GenAiPlannerBundle": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "GenAiPlugin": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "einsteinGptSettings"
+      ]
+    },
+    "GenAiPromptTemplate": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "einsteinGptSettings"
+      ]
+    },
+    "GenAiPromptTemplateActv": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "einsteinGptSettings"
+      ]
+    },
+    "GenComputingSummaryDef": {
+      "features": [
+        "UNIFIEDSUMMARY"
+      ],
+      "settings": [
+        "einsteinAgentSettings"
+      ]
+    },
+    "GenOpAgentConfig": {
+      "features": [
+        "SERVICEPLANNER"
+      ],
+      "settings": [
+        "agentPlatformSettings"
+      ]
+    },
+    "GenOpPlanEligibilityConfig": {
+      "features": [
+        "SERVICEPLANNER"
+      ],
+      "settings": []
+    },
+    "GeneralConfigSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "GeocodeSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "GiftEntryGridTemplate": {
+      "features": [
+        "EDUCATIONCLOUD"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "GlobalValueSetTranslation": {
+      "features": [],
+      "settings": [
+        "languageSettings"
+      ]
+    },
+    "HerokuAppLinkSettings": {
+      "features": [],
+      "settings": []
+    },
+    "HighVelocitySalesSettings": {
+      "features": [
+        "CRMUSER"
+      ],
+      "settings": []
+    },
+    "Icon": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "IdeasSettings": {
+      "features": [],
+      "settings": []
+    },
+    "IdentityRsolDataSyncDef": {
+      "features": [
+        "EINSTEINFORFINANCIALSERVICES"
+      ],
+      "settings": []
+    },
+    "IdentityVerificationProcDef": {
+      "features": [
+        "B2CLOYALTYMANAGEMENTPLUS"
+      ],
+      "settings": []
+    },
+    "InboundCertificate": {
+      "features": [
+        "MUTUALAUTHENTICATION"
+      ],
+      "settings": []
+    },
+    "IncludeEstTaxInQuoteCPQSettings": {
+      "features": [
+        "COMMERCERLMSUBSCRIPTION"
+      ],
+      "settings": [
+        "revenueManagementSettings"
+      ]
+    },
+    "IncludeEstTaxInQuoteSettings": {
+      "features": [
+        "REVSUBSCRIPTIONMANAGEMENT"
+      ],
+      "settings": [
+        "subscriptionManagementSettings"
+      ]
+    },
+    "Index": {
+      "features": [],
+      "settings": []
+    },
+    "IndustriesAutomotiveSettings": {
+      "features": [
+        "AUTOMOTIVEDEALERESSENTIALS"
+      ],
+      "settings": []
+    },
+    "IndustriesChannelPartnerInventorySettings": {
+      "features": [
+        "CHANNELPARTNERINVENTORY"
+      ],
+      "settings": []
+    },
+    "IndustriesConnectedServiceSettings": {
+      "features": [
+        "ASSETCONNECTEDSERVICES"
+      ],
+      "settings": []
+    },
+    "IndustriesConstraintsSettings": {
+      "features": [
+        "COMMERCERLMSUBSCRIPTION"
+      ],
+      "settings": []
+    },
+    "IndustriesContextSettings": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "IndustriesEventOrchSettings": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "IndustriesFieldServiceSettings": {
+      "features": [
+        "INDUSTRIESFIELDSERVICE"
+      ],
+      "settings": []
+    },
+    "IndustriesGamificationSettings": {
+      "features": [
+        "B2BLOYALTYMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "IndustriesLoyaltySettings": {
+      "features": [
+        "B2BLOYALTYMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "IndustriesLsCommercialSettings": {
+      "features": [
+        "GENAIASSESSMENTQUESTIONS"
+      ],
+      "settings": []
+    },
+    "IndustriesManufacturingSettings": {
+      "features": [
+        "FLEETMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "IndustriesMfgSampleManagementSettings": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "IndustriesPricingSettings": {
+      "features": [
+        "BROKERAGE"
+      ],
+      "settings": []
+    },
+    "IndustriesRatingSettings": {
+      "features": [
+        "COMMERCERLMSUBSCRIPTION"
+      ],
+      "settings": []
+    },
+    "IndustriesUnifiedInventorySettings": {
+      "features": [],
+      "settings": []
+    },
+    "IndustriesUnifiedPromotionsSettings": {
+      "features": [
+        "GLOBALPROMOTIONSMGMTBASIC"
+      ],
+      "settings": []
+    },
+    "IndustriesUsageSettings": {
+      "features": [
+        "INSURANCEBROKERAGE"
+      ],
+      "settings": []
+    },
+    "InsBillingConfig": {
+      "features": [
+        "ASSOCIATIONENGINE"
+      ],
+      "settings": []
+    },
+    "InsPlcyCoverageSpecConfig": {
+      "features": [
+        "BROKERAGE"
+      ],
+      "settings": []
+    },
+    "InsPlcyLimitConsumptionRule": {
+      "features": [
+        "DIGITALINSURANCECLAIMMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "InsPlcyLineOfBusConfig": {
+      "features": [
+        "INSURANCEBROKERAGE"
+      ],
+      "settings": []
+    },
+    "InsPolicyLifecycleConfig": {
+      "features": [
+        "CONTEXTSERVICE",
+        "INSURANCEBROKERAGE"
+      ],
+      "settings": []
+    },
+    "InsPolicyManagementConfig": {
+      "features": [
+        "INSURANCEBROKERAGE"
+      ],
+      "settings": []
+    },
+    "InsRatePlanCmsnConfig": {
+      "features": [
+        "INSURANCEBROKERAGE"
+      ],
+      "settings": []
+    },
+    "InsRatePlanTypeConfig": {
+      "features": [
+        "INSURANCEBROKERAGE"
+      ],
+      "settings": []
+    },
+    "IntegArtifactDef": {
+      "features": [
+        "EASYTRIALHEADERALLOWED"
+      ],
+      "settings": []
+    },
+    "IntegratedPlanDefinition": {
+      "features": [
+        "PLANFORECASTPILOT"
+      ],
+      "settings": []
+    },
+    "IntegrationProcdDefinition": {
+      "features": [
+        "INTERACTIONPLATFORMPILOT",
+        "OMNISTUDIOCLEANMETADATA"
+      ],
+      "settings": []
+    },
+    "IntegrationProviderDef": {
+      "features": [
+        "B2CLOYALTYMANAGEMENTPLUS"
+      ],
+      "settings": []
+    },
+    "InterestTaggingSettings": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "InternalDataConnector": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "InvLatePymntRiskCalcSettings": {
+      "features": [
+        "REVSUBSCRIPTIONMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "InventoryAllocationSettings": {
+      "features": [
+        "INVENTORYALLOCATION"
+      ],
+      "settings": []
+    },
+    "InventoryReplenishmentSettings": {
+      "features": [
+        "INVENTORYREPLENISHMENT"
+      ],
+      "settings": []
+    },
+    "InventorySettings": {
+      "features": [
+        "B2BCOMMERCE"
+      ],
+      "settings": []
+    },
+    "IoTSettings": {
+      "features": [
+        "IOT"
+      ],
+      "settings": []
+    },
+    "KeywordList": {
+      "features": [
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "communitiesSettings"
+      ]
+    },
+    "KnowledgeSettings": {
+      "features": [
+        "EANDUCORESERVICE"
+      ],
+      "settings": []
+    },
+    "LaborCostOptimCrewMgmtSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE"
+      ],
+      "settings": []
+    },
+    "LaborCostOptimizationSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE"
+      ],
+      "settings": []
+    },
+    "LargeQuotesandOrdersForRlmSettings": {
+      "features": [
+        "COMMERCERLMSUBSCRIPTION"
+      ],
+      "settings": [
+        "revenueManagementSettings"
+      ]
+    },
+    "LearningAchievementConfig": {
+      "features": [
+        "EDUCATIONCLOUD"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "LearningItemType": {
+      "features": [
+        "ENABLEMENT"
+      ],
+      "settings": []
+    },
+    "LicensingSettings": {
+      "features": [
+        "LICENSINGSETTINGS"
+      ],
+      "settings": []
+    },
+    "LifeSciConfigCategory": {
+      "features": [
+        "INDUSTRIESUNIFIEDINVENTORY"
+      ],
+      "settings": []
+    },
+    "LifeSciConfigRecord": {
+      "features": [
+        "INDUSTRIESUNIFIEDINVENTORY"
+      ],
+      "settings": []
+    },
+    "LightningBolt": {
+      "features": [],
+      "settings": []
+    },
+    "LiveAgentSettings": {
+      "features": [
+        "LIVEAGENT"
+      ],
+      "settings": []
+    },
+    "LiveChatAgentConfig": {
+      "features": [
+        "LIVEAGENT"
+      ],
+      "settings": [
+        "liveAgentSettings"
+      ]
+    },
+    "LiveChatButton": {
+      "features": [
+        "LIVEAGENT"
+      ],
+      "settings": [
+        "liveAgentSettings"
+      ]
+    },
+    "LiveChatDeployment": {
+      "features": [
+        "LIVEAGENT"
+      ],
+      "settings": [
+        "liveAgentSettings"
+      ]
+    },
+    "LiveChatSensitiveDataRule": {
+      "features": [
+        "AGENTFORCEFORPARTNERSONWHATSAPP"
+      ],
+      "settings": []
+    },
+    "LiveMessageSettings": {
+      "features": [
+        "AGENTFORCEFORPARTNERSONWHATSAPP"
+      ],
+      "settings": []
+    },
+    "LocationUse": {
+      "features": [
+        "EDUCATIONCLOUD"
+      ],
+      "settings": []
+    },
+    "LogicSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "LoyaltyProgramSetup": {
+      "features": [
+        "B2BLOYALTYMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "MacroSettings": {
+      "features": [
+        "MACROS"
+      ],
+      "settings": []
+    },
+    "ManagedTopics": {
+      "features": [
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "chatterSettings",
+        "communitiesSettings"
+      ]
+    },
+    "MapReportSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "MapsAndLocationSettings": {
+      "features": [],
+      "settings": []
+    },
+    "MarketSegmentDefinition": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "MarketingAppExtActivity": {
+      "features": [
+        "PARDOTADVANCED"
+      ],
+      "settings": []
+    },
+    "MarketingAppExtension": {
+      "features": [
+        "MARKETINGAPPEXTACTION",
+        "PARDOTADVANCED"
+      ],
+      "settings": []
+    },
+    "MatchingRules": {
+      "features": [],
+      "settings": []
+    },
+    "McpServerDefinition": {
+      "features": [],
+      "settings": []
+    },
+    "MediaAdSalesSettings": {
+      "features": [
+        "MEDIACLOUD"
+      ],
+      "settings": []
+    },
+    "MediaAgentSettings": {
+      "features": [
+        "MEDIACLOUD"
+      ],
+      "settings": []
+    },
+    "MeetingPlaybookDefinition": {
+      "features": [
+        "EINSTEINFORFINANCIALSERVICES"
+      ],
+      "settings": []
+    },
+    "MessagingChannel": {
+      "features": [
+        "AGENTFORCEFORPARTNERSONWHATSAPP"
+      ],
+      "settings": []
+    },
+    "MfgProgramTemplate": {
+      "features": [
+        "EMBEDDEDAIFORMFG"
+      ],
+      "settings": [
+        "industriesManufacturingSettings"
+      ]
+    },
+    "MfgServiceConsoleSettings": {
+      "features": [
+        "MFGSERVICECONSOLE"
+      ],
+      "settings": []
+    },
+    "MilestoneType": {
+      "features": [
+        "ENTITLEMENTS"
+      ],
+      "settings": [
+        "entitlementSettings"
+      ]
+    },
+    "MktCalcInsightObjectDef": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "MktDataConnection": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "MktDataConnectionParam": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "MktDataConnectionSrcParam": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "MktDataTranObject": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "MlDomain": {
+      "features": [
+        "CHATBOT",
+        "EANDUAGENTFORCE"
+      ],
+      "settings": [
+        "agentPlatformSettings"
+      ]
+    },
+    "MobSecurityCertPinConfig": {
+      "features": [
+        "MOBILESECURITY"
+      ],
+      "settings": []
+    },
+    "MobileSecurityAssignment": {
+      "features": [
+        "MOBILESECURITY"
+      ],
+      "settings": []
+    },
+    "MobileSecurityPolicy": {
+      "features": [
+        "MOBILESECURITY"
+      ],
+      "settings": []
+    },
+    "ModerationRule": {
+      "features": [
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "communitiesSettings"
+      ]
+    },
+    "NavigationMenu": {
+      "features": [
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "communitiesSettings"
+      ]
+    },
+    "Network": {
+      "features": [
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "communitiesSettings"
+      ]
+    },
+    "ObjIntegProviderDefMapping": {
+      "features": [
+        "COMMSB2CSERVICECONSOLE"
+      ],
+      "settings": [
+        "tmfOutboundNotificationSettings"
+      ]
+    },
+    "ObjectHierarchyRelationship": {
+      "features": [
+        "EMBEDDEDAIFORMFG"
+      ],
+      "settings": [
+        "industriesManufacturingSettings"
+      ]
+    },
+    "ObjectMappingSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "ObjectSourceTargetMap": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "OcrSampleDocument": {
+      "features": [
+        "EINSTEINDOCREADER"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "OcrTemplate": {
+      "features": [
+        "EINSTEINDOCREADER"
+      ],
+      "settings": [
+        "einsteinDocumentCaptureSettings"
+      ]
+    },
+    "OmniDataTransform": {
+      "features": [
+        "OMNISTUDIOORGPERM"
+      ],
+      "settings": []
+    },
+    "OmniExtTrackingDef": {
+      "features": [
+        "ADMISSIONSCONNECTUSER"
+      ],
+      "settings": []
+    },
+    "OmniIntegrationProcedure": {
+      "features": [
+        "OMNISTUDIOORGPERM"
+      ],
+      "settings": []
+    },
+    "OmniInteractionAccessConfig": {
+      "features": [
+        "ADMISSIONSCONNECTUSER"
+      ],
+      "settings": []
+    },
+    "OmniInteractionConfig": {
+      "features": [
+        "ADMISSIONSCONNECTUSER"
+      ],
+      "settings": []
+    },
+    "OmniScript": {
+      "features": [
+        "OMNISTUDIOORGPERM"
+      ],
+      "settings": []
+    },
+    "OmniSupervisorConfig": {
+      "features": [
+        "EANDUAGENTFORCE"
+      ],
+      "settings": [
+        "agentPlatformSettings",
+        "omniChannelSettings"
+      ]
+    },
+    "OmniTrackingGroup": {
+      "features": [
+        "ADMISSIONSCONNECTUSER"
+      ],
+      "settings": []
+    },
+    "OmniUiCard": {
+      "features": [
+        "OMNISTUDIOORGPERM"
+      ],
+      "settings": []
+    },
+    "OmniscriptDefinition": {
+      "features": [
+        "FINANCIALSERVICESUSER"
+      ],
+      "settings": []
+    },
+    "OnboardingDataObjectGroup": {
+      "features": [
+        "ASSOCIATIONENGINE"
+      ],
+      "settings": [
+        "documentChecklistSettings"
+      ]
+    },
+    "OnlineSalesSettings": {
+      "features": [],
+      "settings": []
+    },
+    "OpportunityScoreSettings": {
+      "features": [
+        "MEDIAANALYTICS"
+      ],
+      "settings": []
+    },
+    "OptimizationSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "OrchestrationPlanCtxMapping": {
+      "features": [
+        "BILLINGADVANCED"
+      ],
+      "settings": []
+    },
+    "OrderManagementSettings": {
+      "features": [
+        "B2CCOMMERCEGMV"
+      ],
+      "settings": []
+    },
+    "OrderSettings": {
+      "features": [],
+      "settings": []
+    },
+    "ParticipantRole": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "PartyProfileDataObjectValidityDefinition": {
+      "features": [
+        "PARTYPROFILEDATAVLDPERM"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "PaymentGatewayProvider": {
+      "features": [
+        "B2BCOMMERCE"
+      ],
+      "settings": []
+    },
+    "PaymentsSettings": {
+      "features": [
+        "BILLINGADVANCED"
+      ],
+      "settings": []
+    },
+    "PaymentsSharingSettings": {
+      "features": [
+        "BILLINGADVANCED"
+      ],
+      "settings": []
+    },
+    "PaynowStarterUpgradeEnabledSettings": {
+      "features": [
+        "EASYTRIALHEADERALLOWED"
+      ],
+      "settings": []
+    },
+    "PersonAccountOwnerPowerUser": {
+      "features": [
+        "COMMONPRM"
+      ],
+      "settings": []
+    },
+    "PipelineInspMetricConfig": {
+      "features": [
+        "MEDIAANALYTICS"
+      ],
+      "settings": []
+    },
+    "PlanningMeasureDef": {
+      "features": [
+        "PLANFORECASTPILOT"
+      ],
+      "settings": []
+    },
+    "PlanningMeasureGroup": {
+      "features": [
+        "PLANFORECASTPILOT"
+      ],
+      "settings": []
+    },
+    "PlatformCachePartition": {
+      "features": [],
+      "settings": []
+    },
+    "PlatformEventChannel": {
+      "features": [],
+      "settings": []
+    },
+    "PlatformEventChannelMember": {
+      "features": [],
+      "settings": []
+    },
+    "PlatformEventSubscriberConfig": {
+      "features": [],
+      "settings": []
+    },
+    "PlatformSlackSettings": {
+      "features": [],
+      "settings": []
+    },
+    "PlatformWebIdeSettings": {
+      "features": [],
+      "settings": []
+    },
+    "PolicyRuleDefinition": {
+      "features": [
+        "ENFORCEOMATIC"
+      ],
+      "settings": []
+    },
+    "PolicyRuleDefinitionSet": {
+      "features": [
+        "ENFORCEOMATIC"
+      ],
+      "settings": []
+    },
+    "PortalDelegablePermissionSet": {
+      "features": [
+        "COMMONPRM"
+      ],
+      "settings": []
+    },
+    "PostTemplate": {
+      "features": [],
+      "settings": [
+        "chatterSettings"
+      ]
+    },
+    "PresenceDeclineReason": {
+      "features": [],
+      "settings": [
+        "omniChannelSettings"
+      ]
+    },
+    "PresenceUserConfig": {
+      "features": [],
+      "settings": [
+        "omniChannelSettings"
+      ]
+    },
+    "PricingActionParameters": {
+      "features": [
+        "SALESFORCEPRICING"
+      ],
+      "settings": []
+    },
+    "PricingRecipe": {
+      "features": [
+        "SALESFORCEPRICING"
+      ],
+      "settings": []
+    },
+    "ProcedureOutputResolution": {
+      "features": [
+        "SALESFORCEPRICING"
+      ],
+      "settings": []
+    },
+    "ProcedurePlanDefinition": {
+      "features": [
+        "RATEMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "ProductAttrDisplayConfig": {
+      "features": [
+        "INDUSTRIESEPCMVPNEXT"
+      ],
+      "settings": []
+    },
+    "ProductAttributeSet": {
+      "features": [
+        "HIGHSCALEORDERS"
+      ],
+      "settings": []
+    },
+    "ProductCatalogManagementSettings": {
+      "features": [
+        "B2BLOYALTYMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "ProductConfiguratorSettings": {
+      "features": [
+        "COMMERCERLMSUBSCRIPTION"
+      ],
+      "settings": []
+    },
+    "ProductSettings": {
+      "features": [],
+      "settings": []
+    },
+    "ProductSpecificationRecType": {
+      "features": [
+        "B2BLOYALTYMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "ProductSpecificationType": {
+      "features": [
+        "B2BLOYALTYMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "Profile": {
+      "features": [],
+      "settings": []
+    },
+    "ProviderSampleLimitTemplate": {
+      "features": [
+        "INDUSTRIESUNIFIEDINVENTORY"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "PublicKeyCertificate": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "PublicKeyCertificateSet": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "QueueRoutingConfig": {
+      "features": [],
+      "settings": [
+        "omniChannelSettings"
+      ]
+    },
+    "QuoteSettings": {
+      "features": [],
+      "settings": []
+    },
+    "RealTimeEventSettings": {
+      "features": [],
+      "settings": []
+    },
+    "RebateAndAccrualMgmtAdvncdSettings": {
+      "features": [
+        "REBATEANDACCRUALMGMTADVNCD"
+      ],
+      "settings": []
+    },
+    "RecAlrtDataSrcExpSetDef": {
+      "features": [
+        "ASSOCIATIONENGINE"
+      ],
+      "settings": []
+    },
+    "RecordActionDeployment": {
+      "features": [],
+      "settings": []
+    },
+    "RecordAggregationDefinition": {
+      "features": [
+        "ASSOCIATIONENGINE"
+      ],
+      "settings": []
+    },
+    "RecordAlertCategory": {
+      "features": [
+        "ASSOCIATIONENGINE"
+      ],
+      "settings": []
+    },
+    "RecordAlertDataSource": {
+      "features": [
+        "ASSOCIATIONENGINE"
+      ],
+      "settings": []
+    },
+    "RecordAlertTemplate": {
+      "features": [
+        "ASSOCIATIONENGINE"
+      ],
+      "settings": []
+    },
+    "ReferencedDashboard": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "analyticsSettings"
+      ]
+    },
+    "ReferralMarketingConfig": {
+      "features": [
+        "REFERRALMARKETING"
+      ],
+      "settings": []
+    },
+    "ReferralMarketingSettings": {
+      "features": [
+        "REFERRALMARKETING"
+      ],
+      "settings": []
+    },
+    "RegisteredExternalService": {
+      "features": [
+        "HIGHSCALEORDERS"
+      ],
+      "settings": []
+    },
+    "RelatedRecordAccessDef": {
+      "features": [
+        "ACCESSPROPAGATION"
+      ],
+      "settings": []
+    },
+    "RelatedRecordAssocCriteria": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "RelationshipGraphDefinition": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "ReportType": {
+      "features": [],
+      "settings": []
+    },
+    "RestrictionRule": {
+      "features": [],
+      "settings": []
+    },
+    "RetrievalSummaryDefinition": {
+      "features": [
+        "ASSOCIATIONENGINE"
+      ],
+      "settings": []
+    },
+    "RevenueManagementSettings": {
+      "features": [
+        "COMMERCERLMSUBSCRIPTION"
+      ],
+      "settings": []
+    },
+    "Role": {
+      "features": [],
+      "settings": []
+    },
+    "SalesAgreementSettings": {
+      "features": [
+        "CONSUMERGOODS"
+      ],
+      "settings": [
+        "industriesManufacturingSettings"
+      ]
+    },
+    "SalesDealAgentSettings": {
+      "features": [
+        "SALESACCOUNTMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "SalesWorkQueueSettings": {
+      "features": [
+        "CRMUSER"
+      ],
+      "settings": [
+        "eACSettings",
+        "highVelocitySalesSettings"
+      ]
+    },
+    "SchedulingObjective": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "SchedulingRecipeSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "SchedulingRule": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "ScoreCategory": {
+      "features": [
+        "GENAIASSESSMENTQUESTIONS"
+      ],
+      "settings": []
+    },
+    "SecurityAgentSettings": {
+      "features": [],
+      "settings": []
+    },
+    "SecurityHubSettings": {
+      "features": [],
+      "settings": []
+    },
+    "SecuritySignalWorkspace": {
+      "features": [],
+      "settings": []
+    },
+    "SelfSvcPortalTopic": {
+      "features": [
+        "BENEFITMANAGEMENT",
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "communitiesSettings"
+      ]
+    },
+    "SequenceServiceSettings": {
+      "features": [
+        "BILLINGADVANCED"
+      ],
+      "settings": []
+    },
+    "ServiceAISetupDefinition": {
+      "features": [],
+      "settings": [
+        "botSettings"
+      ]
+    },
+    "ServiceAISetupField": {
+      "features": [],
+      "settings": [
+        "botSettings"
+      ]
+    },
+    "ServiceChannel": {
+      "features": [],
+      "settings": [
+        "omniChannelSettings"
+      ]
+    },
+    "ServiceCloudNotificationOrchestratorSettings": {
+      "features": [
+        "MULTICHANNELNOTIFICATIONSFEATURE"
+      ],
+      "settings": []
+    },
+    "ServiceLegalStatusesSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "ServiceMgmtKnwlgArtclConfig": {
+      "features": [
+        "EANDUCORESERVICE",
+        "EMERGENCYMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "ServiceMgmtKnwlgArtclConfigSettings": {
+      "features": [
+        "EANDUCORESERVICE",
+        "EMERGENCYMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "ServicePresenceStatus": {
+      "features": [],
+      "settings": [
+        "omniChannelSettings"
+      ]
+    },
+    "ServiceProcess": {
+      "features": [
+        "B2CLOYALTYMANAGEMENTPLUS"
+      ],
+      "settings": []
+    },
+    "ServiceProcessSettings": {
+      "features": [
+        "B2CLOYALTYMANAGEMENTPLUS"
+      ],
+      "settings": []
+    },
+    "ServiceScheduleConfig": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "SFSCOREMIGRATION"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "SetupCopilotSettings": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "agentPlatformSettings",
+        "einsteinGptSettings"
+      ]
+    },
+    "SharingCriteriaRule": {
+      "features": [],
+      "settings": []
+    },
+    "SharingGuestRule": {
+      "features": [
+        "SITEFORCECONTRIBUTOR"
+      ],
+      "settings": []
+    },
+    "SharingOwnerRule": {
+      "features": [],
+      "settings": []
+    },
+    "SharingRules": {
+      "features": [],
+      "settings": []
+    },
+    "SharingSet": {
+      "features": [
+        "B2CCOMMERCEGMV"
+      ],
+      "settings": []
+    },
+    "SharingSettings": {
+      "features": [],
+      "settings": []
+    },
+    "SharingTerritoryRule": {
+      "features": [
+        "TERRITORYMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "SiteDotCom": {
+      "features": [
+        "SITEDOTCOM",
+        "SITEFORCEPUBLISHER",
+        "SITES"
+      ],
+      "settings": []
+    },
+    "SiteSettings": {
+      "features": [],
+      "settings": []
+    },
+    "Skill": {
+      "features": [
+        "AGENTFORCEFORPARTNERSONWHATSAPP"
+      ],
+      "settings": []
+    },
+    "SkillType": {
+      "features": [
+        "AGENTFORCEFORPARTNERSONWHATSAPP"
+      ],
+      "settings": []
+    },
+    "SlackApp": {
+      "features": [
+        "SLACK"
+      ],
+      "settings": []
+    },
+    "SlackAppTemplate": {
+      "features": [
+        "SLACK"
+      ],
+      "settings": []
+    },
+    "SoFieldMappingSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "SocialCustomerServiceSettings": {
+      "features": [],
+      "settings": []
+    },
+    "SrvcMgmtObjCollabAppCnfg": {
+      "features": [
+        "TEAMSINTEGRATIONFEATURE"
+      ],
+      "settings": []
+    },
+    "StageAssignment": {
+      "features": [
+        "EDUCATIONCLOUD"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "StageDefinition": {
+      "features": [
+        "EDUCATIONCLOUD"
+      ],
+      "settings": [
+        "industriesSettings"
+      ]
+    },
+    "StandardValueSetTranslation": {
+      "features": [],
+      "settings": [
+        "languageSettings"
+      ]
+    },
+    "StnryAssetEnvSrcCnfg": {
+      "features": [
+        "MATERIALITYASSESSMENT"
+      ],
+      "settings": []
+    },
+    "StockRotationSettings": {
+      "features": [
+        "STOCKROTATION"
+      ],
+      "settings": []
+    },
+    "StreamingAppDataConnector": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "SubscriptionManagementSettings": {
+      "features": [],
+      "settings": []
+    },
+    "SurveyStyleSet": {
+      "features": [],
+      "settings": [
+        "surveySettings"
+      ]
+    },
+    "SustainabilityUom": {
+      "features": [
+        "MATERIALITYASSESSMENT"
+      ],
+      "settings": []
+    },
+    "SustnUomConversion": {
+      "features": [
+        "MATERIALITYASSESSMENT"
+      ],
+      "settings": []
+    },
+    "SvcCatalogCategory": {
+      "features": [
+        "CUSTOMERSERVICECATALOG"
+      ],
+      "settings": []
+    },
+    "SvcCatalogFilterCriteria": {
+      "features": [
+        "CUSTOMERSERVICECATALOG"
+      ],
+      "settings": []
+    },
+    "SvcCatalogFulfillmentFlow": {
+      "features": [
+        "CUSTOMERSERVICECATALOG"
+      ],
+      "settings": []
+    },
+    "SvcCatalogItemDef": {
+      "features": [
+        "B2CLOYALTYMANAGEMENTPLUS",
+        "CUSTOMERSERVICECATALOG"
+      ],
+      "settings": []
+    },
+    "SynchronizeSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "TelemetryActionDefStep": {
+      "features": [
+        "ASSETCONNECTEDSERVICES"
+      ],
+      "settings": [
+        "industriesConnectedServiceSettings"
+      ]
+    },
+    "TelemetryActionDefinition": {
+      "features": [
+        "ASSETCONNECTEDSERVICES"
+      ],
+      "settings": [
+        "industriesConnectedServiceSettings"
+      ]
+    },
+    "TelemetryActnDefStepAttr": {
+      "features": [
+        "ASSETCONNECTEDSERVICES"
+      ],
+      "settings": [
+        "industriesConnectedServiceSettings"
+      ]
+    },
+    "TelemetryDefinition": {
+      "features": [
+        "ASSETCONNECTEDSERVICES"
+      ],
+      "settings": [
+        "industriesConnectedServiceSettings"
+      ]
+    },
+    "TelemetryDefinitionVersion": {
+      "features": [
+        "ASSETCONNECTEDSERVICES"
+      ],
+      "settings": [
+        "industriesConnectedServiceSettings"
+      ]
+    },
+    "Territory": {
+      "features": [
+        "TERRITORYMANAGEMENT"
+      ],
+      "settings": []
+    },
+    "Territory2": {
+      "features": [],
+      "settings": [
+        "territory2Settings"
+      ]
+    },
+    "Territory2Model": {
+      "features": [],
+      "settings": [
+        "territory2Settings"
+      ]
+    },
+    "Territory2Rule": {
+      "features": [],
+      "settings": [
+        "territory2Settings"
+      ]
+    },
+    "Territory2Settings": {
+      "features": [],
+      "settings": []
+    },
+    "Territory2Type": {
+      "features": [],
+      "settings": [
+        "territory2Settings"
+      ]
+    },
+    "ThunderbirdVoiceSettings": {
+      "features": [],
+      "settings": []
+    },
+    "TimeSheetTemplate": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "TimelineObjectDefinition": {
+      "features": [
+        "ACTIONABLEEVENTORCHESTRATION"
+      ],
+      "settings": []
+    },
+    "TmfOutboundNotificationSettings": {
+      "features": [
+        "COMMSCLOUD"
+      ],
+      "settings": []
+    },
+    "TmshtLaborCostOptimAiSettings": {
+      "features": [
+        "EANDUAGENTFORCE"
+      ],
+      "settings": []
+    },
+    "TransactionProcessingType": {
+      "features": [
+        "COMMERCERLMSUBSCRIPTION"
+      ],
+      "settings": [
+        "revenueManagementSettings"
+      ]
+    },
+    "TransactionSecurityPolicy": {
+      "features": [
+        "EVENTLOGFILE"
+      ],
+      "settings": []
+    },
+    "Translations": {
+      "features": [],
+      "settings": [
+        "languageSettings"
+      ]
+    },
+    "TriggerConfigurationsSettings": {
+      "features": [
+        "EANDUCORETIMESHEETSERVICE",
+        "FSLMPSETTINGSDEPLOYMENT"
+      ],
+      "settings": [
+        "fieldServiceSettings"
+      ]
+    },
+    "UIObjectRelationConfig": {
+      "features": [
+        "GENAIASSESSMENTQUESTIONS"
+      ],
+      "settings": []
+    },
+    "UiPlugin": {
+      "features": [
+        "UIPLUGIN"
+      ],
+      "settings": []
+    },
+    "UiPreviewMessageTabDef": {
+      "features": [
+        "COMMERCEBUYERMESSAGING"
+      ],
+      "settings": []
+    },
+    "UnifiedSalesIntelligenceSettings": {
+      "features": [
+        "DEALINTELLIGENCE"
+      ],
+      "settings": []
+    },
+    "UserAccessPolicy": {
+      "features": [],
+      "settings": [
+        "userManagementSettings"
+      ]
+    },
+    "UserAuthCertificate": {
+      "features": [],
+      "settings": [
+        "securitySettings"
+      ]
+    },
+    "UserCriteria": {
+      "features": [
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "communitiesSettings"
+      ]
+    },
+    "VehicleAssetEmssnSrcCnfg": {
+      "features": [
+        "MATERIALITYASSESSMENT"
+      ],
+      "settings": []
+    },
+    "ViewDefinition": {
+      "features": [
+        "SLACK"
+      ],
+      "settings": []
+    },
+    "VirtualVisitConfig": {
+      "features": [
+        "EINSTEINDOCREADER"
+      ],
+      "settings": []
+    },
+    "VoiceEngagementMediaFile": {
+      "features": [],
+      "settings": []
+    },
+    "VoiceEngagementMediaUsage": {
+      "features": [],
+      "settings": []
+    },
+    "VoiceEngmtMediaFileAsgnt": {
+      "features": [],
+      "settings": []
+    },
+    "WarrantyLifecycleMgmtSettings": {
+      "features": [
+        "CLAIMMGMTFOUNDATION"
+      ],
+      "settings": []
+    },
+    "WaveApplication": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "WaveComponent": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "WaveDashboard": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "WaveDataflow": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "analyticsSettings"
+      ]
+    },
+    "WaveDataset": {
+      "features": [],
+      "settings": [
+        "analyticsSettings"
+      ]
+    },
+    "WaveLens": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": []
+    },
+    "WaveRecipe": {
+      "features": [],
+      "settings": [
+        "analyticsSettings"
+      ]
+    },
+    "WaveTemplateBundle": {
+      "features": [
+        "AGENTFORCEFORPARTNERS"
+      ],
+      "settings": [
+        "analyticsSettings"
+      ]
+    },
+    "WaveXmd": {
+      "features": [],
+      "settings": [
+        "analyticsSettings"
+      ]
+    },
+    "Web3Settings": {
+      "features": [
+        "NFTCLOUDENTITIES"
+      ],
+      "settings": []
+    },
+    "WebStoreBundle": {
+      "features": [
+        "B2CCOMMERCEGMV",
+        "COMMUNITIES",
+        "WEBSTOREDEFINITIONENABLED"
+      ],
+      "settings": [
+        "commerceSettings",
+        "communitiesSettings"
+      ]
+    },
+    "WebStoreTemplate": {
+      "features": [
+        "B2CCOMMERCEGMV",
+        "COMMUNITIES"
+      ],
+      "settings": [
+        "commerceSettings",
+        "communitiesSettings"
+      ]
+    },
+    "WorkSkillRouting": {
+      "features": [],
+      "settings": [
+        "omniChannelSettings"
+      ]
+    },
+    "Workflow": {
+      "features": [
+        "EANDUCORESERVICE"
+      ],
+      "settings": []
+    },
+    "WorkflowAlert": {
+      "features": [],
+      "settings": []
+    },
+    "WorkflowFieldUpdate": {
+      "features": [],
+      "settings": []
+    },
+    "WorkflowFlowAction": {
+      "features": [
+        "WORKFLOWFLOWACTIONFEATURE"
+      ],
+      "settings": []
+    },
+    "WorkflowKnowledgePublish": {
+      "features": [
+        "EANDUCORESERVICE"
+      ],
+      "settings": []
+    },
+    "WorkflowOutboundMessage": {
+      "features": [],
+      "settings": []
+    },
+    "WorkflowSend": {
+      "features": [],
+      "settings": []
+    },
+    "WorkflowTask": {
+      "features": [],
+      "settings": []
+    },
+    "WorkforceEngagementSettings": {
+      "features": [
+        "SERVICEWORKFORCEMANAGEMENT"
+      ],
+      "settings": []
+    }
+  },
+  "undefined": [
+    "AccountIntelligenceSettings",
+    "AccountSettings",
+    "ActionLinkGroupTemplate",
+    "ActionsSettings",
+    "ActivitiesSettings",
+    "AddressSettings",
+    "AdminSuccessSettings",
+    "Ai4mSettings",
+    "AiEvaluationDefinition",
+    "AnimationRule",
+    "ApexClass",
+    "ApexComponent",
+    "ApexEmailNotifications",
+    "ApexPage",
+    "ApexSettings",
+    "ApexTestSuite",
+    "ApexTrigger",
+    "ApiNamedQuery",
+    "AppAnalyticsSettings",
+    "AppExperienceSettings",
+    "AppFrameworkTemplateBundle",
+    "AppMenu",
+    "AssignmentRules",
+    "AuraDefinitionBundle",
+    "AuthProvider",
+    "AutoResponseRules",
+    "BlacklistedConsumer",
+    "BlockchainSettings",
+    "BrandingSet",
+    "BusinessHoursSettings",
+    "CallCoachingMediaProvider",
+    "CampaignInfluenceModel",
+    "CampaignSettings",
+    "CanvasMetadata",
+    "CaseSettings",
+    "CatalogedApi",
+    "CatalogedApiArtifactVersionInfo",
+    "CatalogedApiVersion",
+    "Certificate",
+    "ChannelLayout",
+    "ChatterEmailsMDSettings",
+    "ChatterSettings",
+    "CleanDataService",
+    "CodeBuilderSettings",
+    "CommerceSettings",
+    "CommunitiesSettings",
+    "CompactLayout",
+    "CompanySettings",
+    "ConnectedApp",
+    "ConnectedAppSettings",
+    "ContentAsset",
+    "ContentSettings",
+    "ContentTypeBundle",
+    "ConversationServiceIntegrationSettings",
+    "ConversationalIntelligenceSettings",
+    "CorsWhitelistOrigin",
+    "CspTrustedSite",
+    "CurrencySettings",
+    "CustomAddressFieldSettings",
+    "CustomApplication",
+    "CustomField",
+    "CustomHelpMenuSection",
+    "CustomIndex",
+    "CustomLabels",
+    "CustomMetadata",
+    "CustomNotificationType",
+    "CustomPageWebLink",
+    "CustomPermission",
+    "CustomTab",
+    "CustomValue",
+    "CustomerDataPlatformSettings",
+    "CustomizablePropensityScoringSettings",
+    "Dashboard",
+    "DashboardFolder",
+    "DataMaskSettings",
+    "DataObjectSearchIndexConf",
+    "DataWeaveResource",
+    "DeploymentSettings",
+    "DevHubSettings",
+    "DgtAssetMgmtProvider",
+    "DgtAssetMgmtPrvdLghtCpnt",
+    "DigitalWalletSettings",
+    "DiscoverySettings",
+    "Document",
+    "DocumentChecklistSettings",
+    "DocumentFolder",
+    "DxGlobalTermsSettings",
+    "DynamicFormsSettings",
+    "EACSettings",
+    "EinsteinDocumentCaptureSettings",
+    "EmailAdministrationSettings",
+    "EmailAuthorizationSettings",
+    "EmailFolder",
+    "EmailIntegrationSettings",
+    "EmailServicesFunction",
+    "EmailTemplate",
+    "EmailTemplateFolder",
+    "EmailTemplateSettings",
+    "EmployeeFieldAccessSettings",
+    "EmployeeUserSettings",
+    "EnhancedNotesSettings",
+    "EnterpriseApiSettings",
+    "EscalationRules",
+    "EssentialsSettings",
+    "EventSettings",
+    "EvidenceMgmtSettings",
+    "ExperiencePropertyTypeBundle",
+    "ExternalAuthIdentityProvider",
+    "ExternalClientAppSettings",
+    "ExternalClientApplication",
+    "ExternalCredential",
+    "ExternalDataSrcDescriptor",
+    "ExtlClntAppCanvasSettings",
+    "ExtlClntAppConfigurablePolicies",
+    "ExtlClntAppGlobalOauthSettings",
+    "ExtlClntAppMobileConfigurablePolicies",
+    "ExtlClntAppMobileSettings",
+    "ExtlClntAppNotificationSettings",
+    "ExtlClntAppOauthConfigurablePolicies",
+    "ExtlClntAppOauthSecuritySettings",
+    "ExtlClntAppOauthSettings",
+    "ExtlClntAppPushConfigurablePolicies",
+    "ExtlClntAppPushSettings",
+    "ExtlClntAppSamlConfigurablePolicies",
+    "FeatureParameterBoolean",
+    "FeatureParameterDate",
+    "FeatureParameterInteger",
+    "FieldSet",
+    "FileUploadAndDownloadSecuritySettings",
+    "FilesConnectSettings",
+    "FlexiPage",
+    "FlowDefinition",
+    "FormulaSettings",
+    "GRCIntelligenceUddSettings",
+    "GenerativeCampaignsSettings",
+    "GlobalValueSet",
+    "GoogleAppsSettings",
+    "Group",
+    "HomePageComponent",
+    "HomePageLayout",
+    "IPAddressRange",
+    "IdentityProviderSettings",
+    "IframeWhiteListUrlSettings",
+    "InboundNetworkConnection",
+    "IncidentMgmtSettings",
+    "IndustriesEinsteinFeatureSettings",
+    "IndustriesEnergyUtilitiesMultiSiteSettings",
+    "IndustriesInsuranceSettings",
+    "IndustriesSettings",
+    "InstalledPackage",
+    "InsuranceBrokerageSettings",
+    "InvocableActionExtension",
+    "InvocableActionSettings",
+    "KnowledgeGenerationSettings",
+    "LanguageSettings",
+    "Layout",
+    "LeadConfigSettings",
+    "LeadConvertSettings",
+    "Letterhead",
+    "LightningComponentBundle",
+    "LightningExperienceSettings",
+    "LightningExperienceTheme",
+    "LightningMessageChannel",
+    "LightningOnboardingConfig",
+    "LightningTypeBundle",
+    "ListView",
+    "MailMergeSettings",
+    "ManagedContentType",
+    "ManagedEventSubscription",
+    "MeetingsSettings",
+    "MobileApplicationDetail",
+    "MobileSettings",
+    "MutingPermissionSet",
+    "MyDomainDiscoverableLogin",
+    "MyDomainSettings",
+    "NameSettings",
+    "NamedCredential",
+    "NetworkBranding",
+    "NotificationTypeConfig",
+    "NotificationsSettings",
+    "OauthCustomScope",
+    "OauthOidcSettings",
+    "OauthTokenExchangeHandler",
+    "ObjectLinkingSettings",
+    "OmniChannelPricingSettings",
+    "OmniChannelSettings",
+    "OmniStudioSettings",
+    "OpportunitySettings",
+    "OrgSettings",
+    "OutboundNetworkConnection",
+    "PardotEinsteinSettings",
+    "PardotSettings",
+    "PartyDataModelSettings",
+    "PathAssistant",
+    "PathAssistantSettings",
+    "PaymentsManagementEnabledSettings",
+    "PermissionSet",
+    "PermissionSetGroup",
+    "PermissionSetLicenseDefinition",
+    "PicklistSettings",
+    "PicklistValue",
+    "PlatformEventMigration",
+    "PlatformEventSettings",
+    "PortalsSettings",
+    "PredictionBuilderSettings",
+    "PrivacySettings",
+    "PrmCoreSettings",
+    "ProcessFlowMigration",
+    "ProductDiscoverySettings",
+    "ProfilePasswordPolicy",
+    "ProfileSessionSetting",
+    "Prompt",
+    "PurchaseOrderMgmtSettings",
+    "QualityManagementSettings",
+    "Queue",
+    "QuickAction",
+    "QuickTextSettings",
+    "RecommendationBuilderSettings",
+    "RecommendationStrategy",
+    "RecordPageSettings",
+    "RecordType",
+    "RedirectWhitelistUrl",
+    "ReleaseMgmtSettings",
+    "RemoteSiteSetting",
+    "Report",
+    "ReportFolder",
+    "RetailExecutionSettings",
+    "RiskMgmtSettings",
+    "SamlSsoConfig",
+    "SandboxSettings",
+    "SceGlobalModelOptOutSettings",
+    "SchemaSettings",
+    "SearchCustomization",
+    "SearchOrgWideObjectConfig",
+    "SearchSettings",
+    "SecuritySettings",
+    "ServiceAIRecommendationsSettings",
+    "ServiceCloudVoiceSettings",
+    "ServiceIssueManagementSettings",
+    "ServiceItsmChangeManagementSettings",
+    "ServiceItsmIntelligenceUddSettings",
+    "ServiceSetupAssistantSettings",
+    "SharingReason",
+    "SourceTrackingSettings",
+    "StandardValue",
+    "StandardValueSet",
+    "StaticResource",
+    "SurveySettings",
+    "SynonymDictionary",
+    "SystemNotificationSettings",
+    "Tag",
+    "TagSet",
+    "TopicsForObjects",
+    "TrailheadSettings",
+    "TransactableMarketplacePrivateOfferSettings",
+    "TrialOrgSettings",
+    "UIBundle",
+    "UIBundleSettings",
+    "UiFormatSpecificationSet",
+    "UiWidgetSettings",
+    "UserEngagementSettings",
+    "UserInterfaceSettings",
+    "UserManagementSettings",
+    "UserProvisioningConfig",
+    "ValidationRule",
+    "VoiceSettings",
+    "WaveAnalyticAssetCollection",
+    "WebLink",
+    "WebToXSettings",
+    "WorkDotComSettings",
+    "WorkflowRule"
+  ]
+}

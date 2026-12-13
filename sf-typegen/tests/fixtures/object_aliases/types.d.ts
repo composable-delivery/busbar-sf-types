@@ -1,0 +1,21 @@
+import { SaveResult } from 'jsforce';
+export type Metadata = { fullName?: string };
+export type Folder = Metadata & { name: string };
+export type DashboardFolder = Folder;
+export type ServiceMgmtKnwlgArtclConfigSettings = Metadata;
+export type FlowNode = { label: string };
+export type FlowEnd = FlowNode;
+export type Flow = Metadata & { ends: FlowEnd[] };
+export type ZzColor = 'red' | 'blue';
+export type ZzColorAlias = ZzColor;
+export type ID = string;
+export type PackageSaveResult = SaveResult;
+export type ZzUnion = FlowNode | Folder;
+export type ZzUnionAlias = ZzUnion;
+export type ApexComp = Metadata & {
+    folder: DashboardFolder;
+    color: ZzColorAlias;
+    id: ID;
+    saved: PackageSaveResult;
+    either: ZzUnionAlias;
+};

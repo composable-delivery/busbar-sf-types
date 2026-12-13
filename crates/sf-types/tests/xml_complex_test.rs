@@ -3,12 +3,13 @@
 //! This test file verifies that XML serialization works correctly
 //! with types that have many fields and different data types.
 
-use busbar_sf_types::settings::org_settings::ActivitiesSettings;
 use busbar_sf_types::traits::XmlSerializable;
+use busbar_sf_types::ActivitiesSettings;
 
 #[test]
 fn test_complex_type_serialization() {
     let settings = ActivitiesSettings {
+        full_name: None,
         allow_users_to_relate_multiple_contacts_to_tasks_and_events: Some(true),
         auto_relate_event_attendees: Some(false),
         enable_activity_reminders: Some(true),
@@ -104,6 +105,7 @@ fn test_complex_type_deserialization() {
 #[test]
 fn test_complex_type_roundtrip() {
     let original = ActivitiesSettings {
+        full_name: None,
         allow_users_to_relate_multiple_contacts_to_tasks_and_events: Some(true),
         auto_relate_event_attendees: Some(false),
         enable_activity_reminders: Some(true),

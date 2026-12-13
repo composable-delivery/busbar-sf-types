@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions targetNamespace="urn:fixture" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="urn:fixture">
+ <types>
+  <xsd:schema elementFormDefault="qualified" targetNamespace="urn:fixture">
+   <xsd:complexType name="Gadget">
+    <xsd:complexContent>
+     <xsd:extension base="tns:Metadata">
+      <xsd:sequence>
+       <xsd:element name="model" type="xsd:int"/>
+       <xsd:element name="prices" minOccurs="0" maxOccurs="unbounded" type="xsd:double"/>
+       <xsd:element name="price" minOccurs="0" maxOccurs="unbounded" type="xsd:double"/>
+       <xsd:element name="zeta" minOccurs="0" type="xsd:boolean"/>
+      </xsd:sequence>
+     </xsd:extension>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:simpleType name="Mode">
+    <xsd:restriction base="xsd:string">
+     <xsd:enumeration value="Medium"/>
+     <xsd:enumeration value="Fast"/>
+     <xsd:enumeration value="Slow"/>
+    </xsd:restriction>
+   </xsd:simpleType>
+  </xsd:schema>
+ </types>
+ <service name="FixtureService">
+  <port binding="tns:FixtureBinding" name="Fixture">
+   <soap:address location="https://third-host.example.test/services/Soap/m/66.0"/>
+  </port>
+ </service>
+</definitions>

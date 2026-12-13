@@ -1,48 +1,81 @@
 name: Deploy GitHub Pages
 
+# Builds the documentation site with generic-ux-kit only (no brand layer) and publishes it to
+# GitHub Pages. The branded build at docs.muselab.com is made by Vercel from site/vercel.json.
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      branch:
-        description: 'Branch to deploy from'
-        required: false
-        default: ''
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Deploy to GitHub Pages
+  build:
+    name: Build the site
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    # The kits of the site are installed from GitHub Packages.
+    permissions:
+      contents: read
+      packages: read
+      pages: read
+    defaults:
+      run:
+        working-directory: site
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.inputs.branch || github.ref }}
+      - uses: actions/checkout@v7
 
-      - name: Copy type-graph.json to docs
-        run: cp assets/type-graph.json docs/
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v6
+
+      # ASTRO_SITE and ASTRO_BASE are what resolveSiteEnv of generic-ux-kit reads: the origin and
+      # the path GitHub Pages serves this repository at, in place of the docs.muselab.com
+      # defaults of site/docs.config.mjs. MUSELAB_BRAND is not set.
+      - name: Build the site
+        run: npm run build
+        env:
+          ASTRO_SITE: ${{ steps.pages.outputs.origin }}
+          ASTRO_BASE: ${{ steps.pages.outputs.base_path }}
+
+      - name: Check the internal links of the built site
+        run: npm run check-links
+        env:
+          ASTRO_BASE: ${{ steps.pages.outputs.base_path }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: './docs'
+          path: site/dist
 
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

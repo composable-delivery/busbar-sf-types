@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions targetNamespace="urn:fixture" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="urn:fixture">
+ <types>
+  <xsd:schema elementFormDefault="qualified" targetNamespace="urn:fixture">
+   <xsd:complexType name="Gadget">
+    <xsd:complexContent>
+     <xsd:extension base="tns:Metadata">
+      <xsd:sequence>
+       <xsd:element name="extra" minOccurs="0" type="xsd:string"/>
+       <xsd:element name="model" type="xsd:string"/>
+      </xsd:sequence>
+     </xsd:extension>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="Doohickey">
+    <xsd:sequence>
+     <xsd:element name="level" type="xsd:int"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:simpleType name="Mode">
+    <xsd:restriction base="xsd:string">
+     <xsd:enumeration value="Slow"/>
+     <xsd:enumeration value="Fast"/>
+    </xsd:restriction>
+   </xsd:simpleType>
+   <xsd:simpleType name="Shade">
+    <xsd:restriction base="xsd:string">
+     <xsd:enumeration value="Light"/>
+     <xsd:enumeration value="Dark"/>
+    </xsd:restriction>
+   </xsd:simpleType>
+  </xsd:schema>
+ </types>
+ <service name="FixtureService">
+  <port binding="tns:FixtureBinding" name="Fixture">
+   <soap:address location="https://other-host.example.test/services/Soap/m/67.0?org=00D000000000001"/>
+  </port>
+ </service>
+</definitions>

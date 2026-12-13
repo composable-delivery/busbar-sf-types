@@ -1,0 +1,1370 @@
+{
+  "format": 2,
+  "source": "describeMetadata and describeValueType replies of one org",
+  "versions": [
+    "66.0",
+    "67.0",
+    "68.0"
+  ],
+  "types": {
+    "AgenticCtxtDecorDefinition": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "AiAgentDefinition": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "AiAgentDefinitionVersion": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "AnalyticsLlmOverride": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "AppFrameworkApp": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "AutomationPipeline": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "CnfgItemSourceDefinition": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "CnfgItmAstSyncRule": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "CnfgItmTypAttrSrcRcnRule": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "CnfgItmTypDefCmplCrit": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "CnfgItmTypSrcRcnRule": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "CnfgMgmtAssetStsQual": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "CnfgMgmtDataBndl": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "CnfgMgmtItemFieldMap": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "CnfgMgmtItemValueMap": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "CnfgMgmtRcnRuleSugg": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "CnfgMgmtSvcMapLyot": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "CommBlockOutTime": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "ComputeApp": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "ConsentPreferenceFormDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "ConsentTemplate": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "ConstraintOptDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "ConstraintOptDefDataObj": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "ContentWorkspace": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "ContentWorkspacePermission": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "DebugLevel": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "DelegateAccessDataSet": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "DelegateAccessDef": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "DelegateAccsDataSetObj": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "DocProcDefinition": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "DocProcDefinitionVer": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "DocumentExtractionDefStep": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "DocumentExtrctDefProcFldr": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "EnablementCompetencyDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "EngmtChannelTypeConfig": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "FinancialAppUiConfig": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "FinancialAppUiTabConfig": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "FinancialAppUiTabCpntConfig": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "FinancialClientComponentConfig": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "FinancialPortfolioUiConfig": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "GenOpAgentConfig": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "HealthInsDataSyncDefn": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "HelpSettings": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "IdentityRsolDataSyncDef": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "IdpConfiguration": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "IndustriesInsuranceSettings": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "InsBillingConfig": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "InsPlcyLimitConsumptionRule": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "LightningOutApp": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "MailAppOwaWhitelist": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "MarketingHierarchyGroupDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "MarketingHierarchyGroupNodeDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "MarketingHierarchyNodeDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "McpServerResourceDefinition": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "MeetingPlaybookDefinition": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "MessagingMobileAppChannelButton": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "MessagingMobileAppChannelButtonSet": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "MktHierGrpNodeRuleDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "MobileAppNewsflashTopic": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "OrchestrationPlanCtxMapping": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "PlatformEventMigration": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "PrivacySettings": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "RecLifecyclCompanCpblDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "RecLifecyclCompanDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "RegltCntntActnDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "RegltCntntActnTgtDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "RegltCntntPolicyDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "RegltCntntProcDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "RegltCntntProcStsDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "RegltCntntRoleDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "RegltCntntStsDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "RegltCntntTypeRoleDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "ReplyEmailConfig": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "SecurityCustomBaseline": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "SelfSvcPortalTopic": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "SelfSvcPortalTopicItem": {
+      "since": "67.0",
+      "until": "68.0"
+    },
+    "SrvcMgmtCollabAppFldDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "SrvcMgmtCollabAppObjDef": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "WinProbabilityScoringSetup": {
+      "since": "68.0",
+      "until": "68.0"
+    },
+    "WorkflowNotification": {
+      "since": "67.0",
+      "until": "68.0"
+    }
+  },
+  "fields": {
+    "ActionableListDatasetColumn": {
+      "isSourceObjectField": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "ActionableListDefinition": {
+      "description": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "sourceObjectFieldName": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "sourceObjectName": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "AiAgentDefinitionPlanner": {
+      "attributeMappings": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "botTemplate": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "capabilities": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "description": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "genAiFunctions": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "genAiPlugins": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "masterLabel": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "plannerSurfaces": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "plannerType": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "ruleExpressionAssignments": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "ruleExpressions": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "AiPlannerVoiceDef": {
+      "voiceLanguageConfig": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "voiceLanguageRuntimeInfo": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "AiSurface": {
+      "inputs": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "AiTestCaseInput": {
+      "promptInput": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "AnalyticsDashboard": {
+      "type": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "AnalyticsDashboardWidget": {
+      "navigationWidgetDefs": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "AnalyticsVizField": {
+      "hierarchyLevel": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "latitudeOrY": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "longitudeOrX": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "positional": {
+        "since": "66.0",
+        "until": "67.0"
+      }
+    },
+    "ApexSettings": {
+      "asyncApexExecutionsOverride": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "BatchCalcJobDatasource": {
+      "parentDataSource": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "subtype": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "BatchCalcJobDefinition": {
+      "activities": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "apiVersion": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "currencyConversion": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "definitionType": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "steps": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "targetCurrencyIsoCode": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "BatchCalcJobHierarchyPathAggregateField": {
+      "shouldExcludeParentValue": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "BatchCalcJobSourceJoin": {
+      "hasLookUpMultipleValues": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "BatchCalcJobTransformAddedField": {
+      "displayOrder": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "BatchCalcJobWritebackObject": {
+      "jsonStructureType": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "targetObjectCategory": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "BotEmailDefinition": {
+      "botDefinition": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "emailTemplate": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "legalDisclaimer": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "replyAll": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "signature": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "BotVersion": {
+      "aiAgentFieldLevelRecordAccesses": {
+        "since": "66.0",
+        "until": "67.0"
+      }
+    },
+    "CnfgItemAttrDef": {
+      "isFilterable": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "matchingType": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "CnfgItemSourceDefinition": {
+      "isIcpltCnfgItmAllowed": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "ConnectedAppOauthConfig": {
+      "isDPopEnabled": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "isDeviceFlowEnabled": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "isEnforceRefreshTokenTTL": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "isIpBindingEnabled": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "isPKImTLSEnabled": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "ContextAttribute": {
+      "localizationDisabled": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "ContextDefinition": {
+      "isTransformationEnabled": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "releaseVersion": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "ContextDefinitionVersion": {
+      "externalServiceRegistrationId": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "inheritedApexVersion": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "ContextNodeMapping": {
+      "description": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "ConversationMessageLayoutPrimitiveValue": {
+      "longLiteralValue": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "ConversationVendorInfo": {
+      "phoneNumberProcurementSupported": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "voicemailPersonalizationSupported": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "CurrencySettings": {
+      "corporateCurrency": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "currency": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "CustomApplication": {
+      "uiBundle": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "CustomObject": {
+      "marketingObjectIndexes": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "DataCalcInsightTemplate": {
+      "dialect": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "originalBuilderExpression": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "originalExpression": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "tokenMap": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "tokenizationVersion": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "DataMaskPolicy": {
+      "defaultRecordsPerObject": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "locale": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "policyType": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "DataSourceField": {
+      "isKeyQualifierFromSource": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "DecisionTable": {
+      "additionalAttribute": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "decisionTableFileImportVersions": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "isBestFitEnabled": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "isVersioned": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "DocumentExtractionDef": {
+      "batchProcessingStartTime": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "batchUser": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "isReviewRequired": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "status": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "type": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "DocumentExtrctDefProcFldr": {
+      "contentHubRepository": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "DocumentTemplate": {
+      "contextTransformationName": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "docTempTokens": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "EmailToCaseRoutingAddress": {
+      "botEmailDefinition": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "EmailToCaseSettings": {
+      "enableE2CAdvancedSecurity": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "EmbdMsgChannelInvitationCondition": {
+      "embeddedServiceMessagingChannel": {
+        "since": "66.0",
+        "until": "66.0"
+      }
+    },
+    "EmbeddedMessagingChannel": {
+      "isFileTransferRepInitiated": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "offlineFormFlow": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "EmbeddedServiceForm": {
+      "formType": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "EmbeddedServiceMessagingChannel": {
+      "fabDisplayModeForMobileWeb": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "fabDisplayModeForWeb": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "EntitlementProcessMilestoneItem": {
+      "isAgentic": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "ExpressionSetDefinition": {
+      "additionalAttribute": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "type": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "ExpressionSetElementParameter": {
+      "dataType": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "ExpressionSetVariable": {
+      "parentContextNode": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "parentLocalNodeName": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "ExtlClntAppConfigurablePolicies": {
+      "isAttestPluginEnabled": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "ExtlClntAppGlobalOauthSettings": {
+      "isDPopEnabled": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "isMtlsEnabled": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "ExtlClntAppOauthSecuritySettings": {
+      "tlsClientAuthCertParamType": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "tlsClientAuthCertParamValue": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "FileUploadAndDownloadSecuritySettings": {
+      "cmsDispositions": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "Flow": {
+      "accessType": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "dataLookups": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "ends": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "FlowCollectionFilterSortOption": {
+      "nullsFirst": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "objectReferencePath": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "FlowCondition": {
+      "aggregationField": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "FlowExitRule": {
+      "automationEventName": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "automationEventType": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "inputParameters": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "outputParameters": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "FlowExperiment": {
+      "engagementSignals": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "personalizationEndDate": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "FlowNodeGroup": {
+      "sourceBranchApiName": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "sourceReference": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "FlowRule": {
+      "isGroupedConditions": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "FlowScreen": {
+      "isAsyncLoadingScreen": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "loadingMessage": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "FlowStageStep": {
+      "autoApprovalActionInputParameters": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "autoApprovalActionName": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "autoApprovalActionOutputParameters": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "autoApprovalActionType": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "requiresMultiMemberApproval": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "sldsIcon": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "FlowStart": {
+      "activationDef": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "contactPointDedupeWindowDays": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "isContactPointDedupeEnabled": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "listAction": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "maxBatchSize": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "platformDataType": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "reentryMode": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "relatedRecordObject": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "relatedRecordPrimaryField": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "relatedRecordReferenceField": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "triggers": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "FlowTest": {
+      "doesCommitChanges": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "doesSkipStartConditions": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "doesTestWaitElement": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "isSubflowUseLatestFlowVer": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "runTestAsUser": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "FlowTestDataSource": {
+      "testDataJson": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "FlowTestPoint": {
+      "pathAfterMockOutput": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "FlowTestReferenceOrValue": {
+      "collectionElements": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "LaborCostOptimizationSettings": {
+      "autoCreateIdleTimeEntry": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "canShowBasedOnPageLayout": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "timeGapOffset": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "LanguageSettings": {
+      "displayedLanguages": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "McpServerToolDefinition": {
+      "destructive": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "idempotent": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "openWorld": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "readOnly": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "returnDirect": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "uiResource": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "MeetingPlaybookDefinition": {
+      "compatibleObject": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "MessagingChannel": {
+      "endInactiveSessionTimeOut": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "endUserIdleAction": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "endUserIdleTimeOut": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "isAgentMessageResetInactivityEnabled": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "isEndUserDataCaptured": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "isFeedbackEnabled": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "isVoiceRecordingEnabled": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "MktDataConnection": {
+      "accessType": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "baseConnection": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "MktDataModelAttributes": {
+      "isSqlDmo": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "Network": {
+      "disablePvtPagesForPwdResetInLWR": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "emailDomainSubstitutionEnabled": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "pendingSecondaryEmailAddress": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "secondaryEmailSenderEnabled": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "OmniChannelSettings": {
+      "omniAutoLoginOption": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "PolicyRuleDefinition": {
+      "actionScope": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "policyRulePrincipalDomains": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "PolicyRuleDefinitionSet": {
+      "builderCompatible": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "builderValidated": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "PolicyRuleValueSet": {
+      "valueBoolean": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "valueCurrency": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "valueDate": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "valueDateTime": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "valueNumber": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "valuePercent": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "valueText": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "PricingRecipe": {
+      "businessVertical": {
+        "since": "66.0",
+        "until": "66.0"
+      }
+    },
+    "ProfilePasswordPolicy": {
+      "isDisabled": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "QuickAction": {
+      "flexiPage": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "modalSize": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "Report": {
+      "hierarchyScopeBindings": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "showCommonRowsOnly": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "ReportGrouping": {
+      "hierarchyApiName": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "SalesAgreementSettings": {
+      "transactionGraceDay": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "SchedulingPolicy": {
+      "dailyOptimization": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "description": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "isProtected": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "schedulingCategory": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "schedulingPolicyObjectives": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "schedulingPolicyRules": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "SessionSettings": {
+      "unescapedHtmlSanitization": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "SharedTo": {
+      "allRestrictedEmployeeUsers": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "SharingSettings": {
+      "enableKeepManualSharesOnTransfer": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "StreamingAppDataConnector": {
+      "alias": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "TransactionSecurityAction": {
+      "useStepUp": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "Translations": {
+      "contextDefinitions": {
+        "since": "67.0",
+        "until": "68.0"
+      },
+      "lifeSciConfigCategories": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "lifeSciConfigRecords": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "reportAggregateTranslations": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "reportBucketFieldTranslations": {
+        "since": "68.0",
+        "until": "68.0"
+      },
+      "reportChartTranslations": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    },
+    "WorkflowAlert": {
+      "promptTemplateVersion": {
+        "since": "67.0",
+        "until": "68.0"
+      }
+    },
+    "WorkflowNotification": {
+      "relatedObjectApiRef": {
+        "since": "68.0",
+        "until": "68.0"
+      }
+    }
+  },
+  "enum_values": {}
+}

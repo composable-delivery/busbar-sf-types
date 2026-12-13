@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+ <service name="FixtureService">
+  <port name="Fixture">
+   <soap:address location="https://leaky-host.example.test/services/Soap/m"/>
+  </port>
+ </service>
+</definitions>
