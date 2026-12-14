@@ -32,7 +32,7 @@ oxc_allocator = "0.134.0"
 oxc_span = "0.134.0"
 
 # Code generation utilities
-convert_case = "0.11"
+convert_case = "0.12"
 # The generated Rust is built as token trees and printed by prettyplease
 proc-macro2 = "1.0.107"
 quote = "1.0.47"
