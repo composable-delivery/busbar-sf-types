@@ -30,6 +30,11 @@ jobs:
     name: Fixture benchmarks (ubuntu-latest)
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    # `bash` fails a step when any command of a pipeline fails, so a benchmark that fails is
+    # not hidden by the `tee` that follows it.
+    defaults:
+      run:
+        shell: bash
     steps:
       # The fixtures are a submodule: the retrieves of one org at each supported API version.
       - uses: actions/checkout@v7
@@ -40,6 +45,15 @@ jobs:
         with:
           key: bench
           save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      # The optimized build of every metadata type needs about 20 GB, and the runner has 16 GB:
+      # without more swap the compiler is killed.
+      - name: Add swap for the build
+        run: |
+          sudo fallocate -l 28G /swap-bench
+          sudo chmod 600 /swap-bench
+          sudo mkswap /swap-bench
+          sudo swapon /swap-bench
 
       # The memory numbers are exact: the benchmark counts allocations and takes no samples.
       - name: Measure heap memory
