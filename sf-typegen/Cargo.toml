@@ -28,7 +28,7 @@ quick-xml = "0.42.0"
 # TypeScript AST parsing - using oxc
 oxc_parser = "0.134.0"
 oxc_ast = "0.134.0"
-oxc_allocator = "0.134.0"
+oxc_allocator = "0.162.0"
 oxc_span = "0.134.0"
 
 # Code generation utilities
